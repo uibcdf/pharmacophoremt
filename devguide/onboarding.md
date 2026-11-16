@@ -1,5 +1,11 @@
 # Developer onboarding
 
+**Pause override — 2026-11-15:** first read the
+[local restart handoff](pause_and_restart_20261115.md). Do not execute the clone,
+fetch, authentication, installation or scientific examples below during the
+explicit pause. Start from local state; only resume after the maintainer confirms
+restored access and asks to continue. The dated setup/receiving history remains.
+
 Maintained 2026-11-07; owners LMMV/dprada, [#107](https://github.com/uibcdf/pharmacophoremt/issues/107).
 Start here when joining the team or rebuilding a development machine. This
 handoff does not claim that the destination installation has been executed.
@@ -49,10 +55,13 @@ and optional Ackredit before changing their integration boundaries.
 
 ## Choose the environment before interpreting results
 
-Routine Linux development follows the canonical
+After resumption, new Linux environments follow the canonical
 [suite workspace](https://github.com/uibcdf/molsyssuite/blob/main/devguide/development_workspace.md)
-and its `molsyssuite@uibcdf_3.14` recipe/profile. Install eligible participating
-clones editable; inspect suite cross-repo state before coordinated changes.
+and its `molsyssuite_dev@3.14` recipe/profile. The existing legacy
+`molsyssuite@uibcdf_3.14` prefix remains paused and limited to its recorded
+controlled contexts; do not rename or reinstall it. Install eligible participating
+clones editable only through the applicable authorized setup route; inspect suite
+cross-repo state before coordinated changes, once remote access is resumed.
 Preserve other developers' dirty/ahead/behind clones.
 
 | Context | Authority | Meaning |

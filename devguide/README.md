@@ -1,5 +1,11 @@
 # PharmacophoreMT developer guide
 
+**Development is paused at Liliana's request (2026-11-15).** Read the
+[local pause/restart handoff](pause_and_restart_20261115.md) before any setup or
+network command. Do not contact origin/GitHub, including read-only probes, or
+resume implementation until the maintainer confirms restored access and asks
+to continue. The checkpoint is local; unpublished documentary commits remain.
+
 This directory is the team's maintained development context. Start with
 **[onboarding](onboarding.md)** when joining or moving machines, then the
 **[current checkpoint](checkpoint.md)**. Owners LMMV/dprada; handoff reviewed
@@ -10,6 +16,7 @@ use Spanish. Repository/suite instructions retain their authority.
 
 | Need | Read |
 | --- | --- |
+| Resume after the GitHub pause | [Pause/restart handoff](pause_and_restart_20261115.md), [checkpoint](checkpoint.md), [local snapshot](evidence/github_pause_checkpoint_20261115.json) |
 | Join the team / build a fresh context | [Onboarding](onboarding.md), [machine migration](machine_migration.md) |
 | Understand current work and next action | [Checkpoint](checkpoint.md), [decisions/workstreams](decisions_and_workstreams.md), [roadmap](roadmap.md) |
 | Know what actually works | [Capability inventory](capability_inventory.md), [core architecture](core_architecture.md), [vision/scope](vision_and_scope.md) |
@@ -23,7 +30,7 @@ use Spanish. Repository/suite instructions retain their authority.
 | Design the library workflow and public API | [Architecture proposal](public_library_architecture.md), [worked native contracts](public_library_contract_examples.md), [#108 scope](pending_proposals/qualify_public_library_workflow.md) |
 | Continue from retained query features to a recoverable screening run | [Executed bounded journey](prepared_feature_screening_journey.md), [public recipe](../docs/content/user/prepared_library_features.md) |
 | Understand the audit/backlog | [Audit](audit_20261104.md), [review addendum](audit_20261104_review.md), active issue indexes below |
-| Review the 0.5.0 tag / prepare another milestone | [Source-cut receipt](release_0_5_0_source_cut.md), [historical #95 readiness](release_0_5_0_readiness.md), [publication controls](../devtools/conda-build/README.md), #9/#10/#23 |
+| Review source-only milestones / prepare a later release | [0.6.0 cut](release_0_6_0_source_cut.md), [historical 0.5.0 cut](release_0_5_0_source_cut.md), [publication controls](../devtools/conda-build/README.md), #9/#10/#23 |
 | Update user docs | [Documentation contributor guide](../docs/README.md), [cookbook](../docs/content/cookbook/index.md), [validation collection](../docs/content/validation/index.md) |
 | Recover why a decision changed | [Checkpoint history](checkpoint_history_20261106.md), [roadmap history](roadmap_history_20261106.md), owning issue and Git history |
 
@@ -35,10 +42,13 @@ contracts, issue state and original receipts prove narrower details. Dated old
 controls retain their exact source/provider/native identities. A correct cache,
 geometry, archive or build is not biological validation or public delivery.
 
-The immutable source tag is now 0.5.0; its [delivery receipt](release_0_5_0_source_cut.md)
-keeps exact-source qualification distinct from package publication. Latest GitHub
-Release/public package remains 0.4.0; the prospective 0.5.0 package plan is staged
-and unqualified. Development proceeds toward 0.6.0 under #193/#192. Both #103
+The last recorded immutable source tag is 0.6.0; its
+[cut/delivery record](release_0_6_0_source_cut.md) keeps exact-source qualification
+distinct from package publication. Public delivery was last recorded as 0.4.0;
+it has not been queried during the pause. The older 0.5.0 source cut/package
+staging keeps its historical scope. Later bounded increments advance toward
+0.7.0 and the mature-0.x plan, with partial #6 and full #9/#10/#23 gates separate.
+Both #103
 biological studies remain unfinished. Deliberate destination resumption now
 [receives the published BRD4 capacity plan](receptor_study2_label_capacity_receiving.md):
 AID1805333 stops with32 eligible weak SIDs against50 required. No receptor/model/

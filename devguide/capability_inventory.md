@@ -1,5 +1,18 @@
 # Current capability inventory
 
+## Current pause and post-0.6.0 controls — 2026-11-15
+
+Work is [explicitly paused](pause_and_restart_20261115.md); no origin/GitHub
+access or implementation follows until human resumption. Last delivered main
+receiving is f1f283e, with local unpublished documentary recovery/pause commits.
+Current API-control status is the [bounded modeling inventory](consensus_argument_controls.md),
+including [#234/#235](aligned_model_argument_controls.md), [#236/#237](clique_argument_controls.md)
+and [#238](hypothesis_argument_controls.md). The latest receipt receives 561
+selected cases/context, not full supported/public/biological qualification.
+Next after recovery: from_aligned_ligand_cliques, then from_rigid_ligands; broader
+#6 remains partial. Dated candidate/next observations below retain their earlier
+scope; they do not override the checkpoint or reactivate earlier work.
+
 ## 0.6.0 source tag delivered — 2026-11-14 local date
 
 [Delivery](evidence/release_060_tag_delivery_20261114.json) records immutable
@@ -7,8 +20,8 @@ annotated 0.6.0 at qualified 327dcbb and successful exact-tag conformance. The
 source release adds the native-feature lifecycle, symmetric comparison and
 further argument controls described in the [source-cut record](release_0_6_0_source_cut.md).
 This is a source-only milestone; public package 0.4.0, complete installed/public,
-broader #6/#108 and biological/human/scale acceptance stay distinct. The next
-candidate increment is prepared-native facade argument controls. The central
+broader #6/#108 and biological/human/scale acceptance stay distinct. The prepared-native facade controls mentioned in the original tag handoff
+have subsequent receiving; use the current checkpoint for pending controls. The central
 event notice is [MolSysSuite #198](https://github.com/uibcdf/molsyssuite/issues/198).
 
 ## Final accumulated source qualified — 2026-11-14 local date

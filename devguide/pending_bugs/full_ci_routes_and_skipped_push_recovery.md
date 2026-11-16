@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Explicit local pause — 2026-11-15
+
+Liliana requested a pause and no origin interaction. The [local restart handoff](../pause_and_restart_20261115.md)
+controls current work; no remote query/update or implementation is authorized
+by the older recovery steps below until the human confirms restored access
+and asks to resume. Keep this issue's partial status and pending evidence;
+no remote issue mutation is attempted for pause preparation. Local recovery
+commit ea46c95 and the pause commit remain unpublished after delivered f1f283e.
+
 ## Aligned-hypothesis delivery bookkeeping pending — 2026-11-15
 
 Implementation38a3ce2 and receivingf1f283e are pushed with [skip ci]. The
