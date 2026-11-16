@@ -76,6 +76,16 @@ unchanged. Full installed/public artifact, biological/human/scale acceptance,
 
 ## Next concrete action and resources
 
+Finish the [local delivery-recovery record](evidence/hypothesis_argument_controls_delivery_recovery_20261115.json)
+after authorized GitHub API access returns. Implementation/receiving were pushed
+and source/evidence blobs verified at f1f283e5a947d5db51b3e2f0a566567ede20512c.
+#238 closure and #6 pointer/comment returned successful responses; subsequent
+independent readback remains unreceived. The attempted #9 update returned no
+comment ID; complete acquisition was denied HTTP403. #23 was not attempted.
+Prepared comments and exact recovery/readback steps are retained locally; no
+additional credential/account change or push followed the authorization denial.
+Keep full exact-head source/policy/publication/installed/public debt #9/#10/#23-owned.
+
 Receive from_aligned_ligand_cliques public control next, preserving independent
 children, empty/model distinctions, source/frame/state geometry and alternatives.
 from_rigid_ligands and broader #6/full gates retain their own scope. #239/#227
