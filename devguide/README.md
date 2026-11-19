@@ -1,5 +1,8 @@
 # PharmacophoreMT developer guide
 
+[Issue tracking](ISSUE_TRACKING.md) records the internal tracker,
+GitHub issue mappings and recovery status.
+
 This directory is the team's maintained development context. Start with
 **[onboarding](onboarding.md)** when joining or moving machines, then the
 **[current checkpoint](checkpoint.md)**. Owners LMMV/dprada; handoff reviewed
