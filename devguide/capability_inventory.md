@@ -1,5 +1,10 @@
 # Current capability inventory
 
+**Current pause — 2026-11-20:** follow the
+[pause/restart handoff](pause_and_restart_20261120.md) and current checkpoint.
+Development/setup examples and next-implementation pointers below require
+explicit human resumption. GitHub interaction remains prohibited independently.
+
 ## Current Forgejo continuation and post-0.6.0 controls — 2026-11-19
 
 Local work resumes via Forgejo under the [checkpoint](checkpoint.md) and
@@ -333,7 +338,6 @@ compatibility, data admission and original parser/provider/filesystem errors.
 #6 dependency declarations align nglview and the existing direct PyYAML codec.
 No native schema, scientific algorithm, molecular/SDF implementation or installed/
 public qualification change; broader ArgDigest admission remains separate.
-
 
 ## Native batch admission consolidated — 2026-11-05
 

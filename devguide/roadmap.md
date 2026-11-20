@@ -1,5 +1,10 @@
 # Strategic roadmap
 
+**Current pause — 2026-11-20:** follow the
+[pause/restart handoff](pause_and_restart_20261120.md) and current checkpoint.
+Development/setup examples and next-implementation pointers below require
+explicit human resumption. GitHub interaction remains prohibited independently.
+
 ## Forgejo continuation — 2026-11-19
 
 Liliana has resumed local work through Forgejo. The [current checkpoint](checkpoint.md)
@@ -791,7 +796,6 @@ slice; [#192](archive/interruption_process_isolation.md) separately
 owns interruption-test isolation. Full installed/public delivery remains
 #10/#23-owned; biological/human/scale gates and stopped #148/#165 retain their scope.
 
-
 ## Read-only feature archive implementation — #189 (2026-11-11 UTC)
 
 The [public source API/format](feature_archive_format.md) and
@@ -942,9 +946,6 @@ from the first increment. The staircase orders dependencies and acceptance, not
 seven isolated development phases. Molecular-provider work retains its owner;
 an unresolved provider feature does not stop independent PHMT contracts, examples,
 user testing or result interpretation.
-
-
-
 
 [#182 six-family retrieval](typed_retrieval_domain.md) receives four actual
 native parents/captures, complete three/four-point queries and explicit donor/

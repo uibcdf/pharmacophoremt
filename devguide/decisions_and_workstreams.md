@@ -1,5 +1,10 @@
 # Decisions and active workstreams
 
+**Current pause — 2026-11-20:** follow the
+[pause/restart handoff](pause_and_restart_20261120.md) and current checkpoint.
+Development/setup examples and next-implementation pointers below require
+explicit human resumption. GitHub interaction remains prohibited independently.
+
 ## Forgejo continuation — 2026-11-19
 
 Liliana has resumed local work through Forgejo. The [current checkpoint](checkpoint.md)
@@ -759,7 +764,6 @@ slice; [#192](archive/interruption_process_isolation.md) separately
 owns interruption-test isolation. Full installed/public delivery remains
 #10/#23-owned; biological/human/scale gates and stopped #148/#165 retain their scope.
 
-
 ## Read-only feature archive implementation — #189 (2026-11-11 UTC)
 
 The [public source API/format](feature_archive_format.md) and
@@ -952,7 +956,6 @@ public codec/preflight/index implementation and provider/human/wider numerical/
 cost/public-platform gates retain separate acceptance.
 No molecular or scientific calculation is executed by this design review.
 
-
 The [#178 finite retrieval controls](retrieval_candidate_controls.md) receive
 all27query/width combinations identically from source/unchanged owned218, with
 96independent strict-interior mapping checks per context and13offline guards.
@@ -963,14 +966,12 @@ records workload counts without a speed claim. No production index is selected;
 prepared-feature/provider compatibility, wider numerical and cost receiving stay
 open under the mature0.x plan. No molecular operation is added.
 
-
 The [#177 association correction](pair_distance_pruning.md#association-graph-correction--177-2026-11-10-utc)
 advances milestone1 before using that route as the retrieval reference. Its
 original binary/public-ion witness exposes11association failures; the corrected
 source passes141selected cases with eight ordinary mappings preserved. The same141bodies and eight ordinary scientific results also pass from exact
 5515e93 / owned218, with214payloads/159runtime bodies/148loaded origins verified. No physical-radius/final-matcher or dependency
 change and no performance/biological qualification follows.
-
 
 2026-11-10: [#175 pmapper analytical controls](pmapper_analytical_controls.md)
 receive eight fixed point cases and six cache/RNG observations identically from

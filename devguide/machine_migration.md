@@ -1,11 +1,15 @@
 # Machine-migration checklist
 
-**Forgejo continuation — 2026-11-19:** read the
+**Current pause — 2026-11-20:** follow the
+[pause/restart handoff](pause_and_restart_20261120.md) and current checkpoint.
+Development/setup examples and next-implementation pointers below require
+explicit human resumption. GitHub interaction remains prohibited independently.
+
+**Historical Forgejo routing notice — 2026-11-19:** read the
 [current checkpoint](checkpoint.md), [transition record](forgejo_transition_20261119.md)
-and [issue mapping](ISSUE_TRACKING.md). Local/Forgejo work is explicitly resumed;
+and [issue mapping](ISSUE_TRACKING.md). Local/Forgejo work was explicitly resumed on that date;
 GitHub access, including probes, remains prohibited. Dated setup/receiving
 examples below retain their context; they are not new destination receipts.
-
 
 Owner LMMV/dprada, 2026-11-06, [#107](https://github.com/uibcdf/pharmacophoremt/issues/107).
 Read [onboarding](onboarding.md) for setup and [checkpoint](checkpoint.md) for

@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-20",
+  "state": "paused at explicit human request after final documentary closeout",
+  "migration_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/33",
+  "cleanup_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/34",
+  "audit": {
+    "entry_new_head": "2e27e18170472be31ce769209eeb707236fe6837",
+    "entry_old_head": "998467e1aefcbab53f84c2a332c83b2c5faf49cc",
+    "new_root_status_at_entry": "",
+    "migrated_entries": 30820,
+    "payload_entries_sha256_or_link_or_type_verified": 30742,
+    "SDK_git_metadata_entries_handled_by_independent_store_checks": 78,
+    "payload_errors": [],
+    "sdk_checks": [
+      {
+        "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-native-reuse-20261111-2xl8keq4/sdk",
+        "head": "1c248b67d1daea256ed7c7f6172c6addb3f0b08f",
+        "devtools_clean": true,
+        "independent_object_store": true
+      },
+      {
+        "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-feature-reuse-20261107-s4ta47zn/sdk",
+        "head": "1c248b67d1daea256ed7c7f6172c6addb3f0b08f",
+        "devtools_clean": true,
+        "independent_object_store": true
+      },
+      {
+        "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-native-reuse-qualification-20261108-md_ysaii/sdk",
+        "head": "1c248b67d1daea256ed7c7f6172c6addb3f0b08f",
+        "devtools_clean": true,
+        "independent_object_store": true
+      }
+    ],
+    "backup_archives": [
+      {
+        "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-forgejo-transition-20261119-mq61jwfh/capsule.tar.gz",
+        "sha256": "487a2426660e86488267af260057f97ca20e8004e3cfdb187caa829f37bf4c56"
+      },
+      {
+        "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-legacy-cleanup-20261120-mhxf0mnl/capsule.tar.gz",
+        "sha256": "ce50448e3d0952b1079843568ed664433f3f87d20a6cf2fe52593660faa7a226"
+      }
+    ],
+    "legacy_generated_metadata_files_hash_verified": 8,
+    "old_nontracked_noncached_entries_remaining": 30828,
+    "new_unaccounted_old_payloads": [],
+    "old_cache_entries_now_present": 0,
+    "cleanup_directories_still_absent": 136,
+    "cleanup_directories_reappeared": [],
+    "old_allocated_bytes_now": 1827958784,
+    "old_root_clean": true,
+    "canonical_tags_equal_and_private_probe_preserved": true,
+    "scope": "Final pause receiving audit; no new scientific implementation, no repeat of full scientific suites, no additional deletion",
+    "active_python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+    "isolated": true,
+    "external_cwd": "/tmp/phmt-pause-20261120-_18ibytc",
+    "new_editable_origins": {
+      "pharmacophoremt": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/pharmacophoremt/__init__.py",
+      "pharmacophoremt_results": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/pharmacophoremt_results/__init__.py",
+      "molsysviewer_pharmacophoremt": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/molsysviewer_pharmacophoremt/__init__.py"
+    },
+    "remaining_old_payloads_reverified_against_same_manifest": 30742,
+    "remaining_old_payload_errors": [],
+    "old_generated_metadata_still_matches_archival_copy": true
+  },
+  "resource_observations": {
+    "final-audit": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 18.02851254818961,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 536870912,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "observed_max_family_RSS_bytes": 174166016
+    },
+    "remaining-source-check": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 14.027323450893164,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 536870912,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "observed_max_family_RSS_bytes": 51888128
+    }
+  },
+  "backup_scope": "Tracked source/docs/history go to Forgejo; ignored private/build assets and private probe ref have verified local custody, not remote private-data backup.",
+  "limitations": [
+    "Conservative cleanup is complete for the 136 reviewed targets; old 1.83 GB intentionally retained, no claim of globally minimal disk use.",
+    "New-environment 561-case source receiving is historical and unchanged, not rerun by this pause audit.",
+    "Historical controlled-provider resources in /tmp retain their original scope and recovery route.",
+    "No GitHub contact, remote CI, release, new tag, environment change or new scientific implementation.",
+    "Private build/data resources are intentionally outside Git."
+  ],
+  "private_capsule": "/tmp/phmt-pause-20261120-_18ibytc",
+  "private_backup": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-pause-20261120-_18ibytc",
+  "retention_review": "2026-11-29, no automatic deletion while paused",
+  "delivery": "The final documentary commit and independent Forgejo readback are recorded in the cleanup issue closeout and private receipt, not a self-referential commit hash here.",
+  "documentation_checks": [
+    {
+      "arguments": [
+        "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "devtools/devguide_index.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": "Generated report indexes are current.\n"
+    },
+    {
+      "arguments": [
+        "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reporting_protocol.py"
+      ],
+      "exit_code": 0,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 2.637s\n\nOK\n"
+    },
+    {
+      "arguments": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "private_pause_capsule_archive": {
+    "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-pause-20261120-_18ibytc/capsule.tar.gz",
+    "bytes": 13388,
+    "sha256": "8ce79ed3f6804da2df913a83ab249d3c057f8eaf6e540f227f147e930c613eee",
+    "ignored_private_only": true
+  }
+}

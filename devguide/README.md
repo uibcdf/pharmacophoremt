@@ -3,13 +3,13 @@
 [Issue tracking](ISSUE_TRACKING.md) records the internal Forgejo tracker,
 GitHub issue mappings and recovery status.
 
-The [2026-11-15 local pause/restart handoff](pause_and_restart_20261115.md)
-is preserved from the legacy clone. At Liliana's direction on 2026-11-19,
-local development continues through Forgejo under
-[Forgejo #33](https://git.uibcdf.org/MolI/pharmacophoremt/issues/33).
-GitHub interaction remains paused; the old all-origin pause does not prohibit
-this explicitly authorized Forgejo migration. Read the current checkpoint
-before running the historical setup/recovery examples.
+**Paused at Liliana's request — 2026-11-20.** Start with the
+[current checkpoint](checkpoint.md) and [new pause/restart handoff](pause_and_restart_20261120.md).
+Migration/cleanup are recorded under Forgejo #33/#34; the earlier
+[2026-11-15 handoff](pause_and_restart_20261115.md) is historical. Development
+resumes through Forgejo only after explicit human resumption. GitHub interaction
+remains prohibited independently. Private/build assets have verified local
+continuity backups and are intentionally not pushed to Git.
 
 This directory is the team's maintained development context. Start with
 **[onboarding](onboarding.md)** when joining or moving machines, then the
@@ -21,6 +21,7 @@ use Spanish. Repository/suite instructions retain their authority.
 
 | Need | Read |
 | --- | --- |
+| Resume after this pause | [2026-11-20 handoff](pause_and_restart_20261120.md), [checkpoint](checkpoint.md), [pause audit](evidence/pause_checkpoint_20261120.json) |
 | Continue through Forgejo | [Transition record](forgejo_transition_20261119.md), [checkpoint](checkpoint.md), [issue mappings](ISSUE_TRACKING.md) |
 | Review removed legacy artifacts / reconstruct a historical checkout | [Cleanup record](legacy_cleanup_20261120.md), [allowlist/receipt](evidence/legacy_cleanup_20261120.json) |
 | Join the team / build a fresh context | [Onboarding](onboarding.md), [machine migration](machine_migration.md) |

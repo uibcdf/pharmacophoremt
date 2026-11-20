@@ -1,5 +1,12 @@
 # Current development checkpoint
 
+**Paused at Liliana's request — 2026-11-20.** The final
+[pause/restart handoff](pause_and_restart_20261120.md) answers the four custody,
+cleanup and delivery questions. Finish the recorded documentary delivery only;
+resume development/calculation/environment work after explicit human resumption.
+GitHub remains separately prohibited. Current next-API pointers below apply only
+after that resumption. Private/build assets are local and intentionally outside Git.
+
 ## Forgejo receiving — 2026-11-19
 
 Liliana explicitly resumed local development using Forgejo while the LMMV
@@ -66,7 +73,7 @@ their original identities. Migration checks add only their stated scope.
 The original rigid 512 MiB DATA MemoryError/empty XML and later unchanged
 25-case pass with 1 GiB DATA remain distinct.
 
-After the transition, continue the [bounded API inventory](consensus_argument_controls.md)
+After explicit resumption, continue the [bounded API inventory](consensus_argument_controls.md)
 with **`from_aligned_ligand_cliques`**, then **`from_rigid_ligands`**. Open native
 Forgejo issues for new increments, linking unavailable historical GitHub #6
 rather than aliasing its number. Broader #6 remains partial. The mature pre-1.0
