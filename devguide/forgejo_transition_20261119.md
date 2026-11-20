@@ -1,5 +1,10 @@
 # Forgejo development transition — 2026-11-19
 
+> Later change, 2026-11-20: [authorized legacy cleanup](legacy_cleanup_20261120.md)
+> removed the reconstructible historical source checkouts, generated documentation
+> and caches. The receiving observations below describe 2026-11-19; original
+> receipt identities are preserved, with recovery paths in the cleanup record.
+
 Owner: Liliana; [Forgejo #33](https://git.uibcdf.org/MolI/pharmacophoremt/issues/33).
 The explicit migration request resumes local/Forgejo development. GitHub remains
 unavailable and must not be contacted, including read-only probes. Follow

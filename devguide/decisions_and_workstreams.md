@@ -11,6 +11,10 @@ After migration verification, continue `from_aligned_ligand_cliques`, then
 `from_rigid_ligands`, under the still-partial #6 API inventory. The mature-0.x
 plan remains. Dated increment/next statements below preserve historical scope.
 
+The [2026-11-20 legacy cleanup](legacy_cleanup_20261120.md) removes reconstructible
+old checkouts, generated docs and caches after explicit authorization; it preserves
+the old root and scientific resources and changes no capability or API priority.
+
 ## Aligned consensus-hypothesis control received — 2026-11-15
 
 [#238](hypothesis_argument_controls.md) receives 38a3ce2 and its exact private

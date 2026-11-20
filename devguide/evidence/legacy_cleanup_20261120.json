@@ -1,0 +1,441 @@
+{
+  "date": "2026-11-20",
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/34",
+  "authorization": "Liliana explicitly requested removing dispensable files from the legacy clone after reviewing the candidates.",
+  "old_root": "/fast_data/home/liliana/repos@uibcdf/pharmacophoremt",
+  "active_root": "/fast_data/home/liliana/repos@MolI/pharmacophoremt",
+  "old_root_head": "998467e1aefcbab53f84c2a332c83b2c5faf49cc",
+  "new_root_base_head": "2648aa2affa3b4e6beee25bbcfa307b46578324b",
+  "space": {
+    "before_old_tree_allocated_bytes": 13171417088,
+    "after_old_tree_allocated_bytes": 1827958784,
+    "old_tree_allocated_bytes_reduced": 11343458304,
+    "before_filesystem_free_bytes": 12419997696,
+    "after_filesystem_free_bytes": 23349948416,
+    "filesystem_free_delta_not_exclusive": true
+  },
+  "removed_target_count": 136,
+  "removed": {
+    "regenerable_cache": [
+      ".pytest_cache",
+      ".ruff_cache",
+      "build/phmt-feature-capture-20261111-6wh0wkhu/providers-0281/pyunitwizard/__pycache__",
+      "build/phmt-feature-capture-20261111-6wh0wkhu/providers-0281/pyunitwizard/_private/__pycache__",
+      "build/phmt-feature-capture-20261111-6wh0wkhu/providers-0281/pyunitwizard/_private/exceptions/__pycache__",
+      "build/phmt-feature-capture-20261111-6wh0wkhu/providers-0281/pyunitwizard/_private/smonitor/__pycache__",
+      "build/phmt-feature-capture-20261111-6wh0wkhu/providers-0281/pyunitwizard/api/__pycache__",
+      "build/phmt-feature-capture-20261111-6wh0wkhu/providers-0281/pyunitwizard/configure/__pycache__",
+      "build/phmt-feature-capture-20261111-6wh0wkhu/providers-0281/pyunitwizard/constants/__pycache__",
+      "build/phmt-feature-capture-20261111-6wh0wkhu/providers-0281/pyunitwizard/forms/__pycache__",
+      "build/phmt-feature-reuse-20261107-s4ta47zn/sdk/devtools/scripts/__pycache__",
+      "build/phmt-native-reuse-20261111-2xl8keq4/sdk/devtools/scripts/__pycache__",
+      "build/phmt-native-reuse-qualification-20261108-md_ysaii/sdk/devtools/scripts/__pycache__",
+      "devtools/__pycache__",
+      "pharmacophoremt/__pycache__",
+      "pharmacophoremt/_private/__pycache__",
+      "pharmacophoremt/_private/arg_digestion/__pycache__",
+      "pharmacophoremt/_private/arg_digestion/argument/__pycache__",
+      "pharmacophoremt/_private/smonitor/__pycache__",
+      "pharmacophoremt/config/__pycache__",
+      "pharmacophoremt/data/__pycache__",
+      "pharmacophoremt/interaction_site/__pycache__",
+      "pharmacophoremt/interaction_site/feature/__pycache__",
+      "pharmacophoremt/interaction_site/shape/__pycache__",
+      "pharmacophoremt/io/__pycache__",
+      "pharmacophoremt/io/phmt/__pycache__",
+      "pharmacophoremt/modeler/__pycache__",
+      "pharmacophoremt/screening/__pycache__",
+      "pharmacophoremt/validation/__pycache__",
+      "pharmacophoremt/viewer/__pycache__",
+      "pharmacophoremt_features/__pycache__",
+      "pharmacophoremt_results/__pycache__",
+      "phmt_test_support/__pycache__",
+      "tests/__pycache__"
+    ],
+    "generated_documentation": [
+      "build/phmt-050-source-cut-20261111-mfi_275g/html",
+      "build/phmt-050-source-cut-20261111-mfi_275g/html-closeout-050",
+      "build/phmt-050-source-cut-20261111-mfi_275g/html-owned-050",
+      "build/phmt-050-source-cut-20261111-mfi_275g/html2",
+      "build/phmt-050-source-cut-20261111-mfi_275g/html3",
+      "build/phmt-060-acquisition-recovery-20261111-v4ulowks/html-release-owned",
+      "build/phmt-060-acquisition-recovery-20261111-v4ulowks/html-release-source",
+      "build/phmt-060-source-checkpoint-20261111-bf2vx9h_/doctrees-guide-preview-installed",
+      "build/phmt-060-source-checkpoint-20261111-bf2vx9h_/doctrees-guide-preview-source",
+      "build/phmt-060-source-checkpoint-20261111-bf2vx9h_/html-guide-preview-installed",
+      "build/phmt-060-source-checkpoint-20261111-bf2vx9h_/html-guide-preview-source",
+      "build/phmt-060-source-checkpoint-20261111-bf2vx9h_/html-installed",
+      "build/phmt-060-source-checkpoint-20261111-bf2vx9h_/html-source",
+      "build/phmt-asset-api-20261111-31bg3r27/html",
+      "build/phmt-association-pruning-20261110-_9wkzk5h/html",
+      "build/phmt-bedroc-underflow-20261108-4mz4606h/html",
+      "build/phmt-driver-checkpoints-20261110-sx9bui0z/html",
+      "build/phmt-feature-arguments-20261111-qbfaj4t6/html-installed",
+      "build/phmt-feature-arguments-20261111-qbfaj4t6/html-source",
+      "build/phmt-feature-capture-20261111-6wh0wkhu/html-installed",
+      "build/phmt-feature-capture-20261111-6wh0wkhu/html-source",
+      "build/phmt-feature-snapshot-contract-20261110-79z7fgsy/html",
+      "build/phmt-feature-snapshot-prototype-20261110-p4yhdmzs/html",
+      "build/phmt-feature-store-20261110-7zk8h5og/html",
+      "build/phmt-feature-usability-20261111-gj5rxz9x/html-installed",
+      "build/phmt-feature-usability-20261111-gj5rxz9x/html-source",
+      "build/phmt-feature-view-20261111-ur4dnrb9/html",
+      "build/phmt-feature-view-20261111-ur4dnrb9/html2",
+      "build/phmt-feature-writer-20261111-rpedosye/html-owned-writer",
+      "build/phmt-feature-writer-20261111-rpedosye/html-source-writer",
+      "build/phmt-inspection-exercise-20261110-cg763jrs/html",
+      "build/phmt-library-user-guide-20261108-4tkc7bs2/html",
+      "build/phmt-library-user-guide-20261108-4tkc7bs2/html2",
+      "build/phmt-library-user-guide-20261108-4tkc7bs2/html3",
+      "build/phmt-native-archive-20261111-fgpvx2iu/html-installed",
+      "build/phmt-native-archive-20261111-fgpvx2iu/html-source",
+      "build/phmt-native-archive-20261111-fgpvx2iu/html-source_final",
+      "build/phmt-native-payload-20261111-4agxji9k/html-installed",
+      "build/phmt-native-payload-20261111-4agxji9k/html-source",
+      "build/phmt-native-reuse-20261111-2xl8keq4/html-owned-native",
+      "build/phmt-native-reuse-20261111-2xl8keq4/html-source-native",
+      "build/phmt-pharmer-admission-20261109-cm8qw_mg/html",
+      "build/phmt-pharmer-admission-20261109-cm8qw_mg/html1",
+      "build/phmt-pharmer-build-20261109-kxotgv90/html",
+      "build/phmt-pharmer-enabled-20261109-4j2u_ibk/html",
+      "build/phmt-pharmer-enabled-20261109-4j2u_ibk/html1",
+      "build/phmt-pharmer-p1-20261109-xf5l4ot6/html",
+      "build/phmt-pharmer-p1-20261109-xf5l4ot6/html1",
+      "build/phmt-pharmer-p1-20261109-xf5l4ot6/html2",
+      "build/phmt-pharmer-profile-20261109-bxb_e85x/html",
+      "build/phmt-plan-inspection-20261108-cq4w59ry/html",
+      "build/phmt-pmapper-controls-20261110-dlm037_2/html",
+      "build/phmt-pmapper-controls-20261110-dlm037_2/html2",
+      "build/phmt-prepared-library-features-20261111-nqdnmeti/html-installed",
+      "build/phmt-prepared-library-features-20261111-nqdnmeti/html-source",
+      "build/phmt-pruning-slack-20261109-iu5a9mqb/html",
+      "build/phmt-reader-version-20261110-gem8pw_z/html",
+      "build/phmt-retrieval-controls-20261110-kdhwgl2u/html",
+      "build/phmt-retrieval-cost-20261110-wq5niu_p/html",
+      "build/phmt-saved-inspection-20261109-cdty8l93/html",
+      "build/phmt-search-asset-contract-20261110-evswurml/html",
+      "build/phmt-snapshot-retrieval-20261110-yej9veys/html",
+      "build/phmt-source-discovery-20261109-krx0bui0/html",
+      "build/phmt-source-inventory-20261109-3baqkgwi/html",
+      "build/phmt-source-journey-20261109-0dymgu6_/html",
+      "build/phmt-store-workflow-20261110-lbi0j9bo/html",
+      "build/phmt-typed-domain-20261110-auks68w1/html",
+      "build/phmt-work-cli-20261108-1zzg4mwg/html",
+      "build/phmt-work-item-20261108-9lcfzrod/html",
+      "build/phmt-work-selection-20261108-2xqbtd9h/html",
+      "build/phmt-work-source-20261109-3zwa07op/html",
+      "build/phmt-work-source-20261109-3zwa07op/html2"
+    ],
+    "historical_source_checkout": [
+      {
+        "path": "build/phmt-050-source-cut-20261111-mfi_275g/source",
+        "head": "2bff5dcf454bc5230f473237a49939215a60aab2"
+      },
+      {
+        "path": "build/phmt-association-pruning-20261110-_9wkzk5h/source",
+        "head": "5515e93be4444c802472daa98bc2eff24f7ac46c"
+      },
+      {
+        "path": "build/phmt-bedroc-underflow-20261108-4mz4606h/source",
+        "head": "c8c4dfdb25c87b107d645c9cef51f75a20ef61c6"
+      },
+      {
+        "path": "build/phmt-feature-arguments-20261111-qbfaj4t6/source",
+        "head": "7192041d85c7ca9d724028329ec8f18a4bdc9853"
+      },
+      {
+        "path": "build/phmt-feature-capture-20261111-6wh0wkhu/source",
+        "head": "f722b45c130a73b8ded6a73e5120b4bda32787ef"
+      },
+      {
+        "path": "build/phmt-feature-view-20261111-ur4dnrb9/source",
+        "head": "64bd8052a17d3bb18efb44510597d592c715138d"
+      },
+      {
+        "path": "build/phmt-feature-writer-20261111-rpedosye/source",
+        "head": "aad1de56a1ab35881a66c7254caa44fd06ed5209"
+      },
+      {
+        "path": "build/phmt-native-archive-20261111-fgpvx2iu/source",
+        "head": "c900da477090c260bf8d4b408697cd89f7039dfc"
+      },
+      {
+        "path": "build/phmt-native-payload-20261111-4agxji9k/source",
+        "head": "92d97fbb235dcfc8bec0d53ca384fea2579c6d3a"
+      },
+      {
+        "path": "build/phmt-native-reuse-20261111-2xl8keq4/source",
+        "head": "1604a6d7af99c8b8270f74f5ecbc95ba4fee3a08"
+      },
+      {
+        "path": "build/phmt-paired-runs-20261108-dcafnmh0/source",
+        "head": "1392bad3c8efc479b769aa5c6f1e3d9871bdaee7"
+      },
+      {
+        "path": "build/phmt-pharmer-enabled-20261109-4j2u_ibk/source",
+        "head": "0407e20b26cd0d60528a56f90f471a1fa257d0c9"
+      },
+      {
+        "path": "build/phmt-pharmer-profile-20261109-bxb_e85x/source",
+        "head": "b4b062a2137239d4d074d394bd615709beb4c6f5"
+      },
+      {
+        "path": "build/phmt-plan-inspection-20261108-cq4w59ry/source",
+        "head": "2b0b3f146466d652e7b923d334ba0dafcb59bfc5"
+      },
+      {
+        "path": "build/phmt-point-installed-20261107-esobnnmt/source",
+        "head": "858fe5a4d3d4ea61649479802721c80476ae4925"
+      },
+      {
+        "path": "build/phmt-progress-reuse-20261108-a8u6u562/source",
+        "head": "2a0c4469e2aaeb257c8eca7a77e394711abbcd6f"
+      },
+      {
+        "path": "build/phmt-pruning-slack-20261109-iu5a9mqb/source",
+        "head": "65991c33f491ea4d1937f1d5c0effbda6a4472eb"
+      },
+      {
+        "path": "build/phmt-public-prepared-20261107-bsuq6ue6/source",
+        "head": "707e55f0a02e7b8c693718e28afcf510ff64b8ca"
+      },
+      {
+        "path": "build/phmt-public-runs-20261107-w9c85754/source",
+        "head": "ee5d9fae7a412b5276840cbec7289fdd95ddd375"
+      },
+      {
+        "path": "build/phmt-rdkit-installed-20261107-h125254a/source",
+        "head": "1040dbb84a532ebbdece437db41cf1d218ba5573"
+      },
+      {
+        "path": "build/phmt-reader-version-20261110-gem8pw_z/source",
+        "head": "bc084f954eeec188da6d004129f463e194591ba0"
+      },
+      {
+        "path": "build/phmt-run-summary-20261108-gc9t0v58/source",
+        "head": "cc26d45909728c0bf0b92fc690287bef6a538c48"
+      },
+      {
+        "path": "build/phmt-saved-cli-20261107-6k4w_977/source",
+        "head": "2c0d24b91618fed45149e0db84f1dce6f2da2e04"
+      },
+      {
+        "path": "build/phmt-saved-exports-20261107-0emth8zc/source",
+        "head": "4e8f26acc0a41e373afca400e0854966b66de5dd"
+      },
+      {
+        "path": "build/phmt-saved-progress-20261107-7m2ihh2r/source",
+        "head": "1950421b94ae9933a2790aa18a56f619034f6d51"
+      },
+      {
+        "path": "build/phmt-source-inventory-20261109-3baqkgwi/source",
+        "head": "adbecee38bf92b1d14c1477ea7ac6e90cf057597"
+      },
+      {
+        "path": "build/phmt-work-cli-20261108-1zzg4mwg/source",
+        "head": "5d77c9cb46e48ebd915a35ad4d0f205ab6240603"
+      },
+      {
+        "path": "build/phmt-work-item-20261108-9lcfzrod/source",
+        "head": "3e45a58592d2a71c647ee052d304d1a74438d59c"
+      },
+      {
+        "path": "build/phmt-work-selection-20261108-2xqbtd9h/source",
+        "head": "153ea506aa077f2811242cac3e63d04944fd1cc1"
+      },
+      {
+        "path": "build/phmt-work-source-20261109-3zwa07op/source",
+        "head": "bd164dde2c4ff79c30e236ed0b5048aed2dd2b36"
+      }
+    ]
+  },
+  "plan_sha256": "08e10caad1a09078e1359c9d89594a232bdee231ca8b9f1626adb1a8a67347d6",
+  "deletion_seconds": 7.0631091659888625,
+  "source_build_copies_verified_equal": 6289,
+  "source_build_copy_bytes": 499944750,
+  "generated_metadata_preserved": {
+    "files": 270,
+    "archive": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-legacy-cleanup-20261120-mhxf0mnl/source-generated-metadata.tar.gz",
+    "sha256": "1d9479d02546ec7cd1fb0bc27154702034a0cd76808a1d6d5a17f574b43e5ccf"
+  },
+  "secondary_private_tag_preserved": [
+    {
+      "source_checkout": "build/phmt-050-source-cut-20261111-mfi_275g/source",
+      "original_ref": "refs/tags/0.5.0",
+      "object": "c4f73ee1a92b086d51a2f453abd8922d5598d647",
+      "target": "2bff5dcf454bc5230f473237a49939215a60aab2",
+      "private_raw_body": "build/phmt-legacy-cleanup-20261120-mhxf0mnl/c4f73ee1a92b086d51a2f453abd8922d5598d647.tag",
+      "raw_sha256": "a6a6c94477f026092b0d8c5886580983ba9434450174f243bbd4bc2b9c73aab9",
+      "restorable_without_network": true,
+      "retained_local_ref": "refs/retained/phmt-legacy-cleanup-20261120/private-version-probe-0.5.0"
+    }
+  ],
+  "canonical_050_tag_unchanged": "46cfa9abf3aaecf930ff5bd57ea4d2c51d69eddb",
+  "dependency_snapshot": {
+    "time": 1795194641.0958648,
+    "operator_uid": 2000,
+    "same_operator_processes_inspected": 45,
+    "unreadable_processes": 0,
+    "active_candidate_paths": [],
+    "retained_git_dependencies": [],
+    "scope": "Host same-operator cwd/fd/mapping snapshot plus retained old/new repository Git links; no process changes, no reservation"
+  },
+  "postcheck": {
+    "old_root_head": "998467e1aefcbab53f84c2a332c83b2c5faf49cc",
+    "old_root_clean": true,
+    "old_root_connectivity_fsck_exit": 0,
+    "old_root_connectivity_fsck_output": "",
+    "tags_unchanged": true,
+    "historical_source_commits_and_ref_objects_preserved": true,
+    "original_migrated_asset_entries_still_present": 30820,
+    "python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+    "external_cwd": "/tmp/phmt-legacy-cleanup-20261120-mhxf0mnl",
+    "isolated_interpreter": true,
+    "new_root_imports": {
+      "pharmacophoremt": {
+        "origin": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/pharmacophoremt/__init__.py",
+        "version": "0.6.0+43.gdbabe6d"
+      },
+      "pharmacophoremt_results": {
+        "origin": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/pharmacophoremt_results/__init__.py",
+        "version": null
+      },
+      "molsysviewer_pharmacophoremt": {
+        "origin": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/molsysviewer_pharmacophoremt/__init__.py",
+        "version": null
+      }
+    },
+    "scientific_suite_not_rerun": true
+  },
+  "attempts": {
+    "initial_readonly_missing_ref": {
+      "stage": "read-only prequalification",
+      "deleted_files": 0,
+      "condition": "Secondary ref object c4f73ee1a92b086d51a2f453abd8922d5598d647 absent from new repo; assessment expanded to preserve secondary refs before cleanup"
+    },
+    "initial_plan_exit_one": "Generated build copies and metadata were qualified, then a cache-directory ignore assertion rejected Ruff cache whose own .gitignore ignores its contents. No deletion occurred. A separate finish-plan validated the cache whitelist, root tracked-file exclusion and all targets before deletion."
+  },
+  "resource_controls": {
+    "prepare-plan": {
+      "exit_code": 1,
+      "interruption": null,
+      "seconds": 16.033591114915907,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 536870912,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "physical_reserve_bytes": 12995688038,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "max_observed_own_family_rss_bytes": 45826048
+    },
+    "finish-plan": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 10.017301659099758,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 536870912,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "physical_reserve_bytes": 12995688038,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "max_observed_own_family_rss_bytes": 58310656
+    },
+    "delete-reviewed-targets": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 13.018860635114834,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 536870912,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "physical_reserve_bytes": 12995688038,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "max_observed_own_family_rss_bytes": 46522368
+    },
+    "postcheck": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 7.011101451003924,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 536870912,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "physical_reserve_bytes": 12995688038,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "max_observed_own_family_rss_bytes": 181780480
+    }
+  },
+  "private_capsule": "/tmp/phmt-legacy-cleanup-20261120-mhxf0mnl",
+  "private_backup": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-legacy-cleanup-20261120-mhxf0mnl",
+  "retention_review": "2026-11-29",
+  "limitations": [
+    "Root checkout/.git, SDKs, private wheels, providers, raw scientific sources and original receipts retained.",
+    "Old Conda prefix still registers the old root and was not modified.",
+    "Historical source directory paths and generated HTML are intentionally absent; reconstruct at recorded commits when needed.",
+    "Private version-probe tag retained locally and as raw payload; never published as canonical 0.5.0.",
+    "No GitHub interaction, remote CI, tag/release/publication or scientific implementation.",
+    "New-environment cold imports and root Git connectivity are this cleanup scope; original 561-case scientific receipt is not rerun or extended.",
+    "Process/dependency checks were observations, not reservations or guarantees about later concurrent work."
+  ],
+  "documentation_checks": [
+    {
+      "command": [
+        "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "devtools/devguide_index.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": "Generated report indexes are current.\n"
+    },
+    {
+      "command": [
+        "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reporting_protocol.py"
+      ],
+      "exit_code": 0,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 2.718s\n\nOK\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "private_capsule_archive": {
+    "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-legacy-cleanup-20261120-mhxf0mnl/capsule.tar.gz",
+    "bytes": 503266,
+    "sha256": "ce50448e3d0952b1079843568ed664433f3f87d20a6cf2fe52593660faa7a226",
+    "ignored_private_only": true
+  }
+}

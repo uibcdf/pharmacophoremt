@@ -20,6 +20,17 @@ errors/skips. The [new receipt](evidence/forgejo_transition_20261119.json) and
 transition record keep scope, original failed collection attempt and limitations.
 Forgejo #33 records the exact committed delivery and push/readback outcome.
 
+## Legacy cleanup — 2026-11-20
+
+[Authorized cleanup](legacy_cleanup_20261120.md) removed 136 reconstructible/cache
+subtrees from the old clone, reducing its allocated size from 13.17 to 1.83 GB.
+Its root checkout/.git, all 30,820 migrated asset entries and original scientific
+receipts remain; old root connectivity and active-environment cold imports pass.
+A private version-probe tag and 270 generated metadata files were preserved first.
+[Forgejo #34](https://git.uibcdf.org/MolI/pharmacophoremt/issues/34) owns the exact
+allowlist/recovery receipt. The scientific next action and qualification limits
+below remain unchanged.
+
 ## Development context and retained evidence
 
 The new checkout is `/fast_data/home/liliana/repos@MolI/pharmacophoremt`.
