@@ -1,16 +1,15 @@
 # Strategic roadmap
 
-## Explicit pause and restart checkpoint — 2026-11-15
+## Forgejo continuation — 2026-11-19
 
-Development is paused at Liliana's request. The [local handoff](pause_and_restart_20261115.md)
-and [checkpoint](checkpoint.md) control current action: no origin/GitHub access,
-including probes, and no next implementation until the maintainer confirms
-restored access and asks to resume. Existing recovery/this pause remain local
-unpublished documentary commits after delivered f1f283e; no current remote state
-is inferred. Read [prepared recovery](evidence/hypothesis_argument_controls_delivery_recovery_20261115.json)
-before any later delivery. The dated increment sections below preserve their
-original results/next pointers; the live order after resumption is bookkeeping,
-from_aligned_ligand_cliques, then from_rigid_ligands. The mature-0.x plan remains.
+Liliana has resumed local work through Forgejo. The [current checkpoint](checkpoint.md)
+and [transition record](forgejo_transition_20261119.md) control current action;
+GitHub interaction remains prohibited. Legacy unpublished recovery/pause commits
+are preserved together with Forgejo changes. New internal work uses full Forgejo
+issue URLs; historical GitHub references retain their original identities.
+After migration verification, continue `from_aligned_ligand_cliques`, then
+`from_rigid_ligands`, under the still-partial #6 API inventory. The mature-0.x
+plan remains. Dated increment/next statements below preserve historical scope.
 
 ## Aligned consensus-hypothesis control received — 2026-11-15
 

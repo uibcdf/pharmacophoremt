@@ -1,10 +1,11 @@
 # Machine-migration checklist
 
-**Pause override — 2026-11-15:** the
-[local pause/restart handoff](pause_and_restart_20261115.md) controls current work.
-Do not fetch, authenticate, rebuild/migrate environments or probe GitHub while
-the maintainer-requested pause applies. This older checklist is conditional on
-later explicit resumption and an actual migration task.
+**Forgejo continuation — 2026-11-19:** read the
+[current checkpoint](checkpoint.md), [transition record](forgejo_transition_20261119.md)
+and [issue mapping](ISSUE_TRACKING.md). Local/Forgejo work is explicitly resumed;
+GitHub access, including probes, remains prohibited. Dated setup/receiving
+examples below retain their context; they are not new destination receipts.
+
 
 Owner LMMV/dprada, 2026-11-06, [#107](https://github.com/uibcdf/pharmacophoremt/issues/107).
 Read [onboarding](onboarding.md) for setup and [checkpoint](checkpoint.md) for
@@ -117,15 +118,14 @@ and newly built native extensions. Run the standard-library report/archive
 checks first, then relevant scoped scientific controls. Keep every failure and
 skip reason. Do not silently change providers or test expectations to get green.
 
-For old/current hosted CI use the owning #9 record and exact run/attempt IDs.
-Pending observation is not terminal failure; never restart merely because a
-poll timed out. Follow [GH Run Receptor](../GH_RUN_RECEPTOR_GUIDE.md), with native
-GitHub inspection where metadata-only queries suffice or the tool is absent.
-Supported full source, installed same-file and public delivery remain separate.
+GitHub hosted-CI inspection and authentication are deferred while suspension
+continues. Retain owning historical #9 records and exact run/attempt IDs without
+contacting the service. If that work is explicitly resumed later, follow the
+registered GH Run Receptor guide and applicable exact-candidate gates. Supported
+full source, installed same-file and public delivery remain separate.
 
-Authenticate GitHub/Conda services normally on the new host. Do not put tokens,
+Use assigned Forgejo access for current internal delivery. Never put tokens,
 credentials, private papers or environment secret files in this repository or
-copy somebody else's credentials. Releases/tags/uploads require their existing
-exact-candidate gates; actual publication alone triggers the authorized suite
-version notice. Resume the scientific lane explicitly from the checkpoint;
-migration itself requests no activity table, preparation, model or score.
+copy somebody else's credentials. No new tag/upload/publication follows from
+migration. Resume the scientific lane from the current checkpoint; migration
+itself requests no activity table, preparation, model or score.

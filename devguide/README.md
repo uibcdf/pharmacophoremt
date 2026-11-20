@@ -5,7 +5,7 @@ GitHub issue mappings and recovery status.
 
 The [2026-11-15 local pause/restart handoff](pause_and_restart_20261115.md)
 is preserved from the legacy clone. At Liliana's direction on 2026-11-19,
-local development is being migrated to Forgejo under
+local development continues through Forgejo under
 [Forgejo #33](https://git.uibcdf.org/MolI/pharmacophoremt/issues/33).
 GitHub interaction remains paused; the old all-origin pause does not prohibit
 this explicitly authorized Forgejo migration. Read the current checkpoint
@@ -21,7 +21,7 @@ use Spanish. Repository/suite instructions retain their authority.
 
 | Need | Read |
 | --- | --- |
-| Resume after the GitHub pause | [Pause/restart handoff](pause_and_restart_20261115.md), [checkpoint](checkpoint.md), [local snapshot](evidence/github_pause_checkpoint_20261115.json) |
+| Continue through Forgejo | [Transition record](forgejo_transition_20261119.md), [checkpoint](checkpoint.md), [issue mappings](ISSUE_TRACKING.md) |
 | Join the team / build a fresh context | [Onboarding](onboarding.md), [machine migration](machine_migration.md) |
 | Understand current work and next action | [Checkpoint](checkpoint.md), [decisions/workstreams](decisions_and_workstreams.md), [roadmap](roadmap.md) |
 | Know what actually works | [Capability inventory](capability_inventory.md), [core architecture](core_architecture.md), [vision/scope](vision_and_scope.md) |

@@ -1,17 +1,14 @@
 # Current capability inventory
 
-## Current pause and post-0.6.0 controls — 2026-11-15
+## Current Forgejo continuation and post-0.6.0 controls — 2026-11-19
 
-Work is [explicitly paused](pause_and_restart_20261115.md); no origin/GitHub
-access or implementation follows until human resumption. Last delivered main
-receiving is f1f283e, with local unpublished documentary recovery/pause commits.
-Current API-control status is the [bounded modeling inventory](consensus_argument_controls.md),
-including [#234/#235](aligned_model_argument_controls.md), [#236/#237](clique_argument_controls.md)
-and [#238](hypothesis_argument_controls.md). The latest receipt receives 561
-selected cases/context, not full supported/public/biological qualification.
-Next after recovery: from_aligned_ligand_cliques, then from_rigid_ligands; broader
-#6 remains partial. Dated candidate/next observations below retain their earlier
-scope; they do not override the checkpoint or reactivate earlier work.
+Local work resumes via Forgejo under the [checkpoint](checkpoint.md) and
+[transition record](forgejo_transition_20261119.md); GitHub remains unavailable
+and must not be probed. Migration changes development continuity and report URLs,
+not scientific capability. Latest completed science is still [#238](hypothesis_argument_controls.md),
+with the original 561 selected cases/context. The [bounded modeling inventory](consensus_argument_controls.md)
+remains partial: next `from_aligned_ligand_cliques`, then `from_rigid_ligands`.
+Current environment and full qualification limitations remain explicit.
 
 ## 0.6.0 source tag delivered — 2026-11-14 local date
 

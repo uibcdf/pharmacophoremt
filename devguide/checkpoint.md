@@ -1,102 +1,89 @@
 # Current development checkpoint
 
-**Paused at Liliana's explicit request — 2026-11-15.** This clone is the local
-restart checkpoint. Do not contact origin/GitHub, including read-only probes,
-or continue implementation until the human maintainer confirms restored access
-and asks to resume. No push is part of this checkpoint preparation.
+## Forgejo receiving — 2026-11-19
 
-Start with the [pause/restart handoff](pause_and_restart_20261115.md), then the
-[local identity/resource snapshot](evidence/github_pause_checkpoint_20261115.json)
-and [prepared delivery recovery](evidence/hypothesis_argument_controls_delivery_recovery_20261115.json).
-Owners LMMV/dprada; the [roadmap](roadmap.md), [workstreams](decisions_and_workstreams.md)
-and [capability inventory](capability_inventory.md) retain their owning scope.
+Liliana explicitly resumed local development using Forgejo while the LMMV
+GitHub suspension continues. Use the [transition record](forgejo_transition_20261119.md)
+and [issue mapping](ISSUE_TRACKING.md). **Do not interact with GitHub**, including
+read-only probes, CI queries or recovery posts. Forgejo origin is authorized;
+the earlier all-origin pause is historical. No new release is selected.
 
-## Exact state at the pause
+[Forgejo #33](https://git.uibcdf.org/MolI/pharmacophoremt/issues/33) owns this
+transition. The legacy clone's two unpublished commits ea46c95 and 998467e are
+preserved by merge b6fa652959fd84f621b5b875fec03045f89584d8, together with the
+Forgejo-only guide and issue-mapping commits 79fc853 and dbabe6d. The six
+existing tags retain identical objects. The synchronized guide is preserved.
+Local receiving is verified: all 30,820 selected development entries match their
+source; three SDKs are independent of legacy Git objects. The new environment
+passes 561 distinct selected source cases (131/216/189/25), with zero failures/
+errors/skips. The [new receipt](evidence/forgejo_transition_20261119.json) and
+transition record keep scope, original failed collection attempt and limitations.
+Forgejo #33 records the exact committed delivery and push/readback outcome.
 
-| Identity | Recorded state |
-| --- | --- |
-| Last delivered receiving head / cached origin/main | f1f283e5a947d5db51b3e2f0a566567ede20512c; verified before access failed, not refreshed now. |
-| Scientific/private-wheel producer | 38a3ce23331e2436987f94d87832f93fe8402fd6. |
-| Unpublished recovery commit at entry | ea46c9537db7bd4194e6791dafa89aef013ed54c, [skip ci]. |
-| Pause preparation | This local documentary commit follows ea46c95; remains unpublished. Use local git log to identify it. |
+## Development context and retained evidence
 
-The clone was clean at entry, one commit ahead of its cached origin reference.
-This pause adds a local documentary commit. Source/runtime, scientific guards,
-provider metadata and original receiving artifacts remain unchanged against
-f1f283e. Do not reset/rebase away unpublished work or treat cached refs as a
-live remote audit. The previous [delivered checkpoint](https://github.com/uibcdf/pharmacophoremt/blob/f1f283e5a947d5db51b3e2f0a566567ede20512c/devguide/checkpoint.md)
-and local ea46c95 checkpoint preserve the earlier text/history.
+The new checkout is `/fast_data/home/liliana/repos@MolI/pharmacophoremt`.
+Liliana selected the existing Conda environment `MolI_dev@3.14`. Use
+`/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python` explicitly.
+The shell's default Python may still register the legacy checkout and must not serve as new-root evidence.
+Current editable metadata is older than this documentary merge; it is not the
+historical private wheel or an exact-head installed artifact.
 
-## Latest completed implementation — #238 toward 0.7.0
+The historical controlled receiving context and ignored development assets have
+a separate relocation route in the transition record. Preserve original provider
+pins/native origins and original receipts. Do not change providers to make a
+migration check pass or mutate the legacy shared prefix. The new receipt qualifies
+only the 561 selected source cases in this current provider context; full shared-
+environment closure and wider scientific compatibility remain separate gates.
 
-The [hypothesis contract](hypothesis_argument_controls.md) receives explicit
-keyword-only skip_digestion=False and closed definition-owned ArgDigest admission
-for get_aligned_consensus_hypotheses. Nine reused native validators and the shared
-count/attainable-support check precede discovery. The entire scientific remainder,
-other helpers/functions (including #237's predicate and _packages), value contracts
-and signal/attribution retain AST/byte identity. Public children keep independent
-default admission. Joint support, maximal alternatives and finite counts remain.
+## Scientific position and next action
 
-[Original receiving](evidence/hypothesis_argument_controls_20261115.json) passes
-identical disjoint **131/216/189/25-case source/private-installed groups**:
-**561 distinct primary cases/context, including 131 new controls**, zero failures/
-errors/skips. Private wheel **0.6.0+40.g38a3ce2** verifies 246 payloads/191 source-
-equal Python bodies and 173 target-only modules per scientific group. Actual SDK
-staging/retirement, strict owned HTML docs, 27 primary distribution controls and
-appropriate governance/Ruff checks pass. These are the earlier scoped results;
-no science is rerun for the pause.
+Latest completed implementation remains [GitHub #238's hypothesis controls](hypothesis_argument_controls.md),
+producer 38a3ce23331e2436987f94d87832f93fe8402fd6, previously received at f1f283e.
+It adds explicit keyword-only `skip_digestion=False` and definition-owned
+ArgDigest admission to `get_aligned_consensus_hypotheses`. Nine native validators
+and the shared count/support check precede discovery; scientific logic remains.
 
-Keep original baseline/guard versions, the reviewed outer-only literal probe
-and the rigid DATA 512 MiB MemoryError/zero-byte XML stub with no received count.
-The unchanged 25-case group passed DATA 1 GiB under the same remaining limits.
-Earlier #237 numerical, #233 source/metadata, #230 support, #229 incidents,
-#224 pilot and older staging uncertainty retain their original ownership.
+[Original evidence](evidence/hypothesis_argument_controls_20261115.json)
+receives **131/216/189/25 distinct cases per source/private-installed context**
+(561/context), including 131 new controls. Original private wheel
+`0.6.0+40.g38a3ce2`, SHA-256
+`bda64876243e64be415bdaa55fc8a4175cacf6568240906d04986ea505ddede5`,
+is retained without rebuilding. Its 246 payloads/191 equal Python bodies,
+173 target-only modules/group, 27 distribution controls and strict docs retain
+their original identities. Migration checks add only their stated scope.
+The original rigid 512 MiB DATA MemoryError/empty XML and later unchanged
+25-case pass with 1 GiB DATA remain distinct.
 
-## Delivery and qualification still pending
+After the transition, continue the [bounded API inventory](consensus_argument_controls.md)
+with **`from_aligned_ligand_cliques`**, then **`from_rigid_ligands`**. Open native
+Forgejo issues for new increments, linking unavailable historical GitHub #6
+rather than aliasing its number. Broader #6 remains partial. The mature pre-1.0
+staircase and [roadmap](roadmap.md) remain the accepted direction. No new
+scientific implementation is part of this migration.
 
-#238-close response/comment6906825087 and #6-open/update response/comment6906836299
-succeeded before access failed; independent final readback remains unreceived.
-The #9 comment attempt returned no ID, so its presence is unknown; #23's final
-comment was not attempted. The recovery record contains reviewed drafts and
-reconciliation steps; do not post until explicit resumption. The separate
-[#239 creation snapshot](evidence/hypothesis_preflight_proposal_239_snapshot_20261115.json)
-preserves a source-inspection-only minimum-site preflight proposal.
+## Gates and recovery that remain open
 
-Broader #6 adoption and full later-head source/policy/publication, supported
-installed/public dependency/platform and biological/human/scale gates remain
-partial under #9/#10/#23 and their scientific owners. Local checks do not clear
-this debt. Scheduled recovery remains historical configuration; no workflow
-state is queried or execution requested during the pause.
+[Historical pause checkpoint](checkpoint_history_20261115.md) and
+[pause handoff](pause_and_restart_20261115.md) preserve exact earlier observations.
+[Prepared GitHub recovery](evidence/hypothesis_argument_controls_delivery_recovery_20261115.json)
+is deferred until explicit GitHub resumption: #238/#6 responses succeeded but
+independent readback is unreceived; #9 presence is unknown and #23 was not posted.
+[#239's creation snapshot](evidence/hypothesis_preflight_proposal_239_snapshot_20261115.json)
+remains separate. Forgejo continuation does not resolve those unavailable records.
 
-## Immutable source-only baseline
+[Source-only 0.6.0](release_0_6_0_source_cut.md) retains tag object
+529fb2d01383513d7a21b105b76f51b288acf9fa at
+327dcbb1a35bb22bb8e8071c16514c7d1301ce47. Original full source run43607484734
+attempt1 receives eight Linux x86_64/macOS arm64 × Python3.11–3.14 cells,
+3,703 cases/cell, zero skips, 48 warnings and 128 XML paths. Policy43615674988,
+publication43615679874 and tag-policy43619324161 remain separate. These results
+do not qualify later heads, current editable providers or a public package.
 
-[0.6.0 delivery](evidence/release_060_tag_delivery_20261114.json) retains annotated
-object 529fb2d01383513d7a21b105b76f51b288acf9fa at
-327dcbb1a35bb22bb8e8071c16514c7d1301ce47. [Complete source review](evidence/source_060_final_review_qualification_20261114.json)
-receives 43607484734 attempt 1: eight Linux x86_64/macOS arm64 × Python3.11–3.14 cells,
-3,703 cases/cell, zero skips, 48 warnings, 128 qualified XML paths. Separate
-policy 43615674988/publication 43615679874/tag-policy 43619324161 retain identities.
-Later heads do not inherit that qualification. No new release/tag/package or
-hosted-doc publication is selected. Public package was last recorded as 0.4.0;
-no fresh service observation follows. Source 0.5.0 and all earlier evidence stay.
-
-## Restart and retained resources
-
-The first action is to read the handoff and inspect local state. After the
-maintainer explicitly resumes, reconcile real remote state and #238/#6/#9/#23/
-#239, preserve/deliver the unpublished documentary commits and record their own
-exact-head CI debt. Then continue with **from_aligned_ligand_cliques**, followed
-by **from_rigid_ligands**, using the [bounded ten-function inventory](consensus_argument_controls.md).
-No new implementation has begun. #239/#227 optimizations remain separate proposals.
-
-Latest capsule/private target and exact wheel are present at this checkpoint;
-an additional hash-verified wheel copy is retained under ignored build/ for
-continuity if /tmp is cleaned. It is neither rebuilt nor added to Git.
-Paths, file identities, environment limits and offline reconstruction are in the
-handoff/snapshot. The legacy controlled workspace is not complete public closure.
-Retain these resources for 2026-11-29 review; older 2026-11-28/29 ownership and
-uncertain staging remain. Review dates do not trigger deletion or execution.
-Preserve publisher/shared-prefix/native/data pauses and stopped #148/#165 work.
-Future heavy work requires fresh scheduler/capacity checks and conservative
-serial execution; original CPU19 is not reserved and historical limits are not
-portable allocations. The mature pre-1.0 staircase remains the destination.
+Full later-head source/installed/public/provider/platform, biological/human/scale
+and publishing gates remain open under their historical #9/#10/#23 owners and
+new Forgejo continuation issues as needed. Routine transition commits use
+`[skip ci]`; no remote CI is requested. Preserve publisher/shared-prefix/native/
+data pauses and stopped #148/#165 work. Heavy tasks require fresh capacity
+checks and conservative serial limits; observations do not reserve resources.
+Retained migration resources have a 2026-11-29 review, without automatic deletion.

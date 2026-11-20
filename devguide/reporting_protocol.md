@@ -4,10 +4,20 @@ PharmacophoreMT implements the issue-backed lifecycle in
 `uibcdf/molsyssuite`'s `devguide/reporting_protocol.md`. The suite protocol
 defines identity, statuses, closure evidence and bounded exceptions.
 
-Open `uibcdf/pharmacophoremt#<number>` before adding a queued report. Copy
+Open an issue in the [internal Forgejo tracker](https://git.uibcdf.org/MolI/pharmacophoremt/issues)
+before adding a queued report. Use its full canonical identity,
+`https://git.uibcdf.org/MolI/pharmacophoremt/issues/<positive integer>`. Copy
 `devguide/templates/report.md`, remove `severity` for a proposal, and put
 the analysis and evidence in the report. The issue holds state and settled
-facts. Suite-wide policy belongs in `uibcdf/molsyssuite`.
+facts. Suite-wide policy belongs in MolSysSuite.
+
+Historical `uibcdf/pharmacophoremt#N` metadata and GitHub links remain valid
+with their original meaning; never reinterpret a number against another host.
+`blocked_by` and `supersedes` accept historical `owner/repository#N` or full
+canonical `https://git.uibcdf.org/<owner>/<repository>/issues/N` identities.
+See [issue mappings](ISSUE_TRACKING.md) and the canonical MolI-git guide for
+routing. GitHub interaction remains paused. The local validator/index implements
+this routing without modifying the synchronized common guide.
 
 - `devguide/pending_bugs/` contains open defects;
 - `devguide/pending_proposals/` contains open proposals;

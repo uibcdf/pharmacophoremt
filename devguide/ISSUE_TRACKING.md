@@ -2,9 +2,20 @@
 
 Use the [private Forgejo tracker](https://git.uibcdf.org/MolI/pharmacophoremt/issues) for internal work.
 GitHub continues to receive [public reports](https://github.com/uibcdf/pharmacophoremt/issues) and holds
-historical references. Cite internal work as `MolI/pharmacophoremt#number` or use the
-full Forgejo URL. Retain `uibcdf/pharmacophoremt#number` in existing source records.
+historical references. Use the full Forgejo URL for new issue-backed report metadata and cross-repository
+references; `MolI/pharmacophoremt#number` is only informal same-tracker shorthand. Retain `uibcdf/pharmacophoremt#number` in existing source records.
 Numbers cited in the imported source text retain their GitHub meaning.
+
+## Native Forgejo continuation
+
+[Forgejo #33](https://git.uibcdf.org/MolI/pharmacophoremt/issues/33) owns receiving
+the unpublished legacy-clone history and required local development assets.
+See the [transition record](forgejo_transition_20261119.md) and current checkpoint.
+This new #33 is unrelated to historical GitHub #33 (imported as Forgejo #24).
+Unavailable #6/#9/#23 and later suspended-account threads retain their original
+identity; use new linked Forgejo issues for subsequent independently closable
+work rather than waiting for GitHub recovery or inventing imported records.
+GitHub recovery itself remains deferred; no GitHub access is authorized.
 
 ## GitHub to Forgejo
 

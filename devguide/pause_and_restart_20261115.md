@@ -1,5 +1,11 @@
 # Paused development and local restart handoff
 
+> Historical handoff. On 2026-11-19 Liliana explicitly resumed local work through
+> Forgejo while GitHub remains blocked. The [current checkpoint](checkpoint.md)
+> and [transition record](forgejo_transition_20261119.md) supersede the all-origin
+> stop for authorized local/Forgejo work. The dated observations below are kept.
+
+
 Recorded 2026-11-15; owners LMMV/dprada. Liliana explicitly requested a pause
 until the GitHub account problem is resolved, preparation of this local clone
 as the restart checkpoint, and no interaction with origin. This instruction

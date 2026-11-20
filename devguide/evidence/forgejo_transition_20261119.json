@@ -1,0 +1,386 @@
+{
+  "observed_date": "2026-11-19",
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/33",
+  "scope": "Forgejo history/assets continuity and bounded new-workspace source receiving; no new scientific implementation or public delivery",
+  "history": {
+    "legacy_head": "998467e1aefcbab53f84c2a332c83b2c5faf49cc",
+    "forgejo_entry_head": "dbabe6d60d8052f2fcd5df8eb66cba94920831a5",
+    "merge": "b6fa652959fd84f621b5b875fec03045f89584d8",
+    "both_entry_heads_preserved": true,
+    "tags_equal": [
+      "f0810257a8ed05897643d6303e264adb2697b727 refs/tags/0.1.0",
+      "b77c1093bccaaf6ae27406667709e67ca573a274 refs/tags/0.2.0",
+      "efb18c28b23e8c017a9c420fa7cf91dc54997ace refs/tags/0.3.0",
+      "c5c4c72634818f9ce586cd665a8adc79ed33a540 refs/tags/0.4.0",
+      "46cfa9abf3aaecf930ff5bd57ea4d2c51d69eddb refs/tags/0.5.0",
+      "529fb2d01383513d7a21b105b76f51b288acf9fa refs/tags/0.6.0"
+    ],
+    "legacy_checkout_clean_and_unchanged": true,
+    "common_guide_and_frozen_policy_preserved": true,
+    "scientific_namespaces_unchanged": true,
+    "historical_checkpoint_byte_equal": true
+  },
+  "assets": {
+    "selected_entries": 30820,
+    "verified_entries": 30820,
+    "selected_bytes": 1087345002,
+    "regular_files_sha256_verified": 30667,
+    "symlinks_preserved": 151,
+    "special_fixture_fifos_preserved": 2,
+    "content_manifest_sha256": "818ffba73a8095fcf75cf05f9ceb015cab1e5cb3a0c20a96ed7f39c00f3c6937",
+    "copy_seconds": 670.5890923100524,
+    "verification_seconds": 248.65827796794474,
+    "verification_errors": [],
+    "preexisting_dangling_symlinks": 10,
+    "new_dangling_symlinks": 0,
+    "old_paths_preserved_inside_original_receipts": true,
+    "legacy_generated_metadata_archived_files": 8,
+    "legacy_generated_metadata_bytes": 15780,
+    "private_wheel_sha256": "bda64876243e64be415bdaa55fc8a4175cacf6568240906d04986ea505ddede5",
+    "private_wheel_bytes": 4590780
+  },
+  "copied_sdks": [
+    {
+      "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-native-reuse-20261111-2xl8keq4/sdk",
+      "head": "1c248b67d1daea256ed7c7f6172c6addb3f0b08f",
+      "original_alternates": "/fast_data/home/liliana/repos@uibcdf/molsyssuite/.git/objects",
+      "alternates_removed": true,
+      "connectivity_fsck_exit": 0,
+      "devtools_clean": true,
+      "seconds": 0.22615308687090874,
+      "object_counts": "count: 0\nsize: 0\nin-pack: 6659\npacks: 1\nsize-pack: 4647\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0\n",
+      "fsck_output": "",
+      "repack_output": ""
+    },
+    {
+      "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-feature-reuse-20261107-s4ta47zn/sdk",
+      "head": "1c248b67d1daea256ed7c7f6172c6addb3f0b08f",
+      "original_alternates": "/fast_data/home/liliana/repos@uibcdf/pharmacophoremt/../molsyssuite/.git/objects",
+      "alternates_removed": true,
+      "connectivity_fsck_exit": 0,
+      "devtools_clean": true,
+      "seconds": 0.1470757331699133,
+      "object_counts": "count: 0\nsize: 0\nin-pack: 6659\npacks: 1\nsize-pack: 4647\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0\n",
+      "fsck_output": "",
+      "repack_output": ""
+    },
+    {
+      "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-native-reuse-qualification-20261108-md_ysaii/sdk",
+      "head": "1c248b67d1daea256ed7c7f6172c6addb3f0b08f",
+      "original_alternates": "/fast_data/home/liliana/repos@uibcdf/molsyssuite/.git/objects",
+      "alternates_removed": true,
+      "connectivity_fsck_exit": 0,
+      "devtools_clean": true,
+      "seconds": 0.1593439457938075,
+      "object_counts": "count: 0\nsize: 0\nin-pack: 6659\npacks: 1\nsize-pack: 4647\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0\n",
+      "fsck_output": "",
+      "repack_output": ""
+    }
+  ],
+  "environment": {
+    "python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+    "cwd": "/tmp/phmt-forgejo-transition-20261119-mq61jwfh",
+    "isolation": true,
+    "modules": {
+      "pharmacophoremt": {
+        "origin": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/pharmacophoremt/__init__.py",
+        "version": "0.6.0+43.gdbabe6d"
+      },
+      "pharmacophoremt_results": {
+        "origin": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/pharmacophoremt_results/__init__.py",
+        "version": null
+      },
+      "molsysviewer_pharmacophoremt": {
+        "origin": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/molsysviewer_pharmacophoremt/__init__.py",
+        "version": null
+      },
+      "molsysmt": {
+        "origin": "/fast_data/home/liliana/repos@MolI/molsysmt/molsysmt/__init__.py",
+        "version": "0.23.0+1045.gbe9aadc06"
+      },
+      "argdigest": {
+        "origin": "/fast_data/home/liliana/repos@MolI/argdigest/argdigest/__init__.py",
+        "version": "0.17.1+10.g39e10ff"
+      },
+      "smonitor": {
+        "origin": "/fast_data/home/liliana/repos@MolI/smonitor/smonitor/__init__.py",
+        "version": "0.23.0+7.g0319f65"
+      },
+      "depdigest": {
+        "origin": "/fast_data/home/liliana/repos@MolI/depdigest/depdigest/__init__.py",
+        "version": "0.15.2+7.g60179c1"
+      },
+      "pyunitwizard": {
+        "origin": "/fast_data/home/liliana/repos@MolI/pyunitwizard/pyunitwizard/__init__.py",
+        "version": "0.29.5+5.g4b68ca4"
+      },
+      "ackredit": {
+        "origin": "/fast_data/home/liliana/repos@MolI/ackredit/ackredit/__init__.py",
+        "version": "0.12.2+6.g7b4814d"
+      },
+      "pytest_receptor": {
+        "origin": "/fast_data/home/liliana/repos@MolI/pytest-receptor/pytest_receptor/__init__.py",
+        "version": "1.2.3+6.g4687c72"
+      }
+    }
+  },
+  "scientific_groups": [
+    {
+      "name": "workspace-hypothesis",
+      "tests": 131,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "junit_xml": "/tmp/phmt-forgejo-transition-20261119-mq61jwfh/workspace-hypothesis.xml",
+      "junit_sha256": "65ff30c4a958bf10c4d4decfca31d3e70855a1450c79925fed23754759902e49",
+      "seconds": 8.010592831065878,
+      "data_per_process_bytes": 536870912,
+      "max_observed_own_family_rss_bytes": 302272512
+    },
+    {
+      "name": "workspace-cliques-source-support",
+      "tests": 216,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "junit_xml": "/tmp/phmt-forgejo-transition-20261119-mq61jwfh/workspace-cliques-source-support.xml",
+      "junit_sha256": "1a7f7ccc7b9a78ae7d8bb3cbf66083949e811e3a9262ce9e10bfd98e93840e68",
+      "seconds": 11.016870892141014,
+      "data_per_process_bytes": 536870912,
+      "max_observed_own_family_rss_bytes": 373567488
+    },
+    {
+      "name": "workspace-consensus",
+      "tests": 189,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "junit_xml": "/tmp/phmt-forgejo-transition-20261119-mq61jwfh/workspace-consensus.xml",
+      "junit_sha256": "21d7e099aa72f37de92c2bfb419ca85a1855f2ba912881404dc4bd24d386cf8b",
+      "seconds": 6.008305659983307,
+      "data_per_process_bytes": 536870912,
+      "max_observed_own_family_rss_bytes": 292667392
+    },
+    {
+      "name": "workspace-rigid",
+      "tests": 25,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "junit_xml": "/tmp/phmt-forgejo-transition-20261119-mq61jwfh/workspace-rigid.xml",
+      "junit_sha256": "57b2a682fb10c2e719a261564b4753bc1e5c97fc37221d2103839c39d38212ff",
+      "seconds": 16.02638115012087,
+      "data_per_process_bytes": 1073741824,
+      "max_observed_own_family_rss_bytes": 407740416
+    }
+  ],
+  "distinct_primary_source_cases": 561,
+  "initial_attempt": {
+    "name": "workspace-cliques",
+    "exit_code": 2,
+    "condition": "Three collection errors under -I because source-only phmt_test_support was not on the harness path; no scientific primary cases received",
+    "correction": "A separate source-test launcher checks external-cwd editable import before explicitly adding source support. Original failed XML/log/receipt retained unchanged.",
+    "receipt": "/tmp/phmt-forgejo-transition-20261119-mq61jwfh/workspace-cliques_command.json"
+  },
+  "resource_controls": {
+    "copy-assets": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 671.609173825942,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 536870912,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "physical_reserve_bytes": 12995688038,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "max_observed_own_family_rss_bytes": 72450048,
+      "minimum_observed_available_bytes": 46897934336
+    },
+    "verify-assets": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 249.43155127204955,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 536870912,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "physical_reserve_bytes": 12995688038,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "max_observed_own_family_rss_bytes": 61472768,
+      "minimum_observed_available_bytes": 46002950144
+    },
+    "dissociate-sdks": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 1.003398884087801,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 536870912,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "physical_reserve_bytes": 12995688038,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "max_observed_own_family_rss_bytes": 14770176,
+      "minimum_observed_available_bytes": 47117938688
+    },
+    "workspace-hypothesis": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 8.010592831065878,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 536870912,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "physical_reserve_bytes": 12995688038,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "max_observed_own_family_rss_bytes": 302272512,
+      "minimum_observed_available_bytes": 46959665152
+    },
+    "workspace-cliques-source-support": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 11.016870892141014,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 536870912,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "physical_reserve_bytes": 12995688038,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "max_observed_own_family_rss_bytes": 373567488,
+      "minimum_observed_available_bytes": 46819655680
+    },
+    "workspace-consensus": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 6.008305659983307,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 536870912,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "physical_reserve_bytes": 12995688038,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "max_observed_own_family_rss_bytes": 292667392,
+      "minimum_observed_available_bytes": 46918995968
+    },
+    "workspace-rigid": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 16.02638115012087,
+      "affinity": [
+        19
+      ],
+      "nice": 19,
+      "io": "idle",
+      "threads": 1,
+      "DATA_per_process_bytes": 1073741824,
+      "observed_group_RSS_stop_bytes": 1073741824,
+      "physical_reserve_bytes": 12995688038,
+      "aggregate_cgroup": false,
+      "capacity_not_reserved": true,
+      "max_observed_own_family_rss_bytes": 407740416,
+      "minimum_observed_available_bytes": 46885449728
+    }
+  },
+  "limitations": [
+    "No GitHub interaction; suspended-account records/CI/public delivery remain deferred.",
+    "No new wheel build or installed/private/public artifact qualification.",
+    "561 source cases in MolI_dev@3.14 do not qualify the full source suite, dependency closure, platforms, biological acceptance or scale.",
+    "Existing stopped benchmarks, publisher/shared-prefix/native/data pauses remain.",
+    "Historical controlled-source bootstrap relocated but not executed anew.",
+    "Current editable version metadata remains 0.6.0+43.gdbabe6d; scientific source origins were verified separately."
+  ],
+  "retention_review": "2026-11-29",
+  "private_capsule": "/tmp/phmt-forgejo-transition-20261119-mq61jwfh",
+  "private_backup": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-forgejo-transition-20261119-mq61jwfh",
+  "delivery": "The issue records the exact committed head and Forgejo-only push/readback; this receipt does not claim remote CI.",
+  "quality_checks": [
+    {
+      "arguments": [
+        "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "devtools/devguide_index.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": "Generated report indexes are current.\n"
+    },
+    {
+      "arguments": [
+        "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reporting_protocol.py"
+      ],
+      "exit_code": 0,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 2.720s\n\nOK\n"
+    },
+    {
+      "arguments": [
+        "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "arguments": [
+        "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "output": "560 files already formatted\n"
+    },
+    {
+      "arguments": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "private_backup_archive": {
+    "archive": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-forgejo-transition-20261119-mq61jwfh/capsule.tar.gz",
+    "bytes": 6964389,
+    "sha256": "487a2426660e86488267af260057f97ca20e8004e3cfdb187caa829f37bf4c56",
+    "legacy_modified": false,
+    "private_ignored_only": true
+  }
+}

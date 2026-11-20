@@ -64,6 +64,28 @@ deliberate validation checkpoints and the existing recovery schedules; record
 pending exact-head coverage under #9. This instruction does not turn local
 checks into full source/installed/release evidence or waive their separate gates.
 
+## Forgejo continuity and GitHub suspension
+
+At Liliana's direction (2026-11-19), use Forgejo for this migrated repository's
+internal development and delivery. Follow the canonical
+[MolI-git operations guide](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/MOLI_GIT_GUIDE.md)
+(local workspace copy `../MolI-git/MOLI_GIT_GUIDE.md`) and
+`devguide/ISSUE_TRACKING.md`. Check the push URL before delivery; use
+`fj -H git.uibcdf.org` for ordinary tracker work. New report identities use full
+Forgejo URLs. Preserve original GitHub references and import mappings.
+The GitHub account remains suspended: do not contact GitHub, including read-only
+probes, remote CI, recovery posts or publishing, until explicit resumption.
+Local checks do not discharge deferred GitHub or release gates.
+
+## Active development environment
+
+Liliana selected the existing Conda environment `MolI_dev@3.14` on 2026-11-19.
+Use its Python for development and checks; verify the actual interpreter and
+editable import origin because execution shells may inherit the legacy prefix.
+Do not reinstall or modify the paused legacy shared environment to follow this
+selection. The environment name alone does not qualify dependency closure or
+scientific/public delivery.
+
 ## Implementation increments and continuity
 
 At Liliana's instruction (2026-11-07), update `devguide/` with every implementation

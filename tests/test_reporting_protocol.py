@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "devtools"))
 devguide_reports = importlib.import_module("devguide_reports")
+devguide_index = importlib.import_module("devguide_index")
 
 
 class TestReportingProtocol(unittest.TestCase):
@@ -20,6 +21,7 @@ class TestReportingProtocol(unittest.TestCase):
         self.assertEqual(
             {report.fields["issue"] for report in reports},
             {
+                "https://git.uibcdf.org/MolI/pharmacophoremt/issues/33",
                 "uibcdf/pharmacophoremt#2",
                 "uibcdf/pharmacophoremt#4",
                 "uibcdf/pharmacophoremt#10",
@@ -255,6 +257,81 @@ class TestReportingProtocol(unittest.TestCase):
             devguide_reports.validate_guard("tests/test_import.py::test_missing")
         )
         self.assertTrue(devguide_reports.validate_guard("python arbitrary_command.py"))
+
+    def test_forgejo_report_keeps_cross_repository_blockers(self):
+        reports, _ = devguide_reports.validate_all()
+        pending = next(
+            report
+            for report in reports
+            if report.fields["issue"] == "uibcdf/pharmacophoremt#6"
+        )
+        fields = dict(
+            pending.fields,
+            issue="https://git.uibcdf.org/MolI/pharmacophoremt/issues/33",
+            blocked_by=[
+                "https://git.uibcdf.org/MolI/MolSysSuite/issues/108",
+                "uibcdf/pharmacophoremt#9",
+            ],
+        )
+        report = devguide_reports.Report(pending.path, fields, pending.kind, False)
+        self.assertEqual(devguide_reports.validate_report(report), [])
+
+    def test_forgejo_identity_rejects_aliases_and_noncanonical_urls(self):
+        reports, _ = devguide_reports.validate_all()
+        pending = next(
+            report
+            for report in reports
+            if report.fields["issue"] == "uibcdf/pharmacophoremt#6"
+        )
+        base = "https://git.uibcdf.org/MolI/pharmacophoremt/issues/"
+        invalid = [
+            base + "0",
+            base + "033",
+            base + "-1",
+            base + "33?x=1",
+            base + "33#comment",
+            base + "33/",
+            base + "33\n",
+            base.replace("https:", "http:") + "33",
+            base.replace("git.uibcdf.org", "example.org") + "33",
+            base.replace("pharmacophoremt", "molsysmt") + "33",
+            "MolI/pharmacophoremt#33",
+        ]
+        for issue in invalid:
+            with self.subTest(issue=issue):
+                fields = dict(pending.fields, issue=issue)
+                report = devguide_reports.Report(
+                    pending.path, fields, pending.kind, False
+                )
+                self.assertTrue(
+                    any(
+                        "issue must be" in error
+                        for error in devguide_reports.validate_report(report)
+                    )
+                )
+        for reference in [
+            "https://example.org/MolI/molsysmt/issues/1",
+            "https://git.uibcdf.org/MolI/molsysmt/issues/0",
+        ]:
+            with self.subTest(blocker=reference):
+                fields = dict(pending.fields, blocked_by=[reference])
+                report = devguide_reports.Report(
+                    pending.path, fields, pending.kind, False
+                )
+                self.assertTrue(
+                    any(
+                        "invalid blocked_by" in error
+                        for error in devguide_reports.validate_report(report)
+                    )
+                )
+
+    def test_identical_numbers_keep_their_original_trackers(self):
+        self.assertEqual(
+            devguide_index._issue_link("uibcdf/pharmacophoremt#33"),
+            "[#33](https://github.com/uibcdf/pharmacophoremt/issues/33)",
+        )
+        url = "https://git.uibcdf.org/MolI/pharmacophoremt/issues/33"
+        self.assertEqual(devguide_index._issue_link(url), f"[Forgejo #33]({url})")
 
 
 if __name__ == "__main__":

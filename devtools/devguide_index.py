@@ -7,7 +7,14 @@ import os
 import sys
 from pathlib import Path
 
-from devguide_reports import CLOSED_STATUSES, OPEN_STATUSES, ROOT, Report, validate_all
+from devguide_reports import (
+    CLOSED_STATUSES,
+    FORGEJO_ISSUE,
+    OPEN_STATUSES,
+    ROOT,
+    Report,
+    validate_all,
+)
 
 BEGIN = "<!-- generated: devguide_index -->"
 END = "<!-- /generated -->"
@@ -19,6 +26,8 @@ INDEXES = {
 
 
 def _issue_link(reference: str) -> str:
+    if FORGEJO_ISSUE.fullmatch(reference):
+        return f"[Forgejo #{reference.rsplit('/', 1)[1]}]({reference})"
     repository, number = reference.rsplit("#", 1)
     return f"[#{number}](https://github.com/{repository}/issues/{number})"
 

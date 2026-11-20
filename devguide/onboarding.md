@@ -1,10 +1,11 @@
 # Developer onboarding
 
-**Pause override — 2026-11-15:** first read the
-[local restart handoff](pause_and_restart_20261115.md). Do not execute the clone,
-fetch, authentication, installation or scientific examples below during the
-explicit pause. Start from local state; only resume after the maintainer confirms
-restored access and asks to continue. The dated setup/receiving history remains.
+**Forgejo continuation — 2026-11-19:** read the
+[current checkpoint](checkpoint.md), [transition record](forgejo_transition_20261119.md)
+and [issue mapping](ISSUE_TRACKING.md). Local/Forgejo work is explicitly resumed;
+GitHub access, including probes, remains prohibited. Dated setup/receiving
+examples below retain their context; they are not new destination receipts.
+
 
 Maintained 2026-11-07; owners LMMV/dprada, [#107](https://github.com/uibcdf/pharmacophoremt/issues/107).
 Start here when joining the team or rebuilding a development machine. This
@@ -55,14 +56,15 @@ and optional Ackredit before changing their integration boundaries.
 
 ## Choose the environment before interpreting results
 
-After resumption, new Linux environments follow the canonical
-[suite workspace](https://github.com/uibcdf/molsyssuite/blob/main/devguide/development_workspace.md)
-and its `molsyssuite_dev@3.14` recipe/profile. The existing legacy
-`molsyssuite@uibcdf_3.14` prefix remains paused and limited to its recorded
-controlled contexts; do not rename or reinstall it. Install eligible participating
-clones editable only through the applicable authorized setup route; inspect suite
-cross-repo state before coordinated changes, once remote access is resumed.
-Preserve other developers' dirty/ahead/behind clones.
+For this migration, the existing `MolI_dev@3.14` environment already registers
+the new checkout. Use its absolute interpreter as documented in the transition;
+the default legacy interpreter still resolves the old checkout. Neither this
+registration nor selected tests establish full dependency closure. The migration
+receipt verifies external-cwd imports and 561 selected source cases in this context.
+New environments retain the canonical suite recipe/profile requirements below;
+do not rename or reinstall the paused `molsyssuite@uibcdf_3.14` prefix. Inspect
+cross-repository state offline while GitHub is unavailable and preserve other
+contributors' work. Use Forgejo for authorized acquisition.
 
 | Context | Authority | Meaning |
 | --- | --- | --- |
@@ -72,8 +74,10 @@ Preserve other developers' dirty/ahead/behind clones.
 
 Ordinary `development_env.yaml` is not the complete scientific context. The
 public-provider receipt's203 selected passes/18 capability skips do not qualify
-absent modern MolSysMT APIs. The historical controlled `/tmp` prefix is now
-absent. A sibling's current `main` or a copied Conda directory does not recreate it.
+absent modern MolSysMT APIs. The original environment referenced by that dated
+receipt is absent; the later retained controlled-source overlays have their own
+transition receipt. A sibling's current `main` or copied Conda directory does not
+recreate either context.
 
 ### Receiving a new packaged namespace
 
@@ -99,7 +103,7 @@ These are instructions for a new owned environment, not a destination receipt.
 Clone with history/tags and enter the root. Review status before any checkout.
 
 ```bash
-git clone https://github.com/uibcdf/pharmacophoremt.git
+git clone ssh://git@192.168.0.100:2222/MolI/pharmacophoremt.git
 cd pharmacophoremt
 git fetch origin --tags
 git status --short --branch
@@ -111,7 +115,7 @@ currently1c248b67d1daea256ed7c7f6172c6addb3f0b08f. Bootstrap an isolated SDK;
 do not reset the team's mutable suite checkout to satisfy this requirement.
 
 ```bash
-git clone https://github.com/uibcdf/molsyssuite.git .molsyssuite
+git clone ssh://git@192.168.0.100:2222/MolI/MolSysSuite.git .molsyssuite
 git -C .molsyssuite checkout --detach 1c248b67d1daea256ed7c7f6172c6addb3f0b08f
 git -C .molsyssuite status --short
 python -m pip install --target .molsyssuite-tools "PyYAML>=6" "Jinja2>=3,<4" "packaging>=24"
