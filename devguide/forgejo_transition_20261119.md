@@ -1,5 +1,11 @@
 # Forgejo development transition — 2026-11-19
 
+> Later 2026-11-20 retirement: the [old clone contents and 27 temporary source
+> checkouts were subsequently retired](legacy_retirement_20261120.md), with an
+> empty cwd directory retained by agreement. Earlier receiving observations below
+> keep their original identities; use the current checkpoint for live paths.
+
+
 > Later change, 2026-11-20: [authorized legacy cleanup](legacy_cleanup_20261120.md)
 > removed the reconstructible historical source checkouts, generated documentation
 > and caches. The receiving observations below describe 2026-11-19; original

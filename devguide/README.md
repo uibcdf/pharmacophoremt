@@ -24,6 +24,7 @@ use Spanish. Repository/suite instructions retain their authority.
 | Resume after this pause | [2026-11-20 handoff](pause_and_restart_20261120.md), [checkpoint](checkpoint.md), [pause audit](evidence/pause_checkpoint_20261120.json) |
 | Continue through Forgejo | [Transition record](forgejo_transition_20261119.md), [checkpoint](checkpoint.md), [issue mappings](ISSUE_TRACKING.md) |
 | Review removed legacy artifacts / reconstruct a historical checkout | [Cleanup record](legacy_cleanup_20261120.md), [allowlist/receipt](evidence/legacy_cleanup_20261120.json) |
+| Review final old-clone retirement | [Retirement record](legacy_retirement_20261120.md), [custody/recovery receipt](evidence/legacy_retirement_20261120.json) |
 | Join the team / build a fresh context | [Onboarding](onboarding.md), [machine migration](machine_migration.md) |
 | Understand current work and next action | [Checkpoint](checkpoint.md), [decisions/workstreams](decisions_and_workstreams.md), [roadmap](roadmap.md) |
 | Know what actually works | [Capability inventory](capability_inventory.md), [core architecture](core_architecture.md), [vision/scope](vision_and_scope.md) |

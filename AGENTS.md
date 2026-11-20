@@ -86,6 +86,13 @@ Do not reinstall or modify the paused legacy shared environment to follow this
 selection. The environment name alone does not qualify dependency closure or
 scientific/public delivery.
 
+Liliana retired `molsyssuite@uibcdf_3.14` as a development environment on
+2026-11-20 and accepted removal of its old PHMT editable target. The prefix
+itself was left unchanged; the old project directory is now an empty terminal
+placeholder. Use `MolI_dev@3.14`. Restore an owned historical source checkout
+from recorded revisions only when needed; do not recreate the old workspace
+or use its stale editable registration as the normal development route.
+
 ## Implementation increments and continuity
 
 At Liliana's instruction (2026-11-07), update `devguide/` with every implementation

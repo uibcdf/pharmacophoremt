@@ -5,6 +5,11 @@
 Development/setup examples and next-implementation pointers below require
 explicit human resumption. GitHub interaction remains prohibited independently.
 
+The [old PHMT clone has been retired](legacy_retirement_20261120.md). Its root
+is only an empty terminal placeholder; `molsyssuite@uibcdf_3.14` is no longer a
+development environment. Use the active `MolI_dev@3.14` interpreter and current
+checkpoint, with historical source recovery only when explicitly needed.
+
 **Historical Forgejo routing notice — 2026-11-19:** read the
 [current checkpoint](checkpoint.md), [transition record](forgejo_transition_20261119.md)
 and [issue mapping](ISSUE_TRACKING.md). Local/Forgejo work was explicitly resumed on that date;

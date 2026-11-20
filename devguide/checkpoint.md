@@ -7,6 +7,20 @@ resume development/calculation/environment work after explicit human resumption.
 GitHub remains separately prohibited. Current next-API pointers below apply only
 after that resumption. Private/build assets are local and intentionally outside Git.
 
+## Final legacy retirement — 2026-11-20
+
+[Authorized retirement](legacy_retirement_20261120.md) removed the old clone's
+contents/.git and 27 reconstructible temporary source checkouts. Only the empty
+old root directory remains (4 KiB), preserving the terminal cwd by agreement.
+The old Conda prefix was left unchanged; its PHMT target was intentionally
+retired and it is no longer a development environment. All 10,582 Git objects,
+required payloads and metadata are preserved. 130 links were rehomed and 48 empty
+artifact directories retained so current copies no longer depend on the old root.
+[Forgejo #35](https://git.uibcdf.org/MolI/pharmacophoremt/issues/35) owns the
+[receipt](evidence/legacy_retirement_20261120.json), interruptions and recovery.
+Post-retirement custody, Git connectivity and isolated new-environment imports
+pass. The scientific pause and next API increment remain unchanged.
+
 ## Forgejo receiving — 2026-11-19
 
 Liliana explicitly resumed local development using Forgejo while the LMMV
@@ -31,8 +45,9 @@ Forgejo #33 records the exact committed delivery and push/readback outcome.
 
 [Authorized cleanup](legacy_cleanup_20261120.md) removed 136 reconstructible/cache
 subtrees from the old clone, reducing its allocated size from 13.17 to 1.83 GB.
-Its root checkout/.git, all 30,820 migrated asset entries and original scientific
-receipts remain; old root connectivity and active-environment cold imports pass.
+At that earlier checkpoint, the old root and original assets were retained and
+its connectivity/import checks passed. Final retirement above supersedes that
+old-root location; the earlier receipt keeps its original observations.
 A private version-probe tag and 270 generated metadata files were preserved first.
 [Forgejo #34](https://git.uibcdf.org/MolI/pharmacophoremt/issues/34) owns the exact
 allowlist/recovery receipt. The scientific next action and qualification limits
@@ -43,7 +58,8 @@ below remain unchanged.
 The new checkout is `/fast_data/home/liliana/repos@MolI/pharmacophoremt`.
 Liliana selected the existing Conda environment `MolI_dev@3.14`. Use
 `/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python` explicitly.
-The shell's default Python may still register the legacy checkout and must not serve as new-root evidence.
+An execution shell may still inherit the retired prefix; its PHMT editable
+target is empty. Select the active interpreter explicitly.
 Current editable metadata is older than this documentary merge; it is not the
 historical private wheel or an exact-head installed artifact.
 

@@ -11,13 +11,22 @@ remains separately prohibited, including read-only probes, CI and recovery posts
 resuming PHMT work does not itself lift that restriction. The earlier
 [2026-11-15 handoff](pause_and_restart_20261115.md) remains historical.
 
+## Later authorized retirement, same pause
+
+Liliana subsequently accepted that the old Conda environment is no longer for
+development and that its PHMT editable target may be retired. The
+[final retirement](legacy_retirement_20261120.md) removed the old clone contents
+and 27 reconstructible temporary source checkouts. Its old root is now only an
+empty terminal cwd placeholder. The scientific pause remains in force; current
+retirement custody/recovery takes precedence over earlier old-path instructions.
+
 ## Answers at this pause
 
 | Question | Verified state |
 | --- | --- |
 | Is the devguide a usable checkpoint? | Current state, migration/cleanup receipts, active environment, deferred gates and exact next API increment are linked from the checkpoint and this handoff. |
 | Are the old-clone files needed to continue present here? | All 30,820 selected entries are accounted for in the new clone: payload bytes/links/types are checked, and SDK Git metadata has its independent-store checks. The 8 stale generated root metadata files are archived privately. The old tree has no newly unaccounted non-cache payloads. |
-| Is the dispensable material gone? | All 136 reviewed directories remain absent and no old-tree caches were present at final inspection. The old tree remains 1.83 GB intentionally; this does not claim that every conceivable future duplicate or dependency is removable. |
+| Is the dispensable material gone? | The initial 136-directory cleanup and subsequent 27-checkout retirement are complete. The old clone contents/.git are gone; only a 4 KiB empty terminal directory remains by explicit agreement. |
 | Is everything delivered and the active clone clean? | The final documentary commit must be confirmed by independent Forgejo main readback and empty Git status before stopping. Private/build assets and the private version-probe ref are retained locally; they are not part of that Git delivery. |
 
 The [pause audit](evidence/pause_checkpoint_20261120.json),
@@ -36,14 +45,15 @@ heads rather than a self-referential hash in this handoff.
 | Origin | `ssh://git@192.168.0.100:2222/MolI/pharmacophoremt.git` |
 | Completed migration checkpoint | 2648aa2affa3b4e6beee25bbcfa307b46578324b |
 | Completed cleanup checkpoint / entry main | 2e27e18170472be31ce769209eeb707236fe6837 |
-| Retained old root | `/fast_data/home/liliana/repos@uibcdf/pharmacophoremt` at 998467e1aefcbab53f84c2a332c83b2c5faf49cc; clean |
+| Retired old root | `/fast_data/home/liliana/repos@uibcdf/pharmacophoremt`; empty cwd placeholder, source/history retained in the active clone and private archives |
 | Active interpreter | `/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python`, Python 3.14.10 |
 | Installed editable version metadata | 0.6.0+43.gdbabe6d; this is not an exact-current-head installed-artifact qualification |
 
 The current environment imports the checked PHMT namespaces from the new root,
 including in an isolated interpreter outside the checkout. The old Conda prefix
-still registers the old root; it was not renamed, reinstalled or retired. Select
-the intended interpreter explicitly if an execution shell inherits that prefix.
+was not modified; its stale PHMT registration now points to an empty directory,
+as explicitly accepted. It is no longer a development environment. Select the
+active interpreter explicitly if an execution shell inherits that old prefix.
 
 The current scoped scientific receiving remains **561 distinct source cases**
 (131/216/189/25), received during migration in `MolI_dev@3.14`. This pause audit
@@ -64,15 +74,17 @@ These assets are intentionally outside Git. A fresh Forgejo clone alone does not
 restore the complete local development workspace, installed Conda dependencies or
 private scientific material. This current clone holds those copied assets and
 local backups; no remote private-data backup is claimed. Original historical
-controlled-provider overlays in `/tmp` remain separate retained resources, not a
-fresh qualification of that historical context. Active new-environment receiving
+controlled-provider overlays and parent evidence capsules in `/tmp` remain separate
+retained resources. The 27 PHMT source checkouts were removed with exact HEADs and
+metadata recorded for reconstruction; their old paths are not live dependencies. Active new-environment receiving
 does not require those old overlays. Rebuild old contexts from their recorded
 pins/native requirements if their retained resources are later unavailable.
 
 Review retained resources on 2026-11-29; do not delete automatically while paused.
-The remaining1.83 GB old tree contains protected root code/Git, development assets
-and old-environment dependencies. Further retirement needs its own reference
-review; it is not necessary to resume development in the new workspace.
+The old root contains no code or Git repository after the authorized retirement.
+Its empty directory preserves an existing terminal cwd. Current project data and
+SDKs are held in the active clone; the historical Conda prefix remains outside
+the project and was not removed.
 
 ## On explicit resumption
 

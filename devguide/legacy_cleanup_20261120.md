@@ -1,5 +1,11 @@
 # Legacy-clone artifact cleanup — 2026-11-20
 
+> Later 2026-11-20 retirement: the [old clone contents and 27 temporary source
+> checkouts were subsequently retired](legacy_retirement_20261120.md), with an
+> empty cwd directory retained by agreement. Earlier receiving observations below
+> keep their original identities; use the current checkpoint for live paths.
+
+
 Liliana explicitly authorized removing dispensable material from
 `/fast_data/home/liliana/repos@uibcdf/pharmacophoremt` after reviewing the
 candidates. [Forgejo #34](https://git.uibcdf.org/MolI/pharmacophoremt/issues/34)

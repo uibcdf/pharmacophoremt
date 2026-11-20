@@ -1,0 +1,595 @@
+{
+  "date": "2026-11-20",
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/35",
+  "authorization": [
+    "Liliana accepts that the old molsyssuite@uibcdf_3.14 editable PHMT target can be affected; that environment is no longer for development.",
+    "Remove dispensable historical checkouts and retire the old clone after preservation checks.",
+    "Liliana explicitly accepts an empty root directory retained for bash PID45406; no process change."
+  ],
+  "active_root": "/fast_data/home/liliana/repos@MolI/pharmacophoremt",
+  "legacy_root": "/fast_data/home/liliana/repos@uibcdf/pharmacophoremt",
+  "legacy_root_retirement": {
+    "legacy_root": "/fast_data/home/liliana/repos@uibcdf/pharmacophoremt",
+    "legacy_clone_removed": true,
+    "placeholder_directory_retained": true,
+    "placeholder_empty": true,
+    "placeholder_inode_preserved": true,
+    "root_before_allocated_bytes": 1827958784,
+    "root_after_allocated_bytes": 4096,
+    "root_allocated_bytes_reduced": 1827954688,
+    "removed_children": [
+      ".codecov.yml",
+      ".coveragerc",
+      ".git",
+      ".gitattributes",
+      ".github",
+      ".gitignore",
+      ".lgtm.yml",
+      "ACKREDIT_GUIDE.md",
+      "AGENTS.md",
+      "ARGDIGEST_GUIDE.md",
+      "CODE_OF_CONDUCT.md",
+      "DEPDIGEST_GUIDE.md",
+      "GH_RUN_RECEPTOR_GUIDE.md",
+      "LICENSE",
+      "MANIFEST.in",
+      "MOLSYSSUITE_GUIDE.md",
+      "PYUNITWIZARD_GUIDE.md",
+      "README.md",
+      "SMONITOR_GUIDE.md",
+      "build",
+      "devguide",
+      "devtools",
+      "docs",
+      "logos",
+      "molsysviewer_pharmacophoremt",
+      "pharmacophoremt",
+      "pharmacophoremt.egg-info",
+      "pharmacophoremt_features",
+      "pharmacophoremt_results",
+      "phmt_test_support",
+      "pyproject.toml",
+      "sandbox",
+      "setup.cfg",
+      "tests"
+    ],
+    "remaining_children": [],
+    "error": null,
+    "seconds": 0.8676958510186523,
+    "legacy_conda_prefix_modified": false,
+    "legacy_editable_import_target_intentionally_retired": true,
+    "permitted_cwd_users": [
+      {
+        "pid": 45406,
+        "comm": "bash",
+        "kind": "cwd",
+        "path": "/fast_data/home/liliana/repos@uibcdf/pharmacophoremt"
+      }
+    ]
+  },
+  "historical_sources": [
+    {
+      "path": "/tmp/phmt-hypothesis-controls-20261115-ilfuz91t/source",
+      "head": "38a3ce23331e2436987f94d87832f93fe8402fd6",
+      "allocated_bytes_before": 382742528
+    },
+    {
+      "path": "/tmp/phmt-clique-controls-20261115-gayfuhwr/source",
+      "head": "3a405bdc4dda69cbc5f233d55be5e1959a25a5ef",
+      "allocated_bytes_before": 382345216
+    },
+    {
+      "path": "/tmp/phmt-aligned-model-controls-20261115-odfguqzx/source",
+      "head": "48696d68cc9447f4f478f679d7e3a4bb14a4e749",
+      "allocated_bytes_before": 381902848
+    },
+    {
+      "path": "/tmp/phmt-consensus-controls-20261115-90u7nd28/source",
+      "head": "694036d8aa3aa95780439bd6d236284ab53fd86f",
+      "allocated_bytes_before": 381341696
+    },
+    {
+      "path": "/tmp/phmt-neighborhood-controls-20261115-cybgazwx/source",
+      "head": "2e0f340991d0ade25709edd04c16284ed83a3865",
+      "allocated_bytes_before": 380948480
+    },
+    {
+      "path": "/tmp/phmt-proposal-controls-20261115-6hyv1dim/source-final",
+      "head": "140c6d290855da2c0dd216a87df57941ef3370a1",
+      "allocated_bytes_before": 380301312
+    },
+    {
+      "path": "/tmp/phmt-proposal-controls-20261115-6hyv1dim/source",
+      "head": "32f4d2e74227722bd82ef59c3dd9b6a07f38d072",
+      "allocated_bytes_before": 380293120
+    },
+    {
+      "path": "/tmp/phmt-refinement-controls-20261115-0_c3zj3w/source",
+      "head": "79ac7ce3b740ffe1c77a83c11684b45a713e97a3",
+      "allocated_bytes_before": 379875328
+    },
+    {
+      "path": "/tmp/phmt-placement-controls-20261115-43tgid83/source",
+      "head": "3f873ea6c535eb963d6d58bd6b6f202ba750057d",
+      "allocated_bytes_before": 379445248
+    },
+    {
+      "path": "/tmp/phmt-pair-controls-20261115-vxdpxaxo/source",
+      "head": "fbb09df1fe9bced30d456c9e57726badd60c5f0c",
+      "allocated_bytes_before": 379006976
+    },
+    {
+      "path": "/tmp/phmt-score-controls-20261115-k5bpkleb/source",
+      "head": "7b01bb506074b25e1777b5396f30d172642a496f",
+      "allocated_bytes_before": 378548224
+    },
+    {
+      "path": "/tmp/phmt-selection-controls-20261115-yvyrvnnu/source",
+      "head": "fdeb83e86d2f00ea32ada9e207298ee3be1a6363",
+      "allocated_bytes_before": 378126336
+    },
+    {
+      "path": "/tmp/phmt-alignment-controls-20261114-16ljc9o4/source",
+      "head": "7025b7df2bd33d26e11c58df7a7593de31095feb",
+      "allocated_bytes_before": 377675776
+    },
+    {
+      "path": "/tmp/phmt-correspondence-controls-20261114-obly291x/source",
+      "head": "d2facf44dd0ba1bc1e6b203b3fa470518631b573",
+      "allocated_bytes_before": 377360384
+    },
+    {
+      "path": "/tmp/phmt-conformer-controls-20261114-wwokgl03/source",
+      "head": "f39c71576d0887f5de367869e21cfa354ab6ba43",
+      "allocated_bytes_before": 377085952
+    },
+    {
+      "path": "/tmp/phmt-rigid-controls-20261114-8dosa9zs/source",
+      "head": "72490a636470f8daf06de11e537ffd9aa7a75ed4",
+      "allocated_bytes_before": 376856576
+    },
+    {
+      "path": "/tmp/phmt-pose-controls-20261114-hj96wngz/source",
+      "head": "00b21a82829f63ff8c3b92f010fd60c632a6feca",
+      "allocated_bytes_before": 376590336
+    },
+    {
+      "path": "/tmp/phmt-screening-run-20261114-ohyc496v/source",
+      "head": "3050a7806e2c6bef12378f993bc54c2d147b6881",
+      "allocated_bytes_before": 376401920
+    },
+    {
+      "path": "/tmp/phmt-screening-exports-20261114-3frr83yy/source",
+      "head": "9fe608a2a9463f7632af49f42e3132790a65ffe9",
+      "allocated_bytes_before": 376152064
+    },
+    {
+      "path": "/tmp/phmt-060-final-review-20261114-e_smud14/source",
+      "head": "327dcbb1a35bb22bb8e8071c16514c7d1301ce47",
+      "allocated_bytes_before": 375992320
+    },
+    {
+      "path": "/tmp/phmt-pandas-ownership-20261113-l5aof6p2/source",
+      "head": "d4550f82e63164a6829330e23e3ae90a1d020adc",
+      "allocated_bytes_before": 375832576
+    },
+    {
+      "path": "/tmp/phmt-symmetric-comparison-20261113-r1rmfzkx/source",
+      "head": "6e409d843945586f7729de030c475a1cbb9bf438",
+      "allocated_bytes_before": 375291904
+    },
+    {
+      "path": "/tmp/phmt-inspection-controls-20261112-kdi_no30/source",
+      "head": "f44e41bce6b56317baa1a332cb41b133a90bcf0e",
+      "allocated_bytes_before": 374882304
+    },
+    {
+      "path": "/tmp/phmt-curation-controls-20261112-u71awixq/source",
+      "head": "c2ad4e60ec44042d29435463dc7f1c6348a368a8",
+      "allocated_bytes_before": 374452224
+    },
+    {
+      "path": "/tmp/phmt-interaction-controls-20261112-1melniow/source",
+      "head": "148f3ba508f6f0ed55326340d765147006f05f6c",
+      "allocated_bytes_before": 374079488
+    },
+    {
+      "path": "/tmp/phmt-inventory-admission-20261112-v_5wpt61/recovery-source",
+      "head": "9158c7140288b4c4dcb468182e2997f186e94395",
+      "allocated_bytes_before": 373600256
+    },
+    {
+      "path": "/tmp/phmt-inventory-admission-20261112-v_5wpt61/source",
+      "head": "d86f637bc7386465b3a6c71944518cf820c16dd5",
+      "allocated_bytes_before": 373583872
+    }
+  ],
+  "historical_tmpfs_subtrees_allocated_bytes_before": 10200715264,
+  "tmpfs_size_scope": "Sum of per-tree original allocated sizes, not physical disk reclamation or exclusive RAM/swap measurement.",
+  "all_27_source_heads_ancestors_of_delivered_main": true,
+  "git_object_custody": {
+    "object_stores": [
+      {
+        "path": "/fast_data/home/liliana/repos@uibcdf/pharmacophoremt",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-hypothesis-controls-20261115-ilfuz91t/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-clique-controls-20261115-gayfuhwr/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-aligned-model-controls-20261115-odfguqzx/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-consensus-controls-20261115-90u7nd28/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-neighborhood-controls-20261115-cybgazwx/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-proposal-controls-20261115-6hyv1dim/source-final",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-proposal-controls-20261115-6hyv1dim/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-refinement-controls-20261115-0_c3zj3w/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-placement-controls-20261115-43tgid83/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-pair-controls-20261115-vxdpxaxo/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-score-controls-20261115-k5bpkleb/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-selection-controls-20261115-yvyrvnnu/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-alignment-controls-20261114-16ljc9o4/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-correspondence-controls-20261114-obly291x/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-conformer-controls-20261114-wwokgl03/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-rigid-controls-20261114-8dosa9zs/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-pose-controls-20261114-hj96wngz/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-screening-run-20261114-ohyc496v/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-screening-exports-20261114-3frr83yy/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-060-final-review-20261114-e_smud14/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-pandas-ownership-20261113-l5aof6p2/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-symmetric-comparison-20261113-r1rmfzkx/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-inspection-controls-20261112-kdi_no30/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-curation-controls-20261112-u71awixq/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-interaction-controls-20261112-1melniow/source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-inventory-admission-20261112-v_5wpt61/recovery-source",
+        "objects": 10582
+      },
+      {
+        "path": "/tmp/phmt-inventory-admission-20261112-v_5wpt61/source",
+        "objects": 10582
+      }
+    ],
+    "unique_objects": 10582,
+    "missing_from_active_repo": [],
+    "all_root_and_temporary_reachable_and_unreachable_objects_preserved": true
+  },
+  "extra_objects": [
+    {
+      "sha": "0ec39d7ec6512ad7118db8b901eb8226bd07b53b",
+      "kind": "blob",
+      "bytes": 100106,
+      "source": "/fast_data/home/liliana/repos@uibcdf/pharmacophoremt",
+      "raw_archive": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-legacy-retirement-20261120-iu5v908n/git-objects/0ec39d7ec6512ad7118db8b901eb8226bd07b53b.blob"
+    },
+    {
+      "sha": "0ff68f6c452b447ab636b03093225970011e8274",
+      "kind": "blob",
+      "bytes": 25748,
+      "source": "/fast_data/home/liliana/repos@uibcdf/pharmacophoremt",
+      "raw_archive": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-legacy-retirement-20261120-iu5v908n/git-objects/0ff68f6c452b447ab636b03093225970011e8274.blob"
+    },
+    {
+      "sha": "9699a0572fb70fb25c6fabc7b98f7422b5fdc546",
+      "kind": "blob",
+      "bytes": 18761,
+      "source": "/fast_data/home/liliana/repos@uibcdf/pharmacophoremt",
+      "raw_archive": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-legacy-retirement-20261120-iu5v908n/git-objects/9699a0572fb70fb25c6fabc7b98f7422b5fdc546.blob"
+    },
+    {
+      "sha": "a2a6cca8f37dc9e21a34714b097afb50eda2b3b4",
+      "kind": "blob",
+      "bytes": 31600,
+      "source": "/fast_data/home/liliana/repos@uibcdf/pharmacophoremt",
+      "raw_archive": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-legacy-retirement-20261120-iu5v908n/git-objects/a2a6cca8f37dc9e21a34714b097afb50eda2b3b4.blob"
+    }
+  ],
+  "protected_private_git_pack": {
+    "pack_sha": "028fa09747737608040495818ca2e372865b234c",
+    "pack": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/.git/objects/pack/pack-028fa09747737608040495818ca2e372865b234c.pack",
+    "keep_file": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/.git/objects/pack/pack-028fa09747737608040495818ca2e372865b234c.keep",
+    "objects": [
+      "0ec39d7ec6512ad7118db8b901eb8226bd07b53b",
+      "0ff68f6c452b447ab636b03093225970011e8274",
+      "9699a0572fb70fb25c6fabc7b98f7422b5fdc546",
+      "a2a6cca8f37dc9e21a34714b097afb50eda2b3b4"
+    ],
+    "private_only": true,
+    "published_refs_created": false
+  },
+  "git_administration_archive": {
+    "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-legacy-retirement-20261120-iu5v908n/git-administration.tar.gz",
+    "bytes": 3792996,
+    "sha256": "fc49f02205dc0525960e85f2b8f31031deef794a805f8146b9af0734f39710fb",
+    "root_map": [
+      "/fast_data/home/liliana/repos@uibcdf/pharmacophoremt",
+      "/tmp/phmt-hypothesis-controls-20261115-ilfuz91t/source",
+      "/tmp/phmt-clique-controls-20261115-gayfuhwr/source",
+      "/tmp/phmt-aligned-model-controls-20261115-odfguqzx/source",
+      "/tmp/phmt-consensus-controls-20261115-90u7nd28/source",
+      "/tmp/phmt-neighborhood-controls-20261115-cybgazwx/source",
+      "/tmp/phmt-proposal-controls-20261115-6hyv1dim/source-final",
+      "/tmp/phmt-proposal-controls-20261115-6hyv1dim/source",
+      "/tmp/phmt-refinement-controls-20261115-0_c3zj3w/source",
+      "/tmp/phmt-placement-controls-20261115-43tgid83/source",
+      "/tmp/phmt-pair-controls-20261115-vxdpxaxo/source",
+      "/tmp/phmt-score-controls-20261115-k5bpkleb/source",
+      "/tmp/phmt-selection-controls-20261115-yvyrvnnu/source",
+      "/tmp/phmt-alignment-controls-20261114-16ljc9o4/source",
+      "/tmp/phmt-correspondence-controls-20261114-obly291x/source",
+      "/tmp/phmt-conformer-controls-20261114-wwokgl03/source",
+      "/tmp/phmt-rigid-controls-20261114-8dosa9zs/source",
+      "/tmp/phmt-pose-controls-20261114-hj96wngz/source",
+      "/tmp/phmt-screening-run-20261114-ohyc496v/source",
+      "/tmp/phmt-screening-exports-20261114-3frr83yy/source",
+      "/tmp/phmt-060-final-review-20261114-e_smud14/source",
+      "/tmp/phmt-pandas-ownership-20261113-l5aof6p2/source",
+      "/tmp/phmt-symmetric-comparison-20261113-r1rmfzkx/source",
+      "/tmp/phmt-inspection-controls-20261112-kdi_no30/source",
+      "/tmp/phmt-curation-controls-20261112-u71awixq/source",
+      "/tmp/phmt-interaction-controls-20261112-1melniow/source",
+      "/tmp/phmt-inventory-admission-20261112-v_5wpt61/recovery-source",
+      "/tmp/phmt-inventory-admission-20261112-v_5wpt61/source"
+    ],
+    "object_payloads_excluded_and_preserved_in_active_store": true
+  },
+  "generated_metadata_archive": {
+    "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-legacy-retirement-20261120-iu5v908n/source-generated-metadata.tar.gz",
+    "sha256": "5086999590864ba3c64a901fc5dc227b156e9f6ed365955e434435f022a46b89",
+    "files": 243
+  },
+  "generated_build_copies_verified": {
+    "files": 6415,
+    "bytes": 454120719,
+    "proof": "Initial seven snapshots: SHA-256 equals source; remaining snapshots: SHA-256 custody plus exact Git blob equality without re-reading tracked tmpfs bodies."
+  },
+  "link_relocation": {
+    "active_build_links": 129,
+    "guide_workspace_link": 1,
+    "empty_directories_preserved": 48,
+    "full_private_record": "/tmp/phmt-legacy-retirement-20261120-iu5v908n/link_relocation.json",
+    "record_sha256": "a5b039fc5202d6ff7817b7025d51a29f1f0394d70d20daedff56c47b8b87ce6c",
+    "original_copy_manifest_and_scientific_receipts_not_rewritten": true
+  },
+  "postcheck": {
+    "legacy_clone_absent": true,
+    "legacy_path_empty_placeholder": true,
+    "legacy_path_allocated_bytes": 4096,
+    "historical_sources_removed": 27,
+    "parent_capsules_retained": true,
+    "payload_entries_verified": 30742,
+    "payload_errors": [],
+    "recovered_git_objects_present": 10582,
+    "active_git_connectivity_fsck_exit": 0,
+    "relocated_active_build_symlinks": 129,
+    "relocated_total_symlinks": 130,
+    "empty_directories_preserved": 48,
+    "legacy_conda_prefix_modified": false,
+    "legacy_editable_target_retirement_accepted_by_user": true,
+    "python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+    "isolated_interpreter": true,
+    "external_cwd": "/tmp/phmt-legacy-retirement-20261120-iu5v908n",
+    "active_import_origins": {
+      "pharmacophoremt": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/pharmacophoremt/__init__.py",
+      "pharmacophoremt_results": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/pharmacophoremt_results/__init__.py",
+      "molsysviewer_pharmacophoremt": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/molsysviewer_pharmacophoremt/__init__.py"
+    },
+    "scientific_suite_not_rerun": true
+  },
+  "resource_controls": {
+    "cpu": [
+      19
+    ],
+    "backend_threads": 1,
+    "nice": 19,
+    "io": "idle",
+    "data_per_process_bytes": 536870912,
+    "cpu_seconds_per_process": 120,
+    "own_family_RSS_stop_bytes": 1073741824,
+    "reserve": "20% physical RAM plus1.5 GiB own envelope",
+    "new_cgroup": false,
+    "scheduler_allocation": false,
+    "observations_not_reservations": true,
+    "tmpfs_validation_read_limit_MiB_per_second": 4
+  },
+  "attempts": {
+    "inventory-sources": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 2.0087642041034997,
+      "max_sampled_own_family_RSS_bytes": 38940672
+    },
+    "object-custody": {
+      "exit_code": 1,
+      "interruption": null,
+      "seconds": 2.0042526619508862,
+      "max_sampled_own_family_RSS_bytes": 46051328
+    },
+    "prepare-plan": {
+      "exit_code": -15,
+      "interruption": "resource pressure/own-envelope limit",
+      "seconds": 3.0093782369513065,
+      "max_sampled_own_family_RSS_bytes": 40247296
+    },
+    "prepare-plan-resume1": {
+      "exit_code": -15,
+      "interruption": "resource pressure/own-envelope limit",
+      "seconds": 3.0095793339423835,
+      "max_sampled_own_family_RSS_bytes": 40226816
+    },
+    "prepare-plan-throttled": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 102.18257864308544,
+      "max_sampled_own_family_RSS_bytes": 56942592
+    },
+    "object-custody-preserved": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 2.004326588008553,
+      "max_sampled_own_family_RSS_bytes": 45486080
+    },
+    "copied-asset-custody": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 11.016940307803452,
+      "max_sampled_own_family_RSS_bytes": 165879808
+    },
+    "relocate-links-and-admin-custody": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 1.0035153969656676,
+      "max_sampled_own_family_RSS_bytes": 14970880
+    },
+    "delete-reviewed-sources": {
+      "exit_code": -15,
+      "interruption": "resource pressure/own-envelope limit",
+      "seconds": 9.018096074927598,
+      "max_sampled_own_family_RSS_bytes": 36753408
+    },
+    "delete-remaining-sources": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 4.0065704511944205,
+      "max_sampled_own_family_RSS_bytes": 36552704
+    },
+    "retire-legacy-root": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 4.00588913098909,
+      "max_sampled_own_family_RSS_bytes": 37613568
+    },
+    "postcheck": {
+      "exit_code": 0,
+      "interruption": null,
+      "seconds": 27.046713209943846,
+      "max_sampled_own_family_RSS_bytes": 174002176
+    }
+  },
+  "interruption_scope": "Two preparation attempts stopped on swap-in bursts before deletion; one deletion stopped after24 complete sources and part of25; a separate3-source continuation completed. Journals and original outcomes retained.",
+  "private_capsule": "/tmp/phmt-legacy-retirement-20261120-iu5v908n",
+  "private_backup": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-legacy-retirement-20261120-iu5v908n",
+  "retention_review": "2026-11-29, review only; no automatic deletion while paused",
+  "limitations": [
+    "Legacy Conda prefix directory was not modified or removed. Its former PHMT editable target is intentionally empty.",
+    "Private Git pack/objects, administrative and generated metadata archives and copied scientific inputs remain local/ignored; no remote private-data backup claimed.",
+    "Root path still exists as a deliberately empty4 KiB cwd placeholder; the old clone and its Git repository are gone.",
+    "Parent temporary capsules, original scientific results, providers and wheels remain; source checkout paths are reconstructible rather than resident.",
+    "No scientific suite rerun, GitHub contact, remote CI, tag, public release or new scientific API.",
+    "Scientific development remains paused; next implementation requires explicit human resumption."
+  ],
+  "documentation_checks": [
+    {
+      "arguments": [
+        "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "devtools/devguide_index.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": "Generated report indexes are current.\n"
+    },
+    {
+      "arguments": [
+        "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reporting_protocol.py"
+      ],
+      "exit_code": 0,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 2.791s\n\nOK\n"
+    },
+    {
+      "arguments": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "private_capsule_archive": {
+    "path": "/fast_data/home/liliana/repos@MolI/pharmacophoremt/build/phmt-legacy-retirement-20261120-iu5v908n/capsule.tar.gz",
+    "bytes": 1426435,
+    "sha256": "c939230274ec35130bbeed6d8d2ac9f099d7f00305e2ebd46674093ee1a174ff",
+    "ignored_private_only": true
+  },
+  "private_custody_directory_mode": "0700"
+}

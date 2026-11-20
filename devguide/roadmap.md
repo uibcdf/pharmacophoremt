@@ -5,6 +5,10 @@
 Development/setup examples and next-implementation pointers below require
 explicit human resumption. GitHub interaction remains prohibited independently.
 
+The [final legacy retirement](legacy_retirement_20261120.md) removes the old clone
+and reconstructible temporary source dependencies under explicit authorization.
+The active workspace is `MolI_dev@3.14`; the scientific pause remains unchanged.
+
 ## Forgejo continuation — 2026-11-19
 
 Liliana has resumed local work through Forgejo. The [current checkpoint](checkpoint.md)
