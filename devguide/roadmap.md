@@ -1,5 +1,17 @@
 # Strategic roadmap
 
+## Explicit pause and restart checkpoint — 2026-11-15
+
+Development is paused at Liliana's request. The [local handoff](pause_and_restart_20261115.md)
+and [checkpoint](checkpoint.md) control current action: no origin/GitHub access,
+including probes, and no next implementation until the maintainer confirms
+restored access and asks to resume. Existing recovery/this pause remain local
+unpublished documentary commits after delivered f1f283e; no current remote state
+is inferred. Read [prepared recovery](evidence/hypothesis_argument_controls_delivery_recovery_20261115.json)
+before any later delivery. The dated increment sections below preserve their
+original results/next pointers; the live order after resumption is bookkeeping,
+from_aligned_ligand_cliques, then from_rigid_ligands. The mature-0.x plan remains.
+
 ## Aligned consensus-hypothesis control received — 2026-11-15
 
 [#238](hypothesis_argument_controls.md) receives 38a3ce2 and its exact private

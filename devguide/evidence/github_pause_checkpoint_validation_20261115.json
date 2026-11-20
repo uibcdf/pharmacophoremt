@@ -1,0 +1,164 @@
+{
+  "schema": "pharmacophoremt.pause-checkpoint-validation@1",
+  "date": "2026-11-15",
+  "status": "passed",
+  "scope": "Local documentary pause checkpoint; no scientific rerun, live service audit, remote interaction, environment mutation or release qualification.",
+  "anchor_before_pause_commit": "ea46c9537db7bd4194e6791dafa89aef013ed54c",
+  "cached_origin_main": "f1f283e5a947d5db51b3e2f0a566567ede20512c",
+  "remote_calls": 0,
+  "commands_and_checks": [
+    {
+      "arguments": [
+        "devtools/devguide_index.py"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "arguments": [
+        "devtools/devguide_index.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": "Generated report indexes are current.\n"
+    },
+    {
+      "arguments": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reporting_protocol.py"
+      ],
+      "exit_code": 0,
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 1.645s\n\nOK\n"
+    },
+    {
+      "arguments": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_evidence_archive.py"
+      ],
+      "exit_code": 0,
+      "output": "..................\n----------------------------------------------------------------------\nRan 18 tests in 3.882s\n\nOK\n"
+    },
+    {
+      "check": "changed Markdown local destinations",
+      "passed": true,
+      "destinations": 851
+    },
+    {
+      "check": "archive envelope and every inner file identity",
+      "passed": true,
+      "inner_files": 116
+    },
+    {
+      "check": "pause/recovery/proposal JSON, immutable identities, wheel hash and next API source signatures",
+      "passed": true
+    },
+    {
+      "check": "runtime/tests/tooling/provider metadata and original evidence unchanged",
+      "passed": true
+    },
+    {
+      "check": "git diff --check",
+      "passed": true
+    },
+    {
+      "check": "additional exact wheel copy retained under ignored build, same original hash, no rebuild",
+      "passed": true,
+      "path": "build/phmt-github-pause-20261115-0k2ifg6o/pharmacophoremt-0.6.0+40.g38a3ce2-py3-none-any.whl"
+    },
+    {
+      "check": "final three updated document/manifest hashes and local destinations",
+      "passed": true,
+      "updated_files": [
+        "devguide/checkpoint.md",
+        "devguide/evidence/github_pause_checkpoint_20261115.json",
+        "devguide/pause_and_restart_20261115.md"
+      ],
+      "destinations": 851,
+      "scientific_rerun": false
+    }
+  ],
+  "checkpoint_files": {
+    "devguide/README.md": {
+      "bytes": 8458,
+      "sha256": "db9f9478c0473dc300a5c973271e7bb7fba0b1b0ba04a96c7ba59f42d877bb38"
+    },
+    "devguide/capability_inventory.md": {
+      "bytes": 31444,
+      "sha256": "d9c939ed75e6e001bb3697bc1e2af4e04e962e5ed8d40e91cf30cf133de6d058"
+    },
+    "devguide/checkpoint.md": {
+      "bytes": 6623,
+      "sha256": "fb21e553db2f3e8a948b97da1b3cf41dbe67ed98cb189e231a3f17e976245e3a"
+    },
+    "devguide/decisions_and_workstreams.md": {
+      "bytes": 99965,
+      "sha256": "31556ad35e8d252e4a402b01bb0821c82dbec1fc6436d5eeadb83719be2cc640"
+    },
+    "devguide/evidence/github_pause_checkpoint_20261115.json": {
+      "bytes": 7808,
+      "sha256": "03bff30773d36fbeda9f7fb970142a1ef8a6449a6968fea44696580724654249"
+    },
+    "devguide/evidence/hypothesis_preflight_proposal_239_snapshot_20261115.json": {
+      "bytes": 2554,
+      "sha256": "8359e03df38e861fbaf4fdf508840d4fd8d9d51674af628b3f3930c4af0192e8"
+    },
+    "devguide/machine_migration.md": {
+      "bytes": 8630,
+      "sha256": "5ab3f8f3b757101c8845c7b45211805b3b63b8f00dfb3d6487c1f6309390a5e0"
+    },
+    "devguide/onboarding.md": {
+      "bytes": 9952,
+      "sha256": "e6ff4d0b7997f65d1dcf827b9a173db927af172a93df95d7b669045f843e72fa"
+    },
+    "devguide/pause_and_restart_20261115.md": {
+      "bytes": 12977,
+      "sha256": "eb537b1c03ec8f299ace10644fd1b3ccb01388ae7513153c253be4b556bdae64"
+    },
+    "devguide/pending_bugs/full_ci_routes_and_skipped_push_recovery.md": {
+      "bytes": 42236,
+      "sha256": "0c7f6335e0fa0e41b63834a00682a012da037ffa743a97a43011716f45190932"
+    },
+    "devguide/pending_proposals/review_python_ecosystem_policy_adoption.md": {
+      "bytes": 44119,
+      "sha256": "2454dfb0f9f0d76526c54bb11ac733e3185f2edf5df4595cfc889de70e5d9c76"
+    },
+    "devguide/roadmap.md": {
+      "bytes": 112674,
+      "sha256": "40e3edf90c5fd92e77b7172cf6c733919a089806694ff60bd117a3ab4ce57043"
+    }
+  },
+  "checks_capsule": "/tmp/phmt-pause-checkpoint-20261115-4qov03xf",
+  "scientific_receipt_unchanged": true,
+  "scientific_runtime_unchanged": true,
+  "execution_resources": {
+    "affinity": [
+      19
+    ],
+    "nice": 19,
+    "io": "idle",
+    "threads": 1,
+    "DATA_per_process_bytes": 536870912,
+    "observed_group_RSS_stop_bytes": 1073741824,
+    "physical_reserve_bytes": 12995688038,
+    "own_envelope_bytes": 1610612736,
+    "capacity_not_reserved": true,
+    "seconds": 7.286279360996559,
+    "exit_code": 0,
+    "interruption": null,
+    "peak_observed_own_family_RSS_bytes": 439656448,
+    "minimum_observed_available_RAM_bytes": 40120836096,
+    "new_allocation_or_cgroup": false,
+    "CPU_seconds_per_process": 120,
+    "wall_seconds": 180
+  }
+}

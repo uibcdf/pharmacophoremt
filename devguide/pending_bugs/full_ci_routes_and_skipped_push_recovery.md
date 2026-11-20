@@ -15,6 +15,35 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Explicit local pause — 2026-11-15
+
+Liliana requested a pause and no origin interaction. The [local restart handoff](../pause_and_restart_20261115.md)
+controls current work; no remote query/update or implementation is authorized
+by the older recovery steps below until the human confirms restored access
+and asks to resume. Keep this issue's partial status and pending evidence;
+no remote issue mutation is attempted for pause preparation. Local recovery
+commit ea46c95 and the pause commit remain unpublished after delivered f1f283e.
+
+## Aligned-hypothesis delivery bookkeeping pending — 2026-11-15
+
+Implementation38a3ce2 and receivingf1f283e are pushed with [skip ci]. The
+[scientific receipt](../evidence/hypothesis_argument_controls_20261115.json)
+receives561 distinct selected cases/context, strict owned docs,27 primary
+distribution controls and appropriate quality; this does not receive full
+exact-head gates. Source/evidence remote blobs verified before API authorization
+became unavailable (HTTP403). #238-close/#6-update responses succeeded;
+independent final readback and #9/#23 receiving updates remain pending.
+
+The [local recovery record and prepared comments](../evidence/hypothesis_argument_controls_delivery_recovery_20261115.json)
+preserve exact source/artifact/delivery identities, confirmed responses and
+unknown states. Acquire complete #9/#23 comment pages after normal authorized
+access is restored; reconcile before posting, then receive exact comments,
+states/current pointer and the separately open source-only #239 proposal.
+No additional push or credential/account change follows the denial. Existing
+daily02:07UTC/weeklyMonday09:00UTC/deliberate-manual recovery and separate
+policy/publication/installed/public gates retain ownersLMMV/dprada. This local
+documentary record needs its own delivery; no fullCI/CI recovery is claimed.
+
 ## Actual 0.6.0 tag conformance received — 2026-11-14 local date
 
 [Delivery](../evidence/release_060_tag_delivery_20261114.json) receives immutable

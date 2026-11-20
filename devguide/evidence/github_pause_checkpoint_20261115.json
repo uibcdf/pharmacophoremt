@@ -1,0 +1,174 @@
+{
+  "schema": "pharmacophoremt.local-pause-checkpoint@1",
+  "local_date": "2026-11-15",
+  "observed_at_utc": "2026-11-16T04:45:53.944913+00:00",
+  "owners": [
+    "LMMV",
+    "dprada"
+  ],
+  "state": "paused_at_explicit_user_request",
+  "scope": "Local documentary checkpoint only; no new implementation, scientific execution or remote interaction.",
+  "resume_condition": "Human maintainer confirms restored normal GitHub access and asks to resume. No automatic probing, retries, account/credential changes or origin/GitHub calls while paused.",
+  "local_anchor_before_pause_commit": "ea46c9537db7bd4194e6791dafa89aef013ed54c",
+  "cached_origin_main": "f1f283e5a947d5db51b3e2f0a566567ede20512c",
+  "cached_reference_is_live_observation": false,
+  "local_unpublished_commits_at_entry": [
+    {
+      "sha": "ea46c9537db7bd4194e6791dafa89aef013ed54c",
+      "subject": "Record pending GitHub receiving recovery [skip ci]"
+    }
+  ],
+  "pause_commit_identity": "The local commit containing this manifest follows the entry anchor; obtain it from local git log. It is not pushed.",
+  "scientific_source": "38a3ce23331e2436987f94d87832f93fe8402fd6",
+  "last_delivered_receiving_head": "f1f283e5a947d5db51b3e2f0a566567ede20512c",
+  "source_only_060": {
+    "annotated_tag_object": "529fb2d01383513d7a21b105b76f51b288acf9fa",
+    "target": "327dcbb1a35bb22bb8e8071c16514c7d1301ce47",
+    "source_full_run": "43607484734 attempt1",
+    "scope": "Complete eight-cell source result belongs only to327dcbb; later heads/public installed dependency closure are separate."
+  },
+  "latest_receiving": {
+    "summary": "devguide/evidence/hypothesis_argument_controls_20261115.json",
+    "summary_identity": {
+      "bytes": 82804,
+      "sha256": "045c90dace186de4aebccc678df82d632d61c2dfe6b1e0fcaa64310f1d7d156b"
+    },
+    "archive_identity": {
+      "bytes": 283472,
+      "sha256": "a0190cb3fbd9ab5c9b735fe819afa8a9dfebb2751ce254221e74bea75d4e2780"
+    },
+    "distinct_primary_cases_per_context": 561,
+    "new_controls": 131,
+    "groups": {
+      "controls": 131,
+      "cliques": 216,
+      "consensus": 189,
+      "rigid": 25
+    },
+    "distribution_primary_controls": 27,
+    "scientific_runtime_test_tooling_diff_against_delivered_head": false,
+    "new_science_executed_for_pause": false
+  },
+  "retained_resources": {
+    "capsule": {
+      "path": "/tmp/phmt-hypothesis-controls-20261115-ilfuz91t",
+      "exists": true
+    },
+    "wheel": {
+      "path": "/tmp/phmt-hypothesis-controls-20261115-ilfuz91t/wheels/pharmacophoremt-0.6.0+40.g38a3ce2-py3-none-any.whl",
+      "bytes": 4590780,
+      "sha256": "bda64876243e64be415bdaa55fc8a4175cacf6568240906d04986ea505ddede5",
+      "version": "0.6.0+40.g38a3ce2",
+      "verified_payload_files": 246,
+      "source_equal_runtime_Python_bodies": 191,
+      "support_namespace_shipped": false,
+      "published": false,
+      "build_receipt": {
+        "bytes": 51164,
+        "sha256": "2eda5facbf31cc3a216fe17877df005c3b11eeb093b5df46503c7a9477e07bbf"
+      },
+      "actual_file_identity_verified": true
+    },
+    "installed_target": {
+      "path": "/tmp/phmt-hypothesis-controls-20261115-ilfuz91t/temporary-owned-build/phmt-hypothesis-controls-owned-20261115-cybrne5n/installed",
+      "exists": true
+    },
+    "python": {
+      "path": "/fast_data/home/liliana/miniconda3/envs/molsyssuite@uibcdf_3.14/bin/python",
+      "exists": true,
+      "previous_receiving_version": "3.14.10",
+      "fresh_provider_closure_qualified": false
+    },
+    "SDK": {
+      "path": "build/phmt-native-reuse-20261111-2xl8keq4/sdk",
+      "local_head": "1c248b67d1daea256ed7c7f6172c6addb3f0b08f",
+      "availability_is_new_runtime_qualification": false
+    },
+    "provider_files": {
+      "molsysmt": {
+        "origin": "/tmp/phmt-060-consolidation-20261113-a5udv1sv/reader-source/molsysmt/__init__.py",
+        "version": "0+unknown",
+        "origin_file_present": true
+      },
+      "ackredit": {
+        "origin": "/tmp/phmt-060-receive-20261113-oajb6lg_/installed-ackredit/ackredit/__init__.py",
+        "version": "0.11.0+3.g71f7f19",
+        "origin_file_present": true
+      },
+      "depdigest": {
+        "origin": "/tmp/phmt-060-receive-20261113-oajb6lg_/installed-depdigest/depdigest/__init__.py",
+        "version": "0.15.1",
+        "origin_file_present": true
+      },
+      "molsysviewer": {
+        "origin": "/tmp/phmt-060-receive-20261113-oajb6lg_/installed-molsysviewer/molsysviewer/__init__.py",
+        "version": "0.24.0+238.gca7ebea6",
+        "origin_file_present": true
+      },
+      "smonitor": {
+        "origin": "/tmp/phmt-symmetric-comparison-owned-20261113-3i2q_5ol/smonitor-0.22.1-py_0/site-packages/smonitor/__init__.py",
+        "version": "0.22.1",
+        "origin_file_present": true
+      },
+      "argdigest": {
+        "origin": "/tmp/phmt-symmetric-comparison-owned-20261113-3i2q_5ol/argdigest-0.17.1-py_0/site-packages/argdigest/__init__.py",
+        "version": "0.17.1",
+        "origin_file_present": true
+      },
+      "pyunitwizard": {
+        "origin": "/fast_data/home/liliana/repos@uibcdf/pharmacophoremt/build/phmt-feature-capture-20261111-6wh0wkhu/providers-0281/pyunitwizard/__init__.py",
+        "version": "0.28.1",
+        "origin_file_present": true
+      }
+    },
+    "group_declarations": {
+      "controls": [
+        "test_hypothesis_argument_controls.py"
+      ],
+      "cliques": [
+        "test_aligned_cliques.py",
+        "test_clique_argument_controls.py",
+        "test_clique_distance_boundary.py"
+      ],
+      "consensus": [
+        "test_aligned_consensus.py",
+        "test_consensus_argument_controls.py"
+      ],
+      "rigid": [
+        "test_rigid_consensus.py"
+      ]
+    },
+    "retention_review": "2026-11-29",
+    "automatic_cleanup": false,
+    "earlier_resources": "Keep original2026-11-28/29 review/ownership/uncertain-stage records; no broad cleanup.",
+    "preserved_wheel_copy": {
+      "path": "build/phmt-github-pause-20261115-0k2ifg6o/pharmacophoremt-0.6.0+40.g38a3ce2-py3-none-any.whl",
+      "bytes": 4590780,
+      "sha256": "bda64876243e64be415bdaa55fc8a4175cacf6568240906d04986ea505ddede5",
+      "version": "0.6.0+40.g38a3ce2",
+      "source_commit": "38a3ce23331e2436987f94d87832f93fe8402fd6",
+      "original_locator": "/tmp/phmt-hypothesis-controls-20261115-ilfuz91t/wheels/pharmacophoremt-0.6.0+40.g38a3ce2-py3-none-any.whl",
+      "rebuilt": false,
+      "tracked": false,
+      "purpose": "Exact local wheel retention across /tmp cleanup; no new artifact or installed qualification.",
+      "review": "Retain through the pause; review with the original owner, never delete automatically."
+    }
+  },
+  "bookkeeping_recovery_record": "devguide/evidence/hypothesis_argument_controls_delivery_recovery_20261115.json",
+  "remote_state": "Last recorded responses only; final readbacks and #9/#23 receiving are pending. No access attempted for this checkpoint.",
+  "remote_actions_performed_in_pause_preparation": [],
+  "next_implementation_after_resumption": [
+    "from_aligned_ligand_cliques",
+    "from_rigid_ligands"
+  ],
+  "separate_proposals": [
+    "#239 minimum-site infeasibility preflight: source inspection only, not implemented",
+    "#227 assignment/fitting minimum capacity: separate ownership"
+  ],
+  "unchanged_stops": [
+    "full later-head source/policy/publication/supported-installed/public/platform qualification remains #9/#10/#23-owned",
+    "no package/Release/hosted-doc publisher, shared-prefix migration/native rebuild or #148/#165 benchmark restart",
+    "biological/human/scale, #103/#108, MolSysMT#624 and BindingMT admission retain separate gates"
+  ],
+  "checks_for_this_checkpoint": "Offline index/report/archive/identity/local-link checks only; actual validation is recorded by the local pause commit and retained local check output."
+}

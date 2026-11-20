@@ -14,6 +14,15 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Explicit local pause — 2026-11-15
+
+Liliana requested a pause and no origin interaction. The [local restart handoff](../pause_and_restart_20261115.md)
+controls current work; no remote query/update or implementation is authorized
+by the older recovery steps below until the human confirms restored access
+and asks to resume. Keep this issue's partial status and pending evidence;
+no remote issue mutation is attempted for pause preparation. Local recovery
+commit ea46c95 and the pause commit remain unpublished after delivered f1f283e.
+
 ## Aligned consensus-hypothesis control received — 2026-11-15
 
 [#238](../hypothesis_argument_controls.md) receives 38a3ce2 and its exact private

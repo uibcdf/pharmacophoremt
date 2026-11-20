@@ -1,5 +1,11 @@
 # Machine-migration checklist
 
+**Pause override — 2026-11-15:** the
+[local pause/restart handoff](pause_and_restart_20261115.md) controls current work.
+Do not fetch, authenticate, rebuild/migrate environments or probe GitHub while
+the maintainer-requested pause applies. This older checklist is conditional on
+later explicit resumption and an actual migration task.
+
 Owner LMMV/dprada, 2026-11-06, [#107](https://github.com/uibcdf/pharmacophoremt/issues/107).
 Read [onboarding](onboarding.md) for setup and [checkpoint](checkpoint.md) for
 the scientific state. The [inventory](evidence/developer_migration_20261106_summary.json)
@@ -72,8 +78,14 @@ bytes. Never rewrite an old archive to make its paths look current.
 
 Check available RAM and memory/swap pressure before heavy work. Keep builds,
 scientific checks and measurements serial, one logical CPU/backend thread,
-low CPU/I/O priority, and bounded memory/processes. Current receiving uses a
-512MiB/no-swap budget. Defer benchmarks under pressure; no new whole-suite local
+low CPU/I/O priority, and bounded memory/processes. The original migration
+receiving used a managed 512MiB/no-swap budget. The latest bounded context is
+recorded in the pause handoff: DATA512MiB/1GiB, finite CPU/wall and own-family/
+physical-reserve/swap/PSI monitoring, without a new cgroup or no-swap claim.
+The shell example below is the historical managed-context pattern, not the
+current default for every scientific group; the latest rigid group needed
+DATA1GiB. Verify actual task requirements and available controls before adapting
+it after resumption. Defer benchmarks under pressure; no new whole-suite local
 retry follows from this migration.
 
 On Linux select a CPU from the destination's actual allowed set; CPU19 is a
