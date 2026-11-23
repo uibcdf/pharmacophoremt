@@ -2,6 +2,11 @@
 
 ## Unreleased — toward 0.7.0
 
+- Add keyword-only `skip_digestion=False` to `modeler.from_rigid_ligands()`
+  and `modeler.from_aligned_ligand_cliques()`. Native source, strategy, physical
+  and budget validation applies in both modes. Public children keep independent
+  validation and exhausted searches retain their incomplete diagnostics.
+
 - Add keyword-only `skip_digestion=False` to
   `modeler.get_aligned_consensus_hypotheses()`. Native collection, identity,
   support/site count, physical and budget checks remain mandatory before

@@ -1,0 +1,94 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/37",
+  "date": "2026-11-23",
+  "base_commit": "a4db14eccbb98690f9bead14bdea42c142c7f0e3",
+  "scope": "Rigid ligand model argument admission and editable source regression controls",
+  "python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+  "python_version": "3.14.10",
+  "pytest_receptor": "1.2.2, retained published wheel overlay",
+  "attempts": {
+    "baseline": {
+      "cases": 70,
+      "failed": 68,
+      "passed": 2,
+      "exit_code": 1,
+      "xml_sha256": "dee5ea59cbf3f244a6600d6df3e4f21c67ac4cc01dd98fb51eda0f9d40830c87",
+      "elapsed_seconds": 8.01,
+      "max_observed_family_rss_bytes": 397664256,
+      "min_available_bytes": 54548045824,
+      "groups": {
+        "tests.test_rigid_model_argument_controls": 70
+      }
+    },
+    "focused": {
+      "cases": 70,
+      "passed": 70,
+      "exit_code": 0,
+      "xml_sha256": "97b33a7b474876e8450a6fb65226dc627026c1dd3fb8a9f01ae9cf28f96010f3",
+      "elapsed_seconds": 9.01,
+      "max_observed_family_rss_bytes": 398594048,
+      "min_available_bytes": 54565388288,
+      "groups": {
+        "tests.test_rigid_model_argument_controls": 70
+      }
+    },
+    "related": {
+      "cases": 223,
+      "passed": 223,
+      "exit_code": 0,
+      "xml_sha256": "4b6f3a2279bbb3fec2a05e75c8cdb07ef912999097b76c43fc583a7a5f2a3c7c",
+      "elapsed_seconds": 32.05,
+      "max_observed_family_rss_bytes": 404758528,
+      "min_available_bytes": 54534242304,
+      "groups": {
+        "tests.test_aligned_clique_model_argument_controls": 40,
+        "tests.test_ligand_based_facade": 27,
+        "tests.test_model_dispatch_contract": 56,
+        "tests.test_modular_rigid_tools": 10,
+        "tests.test_nested_facade_contracts": 39,
+        "tests.test_rigid_consensus": 25,
+        "tests.test_rigid_refinement": 26
+      }
+    }
+  },
+  "distinct_passing_source_cases": 293,
+  "source_sha256": {
+    "pharmacophoremt/modeler/rigid_consensus.py": "622b64bec11c4e447b420afe6e17ec6080a2d668638e619bfd30e7e32a2c3bd7",
+    "pharmacophoremt/_private/arg_digestion/native_consensus.py": "27bec9e66effd50693bfaa693bf366484ba120920fec54773945ab2e98c8ce74",
+    "tests/test_rigid_model_argument_controls.py": "2eaa4fa5e6f4bb9fb4401c7ead80b746bce750aca417802dbabc7b157237ee21"
+  },
+  "original_and_final_guard_bytes_equal": true,
+  "scientific_body_after_native_admission_ast_equal": true,
+  "inventory_helper_signal_and_attribution_ast_equal": true,
+  "resource_controls": {
+    "cpu_affinity": [
+      19
+    ],
+    "numerical_threads": 1,
+    "nice": 19,
+    "io_priority": "idle",
+    "data_limit_bytes_per_process": 1073741824,
+    "cpu_seconds_per_process": 120,
+    "wall_seconds": 1200,
+    "observed_family_rss_stop_bytes": 1073741824,
+    "physical_memory_available_reserve_fraction": 0.2,
+    "own_envelope_bytes": 1610612736,
+    "allocation": null,
+    "aggregate_cgroup": false,
+    "resource_capacity_reserved": false
+  },
+  "limitations": [
+    "Source testing in one editable environment",
+    "Full remote, installed and public artifact qualification remain open"
+  ],
+  "local_receipt_archive": "build/phmt-rigid-model-Ih9x2t/receipt.tar.gz",
+  "quality_checks": {
+    "ruff_check": "passed",
+    "ruff_format_checked_files": 562,
+    "devguide_index_check": "passed",
+    "reporting_tests_passed": 6,
+    "git_diff_check": "passed",
+    "isolated_editable_import": "pharmacophoremt/__init__.py in the current workspace"
+  },
+  "local_receipt_archive_sha256": "2f2bd5cf75dc07e576da632f3474c0751163e9bc81e01a40509cb21a05426424"
+}

@@ -20,7 +20,7 @@ signature/decorator inventory, not a complete export/inheritance/API audit.
 | get_aligned_feature_cliques | Explicit control received under [#236/#237](clique_argument_controls.md), with its separately owned numerical boundary correction. |
 | get_aligned_consensus_hypotheses | Explicit control received under [#238](hypothesis_argument_controls.md); scientific remainder and independent children preserved. |
 | from_aligned_ligand_cliques | Explicit control received under [Forgejo #36](archive/aligned_clique_model_argument_controls.md). |
-| from_rigid_ligands | Explicit control remains pending. |
+| from_rigid_ligands | Explicit control received under [Forgejo #37](archive/rigid_model_argument_controls.md). |
 
 ## Admission and scientific authority
 
@@ -154,3 +154,10 @@ bound; no current package/count/scientific definition changes.
 [Forgejo #36](archive/aligned_clique_model_argument_controls.md) receives the public constructor in
 `MolI_dev@3.14`. `from_rigid_ligands` is the remaining missing control among the
 ten inspected reexports. The broader historical #6 audit remains partial.
+
+## Rigid ligand model continuation — 2026-11-23
+
+[Forgejo #37](archive/rigid_model_argument_controls.md) completes the explicit controls in the ten-function
+inventory. Existing native validators run before extraction in both modes.
+Public children retain independent validation and actual resource exhaustion
+keeps its incomplete diagnostic. The broader historical #6 audit remains partial.

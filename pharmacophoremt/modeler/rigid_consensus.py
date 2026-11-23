@@ -9,6 +9,29 @@ from argdigest import arg_digest
 from smonitor import signal
 
 from pharmacophoremt._ackredit import attributed
+from pharmacophoremt._private.arg_digestion.argument._contracts import (
+    digest_correspondence_strategy,
+    digest_direction_tolerance,
+    digest_distance_tolerance,
+    digest_features,
+    digest_ligands,
+    digest_max_cliques,
+    digest_max_combinations,
+    digest_max_fits,
+    digest_max_graph_nodes,
+    digest_max_layouts,
+    digest_max_matrix_entries,
+    digest_max_trials,
+    digest_min_matches,
+    digest_min_sites,
+    digest_min_support,
+    digest_n_seeds,
+    digest_orientation_policy,
+    digest_radius,
+    digest_reference_index,
+    digest_refinement_strategy,
+)
+from pharmacophoremt._private.arg_digestion.native_consensus import CONFIG
 from pharmacophoremt._private.molsysmt import detached
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 from pharmacophoremt.pharmacophore import Pharmacophore
@@ -34,7 +57,7 @@ def _inventory(ligand, features, molecular_system=None):
 
 
 @signal(tags=["modeling", "consensus", "rigid"])
-@arg_digest()
+@arg_digest(config=CONFIG)
 @attributed("numpy", "molsysmt", "pyunitwizard", model_results=True)
 def from_rigid_ligands(
     ligands,
@@ -59,6 +82,7 @@ def from_rigid_ligands(
     max_combinations=10000,
     max_matrix_entries=1000000,
     name=None,
+    skip_digestion=False,
 ):
     """Align prepared ligand frames to a pivot and retain consensus alternatives.
 
@@ -104,6 +128,10 @@ def from_rigid_ligands(
         Bound on the post-fit pivot assignment matrix, including dummy columns.
     name : str, optional
         Model name prefix.
+    skip_digestion : bool, default=False
+        Bypass ordinary digestion for canonical expert inputs. Native source,
+        pivot, method, physical and budget checks still apply. Public extraction,
+        proposal, placement, refinement and hypothesis tools validate independently.
 
     Returns
     -------
@@ -134,6 +162,27 @@ def from_rigid_ligands(
     >>> result = from_rigid_ligands([{'ligand_id':'a', 'molecular_system':a}, {'ligand_id':'b', 'molecular_system':b}])
     >>> alternatives = result['models']
     """
+    ligands = digest_ligands(ligands)
+    reference_index = digest_reference_index(reference_index)
+    correspondence_strategy = digest_correspondence_strategy(correspondence_strategy)
+    n_seeds = digest_n_seeds(n_seeds)
+    refinement_strategy = digest_refinement_strategy(refinement_strategy)
+    orientation_policy = digest_orientation_policy(orientation_policy)
+    features = digest_features(features)
+    min_matches = digest_min_matches(min_matches)
+    min_support = digest_min_support(min_support)
+    min_sites = digest_min_sites(min_sites)
+    distance_tolerance = digest_distance_tolerance(distance_tolerance)
+    direction_tolerance = digest_direction_tolerance(direction_tolerance)
+    radius = digest_radius(radius)
+    max_graph_nodes = digest_max_graph_nodes(max_graph_nodes)
+    max_cliques = digest_max_cliques(max_cliques)
+    max_trials = digest_max_trials(max_trials)
+    max_fits = digest_max_fits(max_fits)
+    max_layouts = digest_max_layouts(max_layouts)
+    max_combinations = digest_max_combinations(max_combinations)
+    max_matrix_entries = digest_max_matrix_entries(max_matrix_entries)
+
     from pharmacophoremt.screening.rigid_correspondence import (
         get_rigid_feature_correspondences,
     )

@@ -4,6 +4,22 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Rigid ligand model admission — 2026-11-23
+
+`from_rigid_ligands` now declares keyword-only `skip_digestion=False` and uses
+its definition-owned ArgDigest contract. The constructor validates prepared
+records, pivot index, strategy choices, quantities and search budgets before
+feature extraction. Its public children validate independently. The scientific
+body remains identical after admission. This completes explicit controls for
+the ten inspected modeling functions. Broader historical #6 adoption and full
+later-head qualification remain open. [Forgejo #37](https://git.uibcdf.org/MolI/pharmacophoremt/issues/37) · [Archived report](archive/rigid_model_argument_controls.md)
+
+The next increment is the prepared-input screening workflow under historical
+#108. Review the existing guided and expert recipes and select one uncovered
+task in plan inspection, recovery or result interpretation. Use their recorded
+settings and outcomes as the reference before changing either route.
+See the [workflow scope](pending_proposals/qualify_public_library_workflow.md).
+
 ## Aligned clique model admission — 2026-11-23
 
 `from_aligned_ligand_cliques` now declares the keyword-only
@@ -13,10 +29,6 @@ quantities and search bounds before extraction. The public children validate
 independently. One ligand is still accepted with `min_support=1`.
 The 581 passing source cases include 40 new controls. Evidence and scope are in
 [Forgejo #36](https://git.uibcdf.org/MolI/pharmacophoremt/issues/36) and its [archived report](archive/aligned_clique_model_argument_controls.md).
-
-The next increment is **`from_rigid_ligands`**. Start by mapping its native
-admission and rigid fit, trial and layout bounds before adding the explicit
-control. The broader API inventory and later-head qualification remain open.
 
 ## Final legacy retirement — 2026-11-20
 
@@ -100,10 +112,9 @@ their original identities. Migration checks add only their stated scope.
 The original rigid 512 MiB DATA MemoryError/empty XML and later unchanged
 25-case pass with 1 GiB DATA remain distinct.
 
-Continue the [bounded API inventory](consensus_argument_controls.md) with
-`from_rigid_ligands` under a new Forgejo issue linked to historical GitHub #6.
-The broader #6 migration remains partial. The mature pre-1.0 plan is in the
-[roadmap](roadmap.md).
+The [bounded modeling inventory](consensus_argument_controls.md) is complete for
+its ten inspected controls. The broader #6 migration remains partial. The mature
+pre-1.0 plan is in the [roadmap](roadmap.md).
 
 ## Gates and recovery that remain open
 

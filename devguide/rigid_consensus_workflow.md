@@ -31,6 +31,12 @@ selection, structure_index and chemical_state. All inputs are read and validated
 through MolSysMT-supported get_features before placement. The caller declares one
 prepared frame per ligand and a non-periodic coordinate interpretation.
 
+The constructor exposes keyword-only `skip_digestion=False`. Both modes validate
+prepared ligand records, pivot index, strategy choices, quantities and search
+budgets before extraction. The pivot geometry check follows extraction.
+Extraction, proposal, placement, refinement and hypothesis operations retain
+their own argument validation.
+
 ## Finite proposal families and ranked selection
 
 The default `association_cliques` graph has one node `(reference feature index,

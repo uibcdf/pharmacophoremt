@@ -8,6 +8,16 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Rigid ligand model argument controls — 2026-11-23
+
+[Forgejo #37](https://git.uibcdf.org/MolI/pharmacophoremt/issues/37) adds explicit `skip_digestion=False` to
+`from_rigid_ligands`. Existing native validators cover both modes and the public
+children retain independent validation. Prepared records, strategies and budgets
+are checked before feature extraction. Actual search exhaustion still raises
+with `complete=False`. The [source checks](archive/rigid_model_argument_controls.md) complete the controls for
+the ten inspected modeling functions. The wider API audit remains open.
+Next review the prepared-input screening journey under historical #108.
+
 ## Aligned clique model argument controls — 2026-11-23
 
 [Forgejo #36](https://git.uibcdf.org/MolI/pharmacophoremt/issues/36) adds explicit `skip_digestion=False`
