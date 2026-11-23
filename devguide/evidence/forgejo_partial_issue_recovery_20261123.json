@@ -1,0 +1,665 @@
+{
+  "date": "2026-11-23",
+  "verified_at": "2026-11-23T22:44:32.715411+00:00",
+  "scope": "Partial local capture recovery of PharmacophoreMT issues to private Forgejo",
+  "forgejo_repository": "https://git.uibcdf.org/MolI/pharmacophoremt",
+  "counts": {
+    "issues": 48,
+    "open": 8,
+    "closed": 40,
+    "comments": 11
+  },
+  "readback": "Exact title, destination state, body, original URL and selected comment-body checks. All Forgejo issue listing pages read.",
+  "records": [
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/6",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/40",
+      "forgejo_state": "open",
+      "disposition": "partial",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "6f2618e8d28d6eefc95b17608173d232969df64f50d2b1aaf6682d9df8998157",
+      "owning_report": "devguide/pending_proposals/review_python_ecosystem_policy_adoption.md",
+      "comments": [
+        {
+          "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/6#issuecomment-6843836688",
+          "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/40#issuecomment-8677",
+          "captured_sha256": "9fe2827baf0df74231e327907762b59c9ff243945fb429d0c684f99d0d541b62"
+        },
+        {
+          "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/6#issuecomment-6906836299",
+          "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/40#issuecomment-8738",
+          "captured_sha256": "2490c9fb286e12a108c51f18045cc872eda58c020e8982b59356c85c64ca8c90"
+        }
+      ]
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41",
+      "forgejo_state": "open",
+      "disposition": "partial",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "fc4740d3e68c282bdfd6b7ee41e6cb16a522470f684326f37e95e4a8b08087aa",
+      "owning_report": "devguide/pending_bugs/full_ci_routes_and_skipped_push_recovery.md",
+      "comments": [
+        {
+          "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9#issuecomment-6723256329",
+          "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41#issuecomment-8679",
+          "captured_sha256": "329d55ab9debbf76859eba4d5366a85b4c63a0aafc5a10727173614c6fdfc191"
+        },
+        {
+          "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9#issuecomment-6723491799",
+          "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41#issuecomment-8680",
+          "captured_sha256": "73eb3999c2c759fe10d22a055ecce359880dd962acfe6178157d636c661ac49e"
+        },
+        {
+          "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9#issuecomment-6842083868",
+          "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41#issuecomment-8681",
+          "captured_sha256": "fe7dadf8da1f457ef7d45c5b0d8a264a4931ed36d168022843357370ad44e678"
+        },
+        {
+          "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9#issuecomment-6843838156",
+          "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41#issuecomment-8682",
+          "captured_sha256": "5718ab631841f162f8f9e7caef6af2e96fabcc6e97ccb0322bb8ea7a8c742834"
+        },
+        {
+          "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9#issuecomment-6860078462",
+          "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41#issuecomment-8683",
+          "captured_sha256": "b9f6ff55d364b140658054135830050ac6b2ad077c563e010269d690dd3cf5c8"
+        }
+      ]
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/95",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/42",
+      "forgejo_state": "open",
+      "disposition": "tracked in roadmap",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "89ee02566edda271b2032d6b672a54072332a392955dd401684e8fe5351d6a31",
+      "owning_report": "devguide/roadmap.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/107",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/39",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "closed",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "c03089b239b70cb21af25e3aed42070ec69820a4523a2b3dc9eca2c9a615ec34",
+      "owning_report": "devguide/archive/portable_developer_handoff.md",
+      "comments": [
+        {
+          "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/107#issuecomment-6690522718",
+          "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/39#issuecomment-8670",
+          "captured_sha256": "ac73a6d7ed791fdb36d3c7675d94624e5626c0e40d1602f8e600c214a75a2a7a"
+        }
+      ]
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/108",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/38",
+      "forgejo_state": "open",
+      "disposition": "active",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "1166416ce1c053f51337194efdd30600889a58a325fda13f9608c5fad4019e7a",
+      "owning_report": "devguide/pending_proposals/qualify_public_library_workflow.md",
+      "comments": [
+        {
+          "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/108#issuecomment-6842082811",
+          "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/38#issuecomment-8668",
+          "captured_sha256": "6ff1afb748adecf199722f9074f02e04f94955737b1fcd089802e4fa589a04b8"
+        }
+      ]
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/128",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/43",
+      "forgejo_state": "open",
+      "disposition": "active",
+      "original_state_in_capture": null,
+      "original_author_in_capture": null,
+      "original_evidence": "saved historical response",
+      "source_sha256": "6c69d27ef38c545b6703fddfa7125615d2f850a05caeee72b117df29e8cf4482",
+      "owning_report": "devguide/pending_proposals/study_pharmacophore_tools.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/140",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/47",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "5c4d83c7ffb048bf86c7d0902f05e61a04733eacaddafc85b3142caff127e5a1",
+      "owning_report": "devguide/archive/qualify_rdkit_projection.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/141",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/48",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "094f04ce8c34a444036aac939d5985b234f34dc4d62fc1652101ab9b90d33e54",
+      "owning_report": "devguide/archive/coverage_xml_namespace_identity.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/142",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/49",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "closed",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "66e8199ae74dba5af4cee6c1e288167336bc3a1d37da7f40e042c12ea15287a8",
+      "owning_report": "devguide/archive/point_center_inspection.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/143",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/50",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "1995f609512976b0d2b49452e2ffb6670b3715cee93cf2de8511a047d49290c9",
+      "owning_report": "devguide/archive/analytical_upper_bound_platform.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/145",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/51",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "63227eaa7584f33dc30c4254eeb3b9cf94d820ad4a9e28af0998e01514dff5a3",
+      "owning_report": "devguide/archive/reuse_saved_progress.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/148",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/44",
+      "forgejo_state": "open",
+      "disposition": "partial",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "9fb825d1ae284ca274111a5eb93f78f1cd735ca3f8512bfe83052c4f498caf93",
+      "owning_report": "devguide/pending_proposals/measure_molecular_feature_reuse.md",
+      "comments": [
+        {
+          "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/148#issuecomment-6723339271",
+          "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/44#issuecomment-8685",
+          "captured_sha256": "5cac40a042ea37afc2e1f8c6afb572c5219ac1257f0288a491c62ed3febef713"
+        },
+        {
+          "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/148#issuecomment-6723489441",
+          "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/44#issuecomment-8686",
+          "captured_sha256": "20489803b7e0725f02a896078c4ed9f6a3bb4eb379b252c3aa94aa60486d52d5"
+        }
+      ]
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/151",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/52",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "77f871fd8ca5cbb38e6ebc86ee268cb853648f929f6406b306a548c714eac598",
+      "owning_report": "devguide/archive/feature_reuse_route_inventory.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/152",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/53",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "e6ee11b916d2634408bdf50bf74586dd7ce2c6260bf512921f63d55444ba023f",
+      "owning_report": "devguide/archive/stream_historical_esr1_metadata.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/153",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/54",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "92cbf7965d500b5f99595ddfae61531efd5a87707e1d73a856948692b0f467c6",
+      "owning_report": "devguide/archive/administrative_sqlite_lifetimes.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/154",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/55",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "dfd926ba78463b0de672abd5db7f3e459c76cfb26cb7699f5701c667a56b8f82",
+      "owning_report": "devguide/archive/native_qualification_service_oom.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/155",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/56",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "fdb61c6f0e5cad36251bfe95c1f8bd03d10d4a76640fbe1d88cb71276c0e49a2",
+      "owning_report": "devguide/archive/bedroc_small_alpha.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/159",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/57",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "2a5508154b5d29c7bb5c4b6cb893fa106091215de65f28b790bb6a57ba762d6a",
+      "owning_report": "devguide/archive/document_saved_inspection_journey.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/160",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/58",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "cd583c2e4e0d950642cd6392f61a7e9bb82d6d3adedf641144b5c5f2661829e3",
+      "owning_report": "devguide/archive/pair_distance_pruning_slack.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/163",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/59",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "e419949f6d193f2d380784fe536ef70c03b77bc2d21cfebd5361456c418aa8dc",
+      "owning_report": "devguide/archive/pharmer_import_profile.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/164",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/60",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "94b8784164182c8165c63717607096bd68b4b482abf0befffffa991797d375c6",
+      "owning_report": "devguide/archive/prepare_pharmer_p1_external.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/166",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/61",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "5642738ae95578114755762ff6ac7624a3a14baeb5b355b947f36155dd16547c",
+      "owning_report": "devguide/archive/select_saved_work_by_source.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/171",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/62",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "e7ab2c6d113dd09bde219bea2c599c8655b9613bf69fb24fc7327d02da009cd3",
+      "owning_report": "devguide/archive/document_source_discovery_journey.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/172",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/63",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "8c8a1cef1e5ce162acc76dae3bcd4909085d2b3bf82ba89d969d61a260dd4c8d",
+      "owning_report": "devguide/archive/prepare_saved_inspection_exercise.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/173",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/64",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "89fa62fc9d13dd416ec39c2cfae43e066ca165ae70538698b32b1999adaa53fe",
+      "owning_report": "devguide/archive/identify_reader_distribution.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/174",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/65",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "cb0a7e5ad82d4473562e26d3901d887dddcea0e36bddaaf1671474cc9c289988",
+      "owning_report": "devguide/archive/study_pmapper_signatures.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/175",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/66",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "722cd22223b2b6929491abdf8685ade2a93a24954365e8ce199ec9e1335e3da6",
+      "owning_report": "devguide/archive/compare_pmapper_screening_stages.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/177",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/67",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "e261eb9ae921e440fed11e76f2d6dd1369a6b9bb1675e70f5f115202f4d0da9a",
+      "owning_report": "devguide/archive/association_distance_roundoff.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/180",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/68",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "b98fef3f5f61f7e42c3ed3a9062551aebaa96f86f290fa502890549dbd56d442",
+      "owning_report": "devguide/archive/receive_feature_snapshot_prototype.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/184",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/69",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "414242bff4ee82d87f24f2857255ae42e6a2f4caa18d648d948d95e220d53a36",
+      "owning_report": "devguide/archive/calibrate_retrieval_costs.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/186",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/70",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "f3464cf42f411f51111e808f9b948cf4ace272fab88574f4dd37930a90ffc588",
+      "owning_report": "devguide/archive/qualify_feature_store_study.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/187",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/71",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "397d33ecc881e8c69e3b73188924f142c5a38074fa5df09d61030b86d2fcfd1c",
+      "owning_report": "devguide/archive/qualify_feature_store_workflow.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/188",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/72",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "0591b7bcb79c453a1cad4f19e65811658fb99f63a3c6000ad2a3793d24d707fe",
+      "owning_report": "devguide/archive/define_feature_asset_public_api.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/189",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/73",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "d123e0ea5066883fcdfe923fe55bc34d2813619aeff974af6c3bd6220da837d0",
+      "owning_report": "devguide/archive/implement_feature_asset_view.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/190",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/74",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "64d8e5e088100efaa6b9dbab2f94681770e813d10868e1e0ad3a99c54b8a13d7",
+      "owning_report": "devguide/archive/feature_archive_coverage.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/192",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/75",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "bac21074fc454fc04de5c3153bf492f17d6212b9d454917ca36799cff7014489",
+      "owning_report": "devguide/archive/interruption_process_isolation.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/193",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/76",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "3ee0f58baefabf0e5b518be8235774f6cf464c8a2704f492c00fed3a4bc22cbf",
+      "owning_report": "devguide/archive/native_feature_reconstruction.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/197",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/77",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "7fa03cee9792671860620dee701243217c6f4c2680f042cab47901312e9269ed",
+      "owning_report": "devguide/archive/duplicate_ci_molsysmt_acquisition.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/198",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/78",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "863bb90888ccefe67166c583f0fb7508aa4268501e093b5c03dd47bf7b82b2c0",
+      "owning_report": "devguide/archive/complete_reference_argument_controls.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/203",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/79",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "cee6fef01b7796df66091a2580b98457c69c02cefbd2b20e4617595d31bac741",
+      "owning_report": "devguide/archive/complete_curation_argument_controls.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/204",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/80",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "1950c1616459d0f264bb0911dd839609f9d8f3c405e5554883c03d2ece2257b9",
+      "owning_report": "devguide/archive/complete_cached_inspection_controls.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/207",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/81",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "2dcc9ac1d9a3f943a0938cd089015091728f4d165810fa6c48e9bdab045c57c3",
+      "owning_report": "devguide/archive/controlled_h5msm1_acquisition.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/210",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/45",
+      "forgejo_state": "open",
+      "disposition": "open",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "85d83960ee9d808a7755c8bb17fcc32e8dcbe75c1706cc66579eeabd033a1f30",
+      "owning_report": "devguide/pending_proposals/evaluate_tabular_backends.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/211",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/82",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "f3dabba593ac942b2915db059e65f0c6b9d35f176422a732a5f6e0ad1d52f2b6",
+      "owning_report": "devguide/archive/screening_export_argument_controls.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/212",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/83",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "6fb3a1c5db87128998a421d880f63557f9d24e33c8b578620372654eb402e55f",
+      "owning_report": "devguide/archive/skip_control_argument_label.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/213",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/84",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "20a45f9840e79d6d8776fa6e4461e682f42d90ecfd916fad09941635aa601a8d",
+      "owning_report": "devguide/archive/screening_run_argument_controls.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/217",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/85",
+      "forgejo_state": "closed",
+      "disposition": "resolved",
+      "original_state_in_capture": "open",
+      "original_author_in_capture": "LMMV",
+      "original_evidence": "historical tool response",
+      "source_sha256": "1b4f9423832c933018cbedc4040639421f76117cce6101214b2261c6de1ba8dc",
+      "owning_report": "devguide/archive/correspondence_argument_controls.md",
+      "comments": []
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/239",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/46",
+      "forgejo_state": "open",
+      "disposition": "proposal awaiting review",
+      "original_state_in_capture": "open at creation; independent final readback pending",
+      "original_author_in_capture": null,
+      "original_evidence": "preserved issue creation response",
+      "source_sha256": "23e520b90ae1d8e3764bfb0be22ff448bee3e3dcdefab13ff58c616172ef02af",
+      "owning_report": "devguide/evidence/hypothesis_preflight_proposal_239_snapshot_20261115.json",
+      "comments": []
+    }
+  ],
+  "original_import": {
+    "date": "2026-11-19",
+    "issues": 32,
+    "comments": 40,
+    "reported_missing_comments": 45,
+    "affected_threads": 28
+  },
+  "remaining_documented_issue_references_without_a_body": 124,
+  "source_custody": "Original capture texts and session evidence retained locally outside Git. This receipt contains identities, evidence classes and hashes.",
+  "limitations": [
+    "Only recovered issue and comment captures for PharmacophoreMT",
+    "Historical source state and comment coverage remain incomplete",
+    "Historical #23 body and full GitHub reconciliation remain pending"
+  ]
+}

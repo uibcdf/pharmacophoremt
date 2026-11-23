@@ -14,11 +14,20 @@ body remains identical after admission. This completes explicit controls for
 the ten inspected modeling functions. Broader historical #6 adoption and full
 later-head qualification remain open. [Forgejo #37](https://git.uibcdf.org/MolI/pharmacophoremt/issues/37) · [Archived report](archive/rigid_model_argument_controls.md)
 
-The next increment is the prepared-input screening workflow under historical
-#108. Review the existing guided and expert recipes and select one uncovered
-task in plan inspection, recovery or result interpretation. Use their recorded
-settings and outcomes as the reference before changing either route.
-See the [workflow scope](pending_proposals/qualify_public_library_workflow.md).
+The next increment is the prepared-input screening workflow in
+[Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38), recovered
+from historical #108. Review the existing guided and expert recipes and select
+one uncovered task in plan inspection, recovery or result interpretation. Use
+their recorded settings and outcomes as the reference before changing either
+route. See the [workflow scope](pending_proposals/qualify_public_library_workflow.md).
+
+## Historical issue recovery — 2026-11-23
+
+Forgejo holds 48 partial historical issue copies and 11 recovered comments.
+Readback verified the source, bodies and state. Forty are closed according to
+local resolved reports. Eight retain active or recorded follow-up. The source
+body for historical #23 remains unavailable. The [issue map](ISSUE_TRACKING.md#partial-recovery-from-local-captures)
+links all copies and their owning reports, with the [verification receipt](evidence/forgejo_partial_issue_recovery_20261123.json).
 
 ## Aligned clique model admission — 2026-11-23
 

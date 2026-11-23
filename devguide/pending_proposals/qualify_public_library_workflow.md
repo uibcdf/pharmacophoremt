@@ -14,6 +14,10 @@ supersedes: []
 
 # Public-library acquisition and screening
 
+[Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38) holds the
+partial recovery of the original thread and the next prepared-input screening
+increment. The broader workflow remains tracked by this proposal.
+
 ## Native interface consumer inputs — 2026-11-12 local date
 
 The [H0/H1 handoff](../binding_interface_native_handoff.md) delivers the small
