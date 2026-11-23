@@ -1,0 +1,178 @@
+{
+  "date": "2026-11-23",
+  "verified_at": "2026-11-23T23:12:11.215473+00:00",
+  "scope": "Follow-up recovery of retained issue and comment captures in private Forgejo",
+  "counts": {
+    "new_issues": 2,
+    "new_closed": 2,
+    "additional_comments": 12,
+    "standalone_comments_retained_locally": 9
+  },
+  "issues": [
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/146",
+      "original_author_in_capture": "LMMV",
+      "original_state_in_capture": "closed",
+      "source_sha256": "d181f8e2cd1ff74a73a2a4f6546282e51396cc09ff555c8bbcaad06c20aad4b3",
+      "original_evidence": "build/phmt-run-summary-20261108-gc9t0v58/delivery.json.state.issue",
+      "owning_report": "devguide/archive/summarize_saved_screening_run.md",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/88",
+      "forgejo_state": "closed"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/147",
+      "original_author_in_capture": "LMMV",
+      "original_state_in_capture": "closed",
+      "source_sha256": "f540d3a4601b8e63caf673ef539fdb4623965e0fb63673b05d13d29ec60e2de9",
+      "original_evidence": "build/phmt-paired-runs-20261108-dcafnmh0/delivery.json.issue.issue",
+      "owning_report": "devguide/archive/compare_saved_screening_runs.md",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/89",
+      "forgejo_state": "closed"
+    }
+  ],
+  "comments": [
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9#issuecomment-6715146683",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41#issuecomment-8968",
+      "captured_sha256": "49e146a0403922e9990d3e409eb4e1920c55ef468935bb7f15106a07ad2da3e0",
+      "issue_original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9",
+      "evidence": "build/phmt-progress-reuse-20261108-a8u6u562/delivery.json.comments[1]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9#issuecomment-6715870639",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41#issuecomment-8969",
+      "captured_sha256": "673b3b42795aca97430ef521da49004ce14034b90c0de44c450a4d5cdcd0b768",
+      "issue_original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9",
+      "evidence": "build/phmt-run-summary-20261108-gc9t0v58/delivery.json.lane_comments[0]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9#issuecomment-6716302460",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41#issuecomment-8970",
+      "captured_sha256": "d31fc33ff348062fb986ae6f755b8909a50ded3566d78398cbb9c2984c4eb5e0",
+      "issue_original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9",
+      "evidence": "build/phmt-paired-runs-20261108-dcafnmh0/delivery.json.lane_comments[0]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9#issuecomment-6716688878",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41#issuecomment-8971",
+      "captured_sha256": "adcab8f9b58538cba7ef049f0d3942e67da9fc2f4a41c8d5a697228e4e91f86f",
+      "issue_original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9",
+      "evidence": "build/phmt-public-provider-index-20261108-ch91zii3/delivery.json.comments[0]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9#issuecomment-6780197203",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41#issuecomment-8972",
+      "captured_sha256": "3d98270591ca9d11fc20a55a91088efeeea9208d9b205b2198c5d3f02bbee999",
+      "issue_original_url": "https://github.com/uibcdf/pharmacophoremt/issues/9",
+      "evidence": "build/phmt-feature-store-20261110-7zk8h5og/delivery_comments.json[2]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/95#issuecomment-6716691320",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/42#issuecomment-8973",
+      "captured_sha256": "900cf04469b02b02f338aa10cec809ce311be1319bfe8ce7bd713610087b035f",
+      "issue_original_url": "https://github.com/uibcdf/pharmacophoremt/issues/95",
+      "evidence": "build/phmt-public-provider-index-20261108-ch91zii3/delivery.json.comments[2]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/108#issuecomment-6716303528",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/38#issuecomment-8974",
+      "captured_sha256": "57caea576d27af4c13c3b1cabd8e686e84ad61cf77b956827adae861d08c5d05",
+      "issue_original_url": "https://github.com/uibcdf/pharmacophoremt/issues/108",
+      "evidence": "build/phmt-paired-runs-20261108-dcafnmh0/delivery.json.lane_comments[2]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/108#issuecomment-6780195473",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/38#issuecomment-8975",
+      "captured_sha256": "4393bcc021879acb236728e4fc91baf98e40999f9943537bd8eb2555005b3e4f",
+      "issue_original_url": "https://github.com/uibcdf/pharmacophoremt/issues/108",
+      "evidence": "build/phmt-feature-store-20261110-7zk8h5og/delivery_comments.json[1]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/145#issuecomment-6715146063",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/51#issuecomment-8976",
+      "captured_sha256": "a2cf6258ee56a3d30f57c2c04b03dd5f8de69ae863b2e28e0e630c2398f63b46",
+      "issue_original_url": "https://github.com/uibcdf/pharmacophoremt/issues/145",
+      "evidence": "build/phmt-progress-reuse-20261108-a8u6u562/delivery.json.comments[0]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/146#issuecomment-6715864767",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/88#issuecomment-8977",
+      "captured_sha256": "16a9bb285e56d98e065a08d9dbd771337abed22744cd6be469e326f4460b3cba",
+      "issue_original_url": "https://github.com/uibcdf/pharmacophoremt/issues/146",
+      "evidence": "build/phmt-run-summary-20261108-gc9t0v58/delivery.json.close_comment[0]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/147#issuecomment-6716294497",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/89#issuecomment-8978",
+      "captured_sha256": "87536035684f2e99084ded9c8c5c7903acac19870ed640cda52507a0e1dceba1",
+      "issue_original_url": "https://github.com/uibcdf/pharmacophoremt/issues/147",
+      "evidence": "build/phmt-paired-runs-20261108-dcafnmh0/delivery.json.closure[0]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/186#issuecomment-6780182370",
+      "forgejo_url": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/70#issuecomment-8979",
+      "captured_sha256": "a40fee14f4357b3ce947236e44106842e2c17fba31c91efdbf4ec6c50e43909c",
+      "issue_original_url": "https://github.com/uibcdf/pharmacophoremt/issues/186",
+      "evidence": "build/phmt-feature-store-20261110-7zk8h5og/delivery_comments.json[0]"
+    }
+  ],
+  "standalone_references": [
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/10#issuecomment-6715871645",
+      "sha256": "e059a01101930a966c8c8963fe77866e1e1c9988c8650d79c51334bbcf527fe3",
+      "evidence": "build/phmt-run-summary-20261108-gc9t0v58/delivery.json.lane_comments[2]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/10#issuecomment-6716304183",
+      "sha256": "98387fd58bc42d6adf4da554e07d18034606bc99bcdeea0d4822921032bc23aa",
+      "evidence": "build/phmt-paired-runs-20261108-dcafnmh0/delivery.json.lane_comments[3]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/23#issuecomment-6715150013",
+      "sha256": "de6243350b9e00c0142806b73ad57e063e6958b47bed76cff2d69fb9766b8344",
+      "evidence": "build/phmt-progress-reuse-20261108-a8u6u562/delivery.json.comments[2]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/23#issuecomment-6715871205",
+      "sha256": "7ee619b2ea411e4f5fcfe0c23062da1748a0b150872cf5749d2cabab5077535d",
+      "evidence": "build/phmt-run-summary-20261108-gc9t0v58/delivery.json.lane_comments[1]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/23#issuecomment-6716302968",
+      "sha256": "356038f3e98327b419911610c88b2057da4434bca1b0b7a286c60c663187285a",
+      "evidence": "build/phmt-paired-runs-20261108-dcafnmh0/delivery.json.lane_comments[1]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/23#issuecomment-6716690755",
+      "sha256": "1d280cfb91b5b09d1cc1e00bdec5b5b3cb9ebb2255817c39a6a37666ce25188a",
+      "evidence": "build/phmt-public-provider-index-20261108-ch91zii3/delivery.json.comments[1]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/23#issuecomment-6780198823",
+      "sha256": "a752ac7b26d45bc89d2e95873cf25e6b20f111696f770449d12d5fe7093f0a90",
+      "evidence": "build/phmt-feature-store-20261110-7zk8h5og/delivery_comments.json[3]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/106#issuecomment-6681346022",
+      "sha256": "327253c1fb233c64b0f92698c3b557c81273c0cd777dbb20f4640a12eb91d5ca",
+      "evidence": "rollout-2026-11-06T12-01-44-01a1b206-10d0-7a92-9bed-6092ce1ef06a.jsonl:352[2].text.comments[0]"
+    },
+    {
+      "original_url": "https://github.com/uibcdf/pharmacophoremt/issues/106#issuecomment-6681652721",
+      "sha256": "e3548defe6a62212d230a5e607aa38440209786e2f0842487c84b61a278db684",
+      "evidence": "rollout-2026-11-06T12-01-44-01a1b206-10d0-7a92-9bed-6092ce1ef06a.jsonl:352[2].text.comments[1]"
+    }
+  ],
+  "cumulative_local_capture_recovery": {
+    "issues": 50,
+    "open": 8,
+    "closed": 42,
+    "comments": 23,
+    "remaining_issue_references": 122
+  },
+  "limitations": [
+    "Original issue bodies for #10, #23 and #106 remain unavailable",
+    "The first import and its 45 reported missing comments retain their original receipt",
+    "GitHub reconciliation remains pending"
+  ]
+}
