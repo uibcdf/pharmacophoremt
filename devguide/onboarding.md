@@ -1,9 +1,8 @@
 # Developer onboarding
 
-**Current pause — 2026-11-20:** follow the
-[pause/restart handoff](pause_and_restart_20261120.md) and current checkpoint.
-Development/setup examples and next-implementation pointers below require
-explicit human resumption. GitHub interaction remains prohibited independently.
+Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
+[current checkpoint](checkpoint.md) records the next action. The earlier workspace
+transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
 The [old PHMT clone has been retired](legacy_retirement_20261120.md). Its root
 is only an empty terminal placeholder; `molsyssuite@uibcdf_3.14` is no longer a

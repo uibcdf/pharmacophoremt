@@ -28,6 +28,12 @@ Feature + Shape models through the shared site constructor. It returns models
 in deterministic hypothesis order and a detached scientific report. Every model
 retains its selected sites, correspondence/source evidence and original attribution.
 
+The constructor accepts `skip_digestion=False` as a keyword-only control.
+With `True`, the constructor still validates the prepared source records,
+feature families, physical quantities, support and search bounds. Extraction
+and hypothesis discovery validate independently. A one-source hypothesis can
+be requested with `min_support=1`.
+
 PharmacophoreMT owns compatibility of pharmacophoric occurrences, hypothesis
 constraints and model construction. NetworkX owns generic graph enumeration.
 MolSysMT owns molecular recognition, selection, chemistry, coordinates and

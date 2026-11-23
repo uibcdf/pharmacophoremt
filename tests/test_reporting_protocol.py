@@ -22,6 +22,7 @@ class TestReportingProtocol(unittest.TestCase):
             {report.fields["issue"] for report in reports},
             {
                 "https://git.uibcdf.org/MolI/pharmacophoremt/issues/33",
+                "https://git.uibcdf.org/MolI/pharmacophoremt/issues/36",
                 "uibcdf/pharmacophoremt#2",
                 "uibcdf/pharmacophoremt#4",
                 "uibcdf/pharmacophoremt#10",

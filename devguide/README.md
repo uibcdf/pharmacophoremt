@@ -3,13 +3,9 @@
 [Issue tracking](ISSUE_TRACKING.md) records the internal Forgejo tracker,
 GitHub issue mappings and recovery status.
 
-**Paused at Liliana's request — 2026-11-20.** Start with the
-[current checkpoint](checkpoint.md) and [new pause/restart handoff](pause_and_restart_20261120.md).
-Migration/cleanup are recorded under Forgejo #33/#34; the earlier
-[2026-11-15 handoff](pause_and_restart_20261115.md) is historical. Development
-resumes through Forgejo only after explicit human resumption. GitHub interaction
-remains prohibited independently. Private/build assets have verified local
-continuity backups and are intentionally not pushed to Git.
+Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
+[current checkpoint](checkpoint.md) records the next action. The earlier workspace
+transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
 This directory is the team's maintained development context. Start with
 **[onboarding](onboarding.md)** when joining or moving machines, then the
@@ -21,7 +17,7 @@ use Spanish. Repository/suite instructions retain their authority.
 
 | Need | Read |
 | --- | --- |
-| Resume after this pause | [2026-11-20 handoff](pause_and_restart_20261120.md), [checkpoint](checkpoint.md), [pause audit](evidence/pause_checkpoint_20261120.json) |
+| Review the November 20 pause and restart | [2026-11-20 handoff](pause_and_restart_20261120.md), [checkpoint](checkpoint.md), [pause audit](evidence/pause_checkpoint_20261120.json) |
 | Continue through Forgejo | [Transition record](forgejo_transition_20261119.md), [checkpoint](checkpoint.md), [issue mappings](ISSUE_TRACKING.md) |
 | Review removed legacy artifacts / reconstruct a historical checkout | [Cleanup record](legacy_cleanup_20261120.md), [allowlist/receipt](evidence/legacy_cleanup_20261120.json) |
 | Review final old-clone retirement | [Retirement record](legacy_retirement_20261120.md), [custody/recovery receipt](evidence/legacy_retirement_20261120.json) |

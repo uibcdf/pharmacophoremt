@@ -25,6 +25,10 @@ CONTRACTS = [
         caller="pharmacophoremt.modeler.aligned_cliques.get_aligned_consensus_hypotheses",
         admits="signature",
     ),
+    FunctionContract(
+        caller="pharmacophoremt.modeler.aligned_cliques.from_aligned_ligand_cliques",
+        admits="signature",
+    ),
 ]
 
 CONFIG = DigestConfig(

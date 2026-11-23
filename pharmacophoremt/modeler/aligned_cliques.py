@@ -13,12 +13,15 @@ from pharmacophoremt._private.arg_digestion.argument._contracts import (
     digest_direction_tolerance,
     digest_distance_tolerance,
     digest_feature_inventories,
+    digest_features,
     digest_ligand_ids,
+    digest_ligands,
     digest_max_cliques,
     digest_max_combinations,
     digest_max_graph_nodes,
     digest_min_sites,
     digest_min_support,
+    digest_radius,
 )
 from pharmacophoremt._private.arg_digestion.native_consensus import CONFIG
 from pharmacophoremt._private.molsysmt import detached
@@ -377,7 +380,7 @@ def get_aligned_consensus_hypotheses(
 
 
 @signal(tags=["modeling", "consensus", "aligned_ligands"])
-@arg_digest()
+@arg_digest(config=CONFIG, minimum_ligand_records=1)
 @attributed("molsysmt", "pyunitwizard", model_results=True)
 def from_aligned_ligand_cliques(
     ligands,
@@ -392,13 +395,14 @@ def from_aligned_ligand_cliques(
     max_cliques=1000,
     max_combinations=10000,
     name=None,
+    skip_digestion=False,
 ):
     """Build alternative Feature + Shape consensus models from prepared aligned ligands.
 
     Parameters
     ----------
     ligands : sequence of dict
-        Unique ligand_id/molecular_system records; optional selection,
+        One or more unique ligand_id/molecular_system records; optional selection,
         structure_index and chemical_state default to 'all', 0 and 'reference'.
     features : sequence of str
         Classical families extracted through MolSysMT-supported get_features.
@@ -412,6 +416,10 @@ def from_aligned_ligand_cliques(
         Explicit discovery bounds; exceeding a bound raises PHMT-E107.
     name : str, optional
         Model name prefix; each name includes its deterministic hypothesis ID.
+    skip_digestion : bool, default=False
+        Bypass ordinary digestion for canonical expert inputs. Native source,
+        feature, support, physical and budget checks still run before extraction.
+        Feature extraction and hypothesis discovery keep their own validation.
 
     Returns
     -------
@@ -433,6 +441,16 @@ def from_aligned_ligand_cliques(
     >>> result = from_aligned_ligand_cliques([{'ligand_id':'a', 'molecular_system':a}, {'ligand_id':'b', 'molecular_system':b}])
     >>> models = result['models']
     """
+    ligands = digest_ligands(ligands, minimum_ligand_records=1)
+    features = digest_features(features)
+    min_support = digest_min_support(min_support)
+    min_sites = digest_min_sites(min_sites)
+    distance_tolerance = digest_distance_tolerance(distance_tolerance)
+    direction_tolerance = digest_direction_tolerance(direction_tolerance)
+    radius = digest_radius(radius)
+    max_graph_nodes = digest_max_graph_nodes(max_graph_nodes)
+    max_cliques = digest_max_cliques(max_cliques)
+    max_combinations = digest_max_combinations(max_combinations)
     if min_support > len(ligands) or not set(features) <= set(CLASSICAL_FEATURES):
         raise ArgumentError(
             argument="min_support/features",

@@ -1,5 +1,8 @@
 # Pause and restart checkpoint — 2026-11-20
 
+> Liliana resumed development on 2026-11-23. The [current checkpoint](checkpoint.md)
+> records the live state and next API work.
+
 Liliana explicitly requested a pause after Forgejo migration and legacy cleanup,
 with the four continuity questions below checked before stopping. Complete this
 handoff's documentary delivery, then do not start implementation, scientific

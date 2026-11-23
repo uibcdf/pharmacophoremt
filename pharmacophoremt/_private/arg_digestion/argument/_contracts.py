@@ -854,25 +854,27 @@ def digest_ligand_ids(obj):
     return list(obj)
 
 
-def digest_ligands(obj):
+def digest_ligands(ligands, *, minimum_ligand_records=None):
+    minimum = 2 if minimum_ligand_records is None else minimum_ligand_records
     required = {"ligand_id", "molecular_system"}
     allowed = required | {"selection", "structure_index", "chemical_state"}
     if (
-        not isinstance(obj, (list, tuple))
-        or len(obj) < 2
+        not isinstance(ligands, (list, tuple))
+        or len(ligands) < minimum
         or any(
             not isinstance(entry, dict)
             or not required <= entry.keys()
             or not entry.keys() <= allowed
-            for entry in obj
+            for entry in ligands
         )
     ):
+        count = "one" if minimum == 1 else "two"
         raise ArgumentError(
             argument="ligands",
-            reason="provide at least two ligand_id/molecular_system records with optional selection, structure_index and chemical_state",
+            reason=f"provide at least {count} ligand_id/molecular_system records with optional selection, structure_index and chemical_state",
         )
-    digest_ligand_ids([entry["ligand_id"] for entry in obj])
-    return list(obj)
+    digest_ligand_ids([entry["ligand_id"] for entry in ligands])
+    return list(ligands)
 
 
 def digest_reference_inventory(obj):

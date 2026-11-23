@@ -1,11 +1,22 @@
 # Current development checkpoint
 
-**Paused at Liliana's request — 2026-11-20.** The final
-[pause/restart handoff](pause_and_restart_20261120.md) answers the four custody,
-cleanup and delivery questions. Finish the recorded documentary delivery only;
-resume development/calculation/environment work after explicit human resumption.
-GitHub remains separately prohibited. Current next-API pointers below apply only
-after that resumption. Private/build assets are local and intentionally outside Git.
+Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
+The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
+local assets and retirement checks. GitHub access remains prohibited.
+
+## Aligned clique model admission — 2026-11-23
+
+`from_aligned_ligand_cliques` now declares the keyword-only
+`skip_digestion=False` option and uses the definition-owned ArgDigest contract.
+Native validators check prepared ligand records, feature families, physical
+quantities and search bounds before extraction. The public children validate
+independently. One ligand is still accepted with `min_support=1`.
+The 581 passing source cases include 40 new controls. Evidence and scope are in
+[Forgejo #36](https://git.uibcdf.org/MolI/pharmacophoremt/issues/36) and its [archived report](archive/aligned_clique_model_argument_controls.md).
+
+The next increment is **`from_rigid_ligands`**. Start by mapping its native
+admission and rigid fit, trial and layout bounds before adding the explicit
+control. The broader API inventory and later-head qualification remain open.
 
 ## Final legacy retirement — 2026-11-20
 
@@ -19,7 +30,7 @@ artifact directories retained so current copies no longer depend on the old root
 [Forgejo #35](https://git.uibcdf.org/MolI/pharmacophoremt/issues/35) owns the
 [receipt](evidence/legacy_retirement_20261120.json), interruptions and recovery.
 Post-retirement custody, Git connectivity and isolated new-environment imports
-pass. The scientific pause and next API increment remain unchanged.
+passed before development resumed.
 
 ## Forgejo receiving — 2026-11-19
 
@@ -72,7 +83,7 @@ environment closure and wider scientific compatibility remain separate gates.
 
 ## Scientific position and next action
 
-Latest completed implementation remains [GitHub #238's hypothesis controls](hypothesis_argument_controls.md),
+The preceding implementation was [GitHub #238's hypothesis controls](hypothesis_argument_controls.md),
 producer 38a3ce23331e2436987f94d87832f93fe8402fd6, previously received at f1f283e.
 It adds explicit keyword-only `skip_digestion=False` and definition-owned
 ArgDigest admission to `get_aligned_consensus_hypotheses`. Nine native validators
@@ -89,12 +100,10 @@ their original identities. Migration checks add only their stated scope.
 The original rigid 512 MiB DATA MemoryError/empty XML and later unchanged
 25-case pass with 1 GiB DATA remain distinct.
 
-After explicit resumption, continue the [bounded API inventory](consensus_argument_controls.md)
-with **`from_aligned_ligand_cliques`**, then **`from_rigid_ligands`**. Open native
-Forgejo issues for new increments, linking unavailable historical GitHub #6
-rather than aliasing its number. Broader #6 remains partial. The mature pre-1.0
-staircase and [roadmap](roadmap.md) remain the accepted direction. No new
-scientific implementation is part of this migration.
+Continue the [bounded API inventory](consensus_argument_controls.md) with
+`from_rigid_ligands` under a new Forgejo issue linked to historical GitHub #6.
+The broader #6 migration remains partial. The mature pre-1.0 plan is in the
+[roadmap](roadmap.md).
 
 ## Gates and recovery that remain open
 

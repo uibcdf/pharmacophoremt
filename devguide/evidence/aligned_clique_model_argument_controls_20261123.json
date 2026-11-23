@@ -1,0 +1,113 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/36",
+  "date": "2026-11-23",
+  "base_commit": "de466ed6ecf22610805d853f5ea70a447950945a",
+  "scope": "Native aligned clique model argument admission and source regression controls",
+  "python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+  "python_version": "3.14.10",
+  "pytest_receptor": "1.2.2, retained published wheel overlay",
+  "attempts": {
+    "baseline": {
+      "cases": 38,
+      "failed": 36,
+      "passed": 2,
+      "exit_code": 1,
+      "interruption": null,
+      "xml_sha256": "a406571494356a6facb722feb00e2f49a1cfa76181d076bb2c059219799d914a",
+      "elapsed_seconds": 6.01,
+      "max_observed_family_rss_bytes": 288325632,
+      "min_available_bytes": 52622749696
+    },
+    "focused": {
+      "cases": 38,
+      "passed": 36,
+      "failed": 2,
+      "exit_code": 1,
+      "interruption": null,
+      "xml_sha256": "f9bdccca842c22528a408882d647a502d7d04163efccc60110d7ca494188a295",
+      "elapsed_seconds": 5.01,
+      "max_observed_family_rss_bytes": 290881536,
+      "min_available_bytes": 51761553408
+    },
+    "scoped-source": {
+      "cases": 424,
+      "passed": 424,
+      "exit_code": 0,
+      "interruption": null,
+      "xml_sha256": "c39d8398d46da99877d59d9058e7be21a82c490a83cad00ba36d6d441e07593d",
+      "elapsed_seconds": 13.02,
+      "max_observed_family_rss_bytes": 410439680,
+      "min_available_bytes": 51354107904
+    },
+    "final-source": {
+      "cases": 581,
+      "passed": 505,
+      "failed": 76,
+      "exit_code": 1,
+      "interruption": null,
+      "xml_sha256": "e0fdca4c6f746b25ff9e92d9cd858c5b05d4c81fe39b29d3d55b0898b6b7af21",
+      "elapsed_seconds": 17.02,
+      "max_observed_family_rss_bytes": 335994880,
+      "min_available_bytes": 50910244864
+    },
+    "accepted-source": {
+      "cases": 581,
+      "passed": 581,
+      "exit_code": 0,
+      "interruption": null,
+      "xml_sha256": "d9d083f0b904dd1eed3238198987f4daa97055676eab7b48b60bde260bfc72a7",
+      "elapsed_seconds": 17.02,
+      "max_observed_family_rss_bytes": 368885760,
+      "min_available_bytes": 53132902400,
+      "groups": {
+        "tests.test_aligned_clique_model_argument_controls": 40,
+        "tests.test_aligned_cliques": 25,
+        "tests.test_aligned_model_argument_controls": 99,
+        "tests.test_clique_argument_controls": 115,
+        "tests.test_clique_distance_boundary": 76,
+        "tests.test_hypothesis_argument_controls": 131,
+        "tests.test_model_dispatch_contract": 56,
+        "tests.test_nested_facade_contracts": 39
+      }
+    }
+  },
+  "source_sha256": {
+    "pharmacophoremt/modeler/aligned_cliques.py": "7b46dfa50bfb641fb1a3c1e2220c1b7960ef38024f8bd15706efa904d7b4858e",
+    "pharmacophoremt/_private/arg_digestion/native_consensus.py": "b71e0e3fcfa70f350114001a33313cc342f853260e8c16ebbe52f3b01b2e555c",
+    "pharmacophoremt/_private/arg_digestion/argument/_contracts.py": "4569f7e067e28df361c9127201b77f38ad0c1a3924b130c7a83374a36a6e0040",
+    "tests/test_aligned_clique_model_argument_controls.py": "ad7c390ae8ca994eb753352180ee5bc0ff66680e06ec601619d4044fd00740a7"
+  },
+  "original_guard_sha256": "65b9bf89b59efd376be750feb3b26454d3166c747e83c919d6837ce5a624b40f",
+  "preserved_scientific_constructor_body_ast_equal": true,
+  "other_aligned_clique_module_functions_ast_equal": true,
+  "resource_controls": {
+    "cpu_affinity": [
+      19
+    ],
+    "numerical_threads": 1,
+    "nice": 19,
+    "io_priority": "idle",
+    "data_limit_bytes_per_process": 1073741824,
+    "cpu_seconds_per_process": 120,
+    "wall_seconds": 1200,
+    "observed_family_rss_stop_bytes": 1073741824,
+    "physical_memory_available_reserve_fraction": 0.2,
+    "own_envelope_bytes": 1610612736,
+    "allocation": null,
+    "aggregate_cgroup": false,
+    "resource_capacity_reserved": false
+  },
+  "limitations": [
+    "Source testing in one editable environment",
+    "Full remote, installed and public artifact qualification remain open"
+  ],
+  "local_receipt_archive": "build/phmt-aligned-clique-model-k22383/receipt.tar.gz",
+  "quality_checks": {
+    "ruff": "pass",
+    "ruff_format": "561 files already formatted",
+    "report_indexes": "current",
+    "reporting_unit_tests_passed": 6,
+    "git_diff_check": "pass"
+  },
+  "local_receipt_archive_sha256": "4a2d9438b9c8514fc6df9b83abe903f649f1b84240e1c766ac0c1fe94b05fa34"
+}

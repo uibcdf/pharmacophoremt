@@ -5,10 +5,11 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (174)
+### Resolved (175)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
+- [`aligned_clique_model_argument_controls.md`](aligned_clique_model_argument_controls.md) — [Forgejo #36](https://git.uibcdf.org/MolI/pharmacophoremt/issues/36) — Add explicit ArgDigest controls to aligned clique model construction. *(resolved, measured)*
 - [`aligned_model_argument_controls.md`](aligned_model_argument_controls.md) — [#234](https://github.com/uibcdf/pharmacophoremt/issues/234) — Expose aligned-ligand model control preserving reference scope, child admission and source custody. *(resolved, measured)*
 - [`alignment_argument_controls.md`](alignment_argument_controls.md) — [#218](https://github.com/uibcdf/pharmacophoremt/issues/218) — Expose independent alignment digestion control and enforce native mapping geometry. *(resolved, measured)*
 - [`analytical_upper_bound_platform.md`](analytical_upper_bound_platform.md) — [#143](https://github.com/uibcdf/pharmacophoremt/issues/143) — Diagnose the exact upper-bound analytical comparison failure on macOS. *(resolved, reproduced)*

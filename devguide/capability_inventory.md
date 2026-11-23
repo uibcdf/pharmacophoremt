@@ -1,19 +1,24 @@
 # Current capability inventory
 
-**Current pause — 2026-11-20:** follow the
-[pause/restart handoff](pause_and_restart_20261120.md) and current checkpoint.
-Development/setup examples and next-implementation pointers below require
-explicit human resumption. GitHub interaction remains prohibited independently.
+Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
+[current checkpoint](checkpoint.md) records the next action. The earlier workspace
+transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
-## Current Forgejo continuation and post-0.6.0 controls — 2026-11-19
+## Aligned clique model argument controls — 2026-11-23
+
+[Forgejo #36](https://git.uibcdf.org/MolI/pharmacophoremt/issues/36) adds explicit `skip_digestion=False`
+for `from_aligned_ligand_cliques`, with native checks before extraction and
+independent validation in public children. [Source evidence and scope](archive/aligned_clique_model_argument_controls.md)
+cover both admission paths and the existing one-ligand case with support one.
+Next `from_rigid_ligands`. Broader API adoption and full qualification remain open.
+
+## Forgejo continuation and post-0.6.0 controls — 2026-11-19
 
 Local work resumes via Forgejo under the [checkpoint](checkpoint.md) and
 [transition record](forgejo_transition_20261119.md); GitHub remains unavailable
 and must not be probed. Migration changes development continuity and report URLs,
-not scientific capability. Latest completed science is still [#238](hypothesis_argument_controls.md),
-with the original 561 selected cases/context. The [bounded modeling inventory](consensus_argument_controls.md)
-remains partial: next `from_aligned_ligand_cliques`, then `from_rigid_ligands`.
-Current environment and full qualification limitations remain explicit.
+not scientific capability. At the migration checkpoint, [#238](hypothesis_argument_controls.md) was the
+latest completed increment, with 561 selected cases per context.
 
 ## 0.6.0 source tag delivered — 2026-11-14 local date
 
