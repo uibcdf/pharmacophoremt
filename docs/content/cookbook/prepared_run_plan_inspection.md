@@ -65,3 +65,7 @@ a new linked run even when molecular inputs are unchanged. Historical reading
 uses the [independent saved view](recoverable_prepared_screening.md#inspect-and-export-the-saved-view),
 which retains original evidence without molecular reexecution. This addition
 changes console display, with existing plan/query/run formats unchanged.
+
+If opening the run refuses the supplied binding, use the
+[restart diagnostic](recoverable_prepared_screening.md#diagnose-a-refused-restart)
+to identify which original artifact or settings to check.

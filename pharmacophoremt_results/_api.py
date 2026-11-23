@@ -21,6 +21,10 @@ def _invoke(operation, function, *args, **kwargs):
         return function(*args, **kwargs)
     except ScreeningRunError:
         raise
+    except _store._RunBindingMismatch as error:
+        raise ScreeningRunError(
+            operation=operation, reason=str(error), binding=error.binding
+        ) from error
     except (OSError, ValueError, sqlite3.Error) as error:
         raise ScreeningRunError(operation=operation, reason=str(error)) from error
 
@@ -116,6 +120,10 @@ class ScreeningRunStore:
     @arg_digest(config=config("ScreeningRunStore.open"))
     def open(cls, path, *, query_bytes, context, manifest_path):
         """Reopen the same public-format run, checking bindings before mutation.
+
+        An incompatible saved binding raises ``ScreeningRunError`` with
+        ``extra["binding"]`` set to ``"query"``, ``"context"``, or ``"manifest"``
+        for the first mismatch in that order.
 
         Legacy experimental files cannot be resumed through this writer. Their
         explicit read-only admission in :class:`ScreeningRunView` is a separate

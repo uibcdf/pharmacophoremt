@@ -18,6 +18,15 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Prepared screening restart diagnostics — 2026-11-23
+
+[Forgejo #142](https://git.uibcdf.org/MolI/pharmacophoremt/issues/142) identifies
+the first incompatible query, runtime/execution context or manifest in both
+public reopen routes. The [source report](../archive/prepared_run_binding_diagnostics.md)
+records preservation of confirmed evidence and resumption of only the pending
+work after supplying matching inputs. The broader compatibility, usability and
+installed/public gates remain with this workstream.
+
 ## Native interface consumer inputs — 2026-11-12 local date
 
 The [H0/H1 handoff](../binding_interface_native_handoff.md) delivers the small

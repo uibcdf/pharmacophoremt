@@ -1,0 +1,179 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/142",
+  "parent": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/38",
+  "date": "2026-11-23",
+  "base_commit": "638472a6b2d1dd57555fe7dfa1f77d27351f1f30",
+  "scope": "Selected source checks for prepared-run reopen binding diagnostics and strict offline documentation build",
+  "python_env": "MolI_dev@3.14",
+  "python_version": "3.14.10",
+  "pytest_receptor": "1.2.2 retained published wheel overlay",
+  "source_sha256": {
+    "pharmacophoremt_results/_api.py": "77e7c0bd801fc06698c0e089873563f62e783e9bb1857a9181f52f3bd18c7578",
+    "pharmacophoremt_results/_store.py": "7a8710c9ce36c798e29118b0d5d56598ba5face163bf5ec95a0a8a61d04af926",
+    "tests/test_public_prepared_runs.py": "83c25ca5c7d605fc392fa2f53028a1713d629da53e42345f58a270dcfd48c1fd"
+  },
+  "baseline_and_final_guard_bytes_equal": true,
+  "baseline": {
+    "exit_code": 1,
+    "elapsed_seconds": 7.011,
+    "peak_observed_process_group_rss_bytes": 292225024,
+    "min_observed_available_memory_bytes": 54138355712,
+    "outcomes": {
+      "failed": 8,
+      "passed": 1
+    },
+    "test_groups": {
+      "tests.test_public_prepared_runs": 9
+    },
+    "xml_sha256": "73d01576c932e95486ffabb4b675ae86f40719ea0693ad76d742ade958c3df5a"
+  },
+  "selected": {
+    "exit_code": 0,
+    "elapsed_seconds": 27.034,
+    "peak_observed_process_group_rss_bytes": 541290496,
+    "min_observed_available_memory_bytes": 53721128960,
+    "outcomes": {
+      "passed": 113
+    },
+    "test_groups": {
+      "tests.test_public_prepared_runs": 23,
+      "tests.test_prepared_library_recovery": 22,
+      "tests.test_prepared_plan_inspection": 20,
+      "tests.test_public_run_results.TestPublicRunResults": 21,
+      "tests.test_public_run_cli.TestPublicRunCLI": 12,
+      "tests.test_public_run_exports.TestPublicRunExports": 15
+    },
+    "xml_sha256": "dd7e475a8ae449539a17d29a00bce0498eb56ed350317bdbe17a9e5c7487ec5f"
+  },
+  "first_docs_attempt": {
+    "exit_code": 1,
+    "elapsed_seconds": 2.004,
+    "peak_observed_process_group_rss_bytes": 130768896,
+    "min_observed_available_memory_bytes": 54154166272,
+    "failure": "sphinxcontrib.bibtex unavailable in the active environment"
+  },
+  "docs_offline": {
+    "exit_code": 0,
+    "elapsed_seconds": 12.016,
+    "peak_observed_process_group_rss_bytes": 309960704,
+    "min_observed_available_memory_bytes": 53906128896,
+    "sphinx": "9.2.0",
+    "strict": true,
+    "notebook_execution": "off",
+    "intersphinx_mapping": {},
+    "restart_anchor_verified": true,
+    "local_pure_python_overlay": {
+      "myst-nb": {
+        "version": "1.4.0",
+        "cache": "myst-nb-1.4.0-pyhcf101f3_0"
+      },
+      "myst-parser": {
+        "version": "5.1.0",
+        "cache": "myst-parser-5.1.0-pyhd8ed1ab_0"
+      },
+      "mdit-py-plugins": {
+        "version": "0.6.1",
+        "cache": "mdit-py-plugins-0.6.1-pyhd8ed1ab_0"
+      },
+      "markdown-it-py": {
+        "version": "4.2.0",
+        "cache": "markdown-it-py-4.2.0-pyhd8ed1ab_0"
+      },
+      "mdurl": {
+        "version": "0.1.2",
+        "cache": "mdurl-0.1.2-pyhd8ed1ab_1"
+      },
+      "jupyter-cache": {
+        "version": "1.0.1",
+        "cache": "jupyter-cache-1.0.1-pyhff2d567_0"
+      },
+      "tabulate": {
+        "version": "0.10.0",
+        "cache": "tabulate-0.10.0-pyhcf101f3_0"
+      },
+      "click": {
+        "version": "8.5.0",
+        "cache": "click-8.5.0-pyh5ded981_0"
+      },
+      "sphinx-tabs": {
+        "version": "3.5.0",
+        "cache": "sphinx-tabs-3.5.0-pyhd8ed1ab_0"
+      },
+      "sphinx-favicon": {
+        "version": "1.1.0",
+        "cache": "sphinx-favicon-1.1.0-pyhd8ed1ab_0"
+      },
+      "sphinx-design": {
+        "version": "0.7.0",
+        "cache": "sphinx-design-0.7.0-pyhd8ed1ab_0"
+      },
+      "sphinx-copybutton": {
+        "version": "0.5.2",
+        "cache": "sphinx-copybutton-0.5.2-pyhd8ed1ab_1"
+      },
+      "sphinx-remove-toctrees": {
+        "version": "1.0.0.post1",
+        "cache": "sphinx-remove-toctrees-1.0.0.post1-pyhd8ed1ab_1"
+      },
+      "sphinxcontrib-bibtex": {
+        "version": "2.7.0",
+        "cache": "sphinxcontrib-bibtex-2.7.0-pyhd8ed1ab_0"
+      },
+      "pybtex-docutils": {
+        "version": "1.0.3",
+        "cache": "pybtex-docutils-1.0.3-pyhcf101f3_4"
+      },
+      "pybtex": {
+        "version": "0.26.1",
+        "cache": "pybtex-0.26.1-pyhcf101f3_0"
+      },
+      "latexcodec": {
+        "version": "2.0.1",
+        "cache": "latexcodec-2.0.1-pyh9f0ad1d_0"
+      },
+      "pydata-sphinx-theme": {
+        "version": "0.24.0",
+        "cache": "pydata-sphinx-theme-0.24.0-pyh5ded981_0"
+      },
+      "accessible-pygments": {
+        "version": "0.0.5",
+        "cache": "accessible-pygments-0.0.5-pyhd8ed1ab_1"
+      }
+    }
+  },
+  "quality": {
+    "exit_code": 0,
+    "elapsed_seconds": 4.006,
+    "peak_observed_process_group_rss_bytes": 63893504,
+    "min_observed_available_memory_bytes": 54116859904,
+    "ruff": "check and format passed",
+    "reporting_tests_passed": 6,
+    "generated_indexes_current": true,
+    "editables_verified": [
+      "pharmacophoremt",
+      "pharmacophoremt_results"
+    ]
+  },
+  "resource_controls": {
+    "allocated_scheduler_job": false,
+    "cpu_affinity": [
+      19
+    ],
+    "threads": 1,
+    "nice": 19,
+    "io_priority": "idle",
+    "physical_memory_reserve_fraction": 0.2,
+    "data_limit_bytes_per_process": 1073741824,
+    "cpu_limit_seconds_per_process": 120,
+    "wall_limit_seconds_per_attempt": 1200,
+    "observed_family_rss_stop_bytes": 1073741824,
+    "capacity_reserved": false
+  },
+  "local_receipt_archive": "build/phmt-resume-binding-R7rbAs/receipt.tar.gz",
+  "archive_sha256": "2939925c4b46051bd8c584886cccc11343479cf84bcf26163c0df9f821907517",
+  "limits": [
+    "One editable development environment",
+    "No new release or installed/public/provider qualification",
+    "Exact software binding of existing stores remains in force"
+  ]
+}

@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (176)
+### Resolved (177)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -129,6 +129,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`prepared_receptor_continuation.md`](prepared_receptor_continuation.md) — [#52](https://github.com/uibcdf/pharmacophoremt/issues/52) — Qualify cached ERalpha receptor projections, exclusions and observed-contact model reconstruction. *(resolved, measured)*
 - [`prepared_receptor_sensitivity.md`](prepared_receptor_sensitivity.md) — [#85](https://github.com/uibcdf/pharmacophoremt/issues/85) — Qualify prespecified sensitivity on the cached prepared ERalpha receptor geometry. *(resolved, measured)*
 - [`prepared_rigid_search_continuation.md`](prepared_rigid_search_continuation.md) — [#50](https://github.com/uibcdf/pharmacophoremt/issues/50) — Qualify saved prepared queries through rigid recovery, selected negatives and frame-budget accounting. *(resolved, measured)*
+- [`prepared_run_binding_diagnostics.md`](prepared_run_binding_diagnostics.md) — [Forgejo #142](https://git.uibcdf.org/MolI/pharmacophoremt/issues/142) — Identify the first incompatible saved binding when reopening a prepared screening run. *(resolved, measured)*
 - [`prepared_workflow_schema_oracles.md`](prepared_workflow_schema_oracles.md) — [#102](https://github.com/uibcdf/pharmacophoremt/issues/102) — Compare complete curation payloads separately from the public native schema envelope. *(resolved, measured)*
 - [`profile_saved_run_scaling.md`](profile_saved_run_scaling.md) — [#144](https://github.com/uibcdf/pharmacophoremt/issues/144) — Measure saved-run inspection and export scaling with complete record verification. *(resolved, reproduced)*
 - [`proposal_argument_controls.md`](proposal_argument_controls.md) — [#229](https://github.com/uibcdf/pharmacophoremt/issues/229) — Expose local rigid-proposal digestion control while preserving finite-family scientific semantics. *(resolved, measured)*

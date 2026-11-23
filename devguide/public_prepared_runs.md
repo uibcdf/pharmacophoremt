@@ -140,6 +140,13 @@ fail visibly while preserving confirmed progress. The caller reopens its source
 from the beginning; no provider seek/replay capability is invented. Closing the
 result iterator stops further pulls without explicitly closing borrowed readers.
 
+The guided and expert reopen paths report the first mismatch through
+`ScreeningRunError.extra['binding']` as `query`, `context`, or `manifest` in that
+order. Admission still compares the exact query bytes, canonical context and
+original manifest identities. A missing manifest retains its file access cause.
+See the [restart recipe](../docs/content/cookbook/recoverable_prepared_screening.md#diagnose-a-refused-restart)
+and [source report](archive/prepared_run_binding_diagnostics.md).
+
 The read-only view owns a verified read transaction until close; close the writer
 before opening it, and close the view before resuming. Observed ranks include
 valid zero scores, exclude unscored failures and break ties by manifest ordinal.

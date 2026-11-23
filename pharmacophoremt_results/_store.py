@@ -57,6 +57,14 @@ _SCHEMA = {
 }
 
 
+class _RunBindingMismatch(ValueError):
+    """A supplied identity differs from its verified saved binding."""
+
+    def __init__(self, binding, reason):
+        super().__init__(reason)
+        self.binding = binding
+
+
 def _work_status(value):
     if value is not None and (type(value) is not str or value not in _WORK_STATUSES):
         raise ValueError("status must be matched, not_matched, failed, pending or None")
@@ -258,12 +266,13 @@ class ReferenceLedger:
         connection = _connect(path)
         try:
             configuration, saved_query = cls._read_configuration(connection)
-            if (
-                saved_query != query_bytes
-                or canonical_json(configuration["context"]) != context_text
-            ):
-                raise ValueError(
-                    "query or execution context is incompatible with this run"
+            if saved_query != query_bytes:
+                raise _RunBindingMismatch(
+                    "query", "query bytes are incompatible with this run"
+                )
+            if canonical_json(configuration["context"]) != context_text:
+                raise _RunBindingMismatch(
+                    "context", "execution context is incompatible with this run"
                 )
             actual = _manifest_identity(manifest_path)
             expected = tuple(
@@ -271,7 +280,9 @@ class ReferenceLedger:
                 for name in ("manifest_sha256", "work_sha256", "work_count")
             )
             if actual != expected:
-                raise ValueError("manifest is incompatible with this run")
+                raise _RunBindingMismatch(
+                    "manifest", "manifest is incompatible with this run"
+                )
             ledger = cls(connection, configuration, saved_query)
             ledger._verify_records()
             connection.commit()

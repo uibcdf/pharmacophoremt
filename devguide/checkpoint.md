@@ -4,6 +4,19 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Prepared screening restart diagnostics — 2026-11-23
+
+The guided writer and expert store identify the first incompatible saved binding
+as `query`, `context`, or `manifest` in `PHMT-E201`. The no-write guard exercises
+partial runs, independent saved reading and continuation of only the remaining
+work with the original inputs. The [source report](archive/prepared_run_binding_diagnostics.md)
+records 113 selected passing cases. [Forgejo #142](https://git.uibcdf.org/MolI/pharmacophoremt/issues/142)
+
+Under [Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38), review
+the recovery path when the software binding has changed. Use a retained run to
+check how the user can inspect original evidence and identify the inputs for a
+deliberately linked new run. Preserve the exact software-binding policy.
+
 ## Rigid ligand model admission — 2026-11-23
 
 `from_rigid_ligands` now declares keyword-only `skip_digestion=False` and uses
@@ -13,13 +26,6 @@ feature extraction. Its public children validate independently. The scientific
 body remains identical after admission. This completes explicit controls for
 the ten inspected modeling functions. Broader historical #6 adoption and full
 later-head qualification remain open. [Forgejo #37](https://git.uibcdf.org/MolI/pharmacophoremt/issues/37) · [Archived report](archive/rigid_model_argument_controls.md)
-
-The next increment is the prepared-input screening workflow in
-[Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38), recovered
-from historical #108. Review the existing guided and expert recipes and select
-one uncovered task in plan inspection, recovery or result interpretation. Use
-their recorded settings and outcomes as the reference before changing either
-route. See the [workflow scope](pending_proposals/qualify_public_library_workflow.md).
 
 ## Historical issue recovery — 2026-11-23
 

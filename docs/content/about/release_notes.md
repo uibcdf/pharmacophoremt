@@ -2,6 +2,10 @@
 
 ## Unreleased — toward 0.7.0
 
+- Identify whether the query, execution context, or manifest prevents reopening
+  a prepared screening run. `ScreeningRunError.extra['binding']` exposes the
+  same distinction to both guided and expert callers.
+
 - Add keyword-only `skip_digestion=False` to `modeler.from_rigid_ligands()`
   and `modeler.from_aligned_ligand_cliques()`. Native source, strategy, physical
   and budget validation applies in both modes. Public children keep independent

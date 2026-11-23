@@ -17,7 +17,12 @@ from pharmacophoremt.screening import (
     resume_prepared_run,
 )
 from pharmacophoremt.screening import prepared_runs as runtime
-from pharmacophoremt_results import ScreeningRunView, canonical_json
+from pharmacophoremt_results import (
+    ScreeningRunError,
+    ScreeningRunStore,
+    ScreeningRunView,
+    canonical_json,
+)
 from tests.test_prepared_library_recovery import observe_evaluations
 from tests.test_prepared_library_recovery import prepared_run as _shared_prepared_run
 from tests.test_prepared_library_reference import TrackedSource
@@ -143,22 +148,77 @@ def test_invalid_plan_is_refused_before_creating_a_run(prepared_run):
     assert not case["path"].exists()
 
 
-def test_changed_saved_plan_preserves_existing_run_and_reports_incompatibility(
-    prepared_run,
+@pytest.mark.parametrize("route", ["guided", "expert"])
+@pytest.mark.parametrize(
+    ("change", "binding"),
+    [
+        ("query", "query"),
+        ("context", "context"),
+        ("manifest", "manifest"),
+        ("multiple", "query"),
+    ],
+)
+def test_reopen_reports_the_incompatible_saved_binding(
+    prepared_run, monkeypatch, route, change, binding
 ):
     case = prepared_run
     with create(case) as run:
-        saved = list(run.resume(case["entries"]))
+        outcomes = run.resume(case["entries"])
+        first = next(outcomes)
+        outcomes.close()
     original = case["path"].read_bytes()
-    context = deepcopy(case["plan"].context)
-    context["execution"]["evaluation_options"]["selection"] = [3, 4, 5]
-    changed = replace(case["plan"], context_json=canonical_json(context))
-    with pytest.raises(ValueError):
-        with reopen(case, plan=changed):
-            pass
+    plan = case["plan"]
+    manifest = case["manifest"]
+    if change in {"query", "multiple"}:
+        plan = replace(plan, query_bytes=plan.query_bytes + b"\n")
+    if change in {"context", "multiple"}:
+        context = plan.context
+        context["execution"]["evaluation_options"]["selection"] = [3, 4, 5]
+        plan = replace(plan, context_json=canonical_json(context))
+    if change == "manifest":
+        alternate = manifest.with_name("alternate.jsonl")
+        alternate.write_bytes(b" " + manifest.read_bytes())
+        manifest = alternate
+    if change == "multiple":
+        manifest = manifest.with_name("missing.jsonl")
+
+    calls = observe_evaluations(monkeypatch)
+    with pytest.raises(ScreeningRunError) as refused:
+        if route == "guided":
+            reopen(case, plan=plan, manifest_path=manifest)
+        else:
+            ScreeningRunStore.open(
+                case["path"],
+                query_bytes=plan.query_bytes,
+                context=plan.context,
+                manifest_path=manifest,
+            )
+
+    error = refused.value
+    assert error.code == "PHMT-E201"
+    assert error.extra["binding"] == binding
+    assert binding in error.extra["reason"]
+    assert isinstance(error.__cause__, ValueError)
+    assert calls == []
     assert case["path"].read_bytes() == original
     with ScreeningRunView.open(case["path"]) as view:
-        assert list(view.results()) == saved
+        assert list(view.results()) == [first]
+    with reopen(case) as run:
+        assert [row["work_key"] for row in run.resume(case["entries"])] == ["work:1"]
+    assert calls == ["work:1"]
+
+
+def test_reopen_keeps_a_missing_manifest_as_a_filesystem_error(prepared_run):
+    case = prepared_run
+    with create(case):
+        pass
+    original = case["path"].read_bytes()
+    with pytest.raises(ScreeningRunError) as refused:
+        reopen(case, manifest_path=case["manifest"].with_name("missing.jsonl"))
+    assert refused.value.code == "PHMT-E201"
+    assert "binding" not in refused.value.extra
+    assert isinstance(refused.value.__cause__, FileNotFoundError)
+    assert case["path"].read_bytes() == original
 
 
 def test_changed_companion_execution_identity_is_refused_before_source_iteration(

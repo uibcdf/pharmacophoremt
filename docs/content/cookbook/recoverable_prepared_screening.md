@@ -151,6 +151,23 @@ recovers it. Confirmed failures remain unscored and are not retried in that run.
 Changed settings, queries or a deliberate failure retry require a new run identity,
 optionally linked with `parent_run_id`, retaining the original evidence.
 
+### Diagnose a refused restart
+
+Both `PreparedScreeningRun.open()` and `ScreeningRunStore.open()` report a saved
+binding mismatch as `ScreeningRunError` (`PHMT-E201`). The message names the first
+mismatch in the order below. In Python, read `error.extra.get('binding')` for the
+same distinction.
+
+| `binding` | What to check |
+| --- | --- |
+| `query` | Use the original native query bytes. `ScreeningRunView.query_bytes` provides the saved artifact. |
+| `context` | Compare the plan description with `ScreeningRunView.configuration['context']`. Check the effective settings, compatibility declarations and runtime identity. |
+| `manifest` | Use the original ordered JSONL manifest, including its exact bytes. A reformatted copy changes its file identity. |
+
+A missing manifest is a file access error. The saved outcomes remain readable
+after either refusal. With the original compatible inputs, resumption evaluates
+only the work that still needs confirmation.
+
 ## Read progress without screening
 
 Check saved progress without choosing a ranking criterion or loading the main

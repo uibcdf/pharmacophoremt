@@ -8,6 +8,15 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Prepared screening restart diagnostics — 2026-11-23
+
+The first [screening recovery increment](archive/prepared_run_binding_diagnostics.md)
+under [Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38) gives
+both writer routes actionable query, context and manifest mismatch diagnostics.
+Source checks exercise unchanged saved bytes and successful continuation. The
+next bounded task reviews the route from a retained run to a new linked run
+when the software binding changes.
+
 ## Rigid ligand model argument controls — 2026-11-23
 
 [Forgejo #37](https://git.uibcdf.org/MolI/pharmacophoremt/issues/37) adds explicit `skip_digestion=False` to
