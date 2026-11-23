@@ -23,14 +23,16 @@ route. See the [workflow scope](pending_proposals/qualify_public_library_workflo
 
 ## Historical issue recovery — 2026-11-23
 
-Forgejo holds 50 partial historical issue copies and 23 recovered comments.
-Forty-two are closed according to their resolved reports. Eight retain active
-or recorded follow-up. The second pass recovered #146 and #147 and matched 12
-additional comments by their original IDs. Nine standalone comments for #10,
-#23 and #106 are retained locally pending the original issue bodies. The
-[issue map](ISSUE_TRACKING.md#partial-recovery-from-local-captures) links the
-copies and owning reports. [First verification receipt](evidence/forgejo_partial_issue_recovery_20261123.json) ·
-[Follow-up receipt](evidence/forgejo_partial_issue_recovery_followup_20261123.json).
+Forgejo holds 101 partial historical issue copies and 24 recovered comments.
+Ninety-one are closed according to their resolved reports. Ten retain active or
+recorded follow-up. The third batch recovered 51 issue texts from creation
+requests with positive source responses and one comment for #238. The responses
+omit the original issue authors. Nine standalone comments for #10, #23 and #106
+remain local pending the original issue bodies. The [issue map](ISSUE_TRACKING.md#partial-recovery-from-local-captures)
+links the copies, owning reports and receipts. Seventy-one documented issue
+references await a source body. The next verification is a comparison with the
+original tracker after explicit GitHub resumption or with a newly available
+capture of the remaining records. [Creation receipt batch](evidence/forgejo_issue_creation_recovery_20261123.json).
 
 ## Aligned clique model admission — 2026-11-23
 
