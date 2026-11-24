@@ -10,9 +10,11 @@ import molsysmt as msm
 import numpy as np
 import pandas as pd
 import pytest
+from argdigest import UnknownArgumentError, describe_contract
 
 from pharmacophoremt import Pharmacophore
 from pharmacophoremt import pyunitwizard as puw
+from pharmacophoremt._private.arg_digestion.argument import _contracts
 from pharmacophoremt._private.smonitor.exceptions import (
     ArgumentError,
     PoseEvaluationError,
@@ -296,7 +298,8 @@ def test_scalar_exports_need_no_molecular_conversion_and_sdf_is_explicitly_retir
     assert not sdf.exists()
 
 
-def test_loo_requires_explicit_factory_and_uses_native_status_for_negatives():
+@pytest.mark.parametrize("skip", [False, True])
+def test_loo_requires_explicit_factory_and_uses_native_status_for_negatives(skip):
     source = system()
     query, _ = model_from_source(source)
     negative = system(
@@ -313,14 +316,127 @@ def test_loo_requires_explicit_factory_and_uses_native_status_for_negatives():
             return [query]
 
     with pytest.raises(ArgumentError, match="explicit"):
-        LeaveOneOutValidator(FixedModeler)
-    validator = LeaveOneOutValidator(FixedModeler, evaluator_factory=PoseEvaluator)
-    report = validator.run([source, negative, source], selection=[0, 1, 2])
+        LeaveOneOutValidator(FixedModeler, skip_digestion=skip)
+    validator = LeaveOneOutValidator(
+        FixedModeler, evaluator_factory=PoseEvaluator, skip_digestion=skip
+    )
+    report = validator.run([source, negative, source], skip, selection=[0, 1, 2])
     assert report["n_retrieved"] == 2 and report["loo_recall"] == pytest.approx(2 / 3)
     assert report["rounds"][1]["hit"] is False
     assert report["rounds"][1]["evaluation"]["status"] == "not_matched"
     with pytest.raises(PoseEvaluationError):
-        validator.run([source, "invalid", source], selection=[0, 1, 2])
+        validator.run([source, "invalid", source], skip, selection=[0, 1, 2])
+    with pytest.raises(UnknownArgumentError, match="structure_indices"):
+        validator.run([source, negative, source], skip, structure_indices=[0])
+
+
+@pytest.mark.parametrize(
+    "method,kind,admission",
+    [
+        ("__init__", inspect.Parameter.KEYWORD_ONLY, "signature"),
+        ("run", inspect.Parameter.POSITIONAL_OR_KEYWORD, "any"),
+    ],
+)
+def test_loo_controls_keep_defining_contracts(method, kind, admission):
+    class ApplicationValidator(LeaveOneOutValidator):
+        pass
+
+    operation = getattr(ApplicationValidator, method)
+    control = inspect.signature(operation).parameters["skip_digestion"]
+    assert control.kind is kind and control.default is False
+    plan = operation.digestion_plan
+    owner = f"pharmacophoremt.validation.loo.{method}"
+    assert plan.contract_owner == "definition" and plan.contract_caller == owner
+    assert describe_contract(plan.contracts.resolve(owner), plan.domains)["admits"] == (
+        admission
+    )
+
+
+def test_loo_run_rejects_nonboolean_before_entering_rounds():
+    validator = LeaveOneOutValidator(object, evaluator_factory=PoseEvaluator)
+    for value in (None, 1, "true"):
+        with pytest.raises(ArgumentError, match="skip_digestion"):
+            validator.run([], value)
+
+
+def test_loo_constructor_preserves_exact_threshold_and_closed_admission():
+    options = {"evaluator_factory": PoseEvaluator}
+    for flag in (None, 1, "true"):
+        with pytest.raises(ArgumentError, match="skip_digestion"):
+            LeaveOneOutValidator(object, **options, skip_digestion=flag)
+    for skip in (False, True):
+        for ratio in (True, "1", np.float64(1), 0.75):
+            with pytest.raises(ArgumentError, match="min_match_ratio"):
+                LeaveOneOutValidator(
+                    object, None, ratio, **options, skip_digestion=skip
+                )
+        with pytest.raises(TypeError, match="structure_index"):
+            LeaveOneOutValidator(
+                object, **options, skip_digestion=skip, structure_index=0
+            )
+
+
+def test_loo_delegates_original_options_and_keeps_each_control_local(monkeypatch):
+    sources = [object(), object()]
+    model_option, evaluator_option = object(), object()
+    first, _ = model_from_source(system())
+    second = Pharmacophore()
+    training, evaluated, seen = [], [], []
+
+    class Modeler:
+        def __init__(self, molecules, *, marker):
+            training.append((molecules, marker))
+
+        def build(self):
+            return [first, second]
+
+    class Evaluator(PoseEvaluator):
+        def run(self, molecules, *, system):
+            evaluated.append((molecules, system))
+            return [{"status": "matched", "fit_value": 1.0}]
+
+    def factory(query):
+        assert query is first
+        return evaluator
+
+    evaluator = Evaluator(first)
+    boolean = _contracts._boolean
+
+    default = LeaveOneOutValidator(
+        Modeler, {"marker": model_option}, evaluator_factory=factory
+    )
+    assert default.run(sources, system=evaluator_option)["loo_recall"] == 1.0
+
+    def observe(value, argument):
+        if argument == "skip_digestion":
+            seen.append(value)
+        return boolean(value, argument)
+
+    monkeypatch.setattr(_contracts, "_boolean", observe)
+    for flag in (False, True, np.bool_(False), np.bool_(True)):
+        seen.clear()
+        validator = LeaveOneOutValidator(
+            Modeler,
+            {"marker": model_option},
+            1,
+            evaluator_factory=factory,
+            skip_digestion=flag,
+        )
+        assert any(value is flag for value in seen) is (flag is not True)
+        for mode in (False, True, np.bool_(False), np.bool_(True)):
+            seen.clear()
+            report = validator.run(sources, mode, system=evaluator_option)
+            assert any(value is mode for value in seen) is (mode is not True)
+            assert report["loo_recall"] == 1.0
+            assert [item["held_out_idx"] for item in report["rounds"]] == [0, 1]
+            assert training[-2:] == [
+                ([sources[1]], model_option),
+                ([sources[0]], model_option),
+            ]
+            assert evaluated[-2:] == [
+                ([sources[0]], evaluator_option),
+                ([sources[1]], evaluator_option),
+            ]
 
 
 def test_facade_and_validation_callers_have_no_direct_molecular_backend_imports():

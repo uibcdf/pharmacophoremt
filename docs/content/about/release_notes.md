@@ -2,6 +2,9 @@
 
 ## Unreleased — toward 0.7.0
 
+- Add an explicit ArgDigest constructor control to `LeaveOneOutValidator`.
+  Each round forwards evaluator options intact to the selected native tool.
+
 - Add keyword-only `skip_digestion=False` to `RetrospectiveValidator`
   construction. Evaluator and scoring checks apply in both modes.
 

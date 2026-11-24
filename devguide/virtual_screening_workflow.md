@@ -78,8 +78,11 @@ the old partial-essential threshold is refused. Original counts, recorded
 failures, evaluated-subset denominators and metrics retain their contracts.
 
 `LeaveOneOutValidator(..., evaluator_factory=RigidPoseSearch)` constructs a
-native evaluator for each selected query. Additional run options reach that
-tool. A nonempty native result list can contain a negative, so retrieval uses
+native evaluator for each selected query. The constructor and `run()` each
+expose `skip_digestion=False` for their own calls. The
+[argument contract](archive/leave_one_out_argument_controls.md) preserves
+modeler options and forwards run options intact to the selected evaluator.
+A nonempty native result list can contain a negative, so retrieval uses
 `status`, not list length. Failed evaluation raises without producing recall.
 LOO still selects the first returned hypothesis, and evaluated-empty training
 consensus retains its historical no-query round. This transition does not qualify

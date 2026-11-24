@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (182)
+### Resolved (183)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -73,6 +73,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`installed_snapshot_test_support.md`](installed_snapshot_test_support.md) — [#199](https://github.com/uibcdf/pharmacophoremt/issues/199) — Declare feature-snapshot input assets required by installed test helpers. *(resolved, measured)*
 - [`interruption_process_isolation.md`](interruption_process_isolation.md) — [#192](https://github.com/uibcdf/pharmacophoremt/issues/192) — Qualify interruption guards without forking from a threaded test parent. *(resolved, measured)*
 - [`keep_source_matrix_cancellable.md`](keep_source_matrix_cancellable.md) — [#169](https://github.com/uibcdf/pharmacophoremt/issues/169) — Keep the scientific matrix stoppable while retaining skipped-needs recovery. *(resolved, measured)*
+- [`leave_one_out_argument_controls.md`](leave_one_out_argument_controls.md) — [Forgejo #188](https://git.uibcdf.org/MolI/pharmacophoremt/issues/188) — Add explicit leave-one-out argument controls and preserve delegated evaluator options. *(resolved, measured)*
 - [`legacy_clique_consensus.md`](legacy_clique_consensus.md) — [#18](https://github.com/uibcdf/pharmacophoremt/issues/18) — Legacy distance partitioning and clique support disagree with the matching criterion. *(resolved, measured)*
 - [`legacy_merge_metadata_ownership.md`](legacy_merge_metadata_ownership.md) — [#77](https://github.com/uibcdf/pharmacophoremt/issues/77) — Resolve legacy merge metadata loss and explicit mutable-site ownership. *(resolved, measured)*
 - [`live_reference_copy_review.md`](live_reference_copy_review.md) — [#60](https://github.com/uibcdf/pharmacophoremt/issues/60) — Qualify intentional molecular references and explicit independent source variants. *(resolved, measured)*

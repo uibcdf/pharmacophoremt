@@ -6,6 +6,7 @@ from argdigest import arg_digest
 from smonitor import signal
 
 from pharmacophoremt._private.arg_digestion.argument._contracts import digest_evaluator
+from pharmacophoremt._private.arg_digestion.validation_results import LOO_CONFIG
 from pharmacophoremt._private.smonitor.exceptions import (
     ArgumentError,
     PoseEvaluationError,
@@ -37,6 +38,10 @@ class LeaveOneOutValidator:
     evaluator_factory : callable
         Required factory called with each selected query. Return a native
         evaluator/search whose run() returns all per-input records, not a hit list.
+    skip_digestion : bool, default=False
+        Literal ``True`` skips the constructor's ArgDigest pass for canonical
+        arguments. The evaluator factory and historical threshold checks still
+        apply. Modeler options are passed to the chosen constructor.
 
     Examples
     --------
@@ -49,6 +54,7 @@ class LeaveOneOutValidator:
     >>> print(f"LOO recall: {report['loo_recall']:.2f}")
     """
 
+    @arg_digest(config=LOO_CONFIG)
     def __init__(
         self,
         modeler_class,
@@ -56,6 +62,7 @@ class LeaveOneOutValidator:
         min_match_ratio=1.0,
         *,
         evaluator_factory=None,
+        skip_digestion=False,
     ):
         if type(min_match_ratio) not in (int, float) or min_match_ratio != 1:
             raise ArgumentError(
@@ -72,7 +79,7 @@ class LeaveOneOutValidator:
         self.evaluator_factory = evaluator_factory
 
     @signal(tags=["validation", "loo", "run"])
-    @arg_digest(type_check=True)
+    @arg_digest(config=LOO_CONFIG)
     def run(self, molecules, skip_digestion=False, **evaluation_options):
         """Run LOO cross-validation.
 
@@ -80,6 +87,12 @@ class LeaveOneOutValidator:
         ----------
         molecules : list
             Prepared active molecules supported by the chosen modeler/evaluator.
+        skip_digestion : bool, default=False
+            Literal ``True`` skips this run's ArgDigest pass for canonical inputs.
+            This control is local to the call.
+        **evaluation_options
+            Passed intact to the selected evaluator's public ``run()`` in each
+            round. The evaluator owns admission of those options.
 
         Returns
         -------

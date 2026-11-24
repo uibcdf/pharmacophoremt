@@ -14,13 +14,23 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Leave-one-out argument controls — 2026-11-24
+
+[Forgejo #188](https://git.uibcdf.org/MolI/pharmacophoremt/issues/188) completes
+the `LeaveOneOutValidator` constructor and run declarations. The
+[verification report](../archive/leave_one_out_argument_controls.md) covers
+the default and bypass controls and the evaluator's independent argument
+validation. A separate probe reproduced the option rewrite in
+[`RetrospectiveValidator.run()`](https://git.uibcdf.org/MolI/pharmacophoremt/issues/189).
+Resolve that behavior before reviewing `summarize_rigid_consensus()`.
+
 ## Retrospective validator constructor argument control — 2026-11-24
 
 [Forgejo #187](https://git.uibcdf.org/MolI/pharmacophoremt/issues/187) completes
 the explicit constructor control for `RetrospectiveValidator`. Evaluator and
 score selection retain the same checks, and `run()` retains independent
 argument admission. The [verification report](../archive/retrospective_validator_argument_control.md)
-records the scope. Next review `LeaveOneOutValidator` under this partial audit.
+records the scope.
 
 ## Detached screening-result argument controls — 2026-11-23
 

@@ -1,0 +1,157 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/188",
+  "parent_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/40",
+  "date": "2026-11-24",
+  "base_commit": "e6e4b350500007663f4a197f7da7fe409b17b841",
+  "scope": "Leave-one-out validator constructor and run argument contracts",
+  "python_env": "MolI_dev@3.14",
+  "python_version": "3.14.10",
+  "pytest_receptor": "1.2.2 retained published wheel overlay",
+  "source_sha256": {
+    "pharmacophoremt/validation/loo.py": "0295a718b096e9aae74966017d8feb5cb497a1572b88b3efa048a189d575c11e",
+    "pharmacophoremt/_private/arg_digestion/validation_results.py": "6fa2f98ce93b9c6fc3c30b21067b11a21ff23f8fc339c7e17daa127d7369d710",
+    "tests/test_virtual_screening.py": "9b9668319716a708d689f3580b40ede60ca6722772bb3eddcb012e4baa51c705"
+  },
+  "baseline_guard_sha256": "97f80da6857fc374de91c9da8f689d24af8dc321e34349dd2a95543add0e598d",
+  "original_scientific_method_bodies_ast_equal": [
+    "__init__",
+    "run"
+  ],
+  "attempts": {
+    "baseline": {
+      "exit_code": 1,
+      "interruption": null,
+      "elapsed_seconds": 5.008,
+      "peak_observed_family_rss_bytes": 289660928,
+      "min_observed_available_memory_bytes": 53606772736,
+      "outcomes": {
+        "failed": 6,
+        "passed": 1
+      },
+      "groups": {
+        "tests.test_virtual_screening": 7
+      },
+      "xml_sha256": "02c4591dd757297f4ff4c3fd4dc77a86992211c1c3a33fe193ef4c8cfb733153",
+      "observation": "Initial delegation fixture used an empty pharmacophore; the corrected baseline reproduced the evaluator option rewrite."
+    },
+    "baseline_corrected": {
+      "exit_code": 1,
+      "interruption": null,
+      "elapsed_seconds": 5.008,
+      "peak_observed_family_rss_bytes": 290320384,
+      "min_observed_available_memory_bytes": 54096064512,
+      "outcomes": {
+        "failed": 6,
+        "passed": 1
+      },
+      "groups": {
+        "tests.test_virtual_screening": 7
+      },
+      "xml_sha256": "10e4899e62b00c73a39f68a072d95101add748c70c88d8653e47f94d5479d639"
+    },
+    "selected": {
+      "exit_code": 1,
+      "interruption": null,
+      "elapsed_seconds": 17.025,
+      "peak_observed_family_rss_bytes": 507625472,
+      "min_observed_available_memory_bytes": 53909483520,
+      "outcomes": {
+        "passed": 201,
+        "failed": 2
+      },
+      "groups": {
+        "tests.test_virtual_screening": 33,
+        "tests.test_ligand_based_facade": 27,
+        "tests.test_retrospective_contracts": 29,
+        "tests.test_nested_facade_contracts": 39,
+        "tests.test_saved_results": 75
+      },
+      "xml_sha256": "8e90ec918a284e48d8f2eaa1fbc07692c6991fe462b58493391ac4770ca97410",
+      "observation": "The new wrong-option case used two sources with a fixture requiring three. The final guard restores the fixture length so it reaches the native option check."
+    },
+    "selected_final": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 17.021,
+      "peak_observed_family_rss_bytes": 506458112,
+      "min_observed_available_memory_bytes": 53558759424,
+      "outcomes": {
+        "passed": 203
+      },
+      "groups": {
+        "tests.test_virtual_screening": 33,
+        "tests.test_ligand_based_facade": 27,
+        "tests.test_retrospective_contracts": 29,
+        "tests.test_nested_facade_contracts": 39,
+        "tests.test_saved_results": 75
+      },
+      "xml_sha256": "d22034f2e441ab0a367e9b5b5b7aa8fc8b32c0e831f090725d248b65e0ef7de4"
+    },
+    "docs": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 12.016,
+      "peak_observed_family_rss_bytes": 309182464,
+      "min_observed_available_memory_bytes": 53385494528
+    },
+    "quality": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 6.009,
+      "peak_observed_family_rss_bytes": 134422528,
+      "min_observed_available_memory_bytes": 53723537408
+    },
+    "related_probe": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 2.004,
+      "peak_observed_family_rss_bytes": 159805440,
+      "min_observed_available_memory_bytes": 54141992960
+    }
+  },
+  "analytical_fixture": {
+    "n_molecules": 3,
+    "n_retrieved": 2,
+    "negative_input_index": 1,
+    "checked_constructor_and_positional_run_controls": [
+      false,
+      true
+    ]
+  },
+  "related_probe_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/189",
+  "docs": {
+    "sphinx": "9.2.0",
+    "strict": true,
+    "notebook_execution": "off",
+    "intersphinx_mapping": {},
+    "leave_one_out_cookbook_section_verified": true
+  },
+  "quality": {
+    "ruff_passed": true,
+    "reporting_tests_passed": 6,
+    "report_indexes_current": true,
+    "editable_imports_verified": true
+  },
+  "resource_controls": {
+    "allocated_scheduler_job": false,
+    "cpu_affinity": [
+      19
+    ],
+    "threads": 1,
+    "nice": 19,
+    "io_priority": "idle",
+    "physical_memory_reserve_fraction": 0.2,
+    "data_limit_bytes_per_process": 1073741824,
+    "cpu_limit_seconds_per_process": 120,
+    "wall_limit_seconds_per_attempt": 1200,
+    "observed_family_rss_stop_bytes": 1073741824,
+    "capacity_reserved": false
+  },
+  "local_receipt_archive": "build/phmt-loo-admission-qzbCmY/receipt.tar.gz",
+  "receipt_archive_sha256": "76441e1902587d601145114fdfa1588d6b694d6a87336e5efa1f1a1a41235009",
+  "limits": [
+    "One editable source environment",
+    "Analytical fixtures",
+    "Broader historical #6 adoption and installed/public/platform qualification remain open"
+  ]
+}

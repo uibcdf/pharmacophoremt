@@ -80,3 +80,16 @@ at this constructor, rather than a delayed native_options error. Application
 subclasses keep the defining constructor contract. Explicit skip_digestion=True
 retains mandatory method/prepared-input/legacy preparation checks; it does not
 generate conformers or relax the scientific method. No new aliases are introduced.
+
+## Leave one ligand out
+
+`LeaveOneOutValidator` builds a model with each ligand held out in turn, then
+tests that ligand with a native evaluator created from the first hypothesis.
+Pass modeler settings in `modeler_kwargs` and evaluator settings to `run()`.
+The chosen modeler and evaluator each validate their own options.
+
+The constructor accepts keyword-only `skip_digestion=False`. For canonical
+arguments, literal `True` skips that call's ArgDigest pass. `run()` has its own
+control and still accepts it as the second positional argument. Each control
+applies only to its own call. Factory requirements and per-round status and
+failure accounting apply in both modes.

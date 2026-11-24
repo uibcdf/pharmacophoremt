@@ -8,6 +8,13 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Leave-one-out argument controls — 2026-11-24
+
+The [leave-one-out validator](archive/leave_one_out_argument_controls.md)
+owns the constructor's closed signature and the run's input and boolean checks.
+The factory may supply a native evaluator subclass with its own options.
+Each round delegates those options intact and reads its native status.
+
 ## Retrospective validator constructor argument control — 2026-11-24
 
 The [constructor](archive/retrospective_validator_argument_control.md) explicitly

@@ -4,6 +4,8 @@ from argdigest import DigestConfig, FunctionContract
 
 from pharmacophoremt import _argdigest
 
+from .argument._contracts import digest_molecules, digest_skip_digestion
+
 CONTRACTS = [
     FunctionContract(
         caller=f"pharmacophoremt.validation.saved_results.{name}", admits="signature"
@@ -26,6 +28,14 @@ CONTRACTS = [
     FunctionContract(
         caller="pharmacophoremt.validation.retrospective.run", admits="any"
     ),
+    FunctionContract(
+        caller="pharmacophoremt.validation.loo.__init__", admits="signature"
+    ),
+    FunctionContract(
+        caller="pharmacophoremt.validation.loo.run",
+        admits="any",
+        description="Forward options intact to the evaluator returned by the factory.",
+    ),
 ]
 
 CONFIG = DigestConfig(
@@ -34,6 +44,21 @@ CONFIG = DigestConfig(
     standardizer=_argdigest.STANDARDIZER,
     strictness=_argdigest.STRICTNESS,
     skip_param=_argdigest.SKIP_PARAM,
+    function_source=__name__,
+    contract_owner="definition",
+)
+
+# Digest only the LOO run's input collection and the local boolean control.
+# The constructor checks its own invariants and borrows the modeler's options.
+# The factory may return an application subclass with its own run options.
+ARGUMENT_DIGESTERS = {
+    "molecules": digest_molecules,
+    "skip_digestion": digest_skip_digestion,
+}
+LOO_CONFIG = DigestConfig(
+    digestion_source=__name__,
+    digestion_style="registry",
+    strictness="ignore",
     function_source=__name__,
     contract_owner="definition",
 )

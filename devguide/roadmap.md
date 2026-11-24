@@ -8,12 +8,21 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Leave-one-out argument controls — 2026-11-24
+
+The [leave-one-out validator](archive/leave_one_out_argument_controls.md)
+exposes independent argument controls for construction and execution.
+Modeler and evaluator options retain their respective owners in each round.
+The same default-path option rewrite is reproducible in
+[`RetrospectiveValidator.run()`](https://git.uibcdf.org/MolI/pharmacophoremt/issues/189).
+Address that case, then review `summarize_rigid_consensus()` under the
+historical #6 audit.
+
 ## Retrospective validator constructor argument control — 2026-11-24
 
 The [retrospective validator](archive/retrospective_validator_argument_control.md)
 now exposes the constructor control and retains independent admission in
-`run()` and the selected evaluator. Next review the `LeaveOneOutValidator`
-entry points under the broader historical #6 audit.
+`run()` and the selected evaluator.
 
 ## Detached screening-result argument controls — 2026-11-23
 
