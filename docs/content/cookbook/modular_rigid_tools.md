@@ -160,9 +160,11 @@ assert all(item['joint_ligand_ids'] == ['a', 'b']
 ```
 
 Summary reading performs no molecular calculation and adds no citation. It
-validates completion/count consistency and separates proposals, fits, accepted
-placements, observed matches and jointly supported hypotheses. Coverage is not
-affinity. Keep the original attribution alongside the summary, as in the
+validates completion, count consistency and hypothesis site references. It
+separates proposals, fits, accepted placements, observed matches and jointly
+supported hypotheses. Callers with canonical arguments may pass the
+keyword-only `skip_digestion=True` to skip the ArgDigest pass. The report checks
+still apply. Keep the original attribution alongside the summary, as in the
 [attribution recipe](attribution.md).
 
 ## Compare strategies reproducibly

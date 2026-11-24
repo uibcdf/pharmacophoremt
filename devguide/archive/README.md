@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (184)
+### Resolved (185)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -170,6 +170,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`retrospective_validator_argument_control.md`](retrospective_validator_argument_control.md) — [Forgejo #187](https://git.uibcdf.org/MolI/pharmacophoremt/issues/187) — Add the explicit ArgDigest control to RetrospectiveValidator construction. *(resolved, measured)*
 - [`reuse_saved_progress.md`](reuse_saved_progress.md) — [#145](https://github.com/uibcdf/pharmacophoremt/issues/145) — Reuse verified criterion-independent counts within one immutable saved view. *(resolved, reproduced)*
 - [`rigid_argument_controls.md`](rigid_argument_controls.md) — [#215](https://github.com/uibcdf/pharmacophoremt/issues/215) — Expose independent public digestion controls on rigid pharmacophore search. *(resolved, measured)*
+- [`rigid_consensus_summary_argument_control.md`](rigid_consensus_summary_argument_control.md) — [Forgejo #190](https://git.uibcdf.org/MolI/pharmacophoremt/issues/190) — Add explicit rigid consensus summary control and validate saved site references. *(resolved, measured)*
 - [`rigid_model_argument_controls.md`](rigid_model_argument_controls.md) — [Forgejo #37](https://git.uibcdf.org/MolI/pharmacophoremt/issues/37) — Add explicit ArgDigest controls to rigid ligand consensus construction. *(resolved, measured)*
 - [`rigid_negative_ranking_contract.md`](rigid_negative_ranking_contract.md) — [#63](https://github.com/uibcdf/pharmacophoremt/issues/63) — Define a frame-independent molecular ranking contract for completed rigid negatives. *(resolved, measured)*
 - [`saved_run_argument_controls.md`](saved_run_argument_controls.md) — [Forgejo #185](https://git.uibcdf.org/MolI/pharmacophoremt/issues/185) — Add explicit ArgDigest controls to saved screening-run summary and comparison. *(resolved, measured)*

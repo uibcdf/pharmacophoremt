@@ -1,16 +1,21 @@
 """Read-only scientific and workload summaries of rigid consensus reports."""
 
 from copy import deepcopy
+from numbers import Integral
 
 from argdigest import arg_digest
 from smonitor import signal
 
+from pharmacophoremt._private.arg_digestion.argument._contracts import (
+    digest_consensus_report,
+)
+from pharmacophoremt._private.arg_digestion.validation_results import CONFIG
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 
 
 @signal(tags=["validation", "consensus", "summary"])
-@arg_digest()
-def summarize_rigid_consensus(consensus_report):
+@arg_digest(config=CONFIG)
+def summarize_rigid_consensus(consensus_report, *, skip_digestion=False):
     """Summarize a completed rigid consensus report without another calculation.
 
     Parameters
@@ -18,6 +23,9 @@ def summarize_rigid_consensus(consensus_report):
     consensus_report : dict
         Detached result['report'] from modeler.from_rigid_ligands, including one
         pivot and all input sources, placements and layouts. Saved JSON works.
+    skip_digestion : bool, default=False
+        Literal ``True`` skips the ArgDigest pass for canonical inputs. Checks of
+        report completion, counts and hypothesis site references still apply.
 
     Returns
     -------
@@ -41,7 +49,7 @@ def summarize_rigid_consensus(consensus_report):
     >>> n_models = summary['n_models']
     """
     try:
-        return _summarize(consensus_report)
+        return _summarize(digest_consensus_report(consensus_report))
     except ArgumentError:
         raise
     except (KeyError, IndexError, TypeError, ValueError) as error:
@@ -247,10 +255,24 @@ def _summarize(report):
                 reason="cannot summarize incomplete layout discovery",
             )
         for hypothesis in consensus["hypotheses"]:
-            sites = [
-                consensus["candidate_sites"][index]
-                for index in hypothesis["site_indices"]
-            ]
+            candidates = consensus["candidate_sites"]
+            indices = hypothesis["site_indices"]
+            if (
+                not isinstance(indices, (list, tuple))
+                or not indices
+                or any(
+                    not isinstance(index, Integral)
+                    or isinstance(index, bool)
+                    or not 0 <= index < len(candidates)
+                    for index in indices
+                )
+                or len(set(indices)) != len(indices)
+            ):
+                raise ArgumentError(
+                    argument="consensus_report",
+                    reason="hypothesis site indices must be nonempty, distinct integers within the candidate range",
+                )
+            sites = [candidates[index] for index in indices]
             hypotheses.append(
                 dict(
                     layout_id=layout["layout_id"],

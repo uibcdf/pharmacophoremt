@@ -14,13 +14,20 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Saved rigid consensus argument control — 2026-11-24
+
+[Forgejo #190](https://git.uibcdf.org/MolI/pharmacophoremt/issues/190) adds
+the closed control for `summarize_rigid_consensus()` and rejects corrupt site
+references in saved evidence. The [report](../archive/rigid_consensus_summary_argument_control.md)
+records saved-report parity and an inspection of the exported validation
+controls. Continue `Pharmacophore.get()` under this partial audit.
+
 ## Retrospective evaluator option forwarding — 2026-11-24
 
 [Forgejo #189](https://git.uibcdf.org/MolI/pharmacophoremt/issues/189) fixes
 the ordinary-path evaluator option rewrite and normalization in
 `RetrospectiveValidator.run()`. The [report](../archive/retrospective_evaluator_option_forwarding.md)
 records the independent argument checks and source verification.
-Next review `summarize_rigid_consensus()`.
 
 ## Leave-one-out argument controls — 2026-11-24
 

@@ -8,6 +8,13 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Saved rigid consensus argument control — 2026-11-24
+
+The [rigid consensus summary](archive/rigid_consensus_summary_argument_control.md)
+uses an explicit closed ArgDigest contract. Existing completion and count
+checks apply in both modes, and hypothesis site references must name distinct
+candidates within each layout. Summary reading retains detached evidence.
+
 ## Retrospective evaluator option forwarding — 2026-11-24
 
 The [retrospective run](archive/retrospective_evaluator_option_forwarding.md)

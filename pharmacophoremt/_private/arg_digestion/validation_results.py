@@ -13,6 +13,10 @@ CONTRACTS = [
     for name in ("summarize_screening_results", "compare_screening_results")
 ] + [
     FunctionContract(
+        caller="pharmacophoremt.validation.rigid_consensus.summarize_rigid_consensus",
+        admits="signature",
+    ),
+    FunctionContract(
         caller="pharmacophoremt.validation.screening_runs.summarize_screening_run",
         admits="signature",
     ),

@@ -4,6 +4,21 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Saved rigid consensus argument control — 2026-11-24
+
+`summarize_rigid_consensus()` exposes keyword-only `skip_digestion=False`
+through a closed definition-owned contract. Both modes validate the recorded
+method, completion, counts and hypothesis site references. Valid saved
+reports give a detached summary without molecular access or new attribution.
+See [Forgejo #190](https://git.uibcdf.org/MolI/pharmacophoremt/issues/190) and the
+[verification report](archive/rigid_consensus_summary_argument_control.md).
+
+The exported `validation` functions and both validators' constructors and
+runs now have explicit ArgDigest controls. Continue the
+[partial ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md)
+with `Pharmacophore.get()`. Check the existing positional convention,
+site selection, and center, radius, direction and feature outputs.
+
 ## Retrospective evaluator option forwarding — 2026-11-24
 
 `RetrospectiveValidator.run()` now forwards evaluator options with their
@@ -12,11 +27,6 @@ Its own cohort, metric, failure-policy and boolean digestion remains active
 on the ordinary path. The selected evaluator validates its own options.
 See [Forgejo #189](https://git.uibcdf.org/MolI/pharmacophoremt/issues/189) and the
 [verification report](archive/retrospective_evaluator_option_forwarding.md).
-
-Next review `summarize_rigid_consensus()` under the
-[partial ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md).
-Preserve its read-only handling of saved reports and its refusal of incomplete
-or inconsistent evidence.
 
 ## Leave-one-out argument controls — 2026-11-24
 

@@ -8,12 +8,18 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Saved rigid consensus argument control — 2026-11-24
+
+The [saved rigid summary](archive/rigid_consensus_summary_argument_control.md)
+exposes its explicit argument control and rejects invalid hypothesis site
+references in both modes. All exported validation entry points now expose
+an explicit control. The next audit boundary is `Pharmacophore.get()`.
+
 ## Retrospective evaluator option forwarding — 2026-11-24
 
 The [retrospective run](archive/retrospective_evaluator_option_forwarding.md)
 digests its cohorts, metric settings, failure policy and boolean control.
 The selected evaluator receives its options intact and validates them itself.
-Next review `summarize_rigid_consensus()` under the historical #6 audit.
 
 ## Leave-one-out argument controls — 2026-11-24
 

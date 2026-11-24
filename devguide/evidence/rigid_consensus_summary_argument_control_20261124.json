@@ -1,0 +1,156 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/190",
+  "parent_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/40",
+  "date": "2026-11-24",
+  "base_commit": "21ae6961535dc700a24d269a783cd9d027837548",
+  "scope": "Rigid consensus summary control and hypothesis site reference checks",
+  "python_env": "MolI_dev@3.14",
+  "python_version": "3.14.10",
+  "pytest_receptor": "1.2.2 retained published wheel overlay",
+  "source_sha256": {
+    "pharmacophoremt/validation/rigid_consensus.py": "32613104bae322d6e14aa5ecce721ef7075c42f5624f224ecdbff08aca03e03e",
+    "pharmacophoremt/_private/arg_digestion/validation_results.py": "c923d324f69730818d55343d0a469725efcf682894b100e115d91fa8c50fbf4e",
+    "tests/test_modular_rigid_tools.py": "111c1d966459576d5ff0c2d69d81f4eea51fb6c590472ee87d25126fa34cb489"
+  },
+  "baseline_and_selected_guard_bytes_equal": true,
+  "attempts": {
+    "baseline": {
+      "exit_code": 1,
+      "interruption": null,
+      "elapsed_seconds": 6.009,
+      "peak_observed_family_rss_bytes": 400003072,
+      "min_observed_available_memory_bytes": 53901160448,
+      "outcomes": {
+        "failed": 7
+      },
+      "groups": {
+        "tests.test_modular_rigid_tools": 7
+      },
+      "xml_sha256": "162a227c413475c55d415a9c42a355bc95d0be0b9cab67662e154aadfb0b9772"
+    },
+    "selected": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 32.049,
+      "peak_observed_family_rss_bytes": 406261760,
+      "min_observed_available_memory_bytes": 53355958272,
+      "outcomes": {
+        "passed": 200
+      },
+      "groups": {
+        "tests.test_modular_rigid_tools": 24,
+        "tests.test_rigid_refinement": 26,
+        "tests.test_ranked_seeds": 22,
+        "tests.test_rigid_strategy_comparison": 13,
+        "tests.test_saved_results": 75,
+        "tests.test_retrospective_contracts": 40
+      },
+      "xml_sha256": "e6b4f1769f5533f44b5de3e0f583ab4cd2d5831c39c0f87ace3f3cf3c8849361"
+    },
+    "docs": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 16.02,
+      "peak_observed_family_rss_bytes": 505032704,
+      "min_observed_available_memory_bytes": 52936237056
+    },
+    "quality": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 6.009,
+      "peak_observed_family_rss_bytes": 138383360,
+      "min_observed_available_memory_bytes": 53300142080
+    }
+  },
+  "docs": {
+    "sphinx": "9.2.0",
+    "strict": true,
+    "notebook_execution": "off",
+    "intersphinx_mapping": {},
+    "complete_cookbook_report_equal_with_omitted_false_and_true_controls": true,
+    "cookbook_counts": {
+      "n_fits": 6,
+      "n_layouts": 6,
+      "n_models": 6,
+      "max_joint_sites": 3
+    },
+    "validation_exports": [
+      {
+        "callable": "enrichment_factor",
+        "parameter_kind": "KEYWORD_ONLY"
+      },
+      {
+        "callable": "roc_auc",
+        "parameter_kind": "KEYWORD_ONLY"
+      },
+      {
+        "callable": "bedroc",
+        "parameter_kind": "KEYWORD_ONLY"
+      },
+      {
+        "callable": "RetrospectiveValidator.__init__",
+        "parameter_kind": "KEYWORD_ONLY"
+      },
+      {
+        "callable": "RetrospectiveValidator.run",
+        "parameter_kind": "POSITIONAL_OR_KEYWORD"
+      },
+      {
+        "callable": "LeaveOneOutValidator.__init__",
+        "parameter_kind": "KEYWORD_ONLY"
+      },
+      {
+        "callable": "LeaveOneOutValidator.run",
+        "parameter_kind": "POSITIONAL_OR_KEYWORD"
+      },
+      {
+        "callable": "summarize_rigid_consensus",
+        "parameter_kind": "KEYWORD_ONLY"
+      },
+      {
+        "callable": "summarize_screening_results",
+        "parameter_kind": "KEYWORD_ONLY"
+      },
+      {
+        "callable": "compare_screening_results",
+        "parameter_kind": "KEYWORD_ONLY"
+      },
+      {
+        "callable": "summarize_screening_run",
+        "parameter_kind": "KEYWORD_ONLY"
+      },
+      {
+        "callable": "compare_screening_runs",
+        "parameter_kind": "KEYWORD_ONLY"
+      }
+    ]
+  },
+  "quality": {
+    "ruff_passed": true,
+    "reporting_tests_passed": 6,
+    "report_indexes_current": true,
+    "editable_imports_verified": true
+  },
+  "resource_controls": {
+    "allocated_scheduler_job": false,
+    "cpu_affinity": [
+      19
+    ],
+    "threads": 1,
+    "nice": 19,
+    "io_priority": "idle",
+    "physical_memory_reserve_fraction": 0.2,
+    "data_limit_bytes_per_process": 1073741824,
+    "cpu_limit_seconds_per_process": 120,
+    "wall_limit_seconds_per_attempt": 1200,
+    "observed_family_rss_stop_bytes": 1073741824,
+    "capacity_reserved": false
+  },
+  "local_receipt_archive": "build/phmt-rigid-summary-USFKrX/receipt.tar.gz",
+  "receipt_archive_sha256": "e78bc577d69de79446d68ae687567481b804194663670e1ae173e940c6090f80",
+  "limits": [
+    "One editable source environment",
+    "Analytical fixtures",
+    "Broader historical #6 adoption and installed/public/platform qualification remain open"
+  ]
+}

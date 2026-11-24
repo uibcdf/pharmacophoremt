@@ -1,14 +1,17 @@
 """Standalone tool contracts and scientific assembly controls."""
 
+import inspect
 import json
 from copy import deepcopy
 
 import molsysmt as msm
 import numpy as np
 import pytest
+from argdigest import describe_contract
 
 import pharmacophoremt as phmt
 from pharmacophoremt import pyunitwizard as puw
+from pharmacophoremt._private.arg_digestion.argument import _contracts
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError, CliqueLimitError
 from pharmacophoremt.modeler import (
     from_feature_inventory,
@@ -164,7 +167,9 @@ def test_modeler_calls_public_placement_tool_for_each_nonpivot_source(monkeypatc
     assert result["models"] and calls == [1, 0]
 
 
-def test_saved_report_summary_preserves_support_counts_and_never_credits_reading():
+def test_saved_report_summary_preserves_support_counts_and_never_credits_reading(
+    monkeypatch,
+):
     import ackredit
 
     result = from_rigid_ligands(
@@ -175,10 +180,21 @@ def test_saved_report_summary_preserves_support_counts_and_never_credits_reading
         distance_tolerance="0.02 nm",
     )
     saved = json.loads(json.dumps(result["report"], allow_nan=False))
+    serialized = json.dumps(saved)
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("saved reports require no molecular access")
+
+    for method in ("get", "convert", "select", "extract"):
+        monkeypatch.setattr(msm, method, forbidden)
     with ackredit.session("report-reading"), phmt.attribution():
         before = ackredit.get_attribution().to_dict()
         summary = summarize_rigid_consensus(saved)
+        assert summarize_rigid_consensus(saved, skip_digestion=False) == summary
+        skipped = summarize_rigid_consensus(saved, skip_digestion=True)
+        assert skipped == summary
         assert ackredit.get_attribution().to_dict() == before
+    assert json.dumps(saved) == serialized
     assert summary["n_ligands"] == 3
     assert summary["n_fits"] == 1 and summary["max_joint_sites"] == 5
     assert summary["n_models"] == len(result["models"])
@@ -186,20 +202,14 @@ def test_saved_report_summary_preserves_support_counts_and_never_credits_reading
     assert summary["sources"][2]["status"] == "unplaced"
     assert summary["sources"][2]["n_features"] == 1
     before = deepcopy(summary)
+    summary["hypotheses"][0]["sites"][0]["members"].clear()
+    assert json.dumps(saved) == serialized
     saved["layouts"].clear()
-    assert summary == before
+    assert skipped == before
 
 
-@pytest.mark.parametrize(
-    "mutate",
-    [
-        lambda report: report.update(complete=False),
-        lambda report: report.update(n_fits=999),
-        lambda report: report["layouts"][0]["consensus"].update(complete=False),
-        lambda report: report["source_alignments"].reverse(),
-    ],
-)
-def test_invalid_or_incomplete_report_is_never_summarized_as_a_negative(mutate):
+@pytest.fixture(scope="module")
+def rigid_report():
     result = from_rigid_ligands(
         inputs(),
         features=FAMILIES,
@@ -207,6 +217,72 @@ def test_invalid_or_incomplete_report_is_never_summarized_as_a_negative(mutate):
         min_sites=5,
         distance_tolerance="0.02 nm",
     )
-    mutate(result["report"])
+    return result["report"]
+
+
+def test_saved_summary_exposes_a_closed_boolean_control(rigid_report, monkeypatch):
+    control = inspect.signature(summarize_rigid_consensus).parameters["skip_digestion"]
+    assert control.kind is inspect.Parameter.KEYWORD_ONLY and control.default is False
+    plan = summarize_rigid_consensus.digestion_plan
+    assert plan.contract_owner == "definition"
+    owner = "pharmacophoremt.validation.rigid_consensus.summarize_rigid_consensus"
+    assert plan.contract_caller == owner
+    assert describe_contract(plan.contracts.resolve(owner), plan.domains)["admits"] == (
+        "signature"
+    )
+
+    expected = summarize_rigid_consensus(rigid_report)
+    seen = []
+    boolean = _contracts._boolean
+
+    def observe(value, argument):
+        if argument == "skip_digestion":
+            seen.append(value)
+        return boolean(value, argument)
+
+    monkeypatch.setattr(_contracts, "_boolean", observe)
+    for flag in (False, True, np.bool_(False), np.bool_(True)):
+        seen.clear()
+        assert summarize_rigid_consensus(rigid_report, skip_digestion=flag) == expected
+        assert any(value is flag for value in seen) is (flag is not True)
+        with pytest.raises(TypeError, match="include_failed"):
+            summarize_rigid_consensus(
+                rigid_report, skip_digestion=flag, include_failed=True
+            )
+    for flag in (None, 1, "true"):
+        with pytest.raises(ArgumentError, match="skip_digestion"):
+            summarize_rigid_consensus(rigid_report, skip_digestion=flag)
+
+
+@pytest.mark.parametrize(
+    "mutate",
+    [
+        lambda report: report.update(complete=False),
+        lambda report: report.update(method="foreign_consensus@1"),
+        lambda report: report.update(n_fits=999),
+        lambda report: report.update(n_layouts=999),
+        lambda report: report["layouts"][0]["consensus"].update(complete=False),
+        lambda report: report["source_alignments"].reverse(),
+    ],
+)
+@pytest.mark.parametrize("skip", [False, True])
+def test_invalid_or_incomplete_report_is_never_summarized_as_a_negative(
+    rigid_report, mutate, skip
+):
+    report = deepcopy(rigid_report)
+    mutate(report)
     with pytest.raises(ArgumentError):
-        summarize_rigid_consensus(result["report"])
+        summarize_rigid_consensus(report, skip_digestion=skip)
+
+
+@pytest.mark.parametrize("indices", [[-1], [True], [0, 0], [999], []])
+def test_saved_summary_refuses_invalid_hypothesis_site_references(
+    rigid_report, indices
+):
+    report = deepcopy(rigid_report)
+    hypothesis = report["layouts"][0]["consensus"]["hypotheses"][0]
+    hypothesis["site_indices"] = indices
+    with pytest.raises(ArgumentError, match="hypothesis site indices"):
+        summarize_rigid_consensus(report)
+    with pytest.raises(ArgumentError, match="hypothesis site indices"):
+        summarize_rigid_consensus(report, skip_digestion=True)
