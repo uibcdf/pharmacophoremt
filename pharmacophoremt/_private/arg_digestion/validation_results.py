@@ -23,11 +23,6 @@ CONTRACTS = [
     FunctionContract(
         caller="pharmacophoremt.validation.retrospective.__init__", admits="signature"
     ),
-    # The selected evaluator is instance state, not a run argument. Forward its
-    # options to its native domain without inventing a self-derived Domain here.
-    FunctionContract(
-        caller="pharmacophoremt.validation.retrospective.run", admits="any"
-    ),
     FunctionContract(
         caller="pharmacophoremt.validation.loo.__init__", admits="signature"
     ),

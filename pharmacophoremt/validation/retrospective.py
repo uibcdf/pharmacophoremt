@@ -6,6 +6,9 @@ from smonitor import signal
 
 from pharmacophoremt._ackredit import attributed
 from pharmacophoremt._private.arg_digestion.argument._contracts import digest_evaluator
+from pharmacophoremt._private.arg_digestion.retrospective_run import (
+    CONFIG as RUN_CONFIG,
+)
 from pharmacophoremt._private.arg_digestion.validation_results import CONFIG
 from pharmacophoremt._private.smonitor.exceptions import (
     ArgumentError,
@@ -81,7 +84,7 @@ class RetrospectiveValidator:
         self.score_method = _resolve_score_method(evaluator, score_method)
 
     @signal(tags=["validation", "retrospective", "run"])
-    @arg_digest(config=CONFIG)
+    @arg_digest(config=RUN_CONFIG)
     @attributed("numpy")
     def run(
         self,
@@ -103,7 +106,10 @@ class RetrospectiveValidator:
         with no evaluable inputs raises. Single-class AUC/BEDROC remain NaN.
         EF fractions must have distinct ``EF@...%`` report keys. Metric settings
         are checked before materializing inputs or invoking native evaluation.
-        Additional options apply only to the native evaluator/search tool.
+        Additional options reach the selected evaluator with their original
+        names and values. The evaluator validates these options in its own
+        public ``run()``. Literal ``skip_digestion=True`` controls this
+        retrospective call only.
         Scores follow score_method, never an implicit substitution of coverage
         for a molecular score. Valid seed-only negatives may have fit_value=None
         because no pose was fitted; their binary score is zero, not a failure.

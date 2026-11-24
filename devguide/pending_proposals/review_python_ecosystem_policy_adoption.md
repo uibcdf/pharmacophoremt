@@ -14,15 +14,21 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Retrospective evaluator option forwarding — 2026-11-24
+
+[Forgejo #189](https://git.uibcdf.org/MolI/pharmacophoremt/issues/189) fixes
+the ordinary-path evaluator option rewrite and normalization in
+`RetrospectiveValidator.run()`. The [report](../archive/retrospective_evaluator_option_forwarding.md)
+records the independent argument checks and source verification.
+Next review `summarize_rigid_consensus()`.
+
 ## Leave-one-out argument controls — 2026-11-24
 
 [Forgejo #188](https://git.uibcdf.org/MolI/pharmacophoremt/issues/188) completes
 the `LeaveOneOutValidator` constructor and run declarations. The
 [verification report](../archive/leave_one_out_argument_controls.md) covers
 the default and bypass controls and the evaluator's independent argument
-validation. A separate probe reproduced the option rewrite in
-[`RetrospectiveValidator.run()`](https://git.uibcdf.org/MolI/pharmacophoremt/issues/189).
-Resolve that behavior before reviewing `summarize_rigid_consensus()`.
+validation.
 
 ## Retrospective validator constructor argument control — 2026-11-24
 

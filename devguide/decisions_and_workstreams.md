@@ -8,6 +8,13 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Retrospective evaluator option forwarding — 2026-11-24
+
+The [retrospective run](archive/retrospective_evaluator_option_forwarding.md)
+uses its definition-owned contract with the existing digesters for its own
+parameters. Evaluator-specific options are forwarded unchanged. Native
+admission and the established metric and failure rules still apply.
+
 ## Leave-one-out argument controls — 2026-11-24
 
 The [leave-one-out validator](archive/leave_one_out_argument_controls.md)

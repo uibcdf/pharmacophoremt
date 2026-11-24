@@ -202,6 +202,56 @@ def test_distinct_metric_keys_keep_exact_fraction_values_and_input_identity(
     assert calls[0][1]["selection"] is selection
 
 
+@pytest.mark.parametrize("option", ["system", "structure_index"])
+@pytest.mark.parametrize("control", [(), (False,), (True,), (np.bool_(True),)])
+def test_retrospective_preserves_evaluator_owned_options(option, control):
+    supplied = object() if option == "system" else np.int64(2)
+    active, decoy = object(), object()
+
+    class ApplicationPoseEvaluator(PoseEvaluator):
+        def run(self, systems, *, on_error, **options):
+            assert systems == [active, decoy]
+            assert on_error == "raise"
+            assert options.keys() == {option}
+            assert options[option] is supplied
+            return [
+                {"input_index": 0, "status": "matched", "fit_value": 1.0},
+                {"input_index": 1, "status": "not_matched", "fit_value": 0.0},
+            ]
+
+    model = query()
+    tool = RetrospectiveValidator(model, evaluator=ApplicationPoseEvaluator(model))
+    report = tool.run([active], [decoy], [0.5], 20, *control, **{option: supplied})
+    assert report["AUC"] == report["BEDROC"] == 1.0
+    assert report["EF@50%"] == 2.0
+
+
+@pytest.mark.parametrize("skip", [False, True])
+def test_retrospective_native_evaluator_owns_option_rejection(skip):
+    tool = validator()
+    with pytest.raises(UnknownArgumentError, match="structure_indices"):
+        tool.run([object()], [], skip_digestion=skip, structure_indices=[0])
+
+
+def test_retrospective_run_rejects_invalid_owned_controls_before_evaluation(
+    monkeypatch,
+):
+    tool = validator()
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("invalid retrospective options must fail before native evaluation")
+
+    monkeypatch.setattr(tool.evaluator, "run", forbidden)
+    for flag in (None, 1, "true"):
+        with pytest.raises(ArgumentError, match="skip_digestion"):
+            tool.run([], [], skip_digestion=flag)
+    for skip in (False, True):
+        with pytest.raises(ArgumentError, match="on_error"):
+            tool.run([], [], skip_digestion=skip, on_error="ignore")
+        with pytest.raises(ArgumentError, match="alpha"):
+            tool.run([], [], skip_digestion=skip, bedroc_alpha=0)
+
+
 @pytest.mark.parametrize("cls", [PoseEvaluator, RigidPoseSearch, ConformerScreening])
 @pytest.mark.parametrize("skip_init", [False, True])
 def test_retrospective_forwards_to_selected_native_batch_and_preserves_failures(

@@ -53,6 +53,11 @@ prevents retrospective EF-key collisions before cohort materialization/evaluatio
 including internal bypass; requested fractions/key names and metric formulae remain.
 168 unique selected controls pass, with analytical and real molecular scopes explicit.
 
+The [2026-11-24 follow-up](archive/retrospective_evaluator_option_forwarding.md)
+applies that ownership to option values as well as membership. The retrospective
+run digests its own arguments and forwards evaluator-specific names and values
+intact, including options declared by application subclasses.
+
 ## Native screening receiving — 2026-11-05
 
 [Native batch contracts](native_batch_contracts.md), #99/#6, declare nine

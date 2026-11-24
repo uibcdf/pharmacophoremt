@@ -7,9 +7,11 @@ frame, or `ConformerScreening` for each molecule's requested prepared frames.
 
 Callers with canonical inputs can pass literal `True` to the constructor's
 keyword-only `skip_digestion` option. It defaults to `False`. Both modes enforce
-the legacy threshold, native evaluator and score criterion. Calls to
-`validator.run()` use their own argument digestion and forward options to the
-selected evaluator.
+the legacy threshold, native evaluator and score criterion. Each call to
+`validator.run()` uses its own argument digestion for the cohorts, metric
+settings, and failure policy. Extra options reach the selected evaluator with
+their original names and values. The evaluator validates its own options,
+including those accepted by an application subclass.
 
 ## Executable example
 

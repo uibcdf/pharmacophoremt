@@ -2,6 +2,9 @@
 
 ## Unreleased — toward 0.7.0
 
+- Preserve evaluator option names and values in `RetrospectiveValidator.run()`.
+  The selected evaluator validates its own options.
+
 - Add an explicit ArgDigest constructor control to `LeaveOneOutValidator`.
   Each round forwards evaluator options intact to the selected native tool.
 

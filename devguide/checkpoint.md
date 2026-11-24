@@ -4,6 +4,20 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Retrospective evaluator option forwarding — 2026-11-24
+
+`RetrospectiveValidator.run()` now forwards evaluator options with their
+original names, values and identities in ordinary and bypass operation.
+Its own cohort, metric, failure-policy and boolean digestion remains active
+on the ordinary path. The selected evaluator validates its own options.
+See [Forgejo #189](https://git.uibcdf.org/MolI/pharmacophoremt/issues/189) and the
+[verification report](archive/retrospective_evaluator_option_forwarding.md).
+
+Next review `summarize_rigid_consensus()` under the
+[partial ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md).
+Preserve its read-only handling of saved reports and its refusal of incomplete
+or inconsistent evidence.
+
 ## Leave-one-out argument controls — 2026-11-24
 
 `LeaveOneOutValidator` now declares the constructor's keyword-only
@@ -13,13 +27,6 @@ their original options. The selected evaluator retains its own admission,
 while the threshold, required factory and round accounting retain their checks.
 See [Forgejo #188](https://git.uibcdf.org/MolI/pharmacophoremt/issues/188) and the
 [verification report](archive/leave_one_out_argument_controls.md).
-
-A related probe reproduced the same option rewrite in
-`RetrospectiveValidator.run()` on its ordinary path. Resolve
-[Forgejo #189](https://git.uibcdf.org/MolI/pharmacophoremt/issues/189) next while
-preserving retrospective-owned metric checks and independent evaluator admission.
-Then review the read-only `summarize_rigid_consensus()` contract under the
-[partial ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md).
 
 ## Retrospective validator constructor argument control — 2026-11-24
 

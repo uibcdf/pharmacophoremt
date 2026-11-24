@@ -1,0 +1,108 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/189",
+  "parent_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/40",
+  "date": "2026-11-24",
+  "base_commit": "96db998b78666e25aa8cb1169368c8e518ced201",
+  "scope": "Evaluator-owned option names and values in RetrospectiveValidator.run",
+  "python_env": "MolI_dev@3.14",
+  "python_version": "3.14.10",
+  "pytest_receptor": "1.2.2 retained published wheel overlay",
+  "source_sha256": {
+    "pharmacophoremt/validation/retrospective.py": "81433af2bd0616737207c53c1c4fc6ed390804c39c67d8adffabaee52d0fbc5c",
+    "pharmacophoremt/_private/arg_digestion/retrospective_run.py": "3025e1dd2f10a39a229d9ef17a553d9bfaf2dc3ac2ae38f2d8b4cf773ead145d",
+    "pharmacophoremt/_private/arg_digestion/validation_results.py": "21905de0c16ae69b5ed8f26cb0de83af084e4d56389625ad5ab294caa8b950b5",
+    "tests/test_retrospective_contracts.py": "fb12505490299006a73856f8c2cd9e68acd0b281129b98135153b3a3c093df33"
+  },
+  "baseline_and_selected_guard_bytes_equal": true,
+  "run_signature_scientific_body_and_constructor_ast_equal": true,
+  "attempts": {
+    "baseline": {
+      "exit_code": 1,
+      "interruption": null,
+      "elapsed_seconds": 3.005,
+      "peak_observed_family_rss_bytes": 181559296,
+      "min_observed_available_memory_bytes": 53239521280,
+      "outcomes": {
+        "failed": 6,
+        "passed": 5
+      },
+      "groups": {
+        "tests.test_retrospective_contracts": 11
+      },
+      "xml_sha256": "f185aa1a144a8a19e93a46076b97454adc1f7cd0e6d1a0093f90937e0c17377e"
+    },
+    "selected": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 19.03,
+      "peak_observed_family_rss_bytes": 505163776,
+      "min_observed_available_memory_bytes": 52753649664,
+      "outcomes": {
+        "passed": 256
+      },
+      "groups": {
+        "tests.test_retrospective_contracts": 40,
+        "tests.test_retrospective": 8,
+        "tests.test_seeded_scoring": 28,
+        "tests.test_saved_results": 75,
+        "tests.test_validation_metrics": 44,
+        "tests.test_bedroc_small_alpha": 28,
+        "tests.test_virtual_screening": 33
+      },
+      "xml_sha256": "7f9d9e881d78b1928d2c14dc325810299319dda3eccc82aec6b76aecbab81f19"
+    },
+    "docs": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 15.018,
+      "peak_observed_family_rss_bytes": 394878976,
+      "min_observed_available_memory_bytes": 53187211264
+    },
+    "quality": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 6.009,
+      "peak_observed_family_rss_bytes": 147247104,
+      "min_observed_available_memory_bytes": 54146883584
+    }
+  },
+  "baseline_evaluator_option_changes": [
+    "system renamed to molecular_system",
+    "numpy.int64 structure_index converted to Python int"
+  ],
+  "docs": {
+    "sphinx": "9.2.0",
+    "strict": true,
+    "notebook_execution": "off",
+    "intersphinx_mapping": {},
+    "cookbook_report_equal_with_omitted_false_and_true_run_controls": true
+  },
+  "quality": {
+    "ruff_passed": true,
+    "reporting_tests_passed": 6,
+    "report_indexes_current": true,
+    "editable_imports_verified": true
+  },
+  "resource_controls": {
+    "allocated_scheduler_job": false,
+    "cpu_affinity": [
+      19
+    ],
+    "threads": 1,
+    "nice": 19,
+    "io_priority": "idle",
+    "physical_memory_reserve_fraction": 0.2,
+    "data_limit_bytes_per_process": 1073741824,
+    "cpu_limit_seconds_per_process": 120,
+    "wall_limit_seconds_per_attempt": 1200,
+    "observed_family_rss_stop_bytes": 1073741824,
+    "capacity_reserved": false
+  },
+  "local_receipt_archive": "build/phmt-retrospective-run-QxI78j/receipt.tar.gz",
+  "receipt_archive_sha256": "c9bed0aa20c63fa98e7162b66ac6c864b3f1e160fa118b161f806a3723be5e2e",
+  "limits": [
+    "One editable source environment",
+    "Analytical fixtures",
+    "Broader historical #6 adoption and installed/public/platform qualification remain open"
+  ]
+}
