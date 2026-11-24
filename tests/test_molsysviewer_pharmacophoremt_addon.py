@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 import molsysviewer
+import numpy as np
 import pytest
 
 from molsysviewer_pharmacophoremt import (
@@ -23,6 +24,7 @@ from molsysviewer_pharmacophoremt.runtime import (
     ensure_runtime,
 )
 from pharmacophoremt import Pharmacophore, __version__
+from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 from pharmacophoremt.interaction_site import HBAcceptorSphere, HydrophobicSphere
 
@@ -55,6 +57,25 @@ class DummyView:
 
     def _next_shape_tag(self):
         return "dummy-tag"
+
+
+@pytest.mark.parametrize("skip", [False, True])
+@pytest.mark.parametrize("tag", [None, "cached-pharmacophore"])
+def test_cached_model_overlay_reaches_provider_with_explicit_lengths(skip, tag):
+    model = _make_pharmacophore()
+    model.name = "cached sites"
+    view = DummyView()
+    with puw.context(standard_units=["pm", "fs", "radians"]):
+        assert model.add_to_molsysviewer(view, tag, skip) is None
+    (payload,) = view.messages
+    assert payload["op"] == "add_pharmacophore_features"
+    options = payload["options"]
+    assert options["tag"] == (tag or "dummy-tag")
+    assert options["name"] == "cached sites"
+    assert options["kinds"] == ["hb acceptor", "hydrophobicity"]
+    np.testing.assert_allclose(options["centers"], [[1, 2, 3], [10, 11, 12]])
+    np.testing.assert_allclose(options["radii"], [5, 4])
+    assert options["directions"] == [[0, 0, 0], [0, 0, 0]]
 
 
 # ---------------------------------------------------------------------------

@@ -8,12 +8,19 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Cached MolSysViewer overlay contract — 2026-11-24
+
+The [cached overlay](archive/molsysviewer_cached_overlay_contract.md) preserves
+units and forwards the original tag. The verified wire output retains the
+physical values in angstroms. Next repair
+[`Pharmacophore.show()`](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
+for models with a linked molecular system.
+
 ## Cached site selection and properties — 2026-11-24
 
 The [cached site query](archive/pharmacophore_get_site_queries.md) fixes
 NumPy selections and mixed directional output through its shared inspection
-contract. Continue with the `Pharmacophore.add_to_molsysviewer()` argument
-contract under historical #6.
+contract.
 
 ## Saved rigid consensus argument control — 2026-11-24
 

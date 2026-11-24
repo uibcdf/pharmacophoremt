@@ -1,4 +1,5 @@
 import inspect
+import warnings
 from types import SimpleNamespace
 
 import numpy as np
@@ -158,7 +159,8 @@ def test_get_uses_a_closed_defining_contract_and_digests_its_flags(mixed_model):
             mixed_model.get(get_feature=True, skip_digestion=skip)
 
 
-def test_viewer_batch_uses_cached_sphere_and_vector_directions(mixed_model):
+@pytest.mark.parametrize("skip", [False, True])
+def test_viewer_batch_uses_cached_sphere_and_vector_directions(mixed_model, skip):
     calls = []
 
     def add_interaction_sites(**kwargs):
@@ -167,10 +169,46 @@ def test_viewer_batch_uses_cached_sphere_and_vector_directions(mixed_model):
     view = SimpleNamespace(
         shapes=SimpleNamespace(add_interaction_sites=add_interaction_sites)
     )
-    mixed_model.add_to_molsysviewer(view, tag="cached")
+    tag = ["cached"]
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        assert mixed_model.add_to_molsysviewer(view, tag, skip) is None
+    assert not any(
+        "No digester is registered for argument 'tag'" in str(w.message) for w in caught
+    )
     (batch,) = calls
     assert batch["kinds"] == ["positive charge", "hb donor"]
-    assert batch["tag"] == "cached"
-    np.testing.assert_allclose(batch["centers"], [[0, 0, 0], [3, 4, 0]])
-    np.testing.assert_allclose(batch["radii"], [1, 2])
+    assert batch["tag"] is tag
+    assert set(batch) == {"centers", "radii", "directions", "kinds", "tag", "name"}
+    np.testing.assert_allclose(
+        puw.get_value(batch["centers"], to_unit="angstrom"), [[0, 0, 0], [3, 4, 0]]
+    )
+    np.testing.assert_allclose(
+        puw.get_value(batch["radii"], to_unit="angstrom"), [1, 2]
+    )
     np.testing.assert_array_equal(batch["directions"], [[0, 0, 0], [0, 1, 0]])
+
+
+def test_viewer_overlay_has_closed_defining_admission_on_empty_models():
+    class ApplicationModel(Pharmacophore):
+        pass
+
+    operation = ApplicationModel.add_to_molsysviewer
+    plan = operation.digestion_plan
+    owner = "pharmacophoremt.pharmacophore.add_to_molsysviewer"
+    assert plan.contract_owner == "definition" and plan.contract_caller == owner
+    assert (
+        describe_contract(plan.contracts.resolve(owner), plan.domains)["admits"]
+        == "signature"
+    )
+    assert inspect.signature(operation).parameters["skip_digestion"].default is False
+    empty = ApplicationModel()
+    assert empty.add_to_molsysviewer(None) is None
+    for flag in (None, 1, "true"):
+        with pytest.raises(ArgumentError, match="skip_digestion"):
+            empty.add_to_molsysviewer(None, None, flag)
+    for skip in (False, True):
+        with pytest.raises(TypeError, match="layer_tag"):
+            empty.add_to_molsysviewer(
+                None, skip_digestion=skip, layer_tag="typographical"
+            )

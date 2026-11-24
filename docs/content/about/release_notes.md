@@ -2,6 +2,9 @@
 
 ## Unreleased — toward 0.7.0
 
+- Preserve center and radius units in `Pharmacophore.add_to_molsysviewer()`.
+  Pass tags to the viewer's own validation without a wrapper warning.
+
 - Fix NumPy site selections and mixed directional queries in `Pharmacophore.get()`.
   Its closed argument contract preserves positional calls and selection order.
 

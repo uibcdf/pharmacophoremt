@@ -4,6 +4,20 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Cached MolSysViewer overlay contract — 2026-11-24
+
+`Pharmacophore.add_to_molsysviewer()` has closed ArgDigest admission and retains
+the positional call. The wrapper forwards explicit center and radius quantities,
+directions, model name and original tag. MolSysViewer validates and converts
+the batch through its public API. See
+[Forgejo #192](https://git.uibcdf.org/MolI/pharmacophoremt/issues/192) and the
+[verification report](archive/molsysviewer_cached_overlay_contract.md).
+
+Next resolve [Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193).
+`Pharmacophore.show()` with a linked system passes an obsolete `standardize`
+keyword to MolSysMT. Review which backend it opens and select the matching
+overlay under the [partial ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md).
+
 ## Cached site selection and properties — 2026-11-24
 
 `Pharmacophore.get()` now uses closed definition-owned argument admission.
@@ -13,11 +27,6 @@ stored direction, including in the cached viewer batch. The positional
 control and return ordering are preserved. See
 [Forgejo #191](https://git.uibcdf.org/MolI/pharmacophoremt/issues/191) and the
 [verification report](archive/pharmacophore_get_site_queries.md).
-
-Next review `Pharmacophore.add_to_molsysviewer()` under the
-[partial ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md).
-Its ordinary call still emits an ArgDigest warning for the `tag` argument.
-Preserve the cached batch and the viewer's ownership of rendering.
 
 ## Saved rigid consensus argument control — 2026-11-24
 

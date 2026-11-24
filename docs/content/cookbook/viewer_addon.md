@@ -54,3 +54,18 @@ provider failure is reported and remaining owned tags can be cleared again.
 Neither rendering nor inspecting a saved model prepares or modifies a molecular
 system. Use MolSysMT for molecular operations and PharmacophoreMT's native tools
 to construct the hypothesis beforehand.
+
+## Add a cached site batch directly
+
+Use the native model's method to add its cached sites to an existing view in
+one batch. Each selected site supplies a center, radius and primary feature.
+MolSysViewer receives explicit length quantities and converts them to display
+units. It validates the tag or chooses one when you omit it.
+
+```python
+model.add_to_molsysviewer(view, tag="cached-query")
+```
+
+The wrapper keeps its own `skip_digestion=False` argument. Literal `True` skips
+that wrapper's argument processing for canonical inputs. The viewer validates
+the batch in both modes.

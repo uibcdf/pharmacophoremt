@@ -1,0 +1,148 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/192",
+  "parent_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/40",
+  "date": "2026-11-24",
+  "base_commit": "ab6510688bb0419d7034ff269f6fb6c6f5fa7e76",
+  "scope": "Closed cached overlay admission and explicit physical quantities",
+  "python_env": "MolI_dev@3.14",
+  "python_version": "3.14.10",
+  "pytest_receptor": "1.2.2 retained published wheel overlay",
+  "source_sha256": {
+    "pharmacophoremt/pharmacophore.py": "7b1ca98104c134c0ad00d229d354ca574a54d8319bda647ac3e2b5ecb07b743d",
+    "pharmacophoremt/_private/arg_digestion/viewer_overlay.py": "b7f2debbbeb346686e09eef4d676a4b38be280114e622377899d7c573bcc9a91",
+    "tests/test_pharmacophore.py": "e745063743aea4dd0305dc628d7b5f011146574a4cde747fb40422356720f4af",
+    "tests/test_molsysviewer_pharmacophoremt_addon.py": "7584e1c26701a047f1a4a7bcab3a9e55d450e9780daadb17eba9d65a5dfebbbc"
+  },
+  "baseline_and_selected_guard_bytes_equal": true,
+  "attempts": {
+    "probe": {
+      "exit_code": 1,
+      "interruption": null,
+      "elapsed_seconds": 2.004,
+      "peak_observed_family_rss_bytes": 144822272,
+      "min_observed_available_memory_bytes": 53939519488,
+      "observation": "The initial harness accessed the lazy shapes namespace without importing it. The corrected harness imports ShapesManager explicitly."
+    },
+    "probe_corrected": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 2.004,
+      "peak_observed_family_rss_bytes": 98807808,
+      "min_observed_available_memory_bytes": 53960200192
+    },
+    "baseline": {
+      "exit_code": 1,
+      "interruption": null,
+      "elapsed_seconds": 3.005,
+      "peak_observed_family_rss_bytes": 189665280,
+      "min_observed_available_memory_bytes": 53988999168,
+      "outcomes": {
+        "failed": 7
+      },
+      "groups": {
+        "tests.test_pharmacophore": 3,
+        "tests.test_molsysviewer_pharmacophoremt_addon": 4
+      },
+      "xml_sha256": "7d107aed957b0d7d6e9196d1b55757f880860153515e6b5e762ee93c63d780ff"
+    },
+    "selected": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 13.015,
+      "peak_observed_family_rss_bytes": 621232128,
+      "min_observed_available_memory_bytes": 53649903616,
+      "outcomes": {
+        "passed": 167
+      },
+      "groups": {
+        "tests.test_pharmacophore": 15,
+        "tests.test_molsysviewer_pharmacophoremt_addon": 27,
+        "tests.test_point_geometry_inspection": 16,
+        "tests.test_cached_inspection_controls": 65,
+        "tests.test_native_geometry_contracts": 44
+      },
+      "xml_sha256": "f52e0c877c22846a913537c57843328b57921870d3feb65735a9d2cd5341c43f"
+    },
+    "docs": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 13.017,
+      "peak_observed_family_rss_bytes": 319868928,
+      "min_observed_available_memory_bytes": 53525864448
+    },
+    "followup_probe": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 3.005,
+      "peak_observed_family_rss_bytes": 238776320,
+      "min_observed_available_memory_bytes": 53956816896
+    },
+    "optional": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 3.008,
+      "peak_observed_family_rss_bytes": 271360000,
+      "min_observed_available_memory_bytes": 53941575680,
+      "outcomes": {
+        "passed": 2
+      },
+      "groups": {
+        "tests.test_contracts": 2
+      },
+      "xml_sha256": "99b0a7b814d63072c4faef1d027a97bccff376198d8c4d3f2e84800e7778257e"
+    },
+    "quality": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 6.008,
+      "peak_observed_family_rss_bytes": 165416960,
+      "min_observed_available_memory_bytes": 53970034688
+    }
+  },
+  "viewer_provider": {
+    "distribution": "0.24.0+501.g2a58c31d",
+    "source_commit": "2a58c31d1eb6a190401d6b77f86d6e738992526e",
+    "scope": "Actual ShapesManager with a recording Python transport"
+  },
+  "followup": {
+    "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/193",
+    "molsysmt": "0.23.0+1045.gbe9aadc06",
+    "molsysmt_source_commit": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "observation": "Ordinary linked-system show raises on obsolete standardize keyword"
+  },
+  "docs": {
+    "sphinx": "9.2.0",
+    "strict": true,
+    "notebook_execution": "off",
+    "intersphinx_mapping": {},
+    "wire_payload_equal_with_omitted_false_and_true_wrapper_controls": true
+  },
+  "quality": {
+    "ruff_passed": true,
+    "reporting_tests_passed": 6,
+    "report_indexes_current": true,
+    "editable_imports_verified": true
+  },
+  "resource_controls": {
+    "allocated_scheduler_job": false,
+    "cpu_affinity": [
+      19
+    ],
+    "threads": 1,
+    "nice": 19,
+    "io_priority": "idle",
+    "physical_memory_reserve_fraction": 0.2,
+    "data_limit_bytes_per_process": 1073741824,
+    "cpu_limit_seconds_per_process": 120,
+    "wall_limit_seconds_per_attempt": 1200,
+    "observed_family_rss_stop_bytes": 1073741824,
+    "capacity_reserved": false
+  },
+  "local_receipt_archive": "build/phmt-molsysviewer-control-ttZ1LB/receipt.tar.gz",
+  "receipt_archive_sha256": "e163fe1ba4ce92213a959a58796ba263b363f2148acaed34a141f7e7072706c4",
+  "limits": [
+    "One editable source environment",
+    "Python transport only",
+    "Broader historical #6 adoption and browser/installed/public qualification remain open"
+  ]
+}

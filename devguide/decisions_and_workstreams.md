@@ -8,6 +8,13 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Cached MolSysViewer overlay contract — 2026-11-24
+
+The [overlay adapter](archive/molsysviewer_cached_overlay_contract.md) hands
+the public viewer one batch of cached site quantities. The viewer owns tag
+admission, display-unit conversion and scene registration. Python transport
+checks exercise those boundaries with the active source provider.
+
 ## Cached site selection and properties — 2026-11-24
 
 The [site query](archive/pharmacophore_get_site_queries.md) preserves explicit

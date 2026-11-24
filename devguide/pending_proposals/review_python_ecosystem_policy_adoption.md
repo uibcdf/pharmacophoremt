@@ -14,14 +14,20 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Cached MolSysViewer overlay contract — 2026-11-24
+
+[Forgejo #192](https://git.uibcdf.org/MolI/pharmacophoremt/issues/192) establishes
+closed wrapper admission and preserves the viewer's tag and unit contracts.
+The [report](../archive/molsysviewer_cached_overlay_contract.md) records the
+Python transport checks. Continue with [#193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
+for the reproduced linked-system failure in `Pharmacophore.show()`.
+
 ## Cached site selection and properties — 2026-11-24
 
 [Forgejo #191](https://git.uibcdf.org/MolI/pharmacophoremt/issues/191) fixes
 the site selection and direction queries in `Pharmacophore.get()`. The
 [report](../archive/pharmacophore_get_site_queries.md) records positional
 compatibility, new argument checks and the cached viewer integration.
-Continue with the `add_to_molsysviewer()` contract and its existing warning
-for `tag`.
 
 ## Saved rigid consensus argument control — 2026-11-24
 

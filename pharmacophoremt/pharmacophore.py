@@ -5,6 +5,9 @@ from smonitor import signal
 
 from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt._private.arg_digestion import curation as _cached_contracts
+from pharmacophoremt._private.arg_digestion.viewer_overlay import (
+    CONFIG as _VIEWER_CONFIG,
+)
 from pharmacophoremt._private.smonitor import InvalidInteractionSiteError
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 
@@ -227,13 +230,18 @@ class Pharmacophore:
         return tuple(output)
 
     @signal(tags=["core", "pharmacophore", "view"])
-    @arg_digest(type_check=True)
+    @arg_digest(config=_VIEWER_CONFIG)
     def add_to_molsysviewer(self, view, tag=None, skip_digestion=False):
-        """Add the pharmacophore to a MolSysViewer instance using high-performance vectorization."""
+        """Send cached sites as one batch to a MolSysViewer instance.
+
+        The viewer owns tag admission and conversion of center and radius
+        quantities to its display units. An empty model leaves the view alone.
+        Literal ``skip_digestion=True`` skips this wrapper's ArgDigest pass for
+        canonical inputs. The viewer validates the batch in both modes.
+        """
         if self.n_interaction_sites == 0:
             return
 
-        # 1. Extract data in bulk
         centers, radii, directions, features = self.get(
             get_center=True,
             get_radius=True,
@@ -242,15 +250,12 @@ class Pharmacophore:
             skip_digestion=True,
         )
 
-        # 2. Map features to MolSysViewer kinds (taking the primary feature)
         kinds = [f[0] for f in features]
 
-        # 3. Send to Mol* engine via vectorized call
-        # Using the new official RFC-001 API
         view.shapes.add_interaction_sites(
-            centers=puw.get_value(centers, to_unit="angstroms"),
+            centers=centers,
             kinds=kinds,
-            radii=puw.get_value(radii, to_unit="angstroms"),
+            radii=radii,
             directions=directions,
             tag=tag,
             name=self.name,
