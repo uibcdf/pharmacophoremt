@@ -38,6 +38,29 @@ contained object edits that model; replacing a cell only changes the table.
 Use `query.copy()` before such exploration when you need an independent variant.
 Missing centers/radii remain `None`. Use native model persistence for interchange.
 
+## Select sites and request specific properties
+
+```python
+selected = query.get(np.array([1, 0, 1]))
+assert selected[0] is selected[2] is query.interaction_sites[1]
+centers, features = query.get(
+    [1, 0], get_center=True, get_features=True,
+)
+assert features[0] is query.interaction_sites[1].features
+np.testing.assert_allclose(
+    puw.get_value(centers, to_unit='angstrom'), [[3, 4, 0], [0, 0, 0]],
+)
+```
+
+`get()` accepts integer iterables and preserves their order, repetitions and
+negative indices. Optional feature and shape names filter the selected sites.
+A single output flag returns one value. Multiple flags return a tuple ordered
+by center, radius, direction and features. Centers and radii use nm. Select
+sites with the requested property before asking for centers or radii. Directions
+are dimensionless, with a zero vector for sites without a stored direction.
+Literal `skip_digestion=True` skips argument preprocessing for canonical inputs.
+Selection and geometry checks still apply.
+
 ## Understand the existing ordered comparison
 
 ```python

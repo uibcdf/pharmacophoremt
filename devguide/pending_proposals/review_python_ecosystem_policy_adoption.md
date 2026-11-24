@@ -14,13 +14,22 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Cached site selection and properties — 2026-11-24
+
+[Forgejo #191](https://git.uibcdf.org/MolI/pharmacophoremt/issues/191) fixes
+the site selection and direction queries in `Pharmacophore.get()`. The
+[report](../archive/pharmacophore_get_site_queries.md) records positional
+compatibility, new argument checks and the cached viewer integration.
+Continue with the `add_to_molsysviewer()` contract and its existing warning
+for `tag`.
+
 ## Saved rigid consensus argument control — 2026-11-24
 
 [Forgejo #190](https://git.uibcdf.org/MolI/pharmacophoremt/issues/190) adds
 the closed control for `summarize_rigid_consensus()` and rejects corrupt site
 references in saved evidence. The [report](../archive/rigid_consensus_summary_argument_control.md)
 records saved-report parity and an inspection of the exported validation
-controls. Continue `Pharmacophore.get()` under this partial audit.
+controls.
 
 ## Retrospective evaluator option forwarding — 2026-11-24
 

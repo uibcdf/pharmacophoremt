@@ -6,6 +6,7 @@ from smonitor import signal
 from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt._private.arg_digestion import curation as _cached_contracts
 from pharmacophoremt._private.smonitor import InvalidInteractionSiteError
+from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 
 _CURATION_DIGEST = dict(
     digestion_source="pharmacophoremt._private.arg_digestion.curation",
@@ -150,7 +151,7 @@ class Pharmacophore:
         self.n_interaction_sites -= 1
 
     @signal(tags=["core", "pharmacophore", "query"])
-    @arg_digest(type_check=True)
+    @arg_digest(config=_cached_contracts.CONFIG)
     def get(
         self,
         selection="all",
@@ -162,9 +163,23 @@ class Pharmacophore:
         get_features=False,
         skip_digestion=False,
     ):
-        """Flexible query method to extract information from interaction sites."""
-        indices = range(self.n_interaction_sites) if selection == "all" else selection
-        subset = [self.interaction_sites[i] for i in indices]
+        """Inspect selected live sites and their cached properties.
+
+        Select all sites with ``"all"`` or pass an iterable of integer indices.
+        Explicit selections preserve index order, repetitions and Python's
+        negative indexing. Filter by an exact feature or shape name.
+
+        With no output flags, return the selected live sites. A single flag
+        returns its value directly. Multiple flags return a tuple in the order
+        center, radius, direction and features. Centers and radii use nm and
+        require the selected sites to provide the requested property. Directions
+        are dimensionless arrays, with a zero vector for a site without a
+        direction. Feature lists are the original site lists.
+
+        Literal ``skip_digestion=True`` skips ArgDigest for canonical arguments.
+        Selection and requested geometry checks still apply.
+        """
+        subset = _cached_contracts.selected_sites(self.interaction_sites, selection)
 
         if feature_name is not None:
             subset = [s for s in subset if feature_name in s.features]
@@ -173,17 +188,33 @@ class Pharmacophore:
 
         output = []
         if get_center:
-            centers = [puw.get_value(s.center, to_unit="nm") for s in subset]
-            coordinates = np.array(centers) if centers else np.empty((0, 3))
+            centers = [site.center for site in subset]
+            if any(center is None for center in centers):
+                raise ArgumentError(
+                    argument="get_center",
+                    reason="every selected site must have a center",
+                )
+            coordinates = (
+                np.array([puw.get_value(center, to_unit="nm") for center in centers])
+                if centers
+                else np.empty((0, 3))
+            )
             output.append(puw.quantity(coordinates, "nm"))
         if get_radius:
-            radii = [puw.get_value(s.radius, to_unit="nm") for s in subset]
-            output.append(puw.quantity(np.array(radii), "nm"))
+            radii = [site.radius for site in subset]
+            if any(radius is None for radius in radii):
+                raise ArgumentError(
+                    argument="get_radius",
+                    reason="every selected site must have a radius",
+                )
+            values = np.array([puw.get_value(radius, to_unit="nm") for radius in radii])
+            output.append(puw.quantity(values, "nm"))
         if get_direction:
-            # Only some shapes have direction
             dirs = [
-                puw.get_value(getattr(s.shape, "direction", [0.0, 0.0, 0.0]))
-                for s in subset
+                (0.0, 0.0, 0.0)
+                if direction is None
+                else puw.get_value(direction, to_unit="dimensionless")
+                for direction in (site.direction for site in subset)
             ]
             output.append(np.array(dirs))
         if get_features:

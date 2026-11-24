@@ -8,12 +8,19 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Cached site selection and properties — 2026-11-24
+
+The [cached site query](archive/pharmacophore_get_site_queries.md) fixes
+NumPy selections and mixed directional output through its shared inspection
+contract. Continue with the `Pharmacophore.add_to_molsysviewer()` argument
+contract under historical #6.
+
 ## Saved rigid consensus argument control — 2026-11-24
 
 The [saved rigid summary](archive/rigid_consensus_summary_argument_control.md)
 exposes its explicit argument control and rejects invalid hypothesis site
 references in both modes. All exported validation entry points now expose
-an explicit control. The next audit boundary is `Pharmacophore.get()`.
+an explicit control.
 
 ## Retrospective evaluator option forwarding — 2026-11-24
 

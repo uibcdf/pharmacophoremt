@@ -4,6 +4,21 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Cached site selection and properties — 2026-11-24
+
+`Pharmacophore.get()` now uses closed definition-owned argument admission.
+Integer selections include NumPy arrays and preserve order, repeated entries
+and Python negative offsets. Directions use a zero vector for sites without a
+stored direction, including in the cached viewer batch. The positional
+control and return ordering are preserved. See
+[Forgejo #191](https://git.uibcdf.org/MolI/pharmacophoremt/issues/191) and the
+[verification report](archive/pharmacophore_get_site_queries.md).
+
+Next review `Pharmacophore.add_to_molsysviewer()` under the
+[partial ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md).
+Its ordinary call still emits an ArgDigest warning for the `tag` argument.
+Preserve the cached batch and the viewer's ownership of rendering.
+
 ## Saved rigid consensus argument control — 2026-11-24
 
 `summarize_rigid_consensus()` exposes keyword-only `skip_digestion=False`
@@ -14,10 +29,7 @@ See [Forgejo #190](https://git.uibcdf.org/MolI/pharmacophoremt/issues/190) and t
 [verification report](archive/rigid_consensus_summary_argument_control.md).
 
 The exported `validation` functions and both validators' constructors and
-runs now have explicit ArgDigest controls. Continue the
-[partial ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md)
-with `Pharmacophore.get()`. Check the existing positional convention,
-site selection, and center, radius, direction and feature outputs.
+runs now have explicit ArgDigest controls.
 
 ## Retrospective evaluator option forwarding — 2026-11-24
 

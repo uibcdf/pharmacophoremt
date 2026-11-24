@@ -1,0 +1,114 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/191",
+  "parent_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/40",
+  "date": "2026-11-24",
+  "base_commit": "326d5a8c127dd17c76f84993adcf03ee99547003",
+  "scope": "Cached site selections, properties and explicit closed Pharmacophore.get argument contract",
+  "python_env": "MolI_dev@3.14",
+  "python_version": "3.14.10",
+  "pytest_receptor": "1.2.2 retained published wheel overlay",
+  "source_sha256": {
+    "pharmacophoremt/pharmacophore.py": "0f1ad6547bb74400102e39e7453443ad6651799432651ac1b3cfeb8be893e917",
+    "pharmacophoremt/_private/arg_digestion/curation.py": "f103425d4397aad89efbe10755385cd6acb0eb30503b19a734a682e258a5485d",
+    "tests/test_pharmacophore.py": "2aa268d301afe19ac2ad6827b22adc727183695eb8e3e7ca67ee7f1004ee0974"
+  },
+  "baseline_and_selected_guard_bytes_equal": true,
+  "attempts": {
+    "probe": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 2.004,
+      "peak_observed_family_rss_bytes": 134262784,
+      "min_observed_available_memory_bytes": 54094508032
+    },
+    "baseline": {
+      "exit_code": 1,
+      "interruption": null,
+      "elapsed_seconds": 3.006,
+      "peak_observed_family_rss_bytes": 180203520,
+      "min_observed_available_memory_bytes": 53808140288,
+      "outcomes": {
+        "passed": 3,
+        "failed": 10
+      },
+      "groups": {
+        "tests.test_pharmacophore": 13
+      },
+      "xml_sha256": "0281e9020dd640418949daa6ddc06216b3c1a9abcb2857e350c878005e9109d2"
+    },
+    "selected": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 18.027,
+      "peak_observed_family_rss_bytes": 609394688,
+      "min_observed_available_memory_bytes": 52945989632,
+      "outcomes": {
+        "passed": 212
+      },
+      "groups": {
+        "tests.test_pharmacophore": 13,
+        "tests.test_point_geometry_inspection": 16,
+        "tests.test_cached_inspection_controls": 65,
+        "tests.test_pharmacophore_merge": 28,
+        "tests.test_native_geometry_contracts": 44,
+        "tests.test_molsysviewer_pharmacophoremt_addon": 23,
+        "tests.test_pharmer_enabled": 22,
+        "tests.test_io_pharmer": 1
+      },
+      "xml_sha256": "9b7fbd23b3968c5945b8a7f76f1d9281b5311d3f36af224b65d29777c29fadfc"
+    },
+    "docs": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 13.015,
+      "peak_observed_family_rss_bytes": 333197312,
+      "min_observed_available_memory_bytes": 53046661120
+    },
+    "quality": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 6.009,
+      "peak_observed_family_rss_bytes": 137543680,
+      "min_observed_available_memory_bytes": 53338656768
+    }
+  },
+  "selected_warnings": [
+    "ArgDigest warning for the existing viewer tag parameter",
+    "Expected Pharmer projection-loss warning"
+  ],
+  "docs": {
+    "sphinx": "9.2.0",
+    "strict": true,
+    "notebook_execution": "off",
+    "intersphinx_mapping": {},
+    "cached_query_recipe_equal_with_omitted_false_and_true_controls": true
+  },
+  "quality": {
+    "ruff_passed": true,
+    "reporting_tests_passed": 6,
+    "report_indexes_current": true,
+    "editable_imports_verified": true
+  },
+  "resource_controls": {
+    "allocated_scheduler_job": false,
+    "cpu_affinity": [
+      19
+    ],
+    "threads": 1,
+    "nice": 19,
+    "io_priority": "idle",
+    "physical_memory_reserve_fraction": 0.2,
+    "data_limit_bytes_per_process": 1073741824,
+    "cpu_limit_seconds_per_process": 120,
+    "wall_limit_seconds_per_attempt": 1200,
+    "observed_family_rss_stop_bytes": 1073741824,
+    "capacity_reserved": false
+  },
+  "local_receipt_archive": "build/phmt-model-get-IdhgSL/receipt.tar.gz",
+  "receipt_archive_sha256": "c4e336aeaf901c7ba25a6242c6e510b37f1aa703a5495d7b8443b608fccbda56",
+  "limits": [
+    "One editable source environment",
+    "Viewer batch verified against a recording double",
+    "Broader historical #6 adoption and installed/public/platform qualification remain open"
+  ]
+}

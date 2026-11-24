@@ -2,6 +2,9 @@
 
 ## Unreleased — toward 0.7.0
 
+- Fix NumPy site selections and mixed directional queries in `Pharmacophore.get()`.
+  Its closed argument contract preserves positional calls and selection order.
+
 - Add keyword-only `skip_digestion=False` to `summarize_rigid_consensus()`.
   Both modes check report completeness and reject invalid hypothesis site references.
 

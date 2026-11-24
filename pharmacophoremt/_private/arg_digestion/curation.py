@@ -11,6 +11,7 @@ from argdigest import DigestConfig, FunctionContract
 
 from pharmacophoremt import _argdigest
 from pharmacophoremt._private.arg_digestion.argument import _contracts
+from pharmacophoremt._private.arg_digestion.argument.misc import digest_selection
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 
 
@@ -102,6 +103,51 @@ def names(obj):
     return list(dict.fromkeys(values))
 
 
+def selected_sites(sites, selection):
+    """Resolve the inspection selection against the stored site list."""
+    if isinstance(selection, str) and selection == "all":
+        return sites.copy()
+    reason = "expected 'all' or a one-dimensional iterable of integer site indices"
+    if isinstance(selection, (str, bytes, bytearray)) or (
+        isinstance(selection, np.ndarray) and selection.ndim != 1
+    ):
+        raise ArgumentError(argument="selection", reason=reason)
+    try:
+        indices = iter(selection)
+    except TypeError as error:
+        raise ArgumentError(argument="selection", reason=reason) from error
+
+    size = len(sites)
+    selected = []
+    for index in indices:
+        if isinstance(index, (bool, np.bool_)) or not isinstance(
+            index, (int, np.integer)
+        ):
+            raise ArgumentError(argument="selection", reason=reason)
+        if not -size <= int(index) < size:
+            raise ArgumentError(
+                argument="selection", reason="site index outside the model"
+            )
+        selected.append(sites[index])
+    return selected
+
+
+def _inspection_filter(argument):
+    def digest(value):
+        if value is not None and not isinstance(value, str):
+            raise ArgumentError(argument=argument, reason="expected a name or None")
+        return value
+
+    return digest
+
+
+def _inspection_flag(argument):
+    def digest(value):
+        return _contracts._boolean(value, argument)
+
+    return digest
+
+
 def optional_essential(obj):
     return None if obj is None else _contracts.digest_essential(obj)
 
@@ -170,6 +216,13 @@ ARGUMENT_DIGESTERS = dict(
     index=indices,
     feature_names=names,
     shape_names=names,
+    selection=digest_selection,
+    feature_name=_inspection_filter("feature_name"),
+    shape_name=_inspection_filter("shape_name"),
+    get_center=_inspection_flag("get_center"),
+    get_radius=_inspection_flag("get_radius"),
+    get_direction=_inspection_flag("get_direction"),
+    get_features=_inspection_flag("get_features"),
     name=text,
     reason=text,
     essential=optional_essential,
@@ -195,7 +248,7 @@ CONTRACTS = [
 ]
 CONTRACTS.extend(
     FunctionContract(caller=f"pharmacophoremt.pharmacophore.{name}", admits="signature")
-    for name in ("merge", "similarity", "get_distance_matrix", "to_dataframe")
+    for name in ("merge", "similarity", "get", "get_distance_matrix", "to_dataframe")
 )
 
 CONFIG = DigestConfig(

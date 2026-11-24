@@ -1,6 +1,28 @@
+import inspect
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+from argdigest import describe_contract
+
 from pharmacophoremt import Pharmacophore
 from pharmacophoremt import pyunitwizard as puw
-from pharmacophoremt.interaction_site import PositiveChargeSphere
+from pharmacophoremt._private.smonitor.exceptions import ArgumentError
+from pharmacophoremt.interaction_site import (
+    HBDonorPoint,
+    HBDonorSphereAndVector,
+    PositiveChargeSphere,
+)
+
+
+@pytest.fixture
+def mixed_model():
+    model = Pharmacophore()
+    model.add_interaction_site(PositiveChargeSphere("[0,0,0] nm", ".1 nm"))
+    model.add_interaction_site(
+        HBDonorSphereAndVector("[3,4,0] angstrom", "2 angstrom", [0, 2, 0])
+    )
+    return model
 
 
 def test_pharmacophore_basic_management():
@@ -55,3 +77,100 @@ def test_pharmacophore_distance_matrix():
     assert dist[0, 1].magnitude == 1.0
     assert dist[1, 0].magnitude == 1.0
     assert dist[0, 0].magnitude == 0.0
+
+
+@pytest.mark.parametrize("skip", [False, True])
+def test_get_preserves_explicit_selection_order_and_live_sites(mixed_model, skip):
+    sites = mixed_model.interaction_sites
+    for indices in (np.array([1, 0, 1, -2]), iter([1, 0, 1, -2]), (1, 0, 1, -2)):
+        selected = mixed_model.get(indices, skip_digestion=skip)
+        assert all(
+            actual is expected
+            for actual, expected in zip(selected, [sites[1], sites[0]] * 2, strict=True)
+        )
+    assert mixed_model.get(
+        range(2), "hb donor", "sphere and vector", skip_digestion=skip
+    ) == [sites[1]]
+    assert mixed_model.get(feature_name="absent", skip_digestion=skip) == []
+
+
+@pytest.mark.parametrize("skip", [False, True])
+@pytest.mark.parametrize("unit", ["nm", "pm"])
+def test_get_keeps_positional_output_order_geometry_and_feature_identity(
+    mixed_model, skip, unit
+):
+    with puw.context(standard_units=[unit, "ps", "radians"]):
+        centers, radii, directions, features = mixed_model.get(
+            "all", None, None, True, True, True, True, skip
+        )
+    np.testing.assert_allclose(
+        puw.get_value(centers, to_unit="nm"), [[0, 0, 0], [0.3, 0.4, 0]]
+    )
+    np.testing.assert_allclose(puw.get_value(radii, to_unit="nm"), [0.1, 0.2])
+    np.testing.assert_array_equal(directions, [[0, 0, 0], [0, 1, 0]])
+    assert features[0] is mixed_model.interaction_sites[0].features
+    assert features[1] is mixed_model.interaction_sites[1].features
+    assert mixed_model.get([], get_direction=True, skip_digestion=skip).shape == (0,)
+
+
+@pytest.mark.parametrize("skip", [False, True])
+def test_get_rejects_invalid_selections_and_missing_requested_radius(mixed_model, skip):
+    for selection in (1, "none", [True], [np.bool_(False)], [2], [-3], [[0]], b"\x00"):
+        with pytest.raises(ArgumentError, match="selection"):
+            mixed_model.get(selection, skip_digestion=skip)
+    mixed_model.add_interaction_site(HBDonorPoint("[0,0,0] nm"))
+    with pytest.raises(ArgumentError, match="selected site.*radius"):
+        mixed_model.get([2], get_radius=True, skip_digestion=skip)
+
+
+def test_get_uses_a_closed_defining_contract_and_digests_its_flags(mixed_model):
+    class ApplicationModel(Pharmacophore):
+        pass
+
+    operation = ApplicationModel.get
+    control = inspect.signature(operation).parameters["skip_digestion"]
+    assert (
+        control.kind is inspect.Parameter.POSITIONAL_OR_KEYWORD
+        and control.default is False
+    )
+    plan = operation.digestion_plan
+    owner = "pharmacophoremt.pharmacophore.get"
+    assert plan.contract_owner == "definition" and plan.contract_caller == owner
+    assert (
+        describe_contract(plan.contracts.resolve(owner), plan.domains)["admits"]
+        == "signature"
+    )
+    assert ApplicationModel().get(get_features=np.bool_(True)) == []
+    for name in (
+        "get_center",
+        "get_radius",
+        "get_direction",
+        "get_features",
+        "skip_digestion",
+    ):
+        with pytest.raises(ArgumentError, match=name):
+            mixed_model.get(**{name: "true"})
+    for name in ("feature_name", "shape_name"):
+        with pytest.raises(ArgumentError, match=name):
+            mixed_model.get(**{name: 1})
+    for skip in (False, True):
+        with pytest.raises(TypeError, match="get_feature"):
+            mixed_model.get(get_feature=True, skip_digestion=skip)
+
+
+def test_viewer_batch_uses_cached_sphere_and_vector_directions(mixed_model):
+    calls = []
+
+    def add_interaction_sites(**kwargs):
+        calls.append(kwargs)
+
+    view = SimpleNamespace(
+        shapes=SimpleNamespace(add_interaction_sites=add_interaction_sites)
+    )
+    mixed_model.add_to_molsysviewer(view, tag="cached")
+    (batch,) = calls
+    assert batch["kinds"] == ["positive charge", "hb donor"]
+    assert batch["tag"] == "cached"
+    np.testing.assert_allclose(batch["centers"], [[0, 0, 0], [3, 4, 0]])
+    np.testing.assert_allclose(batch["radii"], [1, 2])
+    np.testing.assert_array_equal(batch["directions"], [[0, 0, 0], [0, 1, 0]])

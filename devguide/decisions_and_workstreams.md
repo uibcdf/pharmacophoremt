@@ -8,6 +8,13 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Cached site selection and properties — 2026-11-24
+
+The [site query](archive/pharmacophore_get_site_queries.md) preserves explicit
+index order, repeats, negative offsets and live site and feature references.
+Cached quantities retain nm and direction output uses stored vectors when
+available. `get()` owns selection and requested-property checks in both modes.
+
 ## Saved rigid consensus argument control — 2026-11-24
 
 The [rigid consensus summary](archive/rigid_consensus_summary_argument_control.md)
