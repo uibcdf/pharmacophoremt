@@ -250,6 +250,9 @@ the provenance link and prior confirmations stay in the original run. After
 closing the writer, open the child with `ScreeningRunView` to inspect its own
 progress and parent ID in `configuration`.
 
+Use the [saved comparison recipe](saved_run_comparison.md#compare-an-archived-run-with-its-linked-run)
+to inspect both runs' progress and compare scores on an explicit labelled cohort.
+
 ## Read progress without screening
 
 Check saved progress without choosing a ranking criterion or loading the main

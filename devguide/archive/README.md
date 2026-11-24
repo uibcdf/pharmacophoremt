@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (178)
+### Resolved (179)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -126,6 +126,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`prepared_distinct_consensus.md`](prepared_distinct_consensus.md) — [#51](https://github.com/uibcdf/pharmacophoremt/issues/51) — Qualify distinct prepared EST/DES consensus support, empty outcomes and persisted source maps. *(resolved, measured)*
 - [`prepared_end_to_end_workflow.md`](prepared_end_to_end_workflow.md) — [#49](https://github.com/uibcdf/pharmacophoremt/issues/49) — Qualify construction, curation, persistence and placed screening on a public prepared CCD control. *(resolved, measured)*
 - [`prepared_linked_run_after_software_change.md`](prepared_linked_run_after_software_change.md) — [Forgejo #183](https://git.uibcdf.org/MolI/pharmacophoremt/issues/183) — Verify a guided and expert linked run after a change in the software binding. *(resolved, measured)*
+- [`prepared_linked_run_comparison.md`](prepared_linked_run_comparison.md) — [Forgejo #184](https://git.uibcdf.org/MolI/pharmacophoremt/issues/184) — Verify progress and paired score interpretation for an archived screening run and linked children. *(resolved, measured)*
 - [`prepared_plan_control_projection.md`](prepared_plan_control_projection.md) — [#223](https://github.com/uibcdf/pharmacophoremt/issues/223) — Expanded native digestion defaults enter prepared scientific recipes and make plans reject themselves. *(resolved, measured)*
 - [`prepared_receptor_continuation.md`](prepared_receptor_continuation.md) — [#52](https://github.com/uibcdf/pharmacophoremt/issues/52) — Qualify cached ERalpha receptor projections, exclusions and observed-contact model reconstruction. *(resolved, measured)*
 - [`prepared_receptor_sensitivity.md`](prepared_receptor_sensitivity.md) — [#85](https://github.com/uibcdf/pharmacophoremt/issues/85) — Qualify prespecified sensitivity on the cached prepared ERalpha receptor geometry. *(resolved, measured)*

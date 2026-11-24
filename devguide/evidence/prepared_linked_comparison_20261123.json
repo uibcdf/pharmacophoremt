@@ -1,0 +1,221 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/184",
+  "parent_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/38",
+  "date": "2026-11-23",
+  "base_commit": "caed112cc2526f9196362c66e6890f3f321f91b2",
+  "scope": "Existing comparison and independent provenance and progress for an original and two linked saved runs",
+  "python_env": "MolI_dev@3.14",
+  "python_version": "3.14.10",
+  "pytest_receptor": "1.2.2 retained wheel overlay",
+  "fixture_receipt": "devguide/evidence/prepared_linked_run_binding_20261123.json",
+  "fixture_archive_sha256": "8dd3f18d9b8e5832a392b34d73589f34fd57ece5665e23e29af153fdd5d8ed07",
+  "recipe_and_comparison": {
+    "recipe_sha256": "721bd477a15bf24be79aaae006e3a102dd89aa8ed23b779871d21c9f2803af5c",
+    "original_and_children_sha256": {
+      "expert.sqlite3": "2073489cab975194e92266112a7260597f7625d2c00f9888cd69f5b3a7d9e369",
+      "guided.sqlite3": "8557f343dc82569a2ad4a8417aba0396b3c6f75059f901f9aa07a31bf8702d1d",
+      "original.sqlite3": "1c6623c75b7e381cadd7d7e5b10d6c39ee9180378108edb52177cad77921a510"
+    },
+    "existing_recipe_executed": true,
+    "files_unchanged": true,
+    "prepared_molecular_access_and_pose_evaluation_blocked": true,
+    "label_free_blocks_executed": 2,
+    "paired_blocks_executed": 2,
+    "independent_sql_oracle": true,
+    "negative_controls": [
+      "sibling_pair_as_parent_child",
+      "incomplete_mapping"
+    ],
+    "results": {
+      "guided": {
+        "original_progress": {
+          "committed_work": 1,
+          "scored_work": 1,
+          "matched_work": 1,
+          "not_matched_work": 0,
+          "failed_work": 0,
+          "declared_work": 2,
+          "pending_work": 1
+        },
+        "linked_progress": {
+          "committed_work": 2,
+          "scored_work": 2,
+          "matched_work": 2,
+          "not_matched_work": 0,
+          "failed_work": 0,
+          "declared_work": 2,
+          "pending_work": 0
+        },
+        "evaluated_and_pending": {
+          "baseline": [
+            1,
+            1
+          ],
+          "comparison": [
+            2,
+            0
+          ]
+        },
+        "changed_runtime": [
+          "results_python_sources_sha256"
+        ],
+        "common_indices": [
+          10
+        ],
+        "common_scores": {
+          "baseline": [
+            1.0
+          ],
+          "comparison": [
+            1.0
+          ]
+        },
+        "deltas": {
+          "AUC": null,
+          "BEDROC": null,
+          "EF@50%": 0.0
+        },
+        "original_id": "public:original",
+        "linked_id": "public:linked:guided",
+        "parent_id": "public:original"
+      },
+      "expert": {
+        "original_progress": {
+          "committed_work": 1,
+          "scored_work": 1,
+          "matched_work": 1,
+          "not_matched_work": 0,
+          "failed_work": 0,
+          "declared_work": 2,
+          "pending_work": 1
+        },
+        "linked_progress": {
+          "committed_work": 2,
+          "scored_work": 2,
+          "matched_work": 2,
+          "not_matched_work": 0,
+          "failed_work": 0,
+          "declared_work": 2,
+          "pending_work": 0
+        },
+        "evaluated_and_pending": {
+          "baseline": [
+            1,
+            1
+          ],
+          "comparison": [
+            2,
+            0
+          ]
+        },
+        "changed_runtime": [
+          "results_python_sources_sha256"
+        ],
+        "common_indices": [
+          10
+        ],
+        "common_scores": {
+          "baseline": [
+            1.0
+          ],
+          "comparison": [
+            1.0
+          ]
+        },
+        "deltas": {
+          "AUC": null,
+          "BEDROC": null,
+          "EF@50%": 0.0
+        },
+        "original_id": "public:original",
+        "linked_id": "public:linked:expert",
+        "parent_id": "public:original"
+      }
+    }
+  },
+  "regression": {
+    "passed": 107,
+    "groups": {
+      "tests.test_saved_run_comparison": 33,
+      "tests.test_saved_run_analysis": 34,
+      "tests.test_saved_results": 40
+    },
+    "xml_sha256": "3f677e352a0983ed6ea24295341b43f97f446b6f6fe4686f85bccbf8e38efd84",
+    "warning": "One intentionally controlled optional attribution start failure"
+  },
+  "docs": {
+    "sphinx": "9.2.0",
+    "strict": true,
+    "notebook_execution": "off",
+    "intersphinx_mapping": {},
+    "both_recipe_cross_references_verified": true
+  },
+  "quality": {
+    "ruff_passed": true,
+    "reporting_tests_passed": 6,
+    "report_indexes_current": true,
+    "editable_imports_verified": true
+  },
+  "resource_controls": {
+    "allocated_scheduler_job": false,
+    "cpu_affinity": [
+      19
+    ],
+    "threads": 1,
+    "nice": 19,
+    "io_priority": "idle",
+    "physical_memory_reserve_fraction": 0.2,
+    "data_limit_bytes_per_process": 1073741824,
+    "cpu_limit_seconds_per_process": 120,
+    "wall_limit_seconds_per_attempt": 1200,
+    "observed_family_rss_stop_bytes": 1073741824,
+    "capacity_reserved": false
+  },
+  "attempts": {
+    "baseline": {
+      "exit_code": 0,
+      "elapsed_seconds": 2.007,
+      "peak_observed_family_rss_bytes": 127959040,
+      "min_observed_available_memory_bytes": 54476050432
+    },
+    "recipe": {
+      "exit_code": 1,
+      "elapsed_seconds": 3.006,
+      "peak_observed_family_rss_bytes": 225988608,
+      "min_observed_available_memory_bytes": 54124756992,
+      "observed_failure": "The isolated second snippet lacked its own ScreeningRunView import; the snippet now runs standalone."
+    },
+    "recipe-standalone": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.005,
+      "peak_observed_family_rss_bytes": 226025472,
+      "min_observed_available_memory_bytes": 53989535744
+    },
+    "selected": {
+      "exit_code": 0,
+      "elapsed_seconds": 4.007,
+      "peak_observed_family_rss_bytes": 228950016,
+      "min_observed_available_memory_bytes": 54036025344
+    },
+    "docs": {
+      "exit_code": 0,
+      "elapsed_seconds": 12.015,
+      "peak_observed_family_rss_bytes": 310030336,
+      "min_observed_available_memory_bytes": 54033125376
+    },
+    "quality": {
+      "exit_code": 0,
+      "elapsed_seconds": 4.006,
+      "peak_observed_family_rss_bytes": 43040768,
+      "min_observed_available_memory_bytes": 54334541824
+    }
+  },
+  "local_receipt_archive": "build/phmt-linked-comparison-ZxQvuO/receipt.tar.gz",
+  "receipt_archive_sha256": "09ea45aac86f05d5dc3b7579bdf6b7ae3da8b6584fe5c6dfa998e7c8400120b4",
+  "limits": [
+    "Synthetic labels and a single source development environment",
+    "This example covers one saved software change and unequal completion",
+    "No change to runtime implementation, scoring or saved formats",
+    "No predictive or biological comparison"
+  ]
+}

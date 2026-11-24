@@ -18,6 +18,9 @@ and the [archived evidence](archive/prepared_run_binding_diagnostics.md).
 The [linked-run exercise](archive/prepared_linked_run_after_software_change.md)
 keeps the original evidence available under the saved reader and uses the
 existing `parent_run_id` for fresh results in both writer routes.
+The [comparison exercise](archive/prepared_linked_run_comparison.md) keeps
+each producer context and completion separately visible, with paired metrics
+on the common scored originals under the existing comparison contract.
 
 ## Rigid ligand model argument controls — 2026-11-23
 

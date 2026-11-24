@@ -4,6 +4,21 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Comparing original and linked screening runs — 2026-11-23
+
+The [saved comparison recipe](../docs/content/cookbook/saved_run_comparison.md#compare-an-archived-run-with-its-linked-run)
+now shows label-free progress and provenance inspection followed by paired
+analysis with an explicit labelled cohort. For the retained original and
+either linked run, one item has a score in both arms. AUC and BEDROC deltas
+remain undefined. The saved bytes are unchanged. See
+[Forgejo #184](https://git.uibcdf.org/MolI/pharmacophoremt/issues/184) and the
+[verification report](archive/prepared_linked_run_comparison.md).
+
+Under [Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38),
+review the explicit ArgDigest controls for `compare_screening_runs` and its
+public summary operation. Use the retained comparison and its strict mapping,
+label and criterion checks as the reference.
+
 ## Linked screening runs after a software change — 2026-11-23
 
 The [linked-run recipe](../docs/content/cookbook/recoverable_prepared_screening.md#start-a-linked-run-after-a-software-change)
@@ -13,11 +28,6 @@ declared items with distinct identities, the original parent ID and identical
 full results to each other. Original storage, query and manifest bytes remain
 intact. See [Forgejo #183](https://git.uibcdf.org/MolI/pharmacophoremt/issues/183)
 and the [verification report](archive/prepared_linked_run_after_software_change.md).
-
-Under [Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38), review
-how a user can compare the archived run with a linked run whose software binding
-and completion differ. Use the retained pair and the existing saved comparison
-contract before proposing a change.
 
 ## Prepared screening restart diagnostics — 2026-11-23
 

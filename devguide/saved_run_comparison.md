@@ -29,6 +29,17 @@ unchanged existing batch comparisons and real optional enclosing-session
 attribution. Source and exact owned installed recipe/case evidence remain
 separate from full public/provider/platform, biological and release gates.
 
+## Retained linked-run comparison — 2026-11-23
+
+The [comparison recipe](../docs/content/cookbook/saved_run_comparison.md#compare-an-archived-run-with-its-linked-run)
+checks the recorded parent ID, query, manifest, work and runtime identities and
+progress without requiring labels. Its second example pairs saved results
+through an explicit externally labelled cohort and complete mappings. Both
+stored producer contexts remain visible in the arm summaries. The
+[verified retained exercise](archive/prepared_linked_run_comparison.md)
+compares a partial original with each complete linked run and verifies the
+one-item scored intersection and undefined AUC/BEDROC deltas.
+
 ## Source receiving, 2026-11-08
 
 The [source receipt](evidence/saved_run_comparison_source_20261108_summary.json)

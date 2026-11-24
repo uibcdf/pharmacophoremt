@@ -109,3 +109,73 @@ authority. Original source attribution remains preserved; optional
 `pharmacophoremt.attribution()` credits the newly executed analyses and metrics.
 These descriptive comparisons do not provide confidence intervals or demonstrate
 predictive, causal or biological validity.
+
+## Compare an archived run with its linked run
+
+After [starting a linked run](recoverable_prepared_screening.md#start-a-linked-run-after-a-software-change),
+open the original and linked saved files. Supply their paths as `original_path`
+and `linked_path`. Use this first block to check the recorded parent link, the
+query and work identities, and each run's progress. These checks require no
+cohort labels.
+
+```python
+from pharmacophoremt_results import ScreeningRunView
+
+with (
+    ScreeningRunView.open(original_path) as original,
+    ScreeningRunView.open(linked_path) as linked,
+):
+    original_config = original.configuration
+    linked_config = linked.configuration
+    if linked_config['parent_run_id'] != original_config['run_id']:
+        raise ValueError('Choose the original run identified by the linked run.')
+    original_progress = original.progress()['counts']
+    linked_progress = linked.progress()['counts']
+
+original_runtime = original_config['context']['runtime']
+linked_runtime = linked_config['context']['runtime']
+changed_runtime = sorted(
+    field for field in original_runtime.keys() | linked_runtime.keys()
+    if original_runtime.get(field) != linked_runtime.get(field)
+)
+same_query = original_config['query_sha256'] == linked_config['query_sha256']
+same_work = original_config['work_sha256'] == linked_config['work_sha256']
+same_manifest = original_config['manifest_sha256'] == linked_config['manifest_sha256']
+```
+
+The parent ID and hashes record provenance and saved identities. Use the progress
+counts to see how much work each run confirmed. A pending item has no confirmed
+score. For a paired analysis, supply a verified `cohort`, `original_mapping` and
+`linked_mapping`, with explicit correspondence to the original samples and
+labels from an independent source. Use the same saved `score_method` in both
+arms, such as `checked_pose_coverage` for the placed-pose recipe.
+
+```python
+from pharmacophoremt.validation import compare_screening_runs
+from pharmacophoremt_results import ScreeningRunView
+
+with (
+    ScreeningRunView.open(original_path) as original,
+    ScreeningRunView.open(linked_path) as linked,
+):
+    paired = compare_screening_runs(
+        cohort,
+        {'run_view': original, 'input_mapping': original_mapping, 'score_method': score_method},
+        {'run_view': linked, 'input_mapping': linked_mapping, 'score_method': score_method},
+        ef_fractions=(0.5,),
+    )
+
+evaluated_and_pending = {
+    name: (summary['n_evaluated'], summary['n_pending_work'])
+    for name, summary in paired['arms'].items()
+}
+common = paired['common_subset']
+compared_indices = common['input_indices']
+paired_deltas = common['delta_comparison_minus_baseline']
+```
+
+For example, with one evaluated item in an original two-item run and both
+items evaluated in the linked run, the metrics use only the one common scored
+item. AUC and BEDROC deltas are `None` with a single label class. Read the full
+arm counts alongside the paired values and keep the saved runtime differences
+with your interpretation.

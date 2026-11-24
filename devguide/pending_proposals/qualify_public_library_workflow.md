@@ -18,6 +18,15 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Comparing original and linked screening runs — 2026-11-23
+
+[Forgejo #184](https://git.uibcdf.org/MolI/pharmacophoremt/issues/184) verifies
+label-free provenance and progress inspection and the paired comparison with
+synthetic external labels. The original has one evaluated item and one pending
+item. Each linked run has two evaluated items. The one-item scored intersection
+leaves paired AUC and BEDROC deltas undefined. See the
+[verification report](../archive/prepared_linked_run_comparison.md).
+
 ## Linked screening runs after a software change — 2026-11-23
 
 [Forgejo #183](https://git.uibcdf.org/MolI/pharmacophoremt/issues/183) exercises

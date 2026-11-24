@@ -15,8 +15,10 @@ under [Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38) gives
 both writer routes actionable query, context and manifest mismatch diagnostics.
 The [linked-run exercise](archive/prepared_linked_run_after_software_change.md)
 now reads a retained earlier run and creates two linked runs after a companion
-source change. Next review comparison and interpretation for the archived and
-linked runs with distinct software bindings and completion.
+source change. The [comparison exercise](archive/prepared_linked_run_comparison.md)
+reads progress without labels and verifies the paired intersection with an
+explicit cohort. Next review public ArgDigest controls for saved comparison
+and summary.
 
 ## Rigid ligand model argument controls — 2026-11-23
 
