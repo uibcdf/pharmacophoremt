@@ -8,6 +8,14 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Detached screening-result argument controls — 2026-11-23
+
+The [detached batch summary and comparison](archive/batch_result_argument_controls.md)
+expose explicit argument controls with the original scoring, accounting and
+paired-subset rules. The next validation entry point under the broader
+historical #6 audit is the `RetrospectiveValidator` constructor, which selects
+the native evaluator and score criterion.
+
 ## Prepared screening restart diagnostics — 2026-11-23
 
 The first [screening recovery increment](archive/prepared_run_binding_diagnostics.md)
@@ -19,8 +27,7 @@ source change. The [comparison exercise](archive/prepared_linked_run_comparison.
 reads progress without labels and verifies the paired intersection with an
 explicit cohort. The [saved-run argument controls](archive/saved_run_argument_controls.md)
 now expose an explicit expert bypass for both operations while preserving
-their scientific checks. Next review the detached batch summary and comparison
-under the broader historical #6 audit.
+their scientific checks.
 
 ## Rigid ligand model argument controls — 2026-11-23
 

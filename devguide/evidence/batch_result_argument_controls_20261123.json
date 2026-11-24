@@ -1,0 +1,175 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/186",
+  "parent_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/40",
+  "date": "2026-11-23",
+  "base_commit": "40781f4f70cf97db3310921aa3e22303f9a0df73",
+  "scope": "Explicit argument controls on detached batch summary and comparison",
+  "python_env": "MolI_dev@3.14",
+  "python_version": "3.14.10",
+  "pytest_receptor": "1.2.2 retained published wheel overlay",
+  "source_sha256": {
+    "pharmacophoremt/validation/saved_results.py": "c96b7a593a3f7aa88e62fe16077bdc3677cc99cf7b34bad745eff2c4477afa16",
+    "tests/test_saved_results.py": "5122127196767f89e0546591e4cd848e11536aeaf78ccacd0c40cc5d881eb59b"
+  },
+  "scientific_bodies_and_decorators_ast_equal": [
+    "summarize_screening_results",
+    "compare_screening_results"
+  ],
+  "attempts": {
+    "baseline": {
+      "exit_code": 1,
+      "interruption": null,
+      "elapsed_seconds": 3.005,
+      "peak_observed_family_rss_bytes": 177250304,
+      "min_observed_available_memory_bytes": 54238998528,
+      "outcomes": {
+        "failed": 5
+      },
+      "groups": {
+        "tests.test_saved_results": 5
+      },
+      "xml_sha256": "b2d5df562fa55001d474a5cfc56cedb92c879358d3fe46a5fad6e67fa27f174c"
+    },
+    "selected": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 8.012,
+      "peak_observed_family_rss_bytes": 400551936,
+      "min_observed_available_memory_bytes": 54029783040,
+      "outcomes": {
+        "passed": 349
+      },
+      "groups": {
+        "tests.test_saved_results": 75,
+        "tests.test_saved_run_analysis": 55,
+        "tests.test_saved_run_comparison": 80,
+        "tests.test_validation_metrics": 44,
+        "tests.test_bedroc_small_alpha": 28,
+        "tests.test_screening_score_argument_controls": 67
+      },
+      "xml_sha256": "ec45ada6a2dd06535fb144b739e0f0e2c69b2cd1d4881aec67f9ae2b55490c67"
+    },
+    "replay": {
+      "exit_code": 1,
+      "interruption": null,
+      "elapsed_seconds": 4.007,
+      "peak_observed_family_rss_bytes": 294535168,
+      "min_observed_available_memory_bytes": 54026850304,
+      "observation": "Initial harness compared standalone attribution against nested arm results. The maintained capture contract gives attribution to the outer operation only."
+    },
+    "retained": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 6.008,
+      "peak_observed_family_rss_bytes": 319410176,
+      "min_observed_available_memory_bytes": 54084317184
+    },
+    "docs": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 12.015,
+      "peak_observed_family_rss_bytes": 309301248,
+      "min_observed_available_memory_bytes": 54089924608
+    },
+    "quality": {
+      "exit_code": 0,
+      "interruption": null,
+      "elapsed_seconds": 5.008,
+      "peak_observed_family_rss_bytes": 163278848,
+      "min_observed_available_memory_bytes": 54150963200
+    }
+  },
+  "retained_esr1": {
+    "source_sha256": {
+      "devguide/evidence/esr1_paired_evaluation_20261024_summary.json": "c06934b0e297e4876676fd51879c4841955005caf5f975a399a281c2dbfe6758",
+      "devguide/evidence/esr1_paired_evaluation_20261024.json.gz": "56c7617f92e213520cab8a2e08023d2a8e4a5eb115275c2b1654c87157ad6ef5"
+    },
+    "counts": {
+      "baseline": {
+        "n_total": 64,
+        "n_evaluated": 45,
+        "n_unscored": 19
+      },
+      "consensus": {
+        "n_total": 64,
+        "n_evaluated": 45,
+        "n_unscored": 19
+      }
+    },
+    "full_comparison_sha256": "d835606f8768372e9435b9c8d01ee16e4845d1bd674750d21f09b1b3214a6908",
+    "full_outputs_equal_across_modes": true,
+    "original_inputs_unchanged": true,
+    "original_verification": {
+      "baseline": {
+        "original_counts": true,
+        "evaluated_counts": true,
+        "unscored_counts": true,
+        "unscored_causes": true,
+        "original_indices": true,
+        "labels_scores": true,
+        "metrics": true,
+        "binary_sensitivity": true,
+        "source_metadata": true,
+        "native_records": true
+      },
+      "consensus": {
+        "original_counts": true,
+        "evaluated_counts": true,
+        "unscored_counts": true,
+        "unscored_causes": true,
+        "original_indices": true,
+        "labels_scores": true,
+        "metrics": true,
+        "binary_sensitivity": true,
+        "source_metadata": true,
+        "native_records": true
+      },
+      "paired": {
+        "common_indices": true,
+        "AUC_delta": true,
+        "source_unchanged": true
+      }
+    },
+    "common_scored_count": 45,
+    "paired_deltas": {
+      "AUC": 0.06818181818181812,
+      "BEDROC": 0.2832161975150614,
+      "EF@10%": 0.8647450110864747
+    }
+  },
+  "docs": {
+    "sphinx": "9.2.0",
+    "strict": true,
+    "notebook_execution": "off",
+    "intersphinx_mapping": {},
+    "cookbook_and_api_admission_verified": true
+  },
+  "quality": {
+    "ruff_passed": true,
+    "reporting_tests_passed": 6,
+    "report_indexes_current": true,
+    "editable_imports_verified": true
+  },
+  "resource_controls": {
+    "allocated_scheduler_job": false,
+    "cpu_affinity": [
+      19
+    ],
+    "threads": 1,
+    "nice": 19,
+    "io_priority": "idle",
+    "physical_memory_reserve_fraction": 0.2,
+    "data_limit_bytes_per_process": 1073741824,
+    "cpu_limit_seconds_per_process": 120,
+    "wall_limit_seconds_per_attempt": 1200,
+    "observed_family_rss_stop_bytes": 1073741824,
+    "capacity_reserved": false
+  },
+  "local_receipt_archive": "build/phmt-batch-admission-JPmHbW/receipt.tar.gz",
+  "receipt_archive_sha256": "170d50be4a7c227967b7b84cbda03b5793d3471d8ff345b0b67aa7b63bed9dda",
+  "limits": [
+    "One editable source environment",
+    "Saved ESR1 evidence only, with no new screening",
+    "Broader historical #6 adoption and installed/public/platform qualification remain open"
+  ]
+}

@@ -8,6 +8,14 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Detached screening-result argument controls — 2026-11-23
+
+The [detached batch operations](archive/batch_result_argument_controls.md) use
+their closed definition-owned contracts and expose keyword-only
+`skip_digestion=False`. The body retains scientific admission, including
+unavailability, native failures and paired scoring. Each arm summary admits
+its arguments independently of the comparison control.
+
 ## Prepared screening restart diagnostics — 2026-11-23
 
 The saved store owns exact query, canonical context and manifest checks. It

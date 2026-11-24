@@ -6,6 +6,9 @@
   comparison. Scientific checks remain active, and each comparison arm uses
   the ordinary summary validation.
 
+- Add the same keyword to detached screening-result summary and comparison.
+  Cohort, mapping, scoring and metric checks apply in both modes.
+
 - Identify whether the query, execution context, or manifest prevents reopening
   a prepared screening run. `ScreeningRunError.extra['binding']` exposes the
   same distinction to both guided and expert callers.

@@ -4,6 +4,22 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Detached screening-result argument controls — 2026-11-23
+
+`summarize_screening_results` and `compare_screening_results` now expose
+keyword-only `skip_digestion=False`. Cohort, mapping, native evidence, criterion
+and metric checks apply in both modes. Each comparison arm uses default summary
+admission. The 349 selected source cases passed, and the retained ESR1 replay
+gave identical complete summaries and paired results across modes. See
+[Forgejo #186](https://git.uibcdf.org/MolI/pharmacophoremt/issues/186) and the
+[verification report](archive/batch_result_argument_controls.md).
+
+Next review the existing ArgDigest contract of `RetrospectiveValidator.__init__`.
+Preserve explicit native evaluator selection and scoring, and keep the existing
+`run` calling convention and evaluator admission independent. The wider
+[ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md)
+remains partial.
+
 ## Saved screening-run argument controls — 2026-11-23
 
 `summarize_screening_run` and `compare_screening_runs` now expose keyword-only
@@ -13,11 +29,6 @@ ordinary admission. All 314 selected source checks passed. The retained original
 and linked runs give identical full results across modes. See
 [Forgejo #185](https://git.uibcdf.org/MolI/pharmacophoremt/issues/185) and the
 [verification report](archive/saved_run_argument_controls.md).
-
-The next public validation boundary is the detached batch summary and
-comparison (`summarize_screening_results`, `compare_screening_results`). Review
-their explicit controls under the broader historical #6 audit while retaining
-the original failure, unavailability and paired-score accounting.
 
 ## Comparing original and linked screening runs — 2026-11-23
 

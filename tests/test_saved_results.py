@@ -1,16 +1,21 @@
 """Detached result accounting has analytical oracles and no molecular work."""
 
+import inspect
 import json
 from copy import deepcopy
 
 import ackredit as ack
+import numpy as np
 import pytest
+from argdigest import describe_contract
 
 import pharmacophoremt as phmt
 from pharmacophoremt import _ackredit
+from pharmacophoremt._private.arg_digestion.argument import _contracts
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 from pharmacophoremt.validation import (
     compare_screening_results,
+    saved_results,
     summarize_screening_results,
 )
 
@@ -65,8 +70,10 @@ def summarize(cohort, saved, **kwargs):
     return summarize_screening_results(cohort, **saved, **kwargs)
 
 
+@pytest.mark.parametrize("skip", [False, True])
 def test_original_sparse_indices_distinct_samples_and_native_failure_are_preserved(
     monkeypatch,
+    skip,
 ):
     import molsysmt as msm
 
@@ -99,7 +106,7 @@ def test_original_sparse_indices_distinct_samples_and_native_failure_are_preserv
         ],
     )
     before = deepcopy((cohort, saved))
-    result = summarize(cohort, saved)
+    result = summarize(cohort, saved, skip_digestion=skip)
     assert result["n_total"] == 4 and result["n_evaluated"] == 2
     assert result["n_actives"] == result["n_inactives"] == 2
     assert result["n_native_failed"] == result["n_upstream_unscored"] == 1
@@ -179,7 +186,8 @@ def test_empty_failed_and_single_class_metrics_are_explicit_and_json_safe(mode):
         "mapping_label",
     ],
 )
-def test_malformed_or_ambiguous_evidence_is_rejected(defect):
+@pytest.mark.parametrize("skip", [False, True])
+def test_malformed_or_ambiguous_evidence_is_rejected(defect, skip):
     cohort = [{"input_index": 4, "label": 1}, {"input_index": 8, "label": 0}]
     saved = arm(
         [hit(0)],
@@ -224,10 +232,11 @@ def test_malformed_or_ambiguous_evidence_is_rejected(defect):
     else:
         saved["input_mapping"][0]["label"] = 0
     with pytest.raises(ArgumentError):
-        summarize(cohort, saved)
+        summarize(cohort, saved, skip_digestion=skip)
 
 
-def test_pair_uses_common_indices_and_reports_undefined_disjoint_subsets():
+@pytest.mark.parametrize("skip", [False, True])
+def test_pair_uses_common_indices_and_reports_undefined_disjoint_subsets(skip):
     cohort = [{"input_index": i, "label": i % 2} for i in range(4)]
 
     def cause(i):
@@ -235,7 +244,9 @@ def test_pair_uses_common_indices_and_reports_undefined_disjoint_subsets():
 
     baseline = arm([hit(0), negative(1), negative(2)], [0, 1, 2], unscored=[cause(3)])
     comparison = arm([hit(8), negative(9), hit(10)], [1, 2, 3], unscored=[cause(0)])
-    paired = compare_screening_results(cohort, baseline, comparison)
+    paired = compare_screening_results(
+        cohort, baseline, comparison, skip_digestion=skip
+    )
     common = paired["common_subset"]
     assert common["input_indices"] == [1, 2]
     assert common["metrics"]["baseline"]["AUC"] == 0.5
@@ -243,22 +254,28 @@ def test_pair_uses_common_indices_and_reports_undefined_disjoint_subsets():
     assert common["delta_comparison_minus_baseline"]["AUC"] == 0.5
     assert paired["arms"]["baseline"]["n_total"] == 4
     comparison = arm([hit(0)], [3], unscored=[cause(i) for i in (0, 1, 2)])
-    disjoint = compare_screening_results(cohort, baseline, comparison)
+    disjoint = compare_screening_results(
+        cohort, baseline, comparison, skip_digestion=skip
+    )
     assert disjoint["common_subset"]["input_indices"] == []
     assert set(
         disjoint["common_subset"]["delta_comparison_minus_baseline"].values()
     ) == {None}
 
 
-def test_pair_refuses_different_criteria_and_non_arm_options():
+@pytest.mark.parametrize("skip", [False, True])
+def test_pair_refuses_different_criteria_and_non_arm_options(skip):
     cohort = [{"input_index": 0, "label": 1}]
     baseline = arm([hit(0)], [0])
     comparison = arm([hit(0)], [0], method="checked_pose_coverage")
     with pytest.raises(ArgumentError, match="same score criterion"):
-        compare_screening_results(cohort, baseline, comparison)
-    baseline["unexpected"] = True
-    with pytest.raises(ArgumentError):
-        compare_screening_results(cohort, baseline, comparison)
+        compare_screening_results(cohort, baseline, comparison, skip_digestion=skip)
+    for option in ("unexpected", "skip_digestion"):
+        invalid_arm = {**baseline, option: True}
+        with pytest.raises(ArgumentError):
+            compare_screening_results(
+                cohort, invalid_arm, baseline, skip_digestion=skip
+            )
 
 
 def test_checked_coverage_reuses_native_metric_contract_without_binary_sensitivity():
@@ -295,11 +312,72 @@ def test_checked_coverage_reuses_native_metric_contract_without_binary_sensitivi
         {"source_metadata": []},
     ],
 )
-def test_even_empty_summaries_require_valid_explicit_settings(kwargs):
+@pytest.mark.parametrize("skip", [False, True])
+def test_even_empty_summaries_require_valid_explicit_settings(kwargs, skip):
     saved = arm([], [])
     saved.update(kwargs)
     with pytest.raises(ArgumentError):
-        summarize([], saved)
+        summarize([], saved, skip_digestion=skip)
+
+
+BATCH_OPERATIONS = (summarize_screening_results, compare_screening_results)
+
+
+def call_empty_batch(operation, **kwargs):
+    descriptor = arm([], [])
+    if operation is summarize_screening_results:
+        return operation([], **descriptor, **kwargs)
+    return operation([], descriptor, descriptor, **kwargs)
+
+
+@pytest.mark.parametrize("operation", BATCH_OPERATIONS)
+def test_batch_operation_exposes_definition_owned_control(operation):
+    assert operation is getattr(saved_results, operation.__name__)
+    control = inspect.signature(operation).parameters["skip_digestion"]
+    assert control.kind is inspect.Parameter.KEYWORD_ONLY and control.default is False
+    plan = operation.digestion_plan
+    assert plan.contract_owner == "definition"
+    assert plan.contract_caller == f"{saved_results.__name__}.{operation.__name__}"
+    contract = plan.contracts.resolve(plan.contract_caller)
+    assert describe_contract(contract, plan.domains)["admits"] == "signature"
+
+
+@pytest.mark.parametrize("operation", BATCH_OPERATIONS)
+def test_batch_operation_admits_only_its_declared_controls(operation, monkeypatch):
+    expected = call_empty_batch(operation)
+    seen = []
+    original = _contracts._boolean
+
+    def record(value, argument):
+        if argument == "skip_digestion":
+            seen.append(value)
+        return original(value, argument)
+
+    monkeypatch.setattr(_contracts, "_boolean", record)
+    for flag in (False, True, np.bool_(False), np.bool_(True)):
+        seen.clear()
+        assert call_empty_batch(operation, skip_digestion=flag) == expected
+        assert any(value is flag for value in seen) is (flag is not True)
+        with pytest.raises(TypeError):
+            call_empty_batch(operation, skip_digestion=flag, choose_top=1)
+    for flag in (None, 1, "true"):
+        with pytest.raises(ArgumentError, match="skip_digestion"):
+            call_empty_batch(operation, skip_digestion=flag)
+
+
+def test_comparison_bypass_preserves_each_summary_default(monkeypatch):
+    calls = []
+
+    def observe(cohort, **kwargs):
+        calls.append((kwargs["evaluations"], kwargs.get("skip_digestion", False)))
+        return summarize_screening_results(cohort, **kwargs)
+
+    monkeypatch.setattr(saved_results, "summarize_screening_results", observe)
+    cohort = [{"input_index": 3, "label": 1}]
+    left, right = arm([hit(0)], [3]), arm([negative(4)], [3])
+    result = compare_screening_results(cohort, left, right, skip_digestion=True)
+    assert result["common_subset"]["input_indices"] == [3]
+    assert calls == [(left["evaluations"], False), (right["evaluations"], False)]
 
 
 def test_new_metrics_credit_actual_operations_without_recrediting_saved_sources():

@@ -189,6 +189,12 @@ metrics on exactly those inputs. Ties use the existing unbiased metric contracts
 Undefined deltas are `None`. Matching criteria do not establish equivalent
 queries, producers or chemical-series independence.
 
+Both functions accept the keyword-only `skip_digestion=False`. Callers with
+canonical arguments can pass literal `True` to skip the entry point's ArgDigest
+pass. Cohort, mapping, native evidence, criterion and metric checks still apply.
+The comparison always calls each arm summary with its default argument digestion.
+Arm dictionaries accept only the result fields listed above.
+
 Source metadata and source attribution are copied unchanged. With
 `pharmacophoremt.attribution()` enabled, attribution of these new operations and
 the metrics actually recomputed is separate; reading old evidence never credits

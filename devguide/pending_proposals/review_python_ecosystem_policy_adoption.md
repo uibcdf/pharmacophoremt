@@ -14,15 +14,22 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Detached screening-result argument controls — 2026-11-23
+
+[Forgejo #186](https://git.uibcdf.org/MolI/pharmacophoremt/issues/186) completes
+explicit `skip_digestion=False` for `summarize_screening_results` and
+`compare_screening_results`. Their scientific admission and independent arm
+summaries are preserved. The [source and retained replay report](../archive/batch_result_argument_controls.md)
+records both modes. Next review `RetrospectiveValidator.__init__` under this
+partial audit.
+
 ## Saved screening-run argument controls — 2026-11-23
 
 [Forgejo #185](https://git.uibcdf.org/MolI/pharmacophoremt/issues/185) completes
 the explicit control for `summarize_screening_run` and `compare_screening_runs`.
 Both retain their scientific admission and call the ordinary child boundaries.
 The [verification report](../archive/saved_run_argument_controls.md) covers
-the retained original/linked pair and both public operations. Detached batch
-summary and comparison remain the next validation entry points in this partial
-audit.
+the retained original/linked pair and both public operations.
 
 ## Explicit local pause — 2026-11-15
 

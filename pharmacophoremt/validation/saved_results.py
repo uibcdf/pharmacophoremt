@@ -215,6 +215,7 @@ def summarize_screening_results(
     source_metadata=None,
     ef_fractions=(0.01, 0.05, 0.1),
     bedroc_alpha=20.0,
+    skip_digestion=False,
 ):
     """Summarize saved native evaluations against every original sample.
 
@@ -247,6 +248,9 @@ def summarize_screening_results(
         Fractions in (0, 1] for the existing tie-aware enrichment factor.
     bedroc_alpha : float, optional
         Positive finite exponential ranking parameter.
+    skip_digestion : bool, default=False
+        Literal ``True`` skips this entry point's ArgDigest pass for canonical
+        arguments. Cohort, mapping, native evidence and metric checks still apply.
 
     Returns
     -------
@@ -360,7 +364,13 @@ def _compare(summaries, fractions, alpha):
 @arg_digest(config=CONFIG)
 @attributed()
 def compare_screening_results(
-    cohort, baseline, comparison, *, ef_fractions=(0.01, 0.05, 0.1), bedroc_alpha=20.0
+    cohort,
+    baseline,
+    comparison,
+    *,
+    ef_fractions=(0.01, 0.05, 0.1),
+    bedroc_alpha=20.0,
+    skip_digestion=False,
 ):
     """Compare two saved-result arms on the same original scored subset.
 
@@ -375,6 +385,9 @@ def compare_screening_results(
         queries/producers are retained, never inferred equivalent.
     ef_fractions, bedroc_alpha
         Identical metric settings for both arms and their common subset.
+    skip_digestion : bool, default=False
+        Literal ``True`` skips this comparison's ArgDigest pass for canonical
+        arguments. Each arm summary still uses its ordinary public admission.
 
     Returns
     -------

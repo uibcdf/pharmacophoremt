@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (180)
+### Resolved (181)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -15,6 +15,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`analytical_upper_bound_platform.md`](analytical_upper_bound_platform.md) — [#143](https://github.com/uibcdf/pharmacophoremt/issues/143) — Diagnose the exact upper-bound analytical comparison failure on macOS. *(resolved, reproduced)*
 - [`aromatic_attribution_subprocess_import.md`](aromatic_attribution_subprocess_import.md) — [#48](https://github.com/uibcdf/pharmacophoremt/issues/48) — Aromatic attribution-absence subprocess assumed an eagerly imported screening namespace. *(resolved, measured)*
 - [`association_distance_roundoff.md`](association_distance_roundoff.md) — [#177](https://github.com/uibcdf/pharmacophoremt/issues/177) — Preserve final-accepted boundary candidates in association-graph proposals. *(resolved, reproduced)*
+- [`batch_result_argument_controls.md`](batch_result_argument_controls.md) — [Forgejo #186](https://git.uibcdf.org/MolI/pharmacophoremt/issues/186) — Add explicit ArgDigest controls to detached screening-result summary and comparison. *(resolved, measured)*
 - [`bedroc_small_alpha.md`](bedroc_small_alpha.md) — [#155](https://github.com/uibcdf/pharmacophoremt/issues/155) — Preserve finite unbiased BEDROC scores for every valid positive alpha. *(resolved, measured)*
 - [`browse_saved_sources.md`](browse_saved_sources.md) — [#170](https://github.com/uibcdf/pharmacophoremt/issues/170) — Browse exact original source labels and declared work through the saved reader. *(resolved, measured)*
 - [`cached_generation_profile.md`](cached_generation_profile.md) — [#98](https://github.com/uibcdf/pharmacophoremt/issues/98) — Profile fixed-work cached generation and hand generic costs to their owners. *(resolved, measured)*
