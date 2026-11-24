@@ -1,0 +1,290 @@
+{
+  "format": "bindingmt.site_region_projection",
+  "format_version": "0.1",
+  "experimental": true,
+  "record_id": "d2d79dc0-b265-48a1-a0a0-0ee361340682",
+  "site": {
+    "format": "bindingmt.binding_site",
+    "format_version": "0.2",
+    "experimental": true,
+    "record_id": "e6d6e1c2-31b5-44a4-8552-42d26c67ca5a",
+    "name": null,
+    "context": {
+      "source": {
+        "owner": "pharmacophoremt",
+        "id": "feature-snapshot:water",
+        "revision": "0e8d133a0a24b5b40c561a1514d7d405d366596c123854268608f10fe49cb1a6"
+      }
+    },
+    "views": [
+      {
+        "key": "membership",
+        "kind": "molecular_membership",
+        "role": "declared_members",
+        "scope": {
+          "kind": "source_structures",
+          "source_id": "feature-snapshot:water",
+          "source_structure_indices": [
+            0
+          ],
+          "occurrence_indices": [
+            0
+          ],
+          "chemical_state_indices": [
+            null
+          ]
+        },
+        "payload": {
+          "element": "atom",
+          "index_space": "source_atom_index",
+          "source_indices": [
+            1
+          ],
+          "resolution": {
+            "state": "declared",
+            "cause": "source_not_checked"
+          }
+        }
+      }
+    ],
+    "definition": {
+      "key": "definition",
+      "claim": "Candidate association region; binding support unknown",
+      "criterion": {
+        "kind": "explicit_source_membership",
+        "rule": "exact_listed_indices",
+        "element": "atom"
+      },
+      "participants": [
+        "feature-snapshot:water"
+      ],
+      "views": [
+        "membership"
+      ],
+      "scope": {
+        "kind": "source_structures",
+        "source_id": "feature-snapshot:water",
+        "source_structure_indices": [
+          0
+        ],
+        "occurrence_indices": [
+          0
+        ],
+        "chemical_state_indices": [
+          null
+        ]
+      },
+      "evidence_refs": [],
+      "binding_support": "unknown"
+    },
+    "evidence": [],
+    "realization_coverage": {
+      "state": "not_requested"
+    },
+    "derivation": {
+      "parents": [],
+      "kind": null,
+      "reason": null
+    },
+    "extensions": {},
+    "producer": {
+      "library": "bindingmt",
+      "bindingmt_version": "0.1.0+68.gb2bf853",
+      "operation": "declaration"
+    },
+    "content_sha256": "fa519ecfc236c4d441a600c2a007e649cba47181c5edfc459e3e8230545d13bd"
+  },
+  "definition_ref": {
+    "record_id": "e6d6e1c2-31b5-44a4-8552-42d26c67ca5a",
+    "content_sha256": "fa519ecfc236c4d441a600c2a007e649cba47181c5edfc459e3e8230545d13bd",
+    "definition_key": "definition"
+  },
+  "view_ref": {
+    "key": "membership",
+    "site_record_id": "e6d6e1c2-31b5-44a4-8552-42d26c67ca5a"
+  },
+  "request": {
+    "derived": false,
+    "view": "membership",
+    "structure_index": 0,
+    "target_structure_index": null,
+    "chemical_state": 0,
+    "expansion": null,
+    "coverage_policy": "require_complete",
+    "context_policy": "require_match",
+    "max_source_atoms": 100000,
+    "max_structure_occurrences": 4096
+  },
+  "observations": {
+    "source": {
+      "n_atoms": 3,
+      "n_groups": 0,
+      "n_structures": 1,
+      "n_chemical_states": 1,
+      "atom_group_indices": [
+        -1,
+        -1,
+        -1
+      ],
+      "chemical_state_index": 0,
+      "group_members": []
+    },
+    "target": {
+      "n_atoms": 3,
+      "n_groups": 0,
+      "n_structures": 1,
+      "n_chemical_states": 1,
+      "atom_group_indices": [
+        -1,
+        -1,
+        -1
+      ],
+      "chemical_state_index": 0,
+      "group_members": []
+    }
+  },
+  "correspondence": {
+    "atom_map": null,
+    "canonical_atom_map": {
+      "schema": "molsysmt.atom_map@1",
+      "n_source_atoms": 3,
+      "n_output_atoms": 3,
+      "source_to_output_atom_indices": [
+        0,
+        1,
+        2
+      ],
+      "output_to_source_atom_indices": [
+        0,
+        1,
+        2
+      ],
+      "source_to_representative_atom_indices": [
+        0,
+        1,
+        2
+      ],
+      "source_atom_status": [
+        "retained",
+        "retained",
+        "retained"
+      ],
+      "generated_output_atom_indices": [],
+      "stages": [
+        {
+          "schema": "molsysmt.atom_map@1",
+          "origin_schema": "molsysmt.atom_map@1",
+          "n_source_atoms": 3,
+          "n_output_atoms": 3,
+          "source_to_output_atom_indices": [
+            0,
+            1,
+            2
+          ],
+          "output_to_source_atom_indices": [
+            0,
+            1,
+            2
+          ],
+          "source_to_representative_atom_indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "software": {
+        "molsysmt": "0.23.0+1045.gbe9aadc06"
+      }
+    },
+    "group_correspondence": null,
+    "structure_correspondence": null
+  },
+  "projection": {
+    "view_key": "membership",
+    "element": "atom",
+    "expansion": "listed_atoms",
+    "scope": {
+      "kind": "source_structures",
+      "source_id": "feature-snapshot:water",
+      "source_structure_indices": [
+        0
+      ],
+      "occurrence_indices": [
+        0
+      ],
+      "chemical_state_indices": [
+        null
+      ]
+    },
+    "axes": {
+      "source_structure_index": 0,
+      "target_structure_index": 0,
+      "target_to_source": [
+        0
+      ],
+      "source_to_target": [
+        [
+          0
+        ]
+      ],
+      "declaration_occurrences": [
+        0
+      ],
+      "chemical_state_index": 0
+    },
+    "group_correspondence": [],
+    "entries": [
+      {
+        "source_index": 1,
+        "target_group_index": null,
+        "source_atom_indices": [
+          1
+        ],
+        "target_atom_indices": [
+          1
+        ],
+        "output_source_atom_indices": [
+          1
+        ],
+        "missing_source_atom_indices": [],
+        "generated_target_atom_indices": [],
+        "omitted_group": false,
+        "state": "complete"
+      }
+    ],
+    "exported_target_atom_indices": [
+      1
+    ],
+    "coverage": "complete",
+    "assurance": {
+      "caller_preconditions": [
+        "original source asset and revision association",
+        "consistent source and target throughout check and use",
+        "derived state collection preserves source positions and meaning"
+      ],
+      "checked": [
+        "counts",
+        "source selection",
+        "atom parents",
+        "selected state positions",
+        "group expansion"
+      ],
+      "not_assessed": [
+        "source authenticity",
+        "coordinate frame",
+        "geometric inclusion",
+        "chemical equivalence",
+        "current binding finding",
+        "binding support",
+        "consumer execution"
+      ]
+    }
+  },
+  "producer": {
+    "library": "bindingmt",
+    "bindingmt_version": "0.1.0+68.gb2bf853",
+    "operation": "resolve_region"
+  },
+  "content_sha256": "f3b3fd0b7c9b97fb874a403ca1894f00dd79e3edc6174fb14e0f3ef82e4ac20e"
+}

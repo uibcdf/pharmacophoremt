@@ -21,6 +21,7 @@ class TestReportingProtocol(unittest.TestCase):
         self.assertEqual(
             {report.fields["issue"] for report in reports},
             {
+                "https://git.uibcdf.org/MolI/pharmacophoremt/issues/86",
                 "https://git.uibcdf.org/MolI/pharmacophoremt/issues/142",
                 "https://git.uibcdf.org/MolI/pharmacophoremt/issues/183",
                 "https://git.uibcdf.org/MolI/pharmacophoremt/issues/184",

@@ -1,0 +1,543 @@
+{
+  "input": {
+    "source_key": "water",
+    "occurrence_key": "water:0",
+    "artifact_sha256": "0e8d133a0a24b5b40c561a1514d7d405d366596c123854268608f10fe49cb1a6",
+    "artifact_bytes": 125256,
+    "n_atoms": 3,
+    "structure_index": 0,
+    "chemical_state": 0,
+    "trust": "caller-verified-artifact/unchanged-source",
+    "preparation": "public MolSysMT construction/aromaticity/native write-read; no repair"
+  },
+  "unit_policy": {
+    "default_form": "pint",
+    "default_parser": "pint",
+    "standard_units": [
+      "nm",
+      "ps",
+      "K",
+      "mole",
+      "dalton",
+      "e",
+      "kJ/mol",
+      "kJ/(mol*nm)",
+      "kJ/(mol*nm**2)",
+      "radians"
+    ]
+  },
+  "artifacts": {
+    "hypothesis-H.json": {
+      "bytes": 34297,
+      "sha256": "00c3fcbd94acece1a3dab847a153dd9764c76fe9540e7af5c49a688cf7cff6e9"
+    },
+    "inventory.json": {
+      "bytes": 10599,
+      "sha256": "62be624c940c05b528d2567a0a8d4392245a50b2b0ca76e86d23523301f36a48"
+    },
+    "region-mapped.json": {
+      "bytes": 8574,
+      "sha256": "c8f7cb0c4983b0895c7eea26e64351da07db427b620d2b47ca6294a8857e115e"
+    },
+    "region-source.json": {
+      "bytes": 6935,
+      "sha256": "ce104766e28b4df4bc77bd624461a359e5a34ba104dfaa58620b9fd3f64ece62"
+    },
+    "site-S0.json": {
+      "bytes": 1583,
+      "sha256": "cc4c91dffebeccb69e0142effb210711ee711fdc944b510848db5b81ed064c50"
+    }
+  },
+  "regional": {
+    "evaluation": {
+      "schema": "pharmacophoremt.feature-evaluation@1",
+      "status": "completed",
+      "operation": "pharmacophoremt.modeler.get_features",
+      "definition": "classical_atomic_formal@1",
+      "families": [
+        "hb donor",
+        "hb acceptor"
+      ],
+      "coverage": {
+        "hb donor": {
+          "count": 0,
+          "status": "evaluated_empty"
+        },
+        "hb acceptor": {
+          "count": 1,
+          "status": "completed"
+        }
+      },
+      "n_atoms": 3,
+      "selected_atom_indices": [
+        1
+      ],
+      "structure_index": 0,
+      "chemical_state": 0,
+      "coordinate_policy": "cartesian-no-imaging"
+    },
+    "inventory": {
+      "definition": "classical_atomic_formal@1",
+      "structure_index": 0,
+      "chemical_state": 0,
+      "selected_atom_indices": [
+        1
+      ],
+      "features": [
+        {
+          "kind": "hb acceptor",
+          "atom_indices": [
+            1
+          ],
+          "geometry_atom_indices": [
+            1
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": null,
+          "normal": null,
+          "charge": null
+        }
+      ]
+    },
+    "capture_sha256": "f447c5202d404cc2f9e50fc19b13699a220f5e03e353d67ffc7d9fbc7ecfe0db",
+    "producer": {
+      "schema": "pharmacophoremt.feature-extraction-observation@1",
+      "operation": "pharmacophoremt.modeler.get_features",
+      "distribution_version": "0.6.0+43.gdbabe6d",
+      "runtime_version": "0.6.0+43.gdbabe6d",
+      "observed_extractor_sha256": "02bc8b64e07a8a1f310f93cc901923b5c5de4e7186c52b931889df1d104fc8ea",
+      "versions": {
+        "pharmacophoremt": "0.6.0+43.gdbabe6d",
+        "molsysmt": "0.23.0+1045.gbe9aadc06",
+        "numpy": "2.5.5",
+        "pyunitwizard": "0.29.5+5.g4b68ca4"
+      }
+    }
+  },
+  "expanded": {
+    "evaluation": {
+      "schema": "pharmacophoremt.feature-evaluation@1",
+      "status": "completed",
+      "operation": "pharmacophoremt.modeler.get_features",
+      "definition": "classical_atomic_formal@1",
+      "families": [
+        "hb donor",
+        "hb acceptor"
+      ],
+      "coverage": {
+        "hb donor": {
+          "count": 2,
+          "status": "completed"
+        },
+        "hb acceptor": {
+          "count": 1,
+          "status": "completed"
+        }
+      },
+      "n_atoms": 3,
+      "selected_atom_indices": [
+        0,
+        1,
+        2
+      ],
+      "structure_index": 0,
+      "chemical_state": 0,
+      "coordinate_policy": "cartesian-no-imaging"
+    },
+    "inventory": {
+      "definition": "classical_atomic_formal@1",
+      "structure_index": 0,
+      "chemical_state": 0,
+      "selected_atom_indices": [
+        0,
+        1,
+        2
+      ],
+      "features": [
+        {
+          "kind": "hb donor",
+          "atom_indices": [
+            1,
+            0
+          ],
+          "geometry_atom_indices": [
+            1,
+            0
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "normal": null,
+          "charge": null
+        },
+        {
+          "kind": "hb donor",
+          "atom_indices": [
+            1,
+            2
+          ],
+          "geometry_atom_indices": [
+            1,
+            2
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "normal": null,
+          "charge": null
+        },
+        {
+          "kind": "hb acceptor",
+          "atom_indices": [
+            1
+          ],
+          "geometry_atom_indices": [
+            1
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": null,
+          "normal": null,
+          "charge": null
+        }
+      ]
+    },
+    "capture_sha256": "3ee2b59c8e31f60eb9ae96f4edadc2b2d7484102365eccb3066d418e0aa176ee",
+    "producer": {
+      "schema": "pharmacophoremt.feature-extraction-observation@1",
+      "operation": "pharmacophoremt.modeler.get_features",
+      "distribution_version": "0.6.0+43.gdbabe6d",
+      "runtime_version": "0.6.0+43.gdbabe6d",
+      "observed_extractor_sha256": "02bc8b64e07a8a1f310f93cc901923b5c5de4e7186c52b931889df1d104fc8ea",
+      "versions": {
+        "pharmacophoremt": "0.6.0+43.gdbabe6d",
+        "molsysmt": "0.23.0+1045.gbe9aadc06",
+        "numpy": "2.5.5",
+        "pyunitwizard": "0.29.5+5.g4b68ca4"
+      }
+    }
+  },
+  "mapped": {
+    "evaluation": {
+      "schema": "pharmacophoremt.feature-evaluation@1",
+      "status": "completed",
+      "operation": "pharmacophoremt.modeler.get_features",
+      "definition": "classical_atomic_formal@1",
+      "families": [
+        "hb donor",
+        "hb acceptor"
+      ],
+      "coverage": {
+        "hb donor": {
+          "count": 2,
+          "status": "completed"
+        },
+        "hb acceptor": {
+          "count": 1,
+          "status": "completed"
+        }
+      },
+      "n_atoms": 3,
+      "selected_atom_indices": [
+        0,
+        1,
+        2
+      ],
+      "structure_index": 0,
+      "chemical_state": 0,
+      "coordinate_policy": "cartesian-no-imaging"
+    },
+    "inventory": {
+      "definition": "classical_atomic_formal@1",
+      "structure_index": 0,
+      "chemical_state": 0,
+      "selected_atom_indices": [
+        0,
+        1,
+        2
+      ],
+      "features": [
+        {
+          "kind": "hb donor",
+          "atom_indices": [
+            2,
+            0
+          ],
+          "geometry_atom_indices": [
+            2,
+            0
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "normal": null,
+          "charge": null
+        },
+        {
+          "kind": "hb donor",
+          "atom_indices": [
+            2,
+            1
+          ],
+          "geometry_atom_indices": [
+            2,
+            1
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "normal": null,
+          "charge": null
+        },
+        {
+          "kind": "hb acceptor",
+          "atom_indices": [
+            2
+          ],
+          "geometry_atom_indices": [
+            2
+          ],
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direction": null,
+          "normal": null,
+          "charge": null
+        }
+      ]
+    },
+    "capture_sha256": "9f901ba256c083e5f6bb81d79c7c850c4f3ef1300bf4cb11b5bf71178cfa1c97",
+    "producer": {
+      "schema": "pharmacophoremt.feature-extraction-observation@1",
+      "operation": "pharmacophoremt.modeler.get_features",
+      "distribution_version": "0.6.0+43.gdbabe6d",
+      "runtime_version": "0.6.0+43.gdbabe6d",
+      "observed_extractor_sha256": "02bc8b64e07a8a1f310f93cc901923b5c5de4e7186c52b931889df1d104fc8ea",
+      "versions": {
+        "pharmacophoremt": "0.6.0+43.gdbabe6d",
+        "molsysmt": "0.23.0+1045.gbe9aadc06",
+        "numpy": "2.5.5",
+        "pyunitwizard": "0.29.5+5.g4b68ca4"
+      }
+    }
+  },
+  "region_refusals": {
+    "missing_atom_map": {
+      "code": "BMT-E002",
+      "message": "Invalid argument 'atom_map': An explicit owner atom-map report is required."
+    },
+    "out_of_range_target_structure": {
+      "code": "BMT-E002",
+      "message": "Invalid argument 'target_structure_index': Use an integer in the admitted axis bounds."
+    },
+    "conflicting_chemical_state": {
+      "code": "BMT-E002",
+      "message": "Invalid argument 'chemical_state': Explicit state must match the selected structure association."
+    }
+  },
+  "mapped_retained_sites": [
+    {
+      "site_index": 0,
+      "feature_index": 1,
+      "receptor_kind": "hb donor",
+      "target_kind": "hb acceptor",
+      "center": {
+        "manifest": {
+          "format": "qrec/0.3",
+          "field": null,
+          "unit": "nanometer",
+          "si": {
+            "factor": 1e-09,
+            "offset": 0.0,
+            "exponents": {
+              "m": 1
+            }
+          },
+          "dtype": "float64",
+          "shape": [
+            3
+          ],
+          "blocks": [
+            3
+          ]
+        },
+        "values": [
+          0.28,
+          0.0,
+          0.0
+        ],
+        "block_digests": [
+          "blake2b-128:583c48e66fba48c4f02fae68879f10eb"
+        ],
+        "digest": "blake2b-128:6d8ad46ae8c2888e5f7785c39475f2af"
+      },
+      "shape": "sphere"
+    }
+  ],
+  "mapped_omitted_feature_indices": [
+    0,
+    2
+  ],
+  "attribution": {
+    "schema": "ackredit.attribution@1",
+    "name": "binding-site-case-h",
+    "context": {},
+    "items": [
+      {
+        "id": "doi:10.1186/s13321-021-00548-6",
+        "type": "article",
+        "url": "https://doi.org/10.1186/s13321-021-00548-6",
+        "doi": "10.1186/s13321-021-00548-6",
+        "title": "ProLIF: a library to encode molecular interactions as fingerprints",
+        "authors": [
+          "Bouysset, C\u00e9dric",
+          "Fiorucci, S\u00e9bastien"
+        ],
+        "year": 2021,
+        "journal": "Journal of Cheminformatics",
+        "volume": "13",
+        "pages": "72"
+      },
+      {
+        "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+        "type": "software",
+        "title": "MolSysMT",
+        "authors": [
+          "Prada-Gracia, Diego",
+          "Moreno-Vargas, Liliana M."
+        ],
+        "doi": "10.5281/zenodo.1298752",
+        "url": "https://github.com/uibcdf/molsysmt",
+        "version": "0.23.0+1045.gbe9aadc06"
+      },
+      {
+        "id": "software:rdkit:2026.09.2",
+        "type": "software",
+        "title": "RDKit: Open-source cheminformatics",
+        "url": "https://www.rdkit.org",
+        "how_to_cite": "https://www.rdkit.org/docs/Overview.html#citing-the-rdkit",
+        "version": "2026.09.2"
+      }
+    ],
+    "uses": [
+      {
+        "item_id": "doi:10.1186/s13321-021-00548-6",
+        "used_by": "molsysmt.interactions.hbonds.get_hbond_sites",
+        "roles": [
+          "reference_implementation"
+        ],
+        "context": {
+          "relationship": [
+            "reference_implementation"
+          ],
+          "version": null,
+          "attribution_scope": "result_bibliography",
+          "software": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06",
+            "rdkit": "2026.09.2"
+          },
+          "method": "smarts_donor_acceptor",
+          "profile": null,
+          "method_definition": "molsysmt.hbond_sites.smarts_donor_acceptor.default@1"
+        }
+      },
+      {
+        "item_id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+        "used_by": "molsysmt.interactions.hbonds.get_hbond_sites",
+        "roles": [
+          "executed_software"
+        ],
+        "context": {
+          "relationship": [
+            "executed_software"
+          ],
+          "version": "0.23.0+1045.gbe9aadc06",
+          "attribution_scope": "result_bibliography",
+          "software": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06",
+            "rdkit": "2026.09.2"
+          },
+          "method": "smarts_donor_acceptor",
+          "profile": null,
+          "method_definition": "molsysmt.hbond_sites.smarts_donor_acceptor.default@1"
+        }
+      },
+      {
+        "item_id": "software:rdkit:2026.09.2",
+        "used_by": "molsysmt.interactions.hbonds.get_hbond_sites",
+        "roles": [
+          "executed_software"
+        ],
+        "context": {
+          "relationship": [
+            "executed_software"
+          ],
+          "version": "2026.09.2",
+          "attribution_scope": "result_bibliography",
+          "software": {
+            "molsysmt": "0.23.0+1045.gbe9aadc06",
+            "rdkit": "2026.09.2"
+          },
+          "method": "smarts_donor_acceptor",
+          "profile": null,
+          "method_definition": "molsysmt.hbond_sites.smarts_donor_acceptor.default@1"
+        }
+      }
+    ],
+    "usage_tree": {
+      "molsysmt.interactions.hbonds.get_hbond_sites": {
+        "items": [
+          "doi:10.1186/s13321-021-00548-6",
+          "software:molsysmt:0.23.0+1045.gbe9aadc06",
+          "software:rdkit:2026.09.2"
+        ],
+        "children": []
+      }
+    }
+  },
+  "readback_attribution": {
+    "schema": "ackredit.attribution@1",
+    "name": "binding-site-case-h-readback",
+    "context": {},
+    "items": [],
+    "uses": [],
+    "usage_tree": {}
+  }
+}

@@ -4,6 +4,16 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## BindingMT regional recognition handoff — 2026-11-24
+
+[Forgejo #86](https://git.uibcdf.org/MolI/pharmacophoremt/issues/86)
+supplies a prepared three-atom control for Case H. The Site declares
+only oxygen. PharmacophoreMT recognizes the complete water context and
+projects one explicitly retained donor into a complementary acceptor.
+The archived handoff includes a nonidentity atom-map control and cold
+native readback. BindingMT owns the saved S0/H/S1 association.
+See [the case and verification](archive/binding_site_regional_case.md).
+
 ## Cached MolSysViewer overlay contract — 2026-11-24
 
 `Pharmacophore.add_to_molsysviewer()` has closed ArgDigest admission and retains

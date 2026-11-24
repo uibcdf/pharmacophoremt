@@ -1,0 +1,104 @@
+{
+  "case": "binding-site-h-synthetic-water",
+  "date": "2026-11-24",
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/86",
+  "input_scope": "existing synthetic H5MSM, three atoms, one frame and associated state",
+  "environment": {
+    "python": "/fast_data/home/liliana/miniconda3/envs/MolI_dev@3.14/bin/python",
+    "editable_imports": [
+      "pharmacophoremt",
+      "molsysmt",
+      "bindingmt"
+    ],
+    "pharmacophoremt_runtime_source_base": "3ff7e0c189944734c785b59634bfa66a99fc7232",
+    "molsysmt_source": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "molsysmt_native": {
+      "path_relative_to_molsysmt": "molsysmt/_rust.abi3.so",
+      "bytes": 97575528,
+      "sha256": "baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce"
+    },
+    "bindingmt_observed_checkout": "25933682ac07da91163e02df12d20f430e20eaeb",
+    "bindingmt_site_blob_ids": {
+      "bindingmt/core/site.py": "f702441a873df0407d345a856f9e094b9625b34f",
+      "bindingmt/_private/site_region.py": "9ed47f979540c1067f873c83f1243b4962da71a8"
+    },
+    "bindingmt_scope": "Site and regional resolver files match the checkout. Other Interface and planning files had concurrent edits. BindingMT runtime version text is preserved in S0 and region records.",
+    "harness_overlay_sha256": {
+      "phmt_test_support/binding_site_regional_case.py": "28fbf4756ee626fcba9f5c4a9260e1ea959babe9c3fa58f3ab19d8f78cf145ed",
+      "tests/test_binding_site_regional_case.py": "ab7e2c3f1849d44cbed70b1effdc0331fbedae9a854a1089b889ea1e7ccaa6cf"
+    }
+  },
+  "artifacts": {
+    "observation.json": {
+      "sha256": "ceca608b28656b7a42e99173fcbc9bf421d767fb845cd52254a2a13f8edb7fb8",
+      "bytes": 14079
+    }
+  },
+  "execution_limits": {
+    "scheduler": "No Slurm allocation. Slurm CLI present, controller probe denied by sandbox.",
+    "cpu_affinity": [
+      19
+    ],
+    "nice": 19,
+    "io_priority": "idle",
+    "backend_threads": 1,
+    "data_per_process_bytes": 1073741824,
+    "cpu_per_process_seconds": 120,
+    "sampled_process_tree_rss_stop_bytes": 1073741824,
+    "min_physical_available_fraction": 0.2,
+    "physical_reserved_for_task": false,
+    "aggregate_cgroup_limit_installed": false
+  },
+  "native_observation": {
+    "exit_code": 0,
+    "interruption": null,
+    "monitored_wall_seconds": 3.01,
+    "max_process_rss_kib": 247560,
+    "entry_memory": {
+      "MemTotal": 64978440192,
+      "MemAvailable": 53099933696
+    },
+    "entry_memory_pressure": "some avg10=0.00 avg60=0.01 avg300=0.00 total=16952888\nfull avg10=0.00 avg60=0.01 avg300=0.00 total=16637280\n",
+    "entry_cpu_pressure": "some avg10=5.88 avg60=4.25 avg300=3.80 total=14070965368\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+    "entry_load": "3.89 3.43 2.02 3/1189 3",
+    "min_observed_available_bytes": 52887080960,
+    "swap_page_delta": {
+      "pswpin": 0,
+      "pswpout": 0
+    }
+  },
+  "source_guards": {
+    "modules": [
+      "tests/test_binding_site_regional_case.py",
+      "tests/test_feature_capture.py",
+      "tests/test_receptor_projections.py"
+    ],
+    "tests": 109,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_seconds": 11.9,
+    "exit_code": 0,
+    "interruption": null,
+    "monitored_wall_seconds": 13.02,
+    "max_process_rss_kib": 280580,
+    "entry_memory": {
+      "MemTotal": 64978440192,
+      "MemAvailable": 53548187648
+    },
+    "entry_memory_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=16952888\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=16637280\n",
+    "entry_cpu_pressure": "some avg10=3.04 avg60=12.05 avg300=7.71 total=14090646895\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+    "entry_load": "4.20 3.86 2.36 3/1179 3",
+    "min_observed_available_bytes": 52834660352,
+    "swap_page_delta": {
+      "pswpin": 0,
+      "pswpout": 0
+    }
+  },
+  "governance": {
+    "reporting_unittest_passed": 6,
+    "report_index": "pass",
+    "changed_python_ruff_and_format": "pass"
+  },
+  "qualification": "Local development-source handoff, public API observations and checks. BindingMT association S1, installed distributions and release validation are separate."
+}

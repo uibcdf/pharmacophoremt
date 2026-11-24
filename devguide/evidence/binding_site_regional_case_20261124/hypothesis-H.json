@@ -1,0 +1,833 @@
+{
+    "schema": "pharmacophoremt.native@1",
+    "software": "pharmacophoremt",
+    "version": "0.6.0+43.gdbabe6d",
+    "name": "BindingSite Case H: one complementary acceptor",
+    "description": null,
+    "score": null,
+    "ref_mol": null,
+    "ref_struct": 0,
+    "metadata": {
+        "method": "explicit_receptor_projection@1",
+        "software": {
+            "pharmacophoremt": "0.6.0+43.gdbabe6d",
+            "numpy": "2.5.5",
+            "pyunitwizard": "0.29.5+5.g4b68ca4"
+        },
+        "source_inventory": {
+            "definition": "classical_atomic_formal@1",
+            "features": [
+                {
+                    "kind": "hb donor",
+                    "atom_indices": [
+                        1,
+                        0
+                    ],
+                    "geometry_atom_indices": [
+                        1,
+                        0
+                    ],
+                    "center": {
+                        "manifest": {
+                            "format": "qrec/0.3",
+                            "field": null,
+                            "unit": "nanometer",
+                            "si": {
+                                "factor": 1e-09,
+                                "offset": 0.0,
+                                "exponents": {
+                                    "m": 1
+                                }
+                            },
+                            "dtype": "float64",
+                            "shape": [
+                                3
+                            ],
+                            "blocks": [
+                                3
+                            ]
+                        },
+                        "values": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "block_digests": [
+                            "blake2b-128:afbcb3a85cfb87bffed6f2d5f2709be5"
+                        ],
+                        "digest": "blake2b-128:bd43582a5e12819ee71298d713c0686a"
+                    },
+                    "direction": {
+                        "manifest": {
+                            "format": "qrec/0.3",
+                            "field": null,
+                            "unit": "dimensionless",
+                            "si": {
+                                "factor": 1.0,
+                                "offset": 0.0,
+                                "exponents": {}
+                            },
+                            "dtype": "float64",
+                            "shape": [
+                                3
+                            ],
+                            "blocks": [
+                                3
+                            ]
+                        },
+                        "values": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ],
+                        "block_digests": [
+                            "blake2b-128:d0e9bee74872973f9d5d3232eba2bbef"
+                        ],
+                        "digest": "blake2b-128:1bbbcd41ef8c31bb23e706d41c02c128"
+                    },
+                    "normal": null,
+                    "charge": null
+                },
+                {
+                    "kind": "hb donor",
+                    "atom_indices": [
+                        1,
+                        2
+                    ],
+                    "geometry_atom_indices": [
+                        1,
+                        2
+                    ],
+                    "center": {
+                        "manifest": {
+                            "format": "qrec/0.3",
+                            "field": null,
+                            "unit": "nanometer",
+                            "si": {
+                                "factor": 1e-09,
+                                "offset": 0.0,
+                                "exponents": {
+                                    "m": 1
+                                }
+                            },
+                            "dtype": "float64",
+                            "shape": [
+                                3
+                            ],
+                            "blocks": [
+                                3
+                            ]
+                        },
+                        "values": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "block_digests": [
+                            "blake2b-128:afbcb3a85cfb87bffed6f2d5f2709be5"
+                        ],
+                        "digest": "blake2b-128:bd43582a5e12819ee71298d713c0686a"
+                    },
+                    "direction": {
+                        "manifest": {
+                            "format": "qrec/0.3",
+                            "field": null,
+                            "unit": "dimensionless",
+                            "si": {
+                                "factor": 1.0,
+                                "offset": 0.0,
+                                "exponents": {}
+                            },
+                            "dtype": "float64",
+                            "shape": [
+                                3
+                            ],
+                            "blocks": [
+                                3
+                            ]
+                        },
+                        "values": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "block_digests": [
+                            "blake2b-128:c59f901b90c5bef9e33d03d3ea3aa3e0"
+                        ],
+                        "digest": "blake2b-128:fbde7d7ffe8ccfc1ba04f989b38ca458"
+                    },
+                    "normal": null,
+                    "charge": null
+                },
+                {
+                    "kind": "hb acceptor",
+                    "atom_indices": [
+                        1
+                    ],
+                    "geometry_atom_indices": [
+                        1
+                    ],
+                    "center": {
+                        "manifest": {
+                            "format": "qrec/0.3",
+                            "field": null,
+                            "unit": "nanometer",
+                            "si": {
+                                "factor": 1e-09,
+                                "offset": 0.0,
+                                "exponents": {
+                                    "m": 1
+                                }
+                            },
+                            "dtype": "float64",
+                            "shape": [
+                                3
+                            ],
+                            "blocks": [
+                                3
+                            ]
+                        },
+                        "values": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "block_digests": [
+                            "blake2b-128:afbcb3a85cfb87bffed6f2d5f2709be5"
+                        ],
+                        "digest": "blake2b-128:bd43582a5e12819ee71298d713c0686a"
+                    },
+                    "direction": null,
+                    "normal": null,
+                    "charge": null
+                }
+            ],
+            "recognition": {
+                "hydrogen_bond": {
+                    "donor_hydrogen_pairs": [
+                        [
+                            1,
+                            0
+                        ],
+                        [
+                            1,
+                            2
+                        ]
+                    ],
+                    "acceptor_atom_indices": [
+                        1
+                    ],
+                    "atom_source_indices": [
+                        0,
+                        1,
+                        2
+                    ],
+                    "selected_atom_indices": [
+                        0,
+                        1,
+                        2
+                    ],
+                    "chemical_state_index": 0,
+                    "method": "smarts_donor_acceptor",
+                    "method_reference": {
+                        "software": "ProLIF",
+                        "version": "2.2.2",
+                        "commit": "19f1800218387c49536eb9d3e8cd3044fdb337ee",
+                        "implementation": "https://github.com/chemosim-lab/ProLIF/blob/19f1800218387c49536eb9d3e8cd3044fdb337ee/prolif/interactions/interactions.py",
+                        "geometry": "https://github.com/chemosim-lab/ProLIF/blob/19f1800218387c49536eb9d3e8cd3044fdb337ee/prolif/utils.py",
+                        "paper": "https://doi.org/10.1186/s13321-021-00548-6"
+                    },
+                    "smarts_patterns": [
+                        "[$([O,S,#7;+0]),$([Nv4+1]),$([n+]c[nH])]-[H]",
+                        "[$([N&!$([NX3]-*=[O,N,P,S])&!$([ND2v3^2+0](-[H])-[CD4v4H1^3]-[CD2^2+0]=O)&!$([NX3]-[a])&!$([Nv4+1])&!$(N=C(-[C,N])-N)]),$([n+0&!X3&!$([n&r5]:[n+&r5])]),$([O&!$([OX2](C)C=O)&!$(O(~a)~a)&!$(O=N-*)&!$([O-]-N=O)]),$([o+0]),$([F&$(F-[#6])&!$(F-[#6][F,Cl,Br,I])])]"
+                    ],
+                    "evidence": {
+                        "kind": "declared_chemical_graph",
+                        "connectivity_completeness": "complete",
+                        "assume_complete_connectivity": false,
+                        "chemical_state_provenance_index": null
+                    },
+                    "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06",
+                        "rdkit": "2026.09.2"
+                    },
+                    "assume_complete_connectivity": false,
+                    "scope": "full_source_recognition_then_selection",
+                    "water_policy": "included",
+                    "hydrogen_policy": "indexed_atoms_only",
+                    "profile": null,
+                    "method_definition": "molsysmt.hbond_sites.smarts_donor_acceptor.default@1",
+                    "attribution": {
+                        "schema": "molsysmt.scientific_attribution@1",
+                        "target": "molsysmt.interactions.hbonds.get_hbond_sites",
+                        "items": [
+                            {
+                                "id": "doi:10.1186/s13321-021-00548-6",
+                                "type": "article",
+                                "url": "https://doi.org/10.1186/s13321-021-00548-6",
+                                "doi": "10.1186/s13321-021-00548-6",
+                                "title": "ProLIF: a library to encode molecular interactions as fingerprints",
+                                "authors": [
+                                    "Bouysset, C\u00e9dric",
+                                    "Fiorucci, S\u00e9bastien"
+                                ],
+                                "year": 2021,
+                                "journal": "Journal of Cheminformatics",
+                                "volume": "13",
+                                "pages": "72",
+                                "roles": [
+                                    "reference_implementation"
+                                ]
+                            },
+                            {
+                                "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                                "type": "software",
+                                "title": "MolSysMT",
+                                "authors": [
+                                    "Prada-Gracia, Diego",
+                                    "Moreno-Vargas, Liliana M."
+                                ],
+                                "doi": "10.5281/zenodo.1298752",
+                                "url": "https://github.com/uibcdf/molsysmt",
+                                "version": "0.23.0+1045.gbe9aadc06",
+                                "roles": [
+                                    "executed_software"
+                                ]
+                            },
+                            {
+                                "id": "software:rdkit:2026.09.2",
+                                "type": "software",
+                                "title": "RDKit: Open-source cheminformatics",
+                                "url": "https://www.rdkit.org",
+                                "how_to_cite": "https://www.rdkit.org/docs/Overview.html#citing-the-rdkit",
+                                "version": "2026.09.2",
+                                "roles": [
+                                    "executed_software"
+                                ]
+                            }
+                        ],
+                        "portable": {
+                            "schema": "ackredit.attribution@1",
+                            "name": "molsysmt.interactions.hbonds.get_hbond_sites",
+                            "context": {
+                                "attribution_scope": "result_bibliography",
+                                "software": {
+                                    "molsysmt": "0.23.0+1045.gbe9aadc06",
+                                    "rdkit": "2026.09.2"
+                                },
+                                "method": "smarts_donor_acceptor",
+                                "profile": null,
+                                "method_definition": "molsysmt.hbond_sites.smarts_donor_acceptor.default@1"
+                            },
+                            "items": [
+                                {
+                                    "id": "doi:10.1186/s13321-021-00548-6",
+                                    "type": "article",
+                                    "url": "https://doi.org/10.1186/s13321-021-00548-6",
+                                    "doi": "10.1186/s13321-021-00548-6",
+                                    "title": "ProLIF: a library to encode molecular interactions as fingerprints",
+                                    "authors": [
+                                        "Bouysset, C\u00e9dric",
+                                        "Fiorucci, S\u00e9bastien"
+                                    ],
+                                    "year": 2021,
+                                    "journal": "Journal of Cheminformatics",
+                                    "volume": "13",
+                                    "pages": "72"
+                                },
+                                {
+                                    "id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                                    "type": "software",
+                                    "title": "MolSysMT",
+                                    "authors": [
+                                        "Prada-Gracia, Diego",
+                                        "Moreno-Vargas, Liliana M."
+                                    ],
+                                    "doi": "10.5281/zenodo.1298752",
+                                    "url": "https://github.com/uibcdf/molsysmt",
+                                    "version": "0.23.0+1045.gbe9aadc06"
+                                },
+                                {
+                                    "id": "software:rdkit:2026.09.2",
+                                    "type": "software",
+                                    "title": "RDKit: Open-source cheminformatics",
+                                    "url": "https://www.rdkit.org",
+                                    "how_to_cite": "https://www.rdkit.org/docs/Overview.html#citing-the-rdkit",
+                                    "version": "2026.09.2"
+                                }
+                            ],
+                            "uses": [
+                                {
+                                    "item_id": "doi:10.1186/s13321-021-00548-6",
+                                    "used_by": "molsysmt.interactions.hbonds.get_hbond_sites",
+                                    "roles": [
+                                        "reference_implementation"
+                                    ],
+                                    "context": {
+                                        "relationship": [
+                                            "reference_implementation"
+                                        ],
+                                        "version": null,
+                                        "attribution_scope": "result_bibliography",
+                                        "software": {
+                                            "molsysmt": "0.23.0+1045.gbe9aadc06",
+                                            "rdkit": "2026.09.2"
+                                        },
+                                        "method": "smarts_donor_acceptor",
+                                        "profile": null,
+                                        "method_definition": "molsysmt.hbond_sites.smarts_donor_acceptor.default@1"
+                                    }
+                                },
+                                {
+                                    "item_id": "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                                    "used_by": "molsysmt.interactions.hbonds.get_hbond_sites",
+                                    "roles": [
+                                        "executed_software"
+                                    ],
+                                    "context": {
+                                        "relationship": [
+                                            "executed_software"
+                                        ],
+                                        "version": "0.23.0+1045.gbe9aadc06",
+                                        "attribution_scope": "result_bibliography",
+                                        "software": {
+                                            "molsysmt": "0.23.0+1045.gbe9aadc06",
+                                            "rdkit": "2026.09.2"
+                                        },
+                                        "method": "smarts_donor_acceptor",
+                                        "profile": null,
+                                        "method_definition": "molsysmt.hbond_sites.smarts_donor_acceptor.default@1"
+                                    }
+                                },
+                                {
+                                    "item_id": "software:rdkit:2026.09.2",
+                                    "used_by": "molsysmt.interactions.hbonds.get_hbond_sites",
+                                    "roles": [
+                                        "executed_software"
+                                    ],
+                                    "context": {
+                                        "relationship": [
+                                            "executed_software"
+                                        ],
+                                        "version": "2026.09.2",
+                                        "attribution_scope": "result_bibliography",
+                                        "software": {
+                                            "molsysmt": "0.23.0+1045.gbe9aadc06",
+                                            "rdkit": "2026.09.2"
+                                        },
+                                        "method": "smarts_donor_acceptor",
+                                        "profile": null,
+                                        "method_definition": "molsysmt.hbond_sites.smarts_donor_acceptor.default@1"
+                                    }
+                                }
+                            ],
+                            "usage_tree": {
+                                "molsysmt.interactions.hbonds.get_hbond_sites": {
+                                    "items": [
+                                        "doi:10.1186/s13321-021-00548-6",
+                                        "software:molsysmt:0.23.0+1045.gbe9aadc06",
+                                        "software:rdkit:2026.09.2"
+                                    ],
+                                    "children": []
+                                }
+                            }
+                        }
+                    }
+                },
+                "hydrogen_bond_route": {
+                    "recognition": "molsysmt.interactions.hbonds.get_hbond_sites",
+                    "donor_geometry": "molsysmt.structure.get_vectors"
+                },
+                "donor_geometry": {
+                    "vectors": {
+                        "manifest": {
+                            "format": "qrec/0.3",
+                            "field": null,
+                            "unit": "nanometer",
+                            "si": {
+                                "factor": 1e-09,
+                                "offset": 0.0,
+                                "exponents": {
+                                    "m": 1
+                                }
+                            },
+                            "dtype": "float64",
+                            "shape": [
+                                1,
+                                2,
+                                3
+                            ],
+                            "blocks": [
+                                6
+                            ]
+                        },
+                        "values": [
+                            [
+                                [
+                                    0.1,
+                                    0.0,
+                                    0.0
+                                ],
+                                [
+                                    0.0,
+                                    0.1,
+                                    0.0
+                                ]
+                            ]
+                        ],
+                        "block_digests": [
+                            "blake2b-128:c033d6d4471546bc89203757c19cd887"
+                        ],
+                        "digest": "blake2b-128:51f84aa4a266260d8de01b7234beb737"
+                    },
+                    "distances": {
+                        "manifest": {
+                            "format": "qrec/0.3",
+                            "field": null,
+                            "unit": "nanometer",
+                            "si": {
+                                "factor": 1e-09,
+                                "offset": 0.0,
+                                "exponents": {
+                                    "m": 1
+                                }
+                            },
+                            "dtype": "float64",
+                            "shape": [
+                                1,
+                                2
+                            ],
+                            "blocks": [
+                                2
+                            ]
+                        },
+                        "values": [
+                            [
+                                0.1,
+                                0.1
+                            ]
+                        ],
+                        "block_digests": [
+                            "blake2b-128:a2b994a9940ce907f3e703c6d97225e7"
+                        ],
+                        "digest": "blake2b-128:ae29f6e4a1534f442ed34e8caf17e2f2"
+                    },
+                    "directions": [
+                        [
+                            [
+                                1.0,
+                                0.0,
+                                0.0
+                            ],
+                            [
+                                0.0,
+                                1.0,
+                                0.0
+                            ]
+                        ]
+                    ],
+                    "image_vectors": [
+                        [
+                            [
+                                0,
+                                0,
+                                0
+                            ],
+                            [
+                                0,
+                                0,
+                                0
+                            ]
+                        ]
+                    ],
+                    "atom_indices": [
+                        1,
+                        1
+                    ],
+                    "atom_offsets": [
+                        0,
+                        1,
+                        2
+                    ],
+                    "atom_indices_2": [
+                        0,
+                        2
+                    ],
+                    "atom_offsets_2": [
+                        0,
+                        1,
+                        2
+                    ],
+                    "structure_indices": [
+                        0
+                    ],
+                    "structure_indices_2": [
+                        0
+                    ],
+                    "pairs": true,
+                    "pbc": false,
+                    "method": "directed_cartesian",
+                    "parameters": {
+                        "center_of_atoms": false,
+                        "center_of_atoms_2": false,
+                        "relative_weights": null,
+                        "relative_weights_2": null,
+                        "periodic_reference": null,
+                        "sense": "first_to_second"
+                    },
+                    "software": {
+                        "molsysmt": "0.23.0+1045.gbe9aadc06"
+                    }
+                }
+            },
+            "selected_atom_indices": [
+                0,
+                1,
+                2
+            ],
+            "structure_index": 0,
+            "chemical_state": 0
+        },
+        "projection_specs": [
+            {
+                "feature_index": 0,
+                "label": "place a complementary acceptor along the retained O-H",
+                "projection_direction": [
+                    1.0,
+                    0.0,
+                    0.0
+                ],
+                "distance": {
+                    "manifest": {
+                        "format": "qrec/0.3",
+                        "field": null,
+                        "unit": "nanometer",
+                        "si": {
+                            "factor": 1e-09,
+                            "offset": 0.0,
+                            "exponents": {
+                                "m": 1
+                            }
+                        },
+                        "dtype": "float64",
+                        "shape": [],
+                        "blocks": [
+                            1
+                        ]
+                    },
+                    "values": 0.28,
+                    "block_digests": [
+                        "blake2b-128:1534914245ae2b19fb2fdadfeeff6999"
+                    ],
+                    "digest": "blake2b-128:86128da1089c6e8a423b6a4ab4049d5e"
+                },
+                "target_direction": null,
+                "target_normal": null,
+                "evidence": {}
+            }
+        ],
+        "supplied_projection_specs": [
+            {
+                "feature_index": 0,
+                "label": "place a complementary acceptor along the retained O-H",
+                "projection_direction": {
+                    "manifest": {
+                        "format": "qrec/0.3",
+                        "field": null,
+                        "unit": "dimensionless",
+                        "si": {
+                            "factor": 1.0,
+                            "offset": 0.0,
+                            "exponents": {}
+                        },
+                        "dtype": "float64",
+                        "shape": [
+                            3
+                        ],
+                        "blocks": [
+                            3
+                        ]
+                    },
+                    "values": [
+                        1.0,
+                        0.0,
+                        0.0
+                    ],
+                    "block_digests": [
+                        "blake2b-128:d0e9bee74872973f9d5d3232eba2bbef"
+                    ],
+                    "digest": "blake2b-128:1bbbcd41ef8c31bb23e706d41c02c128"
+                },
+                "distance": {
+                    "manifest": {
+                        "format": "qrec/0.3",
+                        "field": null,
+                        "unit": "nanometer",
+                        "si": {
+                            "factor": 1e-09,
+                            "offset": 0.0,
+                            "exponents": {
+                                "m": 1
+                            }
+                        },
+                        "dtype": "float64",
+                        "shape": [],
+                        "blocks": [
+                            1
+                        ]
+                    },
+                    "values": 0.28,
+                    "block_digests": [
+                        "blake2b-128:1534914245ae2b19fb2fdadfeeff6999"
+                    ],
+                    "digest": "blake2b-128:86128da1089c6e8a423b6a4ab4049d5e"
+                }
+            }
+        ],
+        "emitted_radius": {
+            "manifest": {
+                "format": "qrec/0.3",
+                "field": null,
+                "unit": "nanometer",
+                "si": {
+                    "factor": 1e-09,
+                    "offset": 0.0,
+                    "exponents": {
+                        "m": 1
+                    }
+                },
+                "dtype": "float64",
+                "shape": [],
+                "blocks": [
+                    1
+                ]
+            },
+            "values": 0.02,
+            "block_digests": [
+                "blake2b-128:44f21defbd0d3154afd3b3b501998074"
+            ],
+            "digest": "blake2b-128:9f1b714c8191ee61525c0d5880a1e82d"
+        },
+        "sites": [
+            {
+                "site_index": 0,
+                "feature_index": 0,
+                "receptor_kind": "hb donor",
+                "target_kind": "hb acceptor",
+                "center": {
+                    "manifest": {
+                        "format": "qrec/0.3",
+                        "field": null,
+                        "unit": "nanometer",
+                        "si": {
+                            "factor": 1e-09,
+                            "offset": 0.0,
+                            "exponents": {
+                                "m": 1
+                            }
+                        },
+                        "dtype": "float64",
+                        "shape": [
+                            3
+                        ],
+                        "blocks": [
+                            3
+                        ]
+                    },
+                    "values": [
+                        0.28,
+                        0.0,
+                        0.0
+                    ],
+                    "block_digests": [
+                        "blake2b-128:583c48e66fba48c4f02fae68879f10eb"
+                    ],
+                    "digest": "blake2b-128:6d8ad46ae8c2888e5f7785c39475f2af"
+                },
+                "shape": "sphere"
+            }
+        ],
+        "omitted_feature_indices": [
+            1,
+            2
+        ],
+        "policy": {
+            "common_frame": "caller_declared",
+            "placement": "explicit_hypothesis",
+            "molecular_geometry_inference": false
+        }
+    },
+    "units": {
+        "length": "nm",
+        "direction": "dimensionless"
+    },
+    "interaction_sites": [
+        {
+            "features": [
+                "hb acceptor"
+            ],
+            "essential": true,
+            "weight": 1.0,
+            "shape": {
+                "type": "sphere",
+                "center": [
+                    0.28,
+                    0.0,
+                    0.0
+                ],
+                "radius": 0.02
+            },
+            "metadata": {
+                "method": "explicit_receptor_projection@1",
+                "source_feature_index": 0,
+                "receptor_kind": "hb donor",
+                "atom_indices": [
+                    1,
+                    0
+                ],
+                "geometry_atom_indices": [
+                    1,
+                    0
+                ],
+                "structure_index": 0,
+                "chemical_state": 0,
+                "projection": {
+                    "feature_index": 0,
+                    "label": "place a complementary acceptor along the retained O-H",
+                    "projection_direction": [
+                        1.0,
+                        0.0,
+                        0.0
+                    ],
+                    "distance": {
+                        "manifest": {
+                            "format": "qrec/0.3",
+                            "field": null,
+                            "unit": "nanometer",
+                            "si": {
+                                "factor": 1e-09,
+                                "offset": 0.0,
+                                "exponents": {
+                                    "m": 1
+                                }
+                            },
+                            "dtype": "float64",
+                            "shape": [],
+                            "blocks": [
+                                1
+                            ]
+                        },
+                        "values": 0.28,
+                        "block_digests": [
+                            "blake2b-128:1534914245ae2b19fb2fdadfeeff6999"
+                        ],
+                        "digest": "blake2b-128:86128da1089c6e8a423b6a4ab4049d5e"
+                    },
+                    "target_direction": null,
+                    "target_normal": null,
+                    "evidence": {}
+                }
+            }
+        }
+    ]
+}
