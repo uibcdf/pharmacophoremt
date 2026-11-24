@@ -168,6 +168,88 @@ A missing manifest is a file access error. The saved outcomes remain readable
 after either refusal. With the original compatible inputs, resumption evaluates
 only the work that still needs confirmation.
 
+### Start a linked run after a software change
+
+When the software binding changes, use `ScreeningRunView` to inspect the
+original run. Its saved progress and outcomes remain available. If you need
+results under the current software, review the preparation and compatibility
+declarations against your original inputs and build a current plan.
+
+For this example, keep the same query, ordered manifest, prepared records and
+reviewed settings. Supply `original_run_path`, a fresh `new_run_path` and a
+distinct `new_run_id`. Use `query_path` and `manifest_path` for the original
+artifacts. If you need to restore the query file, read `original.query_bytes`
+while the saved view is open. Set `reviewed_compatibility` to the producer
+declarations you verified for these records.
+
+```python
+from hashlib import file_digest
+from pharmacophoremt_results import canonical_json
+
+with ScreeningRunView.open(str(original_run_path)) as original:
+    saved = original.configuration
+    original_progress = original.progress()
+
+parent_run_id = saved['run_id']
+if new_run_id == parent_run_id:
+    raise ValueError('Choose a different run ID for the linked run.')
+
+with Path(manifest_path).open('rb') as manifest:
+    if file_digest(manifest, 'sha256').hexdigest() != saved['manifest_sha256']:
+        raise ValueError('Supply the original ordered manifest bytes.')
+
+saved_context = saved['context']
+plan = build_prepared_run_plan(
+    str(query_path), compatibility=reviewed_compatibility,
+    **saved_context['execution'],
+)
+description = plan.describe()
+if description['query']['sha256'] != saved['query_sha256']:
+    raise ValueError('Supply the original query bytes.')
+for field in ('execution', 'compatibility'):
+    if canonical_json(description['context'][field]) != canonical_json(saved_context[field]):
+        raise ValueError(f'Review the current {field} against the saved context.')
+```
+
+Inspect `original_progress` and compare the saved and current `runtime` records.
+The hash checks identify the original files. Keep the replay source and its
+prepared contents consistent with the verified declarations. Choose one of the
+two writer routes below with the fresh destination.
+
+For the guided route, create the child and replay the declared inputs from
+the start.
+
+```python
+with PreparedScreeningRun.create(
+    str(new_run_path), plan=plan, manifest_path=str(manifest_path),
+    run_id=new_run_id, parent_run_id=parent_run_id,
+) as run:
+    with closing(prepared_entries(records)) as entries:
+        with closing(run.resume(entries)) as outcomes:
+            newly_confirmed = sum(1 for _ in outcomes)
+```
+
+For the expert route, supply the same plan and manifest to the store and use
+`resume_prepared_run` to evaluate the inputs.
+
+```python
+from pharmacophoremt.screening import resume_prepared_run
+from pharmacophoremt_results import ScreeningRunStore
+
+with ScreeningRunStore.create(
+    str(new_run_path), query_bytes=plan.query_bytes, context=plan.context,
+    manifest_path=str(manifest_path), run_id=new_run_id, parent_run_id=parent_run_id,
+) as store:
+    with closing(prepared_entries(records)) as entries:
+        with closing(resume_prepared_run(store, entries, plan=plan)) as outcomes:
+            newly_confirmed = sum(1 for _ in outcomes)
+```
+
+Each new run starts with the full declared workload. `parent_run_id` records
+the provenance link and prior confirmations stay in the original run. After
+closing the writer, open the child with `ScreeningRunView` to inspect its own
+progress and parent ID in `configuration`.
+
 ## Read progress without screening
 
 Check saved progress without choosing a ranking criterion or loading the main

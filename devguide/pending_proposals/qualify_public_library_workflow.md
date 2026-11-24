@@ -18,6 +18,15 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Linked screening runs after a software change — 2026-11-23
+
+[Forgejo #183](https://git.uibcdf.org/MolI/pharmacophoremt/issues/183) exercises
+the exact new cookbook blocks on a retained partial run. A verified change in
+the companion source makes the original binding incompatible with reexecution.
+Independent reading remains available. Guided and expert child runs confirm the
+same two work items and preserve the original files. See the
+[verification report](../archive/prepared_linked_run_after_software_change.md).
+
 ## Prepared screening restart diagnostics — 2026-11-23
 
 [Forgejo #142](https://git.uibcdf.org/MolI/pharmacophoremt/issues/142) identifies

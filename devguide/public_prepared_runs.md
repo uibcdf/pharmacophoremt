@@ -116,6 +116,14 @@ automatic scientific-compatibility evaluator or complete native/provider closure
 Changed queries/settings and retries of terminal failures use new run identities.
 The original run remains readable; `parent_run_id` is a provenance link.
 
+The [linked-run recipe](../docs/content/cookbook/recoverable_prepared_screening.md#start-a-linked-run-after-a-software-change)
+reads the saved query, effective settings and recorded runtime. For a fresh
+run with the same intended work, it verifies the original query and manifest
+hashes, compares reviewed declarations and builds a current plan. Both writer
+routes replay the entire manifest under a new run ID. The
+[cross-source exercise](archive/prepared_linked_run_after_software_change.md)
+verifies this with an original run retained before a change to the companion.
+
 Native JSON I/O and evaluators remain the authorities for query schemas, physical
 units, options, geometry, scores, failure causes and actual attribution. The run
 adapter stores their existing explicit native records without interpreting bare

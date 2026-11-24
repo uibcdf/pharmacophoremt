@@ -1,0 +1,187 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/183",
+  "parent_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/38",
+  "date": "2026-11-23",
+  "scope": "Exact linked-run cookbook blocks and retained earlier source screening store",
+  "producer_commit": "638472a6b2d1dd57555fe7dfa1f77d27351f1f30",
+  "exercised_source_commit": "7476e1e04ffaf6a31adbae474318be1fdf206abe",
+  "python_env": "MolI_dev@3.14",
+  "python_version": "3.14.10",
+  "source_fixture_provenance": "Retained prior #142 baseline, two synthetic items, one original confirmation",
+  "baseline_generated_version_sha256": "0527a92df332707243aa7d2df2e4a56bad44298c4ed3f9ddbfdb3c65c5b66c4b",
+  "recipe_executed": {
+    "recipe_sha256": "7982193afd55b38d2e4d412557fd00f66315eaaab620e8e2bbc82450cbaa1676",
+    "parent_sha256": {
+      "original.sqlite3": "1c6623c75b7e381cadd7d7e5b10d6c39ee9180378108edb52177cad77921a510",
+      "query.json": "7ec02be53afdff9669a9109c8c7c259a5de4c5e2099eab95d73853a610cf3698",
+      "work.jsonl": "dbc3d4b93c4919d79db65f32f1cda13d16ff7c8322e5398151d1a413e456d947"
+    },
+    "parent_id": "public:original",
+    "parent_producer_sha256_verified": {
+      "phmt_python_sources_sha256": "9748c2e540e178fe69903e42eb67cb333ac1d6f507d4ec410a9ce638b378e43d",
+      "results_python_sources_sha256": "e746b6e3ceba5546acd2643f2e9005a00f36f0dad25d063b20ae108031259fb1"
+    },
+    "changed_runtime_fields": [
+      "results_python_sources_sha256"
+    ],
+    "old_results_sha256": "e746b6e3ceba5546acd2643f2e9005a00f36f0dad25d063b20ae108031259fb1",
+    "new_results_sha256": "c619f61f89f5459f5454ef66d313e66e777e8c921da21a038e985567add5643a",
+    "copy_has_original_progress": true,
+    "guided_original_plan_refused": true,
+    "expert_scientific_resume_refused_before_iteration": true,
+    "current_plan_cannot_reopen_parent": true,
+    "missing_or_altered_input_controls": [
+      "same_id",
+      "manifest_bytes",
+      "query_bytes",
+      "compatibility"
+    ],
+    "parent_bytes_unchanged": true,
+    "guided_expert_native_rows_equal": true,
+    "original_selected_scientific_fields_equal": true,
+    "children": {
+      "guided": {
+        "id": "public:linked:guided",
+        "parent": "public:original",
+        "newly_confirmed": 2,
+        "stored_counts": {
+          "committed_work": 2,
+          "scored_work": 2,
+          "matched_work": 2,
+          "not_matched_work": 0,
+          "failed_work": 0,
+          "declared_work": 2,
+          "pending_work": 0
+        }
+      },
+      "expert": {
+        "id": "public:linked:expert",
+        "parent": "public:original",
+        "newly_confirmed": 2,
+        "stored_counts": {
+          "committed_work": 2,
+          "scored_work": 2,
+          "matched_work": 2,
+          "not_matched_work": 0,
+          "failed_work": 0,
+          "declared_work": 2,
+          "pending_work": 0
+        }
+      }
+    },
+    "published_recipe_sha256": "08479d0911f89c3cdd7031d2c0478d9b584b3e855f6cbefb3f6a4f292b35e352",
+    "published_code_blocks_equal": true
+  },
+  "cold_read": {
+    "files": [
+      "original.sqlite3"
+    ],
+    "blocked_imports": [
+      "ackredit",
+      "molsysmt",
+      "numpy",
+      "pandas",
+      "pharmacophoremt",
+      "pyunitwizard",
+      "rdkit",
+      "scipy"
+    ],
+    "sha256": "1c6623c75b7e381cadd7d7e5b10d6c39ee9180378108edb52177cad77921a510",
+    "cli_equals_python": true,
+    "progress_counts": {
+      "committed_work": 1,
+      "scored_work": 1,
+      "matched_work": 1,
+      "not_matched_work": 0,
+      "failed_work": 0,
+      "declared_work": 2,
+      "pending_work": 1
+    }
+  },
+  "regression": {
+    "passed": 66,
+    "groups": {
+      "tests.test_public_prepared_runs": 23,
+      "tests.test_prepared_library_recovery": 22,
+      "tests.test_public_run_results.TestPublicRunResults": 21
+    },
+    "xml_sha256": "96f28547bc960515452655d3d6cffad0a0692fc0f659d8c9f262dbe609ca83bf"
+  },
+  "docs": {
+    "sphinx": "9.2.0",
+    "strict": true,
+    "notebook_execution": "off",
+    "intersphinx_mapping": {},
+    "linked_run_anchor_verified": true,
+    "dependencies": "Reuse of the local cached documentation overlay from #142"
+  },
+  "quality": {
+    "ruff_passed": true,
+    "reporting_tests_passed": 6,
+    "report_indexes_current": true,
+    "editable_imports_verified": true
+  },
+  "resource_controls": {
+    "allocated_scheduler_job": false,
+    "cpu_affinity": [
+      19
+    ],
+    "threads": 1,
+    "nice": 19,
+    "io_priority": "idle",
+    "physical_memory_reserve_fraction": 0.2,
+    "data_limit_bytes_per_process": 1073741824,
+    "cpu_limit_seconds_per_process": 120,
+    "wall_limit_seconds_per_attempt": 1200,
+    "observed_family_rss_stop_bytes": 1073741824,
+    "capacity_reserved": false
+  },
+  "attempts": {
+    "cold": {
+      "exit_code": 0,
+      "elapsed_seconds": 1.003,
+      "peak_observed_family_rss_bytes": 17096704,
+      "min_observed_available_memory_bytes": 52634775552
+    },
+    "workflow": {
+      "exit_code": 0,
+      "elapsed_seconds": 4.008,
+      "peak_observed_family_rss_bytes": 282292224,
+      "min_observed_available_memory_bytes": 52445618176
+    },
+    "selected": {
+      "exit_code": 0,
+      "elapsed_seconds": 23.03,
+      "peak_observed_family_rss_bytes": 526438400,
+      "min_observed_available_memory_bytes": 52467089408
+    },
+    "docs": {
+      "exit_code": 0,
+      "elapsed_seconds": 13.016,
+      "peak_observed_family_rss_bytes": 310067200,
+      "min_observed_available_memory_bytes": 53223792640
+    },
+    "quality": {
+      "exit_code": 0,
+      "elapsed_seconds": 5.008,
+      "peak_observed_family_rss_bytes": 63352832,
+      "min_observed_available_memory_bytes": 51881340928
+    }
+  },
+  "local_receipt_archive": "build/phmt-linked-restart-aLv5WQ/receipt.tar.gz",
+  "receipt_archive_sha256": "8dd3f18d9b8e5832a392b34d73589f34fd57ece5665e23e29af153fdd5d8ed07",
+  "local_artifact_sha256": {
+    "parent/original.sqlite3": "1c6623c75b7e381cadd7d7e5b10d6c39ee9180378108edb52177cad77921a510",
+    "parent/query.json": "7ec02be53afdff9669a9109c8c7c259a5de4c5e2099eab95d73853a610cf3698",
+    "parent/work.jsonl": "dbc3d4b93c4919d79db65f32f1cda13d16ff7c8322e5398151d1a413e456d947",
+    "guided.sqlite3": "8557f343dc82569a2ad4a8417aba0396b3c6f75059f901f9aa07a31bf8702d1d",
+    "expert.sqlite3": "2073489cab975194e92266112a7260597f7625d2c00f9888cd69f5b3a7d9e369",
+    "candidate.h5msm": "26e4b9297d78b884389e2507fc16965aebfc9f341181740990898ae15d28dd81"
+  },
+  "limits": [
+    "Synthetic prepared input in one editable context",
+    "One verified source binding difference, not a released cross-version qualification",
+    "No change to runtime code or saved format",
+    "No human-usability receiving"
+  ]
+}

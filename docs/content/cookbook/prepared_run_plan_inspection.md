@@ -69,3 +69,7 @@ changes console display, with existing plan/query/run formats unchanged.
 If opening the run refuses the supplied binding, use the
 [restart diagnostic](recoverable_prepared_screening.md#diagnose-a-refused-restart)
 to identify which original artifact or settings to check.
+
+When the software binding changed, follow the
+[linked-run recipe](recoverable_prepared_screening.md#start-a-linked-run-after-a-software-change)
+to inspect the original evidence and build a current plan.

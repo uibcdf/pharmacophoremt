@@ -15,6 +15,9 @@ reports the first mismatched binding through the existing companion diagnostic,
 shared by the two writer routes. File access errors retain their causes.
 See [Forgejo #142](https://git.uibcdf.org/MolI/pharmacophoremt/issues/142)
 and the [archived evidence](archive/prepared_run_binding_diagnostics.md).
+The [linked-run exercise](archive/prepared_linked_run_after_software_change.md)
+keeps the original evidence available under the saved reader and uses the
+existing `parent_run_id` for fresh results in both writer routes.
 
 ## Rigid ligand model argument controls — 2026-11-23
 

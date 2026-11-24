@@ -4,6 +4,21 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Linked screening runs after a software change — 2026-11-23
+
+The [linked-run recipe](../docs/content/cookbook/recoverable_prepared_screening.md#start-a-linked-run-after-a-software-change)
+was exercised against a real pre-#142 partial store. Its original result remains
+readable even with scientific imports blocked. The two new runs confirm both
+declared items with distinct identities, the original parent ID and identical
+full results to each other. Original storage, query and manifest bytes remain
+intact. See [Forgejo #183](https://git.uibcdf.org/MolI/pharmacophoremt/issues/183)
+and the [verification report](archive/prepared_linked_run_after_software_change.md).
+
+Under [Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38), review
+how a user can compare the archived run with a linked run whose software binding
+and completion differ. Use the retained pair and the existing saved comparison
+contract before proposing a change.
+
 ## Prepared screening restart diagnostics — 2026-11-23
 
 The guided writer and expert store identify the first incompatible saved binding
@@ -11,11 +26,6 @@ as `query`, `context`, or `manifest` in `PHMT-E201`. The no-write guard exercise
 partial runs, independent saved reading and continuation of only the remaining
 work with the original inputs. The [source report](archive/prepared_run_binding_diagnostics.md)
 records 113 selected passing cases. [Forgejo #142](https://git.uibcdf.org/MolI/pharmacophoremt/issues/142)
-
-Under [Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38), review
-the recovery path when the software binding has changed. Use a retained run to
-check how the user can inspect original evidence and identify the inputs for a
-deliberately linked new run. Preserve the exact software-binding policy.
 
 ## Rigid ligand model admission — 2026-11-23
 

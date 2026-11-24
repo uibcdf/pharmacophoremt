@@ -13,9 +13,10 @@ The active workspace is `MolI_dev@3.14`.
 The first [screening recovery increment](archive/prepared_run_binding_diagnostics.md)
 under [Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38) gives
 both writer routes actionable query, context and manifest mismatch diagnostics.
-Source checks exercise unchanged saved bytes and successful continuation. The
-next bounded task reviews the route from a retained run to a new linked run
-when the software binding changes.
+The [linked-run exercise](archive/prepared_linked_run_after_software_change.md)
+now reads a retained earlier run and creates two linked runs after a companion
+source change. Next review comparison and interpretation for the archived and
+linked runs with distinct software bindings and completion.
 
 ## Rigid ligand model argument controls — 2026-11-23
 
