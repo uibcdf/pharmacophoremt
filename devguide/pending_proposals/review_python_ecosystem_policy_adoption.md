@@ -14,6 +14,16 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Saved screening-run argument controls — 2026-11-23
+
+[Forgejo #185](https://git.uibcdf.org/MolI/pharmacophoremt/issues/185) completes
+the explicit control for `summarize_screening_run` and `compare_screening_runs`.
+Both retain their scientific admission and call the ordinary child boundaries.
+The [verification report](../archive/saved_run_argument_controls.md) covers
+the retained original/linked pair and both public operations. Detached batch
+summary and comparison remain the next validation entry points in this partial
+audit.
+
 ## Explicit local pause — 2026-11-15
 
 Liliana requested a pause and no origin interaction. The [local restart handoff](../pause_and_restart_20261115.md)

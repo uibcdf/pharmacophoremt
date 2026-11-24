@@ -17,8 +17,10 @@ The [linked-run exercise](archive/prepared_linked_run_after_software_change.md)
 now reads a retained earlier run and creates two linked runs after a companion
 source change. The [comparison exercise](archive/prepared_linked_run_comparison.md)
 reads progress without labels and verifies the paired intersection with an
-explicit cohort. Next review public ArgDigest controls for saved comparison
-and summary.
+explicit cohort. The [saved-run argument controls](archive/saved_run_argument_controls.md)
+now expose an explicit expert bypass for both operations while preserving
+their scientific checks. Next review the detached batch summary and comparison
+under the broader historical #6 audit.
 
 ## Rigid ligand model argument controls — 2026-11-23
 

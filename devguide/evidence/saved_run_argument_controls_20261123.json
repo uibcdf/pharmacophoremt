@@ -1,0 +1,143 @@
+{
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/185",
+  "parent_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/38",
+  "date": "2026-11-23",
+  "base_commit": "29d97731dbb90143d51290752a96ee0e178c2b82",
+  "scope": "Explicit argument controls on saved run analysis and comparison",
+  "python_env": "MolI_dev@3.14",
+  "python_version": "3.14.10",
+  "pytest_receptor": "1.2.2 retained published wheel overlay",
+  "source_sha256": {
+    "pharmacophoremt/validation/screening_runs.py": "25421b5be06ca32c44649881f1346b0666be84c8cb86fa36ce3b7a2741ea650d",
+    "tests/test_saved_run_analysis.py": "ed99b73f0441e51af25dcd958c2adaef4e86f3184f474261e170a77c9b7383e6",
+    "tests/test_saved_run_comparison.py": "baa87712f0bd988d34b58a012ee64ed6ee0969e1efa32265e91ab12b54a3fb29"
+  },
+  "baseline_and_selected_guard_bytes_equal": true,
+  "scientific_bodies_and_decorators_ast_equal": [
+    "summarize_screening_run",
+    "compare_screening_runs"
+  ],
+  "attempts": {
+    "baseline": {
+      "exit_code": 1,
+      "elapsed_seconds": 8.01,
+      "peak_observed_family_rss_bytes": 234909696,
+      "min_observed_available_memory_bytes": 54307225600,
+      "outcomes": {
+        "passed": 32,
+        "failed": 103
+      },
+      "groups": {
+        "tests.test_saved_run_analysis": 55,
+        "tests.test_saved_run_comparison": 80
+      },
+      "xml_sha256": "aa5bbddbcc3af94758ffb73a58f36e0cc1cd2be3ae1296a2107e700f672a48da"
+    },
+    "selected": {
+      "exit_code": 0,
+      "elapsed_seconds": 8.012,
+      "peak_observed_family_rss_bytes": 400257024,
+      "min_observed_available_memory_bytes": 54122012672,
+      "outcomes": {
+        "passed": 314
+      },
+      "groups": {
+        "tests.test_saved_run_analysis": 55,
+        "tests.test_saved_run_comparison": 80,
+        "tests.test_saved_results": 40,
+        "tests.test_validation_metrics": 44,
+        "tests.test_bedroc_small_alpha": 28,
+        "tests.test_screening_score_argument_controls": 67
+      },
+      "xml_sha256": "5e06f7b7f317dcf6eaac8db28875c5b1597e9ad1d6b3886889433d7ca57cabc2"
+    },
+    "retained": {
+      "exit_code": 0,
+      "elapsed_seconds": 2.004,
+      "peak_observed_family_rss_bytes": 164532224,
+      "min_observed_available_memory_bytes": 54258315264
+    },
+    "docs": {
+      "exit_code": 0,
+      "elapsed_seconds": 12.015,
+      "peak_observed_family_rss_bytes": 309510144,
+      "min_observed_available_memory_bytes": 54009286656
+    },
+    "quality": {
+      "exit_code": 0,
+      "elapsed_seconds": 4.007,
+      "peak_observed_family_rss_bytes": 43229184,
+      "min_observed_available_memory_bytes": 54376730624
+    }
+  },
+  "retained_comparison": {
+    "fixtures_sha256": {
+      "original.sqlite3": "1c6623c75b7e381cadd7d7e5b10d6c39ee9180378108edb52177cad77921a510",
+      "guided.sqlite3": "8557f343dc82569a2ad4a8417aba0396b3c6f75059f901f9aa07a31bf8702d1d",
+      "expert.sqlite3": "2073489cab975194e92266112a7260597f7625d2c00f9888cd69f5b3a7d9e369"
+    },
+    "checks": {
+      "guided": {
+        "result_sha256": "abcc324887be3d71edd13d9783a09165f021bc9dcf9c64632486e739ecc8e335",
+        "common_indices": [
+          10
+        ],
+        "paired_deltas": {
+          "AUC": null,
+          "BEDROC": null,
+          "EF@50%": 0.0
+        },
+        "full_outputs_equal_across_all_modes": true
+      },
+      "expert": {
+        "result_sha256": "8a3d0b4ab0275a9f20cc6defd58e3e98f07a040a85d3e37c5f3498cfb219ee2c",
+        "common_indices": [
+          10
+        ],
+        "paired_deltas": {
+          "AUC": null,
+          "BEDROC": null,
+          "EF@50%": 0.0
+        },
+        "full_outputs_equal_across_all_modes": true
+      }
+    }
+  },
+  "retained_input_receipt": "devguide/evidence/prepared_linked_run_binding_20261123.json",
+  "regression_warning": "One intentionally controlled optional attribution start failure",
+  "docs": {
+    "sphinx": "9.2.0",
+    "strict": true,
+    "notebook_execution": "off",
+    "intersphinx_mapping": {},
+    "cookbook_links_verified": true
+  },
+  "quality": {
+    "ruff_passed": true,
+    "reporting_tests_passed": 6,
+    "report_indexes_current": true,
+    "editable_imports_verified": true
+  },
+  "resource_controls": {
+    "allocated_scheduler_job": false,
+    "cpu_affinity": [
+      19
+    ],
+    "threads": 1,
+    "nice": 19,
+    "io_priority": "idle",
+    "physical_memory_reserve_fraction": 0.2,
+    "data_limit_bytes_per_process": 1073741824,
+    "cpu_limit_seconds_per_process": 120,
+    "wall_limit_seconds_per_attempt": 1200,
+    "observed_family_rss_stop_bytes": 1073741824,
+    "capacity_reserved": false
+  },
+  "local_receipt_archive": "build/phmt-saved-run-admission-WJ8Gg7/receipt.tar.gz",
+  "receipt_archive_sha256": "077ca69b49dcc43cbbde60239fba1eb1b21d54e7b58c07b15b99fb861f5753a8",
+  "limits": [
+    "One editable source environment",
+    "Broader historical #6 adoption remains open",
+    "Installed/public/platform qualification remains separate"
+  ]
+}

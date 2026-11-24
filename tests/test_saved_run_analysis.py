@@ -122,8 +122,9 @@ def test_tiny_alpha_saved_summary_preserves_finite_metrics_and_missing_denominat
     assert "input_index" not in saved.native["alpha"]
 
 
+@pytest.mark.parametrize("skip", [False, True])
 def test_partial_run_has_exact_independent_counts_scores_metrics_and_identities(
-    saved, monkeypatch
+    saved, monkeypatch, skip
 ):
     import molsysmt as msm
 
@@ -137,7 +138,7 @@ def test_partial_run_has_exact_independent_counts_scores_metrics_and_identities(
     with ScreeningRunView.open(saved.path) as view:
         original = {row["work_key"]: row for row in view.results()}
         configuration = view.configuration
-        result = summarize(view, saved)
+        result = summarize(view, saved, skip_digestion=skip)
     assert result["schema"] == "pharmacophoremt.screening_run_summary@1"
     assert result["run_configuration"] == configuration
     assert (result["n_total"], result["n_actives"], result["n_inactives"]) == (6, 3, 3)
@@ -188,6 +189,7 @@ def test_complete_run_keeps_failures_separate_and_uses_all_scored_work(saved):
     assert result["metrics"]["EF@50%"] == 2
 
 
+@pytest.mark.parametrize("skip", [False, True])
 @pytest.mark.parametrize(
     "defect",
     [
@@ -206,7 +208,9 @@ def test_complete_run_keeps_failures_separate_and_uses_all_scored_work(saved):
         "cause_reserved",
     ],
 )
-def test_ambiguous_or_incomplete_mapping_labels_and_causes_are_refused(saved, defect):
+def test_ambiguous_or_incomplete_mapping_labels_and_causes_are_refused(
+    saved, defect, skip
+):
     if defect == "duplicate_work":
         saved.input_mapping.append(saved.input_mapping[0])
     elif defect == "duplicate_destination":
@@ -235,9 +239,10 @@ def test_ambiguous_or_incomplete_mapping_labels_and_causes_are_refused(saved, de
         saved.unscored[0]["stage"] = "screening_run"
     with ScreeningRunView.open(saved.path) as view:
         with pytest.raises(ArgumentError):
-            summarize(view, saved)
+            summarize(view, saved, skip_digestion=skip)
 
 
+@pytest.mark.parametrize("skip", [False, True])
 @pytest.mark.parametrize(
     "settings",
     [
@@ -249,11 +254,11 @@ def test_ambiguous_or_incomplete_mapping_labels_and_causes_are_refused(saved, de
     ],
 )
 def test_invalid_or_different_explicit_criteria_and_metric_settings_are_refused(
-    saved, settings
+    saved, settings, skip
 ):
     with ScreeningRunView.open(saved.path) as view:
         with pytest.raises(ArgumentError):
-            summarize(view, saved, **settings)
+            summarize(view, saved, skip_digestion=skip, **settings)
 
 
 def test_result_is_deeply_detached_and_original_view_remains_usable(saved):
@@ -359,8 +364,10 @@ def test_explicit_legacy_view_keeps_native_evidence_and_bytes(saved):
     assert saved.directory_bytes() == before
 
 
+@pytest.mark.parametrize("skip", [False, True])
 def test_consistent_store_with_conflicting_native_score_is_refused_by_scientific_analysis(
     saved,
+    skip,
 ):
     saved.path = saved.root / "conflicting-score.sqlite3"
     saved.context = {"execution": {"score_method": "checked_pose_coverage"}}
@@ -384,11 +391,14 @@ def test_consistent_store_with_conflicting_native_score_is_refused_by_scientific
     with ScreeningRunView.open(saved.path) as view:
         assert next(view.results())["ranking_score"] == 0.25
         with pytest.raises(ArgumentError, match="stored score"):
-            summarize(view, saved, score_method="checked_pose_coverage")
+            summarize(
+                view, saved, score_method="checked_pose_coverage", skip_digestion=skip
+            )
     assert saved.directory_bytes() == before
 
 
-def test_native_label_conflict_is_refused_without_rewriting_evidence(saved):
+@pytest.mark.parametrize("skip", [False, True])
+def test_native_label_conflict_is_refused_without_rewriting_evidence(saved, skip):
     saved.path = saved.root / "conflicting-label.sqlite3"
     saved.native["alpha"]["label"] = 0
     with saved.create() as store:
@@ -396,7 +406,7 @@ def test_native_label_conflict_is_refused_without_rewriting_evidence(saved):
     before = saved.directory_bytes()
     with ScreeningRunView.open(saved.path) as view:
         with pytest.raises(ArgumentError, match="labels disagree"):
-            summarize(view, saved)
+            summarize(view, saved, skip_digestion=skip)
     assert saved.directory_bytes() == before
 
 

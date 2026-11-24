@@ -21,6 +21,9 @@ existing `parent_run_id` for fresh results in both writer routes.
 The [comparison exercise](archive/prepared_linked_run_comparison.md) keeps
 each producer context and completion separately visible, with paired metrics
 on the common scored originals under the existing comparison contract.
+The [saved-run argument controls](archive/saved_run_argument_controls.md) add
+explicit keyword-only `skip_digestion=False`; comparison retains separate
+ordinary argument admission in each arm summary.
 
 ## Rigid ligand model argument controls — 2026-11-23
 

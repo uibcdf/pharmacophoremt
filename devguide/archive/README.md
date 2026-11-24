@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (179)
+### Resolved (180)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -168,6 +168,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`rigid_argument_controls.md`](rigid_argument_controls.md) — [#215](https://github.com/uibcdf/pharmacophoremt/issues/215) — Expose independent public digestion controls on rigid pharmacophore search. *(resolved, measured)*
 - [`rigid_model_argument_controls.md`](rigid_model_argument_controls.md) — [Forgejo #37](https://git.uibcdf.org/MolI/pharmacophoremt/issues/37) — Add explicit ArgDigest controls to rigid ligand consensus construction. *(resolved, measured)*
 - [`rigid_negative_ranking_contract.md`](rigid_negative_ranking_contract.md) — [#63](https://github.com/uibcdf/pharmacophoremt/issues/63) — Define a frame-independent molecular ranking contract for completed rigid negatives. *(resolved, measured)*
+- [`saved_run_argument_controls.md`](saved_run_argument_controls.md) — [Forgejo #185](https://git.uibcdf.org/MolI/pharmacophoremt/issues/185) — Add explicit ArgDigest controls to saved screening-run summary and comparison. *(resolved, measured)*
 - [`screening_export_argument_controls.md`](screening_export_argument_controls.md) — [#211](https://github.com/uibcdf/pharmacophoremt/issues/211) — Add explicit public digestion controls to cached screening table and CSV export. *(resolved, measured)*
 - [`screening_run_argument_controls.md`](screening_run_argument_controls.md) — [#213](https://github.com/uibcdf/pharmacophoremt/issues/213) — Validate the screening facade run control while preserving native admission timing. *(resolved, measured)*
 - [`screening_score_argument_controls.md`](screening_score_argument_controls.md) — [#222](https://github.com/uibcdf/pharmacophoremt/issues/222) — Expose explicit score digestion control while preserving native evidence and criterion rules. *(resolved, measured)*

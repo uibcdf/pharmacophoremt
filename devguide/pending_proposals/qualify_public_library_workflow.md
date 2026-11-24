@@ -18,6 +18,14 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Saved screening-run argument controls — 2026-11-23
+
+[Forgejo #185](https://git.uibcdf.org/MolI/pharmacophoremt/issues/185) adds
+the explicit expert control to saved summary and comparison. Default and
+bypass calls retain the existing scientific checks and detached schemas. The
+[verification report](../archive/saved_run_argument_controls.md) verifies full
+output parity on the retained original and linked pairs.
+
 ## Comparing original and linked screening runs — 2026-11-23
 
 [Forgejo #184](https://git.uibcdf.org/MolI/pharmacophoremt/issues/184) verifies

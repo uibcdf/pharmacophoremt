@@ -4,6 +4,21 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Saved screening-run argument controls — 2026-11-23
+
+`summarize_screening_run` and `compare_screening_runs` now expose keyword-only
+`skip_digestion=False`. The existing view, cohort, mapping, label, criterion and
+metric checks apply in both modes. The comparison keeps each arm summary on
+ordinary admission. All 314 selected source checks passed. The retained original
+and linked runs give identical full results across modes. See
+[Forgejo #185](https://git.uibcdf.org/MolI/pharmacophoremt/issues/185) and the
+[verification report](archive/saved_run_argument_controls.md).
+
+The next public validation boundary is the detached batch summary and
+comparison (`summarize_screening_results`, `compare_screening_results`). Review
+their explicit controls under the broader historical #6 audit while retaining
+the original failure, unavailability and paired-score accounting.
+
 ## Comparing original and linked screening runs — 2026-11-23
 
 The [saved comparison recipe](../docs/content/cookbook/saved_run_comparison.md#compare-an-archived-run-with-its-linked-run)
@@ -13,11 +28,6 @@ either linked run, one item has a score in both arms. AUC and BEDROC deltas
 remain undefined. The saved bytes are unchanged. See
 [Forgejo #184](https://git.uibcdf.org/MolI/pharmacophoremt/issues/184) and the
 [verification report](archive/prepared_linked_run_comparison.md).
-
-Under [Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38),
-review the explicit ArgDigest controls for `compare_screening_runs` and its
-public summary operation. Use the retained comparison and its strict mapping,
-label and criterion checks as the reference.
 
 ## Linked screening runs after a software change — 2026-11-23
 

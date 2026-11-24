@@ -1,5 +1,6 @@
 """Paired saved runs retain full arms and compare the same scored originals."""
 
+import inspect
 import json
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
@@ -7,14 +8,20 @@ from copy import deepcopy
 from types import SimpleNamespace
 
 import ackredit as ack
+import numpy as np
 import pytest
 import test_public_run_results as run_fixtures
+from argdigest import describe_contract
 
 import pharmacophoremt as phmt
+from pharmacophoremt._private.arg_digestion.argument import _contracts
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
+from pharmacophoremt.validation import screening_runs
 from pharmacophoremt_results import ScreeningRunError, ScreeningRunView
 from tests.test_saved_results import hit, negative
 from tests.test_saved_run_analysis import saved as saved
+
+SAVED_OPERATIONS = ("summarize_screening_run", "compare_screening_runs")
 
 
 @pytest.fixture
@@ -97,7 +104,10 @@ def test_existing_batch_comparison_does_not_accept_saved_run_descriptors(paired)
             phmt.validation.compare_screening_results(paired.cohort, left, right)
 
 
-def test_partial_arms_have_independent_exact_common_subset_oracles(paired, monkeypatch):
+@pytest.mark.parametrize("skip", [False, True])
+def test_partial_arms_have_independent_exact_common_subset_oracles(
+    paired, monkeypatch, skip
+):
     import molsysmt as msm
 
     def forbidden(*args, **kwargs):
@@ -108,7 +118,7 @@ def test_partial_arms_have_independent_exact_common_subset_oracles(paired, monke
     before = paired.left.directory_bytes(), paired.right.directory_bytes()
     with ExitStack() as stack:
         left, right = open_pair(stack, paired)
-        result = compare(paired.cohort, left, right)
+        result = compare(paired.cohort, left, right, skip_digestion=skip)
         assert (
             left["run_view"].configuration
             == result["arms"]["baseline"]["run_configuration"]
@@ -233,6 +243,7 @@ def test_only_common_scored_originals_define_degenerate_statistics(paired, mode)
     json.dumps(result, allow_nan=False)
 
 
+@pytest.mark.parametrize("skip", [False, True])
 @pytest.mark.parametrize("arm", ["baseline", "comparison"])
 @pytest.mark.parametrize(
     "defect",
@@ -243,12 +254,13 @@ def test_only_common_scored_originals_define_degenerate_statistics(paired, mode)
         "missing_criterion",
         "batch_evaluations",
         "unknown_key",
+        "skip_inside_arm",
         "wrong_view",
         "incomplete_mapping",
     ],
 )
 def test_strict_descriptors_and_existing_summary_admission_are_preserved(
-    paired, arm, defect
+    paired, arm, defect, skip
 ):
     with ExitStack() as stack:
         left, right = open_pair(stack, paired)
@@ -266,13 +278,15 @@ def test_strict_descriptors_and_existing_summary_admission_are_preserved(
             selected["evaluations"] = []
         elif defect == "unknown_key":
             selected["choose_top"] = 1
+        elif defect == "skip_inside_arm":
+            selected["skip_digestion"] = True
         elif defect == "wrong_view":
             selected["run_view"] = object()
         else:
             selected["input_mapping"] = selected["input_mapping"][:-1]
         arms[arm] = selected
         with pytest.raises(ArgumentError):
-            compare(paired.cohort, **arms)
+            compare(paired.cohort, **arms, skip_digestion=skip)
 
 
 @pytest.mark.parametrize("arm", ["baseline", "comparison"])
@@ -294,7 +308,10 @@ def test_existing_wrong_thread_connection_error_is_preserved(paired):
                 result.result()
 
 
-def test_different_explicit_criteria_are_refused_even_without_confirmed_work(paired):
+@pytest.mark.parametrize("skip", [False, True])
+def test_different_explicit_criteria_are_refused_even_without_confirmed_work(
+    paired, skip
+):
     paired.right.path = paired.right.root / "empty-criterion.sqlite3"
     paired.right.context = {"execution": {"score_method": "checked_pose_coverage"}}
     with paired.right.create():
@@ -303,7 +320,7 @@ def test_different_explicit_criteria_are_refused_even_without_confirmed_work(pai
         left, right = open_pair(stack, paired)
         right["score_method"] = "checked_pose_coverage"
         with pytest.raises(ArgumentError, match="same score criterion"):
-            compare(paired.cohort, left, right)
+            compare(paired.cohort, left, right, skip_digestion=skip)
 
 
 @pytest.mark.parametrize("mode", ["empty", "all_pending"])
@@ -418,3 +435,90 @@ def test_unknown_keyword_is_refused_before_invalid_arguments_are_used():
         getattr(phmt.validation, "compare_screening_runs")(
             None, None, None, choose_top=1
         )
+
+
+@pytest.mark.parametrize("name", SAVED_OPERATIONS)
+def test_saved_run_operation_exposes_definition_owned_control(name):
+    operation = getattr(phmt.validation, name)
+    assert operation is getattr(screening_runs, name)
+    control = inspect.signature(operation).parameters["skip_digestion"]
+    assert control.kind is inspect.Parameter.KEYWORD_ONLY and control.default is False
+    plan = operation.digestion_plan
+    assert plan.contract_owner == "definition"
+    assert plan.contract_caller == f"{screening_runs.__name__}.{name}"
+    assert (
+        describe_contract(plan.contracts.resolve(plan.contract_caller), plan.domains)[
+            "admits"
+        ]
+        == "signature"
+    )
+
+
+def call_saved_operation(name, cohort, left, right, **controls):
+    if name == "summarize_screening_run":
+        return phmt.validation.summarize_screening_run(
+            cohort=cohort, **left, **controls
+        )
+    return compare(cohort, left, right, **controls)
+
+
+@pytest.mark.parametrize("name", SAVED_OPERATIONS)
+@pytest.mark.parametrize("flag", [None, 0, 1, "true", np.array(True)])
+def test_saved_run_operation_refuses_nonboolean_control(paired, name, flag):
+    with ExitStack() as stack:
+        left, right = open_pair(stack, paired)
+        with pytest.raises(ArgumentError, match="skip_digestion"):
+            call_saved_operation(name, paired.cohort, left, right, skip_digestion=flag)
+
+
+@pytest.mark.parametrize("name", SAVED_OPERATIONS)
+@pytest.mark.parametrize("flag", [False, True, np.bool_(False), np.bool_(True)])
+def test_saved_run_operation_uses_only_literal_true_for_bypass(
+    paired, monkeypatch, name, flag
+):
+    seen = []
+    original = _contracts._boolean
+
+    def record(value, argument):
+        if argument == "skip_digestion":
+            seen.append(value)
+        return original(value, argument)
+
+    with ExitStack() as stack:
+        left, right = open_pair(stack, paired)
+        expected = call_saved_operation(name, paired.cohort, left, right)
+        monkeypatch.setattr(_contracts, "_boolean", record)
+        actual = call_saved_operation(
+            name, paired.cohort, left, right, skip_digestion=flag
+        )
+    assert actual == expected
+    assert any(value is flag for value in seen) is (flag is not True)
+
+
+@pytest.mark.parametrize("name", SAVED_OPERATIONS)
+@pytest.mark.parametrize("skip", [False, True])
+def test_saved_run_operation_rejects_unknown_control(paired, name, skip):
+    with ExitStack() as stack:
+        left, right = open_pair(stack, paired)
+        with pytest.raises(TypeError):
+            call_saved_operation(
+                name, paired.cohort, left, right, skip_digestion=skip, choose_top=1
+            )
+
+
+def test_comparison_bypass_keeps_each_public_summary_on_its_default_path(
+    paired, monkeypatch
+):
+    calls = []
+    summarize = screening_runs.summarize_screening_run
+
+    def observe(**kwargs):
+        calls.append((kwargs["run_view"], kwargs.get("skip_digestion", False)))
+        return summarize(**kwargs)
+
+    monkeypatch.setattr(screening_runs, "summarize_screening_run", observe)
+    with ExitStack() as stack:
+        left, right = open_pair(stack, paired)
+        result = compare(paired.cohort, left, right, skip_digestion=True)
+        assert result["common_subset"]["input_indices"] == [30, 5]
+        assert calls == [(left["run_view"], False), (right["run_view"], False)]

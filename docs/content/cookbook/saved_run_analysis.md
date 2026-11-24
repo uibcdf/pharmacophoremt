@@ -16,6 +16,11 @@ infers activity labels. Additional original samples that never entered the run
 require explicit upstream `unscored` causes, as in the
 [batch-result recipe](retrospective_validation.md).
 
+For expert inputs already in canonical form, `summarize_screening_run` exposes
+the keyword-only option `skip_digestion=False`. Setting it to `True` skips
+ordinary argument digestion. Saved-view, cohort, mapping, label, score and
+metric-setting checks still apply.
+
 This self-contained example creates **synthetic saved-format records** with known
 ranking answers. Its labels are analytical fixtures, with no experimental activity
 or molecular calculation. For a real study, open your original saved run and use

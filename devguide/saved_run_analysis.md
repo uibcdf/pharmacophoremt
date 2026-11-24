@@ -16,7 +16,7 @@ collection/preparation remains MolSysMT-owned.
 
 `pharmacophoremt.validation.summarize_screening_run(run_view, cohort, *,
 input_mapping, score_method, unscored=(), source_metadata=None,
-ef_fractions=(0.01,0.05,0.1), bedroc_alpha=20.0)` analyzes one verified public
+ef_fractions=(0.01,0.05,0.1), bedroc_alpha=20.0, skip_digestion=False)` analyzes one verified public
 read-only view. The caller owns its lifetime. Cohort records retain unique
 nonnegative integer `input_index` and integer binary `label`. Each mapping has
 exactly `work_key`/`input_index`; it covers every declared run work exactly once,
@@ -48,6 +48,11 @@ credits only newly executed summary/score/metric operations; original source
 attribution is copied without recredit. Main-package eager unit/provider imports
 retain their existing application contract; independent manifest reading does
 not enter that scientific boundary.
+
+The [explicit argument control](archive/saved_run_argument_controls.md) skips
+ordinary digestion for canonical expert inputs with literal `True`. The view,
+cohort, mapping, labels, criterion, saved score equality and metric settings
+still pass their native checks.
 
 ## Prospective acceptance
 

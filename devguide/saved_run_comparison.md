@@ -40,6 +40,11 @@ stored producer contexts remain visible in the arm summaries. The
 compares a partial original with each complete linked run and verifies the
 one-item scored intersection and undefined AUC/BEDROC deltas.
 
+The [explicit argument control](archive/saved_run_argument_controls.md) adds
+keyword-only `skip_digestion=False`. A literal `True` skips the outer digestion
+and preserves descriptor, metric-setting and paired criterion checks. Both arm
+summaries still use ordinary public admission.
+
 ## Source receiving, 2026-11-08
 
 The [source receipt](evidence/saved_run_comparison_source_20261108_summary.json)

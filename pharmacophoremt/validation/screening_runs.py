@@ -38,6 +38,7 @@ def summarize_screening_run(
     source_metadata=None,
     ef_fractions=(0.01, 0.05, 0.1),
     bedroc_alpha=20.0,
+    skip_digestion=False,
 ):
     """Analyze every declared saved work against an explicitly labelled cohort.
 
@@ -64,6 +65,9 @@ def summarize_screening_run(
     or aggregate conformers/states. Undefined statistics remain None. Original
     attribution is retained separately from credit for newly executed analysis.
     These descriptive metrics do not establish predictive or biological validity.
+
+    ``skip_digestion=True`` bypasses ordinary argument digestion for canonical
+    expert inputs. Saved view, cohort, mapping, score and metric checks still apply.
     """
     digest_run_view(run_view)
     originals = _cohort(cohort)
@@ -156,7 +160,13 @@ def summarize_screening_run(
 @arg_digest(config=CONFIG)
 @attributed()
 def compare_screening_runs(
-    cohort, baseline, comparison, *, ef_fractions=(0.01, 0.05, 0.1), bedroc_alpha=20.0
+    cohort,
+    baseline,
+    comparison,
+    *,
+    ef_fractions=(0.01, 0.05, 0.1),
+    bedroc_alpha=20.0,
+    skip_digestion=False,
 ):
     """Compare two verified saved runs on the same scored original samples.
 
@@ -176,6 +186,9 @@ def compare_screening_runs(
     ef_fractions, bedroc_alpha
         Identical existing metric settings for both complete arms and the
         common scored subset. No new metric definition or imputation is used.
+    skip_digestion : bool, default=False
+        Bypass ordinary digestion of canonical expert inputs to the comparison.
+        Each public arm summary still validates independently.
 
     Returns
     -------

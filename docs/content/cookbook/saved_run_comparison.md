@@ -18,6 +18,11 @@ calculation and uses no experimental activity labels. With existing runs, open
 their original files and supply independently admitted cohort labels and mappings;
 analysis leaves both views open and the saved evidence unchanged.
 
+Expert callers with canonical inputs can set the keyword-only
+`skip_digestion=True` on `compare_screening_runs`. Both arm summaries still
+validate independently. The default `False` uses ordinary digestion for the
+comparison itself.
+
 ```python
 import json
 from pathlib import Path

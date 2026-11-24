@@ -2,6 +2,10 @@
 
 ## Unreleased — toward 0.7.0
 
+- Add keyword-only `skip_digestion=False` to saved screening-run summary and
+  comparison. Scientific checks remain active, and each comparison arm uses
+  the ordinary summary validation.
+
 - Identify whether the query, execution context, or manifest prevents reopening
   a prepared screening run. `ScreeningRunError.extra['binding']` exposes the
   same distinction to both guided and expert callers.
