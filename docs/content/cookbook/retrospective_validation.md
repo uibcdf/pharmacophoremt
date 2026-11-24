@@ -5,6 +5,12 @@ inputs and report coverage metrics, accepted hits and failed calculations.
 Choose `PoseEvaluator` for existing placements, `RigidPoseSearch` for one prepared
 frame, or `ConformerScreening` for each molecule's requested prepared frames.
 
+Callers with canonical inputs can pass literal `True` to the constructor's
+keyword-only `skip_digestion` option. It defaults to `False`. Both modes enforce
+the legacy threshold, native evaluator and score criterion. Calls to
+`validator.run()` use their own argument digestion and forward options to the
+selected evaluator.
+
 ## Executable example
 
 The reference propane matches; its displaced copy is a valid negative for a

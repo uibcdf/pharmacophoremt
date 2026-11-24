@@ -2,6 +2,9 @@
 
 ## Unreleased — toward 0.7.0
 
+- Add keyword-only `skip_digestion=False` to `RetrospectiveValidator`
+  construction. Evaluator and scoring checks apply in both modes.
+
 - Add keyword-only `skip_digestion=False` to saved screening-run summary and
   comparison. Scientific checks remain active, and each comparison arm uses
   the ordinary summary validation.

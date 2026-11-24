@@ -8,6 +8,13 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Retrospective validator constructor argument control — 2026-11-24
+
+The [constructor](archive/retrospective_validator_argument_control.md) explicitly
+admits `skip_digestion=False` through the existing definition-owned contract.
+The constructor keeps the native evaluator and scoring checks. The run-time
+control and evaluator option forwarding retain their own calling convention.
+
 ## Detached screening-result argument controls — 2026-11-23
 
 The [detached batch operations](archive/batch_result_argument_controls.md) use

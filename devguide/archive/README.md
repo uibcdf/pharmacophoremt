@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (181)
+### Resolved (182)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -165,6 +165,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`repeated_hydrogen_history_is_not_chemical_mutation.md`](repeated_hydrogen_history_is_not_chemical_mutation.md) — [#39](https://github.com/uibcdf/pharmacophoremt/issues/39) — Separate repeat-H chemical invariance from appended operation history. *(resolved, measured)*
 - [`retire_orphaned_molecular_utilities.md`](retire_orphaned_molecular_utilities.md) — [#46](https://github.com/uibcdf/pharmacophoremt/issues/46) — Retire unused molecular utilities and the name-grouped archival SDF reader. *(resolved, measured)*
 - [`retrospective_metric_key_collision.md`](retrospective_metric_key_collision.md) — [#100](https://github.com/uibcdf/pharmacophoremt/issues/100) — Retrospective EF settings must not overwrite colliding reported metric keys. *(resolved, measured)*
+- [`retrospective_validator_argument_control.md`](retrospective_validator_argument_control.md) — [Forgejo #187](https://git.uibcdf.org/MolI/pharmacophoremt/issues/187) — Add the explicit ArgDigest control to RetrospectiveValidator construction. *(resolved, measured)*
 - [`reuse_saved_progress.md`](reuse_saved_progress.md) — [#145](https://github.com/uibcdf/pharmacophoremt/issues/145) — Reuse verified criterion-independent counts within one immutable saved view. *(resolved, reproduced)*
 - [`rigid_argument_controls.md`](rigid_argument_controls.md) — [#215](https://github.com/uibcdf/pharmacophoremt/issues/215) — Expose independent public digestion controls on rigid pharmacophore search. *(resolved, measured)*
 - [`rigid_model_argument_controls.md`](rigid_model_argument_controls.md) — [Forgejo #37](https://git.uibcdf.org/MolI/pharmacophoremt/issues/37) — Add explicit ArgDigest controls to rigid ligand consensus construction. *(resolved, measured)*

@@ -8,13 +8,18 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Retrospective validator constructor argument control — 2026-11-24
+
+The [retrospective validator](archive/retrospective_validator_argument_control.md)
+now exposes the constructor control and retains independent admission in
+`run()` and the selected evaluator. Next review the `LeaveOneOutValidator`
+entry points under the broader historical #6 audit.
+
 ## Detached screening-result argument controls — 2026-11-23
 
 The [detached batch summary and comparison](archive/batch_result_argument_controls.md)
 expose explicit argument controls with the original scoring, accounting and
-paired-subset rules. The next validation entry point under the broader
-historical #6 audit is the `RetrospectiveValidator` constructor, which selects
-the native evaluator and score criterion.
+paired-subset rules.
 
 ## Prepared screening restart diagnostics — 2026-11-23
 

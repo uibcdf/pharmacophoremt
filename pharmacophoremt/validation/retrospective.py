@@ -34,12 +34,22 @@ class RetrospectiveValidator:
         Placed evaluation defaults to checked coverage; a seed-only tool selects
         its declared binary criterion. Legacy rigid/conformer partial coverage
         requires explicit checked_pose_coverage consent and is not frame invariant.
+    skip_digestion : bool, default=False
+        Literal ``True`` skips the constructor's ArgDigest pass for canonical
+        arguments. The threshold, evaluator and scoring checks still apply.
+        Each call to ``run()`` has its own argument control.
     """
 
     @signal(tags=["validation", "retrospective", "init"])
     @arg_digest(config=CONFIG)
     def __init__(
-        self, pharmacophore, min_match_ratio=1.0, *, evaluator=None, score_method=None
+        self,
+        pharmacophore,
+        min_match_ratio=1.0,
+        *,
+        evaluator=None,
+        score_method=None,
+        skip_digestion=False,
     ):
         try:
             self.min_match_ratio = float(min_match_ratio)

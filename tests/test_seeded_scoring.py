@@ -135,11 +135,16 @@ def test_zero_weight_essential_hit_still_scores_above_completed_negatives():
     assert result["ranking_score"] == 1
 
 
-def test_retrospective_uses_binary_scores_preserves_indices_failures_and_ties():
+@pytest.mark.parametrize("skip_init", [False, True])
+def test_retrospective_uses_binary_scores_preserves_indices_failures_and_ties(
+    skip_init,
+):
     source, query = ionic_case()
     negative = system("CCC", [[0, 0, 0], [0.15, 0, 0], [0.30, 0, 0]])
     search = RigidPoseSearch(query, search_method="seeded_hit")
-    report = RetrospectiveValidator(query, evaluator=search).run(
+    report = RetrospectiveValidator(
+        query, evaluator=search, skip_digestion=skip_init
+    ).run(
         [source, moved(source)],
         [negative, moved(negative), "invalid system"],
         on_error="record",
@@ -153,13 +158,17 @@ def test_retrospective_uses_binary_scores_preserves_indices_failures_and_ties():
     assert report["evaluations"][2]["fit_value"] is None
 
 
-def test_legacy_ranking_requires_explicit_checked_pose_criterion():
+@pytest.mark.parametrize("skip_init", [False, True])
+def test_legacy_ranking_requires_explicit_checked_pose_criterion(skip_init):
     source, query = ionic_case()
     for evaluator in (RigidPoseSearch(query), ConformerScreening(query)):
         with pytest.raises(ArgumentError, match="requires"):
-            RetrospectiveValidator(query, evaluator=evaluator)
+            RetrospectiveValidator(query, evaluator=evaluator, skip_digestion=skip_init)
         result = RetrospectiveValidator(
-            query, evaluator=evaluator, score_method="checked_pose_coverage"
+            query,
+            evaluator=evaluator,
+            score_method="checked_pose_coverage",
+            skip_digestion=skip_init,
         ).run([source], [source])
         assert result["AUC"] == 0.5
         assert result["score_method"] == "checked_pose_coverage@1"
@@ -167,13 +176,17 @@ def test_legacy_ranking_requires_explicit_checked_pose_criterion():
         VirtualScreening(query, screening_method="rigid")
     with pytest.raises(ArgumentError):
         RetrospectiveValidator(
-            query, evaluator=RigidPoseSearch(query), score_method="seeded_hit"
+            query,
+            evaluator=RigidPoseSearch(query),
+            score_method="seeded_hit",
+            skip_digestion=skip_init,
         )
     with pytest.raises(ArgumentError):
         RetrospectiveValidator(
             query,
             evaluator=RigidPoseSearch(query, search_method="seeded_hit"),
             score_method="checked_pose_coverage",
+            skip_digestion=skip_init,
         )
 
 

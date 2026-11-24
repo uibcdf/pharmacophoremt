@@ -14,14 +14,21 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Retrospective validator constructor argument control — 2026-11-24
+
+[Forgejo #187](https://git.uibcdf.org/MolI/pharmacophoremt/issues/187) completes
+the explicit constructor control for `RetrospectiveValidator`. Evaluator and
+score selection retain the same checks, and `run()` retains independent
+argument admission. The [verification report](../archive/retrospective_validator_argument_control.md)
+records the scope. Next review `LeaveOneOutValidator` under this partial audit.
+
 ## Detached screening-result argument controls — 2026-11-23
 
 [Forgejo #186](https://git.uibcdf.org/MolI/pharmacophoremt/issues/186) completes
 explicit `skip_digestion=False` for `summarize_screening_results` and
 `compare_screening_results`. Their scientific admission and independent arm
 summaries are preserved. The [source and retained replay report](../archive/batch_result_argument_controls.md)
-records both modes. Next review `RetrospectiveValidator.__init__` under this
-partial audit.
+records both modes.
 
 ## Saved screening-run argument controls — 2026-11-23
 

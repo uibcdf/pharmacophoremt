@@ -1,11 +1,13 @@
 """Retrospective settings admission and analytical cohort-accounting controls."""
 
+import inspect
 from copy import deepcopy
 
 import numpy as np
 import pytest
 from argdigest import UnknownArgumentError, describe_contract
 
+from pharmacophoremt._private.arg_digestion.argument import _contracts
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 from pharmacophoremt.screening import ConformerScreening, PoseEvaluator, RigidPoseSearch
 from pharmacophoremt.validation import (
@@ -81,6 +83,68 @@ def test_inherited_retrospective_contract_is_explicit(method, admission):
     assert description["admitted_domains"] == []
 
 
+def test_retrospective_constructor_exposes_keyword_only_control(monkeypatch):
+    control = inspect.signature(RetrospectiveValidator).parameters["skip_digestion"]
+    assert control.kind is inspect.Parameter.KEYWORD_ONLY and control.default is False
+    model = query()
+    evaluator = PoseEvaluator(model)
+    seen = []
+    ordinary = RetrospectiveValidator(model, 1.0, evaluator=evaluator)
+    digest_boolean = _contracts._boolean
+
+    def record(value, argument):
+        if argument == "skip_digestion":
+            seen.append(value)
+        return digest_boolean(value, argument)
+
+    monkeypatch.setattr(_contracts, "_boolean", record)
+    for flag in (False, True, np.bool_(False), np.bool_(True)):
+        seen.clear()
+        validator = RetrospectiveValidator(
+            model, 1.0, evaluator=evaluator, skip_digestion=flag
+        )
+        assert validator.pharmacophore is ordinary.pharmacophore is model
+        assert validator.evaluator is ordinary.evaluator is evaluator
+        assert (
+            validator.score_method == ordinary.score_method == "checked_pose_coverage"
+        )
+        assert any(value is flag for value in seen) is (flag is not True)
+        with pytest.raises(TypeError, match="evaluation_options"):
+            RetrospectiveValidator(
+                model, evaluator=evaluator, skip_digestion=flag, evaluation_options={}
+            )
+
+    for flag in (None, 1, "true"):
+        with pytest.raises(ArgumentError, match="skip_digestion"):
+            RetrospectiveValidator(model, evaluator=evaluator, skip_digestion=flag)
+
+
+@pytest.mark.parametrize("skip", [False, True])
+def test_retrospective_constructor_rejects_invalid_native_selection(skip):
+    model = query()
+    evaluator = PoseEvaluator(model)
+    for invalid_ratio in (True, np.bool_(True), float("nan"), 0.75):
+        with pytest.raises(ArgumentError, match="min_match_ratio"):
+            RetrospectiveValidator(
+                model, invalid_ratio, evaluator=evaluator, skip_digestion=skip
+            )
+
+    for invalid_evaluator in (None, object()):
+        with pytest.raises(ArgumentError, match="evaluator"):
+            RetrospectiveValidator(
+                model, evaluator=invalid_evaluator, skip_digestion=skip
+            )
+
+    for invalid_criterion in ("unsupported", "seeded_hit"):
+        with pytest.raises(ArgumentError, match="score_method"):
+            RetrospectiveValidator(
+                model,
+                evaluator=evaluator,
+                score_method=invalid_criterion,
+                skip_digestion=skip,
+            )
+
+
 @pytest.mark.parametrize(
     "endpoint", [summarize_screening_results, compare_screening_results]
 )
@@ -139,12 +203,16 @@ def test_distinct_metric_keys_keep_exact_fraction_values_and_input_identity(
 
 
 @pytest.mark.parametrize("cls", [PoseEvaluator, RigidPoseSearch, ConformerScreening])
+@pytest.mark.parametrize("skip_init", [False, True])
 def test_retrospective_forwards_to_selected_native_batch_and_preserves_failures(
-    cls, monkeypatch
+    cls, skip_init, monkeypatch
 ):
     evaluator = cls(query())
     tool = RetrospectiveValidator(
-        query(), evaluator=evaluator, score_method="checked_pose_coverage"
+        query(),
+        evaluator=evaluator,
+        score_method="checked_pose_coverage",
+        skip_digestion=skip_init,
     )
     inputs = [object(), object(), object()]
     records = [

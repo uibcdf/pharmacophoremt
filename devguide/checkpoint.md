@@ -4,6 +4,21 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Retrospective validator constructor argument control — 2026-11-24
+
+`RetrospectiveValidator` now declares keyword-only `skip_digestion=False` on its
+existing closed constructor contract. Both modes retain the explicit native
+evaluator, inert historical threshold and score-criterion checks. The
+constructor control is independent of `run()` and native evaluator admission.
+The 245 selected source cases passed. See
+[Forgejo #187](https://git.uibcdf.org/MolI/pharmacophoremt/issues/187) and the
+[verification report](archive/retrospective_validator_argument_control.md).
+
+Next review the public `LeaveOneOutValidator` constructor and `run()` under the
+[partial ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md).
+Preserve the existing positional calls, evaluator factory and the option
+domains owned by the chosen modeler and evaluator.
+
 ## Detached screening-result argument controls — 2026-11-23
 
 `summarize_screening_results` and `compare_screening_results` now expose
@@ -13,12 +28,6 @@ admission. The 349 selected source cases passed, and the retained ESR1 replay
 gave identical complete summaries and paired results across modes. See
 [Forgejo #186](https://git.uibcdf.org/MolI/pharmacophoremt/issues/186) and the
 [verification report](archive/batch_result_argument_controls.md).
-
-Next review the existing ArgDigest contract of `RetrospectiveValidator.__init__`.
-Preserve explicit native evaluator selection and scoring, and keep the existing
-`run` calling convention and evaluator admission independent. The wider
-[ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md)
-remains partial.
 
 ## Saved screening-run argument controls — 2026-11-23
 
