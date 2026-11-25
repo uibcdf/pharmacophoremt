@@ -78,6 +78,12 @@ _METHODS = {
         "prepared_progress",
         "inspect_prepared",
     ),
+    "Validation": (
+        "capture_ligands",
+        "retrospective",
+        "leave_one_out",
+        "last_panel_report",
+    ),
 }
 CONTRACTS = [
     FunctionContract(caller=f"{__name__}.{cls}.{name}", admits="signature")
@@ -202,11 +208,13 @@ class PharmacophoreWorkspace:
         self._saved_runs = {}
         self._prepared_runs = {}
         self._last_studio_fit = None
+        self._last_panel_validation = None
         self._panels = set()
         self.scene = Scene(self)
         self.models = Models(self)
         self.modeler = Modeler(self)
         self.screening = Screening(self)
+        self.validation = Validation(self)
 
     def _view(self):
         view = self._view_ref()
@@ -828,6 +836,103 @@ class Modeler:
         from pharmacophoremt import model
 
         return model(molecular_system, method=method, **options)
+
+
+class Validation:
+    """Use prepared ligands and native validation from a view-scoped workspace."""
+
+    def __init__(self, workspace):
+        self._workspace = workspace
+
+    @arg_digest(config=_CONFIG)
+    def capture_ligands(
+        self, selections, *, structure_index=None, skip_digestion=False
+    ):
+        """Extract ordered, distinct prepared ligands at one visible source frame.
+
+        Select complete ligands under the reference chemical state. Each copy
+        has one local frame, at index zero. MolSysMT owns extraction and retains
+        the source chemical-state records. Coordinates keep their input frame.
+        """
+
+        def capture(source, groups, frame, state):
+            return [
+                msm.extract(
+                    source,
+                    selection=atoms,
+                    structure_indices=[frame],
+                    to_form="molsysmt.MolSys",
+                )
+                for atoms in _ligand_selections(source, groups, frame, state)
+            ]
+
+        return self._workspace._read(
+            capture, None, selections, structure_index, "reference"
+        )
+
+    @arg_digest(config=_CONFIG)
+    def retrospective(
+        self,
+        pharmacophore,
+        actives,
+        decoys,
+        *,
+        evaluator_factory,
+        score_method=None,
+        ef_fractions=(0.01, 0.05, 0.1),
+        bedroc_alpha=20.0,
+        on_error="raise",
+        skip_digestion=False,
+        **evaluation_options,
+    ):
+        """Run native retrospective validation for a model or selected revision.
+
+        ``evaluator_factory`` receives that query. Native scoring and cohort
+        arguments retain their ordinary validation. Returns the full native report.
+        """
+        work = self._workspace
+        work._view()
+        query = work._model(pharmacophore)
+        tool = validation.RetrospectiveValidator(
+            query,
+            evaluator=evaluator_factory(query),
+            score_method=score_method,
+        )
+        return tool.run(
+            actives,
+            decoys,
+            ef_fractions=ef_fractions,
+            bedroc_alpha=bedroc_alpha,
+            on_error=on_error,
+            **evaluation_options,
+        )
+
+    @arg_digest(config=_CONFIG)
+    def leave_one_out(
+        self,
+        molecules,
+        *,
+        modeler_class,
+        evaluator_factory,
+        modeler_kwargs=None,
+        skip_digestion=False,
+        **evaluation_options,
+    ):
+        """Delegate model construction and held-out evaluation to native LOO."""
+        self._workspace._view()
+        tool = validation.LeaveOneOutValidator(
+            modeler_class,
+            modeler_kwargs,
+            evaluator_factory=evaluator_factory,
+        )
+        return tool.run(molecules, **evaluation_options)
+
+    @arg_digest(config=_CONFIG)
+    def last_panel_report(self, *, skip_digestion=False):
+        """Return the latest successful panel recipe and detached native report."""
+        work = self._workspace
+        work._view()
+        return deepcopy(work._last_panel_validation)
 
 
 class Screening:

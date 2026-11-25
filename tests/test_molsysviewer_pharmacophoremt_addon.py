@@ -706,6 +706,94 @@ def test_addon_compares_attached_runs_through_the_native_api(paired):
     assert tuple(run.path.read_bytes() for run in arms) == original
 
 
+def test_addon_validation_runs_native_retrospective_and_leave_one_out():
+    import molsysmt as msm
+
+    from pharmacophoremt.screening import PoseEvaluator
+    from pharmacophoremt.validation import RetrospectiveValidator
+    from phmt_test_support.absence_inputs import system
+
+    placed = np.array([[0, 0, 0], [0.15, 0, 0], [0.30, 0, 0]])
+    source = system(
+        "CCC.CCC.CCC.CCC", np.concatenate([placed] * 3 + [placed + [2, 0, 0]])
+    )
+    selections = [
+        f"atom_index >= {index} and atom_index < {index + 3}" for index in (0, 3, 6, 9)
+    ]
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with msm.view(source, viewer="MolSysViewer") as view:
+        ph = view.addons.pharmacophoremt
+        query = ph.modeler.from_ligand(
+            source,
+            selection=selections[0],
+            features=["hydrophobicity"],
+            radius="0.08 nm",
+        )
+        query_id = ph.models.add(query)
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        sent = []
+        widget.send = sent.append
+        widget.on_mount(view)
+        values = dict(
+            kind="retrospective",
+            model_id=query_id,
+            actives=selections[:3],
+            decoys=selections[3:],
+            validation_request=1,
+        )
+        widget.handle_action(view, "review_validation", values)
+        assert "3 active · 1 decoy" in sent[-1]["validation_plan"]
+        token = sent[-1]["validation_review"]
+        widget.handle_action(
+            view, "run_validation", dict(values, validation_review=token, model_id=None)
+        )
+        assert "currently selected query" in sent[-1]["validation_plan"]
+        widget.handle_action(view, "review_validation", values)
+        widget.handle_action(
+            view,
+            "run_validation",
+            dict(values, validation_review=sent[-1]["validation_review"]),
+        )
+        assert "4 of 4 evaluated · 0 failed" in sent[-1]["validation_report"]
+        assert "Decoy 1 · not_matched · score 0" in sent[-1]["validation_report"]
+
+        actual = ph.validation.last_panel_report()
+        prepared = ph.validation.capture_ligands(
+            actual["ligand_atom_indices"], structure_index=0
+        )
+        direct = RetrospectiveValidator(query, evaluator=PoseEvaluator(query)).run(
+            prepared[:3], prepared[3:]
+        )
+        np.testing.assert_array_equal(actual["report"]["scores"], direct["scores"])
+        assert actual["report"]["AUC"] == direct["AUC"] == 1.0
+
+        loo = dict(
+            values,
+            kind="loo",
+            decoys=[],
+            aligned_frame=True,
+            min_sites=1,
+            validation_request=2,
+        )
+        widget.handle_action(view, "review_validation", loo)
+        widget.handle_action(
+            view,
+            "run_validation",
+            dict(loo, validation_review=sent[-1]["validation_review"]),
+        )
+        assert "3 of 3 retrieved · recall 1" in sent[-1]["validation_report"]
+        record = ph.validation.last_panel_report()
+        assert [row["held_out_idx"] for row in record["report"]["rounds"]] == [0, 1, 2]
+        record["report"]["rounds"][0]["pharmacophore"].name = "changed copy"
+        assert (
+            ph.validation.last_panel_report()["report"]["rounds"][0][
+                "pharmacophore"
+            ].name
+            != "changed copy"
+        )
+        widget.on_unmount(view)
+
+
 def test_complex_model_from_stored_native_observations():
     import molsysmt as msm
 

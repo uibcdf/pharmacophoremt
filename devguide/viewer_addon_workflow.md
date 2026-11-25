@@ -1,5 +1,44 @@
 # MolSysViewer addon workflow
 
+## Prepared cohort validation and frame plots — 2026-11-24
+
+The PharmacophoreMT panel reviews complete, distinct ligand selections from
+the displayed system. MolSysMT extracts one frame of each ligand without
+preparing or aligning molecules. The view-scoped Python adapter calls the
+public `RetrospectiveValidator` and `LeaveOneOutValidator` and returns the
+native reports. The panel uses placed evaluation and records failures in the
+retrospective route. Its leave-one-out route uses aligned clique consensus
+and the native first-hypothesis convention. The latest successful report
+and resolved inputs stay available through `validation.last_panel_report()`.
+Retrospective cohorts admit up to eight ligands and leave-one-out three to
+five. The panel uses the reference chemical state and limits the source to
+256 atoms and 64 frames and each selection to 64 atoms. The Python API accepts
+independent prepared molecules and explicit native tools for broader workflows.
+[User workflow](../docs/content/cookbook/viewer_addon.md#validate-a-prepared-cohort)
+
+The selected source suite passed 230 cases. The adapter control matched the
+native retrospective scores and AUC, recovered a valid zero-score decoy,
+refused a mismatched reviewed model and verified all three held-out rounds.
+The suite ran in `MolI_dev@3.14` with one allowed CPU, one numerical thread
+and a 3 GiB address-space cap. Maximum process RSS was 561 MiB.
+
+The [frame-score recipe](../docs/content/cookbook/viewer_addon.md#explore-frame-scores-in-a-floating-plot)
+passes native scores to MolSysViewer's public trajectory card. Plot samples
+have the loaded structure axis. Independent molecules and validation rounds
+retain their own result identities. See the
+[interactive plot plan](viewer_addon_redesign_plan.md#interactive-result-plots).
+
+The live Jupyter scenario `PHMT_BROWSER_SCENARIO=cohort_validation` passed
+all three controls in Chromium 158. The native retrospective evaluated four
+ligands with AUC 1 and a zero-score decoy. Leave-one-out retrieved three of
+three held-out ligands and retained the native rounds. The floating card drew
+coverage scores `[1,0,1]`. Clicking the middle sample changed the authority
+frame to index 1 and delivered index 1 through the public frame-change
+callback. There were zero page errors. Browser-family RSS peaked at 2,210 MiB
+under a monitored 3 GiB threshold on one allowed CPU. A disposable offline
+wheel included all 246 declared resources and reproduced the native cohort
+results in a cold installed addon.
+
 ## Paired saved-run comparison — 2026-11-24
 
 The PharmacophoreMT panel under Add-ons can compare two attached closed runs.

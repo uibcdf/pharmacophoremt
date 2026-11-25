@@ -43,10 +43,19 @@ through the native labelled-cohort comparison. The panel shows both arm
 denominators, the shared scored population and paired metric differences.
 [Workflow and evidence](viewer_addon_workflow.md#paired-saved-run-comparison--2026-11-24)
 
+The PharmacophoreMT panel also runs bounded retrospective validation and
+leave-one-out from distinct prepared ligands in the displayed frame. The
+Python facade delegates to the same native validators. The floating plot
+example uses native per-frame coverage scores and MolSysViewer navigation.
+[Workflow and evidence](viewer_addon_workflow.md#prepared-cohort-validation-and-frame-plots--2026-11-24)
+
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
 when their public contracts are available. The next independent addon slice
-is retrospective and leave-one-out receiving through their native APIs.
+is exposing native per-frame result plots directly from the panel and
+qualifying workspace replay with exact saved inputs and result identities.
+Floating charts for independent result identities are tracked in
+[MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking still need public Viewer receiving.
 Filled disk and per-site opacity remain tracked in
 [MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361).

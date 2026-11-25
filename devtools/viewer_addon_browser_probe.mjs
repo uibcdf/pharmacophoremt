@@ -173,6 +173,55 @@ async function compareSavedRuns(){
  assert.equal(await metrics.count(),0);
  results.push({control:'incomplete mapping reports the native error and clears stale metrics'});
 }
+async function validateCohortAndPlot(){
+ await page.getByText('Validate prepared ligands',{exact:true}).click();
+ await page.locator('#pharmt-model').selectOption({index:1});
+ const selections = [0,3,6,9].map(index => `atom_index >= ${index} and atom_index < ${index + 3}`);
+ await page.getByLabel('Active ligand selections, one per line',{exact:true}).fill(selections.slice(0,3).join('\n'));
+ await page.getByLabel('Decoy ligand selections, one per line',{exact:true}).fill(selections[3]);
+ const review = page.getByRole('button',{name:'Review validation',exact:true});
+ const run = page.getByRole('button',{name:'Run reviewed validation',exact:true});
+ const report = page.locator('#pharmt-validation-report');
+ await review.click();
+ await run.click();
+ await page.waitForFunction(() => document.querySelector('#pharmt-validation-report')?.textContent?.includes('Decoy 1 · not_matched · score 0'));
+ assert.ok((await report.innerText()).includes('AUC 1'));
+ results.push({control:'retrospective uses the selected prepared cohort', report:await report.innerText()});
+
+ await page.getByLabel('Validation method',{exact:true}).selectOption('loo');
+ await page.locator('#pharmt-validation-aligned').check();
+ await review.click();
+ await run.click();
+ await page.waitForFunction(() => document.querySelector('#pharmt-validation-report')?.textContent?.includes('3 of 3 retrieved · recall 1'));
+ const retained = await cell('', 'ph.validation.last_panel_report()["report"]["n_retrieved"]');
+ assert.equal(retained,3);
+ results.push({control:'native leave-one-out retains three rounds', report:await report.innerText()});
+
+ await toggle();
+ const scores = await cell([
+  'from pharmacophoremt.screening import get_screening_score',
+  'scores = [get_screening_score(ph.screening.evaluate(validation_query, selection="atom_index < 3", structure_index=index), score_method="checked_pose_coverage") for index in range(3)]',
+  'frame_events = []',
+  'view.on_frame_change(frame_events.append)',
+  'view.trajectory_plot.show({"Checked pose coverage": scores}, title="PHMT frame scores", tag="phmt-frame-scores")',
+ ].join('\n'), 'scores');
+ assert.deepEqual(scores,[1,0,1]);
+ const svg = page.locator('[data-molsysviewer-datacard="phmt-frame-scores"] svg:has(polyline)');
+ await svg.waitFor({state:'visible'});
+ const point = await svg.evaluate(node => {
+  const coordinates = node.querySelector('polyline').getAttribute('points').trim().split(/\s+/)[1].split(',').map(Number);
+  const location = node.createSVGPoint();
+  [location.x, location.y] = coordinates;
+  const screen = location.matrixTransform(node.getScreenCTM());
+  const rect = node.getBoundingClientRect();
+  return {x:screen.x - rect.left,y:screen.y - rect.top};
+ });
+ await svg.click({position:point});
+ const destination = await cell('', '[view.current_structure_index, frame_events[-1]["frame"] if frame_events else None]');
+ assert.deepEqual(destination,[1,1]);
+ results.push({control:'a click on the floating score plot changes the authoritative Viewer frame', scores, destination});
+ await page.screenshot({path:base+'/pharmacophore-frame-plot.png'});
+}
 try{
  await page.goto(`http://127.0.0.1:${connection.port}/lab/workspaces/phmt-${Date.now()}/tree/${notebook}?token=${connection.token}`,{waitUntil:'domcontentloaded'});
  await page.locator('.jp-Notebook .jp-CodeCell').first().waitFor({timeout:60000});
@@ -181,8 +230,17 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- await toggle();
- await page.getByRole('button',{name:'Add-ons',exact:true}).click();
+ const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
+ if (!await addonTab.isVisible()) {
+  const hotspot = page.getByRole('button',{name:'Show canvas controls',exact:true});
+  if (await hotspot.isVisible()) await hotspot.press('Enter');
+  if (!await addonTab.isVisible()) {
+   const mode = page.getByTitle('Panel mode (N / W)',{exact:true});
+   await mode.waitFor({state:'visible'});
+   if (!await addonTab.isVisible()) await mode.press('Enter');
+  }
+ }
+ await addonTab.click();
  await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
  await page.locator('.pharmt-panel').waitFor({timeout:30000});
  await page.waitForFunction(()=>document.querySelector('#pharmt-summary')?.textContent?.toLowerCase().includes('hydrophobicity'));
@@ -192,6 +250,8 @@ try{
   await inspectPreparedRun(preparedCases[process.env.PHMT_BROWSER_SCENARIO]);
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'saved_run_comparison') {
   await compareSavedRuns();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation') {
+  await validateCohortAndPlot();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

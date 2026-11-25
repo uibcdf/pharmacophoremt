@@ -8,6 +8,15 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Viewer cohort validation and frame scores — 2026-11-24
+
+The PharmacophoreMT panel and Python facade receive native retrospective and
+leave-one-out validation. The panel reviews bounded prepared selections in
+the displayed system and retains the latest native report. A Python recipe
+links actual pharmacophore scores to the public Viewer trajectory card.
+Continue with panel access to linked plots and replay of saved results.
+[Workflow and evidence](viewer_addon_workflow.md#prepared-cohort-validation-and-frame-plots--2026-11-24)
+
 ## Viewer paired saved-run comparison — 2026-11-24
 
 The PharmacophoreMT panel compares two attached runs using a supplied cohort,

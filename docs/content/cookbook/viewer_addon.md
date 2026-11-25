@@ -237,6 +237,63 @@ report = ph.screening.compare_saved(
 
 Here `document` is the decoded JSON file from the panel example.
 
+## Validate a prepared cohort
+
+Open **Validate prepared ligands** in the PharmacophoreMT panel. Enter one
+MolSysMT atom selection per complete ligand. These selections share the
+displayed frame and reference chemical state and must be disjoint.
+
+- **Retrospective** evaluates the selected query on the supplied active and
+  decoy placements. Add at least one of each, up to eight total. The panel
+  displays original and evaluated class counts, failures, per-input scores
+  and the native AUC, BEDROC and enrichment factors.
+- **Leave one out** uses three to five prepared active ligands in a common
+  aligned frame. Confirm the alignment and choose the minimum consensus
+  sites. The native tool builds aligned clique consensus on each training
+  set and evaluates its first hypothesis on the held-out ligand. The report
+  shows every round, including rounds with no hypothesis.
+
+Select **Review validation** and check the frame and cohort before running.
+The panel profile accepts sources of up to 256 atoms and 64 frames, and
+ligand selections of up to 64 atoms. For broader jobs, use the Python API
+under `ph.validation`. `capture_ligands` extracts approved selections from
+the view. `retrospective` and `leave_one_out` also accept independently
+prepared systems and explicit native evaluator factories. Read the latest
+successful panel result in Python with `ph.validation.last_panel_report()`.
+The native recipes explain [retrospective metrics](retrospective_validation.md)
+and [leave-one-out recall](ligand_based_modeler.md#leave-one-ligand-out).
+
+## Explore frame scores in a floating plot
+
+Use the public MolSysViewer trajectory plot when each value belongs to one
+structure in the displayed trajectory. This example scores a short prepared
+trajectory. Replace `query_id` and `selection` with the model and candidate
+atom selection that correspond to all loaded frames.
+
+```python
+import molsysmt as msm
+from pharmacophoremt.screening import get_screening_score
+
+ph = view.addons.pharmacophoremt
+selection = "all"
+scores = [
+    get_screening_score(
+        ph.screening.evaluate(query_id, selection=selection, structure_index=frame),
+        score_method="checked_pose_coverage",
+    )
+    for frame in range(msm.get(view.molsys, n_structures=True))
+]
+view.trajectory_plot.show(
+    {"Checked pose coverage": scores}, title="Pharmacophore frame scores",
+    y_label="coverage", tag="pharmacophoremt:frame-scores",
+)
+```
+
+Click a point to move the view to its frame. MolSysViewer requires one finite
+value per loaded structure. Keep failed or missing outcomes in the native
+report. To plot a subset with valid scores, load those structures into a
+separate view in the same order and pass the original frame indices as `x`.
+
 ## Add a cached site batch directly
 
 Use the native model's method to add its cached sites to an existing view in

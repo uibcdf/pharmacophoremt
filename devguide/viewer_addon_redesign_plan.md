@@ -423,6 +423,28 @@ it becomes available. [User workflow](../docs/content/user/chemical_libraries.md
 [Library registry](public_library_registry.md) ·
 [Collection architecture](public_library_architecture.md)
 
+## Interactive result plots
+
+Use MolSysViewer's public `view.trajectory_plot` for native per-frame
+evidence from the same loaded system. Start with checked pose coverage.
+Keep score criterion, units, query revision, selection, source identity and
+the original-to-loaded frame mapping available. A click selects the loaded
+frame and can drive a focused assignment or exclusion inspection through the
+public frame-change event. Qualify the plotted data and confirmed Viewer
+frame together. The plot accepts finite values for every loaded frame. A
+separate subset view can carry the known frame mapping when evaluations are
+missing. Keep failures and pending work in their original native results.
+[Trajectory plot contract](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/docs/content/user/overlays/trajectory_plot.md)
+
+For chemical-library results and leave-one-out rounds, use result and pose
+identities to open the corresponding independent molecular view. A ranked
+result, original sample, threshold and loaded frame have different identities.
+ROC or enrichment selections can inspect a set of outcomes at a threshold.
+Qualify a public host contract for these other chart interactions before
+promising them as floating cards. PharmacophoreMT supplies scores and saved
+identity; MolSysViewer owns card layout, events and visual presentations.
+[MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
+
 ## Saving and reopening work
 
 Use existing readers and writers for native models, feature inventories and

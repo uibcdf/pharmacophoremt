@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from math import isfinite
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -11,6 +12,8 @@ import molsysmt as msm
 from molsysviewer.addons import AddonPanelWidget
 
 from pharmacophoremt import pyunitwizard as puw
+from pharmacophoremt.modeler import LigandBasedModeler
+from pharmacophoremt.screening import PoseEvaluator
 
 from ..runtime import ensure_runtime, record_event
 from ..workspace import _ligand_selections
@@ -40,6 +43,12 @@ _CONSENSUS_LIMITS = {
 _COMPARISON_INPUT_BYTES = 256 * 1024
 _COMPARISON_RUN_BYTES = 8 * 1024**2
 _COMPARISON_ITEMS = 256
+_LOO_OPTIONS = {
+    "consensus_method": "aligned_cliques",
+    "max_graph_nodes": 64,
+    "max_cliques": 128,
+    "max_combinations": 256,
+}
 
 _ESM = """
 function render({ model, el }) {
@@ -226,6 +235,31 @@ function render({ model, el }) {
           <div id="pharmt-run-comparison" aria-live="polite"></div>
         </details>
       </details>
+      <details class="pharmt-task">
+        <summary>Validate prepared ligands</summary>
+        <label for="pharmt-validation-kind">Validation method</label>
+        <select id="pharmt-validation-kind">
+          <option value="retrospective">Retrospective</option>
+          <option value="loo">Leave one out</option>
+        </select>
+        <p>Use distinct complete ligands in the displayed frame and reference chemical state.</p>
+        <label for="pharmt-validation-actives">Active ligand selections, one per line</label>
+        <textarea id="pharmt-validation-actives" rows="3"></textarea>
+        <div id="pharmt-validation-decoys-group">
+          <label for="pharmt-validation-decoys">Decoy ligand selections, one per line</label>
+          <textarea id="pharmt-validation-decoys" rows="3"></textarea>
+        </div>
+        <div id="pharmt-validation-loo-options" hidden>
+          <label><input type="checkbox" id="pharmt-validation-aligned"> Ligands already share an aligned frame</label>
+          <label>Minimum consensus sites <input type="number" id="pharmt-validation-sites" value="1" min="1" max="8" step="1"></label>
+        </div>
+        <div class="pharmt-actions">
+          <button data-action="review_validation">Review validation</button>
+          <button data-action="run_validation" disabled>Run reviewed validation</button>
+        </div>
+        <pre id="pharmt-validation-plan" role="status"></pre>
+        <pre id="pharmt-validation-report" aria-live="polite"></pre>
+      </details>
       <p id="pharmt-work-status" role="status"></p>
     </div>
   `;
@@ -301,6 +335,9 @@ function render({ model, el }) {
   let comparisonRequest = 0;
   let cohortText = null;
   let comparing = false;
+  let validationRequest = 0;
+  let validationToken = null;
+  const runValidation = el.querySelector('[data-action="run_validation"]');
   const actions = new AbortController();
   const listen = { signal: actions.signal };
   const sourceFields = () => ({
@@ -340,6 +377,12 @@ function render({ model, el }) {
       }
     }
     updateRunComparison();
+    if (msg.validation_report !== undefined) find("validation-report").textContent = msg.validation_report;
+    if (msg.validation_request === validationRequest) {
+      validationToken = msg.validation_review ?? null;
+      runValidation.disabled = !validationToken;
+      find("validation-plan").textContent = msg.validation_plan;
+    }
     const previousPrepared = value("prepared");
     const onlyPrepared = msg.prepared_runs.length === 1 ? msg.prepared_runs[0].id : undefined;
     fill("prepared", msg.prepared_runs, onlyPrepared);
@@ -510,6 +553,18 @@ function render({ model, el }) {
   find("consensus-method").addEventListener("change", updateConsensusControls, listen);
   updateConsensusControls();
   const send = (id, payload) => model.send({ type: "action", id, payload });
+  function resetValidationReview() {
+    ++validationRequest;
+    validationToken = null;
+    runValidation.disabled = true;
+    find("validation-plan").textContent = "";
+    const loo = value("validation-kind") === "loo";
+    find("validation-decoys-group").hidden = loo;
+    find("validation-loo-options").hidden = !loo;
+  }
+  for (const id of ["model", "validation-kind", "validation-actives", "validation-decoys", "validation-aligned", "validation-sites"]) {
+    find(id).addEventListener("input", resetValidationReview, listen);
+  }
   for (const id of ["baseline-run", "comparison-run", "run-criterion"]) {
     find(id).addEventListener("change", resetRunComparison, listen);
   }
@@ -591,6 +646,24 @@ function render({ model, el }) {
         comparing = true;
         find("run-comparison").textContent = "Comparing saved runs…";
         updateRunComparison();
+      }
+      if (id === "review_validation") {
+        const lines = field => value(field).split("\\n").map(line => line.trim()).filter(Boolean);
+        Object.assign(payload, {
+          kind: value("validation-kind"), actives: lines("validation-actives"),
+          decoys: value("validation-kind") === "loo" ? [] : lines("validation-decoys"),
+          aligned_frame: find("validation-aligned").checked,
+          min_sites: optional("validation-sites"), validation_request: ++validationRequest,
+        });
+        validationToken = null;
+        runValidation.disabled = true;
+      }
+      if (id === "run_validation") {
+        payload.validation_review = validationToken;
+        payload.validation_request = ++validationRequest;
+        validationToken = null;
+        runValidation.disabled = true;
+        find("validation-plan").textContent = "Running validation…";
       }
       if (reviewTasks.includes(id) || id === "inspect_chemistry")
         Object.assign(payload, sourceFields());
@@ -772,6 +845,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         self._inspection = None
         self._review = None
         self._prepared_review = None
+        self._validation_review = None
 
     def handle_action(self, view: Any, action_id: str, payload: dict) -> None:
         runtime = ensure_runtime(view)
@@ -847,6 +921,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         ]
         if getattr(self, "_inspection", None) and "pose_views" not in state:
             state["pose_views"] = self._pose_views(workspace._view())
+        if workspace._last_panel_validation is not None:
+            state.setdefault(
+                "validation_report", workspace._last_panel_validation["presentation"]
+            )
         self.send(
             {
                 "type": "phmt-workspace",
@@ -863,6 +941,14 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
+            if action in {"review_validation", "run_validation"}:
+                self._validation_review = None
+                self._refresh_workspace(
+                    workspace,
+                    validation_request=values.get("validation_request"),
+                    validation_plan=str(exc)[:1000],
+                )
+                return
             if action == "compare_saved":
                 self._refresh_workspace(
                     workspace,
@@ -928,6 +1014,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "saved_comparison_request": values.get("saved_comparison_request"),
                 "saved_comparison": self._compare_saved(workspace.screening, values),
             }
+        elif action == "review_validation":
+            return self._review_validation(workspace, values)
+        elif action == "run_validation":
+            return self._run_validation(workspace, values)
         elif action in {
             "review_prepared",
             "start_prepared",
@@ -1010,6 +1100,186 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         else:
             return
         self._refresh_workspace(workspace, **{"message": "", **state})
+
+    def _review_validation(self, workspace, values):
+        self._validation_review = None
+        kind = values.get("kind")
+        actives, decoys = values.get("actives"), values.get("decoys")
+        if not all(
+            isinstance(group, list)
+            and len(group) <= 8
+            and all(isinstance(text, str) and 1 <= len(text) <= 256 for text in group)
+            for group in (actives, decoys)
+        ):
+            raise ValueError(
+                "Enter prepared ligand selections of up to 256 characters each."
+            )
+        model_id = None
+        modeler_options = {}
+        if kind == "retrospective":
+            if not actives or not decoys or len(actives) + len(decoys) > 8:
+                raise ValueError(
+                    "Choose at least one active and one decoy, up to eight ligands in total."
+                )
+            model_id = self._selected(values.get("model_id"))
+            query = workspace._model(model_id)
+            method = f"Placed retrospective · {query.name or 'Selected model'} · checked pose coverage"
+        elif kind == "loo":
+            if decoys or not 3 <= len(actives) <= 5:
+                raise ValueError(
+                    "Choose three to five prepared active ligands for leave-one-out."
+                )
+            if values.get("aligned_frame") is not True:
+                raise ValueError(
+                    "Confirm that the active ligands already share an aligned frame."
+                )
+            minimum = values.get("min_sites")
+            if type(minimum) is not int or not 1 <= minimum <= 8:
+                raise ValueError("Choose one to eight minimum consensus sites.")
+            modeler_options = {**_LOO_OPTIONS, "n_points": minimum}
+            method = (
+                f"Leave one out · aligned clique consensus · at least {minimum} sites\n"
+                "Evaluate the first hypothesis on each held-out pose."
+            )
+        else:
+            raise ValueError("Choose retrospective or leave-one-out validation.")
+
+        def resolve(source, selections, frame, state):
+            atoms, frames = msm.get(source, n_atoms=True, n_structures=True)
+            if atoms > 256 or frames > 64:
+                raise ValueError(
+                    "Use Python for systems larger than 256 atoms or 64 frames."
+                )
+            groups = _ligand_selections(source, selections, frame, state)
+            if any(len(group) > 64 for group in groups):
+                raise ValueError(
+                    "Use Python for prepared ligands with more than 64 atoms."
+                )
+            return groups, frame
+
+        groups, frame = workspace._read(
+            resolve, None, actives + decoys, None, "reference"
+        )
+        token = uuid4().hex
+        self._validation_review = (
+            token,
+            workspace._source_key(),
+            kind,
+            model_id,
+            groups,
+            frame,
+            len(actives),
+            modeler_options,
+        )
+        self._refresh_workspace(
+            workspace,
+            validation_request=values.get("validation_request"),
+            validation_review=token,
+            validation_plan=(
+                f"{method}\nFrame {frame} · reference chemical state · "
+                f"{len(actives)} active · {len(decoys)} decoy\n"
+                + " · ".join(
+                    f"Ligand {index}: {len(group)} atoms"
+                    for index, group in enumerate(groups, 1)
+                )
+            ),
+        )
+
+    def _run_validation(self, workspace, values):
+        review = getattr(self, "_validation_review", None)
+        self._validation_review = None
+        if (
+            not review
+            or review[0] != values.get("validation_review")
+            or review[1] != workspace._source_key()
+        ):
+            raise ValueError(
+                "Review the current cohort and frame before running validation."
+            )
+        _, _, kind, model_id, groups, frame, active_count, modeler_options = review
+        if model_id is not None and model_id != values.get("model_id"):
+            raise ValueError("Review validation for the currently selected query.")
+        prepared = workspace.validation.capture_ligands(groups, structure_index=frame)
+        if kind == "retrospective":
+            report = workspace.validation.retrospective(
+                model_id,
+                prepared[:active_count],
+                prepared[active_count:],
+                evaluator_factory=PoseEvaluator,
+                on_error="record",
+            )
+        else:
+            report = workspace.validation.leave_one_out(
+                prepared,
+                modeler_class=LigandBasedModeler,
+                evaluator_factory=PoseEvaluator,
+                modeler_kwargs=modeler_options,
+            )
+        workspace._last_panel_validation = {
+            "method": kind,
+            "model_id": model_id,
+            "structure_index": frame,
+            "chemical_state": "reference",
+            "ligand_atom_indices": groups,
+            "active_count": active_count,
+            "modeler_kwargs": modeler_options,
+            "report": report,
+            "presentation": self._validation_report_text(kind, frame, report),
+        }
+        self._refresh_workspace(
+            workspace,
+            validation_request=values.get("validation_request"),
+            validation_plan="Validation complete.",
+        )
+
+    @staticmethod
+    def _validation_report_text(kind, frame, report):
+        def show(value):
+            return (
+                "Undefined" if value is None or not isfinite(value) else f"{value:.6g}"
+            )
+
+        if kind == "loo":
+            rows = [
+                f"Leave one out · frame {frame}",
+                f"{report['n_retrieved']} of {report['n_molecules']} retrieved · recall {show(report['loo_recall'])}",
+            ]
+            for row in report["rounds"]:
+                outcome = row.get("evaluation")
+                detail = "No hypothesis" if outcome is None else outcome["status"]
+                if row["fit_value"] is not None:
+                    detail += f" · fit {show(row['fit_value'])}"
+                rows.append(f"Held-out ligand {row['held_out_idx'] + 1} · {detail}")
+            return "\n".join(rows)
+
+        active_count, decoy_count = report["n_actives"], report["n_decoys"]
+        rows = [
+            f"Placed retrospective · frame {frame} · {report['score_method']}",
+            f"{report['n_evaluated']} of {active_count + decoy_count} evaluated · {report['n_failed']} failed",
+            f"Actives evaluated {report['n_actives_evaluated']} of {active_count} · decoys evaluated {report['n_decoys_evaluated']} of {decoy_count}",
+            " · ".join(
+                f"{key} {show(value)}"
+                for key, value in report.items()
+                if key in {"AUC", "BEDROC"} or key.startswith("EF@")
+            ),
+        ]
+        scores = dict(zip(report["evaluated_indices"], report["scores"], strict=True))
+        for outcome in report["evaluations"]:
+            index = outcome["input_index"]
+            label = (
+                f"Active {index + 1}"
+                if index < active_count
+                else f"Decoy {index - active_count + 1}"
+            )
+            if index in scores:
+                rows.append(
+                    f"{label} · {outcome['status']} · score {show(scores[index])}"
+                )
+            else:
+                rows.append(
+                    f"{label} · {outcome['status']} · {outcome['error']['message'][:200]}"
+                )
+        return "\n".join(rows)
 
     @staticmethod
     def _compare_saved(screen, values):
