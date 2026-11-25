@@ -216,6 +216,7 @@ function render({ model, el }) {
           </div>
         </div>
         <textarea id="pharmt-recipe" rows="4" readonly aria-label="Python recipe" hidden></textarea>
+        <button id="pharmt-copy-recipe" hidden>Copy Python recipe</button>
       </details>
       <details class="pharmt-task">
         <summary>Compare models</summary>
@@ -280,6 +281,7 @@ function render({ model, el }) {
           <label for="pharmt-work-item">Work item</label>
           <select id="pharmt-work-item"></select>
           <button data-action="inspect_saved_work" disabled>Inspect work item</button>
+          <button id="pharmt-work-recipe" hidden>Download work recipe</button>
           <pre id="pharmt-work-detail" aria-live="polite"></pre>
           <p id="pharmt-saved-pose-status" role="status"></p>
           <div id="pharmt-saved-poses" hidden>
@@ -308,6 +310,7 @@ function render({ model, el }) {
           <label for="pharmt-cohort-file">Cohort and work mappings (JSON)</label>
           <input type="file" id="pharmt-cohort-file" accept=".json,application/json">
           <button data-action="compare_saved" disabled>Compare saved runs</button>
+          <button id="pharmt-comparison-recipe" hidden>Download comparison recipe</button>
           <div id="pharmt-run-comparison" aria-live="polite"></div>
         </details>
       </details>
@@ -459,6 +462,7 @@ function render({ model, el }) {
       if (msg.saved_work_detail !== undefined) find("work-detail").textContent = msg.saved_work_detail;
       if (msg.saved_pose_views !== undefined) savedPoses.show(msg.saved_pose_views);
       if (msg.saved_pose_error !== undefined) find("saved-pose-status").textContent = msg.saved_pose_error;
+      if (msg.saved_work_recipe) workRecipe(msg.saved_work_recipe);
     }
     fill("baseline-run", msg.runs, undefined, "Choose the baseline run");
     fill("comparison-run", msg.runs, undefined, "Choose the comparison run");
@@ -468,6 +472,7 @@ function render({ model, el }) {
         find("run-comparison").textContent = msg.saved_comparison_error;
       } else {
         renderRunComparison(msg.saved_comparison);
+        comparisonRecipe(msg.saved_comparison_recipe);
       }
     }
     updateRunComparison();
@@ -504,6 +509,7 @@ function render({ model, el }) {
     if (msg.recipe !== undefined) {
       find("recipe").value = msg.recipe;
       find("recipe").hidden = !msg.recipe;
+      find("copy-recipe").hidden = !msg.recipe;
     }
     if (msg.review !== undefined && (msg.review_request === undefined || msg.review_request === reviewRequest)) {
       reviewToken = msg.review;
@@ -570,6 +576,7 @@ function render({ model, el }) {
   function resetRunComparison() {
     comparisonRequest += 1;
     comparing = false;
+    comparisonRecipe(null);
     find("run-comparison").replaceChildren();
     updateRunComparison();
   }
@@ -603,6 +610,7 @@ function render({ model, el }) {
 
   function resetSavedWork() {
     ++workRequest;
+    workRecipe(null);
     renderSavedWork(null);
     find("work-detail").textContent = "";
     find("saved-pose-status").textContent = "";
@@ -703,6 +711,40 @@ function render({ model, el }) {
   const fitPoses = bindPoseControls("pose", "prepare_pose", "work-status");
   const savedPoses = bindPoseControls("saved-pose", "prepare_saved_pose", "saved-pose-status");
 
+  function bindRecipeDownload(field, name) {
+    const button = find(field);
+    let receipt = null;
+    button.addEventListener("click", () => {
+      if (!receipt) return;
+      const file = new Blob([JSON.stringify(receipt, null, 2) + "\\n"], {type: "application/json"});
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }, listen);
+    return next => {
+      receipt = next;
+      button.hidden = !receipt;
+    };
+  }
+  const workRecipe = bindRecipeDownload("work-recipe", "pharmacophoremt-work.json");
+  const comparisonRecipe = bindRecipeDownload("comparison-recipe", "pharmacophoremt-comparison.json");
+  find("copy-recipe").addEventListener("click", async () => {
+    const source = find("recipe");
+    try {
+      await navigator.clipboard.writeText(source.value);
+      if (mounted) find("work-status").textContent = "Python recipe copied.";
+    } catch {
+      if (mounted) {
+        source.focus();
+        source.select();
+        find("work-status").textContent = "Copy the selected Python recipe.";
+      }
+    }
+  }, listen);
+
   function showGeometry() {
     const geo = value("geometry");
     for (const label of el.querySelectorAll("[data-geometry]")) {
@@ -755,6 +797,7 @@ function render({ model, el }) {
   find("work-criterion").addEventListener("change", resetSavedWork, listen);
   find("work-item").addEventListener("change", () => {
     ++workRequest;
+    workRecipe(null);
     savedPoses.show(null);
     find("work-detail").textContent = "";
     find("saved-pose-status").textContent = "";
@@ -848,6 +891,7 @@ function render({ model, el }) {
           saved_comparison_request: ++comparisonRequest,
         });
         comparing = true;
+        comparisonRecipe(null);
         find("run-comparison").textContent = "Comparing saved runs…";
         updateRunComparison();
       }
@@ -855,6 +899,7 @@ function render({ model, el }) {
         payload.saved_work_request = ++workRequest;
         find("saved-pose-status").textContent = "";
         if (id !== "prepare_saved_pose") {
+          workRecipe(null);
           savedPoses.show(null);
           find("work-detail").textContent = "Reading saved work…";
         }
@@ -1284,9 +1329,11 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 rows.extend(row["work_key"] for row in run["first_items"])
             state = {"progress": "\n".join(rows)}
         elif action == "compare_saved":
+            recipe, comparison = self._compare_saved(workspace, values)
             state = {
                 "saved_comparison_request": values.get("saved_comparison_request"),
-                "saved_comparison": self._compare_saved(workspace.screening, values),
+                "saved_comparison": comparison,
+                "saved_comparison_recipe": recipe,
             }
         elif action in _SAVED_WORK_ACTIONS:
             state = self._saved_work_action(view, workspace, action, values)
@@ -1413,23 +1460,38 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             state["saved_pose_views"] = self._pose_view_state(
                 view, inspection, self._saved_pose_handles, label
             )
+            recipe = self._saved_recipe
+            state["saved_work_recipe"] = {
+                **recipe,
+                "options": {**recipe["options"], "pose": values["pose"]},
+            }
             return state
         self._release_saved_poses(view)
         if action == "page_saved_work":
-            state["saved_work_page"] = screen.page_saved_work(
-                attachment,
-                offset=values.get("offset", 0),
-                limit=_SAVED_WORK_PAGE_SIZE,
-                status=values.get("status"),
-                source_key=values.get("source_key"),
+            state["saved_work_recipe"], state["saved_work_page"] = (
+                workspace.recipes.capture_saved(
+                    attachment,
+                    "page",
+                    max_run_bytes=_COMPARISON_RUN_BYTES,
+                    options={
+                        "offset": values.get("offset", 0),
+                        "limit": _SAVED_WORK_PAGE_SIZE,
+                        "status": values.get("status"),
+                        "source_key": values.get("source_key"),
+                    },
+                )
             )
             state["saved_work_detail"] = ""
             return state
         if action == "rank_saved_work":
-            ranking = screen.rank_saved_work(
+            state["saved_work_recipe"], ranking = workspace.recipes.capture_saved(
                 attachment,
-                score_method=values.get("score_method"),
-                limit=_SAVED_WORK_PAGE_SIZE,
+                "rank",
+                max_run_bytes=_COMPARISON_RUN_BYTES,
+                options={
+                    "score_method": values.get("score_method"),
+                    "limit": _SAVED_WORK_PAGE_SIZE,
+                },
             )
             state["saved_work_ranking"] = {
                 "summary": ranking["summary"],
@@ -1448,7 +1510,14 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             }
             state["saved_work_detail"] = ""
             return state
-        inspection = screen.inspect_saved_poses(*key)
+        recipe, inspection = workspace.recipes._capture_saved(
+            attachment,
+            "poses",
+            {"work_key": key[1]},
+            _COMPARISON_RUN_BYTES,
+            scalar_fallback=True,
+        )
+        state["saved_work_recipe"] = recipe
         report = inspection["work"]
         work = report["work_item"]
         attempts = report["attempts"]
@@ -1473,6 +1542,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         if inspection["original"] is not None:
             self._saved_inspection = inspection
             self._saved_inspection_key = key
+            self._saved_recipe = recipe
             state["saved_pose_views"] = self._pose_view_state(
                 view,
                 inspection,
@@ -1740,7 +1810,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         return "\n".join(rows)
 
     @staticmethod
-    def _compare_saved(screen, values):
+    def _compare_saved(workspace, values):
+        screen = workspace.screening
         text = values.get("cohort_text")
         if (
             not isinstance(text, str)
@@ -1795,8 +1866,11 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     score_method=values.get("score_method"),
                 )
             )
-        report = screen.compare_saved(
-            cohort, *arms, **{key: document[key] for key in options if key in document}
+        recipe, report = workspace.recipes.capture_comparison(
+            cohort,
+            *arms,
+            max_run_bytes=_COMPARISON_RUN_BYTES,
+            **{key: document[key] for key in options if key in document},
         )
         coverage = [
             (label, report["arms"]["baseline"][key], report["arms"]["comparison"][key])
@@ -1816,7 +1890,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         def metric(value):
             return None if value is None else f"{value:.6g}"
 
-        return {
+        return recipe, {
             "criterion": report["score_method"],
             "paired": baseline["n_evaluated"],
             "actives": baseline["n_actives"],
@@ -2184,6 +2258,16 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             workspace.scene.show(revisions[0])
             self._refresh_workspace(workspace, **self._shown(workspace, revisions[0]))
 
+    @staticmethod
+    def _query_recipe(workspace, model_id, statement):
+        return (
+            "# Use a view loaded with the original molecular system.\n"
+            "from pharmacophoremt.io import from_json\n"
+            "ph = view.addons.pharmacophoremt\n"
+            f"query = from_json({workspace.models.export_json(model_id)!r})\n"
+            f"{statement}"
+        )
+
     def _confirm_source(self, workspace, values):
         review = getattr(self, "_review", None)
         self._review = None
@@ -2212,9 +2296,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             summary = f"{scored} of {len(report['frames'])} frames scored."
             if not report["plotted"]:
                 summary += " Use the trajectory controls to inspect unscored frames."
-            recipe = (
-                "ph = view.addons.pharmacophoremt\n"
-                f"report = ph.screening.plot_frame_scores({model_id!r}, **{score_options!r})"
+            recipe = self._query_recipe(
+                workspace,
+                model_id,
+                f"report = ph.screening.plot_frame_scores(query, **{score_options!r})",
             )
             self._refresh_workspace(
                 workspace, result=summary, review=None, recipe=recipe
@@ -2301,9 +2386,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 result += "\nThe selected result retained the original pose."
             for pose, message in inspection["pose_errors"].items():
                 result += f"\nUnable to capture the {pose} view: {message[:200]}"
-            recipe = (
-                "ph = view.addons.pharmacophoremt\n"
-                f"inspection = ph.screening.evaluate_poses({model_id!r}, **{options!r})"
+            recipe = self._query_recipe(
+                workspace,
+                model_id,
+                f"inspection = ph.screening.evaluate_poses(query, **{options!r})",
             )
             self._refresh_workspace(
                 workspace,
@@ -2314,9 +2400,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             )
         else:
             report = workspace.screening.evaluate(model_id, **options)
-            recipe = (
-                "ph = view.addons.pharmacophoremt\n"
-                f"report = ph.screening.evaluate({model_id!r}, **{options!r})"
+            recipe = self._query_recipe(
+                workspace,
+                model_id,
+                f"report = ph.screening.evaluate(query, **{options!r})",
             )
             self._refresh_workspace(
                 workspace,
@@ -2443,6 +2530,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         self._saved_pose_handles = {}
         self._saved_inspection = None
         self._saved_inspection_key = None
+        self._saved_recipe = None
 
     @staticmethod
     def _build_state(runtime: Any) -> dict:

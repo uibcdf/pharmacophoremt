@@ -13,8 +13,9 @@ The active workspace is `MolI_dev@3.14`.
 Browse bounded pages of declared work in original manifest order and
 inspect native evidence by exact work key. Rank observed scores under one
 versioned criterion. Open original and fitted saved poses when their exact
-prepared input is bound to the native run. Continue with portable operation
-recipes and qualify the remaining host journeys.
+prepared input is bound to the native run. Download and replay exact saved
+operation recipes for those results and paired comparisons. Extend
+portable receipts to the molecular sources used for modeling and fitting.
 [Workflow and evidence](viewer_addon_workflow.md#ranking-and-exact-saved-poses--2026-11-25)
 
 ## Managed query overlays after Viewer replay — 2026-11-25

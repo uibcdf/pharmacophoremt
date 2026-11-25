@@ -683,3 +683,9 @@ The [addon receipt](../viewer_addon_workflow.md#ranking-and-exact-saved-poses--2
 records the selected source tests and local browser and installed evidence.
 The routine Forgejo delivery uses `[skip ci]`. This increment remains part
 of the future exact-candidate source and installed qualification.
+
+## Portable Viewer recipes — 2026-11-25
+
+The [recipe receipt](../viewer_addon_workflow.md#portable-saved-operation-recipes--2026-11-25)
+reports local source, browser and installed checks for saved evidence replay.
+Full candidate qualification remains a separate checkpoint.

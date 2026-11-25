@@ -1,5 +1,51 @@
 # MolSysViewer addon workflow
 
+## Portable saved operation recipes — 2026-11-25
+
+`ph.recipes` captures a saved operation and its result from the same open
+verified reader. The JSON format `pharmacophoremt.viewer-recipe@1` records
+the operation, its complete options, and file names, SHA-256, byte counts,
+native run IDs and query SHA-256 values for the referenced runs. A comparison
+includes the entire labelled cohort, both explicit mappings, optional causes
+and metadata, and metric settings. A pose includes the prepared request and
+selected input receipt and can record the original/fitted choice.
+
+The panel offers downloads for saved work results and paired comparisons.
+An inspected item with unavailable geometry can still export its exact
+scalar evidence. Chooser changes clear stale downloads. A receiving Python
+workspace verifies the full original identities before replay, allows
+explicit relocated paths and returns unresolved asset diagnostics for
+invalid inputs. Replay returns detached evidence. Use the owning addon
+operations to attach runs, view replayed geometry or launch authorized work.
+
+The panel also offers **Copy Python recipe** for reviewed operations on
+the molecular view. Evaluation and fit snippets embed the native query
+JSON so their query survives a new workspace or revision changes. Replay
+currently expects the original molecular source to be loaded separately.
+[User workflow](../docs/content/cookbook/viewer_addon.md#download-and-replay-a-saved-operation)
+
+The selected source suite passed 258 cases against MolSysViewer `2a58c31d`
+and MolSysMT `be9aadc06`. The controls replayed a reviewed evaluation in a
+fresh view, reopened a renamed exact run and a relocated prepared directory,
+and refused a same-size changed database, swapped comparison arm, unsafe
+relative name and changed prepared snapshot. Peak process RSS was 565 MiB
+with one allowed CPU, one numerical thread and a 3 GiB address-space cap.
+
+The live `saved_work_pages`, `saved_run_comparison` and `ranked_saved_pose`
+scenarios passed through Jupyter in Chromium 158 with zero page errors.
+Downloads preserved a ranked zero, a selected scalar item, the paired AUC
+delta and the exact fitted pose choice. The ranking and comparison recipes
+replayed in separate workspaces. The aggregate browser-family RSS peaked
+at 2,170 MiB, 2,089 MiB and 2,507 MiB respectively, with one allowed CPU
+and a monitored 3 GiB family limit.
+
+An offline wheel verified discovery and all 246 declared resources. A
+fresh installed process replayed the ranking and exact fitted coordinates
+after relocating the prepared run. The downloaded pose recipe also opened
+in the installed addon using the relocated directory. Peak process RSS
+was 310 MiB. Full candidate qualification remains in the
+[exact-head recovery report](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
 ## Ranking and exact saved poses — 2026-11-25
 
 `rank_saved_work()` delegates to the saved run reader with the selected

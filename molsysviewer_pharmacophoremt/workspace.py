@@ -31,6 +31,7 @@ from pharmacophoremt_results import ScreeningRunView
 
 from .payloads import pharmacophore_payload
 from .project import Project, _exact_run
+from .recipes import Recipes
 from .render import DEFAULT_SITE_ALPHA, _draw_overlay, _live_tag, _remove_records
 from .runtime import ensure_runtime
 
@@ -227,6 +228,7 @@ class PharmacophoreWorkspace:
         self.screening = Screening(self)
         self.validation = Validation(self)
         self.project = Project(self)
+        self.recipes = Recipes(self)
 
     def _view(self):
         view = self._view_ref()
@@ -1426,16 +1428,20 @@ class Screening:
         skip_digestion=False,
     ):
         """Read a bounded manifest-order page of exact saved work identities."""
+        with self._open_saved(attachment_id) as reader:
+            return self._page_work(
+                reader, offset=offset, limit=limit, status=status, source_key=source_key
+            )
+
+    @staticmethod
+    def _page_work(reader, *, offset=0, limit=20, status=None, source_key=None):
         if type(offset) is not int or offset < 0:
             raise ValueError("The work page offset must be a nonnegative integer.")
         if type(limit) is not int or limit <= 0:
             raise ValueError("The work page limit must be a positive integer.")
-        with self._open_saved(attachment_id) as reader:
-            configuration = reader.configuration
-            with closing(
-                reader.work_items(status=status, source_key=source_key)
-            ) as rows:
-                records = list(islice(rows, offset, offset + limit + 1))
+        configuration = reader.configuration
+        with closing(reader.work_items(status=status, source_key=source_key)) as rows:
+            records = list(islice(rows, offset, offset + limit + 1))
         return {
             "run_id": configuration["run_id"],
             "work_sha256": configuration["work_sha256"],
@@ -1468,52 +1474,57 @@ class Screening:
         This operation never reruns matching, alignment or feature recognition.
         """
         with self._open_saved(attachment_id) as reader:
-            work = reader.work_item(work_key)
-            job = self._saved_run(attachment_id)["job"]
-            outcome = work["outcome"]
-            report = None if outcome is None else outcome["native_result"]
-            result = {
-                "work": work,
-                "snapshot": None,
-                "report": report,
-                "query": None,
-                "original": None,
-                "fitted": None,
-                "pose_errors": {},
-            }
-            if work["status"] in {"pending", "failed"}:
-                reason = "This work item has no confirmed pose evaluation."
-            elif report.get("structure_index") is None or not report.get(
-                "selected_atom_indices"
-            ):
-                reason = "This evaluation does not identify one source frame and atom selection."
-            elif job is None:
-                reason = "No result-bound prepared snapshots are attached for this run."
-            elif job.plan.context["execution"]["screening_method"] not in {
-                "placed",
-                "rigid",
-            }:
-                reason = (
-                    "This saved method does not have a supported single-pose receipt."
-                )
+            return self._inspect_poses(
+                reader, self._saved_run(attachment_id)["job"], work_key
+            )
+
+    @staticmethod
+    def _inspect_poses(reader, job, work_key):
+        work = reader.work_item(work_key)
+        outcome = work["outcome"]
+        report = None if outcome is None else outcome["native_result"]
+        result = {
+            "work": work,
+            "snapshot": None,
+            "report": report,
+            "query": None,
+            "original": None,
+            "fitted": None,
+            "pose_errors": {},
+        }
+        if work["status"] in {"pending", "failed"}:
+            reason = "This work item has no confirmed pose evaluation."
+        elif report.get("structure_index") is None or not report.get(
+            "selected_atom_indices"
+        ):
+            reason = (
+                "This evaluation does not identify one source frame and atom selection."
+            )
+        elif job is None:
+            reason = "No result-bound prepared snapshots are attached for this run."
+        elif job.plan.context["execution"]["screening_method"] not in {
+            "placed",
+            "rigid",
+        }:
+            reason = "This saved method does not have a supported single-pose receipt."
+        else:
+            try:
+                source = job.read_pose_input(work_key)
+                if (
+                    source["run_id"] != work["run_id"]
+                    or source["work_item"] != work["work_item"]
+                ):
+                    raise ValueError(
+                        "Prepared input and outcome refer to different work items."
+                    )
+                query = io.from_json(reader.query_bytes.decode("utf-8"))
+                poses = _capture_poses(source["molecular_system"], query, report)
+            except (OSError, ValueError) as error:
+                reason = str(error)
             else:
-                try:
-                    source = job.read_pose_input(work_key)
-                    if (
-                        source["run_id"] != work["run_id"]
-                        or source["work_item"] != work["work_item"]
-                    ):
-                        raise ValueError(
-                            "Prepared input and outcome refer to different work items."
-                        )
-                    query = io.from_json(reader.query_bytes.decode("utf-8"))
-                    poses = _capture_poses(source["molecular_system"], query, report)
-                except (OSError, ValueError) as error:
-                    reason = str(error)
-                else:
-                    return {**result, **poses, "snapshot": source["snapshot"]}
-            result["pose_errors"]["original"] = reason
-            return result
+                return {**result, **poses, "snapshot": source["snapshot"]}
+        result["pose_errors"]["original"] = reason
+        return result
 
     @arg_digest(config=_CONFIG)
     def compare_saved(

@@ -9,6 +9,7 @@ import time
 from contextlib import ExitStack
 from functools import wraps
 from hashlib import sha256
+from shutil import copytree
 
 import molsysviewer
 import numpy as np
@@ -552,6 +553,13 @@ def test_studio_placement_then_review_and_evaluate():
     )
     widget.handle_action(view, "confirm_source", {"review": replies[-1]["review"]})
     assert "matched · fit" in replies[-1]["result"]
+    recipe = replies[-1]["recipe"]
+    assert key not in recipe
+    with msm.view(benzene(), viewer="MolSysViewer") as receiver:
+        namespace = {"view": receiver}
+        exec(recipe, namespace)
+        assert namespace["report"]["status"] == "matched"
+        assert namespace["report"]["selected_atom_indices"] == list(range(6))
     widget.handle_action(view, "confirm_source", {"review": token})
     assert "Review the current" in replies[-1]["message"]
     widget.handle_action(
@@ -693,6 +701,27 @@ def test_addon_compares_attached_runs_through_the_native_api(paired):
         assert ("Failed", 1, 1) in table["coverage"]
         assert ("Unavailable upstream", 1, 1) in table["coverage"]
         assert ("AUC", "1", "0", "-1") in table["metrics"]
+        recipe = sent[-1]["saved_comparison_recipe"]
+        assert recipe["options"]["cohort"] == paired.cohort
+        assert (
+            recipe["options"]["comparison"]["input_mapping"]
+            == fields[1]["input_mapping"]
+        )
+        assert not any(key in json.dumps(recipe) for key in attachments)
+        with molsysviewer.MolSysView() as receiver:
+            ph = receiver.addons.pharmacophoremt
+            locations = {"baseline": paired.left.path, "comparison": paired.right.path}
+            replayed = ph.recipes.replay(json.dumps(recipe), paths=locations)
+            assert replayed["status"] == "replayed" and replayed["result"] == expected
+            assert not ph._saved_runs
+            swapped = ph.recipes.replay(
+                recipe, paths={**locations, "comparison": paired.left.path}
+            )
+            assert swapped["status"] == "unresolved" and swapped["result"] is None
+            assert {row["role"]: row["status"] for row in swapped["assets"]} == {
+                "baseline": "verified",
+                "comparison": "changed",
+            }
 
         document["comparison"] = {"input_mapping": fields[1]["input_mapping"][:-1]}
         widget.handle_action(
@@ -854,6 +883,12 @@ def test_addon_pages_saved_work_and_reads_original_item_evidence(saved):
         assert [
             row["work_key"] for row in messages[-1]["saved_work_page"]["records"]
         ] == ["delta", "epsilon"]
+        assert messages[-1]["saved_work_recipe"]["options"] == {
+            "offset": 0,
+            "limit": 20,
+            "status": "pending",
+            "source_key": None,
+        }
         widget.handle_action(
             view, "rank_saved_work", {**payload, "score_method": "seeded_hit@1"}
         )
@@ -865,6 +900,8 @@ def test_addon_pages_saved_work_and_reads_original_item_evidence(saved):
             view, "inspect_saved_work", {**payload, "work_key": "beta"}
         )
         assert "Score 0 · seeded_hit@1" in messages[-1]["saved_work_detail"]
+        assert messages[-1]["saved_work_recipe"]["operation"] == "inspect"
+        assert messages[-1]["saved_work_recipe"]["options"] == {"work_key": "beta"}
         widget.handle_action(
             view, "inspect_saved_work", {**payload, "work_key": "gamma"}
         )
@@ -877,6 +914,48 @@ def test_addon_pages_saved_work_and_reads_original_item_evidence(saved):
         assert "Score" not in messages[-1]["saved_work_detail"]
         widget.on_unmount(view)
     assert saved.path.read_bytes() == original
+
+
+def test_saved_recipe_replays_exact_bytes_and_resolves_relocated_assets(
+    saved, tmp_path
+):
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as source, molsysviewer.MolSysView() as receiver:
+        ph = source.addons.pharmacophoremt
+        target = receiver.addons.pharmacophoremt
+        attachment = ph.screening.inspect_saved(saved.path)["attachment_id"]
+        recipe, result = ph.recipes.capture_saved(
+            attachment,
+            "rank",
+            options={"score_method": "seeded_hit@1", "limit": 2},
+        )
+        assert result == ph.screening.rank_saved_work(
+            attachment, score_method="seeded_hit@1", limit=2
+        )
+        assert (
+            recipe["runs"]["run"]["sha256"]
+            == sha256(saved.path.read_bytes()).hexdigest()
+        )
+        new_dir = tmp_path / "receiving"
+        new_dir.mkdir()
+        manifest = new_dir / "work.json"
+        manifest.write_text(json.dumps(recipe), encoding="utf-8")
+        missing = target.recipes.replay_file(manifest)
+        assert missing["assets"][0]["status"] == "missing"
+        moved = new_dir / "relocated.sqlite3"
+        original = saved.path.read_bytes()
+        moved.write_bytes(original)
+        paths = {"run": moved}
+        exact = target.recipes.replay_file(manifest, paths=paths)
+        assert exact["status"] == "replayed" and exact["result"] == result
+        assert not target._saved_runs
+        moved.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
+        updated = target.recipes.replay_file(manifest, paths=paths)
+        assert updated["assets"][0]["status"] == "changed" and updated["result"] is None
+        assert saved.path.read_bytes() == original
+        recipe["runs"]["run"]["file"] = "../outside.sqlite3"
+        with pytest.raises(ValueError, match="file identity"):
+            target.recipes.replay(recipe, base_dir=new_dir)
 
 
 def test_project_reopens_exact_native_query_and_closed_result(tmp_path, prepared_run):
@@ -1830,6 +1909,36 @@ def test_reopening_a_ranked_rigid_pose_uses_exact_snapshot_and_saved_fit(
                 puw.get_value(msm.get(exact, coordinates=True), to_unit="nm"),
                 atol=1e-12,
             )
+
+        recipe, captured_poses = addon.recipes.capture_saved(
+            attachment,
+            "poses",
+            options={"work_key": second["work_key"], "pose": "fitted"},
+        )
+        assert captured_poses["work"] == inspection["work"]
+        assert recipe["prepared"]["snapshot"] == inspection["snapshot"]
+        relocated = tmp_path / "relocated-rigid"
+        copytree(directory, relocated)
+        with molsysviewer.MolSysView() as receiver:
+            recipes = receiver.addons.pharmacophoremt.recipes
+            reopened = recipes.replay(recipe, paths={"prepared": relocated})
+            assert reopened["status"] == "replayed"
+            assert reopened["result"]["selected_pose"] == "fitted"
+            assert reopened["result"]["work"] == inspection["work"]
+            np.testing.assert_allclose(
+                puw.get_value(
+                    msm.get(reopened["result"]["fitted"], coordinates=True),
+                    to_unit="nm",
+                ),
+                puw.get_value(msm.get(reference, coordinates=True), to_unit="nm"),
+                atol=1e-12,
+            )
+            assert receiver.addons.manager.presentations.records() == []
+            (relocated / "inputs" / "001.h5msm").write_bytes(b"changed")
+            refused = recipes.replay(recipe, paths={"prepared": relocated})
+            assert refused["assets"][-1]["role"] == "snapshot"
+            assert "snapshot changed" in refused["assets"][-1]["detail"]
+            assert refused["status"] == "unresolved" and refused["result"] is None
 
         snapshot = directory / "inputs" / "001.h5msm"
         snapshot.unlink()

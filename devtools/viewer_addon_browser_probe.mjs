@@ -29,6 +29,13 @@ async function cell(code, expression){
  const text=await output.innerText();
  return JSON.parse(text.split(marker).at(-1).split('\n')[0]);
 }
+async function downloadRecipe(button, filename){
+ const pending = page.waitForEvent('download');
+ await button.click();
+ const download = await pending;
+ await download.saveAs(base+'/notebooks/'+filename);
+ return JSON.parse(fs.readFileSync(base+'/notebooks/'+filename,'utf8'));
+}
 const stateExpr="{'tags': view.shapes.tags(), 'owned': list(runtime.rendered_tags), 'events': list(runtime.event_log), 'records': view.shapes.records(), 'panel_mode': view.get_panel_mode_state()}";
 async function toggle(){
  const close=page.getByTitle('Close (Esc)',{exact:true});
@@ -174,7 +181,19 @@ async function compareSavedRuns(){
  await coverage.getByRole('row',{name:'Failed 1 1'}).waitFor();
  await coverage.getByRole('row',{name:'Unavailable upstream 1 1'}).waitFor();
  await metrics.getByRole('row',{name:'AUC 1 0 -1'}).waitFor();
+ const comparisonRecipe = page.getByRole('button',{name:'Download comparison recipe',exact:true});
+ const recipe = await downloadRecipe(comparisonRecipe,'paired-recipe.json');
+ assert.equal(recipe.operation,'compare');
+ assert.deepEqual(recipe.options.ef_fractions,[0.5]);
+ assert.equal(recipe.options.baseline.input_mapping.length,4);
+ assert.equal(recipe.runs.baseline.file,'baseline.sqlite3');
+ const replayed = await cell([
+  'with mv.MolSysView() as receiver:',
+  '    report = receiver.addons.pharmacophoremt.recipes.replay_file("paired-recipe.json")',
+ ].join('\n'), '[report["status"], report["result"]["common_subset"]["delta_comparison_minus_baseline"]["AUC"]]');
+ assert.deepEqual(replayed,['replayed',-1]);
  results.push({control:'paired metrics keep full arm coverage and valid zero scores', coverage:await coverage.innerText(), metrics:await metrics.innerText()});
+ results.push({control:'the downloaded paired recipe replays the same common-subset AUC delta in a separate workspace'});
  await page.screenshot({path:base+'/saved-run-comparison.png'});
 
  const incomplete = JSON.parse(fs.readFileSync(path,'utf8'));
@@ -183,6 +202,7 @@ async function compareSavedRuns(){
  await compare.click();
  await page.getByText(/map every declared work item exactly once/).waitFor();
  assert.equal(await metrics.count(),0);
+ assert.equal(await comparisonRecipe.isVisible(),false);
  results.push({control:'incomplete mapping reports the native error and clears stale metrics'});
 }
 async function validateCohortAndPlot(){
@@ -471,11 +491,25 @@ async function inspectSavedWorkPages(){
  await page.getByLabel('Ranking criterion',{exact:true}).selectOption('checked_pose_coverage@1');
  await page.getByRole('button',{name:'Rank observed scores',exact:true}).click();
  await pageLabel.filter({hasText:'Showing 2 of 2 scored · checked_pose_coverage@1 · 1 failed · 20 pending'}).waitFor();
+ const exportWork = page.getByRole('button',{name:'Download work recipe',exact:true});
+ const recipe = await downloadRecipe(exportWork,'rank-recipe.json');
+ assert.equal(recipe.operation,'rank');
+ assert.deepEqual(recipe.options,{limit:20,score_method:'checked_pose_coverage@1'});
  await page.getByLabel('Work item',{exact:true}).selectOption('work:01');
+ assert.equal(await exportWork.isVisible(),false);
  await inspect.click();
  await detail.filter({hasText:'Score 0 · checked_pose_coverage@1'}).waitFor();
  assert.equal(await page.getByLabel('Saved pose',{exact:true}).isVisible(),false);
+ const scalar = await downloadRecipe(exportWork,'scalar-recipe.json');
+ assert.equal(scalar.operation,'inspect');
+ assert.equal(scalar.options.work_key,'work:01');
+ const replayed = await cell([
+  'with mv.MolSysView() as receiver:',
+  '    report = receiver.addons.pharmacophoremt.recipes.replay_file("rank-recipe.json")',
+ ].join('\n'), '[report["status"], [row["outcome"]["ranking_score"] for row in report["result"]["records"]]]');
+ assert.deepEqual(replayed,['replayed',[1,0]]);
  results.push({control:'native ranking includes an observed zero and keeps failed and pending counts visible'});
+ results.push({control:'the downloaded rank and scalar recipes retain their exact choices across independent workspaces'});
  await page.screenshot({path:base+'/saved-work-pages.png'});
 }
 
@@ -515,7 +549,12 @@ async function inspectRankedSavedPose(){
   'coords = puw.get_value(msm.get(child.molsys, coordinates=True), to_unit="nm")',
  ].join('\n'), '[record["title"], record["destination"], coords.round(8).tolist(), view.shapes.tags(), len(child.shapes.tags())]');
  assert.deepEqual(opened,['second · repeated:second · frame 0 · fitted','notebook',[[[0,0,0],[1,0,0],[0,1,0]]],['unrelated-control'],3]);
+ const recipe = await downloadRecipe(panel.getByRole('button',{name:'Download work recipe',exact:true}),'pose-recipe.json');
+ assert.equal(recipe.operation,'poses');
+ assert.deepEqual(recipe.options,{pose:'fitted',work_key:'second'});
+ assert.match(recipe.prepared.snapshot.sha256,/^[a-f0-9]{64}$/);
  results.push({control:'tied native ranking opens the exact selected occurrence and fitted coordinates in an independent view',opened});
+ results.push({control:'the downloaded pose recipe includes the selected fitted occurrence and the prepared snapshot identity'});
  await page.screenshot({path:base+'/ranked-saved-pose.png'});
 }
 try{

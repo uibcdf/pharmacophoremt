@@ -91,11 +91,18 @@ New local requests bind their prepared snapshots to the native run ID.
 Older requests and standalone databases retain native scalar inspection.
 [Ranking and pose workflow](viewer_addon_workflow.md#ranking-and-exact-saved-poses--2026-11-25)
 
+The panel can download ready-to-replay recipes for saved pages, ranking,
+work details, exact saved poses and paired comparisons. Python checks the
+original run and prepared snapshot identities before replay. Reviewed
+Python evaluation snippets now include the exact query revision.
+[Recipe workflow](viewer_addon_workflow.md#portable-saved-operation-recipes--2026-11-25)
+
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
-when their public contracts are available. Continue with portable operation
-recipes that reference exact native artifacts, then qualify the remaining
-host journeys against the redesign acceptance criteria.
+when their public contracts are available. Continue with portable receipts
+for the exact molecular source used in reviewed modeling and fitting and
+add a recipe replay control to the PharmacophoreMT panel.
+Qualify the remaining host journeys against the redesign acceptance criteria.
 Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking are tracked in

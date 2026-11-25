@@ -60,16 +60,18 @@ def _asset(path, max_bytes):
             raise _AssetChanged("The file changed during verification.")
 
 
-def _match_identity(actual, expected):
+def _match_identity(actual, expected, *, manifest_kind="project"):
     if expected is not None and actual != {
         key: expected[key] for key in ("bytes", "sha256")
     }:
-        raise _AssetChanged("The byte size or SHA-256 differs from the project.")
+        raise _AssetChanged(
+            f"The byte size or SHA-256 differs from the {manifest_kind}."
+        )
 
 
-def _binary_identity(stream, size, expected=None):
+def _binary_identity(stream, size, expected=None, *, manifest_kind="project"):
     identity = {"bytes": size, "sha256": file_digest(stream, "sha256").hexdigest()}
-    _match_identity(identity, expected)
+    _match_identity(identity, expected, manifest_kind=manifest_kind)
     return identity
 
 
@@ -88,18 +90,20 @@ def _query_asset(path, expected=None, max_bytes=None):
 
 
 @contextmanager
-def _exact_run(path, expected=None, max_bytes=None):
+def _exact_run(
+    path, expected=None, max_bytes=None, *, allow_legacy=False, manifest_kind="project"
+):
     with _asset(path, max_bytes) as (stream, size):
         if expected is not None and size != expected["bytes"]:
-            raise _AssetChanged("The byte size differs from the project.")
-        identity = _binary_identity(stream, size, expected)
-        with ScreeningRunView.open(path) as reader:
+            raise _AssetChanged(f"The byte size differs from the {manifest_kind}.")
+        identity = _binary_identity(stream, size, expected, manifest_kind=manifest_kind)
+        with ScreeningRunView.open(path, allow_legacy=allow_legacy) as reader:
             if (
                 expected is not None
                 and reader.configuration["run_id"] != expected["run_id"]
             ):
                 raise _AssetChanged(
-                    "The native run identifier differs from the project."
+                    f"The native run identifier differs from the {manifest_kind}."
                 )
             yield reader, identity
 
@@ -145,6 +149,14 @@ def _is_digest(digest):
     )
 
 
+def _is_file_name(name):
+    return (
+        isinstance(name, str)
+        and name not in ("", ".", "..")
+        and not any(char in name for char in ("/", "\\", ":", "\x00"))
+    )
+
+
 def _admit_reference(role, item, *, bound_overlay=False):
     expected = {"file", "bytes", "sha256"}
     if role == "run":
@@ -157,9 +169,7 @@ def _admit_reference(role, item, *, bound_overlay=False):
         raise ValueError(f"Invalid project {role} reference.")
     name, size, digest = item["file"], item["bytes"], item["sha256"]
     if (
-        not isinstance(name, str)
-        or name in ("", ".", "..")
-        or any(char in name for char in ("/", "\\", ":", "\x00"))
+        not _is_file_name(name)
         or type(size) is not int
         or size <= 0
         or not _is_digest(digest)

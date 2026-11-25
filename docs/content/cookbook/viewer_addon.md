@@ -48,6 +48,11 @@ fit stays available when reopening the PharmacophoreMT panel on the same view.
 
 ## Use the same view from Python
 
+After a reviewed operation, **Copy Python recipe** copies its resolved
+selection, frame and operation settings. Evaluation and fit recipes also
+include their original native query revision. Run the snippet in a notebook
+with the original molecular system loaded in `view`.
+
 ```python
 from molsysviewer import MolSysView
 
@@ -247,6 +252,46 @@ availability. Keep the complete local run directory for pose recovery.
 The current MolSysViewer molecular scene displays reference-state chemistry.
 If the evaluated state differs, the addon retains the coordinates and state
 in Python and explains why the independent molecular view is unavailable.
+
+### Download and replay a saved operation
+
+After browsing, ranking, or inspecting saved work, select **Download work
+recipe**. After preparing a saved pose, the download also records your
+choice of the original or fitted view. After comparing two runs, use
+**Download comparison recipe** to retain the cohort, both input mappings,
+score criterion and metric settings.
+
+Place the downloaded JSON next to its original run files or prepared run
+directories. The recipe records file names, SHA-256 values and native run
+and query identities. A pose also records the native prepared request and
+selected snapshot identities. The transferred files keep their existing
+formats. Replay is an explicit Python operation and returns native evidence
+in a fresh workspace.
+
+```python
+from molsysviewer import MolSysView
+
+with MolSysView() as receiving_view:
+    ph = receiving_view.addons.pharmacophoremt
+    replay = ph.recipes.replay_file("pharmacophoremt-work.json")
+    if replay["status"] == "replayed":
+        result = replay["result"]
+    else:
+        print(replay["assets"])
+```
+
+Use `paths={"run": "new-name.sqlite3"}` to supply an exact relocated copy.
+Comparison roles are `baseline` and `comparison`. Use `prepared` for a
+relocated pose directory. If the run is also renamed, supply its `run`
+location. Missing or changed files return diagnostics so you can retry
+with the original bytes. For a replayed pose, pass `result` and its
+`selected_pose` to `ph.scene.prepare_pose()` when you want a presentation.
+If the recipe recorded both poses for inspection, choose a pose explicitly.
+
+Python callers can capture the same recipe and result using
+`ph.recipes.capture_saved()` or `ph.recipes.capture_comparison()`. Use
+`json.dump()` to write the returned recipe or `ph.recipes.replay()` with a
+recipe mapping or JSON text.
 
 ## Compare two saved screening runs
 
