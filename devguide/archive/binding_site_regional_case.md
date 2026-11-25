@@ -130,3 +130,36 @@ observation. The original files have fixed byte identities.
 retains the used provider and resource identities. This increment qualifies
 the local owner handoff, with the shared installed, public and release gates
 still pending under their existing records.
+
+## BindingMT acceptance and PharmacophoreMT consumer check — 2026-11-24
+
+BindingMT's [receiving record](https://git.uibcdf.org/MolI/bindingmt/src/commit/678a0e976a65eebd966eb77fa3bedd89502a7f2a/devguide/binding_site_pharmacophore_association.md#bindingmt-acceptance-of-the-finite-case-h-handoff)
+records verification of the eight delivered file identities and 11 passing
+association and replay tests.
+The agreed scope is the finite regional Case H with a preserved original Site,
+an explicit expanded recognition context and one retained complementary
+projection. The saved association and its exact native hypothesis replay under
+the two tested Pint policies. [Shared acceptance tracking](https://git.uibcdf.org/MolI/bindingmt/issues/43)
+
+The PharmacophoreMT consumer check used the original eight files and
+BindingMT's public association API. It saved S1 under `nm/ps`, reread it under
+`pm/fs` and explicitly loaded the exact saved H through `load_pharmacophore`.
+The replay kept source member `[1]`, recognition atoms `[0,1,2]`, and the
+retained donor `[1,0]`. Both recognition entry points were blocked. Python
+registered the returned native model and drew its overlay through the
+PharmacophoreMT addon on a view containing the original three-atom system.
+The registered site retained center `[0.28,0,0] nm`, radius `0.02 nm`,
+essential status and weight one. Overlay removal preserved the system and a
+caller-owned shape. All eight input files kept their hashes.
+
+After the linked BindingMT recipe produces the saved S1, the consumer calls
+are `site.load_pharmacophore(hypothesis_path)`,
+`view.addons.pharmacophoremt.models.add(model)` and
+`view.addons.pharmacophoremt.scene.show(revision)`. This is Python API
+interoperability for the finite case. Direct addon panel import of the
+association and reassessment of changed molecular inputs are separate work.
+
+The run used `MolI_dev@3.14` with BindingMT `678a0e9`, PharmacophoreMT
+`2113254`, MolSysMT `be9aadc06` and MolSysViewer `2a58c31d`. One logical CPU
+and one numerical thread were allowed, with a 3 GiB address-space limit and
+a 40-second deadline. Maximum process RSS was 306 MiB.
