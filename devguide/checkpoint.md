@@ -7,28 +7,28 @@ local assets and retirement checks. GitHub access remains prohibited.
 ## MolSysViewer addon redesign
 
 The [redesign plan](viewer_addon_redesign_plan.md) now has a first
-view-scoped implementation in Studio and Python. It repairs the linked
+view-scoped implementation in the PharmacophoreMT panel and Python. It repairs the linked
 `Pharmacophore.show()` route, opens native JSON without replacing the scene,
 authors and curates independent model revisions, and obtains reference-ligand
-queries and placed-pose reports from the visible MolSys. Studio and Python
+queries and placed-pose reports from the visible MolSys. The panel and Python
 also receive donor/aromatic receptor projections and complex modeling from
 named analyses on the source. The workspace exposes point/sphere comparison
 and inspection of attached saved-run snapshots.
 [Current workflow and evidence](viewer_addon_workflow.md#view-scoped-workspace--2026-11-24) ·
 [Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
 
-Studio now builds aligned, aligned-clique and rigid consensus from distinct
+The panel builds aligned, aligned-clique and rigid consensus from distinct
 prepared ligand selections. It fits poses on one frame or a prepared ensemble
 and can open the original and fitted geometry in independent host views.
 [Consensus, pose workflow and evidence](viewer_addon_workflow.md#consensus-and-independent-poses--2026-11-24)
 
-Studio now reviews native plans for local prepared libraries and can
+The panel reviews native plans for local prepared libraries and can
 launch, stop and resume the bounded Linux placed-screening worker.
 Confirmed work remains in the native database and can be inspected after the
 exclusive writer closes. [Prepared-run workflow and evidence](viewer_addon_workflow.md#prepared-library-screening--2026-11-24)
 
-The PubChem3D pilot now receives the three original native snapshots in Studio
-and Python. Run capture verifies each file identity and the native run carries
+The PubChem3D pilot now receives the three original native snapshots in the
+PharmacophoreMT panel and Python. Run capture verifies each file identity and the native run carries
 the original CIDs, conformers and declared SDF identities. The worker also
 supports bounded rigid `seeded_hit` for the pilot.
 [PubChem3D receiving and evidence](viewer_addon_workflow.md#pubchem3d-pilot-screening--2026-11-24)

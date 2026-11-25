@@ -1,11 +1,12 @@
 # Work with pharmacophores in MolSysViewer
 
-PharmacophoreMT includes a MolSysViewer addon. Open **Studio → Add-ons →
-PharmacophoreMT** on a loaded view or an empty canvas. Use **Models and
-overlays** to open a native JSON model, inspect its sites and control which
-representations appear in the scene. Opening a model preserves the molecule
-already on screen. Imported geometry is displayed in the coordinates in its
-file, so use a model already aligned with your system when superposing them.
+PharmacophoreMT includes a MolSysViewer addon. Open the **Studio/Add-ons** card,
+select **Add-ons**, then choose **PharmacophoreMT** on a loaded view or an empty
+canvas. Use **Models and overlays** to open a native JSON model, inspect its
+sites and control which representations appear in the scene. Opening a model
+preserves the molecule already on screen. Imported geometry is displayed in
+the coordinates in its file. Use a model already aligned with your system
+when superposing them.
 
 Use **Add a site** to choose a chemical feature and geometry separately.
 Enter coordinates with units, or anchor the center to a molecular selection.
@@ -43,7 +44,7 @@ reviewed atoms. The report retains the per-frame status and distinguishes
 failed evaluations from unmatched poses. Choose **Original** or **Fitted**,
 prepare the view, then open it in a destination offered by the host. A fitted
 view is available when the selected result contains an alignment. The latest
-fit stays available when reopening Studio on the same view.
+fit stays available when reopening the PharmacophoreMT panel on the same view.
 
 ## Use the same view from Python
 
@@ -97,8 +98,8 @@ display(original)
 ```
 
 Use `pose="fitted"` when the inspection contains a fitted system.
-`ph.screening.last_studio_fit()` copies the latest Studio report, query and
-captured systems for use in Python.
+`ph.screening.last_studio_fit()` copies the latest report, query and captured
+systems from the PharmacophoreMT panel for use in Python.
 
 ## Screen a local prepared library
 
@@ -174,7 +175,8 @@ run_id = ph.screening.attach_pubchem3d_pilot(
 )
 ```
 
-In Studio, expand **Prepared library screening** and review **PubChem3D pilot**.
+In the PharmacophoreMT panel, expand **Prepared library screening** and review
+**PubChem3D pilot**.
 It uses rigid `seeded_hit` for frame 0 of the supplied reference state. The
 review lists the exact three conformers. Saved inspection retains them in
 the received order. The addon delegates capture, execution and saved reading

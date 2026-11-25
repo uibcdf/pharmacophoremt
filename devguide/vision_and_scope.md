@@ -66,7 +66,7 @@ the design. A tiny demonstration does not establish large-library performance.
 See [core architecture](core_architecture.md) and
 [testing/validation](testing_and_validation.md). The
 [viewer addon plan](viewer_addon_redesign_plan.md) describes authoring and
-scientific workflows in Studio and Python, with separate browser qualification.
+scientific workflows in the PharmacophoreMT panel and Python, with separate browser qualification.
 
 ## Longer-term directions
 

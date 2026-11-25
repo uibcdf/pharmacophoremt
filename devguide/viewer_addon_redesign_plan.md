@@ -10,8 +10,9 @@ their own models and draw sites directly. They can also work from the MolSys
 already in the view and inspect intermediate and final results throughout a
 workflow. An empty view can open and display a model by itself.
 
-Studio → Add-ons organizes the work by task. The Python API binds to the same
-view through `view.addons.pharmacophoremt`. The target for a mature 0.x addon is
+In the Studio/Add-ons card, select Add-ons and open PharmacophoreMT. Its panel
+organizes the work by task. The Python API binds to the same view through
+`view.addons.pharmacophoremt`. The target for a mature 0.x addon is
 coverage of the supported end-to-end PharmacophoreMT workflows in both
 interfaces. Both expose the choices that affect results, the effective inputs
 and the evidence needed to reproduce a run. The Python API also exposes
@@ -63,15 +64,21 @@ TopoMT pockets and other companion results through their owning public
 contracts when a concrete workflow needs them. [Suite responsibilities](../MOLSYSSUITE_GUIDE.md#component-responsibility-map) ·
 [Viewer product boundary](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/devguide/core_and_addon_boundary.md)
 
+Studio is MolSysViewer's native workspace in the Studio/Add-ons card.
+PharmacophoreMT owns the body of its registered panel under Add-ons.
+Use the public addon contract for rendering and interaction. The card and
+its Studio workspace belong to MolSysViewer.
+[Panel ownership contract](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/devguide/addon_panel_widget_contract.md#design-constraints)
+
 Put reusable workflow operations in the public PharmacophoreMT API and
 reuse the supported MolSysSuite provider APIs for their own operations.
 Prepared artifact capture, local execution and verified saved reading work
 from Python without a viewer. The addon owns view input selection, interaction,
 review state and presentation. Receive molecular source acquisition and
 preparation through the provider boundary. Use the same public entry points
-from Studio and independent scripts.
+from the PharmacophoreMT panel and independent scripts.
 
-Register one API per view with the host's `state_factory`. Studio panels,
+Register one API per view with the host's `state_factory`. Addon panels,
 context-menu actions and Python call the same addon operations. Those
 operations resolve explicit inputs, call the public scientific tool, return
 its native result and project to the scene when requested. Keep the scientific
@@ -86,7 +93,7 @@ can create a registered addon's namespace lazily before its workspace is
 enabled. Keep that factory free of rendering and computations. Distinguish
 live-view operations from detached scientific calls and check view lifetime
 when binding an action. Preserve established Python rendering calls without
-requiring the user to open Studio. [View addon manager](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/molsysviewer/addons.py#L1185)
+requiring the user to open the addon panel. [View addon manager](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/molsysviewer/addons.py#L1185)
 
 Displaying a caller-owned model projects the fields supplied for that
 operation. An explicit refresh can read later changes. Registering a model
@@ -95,7 +102,7 @@ through the public copy contract. That copy can retain a live molecular
 reference, so record the source and frame separately any time they affect a
 result. Use the model revision in an evaluation or run and keep that revision
 available after edits. Bind edits to their reviewed base revision so a stale
-Studio or Python edit can be reviewed again before applying it. [Model copy and molecular reference ownership](live_reference_ownership.md#ownership-choices)
+panel or Python edit can be reviewed again before applying it. [Model copy and molecular reference ownership](live_reference_ownership.md#ownership-choices)
 
 Use explicit wrappers where view context, presentation or orchestration adds
 value. Preserve native return types, options, units, failure semantics and
@@ -124,7 +131,7 @@ membership, structure and chemical state on the Python side. [Loaded sources](ht
 [Selection and context menu](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/docs/content/user/viewer/context_menu.md)
 
 Resolve and record the molecular source, atom selection, structure, chemical
-state, units and applicable correspondence. Bind a Studio draft to the values
+state, units and applicable correspondence. Bind an addon panel draft to the values
 it displayed for review. At submission, revalidate the target, revisions and
 resolved values through the host's public read boundary. A changed selection,
 frame or state requires another review or an explicit decision to use the
@@ -258,8 +265,9 @@ Qualify a filled disk and site opacity in a real render before promising them.
 Use `view.attributed_to("pharmacophoremt")` for owned scene objects and
 retain their handles, distinct object and layer tags, and model revisions.
 Attribution is informational. The user can rename, move or delete such
-objects from Studio; Undo can restore visual state. Reconcile the addon's
-overlay list against current scene records before updates and cleanup.
+objects using MolSysViewer's native Studio controls. Undo can restore visual
+state. Reconcile the addon's overlay list against current scene records before
+updates and cleanup.
 Preserve unrelated layer members. Keep model revision recovery as the
 scientific undo path. Keep pointer previews transient. Viewer history can
 coalesce repeated updates to the same object and operation while retaining
@@ -280,7 +288,7 @@ needs it. [Glyph labels](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a5
 [Shape pick payload](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/molsysviewer/js/src/managers/viewer-controller.ts#L273) ·
 [Public entity references](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/tests/shapes/test_shapes.py#L357)
 
-## Studio workspace
+## PharmacophoreMT panel under Add-ons
 
 Begin with a searchable model list and direct open, add-site and build actions.
 Keep the selected model and its source context visible while switching tasks.
@@ -290,9 +298,9 @@ Context-menu actions open a task with the selected target as a draft input.
 Display enough settings to review meaningful defaults before submission. Show
 why an operation is unavailable for the current inputs and how to supply the
 missing prerequisite. Track each enabled workflow against its native method,
-admitted inputs, host capabilities and matching Python and Studio tests.
+admitted inputs, host capabilities and matching Python and panel tests.
 
-| Studio task | Public PharmacophoreMT work | What the user can inspect |
+| Addon panel task | Public PharmacophoreMT work | What the user can inspect |
 | --- | --- | --- |
 | **Models and manual sites** | Native model readers, `InteractionSite` and public copy, composition and curation tools. | Several models, site shapes and constraints, visual filters, variants and source atoms. Link list selection to the scene and support the reverse link where the host supplies stable picking identity. |
 | **Build from one ligand** | `modeler.get_features`, `from_feature_inventory` and `from_ligand` on a prepared ligand frame. | Recognized families, source atoms, chosen sites and the resulting model. |
@@ -311,7 +319,7 @@ receptor inputs. [Modeling capabilities](capability_inventory.md#modeling-routes
 [BindingMT saved association](https://git.uibcdf.org/MolI/bindingmt/src/commit/8e6dc1d424c6814a21d5da3e0c76bbfd496c1fe0/devguide/binding_site_pharmacophore_association.md)
 
 Start coverage with this table. For each task, record the supported method
-and options, prerequisites, Python entry, Studio steps, visual evidence,
+and options, prerequisites, Python entry, panel steps, visual evidence,
 save and replay behavior, and acceptance case. Mark partial coverage and its
 owner in the plan or linked workstream. A workflow is ready in both interfaces
 when each can make the same meaningful choices and reach the same native
@@ -420,7 +428,7 @@ it becomes available. [User workflow](../docs/content/user/chemical_libraries.md
 Use existing readers and writers for native models, feature inventories and
 screening runs. Validate each qualified import or export profile, including the
 native JSON, YAML and SDF paths and the admitted Pharmer or LigandScout
-exchange profiles. Explain any field loss before export. The existing Studio
+exchange profiles. Explain any field loss before export. MolSysViewer's Studio
 file picker is private to its molecular loading flow. Start with explicit
 Python-host paths or previously supplied native objects. Make file location
 clear in the form. Qualify a shared host picker or bounded user file import
@@ -449,7 +457,7 @@ operations. [Viewer state and live capture](https://git.uibcdf.org/MolI/molsysvi
 [Host state and export scope](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/docs/content/developer/addons.md#reference-implementation)
 
 Provide **Copy Python recipe** or export an equivalent operation description
-for each complete Studio workflow. Derive it from the actual choices used by
+for each complete addon panel workflow. Derive it from the actual choices used by
 the shared operation, including selections, frame, state, units, score,
 method, limits and referenced artifacts. Replaying a recipe is an explicit
 user action. Deliver simple recipe replay with the first workflows. Extend
@@ -485,8 +493,8 @@ bounded detached data for messages, scoped styles and accessible keyboard and
 canvas controls. Preserve drafts on recoverable failures. Detach handlers on
 unmount and reject stale responses after a view, endpoint or reviewed input
 changes. Scene changes and their acknowledgements use the host's APIs. Keep
-per-window panel ownership and shared view state consistent across Studio,
-the notebook, and supported popup or desktop hosts. Panel messages are
+per-window panel ownership and shared view state consistent across the
+notebook, canvas and supported popup or desktop hosts. Panel messages are
 addressed to the owning mounted widget. Read shared state on remount and
 refresh other live panels explicitly when needed. During pending or failed
 molecular synchronization, expose only qualified declared read-only panel
@@ -505,10 +513,10 @@ receiving where applicable.
 | Stage | Deliverable | Acceptance |
 | --- | --- | --- |
 | **1. Baseline and host contract** | Map native workflows to host capabilities on the selected pair. Reproduce #193 and exercise discovery, empty and loaded scenes, endpoint lifecycle, shape transfer and physical units. | Record the exact compatibility baseline and verify initial geometry with the real addon. Record the visible render profile for each first-workflow geometry and the gaps that need host work. |
-| **2. Existing-view workflow** | Adopt one renderer and view-scoped API. Open models, author sites, build from a reference ligand, inspect a placed pose, edit variants and save them. Migrate the compatibility entry points. | Complete the existing-complex and empty-canvas journeys below in Studio and Python. Replay the first recipe and run the installed discovery smoke test. Use both journeys for the early usability demo. |
+| **2. Existing-view workflow** | Adopt one renderer and view-scoped API. Open models, author sites, build from a reference ligand, inspect a placed pose, edit variants and save them. Migrate the compatibility entry points. | Complete the existing-complex and empty-canvas journeys below in the PharmacophoreMT panel and Python. Replay the first recipe and run the installed discovery smoke test. Use both journeys for the early usability demo. |
 | **3. Extended authoring and model building** | Broaden geometry coverage and add aligned and rigid consensus, receptor projections and exclusions, complex modeling and regional receiving. Receive free placement, dragging and stable site picking as their host contracts are qualified. | Check geometry, units, directions and normals, alternatives and original provenance. Reproduce placements made with canvas gestures through Python once gestures are supported. Verify nonidentity atom mapping and evaluated-empty recognition using Case H. |
 | **4. Evaluation and comparison** | Expose rigid search, conformer evaluation, model comparison and independent result presentation with inspection by site and pose. | Exercise positive, negative and incomplete outcomes. Verify exact pose identity, score semantics, original and fitted coordinates, veto explanations and a missing geometry control. |
-| **5. Screening, libraries and validation** | Deliver plan review, progress, interruption, resume and inspection on prepared collections. Add paired-run, retrospective and leave-one-out analysis. Receive selected public sources in their own increments. | Studio and Python commit equivalent work and results. An interrupted run retains confirmations and resumes outstanding work. Reopening the panel recovers progress. Check exclusive writer ownership, saved reader handoff, and export with failures and pending counts intact. |
+| **5. Screening, libraries and validation** | Deliver plan review, progress, interruption, resume and inspection on prepared collections. Add paired-run, retrospective and leave-one-out analysis. Receive selected public sources in their own increments. | The PharmacophoreMT panel and Python commit equivalent work and results. An interrupted run retains confirmations and resumes outstanding work. Reopening the panel recovers progress. Check exclusive writer ownership, saved reader handoff, and export with failures and pending counts intact. |
 | **6. Reproducibility, usability and delivery** | Qualify workspace replay, recipe export, representative large result pages, documentation and installation. Obtain user feedback on visualization only, modeling from an existing view, and recoverable screening. | Reopen saved models and runs from a new process with exact meanings and recoverable missing assets. Check live notebook and selected desktop and popup hosts, clean installed packages, and the declared public provider versions and geometry profiles. Record remaining experimental scopes. |
 
 - **Existing complex.** Superpose an external model, place a manual site using
@@ -528,7 +536,7 @@ receiving where applicable.
   reflect the owned models and current representations. Preserve an unrelated
   shape throughout the sequence. Assert visible geometry and that adding
   another site preserves a deliberately chosen camera. Repeat drawing and
-  teardown in the canvas popup and the independent Studio window.
+  teardown in the canvas popup and the independent Studio/Add-ons window.
 
 Check numerical parity first with the small reference-ligand control. The
 archived prepared ERα fragment offers a reproducible complex with a placed EST
@@ -547,7 +555,7 @@ on the delivered scope and the existing mature-series roadmap.
 
 ## Verification that applies across stages
 
-- Compare the effective Python and Studio requests with direct native calls.
+- Compare the effective Python and addon panel requests with direct native calls.
   Check the returned model or report and its provenance independently of the
   visible glyphs. Use explicit physical units and declared numerical tolerances.
 - Check rendering of distinct shape types and overlapping models, the selected

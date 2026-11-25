@@ -140,7 +140,7 @@ this is one supplied conformer per CID and no activity/affinity/stock benchmark.
 Raw/derived molecular payloads remain local; scalar/provenance evidence is public.
 The reusable collection contract is [MolSysMT #624](https://github.com/uibcdf/molsysmt/issues/624).
 
-On 2026-11-24, [Studio and Python received the same prepared snapshots](viewer_addon_workflow.md#pubchem3d-pilot-screening--2026-11-24).
+On 2026-11-24, [The PharmacophoreMT panel and Python received the same prepared snapshots](viewer_addon_workflow.md#pubchem3d-pilot-screening--2026-11-24).
 Run capture verifies the snapshot bytes and preserves the CID and conformer
 provenance through native recovery. This route starts from a local prepared
 capsule. General acquisition and managed-library support remain under review.

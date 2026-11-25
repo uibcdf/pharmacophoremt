@@ -12,14 +12,14 @@ The active workspace is `MolI_dev@3.14`.
 
 PharmacophoreMT now owns local worker execution, exact prepared-file capture
 and the bounded PubChem3D preset through `LocalPreparedScreeningRun`. The addon
-uses that API from Studio and its view-scoped Python facade. Provider work
-for acquisition and molecular collections remains with MolSysMT. Studio can
+uses that API from the PharmacophoreMT panel and its view-scoped Python facade. Provider work
+for acquisition and molecular collections remains with MolSysMT. The panel can
 continue with native saved-run comparison and validation in parallel.
 [Implementation and evidence](viewer_addon_workflow.md#headless-prepared-screening-api--2026-11-24)
 
 ## Viewer PubChem3D pilot — 2026-11-24
 
-Studio and Python receive the three prepared conformers with verified snapshot
+The panel and Python receive the three prepared conformers with verified snapshot
 bytes and source identities. A bounded rigid `seeded_hit` run retains the
 original work and occurrence keys through native interruption and recovery.
 Continue with source acquisition, larger collection execution and validation.
@@ -29,7 +29,7 @@ The next source-only tag follows completion and qualification of the
 
 ## Viewer prepared library screening — 2026-11-24
 
-Studio can review the native plan and run or resume local placed screening
+The panel can review the native plan and run or resume local placed screening
 through the bounded Linux worker. The native writer preserves confirmations
 and the saved reader inspects the closed database. Continue with public-source
 receiving, larger collection execution and fuller scientific result inspection.
@@ -37,7 +37,7 @@ receiving, larger collection execution and fuller scientific result inspection.
 
 ## Viewer ligand consensus and pose inspection — 2026-11-24
 
-Studio receives the aligned, aligned-clique and rigid consensus tools, and can
+The panel receives the aligned, aligned-clique and rigid consensus tools, and can
 inspect original and fitted poses from a frame or prepared conformer run in an
 independent Viewer result. The prepared library workstream continues through
 acquisition and recoverable execution.
@@ -45,11 +45,11 @@ acquisition and recoverable execution.
 
 ## View-scoped MolSysViewer workspace — 2026-11-24
 
-Studio and Python now share the native-model and manual authoring workflows,
+The panel and Python now share the native-model and manual authoring workflows,
 reference-ligand construction and placed-pose evaluation. The workspace also
 receives closed prepared-run progress snapshots. Continue the
 [redesign plan](viewer_addon_redesign_plan.md) records the staged modeling
-routes, pose presentation and recoverable Studio execution.
+routes, pose presentation and recoverable execution from the panel.
 [Implementation and evidence](viewer_addon_workflow.md#view-scoped-workspace--2026-11-24)
 
 ## Cached MolSysViewer overlay contract — 2026-11-24

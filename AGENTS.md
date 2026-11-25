@@ -103,6 +103,14 @@ receipts instead of accumulating execution history in the checkpoint. Keep the
 roadmap and owning workstream/report consistent with the implemented state and
 the accepted mature-0.x plan; preserve earlier evidence and run identities.
 
+## MolSysViewer addon boundary
+
+In MolSysViewer's Studio/Add-ons card, PharmacophoreMT owns its registered
+panel body under Add-ons. Studio is the native MolSysViewer area. Name the
+PharmacophoreMT panel explicitly in navigation, documentation and evidence.
+Integrate through the public addon and Viewer APIs. Route changes to native
+Studio or the shared card to MolSysViewer. See the [addon redesign plan](devguide/viewer_addon_redesign_plan.md#ownership-and-shared-operations).
+
 ## Public and internal argument contracts
 
 At Liliana's direction (2026-11-12), public callable APIs use ArgDigest and expose

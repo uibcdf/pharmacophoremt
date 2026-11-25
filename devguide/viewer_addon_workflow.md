@@ -5,7 +5,7 @@
 `pharmacophoremt.screening.LocalPreparedScreeningRun` now owns local prepared
 artifact capture, the offline PubChem3D preset, worker lifecycle and verified
 native readback. The viewer facade resolves the selected model, calls the
-public runner and connects it to a View. Studio keeps its existing review,
+public runner and connects it to a View. The PharmacophoreMT panel keeps its existing review,
 start, resume and inspect controls. `PreparedScreeningRun` and
 `ScreeningRunView` still define the execution and persistence semantics.
 [Native recipe](../docs/content/cookbook/recoverable_prepared_screening.md#run-in-a-bounded-local-process)
@@ -27,7 +27,7 @@ tracked in [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664) and
 [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646), respectively.
 
 The same three-conformer Jupyter scenario passed in Chromium 158 after the
-move. Studio remounted with one saved work item, resumed the other two and
+move. The PharmacophoreMT panel remounted with one saved work item, resumed the other two and
 displayed all three original outcomes. Both controls passed with zero page
 errors. The worker reached 365 MiB peak RSS, and aggregate process RSS peaked
 at 2,494 MiB under a 3 GiB monitored stop threshold on one logical CPU.
@@ -48,7 +48,7 @@ relocation from the previous checkout. The run capture verifies each prepared
 file's expected size and SHA-256 against the bytes it saves. The native plan
 retains the manifest and receiving-plan hashes plus each CID, conformer ID,
 snapshot identity and declared upstream SDF identity. The original SDFs remain
-producer-owned. Studio can review the exact work keys before launch and inspect
+producer-owned. The PharmacophoreMT panel can review the exact work keys before launch and inspect
 them alongside the native scores after the writer closes.
 
 The Linux worker admits rigid `seeded_hit` with up to 10,000 trials per input
@@ -91,7 +91,7 @@ The wheel used the existing development dependencies.
 
 ## Prepared library screening — 2026-11-24
 
-The Studio workflow receives a native `PreparedRunPlan` and an ordered local
+The addon panel workflow receives a native `PreparedRunPlan` and an ordered local
 H5MSM collection declared in Python. It presents the captured query/manifest
 identities, method, score, effective settings, and output location before
 launch. The request binds the exact query and recipe and hashes each copied
@@ -127,7 +127,7 @@ The selected `MolI_dev@3.14` source suite passed 196 cases covering the addon,
 prepared library reference and recovery, saved-plan inspection, writer controls
 and prepared screening. The live `PHMT_BROWSER_SCENARIO=prepared_run` scenario
 uses a two-pose analytical control. Chromium 158 confirmed one pose, remounted
-Studio, recovered its saved progress, resumed the pending pose and inspected
+the addon panel, recovered its saved progress, resumed the pending pose and inspected
 both outcomes in the closed database. The negative outcome retained its zero
 score. Both controls passed with zero page errors. The run used one allowed
 CPU and one numerical thread. The scientific worker reached 404 MiB peak RSS.
@@ -146,7 +146,7 @@ behavior with the existing dependency environment.
 Two or more distinct prepared ligand selections in the visible structure can
 feed reference-anchored aligned, aligned-clique or rigid consensus.
 The notebook API also accepts native prepared ligand records with independent
-systems, frames and states. Studio reports the selected method and its bounds,
+systems, frames and states. The addon panel reports the selected method and its bounds,
 keeps each hypothesis as a separate revision and exposes its site support.
 
 The pose inspector evaluates the declared selection on the visible frame or a
@@ -157,7 +157,7 @@ axis. An unresolved ensemble retains its report. Unavailable geometry and
 capture failures keep their own status. `scene.prepare_pose` uses the public
 MolSysViewer presentation service, which initializes and owns an independent
 result View. Each panel releases its unpresented views on unmount. The latest
-Studio inspection stays available through `screening.last_studio_fit()`.
+addon panel inspection stays available through `screening.last_studio_fit()`.
 
 The focused suite passed 138 source cases in `MolI_dev@3.14`. It covers all
 three consensus routes, site support, a permuted atom selection, native
@@ -168,7 +168,7 @@ checkouts were MolSysViewer `2a58c31d` and MolSysMT `be9aadc0`.
 The live `PHMT_BROWSER_SCENARIO=consensus_pose` scenario in Jupyter builds an
 aligned consensus from two prepared selections and evaluates a third through
 the prepared-conformer route. It presents the fitted pose with the query,
-remounts Studio with the presented view still open and recovers the original
+remounts the addon panel with the presented view still open and recovers the original
 pose from the retained inspection. Chromium 158 observed five consensus sites
 and a fitted eight-atom child with six shape objects while the original View
 retained its 24 atoms. The three controls completed with no page errors.
@@ -179,7 +179,7 @@ stop threshold. [User workflow](../docs/content/cookbook/viewer_addon.md#build-c
 ## View-scoped workspace — 2026-11-24
 
 `view.addons.pharmacophoremt` now owns model revisions and overlay handles for
-one view. Studio uses the same Python operations for native JSON, manual sites,
+one view. The addon panel uses the same Python operations for native JSON, manual sites,
 curation, model comparison, reference-ligand construction, bounded donor and
 aromatic receptor projections, complex models from stored observations, and
 placed-pose evaluation. Confirming a molecular task checks the reviewed source identity,
@@ -200,7 +200,7 @@ The current browser scenario uses a fresh notebook and the existing provider
 launcher. Set `PHMT_BROWSER_SCENARIO=workspace` to exercise authoring a disk,
 opening the same model twice and preserving independent shapes. With a
 prepared ligand loaded in the fixture, the scenario also builds a reference
-query and evaluates the original pose through Studio.
+query and evaluates the original pose through the addon panel.
 
 The selected source suite passed 80 cases in `MolI_dev@3.14`, including
 the addon, native I/O, reference ligand, prepared-run recovery and regional
