@@ -183,6 +183,30 @@ the received order. The addon delegates capture, execution and saved reading
 to `LocalPreparedScreeningRun`. Use the [same workflow without MolSysViewer](recoverable_prepared_screening.md#run-in-a-bounded-local-process)
 from a script or notebook. Automatic PubChem3D acquisition is a separate increment.
 
+## Browse saved screening work
+
+Choose an attached run under **Saved screening runs**, then open
+**Browse saved work items**. **Browse work** loads up to 20 work items
+in their original manifest order. Use **Previous page** or **Next page**
+and filter by saved status or exact source key. Select an item to inspect
+its original work and occurrence identities, attempts and confirmed score
+or failure. Pending work remains available for inspection while its
+unpublished evidence stays in the native run.
+
+Attach a closed native run from Python with `ph.screening.inspect_saved()`
+or reopen a saved project. The Python facade exposes the same operations:
+
+```python
+page = ph.screening.page_saved_work(attachment_id, limit=20, status="not_matched")
+if page["records"]:
+    key = page["records"][0]["work_key"]
+    original = ph.screening.inspect_saved_work(attachment_id, key)
+```
+
+Use `next_offset` for the next page with the same filters. The panel
+receives saved files up to 8 MiB. Python supports larger files, and the
+native reader verifies the complete saved run on each open.
+
 ## Compare two saved screening runs
 
 Attach two closed runs with `ph.screening.inspect_saved(path, name=...)`, or

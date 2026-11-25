@@ -8,12 +8,18 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Viewer saved work browsing — 2026-11-25
+
+Browse bounded pages of declared work in original manifest order and
+inspect native evidence by exact work key. Filters use the saved status
+and literal source identity. Continue with ranking, linked poses and recipes.
+[Workflow and evidence](viewer_addon_workflow.md#saved-work-pages-in-the-addon--2026-11-25)
+
 ## Managed query overlays after Viewer replay — 2026-11-25
 
 The v3 project validates the source query revision and exact archived
 shapes. Reopening attaches their original Viewer handles to the new query
-revision, with controls for site visibility and overlay removal. Continue
-with paged saved-run inspection and portable recipes.
+revision, with controls for site visibility and overlay removal.
 [Workflow and evidence](viewer_addon_workflow.md#managed-query-overlays-after-reopening--2026-11-25)
 
 ## Viewer linked session projects — 2026-11-25

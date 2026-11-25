@@ -46,6 +46,7 @@ _COMPARISON_ITEMS = 256
 _NATIVE_JSON_BYTES = 1024**2
 _PROJECT_RUN_BYTES = 8 * 1024**2
 _PROJECT_SESSION_BYTES = 32 * 1024**2
+_SAVED_WORK_PAGE_SIZE = 20
 _LOO_OPTIONS = {
     "consensus_method": "aligned_cliques",
     "max_graph_nodes": 64,
@@ -250,6 +251,24 @@ function render({ model, el }) {
         <p id="pharmt-run-help">Use Python inspect_saved after the writer closes to attach a run.</p>
         <pre id="pharmt-progress" aria-live="polite"></pre>
         <details class="pharmt-task">
+          <summary>Browse saved work items</summary>
+          <label>Work status <select id="pharmt-work-filter">
+            <option value="">All work</option><option value="matched">Matched</option>
+            <option value="not_matched">Not matched</option><option value="failed">Failed</option>
+            <option value="pending">Pending</option>
+          </select></label>
+          <label>Exact source key <input id="pharmt-work-source" placeholder="All sources"></label>
+          <div class="pharmt-actions">
+            <button data-action="page_saved_work">Browse work</button>
+            <button data-action="page_saved_work" data-page-step="-1" disabled>Previous page</button>
+            <button data-action="page_saved_work" data-page-step="1" disabled>Next page</button>
+          </div>
+          <p id="pharmt-work-page" aria-live="polite"></p>
+          <label>Work item <select id="pharmt-work-item"></select></label>
+          <button data-action="inspect_saved_work" disabled>Inspect work item</button>
+          <pre id="pharmt-work-detail" aria-live="polite"></pre>
+        </details>
+        <details class="pharmt-task">
           <summary>Compare two saved runs</summary>
           <label for="pharmt-baseline-run">Baseline run</label>
           <select id="pharmt-baseline-run"></select>
@@ -366,6 +385,8 @@ function render({ model, el }) {
   let preparedReview = null;
   let preparedState = null;
   let comparisonRequest = 0;
+  let workRequest = 0;
+  let workPage = null;
   let cohortText = null;
   let comparing = false;
   let validationRequest = 0;
@@ -406,7 +427,13 @@ function render({ model, el }) {
     fill("overlay", msg.overlays, msg.overlay);
     const modelIds = new Set(msg.models.map(row => row.id));
     fill("project-overlay", msg.overlays.filter(row => modelIds.has(row.id)), undefined, "Choose an overlay (optional)");
+    const priorRun = value("run");
     fill("run", msg.runs, msg.selected_run);
+    if (priorRun !== value("run")) resetSavedWork();
+    if (msg.saved_work_request === workRequest) {
+      if (msg.saved_work_page) renderSavedWork(msg.saved_work_page);
+      if (msg.saved_work_detail !== undefined) find("work-detail").textContent = msg.saved_work_detail;
+    }
     fill("baseline-run", msg.runs, undefined, "Choose the baseline run");
     fill("comparison-run", msg.runs, undefined, "Choose the comparison run");
     if (msg.saved_comparison_request === comparisonRequest) {
@@ -523,6 +550,36 @@ function render({ model, el }) {
     find("run-comparison").replaceChildren();
     updateRunComparison();
   }
+
+  function renderSavedWork(page) {
+    workPage = page;
+    const rows = page?.records ?? [];
+    let label = "";
+    if (page && rows.length === 0) label = "No work items match.";
+    if (rows.length === 1) label = `Work item ${page.offset + 1}`;
+    if (rows.length > 1) label = `Work items ${page.offset + 1}–${page.offset + rows.length}`;
+    find("work-page").textContent = label;
+    fill("work-item", rows.map(row => ({
+      id: row.work_key, label: `${row.work_key} · ${row.source_key} · ${row.occurrence_key}`,
+    })), rows[0]?.work_key, "Choose a work item");
+    el.querySelector('[data-page-step="-1"]').disabled = !page?.offset;
+    el.querySelector('[data-page-step="1"]').disabled = page?.next_offset == null;
+    el.querySelector('[data-action="inspect_saved_work"]').disabled = !rows.length;
+  }
+
+  function resetSavedWork() {
+    ++workRequest;
+    renderSavedWork(null);
+    find("work-detail").textContent = "";
+  }
+
+  for (const id of ["run", "work-filter", "work-source"]) {
+    find(id).addEventListener("input", resetSavedWork, listen);
+  }
+  find("work-item").addEventListener("input", () => {
+    ++workRequest;
+    find("work-detail").textContent = "";
+  }, listen);
 
   function renderRunComparison(result) {
     const target = find("run-comparison");
@@ -731,6 +788,18 @@ function render({ model, el }) {
         find("run-comparison").textContent = "Comparing saved runs…";
         updateRunComparison();
       }
+      if (id === "page_saved_work" || id === "inspect_saved_work") {
+        payload.saved_work_request = ++workRequest;
+        find("work-detail").textContent = "Reading saved work…";
+        if (id === "page_saved_work") {
+          const step = Number(button.dataset.pageStep);
+          payload.offset = step > 0 ? workPage.next_offset : step < 0 ? Math.max(0, workPage.offset - workPage.limit) : 0;
+          payload.status = value("work-filter") || null;
+          payload.source_key = value("work-source") || null;
+        } else {
+          payload.work_key = value("work-item");
+        }
+      }
       if (id === "review_validation") {
         const lines = field => value(field).split("\\n").map(line => line.trim()).filter(Boolean);
         Object.assign(payload, {
@@ -912,6 +981,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         "refresh_pharmacophore",
         "inspect_model",
         "inspect_saved",
+        "page_saved_work",
+        "inspect_saved_work",
         "compare_saved",
         "prepared_status",
     )
@@ -1070,6 +1141,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     saved_comparison_error=str(exc)[:1000],
                 )
                 return
+            if action in {"page_saved_work", "inspect_saved_work"}:
+                self._refresh_workspace(
+                    workspace,
+                    saved_work_request=values.get("saved_work_request"),
+                    saved_work_detail=str(exc)[:1000],
+                )
+                return
             self._refresh_workspace(
                 workspace,
                 message=str(exc)[:1000],
@@ -1133,6 +1211,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "saved_comparison_request": values.get("saved_comparison_request"),
                 "saved_comparison": self._compare_saved(workspace.screening, values),
             }
+        elif action in {"page_saved_work", "inspect_saved_work"}:
+            state = self._saved_work_action(workspace.screening, action, values)
         elif action == "clear_frame_scores":
             workspace.screening.clear_frame_scores()
         elif action == "review_validation":
@@ -1229,6 +1309,45 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         else:
             return
         self._refresh_workspace(workspace, **{"message": "", **state})
+
+    @staticmethod
+    def _saved_work_action(screen, action, values):
+        attachment = values.get("run_id")
+        saved = screen._saved_run(attachment)
+        if Path(saved["path"]).stat().st_size > _COMPARISON_RUN_BYTES:
+            raise ValueError("Use Python for saved screening runs larger than 8 MiB.")
+        state = {"saved_work_request": values.get("saved_work_request")}
+        if action == "page_saved_work":
+            state["saved_work_page"] = screen.page_saved_work(
+                attachment,
+                offset=values.get("offset", 0),
+                limit=_SAVED_WORK_PAGE_SIZE,
+                status=values.get("status"),
+                source_key=values.get("source_key"),
+            )
+            state["saved_work_detail"] = ""
+            return state
+        report = screen.inspect_saved_work(attachment, values.get("work_key"))
+        work = report["work_item"]
+        attempts = report["attempts"]
+        lines = [
+            f"Run {report['run_id']} · {work['work_key']}",
+            f"Source {work['source_key']} · occurrence {work['occurrence_key']}",
+            f"{report['status']} · {attempts['started']} started · {attempts['committed']} confirmed",
+        ]
+        outcome = report["outcome"]
+        if outcome is not None:
+            score = outcome["ranking_score"]
+            lines.append(
+                "Unscored"
+                if score is None
+                else f"Score {score:g} · {outcome['score_method']}"
+            )
+            error = outcome["native_result"].get("error")
+            if error:
+                lines.append(str(error)[:400])
+        state["saved_work_detail"] = "\n".join(lines)
+        return state
 
     def _project_action(self, workspace, action, values):
         view = workspace._view()

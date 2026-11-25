@@ -432,6 +432,44 @@ async function reopenLinkedSession(managed=false){
  }
  await page.screenshot({path:base+'/linked-session.png'});
 }
+async function inspectSavedWorkPages(){
+ const addons = page.getByRole('button',{name:'Add-ons',exact:true});
+ if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await addons.click();
+ await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
+ await page.getByText('Saved screening runs',{exact:true}).click();
+ await page.locator('#pharmt-run').selectOption({index:1});
+ await page.getByText('Browse saved work items',{exact:true}).click();
+ const pageLabel = page.locator('#pharmt-work-page');
+ const detail = page.locator('#pharmt-work-detail');
+ const browse = page.getByRole('button',{name:'Browse work',exact:true});
+ const inspect = page.getByRole('button',{name:'Inspect work item',exact:true});
+ await browse.click();
+ await pageLabel.filter({hasText:'Work items 1–20'}).waitFor();
+ await page.getByRole('button',{name:'Next page',exact:true}).click();
+ await pageLabel.filter({hasText:'Work items 21–23'}).waitFor();
+ await inspect.click();
+ await detail.filter({hasText:'pending · 0 started · 0 confirmed'}).waitFor();
+ await page.getByRole('button',{name:'Previous page',exact:true}).click();
+ await pageLabel.filter({hasText:'Work items 1–20'}).waitFor();
+ results.push({control:'manifest-order pages preserve the pending work item on page two'});
+
+ await page.locator('#pharmt-work-source').fill('shared');
+ await page.locator('#pharmt-work-filter').selectOption('not_matched');
+ await browse.click();
+ await pageLabel.filter({hasText:'Work item 1'}).waitFor();
+ await inspect.click();
+ await detail.filter({hasText:'Score 0 · checked_pose_coverage@1'}).waitFor();
+ assert.match(await detail.innerText(),/work:01/);
+ await page.locator('#pharmt-work-filter').selectOption('failed');
+ await browse.click();
+ await pageLabel.filter({hasText:'Work item 1'}).waitFor();
+ await inspect.click();
+ await detail.filter({hasText:'fixture source unavailable'}).waitFor();
+ assert.match(await detail.innerText(),/Unscored/);
+ results.push({control:'exact source and status filters distinguish a confirmed zero from a native failure'});
+ await page.screenshot({path:base+'/saved-work-pages.png'});
+}
 try{
  await page.goto(`http://127.0.0.1:${connection.port}/lab/workspaces/phmt-${Date.now()}/tree/${notebook}?token=${connection.token}`,{waitUntil:'domcontentloaded'});
  await page.locator('.jp-Notebook .jp-CodeCell').first().waitFor({timeout:60000});
@@ -440,7 +478,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (!await addonTab.isVisible()) {
    const hotspot = page.getByRole('button',{name:'Show canvas controls',exact:true});
@@ -474,6 +512,8 @@ try{
   await reopenLinkedSession();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace_bound_overlay') {
   await reopenLinkedSession(true);
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'saved_work_pages') {
+  await inspectSavedWorkPages();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

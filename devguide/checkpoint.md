@@ -80,10 +80,16 @@ handles and exposes per-site visibility and whole-overlay removal. The
 record retains archived visibility and unrelated shapes.
 [Managed overlay workflow and evidence](viewer_addon_workflow.md#managed-query-overlays-after-reopening--2026-11-25)
 
+The panel and Python browse saved work by original manifest order, saved
+status and exact source key. The selected item returns its native
+confirmation, attempts and score or failure.
+[Saved work workflow and evidence](viewer_addon_workflow.md#saved-work-pages-in-the-addon--2026-11-25)
+
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
-when their public contracts are available. Continue with paged saved-run
-inspection by work identity, followed by portable operation recipe references.
+when their public contracts are available. Continue with ranking saved
+results by an explicit criterion and opening exact available poses.
+Portable operation recipe references remain a separate slice.
 Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking are tracked in

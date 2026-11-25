@@ -1,5 +1,38 @@
 # MolSysViewer addon workflow
 
+## Saved work pages in the addon — 2026-11-25
+
+The Python facade and panel browse native work in original manifest order.
+The panel receives up to 20 mappings per page and applies the native saved
+status and exact source key filters. Selection uses the original work key
+and returns the native outcome and attempts. A valid zero is displayed with
+its score method. A failed item retains its diagnostic, and a staged item
+remains pending without exposing its unpublished outcome.
+
+Browsing, inspection and paired comparison use the same closed-run reader
+and verify a project-bound attachment against its original run checksum.
+The panel admits native result files up to 8 MiB. The visible page limits
+retained rows. The full native file is verified on each open.
+[User workflow](../docs/content/cookbook/viewer_addon.md#browse-saved-screening-work)
+
+The selected source suite passed 226 cases with MolSysViewer `2a58c31d`
+and MolSysMT `be9aadc06`. The browsing control verified page boundaries,
+intersecting literal source and status filters, a confirmed zero, a failed
+item, a staged pending item and unchanged database bytes. Checks used
+one allowed CPU and one numerical thread. Peak process RSS was 564 MiB
+under a 3 GiB address-space cap.
+
+The live `PHMT_BROWSER_SCENARIO=saved_work_pages` run passed in Chromium
+158 with zero page errors. The panel navigated a 23-work-item run in
+both directions, inspected a pending item on page two, and intersected
+source and status filters to inspect the confirmed zero and the failed
+outcome. Peak browser-family RSS was 2,177 MiB on one allowed CPU with
+a monitored 3 GiB family limit.
+
+An offline wheel verified all 246 declared resources and addon discovery.
+A fresh installed process reopened a linked project and read its pending
+work page and original work detail. Peak process RSS was 347 MiB.
+
 ## Managed query overlays after reopening — 2026-11-25
 
 The optional v3 binding records the exact native query file checksum and

@@ -795,6 +795,64 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out():
         widget.on_unmount(view)
 
 
+def test_addon_pages_saved_work_and_reads_original_item_evidence(saved):
+    original = saved.path.read_bytes()
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        screening = view.addons.pharmacophoremt.screening
+        handle = screening.inspect_saved(saved.path)["attachment_id"]
+        first = screening.page_saved_work(handle, limit=2)
+        assert [row["work_key"] for row in first["records"]] == ["alpha", "beta"]
+        assert first["next_offset"] == 2
+        second = screening.page_saved_work(handle, offset=first["next_offset"], limit=2)
+        assert [row["work_key"] for row in second["records"]] == ["gamma", "delta"]
+        assert second["next_offset"] == 4
+        last = screening.page_saved_work(handle, offset=4, limit=2)
+        assert [row["work_key"] for row in last["records"]] == ["epsilon"]
+        assert last["next_offset"] is None
+        selected = screening.page_saved_work(
+            handle, status="not_matched", source_key="source:repeated"
+        )
+        assert [row["work_key"] for row in selected["records"]] == ["beta"]
+        assert screening.page_saved_work(handle, source_key="missing")["records"] == []
+        assert (
+            screening.inspect_saved_work(handle, "beta")["outcome"]["ranking_score"]
+            == 0
+        )
+        assert screening.inspect_saved_work(handle, "gamma")["status"] == "failed"
+        pending = screening.inspect_saved_work(handle, "delta")
+        assert pending["outcome"] is None and pending["attempts"]["staged"] == 1
+        with pytest.raises(ValueError, match="positive integer"):
+            screening.page_saved_work(handle, limit=0)
+
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        messages = []
+        widget.send = messages.append
+        widget.on_mount(view)
+        payload = {"run_id": handle, "saved_work_request": 7}
+        widget.handle_action(view, "page_saved_work", {**payload, "status": "pending"})
+        assert messages[-1]["saved_work_request"] == 7
+        assert [
+            row["work_key"] for row in messages[-1]["saved_work_page"]["records"]
+        ] == ["delta", "epsilon"]
+        widget.handle_action(
+            view, "inspect_saved_work", {**payload, "work_key": "beta"}
+        )
+        assert "Score 0 · seeded_hit@1" in messages[-1]["saved_work_detail"]
+        widget.handle_action(
+            view, "inspect_saved_work", {**payload, "work_key": "gamma"}
+        )
+        assert "failed" in messages[-1]["saved_work_detail"]
+        assert "Unscored" in messages[-1]["saved_work_detail"]
+        widget.handle_action(
+            view, "inspect_saved_work", {**payload, "work_key": "delta"}
+        )
+        assert "pending" in messages[-1]["saved_work_detail"]
+        assert "Score" not in messages[-1]["saved_work_detail"]
+        widget.on_unmount(view)
+    assert saved.path.read_bytes() == original
+
+
 def test_project_reopens_exact_native_query_and_closed_result(tmp_path, prepared_run):
     from pharmacophoremt_results import ScreeningRunStore
 

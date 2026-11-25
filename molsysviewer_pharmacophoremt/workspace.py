@@ -1,7 +1,7 @@
 """View-scoped operations shared by Python and the PharmacophoreMT panel."""
 
 from collections.abc import Callable
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, closing, contextmanager
 from copy import deepcopy
 from hashlib import sha256
 from inspect import signature
@@ -73,6 +73,8 @@ _METHODS = {
         "frame_score_report",
         "clear_frame_scores",
         "inspect_saved",
+        "page_saved_work",
+        "inspect_saved_work",
         "compare_saved",
         "plan_prepared",
         "attach_prepared",
@@ -1398,6 +1400,43 @@ class Screening:
         return self._remember_saved(path, name, snapshot, configuration)
 
     @arg_digest(config=_CONFIG)
+    def page_saved_work(
+        self,
+        attachment_id,
+        *,
+        offset=0,
+        limit=20,
+        status=None,
+        source_key=None,
+        skip_digestion=False,
+    ):
+        """Read a bounded manifest-order page of exact saved work identities."""
+        if type(offset) is not int or offset < 0:
+            raise ValueError("The work page offset must be a nonnegative integer.")
+        if type(limit) is not int or limit <= 0:
+            raise ValueError("The work page limit must be a positive integer.")
+        with self._open_saved(attachment_id) as reader:
+            configuration = reader.configuration
+            with closing(
+                reader.work_items(status=status, source_key=source_key)
+            ) as rows:
+                records = list(islice(rows, offset, offset + limit + 1))
+        return {
+            "run_id": configuration["run_id"],
+            "work_sha256": configuration["work_sha256"],
+            "offset": offset,
+            "limit": limit,
+            "next_offset": offset + limit if len(records) > limit else None,
+            "records": records[:limit],
+        }
+
+    @arg_digest(config=_CONFIG)
+    def inspect_saved_work(self, attachment_id, work_key, *, skip_digestion=False):
+        """Return the original native work item, outcome and attempt counts."""
+        with self._open_saved(attachment_id) as reader:
+            return reader.work_item(work_key)
+
+    @arg_digest(config=_CONFIG)
     def compare_saved(
         self,
         cohort,
@@ -1428,32 +1467,41 @@ class Screening:
             arms = []
             for arm in (baseline, comparison):
                 fields = dict(arm)
-                saved = self._saved_run(fields.pop("attachment_id"))
                 if "run_view" in fields:
                     raise ValueError("Use an attachment ID to select each saved run.")
-                job = saved["job"]
-                if saved["exact_run"] is not None:
-                    view, _ = readers.enter_context(
-                        _exact_run(Path(saved["path"]), saved["exact_run"])
-                    )
-                else:
-                    view = readers.enter_context(
-                        job.open_results()
-                        if job is not None
-                        else ScreeningRunView.open(
-                            saved["path"],
-                            allow_legacy=saved["configuration"]["format"]
-                            == "pharmacophoremt.reference-ledger@1",
-                        )
-                    )
-                if view.configuration != saved["configuration"]:
-                    raise ValueError(
-                        "A saved run's identity changed. Attach it again from Python."
-                    )
+                view = readers.enter_context(
+                    self._open_saved(fields.pop("attachment_id"))
+                )
                 arms.append(dict(fields, run_view=view))
             return validation.compare_screening_runs(
                 cohort, *arms, ef_fractions=ef_fractions, bedroc_alpha=bedroc_alpha
             )
+
+    @contextmanager
+    def _open_saved(self, attachment_id):
+        self._workspace._view()
+        saved = self._saved_run(attachment_id)
+        with ExitStack() as readers:
+            if saved["exact_run"] is not None:
+                reader, _ = readers.enter_context(
+                    _exact_run(Path(saved["path"]), saved["exact_run"])
+                )
+            else:
+                job = saved["job"]
+                reader = readers.enter_context(
+                    job.open_results()
+                    if job is not None
+                    else ScreeningRunView.open(
+                        saved["path"],
+                        allow_legacy=saved["configuration"]["format"]
+                        == "pharmacophoremt.reference-ledger@1",
+                    )
+                )
+            if reader.configuration != saved["configuration"]:
+                raise ValueError(
+                    "A saved run's identity changed. Attach it again from Python."
+                )
+            yield reader
 
     def _saved_run(self, attachment_id):
         if (
