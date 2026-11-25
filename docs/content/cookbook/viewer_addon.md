@@ -100,12 +100,58 @@ Use `pose="fitted"` when the inspection contains a fitted system.
 `ph.screening.last_studio_fit()` copies the latest Studio report, query and
 captured systems for use in Python.
 
-Run library screening through the
+## Screen a local prepared library
+
+Attach an ordered set of self-contained local H5MSM snapshots from Python.
+Each record has a `path`, `work_key`, `source_key` and `occurrence_key`.
+Supply the producer's compatibility declarations as described in the native
 [prepared screening workflow](recoverable_prepared_screening.md).
-After its writer closes, call
-`ph.screening.inspect_saved("screening.sqlite3")` to make a detached progress
-snapshot available under **Saved screening runs**. Repeating the call
-refreshes the snapshot after additional work is confirmed.
+Use a new directory under an existing parent for the run.
+
+```python
+plan = ph.screening.plan_prepared(
+    revision,
+    compatibility=compatibility,
+    evaluation_options={"structure_index": 0, "chemical_state": "reference"},
+)
+run_id = ph.screening.attach_prepared(
+    "my-screening-run",
+    plan=plan,
+    records=records,
+    name="Prepared library",
+    local_execution=True,
+)
+```
+
+Set `local_execution=True` when the host's policy permits the local route.
+It supports pose evaluation on Linux with up to 32 prepared snapshots of
+8 MiB each. The worker uses one CPU and one numerical thread. Larger runs
+and other methods can use the native workflow in a qualified execution
+environment.
+
+In **Prepared library screening**, choose the attached run and select
+**Review plan**. Check the query, ordered work, score criterion and effective
+options. Set **Confirmations this pass** to pause after a fixed number of
+new confirmations, or leave it empty to process all pending work. Select
+**Start or resume screening**. **Stop after current work** requests a stop
+at the next confirmation boundary.
+
+The run directory retains the query, plan, ordered manifest, prepared input
+copies and native SQLite database. After the worker closes, use **Inspect
+saved progress** to see confirmed outcomes and their scores, including
+unmatched outcomes scored zero. Reopen the same job after changing views
+or kernels by calling
+`ph.screening.attach_prepared("my-screening-run", local_execution=True)`.
+The scientific runtime must still match the saved plan for resumption.
+Use `ph.screening.inspect_saved(path)` to attach other native saved runs.
+
+In Python, `ph.screening.review_prepared(run_id)` returns the reviewed plan.
+Pass `max_confirmations` to `ph.screening.start_prepared(run_id)` to limit a
+pass. Use `ph.screening.prepared_progress(run_id)` to check whether the worker
+is still active and `ph.screening.stop_prepared(run_id)` to request a stop.
+Once the worker closes and `saved` is true, call
+`ph.screening.inspect_prepared(run_id)` for the saved counts and a preview of
+the first 20 confirmed outcomes in manifest order.
 
 ## Add a cached site batch directly
 

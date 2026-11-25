@@ -1,5 +1,57 @@
 # MolSysViewer addon workflow
 
+## Prepared library screening — 2026-11-24
+
+The Studio workflow receives a native `PreparedRunPlan` and an ordered local
+H5MSM collection declared in Python. It presents the captured query/manifest
+identities, method, score, effective settings, and output location before
+launch. The request binds the exact query and recipe and hashes each copied
+input. The worker stages the checked manifest and inputs privately before native
+evaluation, publishes an initialized database at the reserved destination and
+uses `PreparedScreeningRun` for native confirmations and compact progress.
+One worker lock protects the request, and the native SQLite writer enforces
+database exclusivity. A stop request belongs to one launch and takes effect
+at a work boundary. Confirmed failures and zero scores remain terminal.
+
+The opt-in local worker receives placed screening on Linux. The initial scope
+is 32 self-contained H5MSM snapshots of at most 8 MiB each. Launch uses one
+allowed logical CPU, single-thread numerical settings, reduced CPU priority,
+at most 2 GiB of virtual address space, 60 CPU seconds, 180 elapsed seconds
+and 128 MiB per worker file. It respects tighter inherited process limits and
+checks the shared memory reserve at launch and at work boundaries. A kernel
+can launch one worker at a time. Local execution uses a filesystem that
+supports advisory file locking and exclusive hard links for publication. These
+controls bound this worker, while scheduler admission and resource reservation
+remain the host's responsibility. Input copies and database files remain
+caller-owned run artifacts.
+
+The process is independent of a mounted panel. Reattachment uses the same
+directory and native compatibility checks. Inspecting saved outcomes waits
+for the writer to release ownership and verifies the saved query, context
+and manifest before opening the reader. The progress view includes a bounded
+preview of confirmed outcomes in manifest order. Authoritative export uses
+the native saved reader. Public acquisition, scheduler-backed execution and
+larger result browsers are subsequent increments.
+[User workflow](../docs/content/cookbook/viewer_addon.md#screen-a-local-prepared-library)
+
+The selected `MolI_dev@3.14` source suite passed 196 cases covering the addon,
+prepared library reference and recovery, saved-plan inspection, writer controls
+and prepared screening. The live `PHMT_BROWSER_SCENARIO=prepared_run` scenario
+uses a two-pose analytical control. Chromium 158 confirmed one pose, remounted
+Studio, recovered its saved progress, resumed the pending pose and inspected
+both outcomes in the closed database. The negative outcome retained its zero
+score. Both controls passed with zero page errors. The run used one allowed
+CPU and one numerical thread. The scientific worker reached 404 MiB peak RSS.
+The browser process family peaked at 2,405 MiB aggregate RSS under the
+monitored 3 GiB stop threshold.
+
+A disposable offline wheel used the development dependencies and the fallback
+version. It received all 243 declared resources. Both cold import orders
+discovered and exercised the addon. The installed core round-tripped native
+JSON with MolSysViewer unavailable. A separate installed worker processed a
+prepared pose and returned a native score of 1.0. This verifies local installed
+behavior with the existing dependency environment.
+
 ## Consensus and independent poses — 2026-11-24
 
 Two or more distinct prepared ligand selections in the visible structure can

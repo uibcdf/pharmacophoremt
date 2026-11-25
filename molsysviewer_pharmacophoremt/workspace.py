@@ -5,6 +5,7 @@ from copy import deepcopy
 from hashlib import sha256
 from itertools import islice
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from uuid import uuid4
 from weakref import ref
 
@@ -26,6 +27,7 @@ from pharmacophoremt.interaction_site.shape import (
 )
 from pharmacophoremt_results import ScreeningRunView
 
+from ._prepared_run import _PreparedRunTask
 from .payloads import pharmacophore_payload
 from .render import DEFAULT_SITE_ALPHA, _draw_overlay, _live_tag, _remove_records
 from .runtime import ensure_runtime
@@ -61,7 +63,19 @@ _METHODS = {
         "inspect_source",
         "build",
     ),
-    "Screening": ("evaluate", "evaluate_poses", "last_studio_fit", "inspect_saved"),
+    "Screening": (
+        "evaluate",
+        "evaluate_poses",
+        "last_studio_fit",
+        "inspect_saved",
+        "plan_prepared",
+        "attach_prepared",
+        "review_prepared",
+        "start_prepared",
+        "stop_prepared",
+        "prepared_progress",
+        "inspect_prepared",
+    ),
 }
 CONTRACTS = [
     FunctionContract(caller=f"{__name__}.{cls}.{name}", admits="signature")
@@ -184,6 +198,7 @@ class PharmacophoreWorkspace:
         self._opened = {}
         self._overlays = {}
         self._saved_runs = {}
+        self._prepared_runs = {}
         self._last_studio_fit = None
         self._panels = set()
         self.scene = Scene(self)
@@ -820,6 +835,120 @@ class Screening:
         self._workspace = workspace
 
     @arg_digest(config=_CONFIG)
+    def plan_prepared(
+        self,
+        pharmacophore,
+        *,
+        compatibility,
+        screening_method="placed",
+        score_method=None,
+        constructor_options=None,
+        evaluation_options=None,
+        on_error="record",
+        skip_digestion=False,
+    ):
+        """Capture a model or revision as an exact native prepared-run plan."""
+        work = self._workspace
+        work._view()
+        text = io.as_json(work._model(pharmacophore))
+        with TemporaryDirectory(prefix="phmt-studio-query-") as directory:
+            query = Path(directory) / "query.json"
+            query.write_bytes(text.encode("utf-8"))
+            return screening.build_prepared_run_plan(
+                query,
+                screening_method=screening_method,
+                score_method=score_method,
+                compatibility=compatibility,
+                constructor_options=constructor_options,
+                evaluation_options=evaluation_options,
+                on_error=on_error,
+            )
+
+    @arg_digest(config=_CONFIG)
+    def attach_prepared(
+        self,
+        directory,
+        *,
+        plan=None,
+        records=None,
+        name=None,
+        local_execution=False,
+        skip_digestion=False,
+    ):
+        """Attach a local prepared run to the view and return its opaque ID.
+
+        Supply a native plan and ordered records with path/work/source/occurrence
+        keys to create a run directory and capture copies of the prepared H5MSM
+        bytes. Supply the directory alone to reattach a saved request. Pass
+        local_execution=True when the host permits the bounded direct worker.
+        """
+        work = self._workspace
+        work._view()
+        job = _PreparedRunTask(
+            directory,
+            plan=plan,
+            records=records,
+            name=name,
+            local_execution=local_execution,
+        )
+        existing = work._prepared_runs.get(job.id)
+        if existing is not None and (
+            existing.directory != job.directory
+            or existing.request_hash != job.request_hash
+        ):
+            raise ValueError(
+                "This run is already attached with a different location or request."
+            )
+        work._prepared_runs[job.id] = job
+        work._notify()
+        return job.id
+
+    def _prepared(self, run_id):
+        self._workspace._view()
+        try:
+            return self._workspace._prepared_runs[run_id]
+        except KeyError as error:
+            raise ValueError("Choose an attached prepared run.") from error
+
+    @arg_digest(config=_CONFIG)
+    def review_prepared(self, run_id, *, skip_digestion=False):
+        """Return the captured native recipe and local worker bounds for review."""
+        return self._prepared(run_id).review()
+
+    @arg_digest(config=_CONFIG)
+    def start_prepared(self, run_id, *, max_confirmations=None, skip_digestion=False):
+        """Launch or resume one bounded worker and return without running science here."""
+        return self._prepared(run_id).start(max_confirmations=max_confirmations)
+
+    @arg_digest(config=_CONFIG)
+    def stop_prepared(self, run_id, *, skip_digestion=False):
+        """Request a stop at the next work confirmation boundary."""
+        return self._prepared(run_id).stop()
+
+    @arg_digest(config=_CONFIG)
+    def prepared_progress(self, run_id, *, skip_digestion=False):
+        """Read worker phase and confirmed counts without opening its database."""
+        return self._prepared(run_id).progress()
+
+    @arg_digest(config=_CONFIG)
+    def inspect_prepared(self, run_id, *, skip_digestion=False):
+        """Hand closed native evidence to the existing saved-run inspector."""
+        job = self._prepared(run_id)
+        with job.closed_results() as path, ScreeningRunView.open(path) as reader:
+            job.check_result_binding(reader.configuration)
+            snapshot = self._saved_progress(reader)
+            snapshot["first_outcomes"] = [
+                {
+                    "work_key": row["work_key"],
+                    "status": row["native_result"]["status"],
+                    "ranking_score": row["ranking_score"],
+                    "score_method": row["score_method"],
+                }
+                for row in islice(reader.results(), 20)
+            ]
+        return self._remember_saved(path, job.name, snapshot)
+
+    @arg_digest(config=_CONFIG)
     def evaluate(
         self,
         pharmacophore,
@@ -957,13 +1086,20 @@ class Screening:
         This can verify a large file. Call from Python after the writer closes.
         The native reader is released before Studio receives the snapshot.
         """
-        work = self._workspace
-        work._view()
+        self._workspace._view()
         with ScreeningRunView.open(path, allow_legacy=allow_legacy) as reader:
-            snapshot = {
-                "progress": reader.progress(),
-                "first_items": list(islice(reader.work_items(), 20)),
-            }
+            snapshot = self._saved_progress(reader)
+        return self._remember_saved(path, name, snapshot)
+
+    @staticmethod
+    def _saved_progress(reader):
+        return {
+            "progress": reader.progress(),
+            "first_items": list(islice(reader.work_items(), 20)),
+        }
+
+    def _remember_saved(self, path, name, snapshot):
+        work = self._workspace
         key = str(Path(path).resolve())
         previous = next(
             (

@@ -1,0 +1,524 @@
+"""Bounded local execution of a reviewed native prepared run.
+
+The sidecar files coordinate one worker and its frontend. Native
+PreparedScreeningRun owns the database, science, and recovery.
+"""
+
+import json
+import os
+import stat
+import subprocess
+import sys
+from contextlib import closing, contextmanager, nullcontext
+from datetime import datetime, timezone
+from hashlib import sha256
+from pathlib import Path
+from shutil import rmtree
+from tempfile import TemporaryDirectory
+from threading import Lock
+from uuid import uuid4
+
+from pharmacophoremt.screening import (
+    PreparedInput,
+    PreparedRunPlan,
+    PreparedScreeningRun,
+)
+from pharmacophoremt_results import canonical_json
+
+_MAX_INPUTS = 32
+_MAX_INPUT_BYTES = 8 * 1024**2
+_MAX_TEXT_BYTES = 2 * 1024**2
+_LIMITS = {"memory_mib": 2048, "cpu_seconds": 60, "wall_seconds": 180, "file_mib": 128}
+_KEYS = ("work_key", "source_key", "occurrence_key")
+_LAUNCH_LOCK = Lock()
+_WORKER = None
+_WORKER_BOOTSTRAP = """
+import os, resource, signal, sys
+def cap(kind, maximum, extra=0):
+    soft, hard = resource.getrlimit(kind)
+    requested = min(maximum, soft) if soft != resource.RLIM_INFINITY else maximum
+    ceiling = requested + extra
+    if hard != resource.RLIM_INFINITY:
+        ceiling = min(ceiling, hard)
+    resource.setrlimit(kind, (min(requested, ceiling), ceiling))
+os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+os.nice(10)
+cap(resource.RLIMIT_AS, int(sys.argv[3]))
+cap(resource.RLIMIT_CPU, int(sys.argv[4]), 1)
+cap(resource.RLIMIT_FSIZE, int(sys.argv[6]))
+signal.alarm(int(sys.argv[5]))
+sys.path.insert(0, sys.argv[7])
+from molsysviewer_pharmacophoremt._prepared_run import _run_worker
+_run_worker(sys.argv[1], sys.argv[2])
+"""
+
+
+def _bytes(path, limit=_MAX_TEXT_BYTES):
+    if not stat.S_ISREG(path.stat().st_mode):
+        raise ValueError(f"Expected a regular file at {path.name!r}.")
+    with path.open("rb") as stream:
+        value = stream.read(limit + 1)
+    if len(value) > limit:
+        raise ValueError(
+            f"{path.name!r} exceeds the {limit // 1024} KiB local-run limit."
+        )
+    return value
+
+
+def _hash(raw):
+    return sha256(raw).hexdigest()
+
+
+def _json_bytes(value):
+    return canonical_json(value).encode("utf-8")
+
+
+def _write_json(path, value):
+    temporary = path.with_name(path.name + "." + uuid4().hex)
+    try:
+        temporary.write_bytes(_json_bytes(value))
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def _timestamp():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _work_manifest(records):
+    return b"".join(
+        _json_bytes({key: row[key] for key in _KEYS}) + b"\n" for row in records
+    )
+
+
+def _input_file(directory, index):
+    return directory / "inputs" / f"{index:03d}.h5msm"
+
+
+def _validate_records(records, *, attached):
+    if not isinstance(records, (list, tuple)) or not 1 <= len(records) <= _MAX_INPUTS:
+        raise ValueError(
+            f"Supply between 1 and {_MAX_INPUTS} prepared H5MSM work records."
+        )
+    seen = set()
+    field = "sha256" if attached else "path"
+    for row in records:
+        if not isinstance(row, dict) or set(row) != {*_KEYS, field}:
+            raise ValueError(
+                f"Each work record requires work_key, source_key, occurrence_key and {field}."
+            )
+        if any(
+            not isinstance(row[key], str) or not row[key].strip() or len(row[key]) > 256
+            for key in _KEYS
+        ):
+            raise ValueError(
+                "Work identities must be nonempty strings of up to 256 characters."
+            )
+        if row["work_key"] in seen:
+            raise ValueError("Each prepared work item needs a unique work key.")
+        seen.add(row["work_key"])
+
+
+def _create_request(directory, plan, records, name):
+    if not isinstance(plan, PreparedRunPlan):
+        raise TypeError("Supply the native PreparedRunPlan built for these records.")
+    _validate_records(records, attached=False)
+    if name is not None and (
+        not isinstance(name, str) or not name.strip() or len(name) > 200
+    ):
+        raise ValueError("The run name must contain 1–200 characters.")
+    context = plan.context_json.encode("utf-8")
+    if len(context) > _MAX_TEXT_BYTES:
+        raise ValueError("The reviewed recipe is too large for a Studio run.")
+
+    # Publish a new private run directory without replacing caller data.
+    directory.mkdir(mode=0o700)
+    try:
+        (directory / "inputs").mkdir()
+        inputs = []
+        for index, row in enumerate(records):
+            source = Path(row["path"])
+            if source.suffix.lower() != ".h5msm":
+                raise ValueError("Supply local prepared .h5msm snapshots.")
+            raw = _bytes(source, _MAX_INPUT_BYTES)
+            _input_file(directory, index).write_bytes(raw)
+            inputs.append({**{key: row[key] for key in _KEYS}, "sha256": _hash(raw)})
+        (directory / "query.json").write_bytes(plan.query_bytes)
+        (directory / "context.json").write_bytes(context)
+        (directory / "manifest.jsonl").write_bytes(_work_manifest(inputs))
+        (directory / "worker.lock").touch()
+        _write_json(
+            directory / "request.json",
+            {
+                "version": 1,
+                "run_id": uuid4().hex,
+                "name": name or directory.name,
+                "query_sha256": _hash(plan.query_bytes),
+                "context_sha256": _hash(context),
+                "inputs": inputs,
+            },
+        )
+    except BaseException:
+        rmtree(directory)
+        raise
+
+
+def _load_request(directory):
+    request = json.loads(_bytes(directory / "request.json"))
+    if request.get("version") != 1:
+        raise ValueError("Unsupported Studio prepared-run request.")
+    records = request["inputs"]
+    _validate_records(records, attached=True)
+    query = _bytes(directory / "query.json")
+    context = _bytes(directory / "context.json")
+    if (
+        _hash(query) != request["query_sha256"]
+        or _hash(context) != request["context_sha256"]
+    ):
+        raise ValueError("The original query or execution recipe has changed.")
+    if _work_manifest(records) != _bytes(directory / "manifest.jsonl"):
+        raise ValueError("The original ordered work manifest has changed.")
+    return request, PreparedRunPlan(query, context.decode("utf-8"))
+
+
+def _available_memory():
+    with open("/proc/meminfo", encoding="ascii") as source:
+        values = {
+            key: int(line.split()[1]) * 1024
+            for line in source
+            if (key := line.split(":", 1)[0]) in {"MemTotal", "MemAvailable"}
+        }
+    return values["MemAvailable"], values["MemTotal"]
+
+
+def _memory_available(*, launching=False):
+    free, total = _available_memory()
+    budget = _LIMITS["memory_mib"] * 1024**2 if launching else 0
+    return free - budget >= total * 0.2
+
+
+@contextmanager
+def _worker_ownership(directory):
+    import fcntl
+
+    with (directory / "worker.lock").open("rb+") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield None
+        else:
+            # A launched worker inherits this open file description.
+            yield lock
+
+
+def _active(directory):
+    if sys.platform != "linux":
+        return False
+    with _worker_ownership(directory) as lock:
+        return lock is None
+
+
+def _progress(directory):
+    path = directory / "progress.json"
+    try:
+        return json.loads(_bytes(path))
+    except FileNotFoundError:
+        return {"phase": "ready", "confirmed": None, "updated_at": None}
+
+
+def _stop_requested(directory, launch):
+    try:
+        return _bytes(directory / "stop.json") == _json_bytes(launch)
+    except FileNotFoundError:
+        return False
+
+
+class _PreparedRunTask:
+    def __init__(
+        self, directory, *, plan=None, records=None, name=None, local_execution=False
+    ):
+        if not isinstance(local_execution, bool):
+            raise TypeError("Local execution must be True or False.")
+        self.directory = Path(directory).resolve()
+        if plan is None and records is None:
+            if name is not None:
+                raise ValueError("The attached run retains its saved name.")
+        elif plan is None or records is None:
+            raise ValueError(
+                "Create a run with both its reviewed plan and prepared records."
+            )
+        else:
+            _create_request(self.directory, plan, records, name)
+        request, self.plan = _load_request(self.directory)
+        self.id = request["run_id"]
+        self.name = request["name"]
+        self.work_count = len(request["inputs"])
+        self.request_hash = _hash(_json_bytes(request))
+        self.manifest_hash = _hash(_work_manifest(request["inputs"]))
+        self.local_execution = local_execution
+
+    def review(self):
+        description = self.plan.describe()
+        return {
+            **description,
+            "name": self.name,
+            "run_id": self.id,
+            "work_count": self.work_count,
+            "manifest_sha256": self.manifest_hash,
+            "destination": str(self.directory / "results.sqlite3"),
+            "local_execution": self._can_execute(),
+            "limits": {"cpu_count": 1, "numeric_threads": 1, **_LIMITS},
+        }
+
+    def _can_execute(self):
+        return (
+            self.local_execution
+            and sys.platform == "linux"
+            and self.plan.context["execution"]["screening_method"] == "placed"
+        )
+
+    def progress(self):
+        if _WORKER is not None:
+            _WORKER.poll()
+        running = _active(self.directory)
+        state = _progress(self.directory)
+        if running and _stop_requested(self.directory, state.get("launch")):
+            state["phase"] = "stopping"
+        elif not running and state["phase"] in {"starting", "running", "stopping"}:
+            state["phase"] = "interrupted"
+            state["message"] = (
+                "The worker exited before publishing a terminal status. The native run can be reopened."
+            )
+        return {
+            **state,
+            "run_id": self.id,
+            "work_count": self.work_count,
+            "active": running,
+            "saved": (self.directory / "results.sqlite3").is_file(),
+        }
+
+    def start(self, *, max_confirmations=None):
+        global _WORKER
+
+        if not self._can_execute():
+            raise RuntimeError(
+                "This run needs an authorized execution route. The local worker supports placed screening on Linux."
+            )
+        if max_confirmations is not None and (
+            type(max_confirmations) is not int
+            or not 1 <= max_confirmations <= _MAX_INPUTS
+        ):
+            raise ValueError(
+                f"Confirm between 1 and {_MAX_INPUTS} work items per pass."
+            )
+        directory = self.directory
+        with _LAUNCH_LOCK:
+            if _WORKER is not None and _WORKER.poll() is None:
+                raise RuntimeError(
+                    "A local prepared-screening worker is already active."
+                )
+            if not _memory_available(launching=True):
+                raise RuntimeError(
+                    "The local worker needs more available memory. Try again when the reserve is clear."
+                )
+            with _worker_ownership(directory) as lock:
+                if lock is None:
+                    raise RuntimeError("This run already has an active worker.")
+                state = _progress(directory)
+                if state["phase"] == "complete":
+                    raise ValueError("All work is confirmed. Open the saved results.")
+                launch = uuid4().hex
+                settings = {
+                    "launch": launch,
+                    "max_confirmations": max_confirmations,
+                    "request_hash": self.request_hash,
+                }
+                state.update(
+                    phase="starting", launch=launch, updated_at=_timestamp(), message=""
+                )
+                _write_json(directory / "progress.json", state)
+                try:
+                    env = {
+                        **os.environ,
+                        **dict.fromkeys(
+                            (
+                                "OMP_NUM_THREADS",
+                                "OPENBLAS_NUM_THREADS",
+                                "MKL_NUM_THREADS",
+                                "NUMEXPR_NUM_THREADS",
+                                "BLIS_NUM_THREADS",
+                            ),
+                            "1",
+                        ),
+                    }
+                    with (directory / "worker.log").open("ab") as log:
+                        _WORKER = subprocess.Popen(
+                            [
+                                sys.executable,
+                                "-B",
+                                "-c",
+                                _WORKER_BOOTSTRAP,
+                                str(directory),
+                                canonical_json(settings),
+                                str(_LIMITS["memory_mib"] * 1024**2),
+                                str(_LIMITS["cpu_seconds"]),
+                                str(_LIMITS["wall_seconds"]),
+                                str(_LIMITS["file_mib"] * 1024**2),
+                                str(Path(__file__).resolve().parent.parent),
+                            ],
+                            stdin=subprocess.DEVNULL,
+                            stdout=log,
+                            stderr=subprocess.STDOUT,
+                            env=env,
+                            pass_fds=(lock.fileno(),),
+                            start_new_session=True,
+                        )
+                except OSError as error:
+                    state.update(phase="failed", message=str(error)[:600])
+                    _write_json(directory / "progress.json", state)
+                    raise
+        return self.progress()
+
+    def stop(self):
+        state = self.progress()
+        if state["active"] and state.get("launch") is not None:
+            _write_json(self.directory / "stop.json", state["launch"])
+        return self.progress()
+
+    @contextmanager
+    def closed_results(self):
+        ownership = (
+            _worker_ownership(self.directory)
+            if sys.platform == "linux"
+            else nullcontext(True)
+        )
+        with ownership as held:
+            if held is None:
+                raise RuntimeError(
+                    "Wait for the native writer to close before reading this run."
+                )
+            path = self.directory / "results.sqlite3"
+            if not path.is_file():
+                raise ValueError("This run has no saved native database yet.")
+            yield path
+
+    def check_result_binding(self, configuration):
+        if (
+            configuration["run_id"] != self.id
+            or configuration["query_sha256"] != _hash(self.plan.query_bytes)
+            or configuration["manifest_sha256"] != self.manifest_hash
+            or canonical_json(configuration["context"]) != self.plan.context_json
+        ):
+            raise ValueError("The saved database does not belong to this reviewed run.")
+
+
+def _run_worker(directory, settings):
+    import resource
+
+    import molsysmt as msm
+
+    directory = Path(directory)
+    settings = json.loads(settings)
+    launch = settings["launch"]
+    maximum = settings["max_confirmations"]
+    state = _progress(directory)
+
+    def publish(phase, message=""):
+        state.update(phase=phase, updated_at=_timestamp(), message=message)
+        state["worker_limits"] = {
+            "affinity": sorted(os.sched_getaffinity(0)),
+            "address_space_bytes": resource.getrlimit(resource.RLIMIT_AS)[0],
+            "cpu_seconds": resource.getrlimit(resource.RLIMIT_CPU)[0],
+            "wall_seconds": _LIMITS["wall_seconds"],
+            "file_bytes": resource.getrlimit(resource.RLIMIT_FSIZE)[0],
+        }
+        state["worker_peak_rss_kib"] = resource.getrusage(
+            resource.RUSAGE_SELF
+        ).ru_maxrss
+        _write_json(directory / "progress.json", state)
+
+    def stop_reason():
+        if _stop_requested(directory, launch):
+            return "Stopped at a confirmation boundary."
+        if not _memory_available():
+            return "Stopped to preserve the shared memory reserve."
+        return None
+
+    try:
+        request, plan = _load_request(directory)
+        if _hash(_json_bytes(request)) != settings["request_hash"]:
+            raise ValueError(
+                "The attached request has changed. Review it again before running."
+            )
+        if plan.context["execution"]["screening_method"] != "placed":
+            raise ValueError("The local worker only accepts placed screening.")
+        outcome_path = directory / "results.sqlite3"
+        with TemporaryDirectory(prefix=".prepared-", dir=directory) as temporary:
+            # Use checked private copies so the exact prepared bytes remain fixed
+            # throughout this pass, including during native lazy iteration.
+            scratch = Path(temporary)
+            manifest = scratch / "manifest.jsonl"
+            manifest.write_bytes(_work_manifest(request["inputs"]))
+            for index, row in enumerate(request["inputs"]):
+                reason = stop_reason()
+                if reason:
+                    publish("stopped", reason)
+                    return
+                raw = _bytes(_input_file(directory, index), _MAX_INPUT_BYTES)
+                if _hash(raw) != row["sha256"]:
+                    raise ValueError(
+                        f"Prepared source snapshot changed for {row['work_key']!r}."
+                    )
+                (scratch / f"{index:03d}.h5msm").write_bytes(raw)
+
+            def inputs():
+                for index, row in enumerate(request["inputs"]):
+                    yield PreparedInput(
+                        **{key: row[key] for key in _KEYS},
+                        molecular_system=msm.h5msm.read(
+                            str(scratch / f"{index:03d}.h5msm")
+                        ),
+                    )
+
+            reason = stop_reason()
+            if reason:
+                publish("stopped", reason)
+                return
+            options = {"plan": plan, "manifest_path": manifest}
+            if not outcome_path.exists():
+                staged_database = scratch / "initialized.sqlite3"
+                PreparedScreeningRun.create(
+                    staged_database, run_id=request["run_id"], **options
+                ).close()
+                # Publish only a closed, initialized database to the reviewed path.
+                os.link(staged_database, outcome_path)
+            with PreparedScreeningRun.open(outcome_path, **options) as writer:
+                if writer.run_id != request["run_id"]:
+                    raise ValueError(
+                        "The saved database belongs to a different prepared run."
+                    )
+                progress = writer.summary()
+                state["confirmed"] = progress["counts"]
+                publish("running")
+                delivered = 0
+                with closing(writer.resume(inputs())) as outcomes:
+                    while not progress["manifest_work_complete"]:
+                        reason = stop_reason()
+                        if reason:
+                            break
+                        if maximum is not None and delivered >= maximum:
+                            reason = "Reached the selected confirmation limit."
+                            break
+                        next(outcomes)
+                        delivered += 1
+                        progress = writer.summary()
+                        state["confirmed"] = progress["counts"]
+                        publish("running")
+            publish(
+                "complete" if progress["manifest_work_complete"] else "stopped",
+                reason or "",
+            )
+    except Exception as error:
+        publish("failed", str(error)[:600])
+        raise

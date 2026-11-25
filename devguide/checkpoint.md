@@ -22,8 +22,13 @@ prepared ligand selections. It fits poses on one frame or a prepared ensemble
 and can open the original and fitted geometry in independent host views.
 [Consensus, pose workflow and evidence](viewer_addon_workflow.md#consensus-and-independent-poses--2026-11-24)
 
-The next implementation increment is prepared-library plan review in Studio,
-followed by bounded execution and exclusive recovery through the native writer.
+Studio now reviews native plans for local prepared libraries and can
+launch, stop and resume the bounded Linux placed-screening worker.
+Confirmed work remains in the native database and can be inspected after the
+exclusive writer closes. [Prepared-run workflow and evidence](viewer_addon_workflow.md#prepared-library-screening--2026-11-24)
+
+The next increment is acquisition and receiving for the existing public-source
+pilot, then larger prepared collections and scheduler-backed execution.
 Free placement, dragging and stable batch picking still need public Viewer receiving.
 Filled disk and per-site opacity remain tracked in
 [MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361).

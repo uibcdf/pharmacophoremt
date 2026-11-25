@@ -182,6 +182,22 @@ function render({ model, el }) {
         <button data-action="edit_model">Create variant</button>
       </details>
       <details class="pharmt-task">
+        <summary>Prepared library screening</summary>
+        <label>Prepared run <select id="pharmt-prepared"></select></label>
+        <p id="pharmt-prepared-help">Attach a prepared run with <code>ph.screening.attach_prepared</code> in Python.</p>
+        <div class="pharmt-actions">
+          <button data-action="review_prepared">Review plan</button>
+          <button data-action="stop_prepared" disabled>Stop after current work</button>
+          <button data-action="inspect_prepared" disabled>Inspect saved progress</button>
+        </div>
+        <pre id="pharmt-prepared-plan"></pre>
+        <div id="pharmt-prepared-launch" hidden>
+          <label>Confirmations this pass <input id="pharmt-prepared-limit" type="number" min="1" max="32" step="1" placeholder="All pending work"></label>
+          <button data-action="start_prepared" disabled>Start or resume screening</button>
+        </div>
+        <pre id="pharmt-prepared-progress" aria-live="polite"></pre>
+      </details>
+      <details class="pharmt-task">
         <summary>Saved screening runs</summary>
         <label>Run <select id="pharmt-run"></select></label>
         <button data-action="inspect_saved">View saved progress</button>
@@ -258,6 +274,8 @@ function render({ model, el }) {
   let reviewRequest = 0;
   let mounted = true;
   let poseViews = { poses: [], handles: {}, destinations: [] };
+  let preparedReview = null;
+  let preparedState = null;
   const actions = new AbortController();
   const listen = { signal: actions.signal };
   const sourceFields = () => ({
@@ -286,6 +304,21 @@ function render({ model, el }) {
     fill("candidate", msg.models);
     fill("overlay", msg.overlays, msg.overlay);
     fill("run", msg.runs);
+    const previousPrepared = value("prepared");
+    const onlyPrepared = msg.prepared_runs.length === 1 ? msg.prepared_runs[0].id : undefined;
+    fill("prepared", msg.prepared_runs, onlyPrepared);
+    find("prepared-help").hidden = msg.prepared_runs.length > 0;
+    if (msg.prepared_state?.run_id === value("prepared")) {
+      preparedState = msg.prepared_state;
+      if (msg.prepared_plan !== undefined) {
+        preparedReview = msg.prepared_review ?? null;
+        find("prepared-plan").textContent = msg.prepared_plan;
+      }
+      find("prepared-progress").textContent = msg.prepared_text;
+    } else if (preparedSection.open && onlyPrepared && previousPrepared !== onlyPrepared) {
+      send("prepared_status", {prepared_id: onlyPrepared});
+    }
+    updatePreparedControls();
     if (msg.pose_views) {
       poseViews = msg.pose_views;
       updatePoseControls();
@@ -312,6 +345,19 @@ function render({ model, el }) {
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
+  }
+
+  function updatePreparedControls() {
+    const selected = value("prepared");
+    const current = preparedState?.run_id === selected ? preparedState : null;
+    el.querySelector('[data-action="review_prepared"]').disabled = !selected;
+    el.querySelector('[data-action="stop_prepared"]').disabled =
+      !current?.active || current.phase === "stopping";
+    el.querySelector('[data-action="inspect_prepared"]').disabled =
+      !current?.saved || current.active;
+    find("prepared-launch").hidden = !preparedReview;
+    el.querySelector('[data-action="start_prepared"]').disabled =
+      !preparedReview || !selected || current?.active || current?.phase === "complete";
   }
 
   function updatePoseControls() {
@@ -382,6 +428,25 @@ function render({ model, el }) {
   find("consensus-method").addEventListener("change", updateConsensusControls, listen);
   updateConsensusControls();
   const send = (id, payload) => model.send({ type: "action", id, payload });
+  const preparedSection = find("prepared").closest("details");
+  preparedSection.addEventListener("toggle", () => {
+    const id = value("prepared");
+    if (preparedSection.open && id) send("prepared_status", {prepared_id: id});
+  }, listen);
+  find("prepared").addEventListener("change", () => {
+    preparedReview = null;
+    preparedState = null;
+    find("prepared-plan").textContent = "";
+    find("prepared-progress").textContent = "";
+    updatePreparedControls();
+    if (value("prepared")) send("prepared_status", {prepared_id: value("prepared")});
+  }, listen);
+  const preparedPoll = setInterval(() => {
+    const id = value("prepared");
+    if (id && preparedState?.active && id === preparedState.run_id && preparedSection.open) {
+      send("prepared_status", {prepared_id: id});
+    }
+  }, 2000);
   find("file").addEventListener("change", async () => {
     const file = find("file").files[0];
     if (!file) return;
@@ -403,7 +468,14 @@ function render({ model, el }) {
       const payload = {
         model_id: value("model") || null, overlay_id: value("overlay") || null,
         run_id: value("run") || null,
+        prepared_id: value("prepared") || null,
       };
+      if (id === "start_prepared") {
+        payload.prepared_review = preparedReview;
+        payload.max_confirmations = optional("prepared-limit");
+        preparedReview = null;
+        updatePreparedControls();
+      }
       if (reviewTasks.includes(id) || id === "inspect_chemistry")
         Object.assign(payload, sourceFields());
       if (reviewTasks.includes(id)) {
@@ -451,6 +523,7 @@ function render({ model, el }) {
     }, listen);
   }
   showGeometry();
+  updatePreparedControls();
   renderBtn.addEventListener("click", onRender);
   clearBtn.addEventListener("click", onClear);
   model.on("msg:custom", onState);
@@ -459,6 +532,7 @@ function render({ model, el }) {
   applyState(state);
   return () => {
     mounted = false;
+    clearInterval(preparedPoll);
     actions.abort();
     model.off("msg:custom", onState);
     renderBtn.removeEventListener("click", onRender);
@@ -558,7 +632,12 @@ _CSS = """
 class PharmacophMTPharmacophorePanel(AddonPanelWidget):
     _esm: str = _ESM
     _css: str = _CSS
-    read_only_actions = ("refresh_pharmacophore", "inspect_model", "inspect_saved")
+    read_only_actions = (
+        "refresh_pharmacophore",
+        "inspect_model",
+        "inspect_saved",
+        "prepared_status",
+    )
 
     def on_mount(self, view: Any) -> None:
         runtime = ensure_runtime(view)
@@ -572,6 +651,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         self._release_pose_views(view)
         self._inspection = None
         self._review = None
+        self._prepared_review = None
 
     def handle_action(self, view: Any, action_id: str, payload: dict) -> None:
         runtime = ensure_runtime(view)
@@ -641,6 +721,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             {"id": key, "label": run["label"]}
             for key, run in workspace._saved_runs.items()
         ]
+        prepared_runs = [
+            {"id": key, "label": run.name}
+            for key, run in workspace._prepared_runs.items()
+        ]
         if getattr(self, "_inspection", None) and "pose_views" not in state:
             state["pose_views"] = self._pose_views(workspace._view())
         self.send(
@@ -649,6 +733,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "models": models,
                 "overlays": overlays,
                 "runs": runs,
+                "prepared_runs": prepared_runs,
                 **state,
             }
         )
@@ -711,6 +796,14 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 rows.append("First work items in manifest order")
                 rows.extend(row["work_key"] for row in run["first_items"])
             state = {"progress": "\n".join(rows)}
+        elif action in {
+            "review_prepared",
+            "start_prepared",
+            "stop_prepared",
+            "prepared_status",
+            "inspect_prepared",
+        }:
+            return self._prepared_action(workspace, action, values)
         elif action == "compare_models":
             if values["shared_frame"] is not True:
                 raise ValueError(
@@ -785,6 +878,98 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         else:
             return
         self._refresh_workspace(workspace, **{"message": "", **state})
+
+    def _prepared_action(self, workspace, action, values):
+        screening = workspace.screening
+        run_id = values.get("prepared_id")
+        extra = {}
+        if action == "review_prepared":
+            plan = screening.review_prepared(run_id)
+            recipe = plan["context"]["execution"]
+            options = recipe["constructor_options"]
+            settings = recipe["evaluation_options"]
+            declaration = plan["context"]["compatibility"]["prepared_snapshot"]
+            limit = plan["limits"]
+            extra["prepared_plan"] = (
+                f"{plan['name']} · {plan['work_count']} declared work items\n"
+                f"{recipe['screening_method']} · {recipe['score_method']} · errors {recipe['on_error']}\n"
+                f"Prepared snapshot {str(declaration)[:300]}\n"
+                f"Query SHA-256 {plan['query']['sha256']}\n"
+                f"Work manifest SHA-256 {plan['manifest_sha256']}\n"
+                f"Evaluator {str(options)[:450]}\n"
+                f"Input options {str(settings)[:450]}\n"
+                f"Results {plan['destination']}\n"
+            )
+            progress = screening.prepared_progress(run_id)
+            if (
+                plan["local_execution"]
+                and not progress["active"]
+                and progress["phase"] != "complete"
+            ):
+                token = uuid4().hex
+                self._prepared_review = (run_id, token)
+                extra["prepared_review"] = token
+                extra["prepared_plan"] += (
+                    f"One CPU and numerical thread · {limit['memory_mib']} MiB address-space limit"
+                    f" · {limit['cpu_seconds']} CPU seconds · {limit['wall_seconds']} wall seconds"
+                    f" · {limit['file_mib']} MiB per worker file"
+                )
+            else:
+                self._prepared_review = None
+                if not plan["local_execution"]:
+                    extra["prepared_plan"] += (
+                        "Review only. This plan needs an authorized execution route."
+                    )
+        elif action == "start_prepared":
+            review = getattr(self, "_prepared_review", None)
+            self._prepared_review = None
+            if not review or review != (run_id, values.get("prepared_review")):
+                raise ValueError("Review the prepared run before starting or resuming.")
+            progress = screening.start_prepared(
+                run_id,
+                max_confirmations=values.get("max_confirmations"),
+            )
+        elif action == "stop_prepared":
+            progress = screening.stop_prepared(run_id)
+        else:
+            progress = screening.prepared_progress(run_id)
+        summary = progress["confirmed"]
+        if action == "inspect_prepared":
+            saved = screening.inspect_prepared(run_id)
+            summary = saved["progress"]["counts"]
+            extra["prepared_plan"] = "\n".join(
+                [
+                    f"Saved run {saved['progress']['run_id']}",
+                    "First confirmed outcomes in manifest order",
+                    *(
+                        f"{row['work_key']} · {row['status']} · "
+                        f"score {row['ranking_score'] if row['ranking_score'] is not None else 'unavailable'}"
+                        for row in saved["first_outcomes"]
+                    ),
+                ]
+            )
+        rows = [progress["phase"].capitalize()]
+        if summary is not None:
+            rows.extend(
+                (
+                    f"{summary['committed_work']} of {summary['declared_work']} confirmed",
+                    f"{summary['matched_work']} matched · {summary['not_matched_work']} not matched",
+                    f"{summary['failed_work']} failed · {summary['pending_work']} pending",
+                )
+            )
+        if progress["updated_at"]:
+            rows.append(f"Worker update {progress['updated_at']}")
+        if progress.get("message"):
+            rows.append(progress["message"])
+        self._refresh_workspace(
+            workspace,
+            prepared_state={
+                key: progress[key] for key in ("run_id", "phase", "active", "saved")
+            },
+            prepared_text="\n".join(rows),
+            message="",
+            **extra,
+        )
 
     @staticmethod
     def _selected(key):

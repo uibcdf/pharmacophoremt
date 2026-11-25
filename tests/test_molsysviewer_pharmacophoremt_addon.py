@@ -4,6 +4,7 @@ import importlib
 import importlib.metadata
 import subprocess
 import sys
+import time
 
 import molsysviewer
 import numpy as np
@@ -832,3 +833,101 @@ def test_studio_conformer_fit_opens_the_original_frame_of_the_selected_result():
             atol=1e-11,
         )
         widget.on_unmount(view)
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Uses the bounded Linux worker")
+def test_prepared_studio_worker_resumes_the_same_saved_job(prepared_run, tmp_path):
+    import molsysmt as msm
+
+    from pharmacophoremt_results import ScreeningRunView
+
+    def wait_for_stop(screen, run_id):
+        deadline = time.monotonic() + 25
+        while (state := screen.prepared_progress(run_id))["active"]:
+            if time.monotonic() >= deadline:
+                screen.stop_prepared(run_id)
+                pytest.fail("The prepared worker exceeded the test deadline.")
+            time.sleep(0.1)
+        return state
+
+    msa = prepared_run["source"]
+    paths = (tmp_path / "placed.h5msm", tmp_path / "displaced.h5msm")
+    for path, candidate in zip(
+        paths,
+        (msa, msm.structure.translate(msa, translation="[2,0,0] nm", in_place=False)),
+    ):
+        msm.h5msm.write(candidate, str(path), format_version="1.0")
+    records = [
+        {**mapping, "path": path}
+        for mapping, path in zip(prepared_run["mappings"], paths)
+    ]
+    directory = tmp_path / "studio-run"
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        ph = view.addons.pharmacophoremt
+        native = ph.models.open(prepared_run["query_path"], show=False)
+        plan = ph.screening.plan_prepared(
+            native,
+            compatibility=prepared_run["compatibility"],
+            evaluation_options={"selection": [0, 1, 2]},
+        )
+        run_id = ph.screening.attach_prepared(
+            directory,
+            plan=plan,
+            records=records,
+            name="Analytical two poses",
+            local_execution=True,
+        )
+        for path in paths:
+            path.unlink()
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        sent = []
+        widget.send = sent.append
+        widget.on_mount(view)
+        payload = {"prepared_id": run_id}
+        widget.handle_action(view, "start_prepared", payload)
+        assert "Review the prepared run" in sent[-1]["message"]
+        widget.handle_action(view, "review_prepared", payload)
+        assert plan.describe()["query"]["sha256"] in sent[-1]["prepared_plan"]
+        assert not (directory / "results.sqlite3").exists()
+        widget.handle_action(
+            view,
+            "start_prepared",
+            {
+                **payload,
+                "max_confirmations": 1,
+                "prepared_review": sent[-1]["prepared_review"],
+            },
+        )
+        assert sent[-1]["prepared_state"]["active"]
+        with pytest.raises(RuntimeError, match="active"):
+            ph.screening.start_prepared(run_id)
+        with pytest.raises(RuntimeError, match="writer to close"):
+            ph.screening.inspect_prepared(run_id)
+        widget.on_unmount(view)
+        first = wait_for_stop(ph.screening, run_id)
+        assert first["phase"] == "stopped"
+        assert first["confirmed"]["committed_work"] == 1
+        assert len(first["worker_limits"]["affinity"]) == 1
+        assert first["worker_limits"]["address_space_bytes"] <= 2 * 1024**3
+        assert first["worker_limits"]["file_bytes"] <= 128 * 1024**2
+
+    with molsysviewer.MolSysView() as fresh:
+        screen = fresh.addons.pharmacophoremt.screening
+        assert screen.attach_prepared(directory, local_execution=True) == run_id
+        assert (
+            screen.inspect_prepared(run_id)["progress"]["counts"]["pending_work"] == 1
+        )
+        screen.start_prepared(run_id)
+        screen.stop_prepared(run_id)
+        stopped = wait_for_stop(screen, run_id)
+        assert stopped["phase"] == "stopped"
+        assert stopped["confirmed"]["committed_work"] == 1
+        screen.start_prepared(run_id)
+        completed = wait_for_stop(screen, run_id)
+        assert completed["phase"] == "complete"
+        assert completed["confirmed"]["pending_work"] == 0
+        saved = screen.inspect_prepared(run_id)
+        assert [row["ranking_score"] for row in saved["first_outcomes"]] == [1.0, 0.0]
+        with ScreeningRunView.open(directory / "results.sqlite3") as reader:
+            assert reader.progress()["attempts"]["committed"] == 2

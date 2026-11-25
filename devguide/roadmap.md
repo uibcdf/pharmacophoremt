@@ -8,11 +8,19 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Viewer prepared library screening — 2026-11-24
+
+Studio can review the native plan and run or resume local placed screening
+through the bounded Linux worker. The native writer preserves confirmations
+and the saved reader inspects the closed database. Continue with public-source
+receiving, larger collection execution and fuller scientific result inspection.
+[Implementation and evidence](viewer_addon_workflow.md#prepared-library-screening--2026-11-24)
+
 ## Viewer ligand consensus and pose inspection — 2026-11-24
 
 Studio receives the aligned, aligned-clique and rigid consensus tools, and can
 inspect original and fitted poses from a frame or prepared conformer run in an
-independent Viewer result. Continue with prepared-run plan review, library
+independent Viewer result. The prepared library workstream continues through
 acquisition and recoverable execution.
 [Implementation and evidence](viewer_addon_workflow.md#consensus-and-independent-poses--2026-11-24)
 
