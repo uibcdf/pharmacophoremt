@@ -25,6 +25,38 @@ The example chooses native rigid `seeded_hit` search with a finite10000-trial
 budget and frame/state0. Keep query, prepared data and settings unchanged while
 consuming. The application owns reader and optional attribution lifetimes.
 
+## Run in a bounded local process
+
+`LocalPreparedScreeningRun` captures a native plan and an ordered sequence of
+prepared H5MSM records for a bounded Linux worker. Each record supplies a
+`path`, `work_key`, `source_key` and `occurrence_key`. Include `sha256` and
+`bytes` together to check a declared snapshot identity during capture.
+The API is also usable from scripts and notebooks without a viewer.
+
+For the retained [PubChem3D pilot](../validation/pubchem3d_library_pilot.md),
+pass its prepared snapshot manifest and an exact native query file.
+
+```python
+from pharmacophoremt.screening import LocalPreparedScreeningRun
+
+run = LocalPreparedScreeningRun.from_pubchem3d_pilot(
+    "my-pubchem3d-run",
+    "received-pubchem3d/snapshot-manifest.json",
+    "received-pubchem3d/query.json",
+    local_execution=True,
+)
+plan = run.review()
+```
+
+Call `run.start(max_confirmations=1)` for a first pass, then check
+`run.progress()` from a later cell or command. Use `run.stop()` to request a
+stop at a confirmation boundary. Reopen the same directory with
+`LocalPreparedScreeningRun("my-pubchem3d-run", local_execution=True)` and call
+`start()` to resume outstanding work. After the worker exits, use
+`with run.open_results() as reader:` to inspect the saved native evidence.
+Enable local execution when the host permits this route. Resume requires the
+same native software binding. Saved inspection also works for earlier bindings.
+
 ## Start and resume a run
 
 Use the [plan inspection recipe](prepared_run_plan_inspection.md) to review exact

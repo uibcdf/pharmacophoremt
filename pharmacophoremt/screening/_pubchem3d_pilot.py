@@ -1,9 +1,9 @@
-"""Receive the fixed PubChem3D pilot's prepared artifacts for a Studio run."""
+"""Receive the fixed PubChem3D pilot's prepared artifacts for screening."""
 
 import json
 from pathlib import Path
 
-from ._prepared_run import _bytes, _declared_identity, _hash
+from .local_prepared import _bytes, _declared_identity, _hash
 
 _SCHEMA = "pharmacophoremt.pubchem3d-prepared-snapshots@1"
 _PLAN_SHA256 = "c3d5cf966de3538c9cd9c2864b6ddba96e2c60d0fe2214c926794bab5054b9df"

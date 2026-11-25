@@ -177,7 +177,9 @@ run_id = ph.screening.attach_pubchem3d_pilot(
 In Studio, expand **Prepared library screening** and review **PubChem3D pilot**.
 It uses rigid `seeded_hit` for frame 0 of the supplied reference state. The
 review lists the exact three conformers. Saved inspection retains them in
-the received order. Automatic PubChem3D acquisition is a separate increment.
+the received order. The addon delegates capture, execution and saved reading
+to `LocalPreparedScreeningRun`. Use the [same workflow without MolSysViewer](recoverable_prepared_screening.md#run-in-a-bounded-local-process)
+from a script or notebook. Automatic PubChem3D acquisition is a separate increment.
 
 ## Add a cached site batch directly
 

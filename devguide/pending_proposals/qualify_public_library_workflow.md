@@ -18,6 +18,14 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Provider receiving — 2026-11-24
+
+[MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664) requests
+bounded original-byte PubChem3D acquisition with CID/conformer identities
+and per-record status. Its output feeds the distinct [MolSysMT collection and preparation proposal](https://git.uibcdf.org/MolI/molsysmt/issues/646).
+The current three prepared snapshots qualify the headless and addon
+screening routes. [Workflow and evidence](../viewer_addon_workflow.md#headless-prepared-screening-api--2026-11-24)
+
 ## Saved screening-run argument controls — 2026-11-23
 
 [Forgejo #185](https://git.uibcdf.org/MolI/pharmacophoremt/issues/185) adds

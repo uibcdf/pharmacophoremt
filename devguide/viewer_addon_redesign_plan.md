@@ -63,6 +63,14 @@ TopoMT pockets and other companion results through their owning public
 contracts when a concrete workflow needs them. [Suite responsibilities](../MOLSYSSUITE_GUIDE.md#component-responsibility-map) ·
 [Viewer product boundary](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/devguide/core_and_addon_boundary.md)
 
+Put reusable workflow operations in the public PharmacophoreMT API and
+reuse the supported MolSysSuite provider APIs for their own operations.
+Prepared artifact capture, local execution and verified saved reading work
+from Python without a viewer. The addon owns view input selection, interaction,
+review state and presentation. Receive molecular source acquisition and
+preparation through the provider boundary. Use the same public entry points
+from Studio and independent scripts.
+
 Register one API per view with the host's `state_factory`. Studio panels,
 context-menu actions and Python call the same addon operations. Those
 operations resolve explicit inputs, call the public scientific tool, return

@@ -8,6 +8,15 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Headless prepared screening API — 2026-11-24
+
+PharmacophoreMT now owns local worker execution, exact prepared-file capture
+and the bounded PubChem3D preset through `LocalPreparedScreeningRun`. The addon
+uses that API from Studio and its view-scoped Python facade. Provider work
+for acquisition and molecular collections remains with MolSysMT. Studio can
+continue with native saved-run comparison and validation in parallel.
+[Implementation and evidence](viewer_addon_workflow.md#headless-prepared-screening-api--2026-11-24)
+
 ## Viewer PubChem3D pilot — 2026-11-24
 
 Studio and Python receive the three prepared conformers with verified snapshot

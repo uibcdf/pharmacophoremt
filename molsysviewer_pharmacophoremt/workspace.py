@@ -1,6 +1,7 @@
 """View-scoped operations shared by Python and the Studio panel."""
 
 from collections.abc import Callable
+from contextlib import contextmanager
 from copy import deepcopy
 from hashlib import sha256
 from itertools import islice
@@ -27,8 +28,6 @@ from pharmacophoremt.interaction_site.shape import (
 )
 from pharmacophoremt_results import ScreeningRunView
 
-from ._prepared_run import _MAX_SEEDED_TRIALS, _PreparedRunTask
-from ._pubchem3d_pilot import _pilot_inputs
 from .payloads import pharmacophore_payload
 from .render import DEFAULT_SITE_ALPHA, _draw_overlay, _live_tag, _remove_records
 from .runtime import ensure_runtime
@@ -836,6 +835,16 @@ class Screening:
     def __init__(self, workspace):
         self._workspace = workspace
 
+    @contextmanager
+    def _query_file(self, pharmacophore):
+        work = self._workspace
+        work._view()
+        text = io.as_json(work._model(pharmacophore))
+        with TemporaryDirectory(prefix="phmt-studio-query-") as directory:
+            query = Path(directory) / "query.json"
+            query.write_bytes(text.encode("utf-8"))
+            yield query
+
     @arg_digest(config=_CONFIG)
     def plan_prepared(
         self,
@@ -850,12 +859,7 @@ class Screening:
         skip_digestion=False,
     ):
         """Capture a model or revision as an exact native prepared-run plan."""
-        work = self._workspace
-        work._view()
-        text = io.as_json(work._model(pharmacophore))
-        with TemporaryDirectory(prefix="phmt-studio-query-") as directory:
-            query = Path(directory) / "query.json"
-            query.write_bytes(text.encode("utf-8"))
+        with self._query_file(pharmacophore) as query:
             return screening.build_prepared_run_plan(
                 query,
                 screening_method=screening_method,
@@ -886,15 +890,18 @@ class Screening:
         reattach a saved request. Pass local_execution=True when the host permits
         the bounded direct worker.
         """
-        work = self._workspace
-        work._view()
-        job = _PreparedRunTask(
+        self._workspace._view()
+        job = screening.LocalPreparedScreeningRun(
             directory,
             plan=plan,
             records=records,
             name=name,
             local_execution=local_execution,
         )
+        return self._attach(job)
+
+    def _attach(self, job):
+        work = self._workspace
         existing = work._prepared_runs.get(job.id)
         if existing is not None and (
             existing.directory != job.directory
@@ -914,7 +921,7 @@ class Screening:
         snapshot_manifest,
         pharmacophore,
         *,
-        max_trials=_MAX_SEEDED_TRIALS,
+        max_trials=10_000,
         local_execution=False,
         skip_digestion=False,
     ):
@@ -925,28 +932,15 @@ class Screening:
         Capture verifies prepared file hashes and retains the source SDF
         identities declared by the producer. Return the view-scoped run ID.
         """
-        self._workspace._view()
-        if type(max_trials) is not int or not 1 <= max_trials <= _MAX_SEEDED_TRIALS:
-            raise ValueError(f"Choose 1–{_MAX_SEEDED_TRIALS:,} trials per conformer.")
-        records, compatibility = _pilot_inputs(snapshot_manifest)
-        plan = self.plan_prepared(
-            pharmacophore,
-            compatibility=compatibility,
-            screening_method="rigid",
-            score_method="seeded_hit",
-            constructor_options={
-                "search_method": "seeded_hit",
-                "max_trials": max_trials,
-            },
-            evaluation_options={"structure_index": 0, "chemical_state": "reference"},
-        )
-        return self.attach_prepared(
-            directory,
-            plan=plan,
-            records=records,
-            name="PubChem3D pilot",
-            local_execution=local_execution,
-        )
+        with self._query_file(pharmacophore) as query:
+            job = screening.LocalPreparedScreeningRun.from_pubchem3d_pilot(
+                directory,
+                snapshot_manifest,
+                query,
+                max_trials=max_trials,
+                local_execution=local_execution,
+            )
+        return self._attach(job)
 
     def _prepared(self, run_id):
         self._workspace._view()
@@ -979,8 +973,7 @@ class Screening:
     def inspect_prepared(self, run_id, *, skip_digestion=False):
         """Hand closed native evidence to the existing saved-run inspector."""
         job = self._prepared(run_id)
-        with job.closed_results() as path, ScreeningRunView.open(path) as reader:
-            job.check_result_binding(reader.configuration)
+        with job.open_results() as reader:
             snapshot = self._saved_progress(reader)
             snapshot["first_outcomes"] = [
                 {
@@ -993,7 +986,7 @@ class Screening:
                 }
                 for row in islice(reader.results(), 20)
             ]
-        return self._remember_saved(path, job.name, snapshot)
+        return self._remember_saved(job.result_path, job.name, snapshot)
 
     @arg_digest(config=_CONFIG)
     def evaluate(

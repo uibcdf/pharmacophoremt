@@ -1,6 +1,6 @@
 """Bounded local execution of a reviewed native prepared run.
 
-The sidecar files coordinate one worker and its frontend. Native
+The sidecar files coordinate one worker and its caller. Native
 PreparedScreeningRun owns the database, science, and recovery.
 """
 
@@ -19,12 +19,37 @@ from tempfile import TemporaryDirectory
 from threading import Lock
 from uuid import uuid4
 
-from pharmacophoremt.screening import (
-    PreparedInput,
+from argdigest import DigestConfig, FunctionContract, arg_digest
+
+from pharmacophoremt_results import ScreeningRunView, canonical_json
+
+from .prepared_runs import (
     PreparedRunPlan,
     PreparedScreeningRun,
+    build_prepared_run_plan,
 )
-from pharmacophoremt_results import canonical_json
+from .prepared_screening import PreparedInput
+
+CONTRACTS = [
+    FunctionContract(
+        caller=f"{__name__}.LocalPreparedScreeningRun.{name}", admits="signature"
+    )
+    for name in (
+        "__init__",
+        "from_pubchem3d_pilot",
+        "review",
+        "progress",
+        "start",
+        "stop",
+        "open_results",
+    )
+]
+_CONFIG = DigestConfig(
+    argument_digestion=False,
+    standardizer=None,
+    function_source=__name__,
+    contract_owner="definition",
+)
 
 _MAX_INPUTS = 32
 _MAX_INPUT_BYTES = 8 * 1024**2
@@ -54,7 +79,7 @@ cap(resource.RLIMIT_CPU, int(sys.argv[4]), 1)
 cap(resource.RLIMIT_FSIZE, int(sys.argv[6]))
 signal.alarm(int(sys.argv[5]))
 sys.path.insert(0, sys.argv[7])
-from molsysviewer_pharmacophoremt._prepared_run import _run_worker
+from pharmacophoremt.screening.local_prepared import _run_worker
 _run_worker(sys.argv[1], sys.argv[2])
 """
 
@@ -153,7 +178,7 @@ def _create_request(directory, plan, records, name):
         raise ValueError("The run name must contain 1–200 characters.")
     context = plan.context_json.encode("utf-8")
     if len(context) > _MAX_TEXT_BYTES:
-        raise ValueError("The reviewed recipe is too large for a Studio run.")
+        raise ValueError("The reviewed recipe is too large for a local prepared run.")
 
     # Publish a new private run directory without replacing caller data.
     directory.mkdir(mode=0o700)
@@ -195,7 +220,7 @@ def _create_request(directory, plan, records, name):
 def _load_request(directory):
     request = json.loads(_bytes(directory / "request.json"))
     if request.get("version") != 1:
-        raise ValueError("Unsupported Studio prepared-run request.")
+        raise ValueError("Unsupported local prepared-run request.")
     records = request["inputs"]
     _validate_records(records, attached=True)
     query = _bytes(directory / "query.json")
@@ -277,9 +302,27 @@ def _bounded_method(plan):
     )
 
 
-class _PreparedRunTask:
+class LocalPreparedScreeningRun:
+    """Control one persisted prepared-screening request in a bounded Linux worker.
+
+    Supply a native plan and an ordered sequence of records to create a fresh
+    directory. Each record contains ``path``, ``work_key``, ``source_key`` and
+    ``occurrence_key``. Paths lead to self-contained local H5MSM snapshots.
+    An optional pair ``sha256`` and ``bytes`` checks the bytes during capture.
+    Opening an existing directory recovers the same request and progress.
+    The caller owns the run directory and opts in to local execution.
+    """
+
+    @arg_digest(config=_CONFIG)
     def __init__(
-        self, directory, *, plan=None, records=None, name=None, local_execution=False
+        self,
+        directory,
+        *,
+        plan=None,
+        records=None,
+        name=None,
+        local_execution=False,
+        skip_digestion=False,
     ):
         if not isinstance(local_execution, bool):
             raise TypeError("Local execution must be True or False.")
@@ -299,12 +342,61 @@ class _PreparedRunTask:
         self.work_count = len(request["inputs"])
         self.request_hash = _hash(_json_bytes(request))
         self.manifest_hash = _hash(_work_manifest(request["inputs"]))
-        self.work_items = tuple(
+        self._work_items = tuple(
             {key: row[key] for key in _KEYS} for row in request["inputs"]
         )
         self.local_execution = local_execution
 
-    def review(self):
+    @classmethod
+    @arg_digest(config=_CONFIG)
+    def from_pubchem3d_pilot(
+        cls,
+        directory,
+        snapshot_manifest,
+        query_path,
+        *,
+        max_trials=_MAX_SEEDED_TRIALS,
+        local_execution=False,
+        skip_digestion=False,
+    ):
+        """Capture the fixed local PubChem3D capsule and exact native query file.
+
+        The capsule supplies all three snapshots in the producer's relative
+        layout. The plan uses rigid ``seeded_hit`` on frame 0 of the reference
+        chemical state. Preparation provenance comes from the saved manifest.
+        """
+        from ._pubchem3d_pilot import _pilot_inputs
+
+        if type(max_trials) is not int or not 1 <= max_trials <= _MAX_SEEDED_TRIALS:
+            raise ValueError(f"Choose 1–{_MAX_SEEDED_TRIALS:,} trials per conformer.")
+        records, compatibility = _pilot_inputs(snapshot_manifest)
+        plan = build_prepared_run_plan(
+            query_path,
+            compatibility=compatibility,
+            screening_method="rigid",
+            score_method="seeded_hit",
+            constructor_options={
+                "search_method": "seeded_hit",
+                "max_trials": max_trials,
+            },
+            evaluation_options={"structure_index": 0, "chemical_state": "reference"},
+        )
+        return cls(
+            directory,
+            plan=plan,
+            records=records,
+            name="PubChem3D pilot",
+            local_execution=local_execution,
+        )
+
+    @property
+    def result_path(self):
+        """Path reserved for the native SQLite result database."""
+        return self.directory / "results.sqlite3"
+
+    @arg_digest(config=_CONFIG)
+    def review(self, *, skip_digestion=False):
+        """Describe the frozen plan, manifest, input identities and worker limits."""
         description = self.plan.describe()
         return {
             **description,
@@ -312,8 +404,8 @@ class _PreparedRunTask:
             "run_id": self.id,
             "work_count": self.work_count,
             "manifest_sha256": self.manifest_hash,
-            "work_items": [dict(row) for row in self.work_items],
-            "destination": str(self.directory / "results.sqlite3"),
+            "work_items": [dict(row) for row in self._work_items],
+            "destination": str(self.result_path),
             "local_execution": self._can_execute(),
             "limits": {"cpu_count": 1, "numeric_threads": 1, **_LIMITS},
         }
@@ -325,7 +417,9 @@ class _PreparedRunTask:
             and _bounded_method(self.plan)
         )
 
-    def progress(self):
+    @arg_digest(config=_CONFIG)
+    def progress(self, *, skip_digestion=False):
+        """Read published confirmation counts and worker state without SQLite."""
         if _WORKER is not None:
             _WORKER.poll()
         running = _active(self.directory)
@@ -342,10 +436,12 @@ class _PreparedRunTask:
             "run_id": self.id,
             "work_count": self.work_count,
             "active": running,
-            "saved": (self.directory / "results.sqlite3").is_file(),
+            "saved": self.result_path.is_file(),
         }
 
-    def start(self, *, max_confirmations=None):
+    @arg_digest(config=_CONFIG)
+    def start(self, *, max_confirmations=None, skip_digestion=False):
+        """Start or resume the reviewable work in a separate bounded process."""
         global _WORKER
 
         if not self._can_execute():
@@ -412,7 +508,7 @@ class _PreparedRunTask:
                                 str(_LIMITS["cpu_seconds"]),
                                 str(_LIMITS["wall_seconds"]),
                                 str(_LIMITS["file_mib"] * 1024**2),
-                                str(Path(__file__).resolve().parent.parent),
+                                str(Path(__file__).resolve().parents[2]),
                             ],
                             stdin=subprocess.DEVNULL,
                             stdout=log,
@@ -427,14 +523,21 @@ class _PreparedRunTask:
                     raise
         return self.progress()
 
-    def stop(self):
+    @arg_digest(config=_CONFIG)
+    def stop(self, *, skip_digestion=False):
+        """Request that the current worker stop at a confirmation boundary."""
         state = self.progress()
         if state["active"] and state.get("launch") is not None:
             _write_json(self.directory / "stop.json", state["launch"])
         return self.progress()
 
+    @arg_digest(config=_CONFIG)
+    def open_results(self, *, skip_digestion=False):
+        """Return a context manager for the verified native reader after worker exit."""
+        return self._open_results()
+
     @contextmanager
-    def closed_results(self):
+    def _open_results(self):
         ownership = (
             _worker_ownership(self.directory)
             if sys.platform == "linux"
@@ -445,12 +548,14 @@ class _PreparedRunTask:
                 raise RuntimeError(
                     "Wait for the native writer to close before reading this run."
                 )
-            path = self.directory / "results.sqlite3"
+            path = self.result_path
             if not path.is_file():
                 raise ValueError("This run has no saved native database yet.")
-            yield path
+            with ScreeningRunView.open(path) as reader:
+                self._check_result_binding(reader.configuration)
+                yield reader
 
-    def check_result_binding(self, configuration):
+    def _check_result_binding(self, configuration):
         if (
             configuration["run_id"] != self.id
             or configuration["query_sha256"] != _hash(self.plan.query_bytes)

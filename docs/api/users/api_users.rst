@@ -47,6 +47,9 @@ execution-compatibility decision.
 .. autoclass:: pharmacophoremt.screening.PreparedScreeningRun
    :members:
 
+.. autoclass:: pharmacophoremt.screening.LocalPreparedScreeningRun
+   :members:
+
 .. autoclass:: pharmacophoremt_results.ScreeningRunStore
    :members:
 

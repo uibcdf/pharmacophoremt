@@ -1,6 +1,8 @@
 """Public create/resume/view composition over the established native controls."""
 
 import json
+import subprocess
+import sys
 from copy import deepcopy
 from dataclasses import replace
 
@@ -65,6 +67,54 @@ def test_public_plan_exports_share_one_definition_and_legacy_aliases():
     assert description["caller"] == owner
     assert description["admits"] == "signature"
     assert plan.enable_argument_digestion and plan.standardizer is None
+
+
+def test_local_prepared_capture_does_not_import_a_viewer(prepared_run, tmp_path):
+    plan = tmp_path / "recipe.json"
+    plan.write_text(prepared_run["plan"].context_json, encoding="utf-8")
+    probe = """
+import importlib.abc
+import sys
+from pathlib import Path
+
+class BlockViewer(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname.split('.')[0] in {'molsysviewer', 'molsysviewer_pharmacophoremt'}:
+            raise ModuleNotFoundError(fullname)
+
+sys.meta_path.insert(0, BlockViewer())
+from pharmacophoremt.screening import LocalPreparedScreeningRun, PreparedRunPlan
+
+root = Path(sys.argv[1])
+plan = PreparedRunPlan(Path(sys.argv[2]).read_bytes(), (root / 'recipe.json').read_text())
+snapshot = root / 'source.h5msm'
+snapshot.write_bytes(b'prepared file capture probe')
+directory = root / 'run'
+job = LocalPreparedScreeningRun(directory, plan=plan, records=[{
+    'path': snapshot, 'work_key': 'work', 'source_key': 'source', 'occurrence_key': 'occurrence',
+}])
+reopened = LocalPreparedScreeningRun(directory)
+assert reopened.id == job.id
+assert reopened.review()['work_items'][0]['source_key'] == 'source'
+assert reopened.progress()['phase'] == 'ready'
+assert not reopened.result_path.exists()
+"""
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            "-c",
+            probe,
+            str(tmp_path),
+            str(prepared_run["query_path"]),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
 
 
 def test_friendly_reopen_delivers_only_new_confirmations_but_saved_view_is_complete(

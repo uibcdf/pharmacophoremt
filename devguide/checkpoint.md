@@ -33,8 +33,16 @@ the original CIDs, conformers and declared SDF identities. The worker also
 supports bounded rigid `seeded_hit` for the pilot.
 [PubChem3D receiving and evidence](viewer_addon_workflow.md#pubchem3d-pilot-screening--2026-11-24)
 
-The next increment is public-source acquisition and preparation receiving,
-then larger prepared collections and scheduler-backed execution.
+`LocalPreparedScreeningRun` now owns local execution and the prepared PubChem3D
+receipt in the public PharmacophoreMT API. The addon delegates both operations
+and keeps the View-specific query selection, review and display.
+[Ownership and headless verification](viewer_addon_workflow.md#headless-prepared-screening-api--2026-11-24)
+
+Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
+and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
+when their public contracts are available. The next independent addon slice
+is paired native saved-run inspection and comparison, followed by retrospective
+and leave-one-out receiving.
 Free placement, dragging and stable batch picking still need public Viewer receiving.
 Filled disk and per-site opacity remain tracked in
 [MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361).

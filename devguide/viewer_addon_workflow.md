@@ -1,5 +1,44 @@
 # MolSysViewer addon workflow
 
+## Headless prepared screening API — 2026-11-24
+
+`pharmacophoremt.screening.LocalPreparedScreeningRun` now owns local prepared
+artifact capture, the offline PubChem3D preset, worker lifecycle and verified
+native readback. The viewer facade resolves the selected model, calls the
+public runner and connects it to a View. Studio keeps its existing review,
+start, resume and inspect controls. `PreparedScreeningRun` and
+`ScreeningRunView` still define the execution and persistence semantics.
+[Native recipe](../docs/content/cookbook/recoverable_prepared_screening.md#run-in-a-bounded-local-process)
+
+A standalone process and its worker blocked imports of MolSysViewer and the
+addon. They accepted the original three prepared PubChem3D snapshots and the
+exact original caffeine query file. A new client recovered the first committed
+zero and evaluated the two remaining conformers with scores of 1.0. The new
+public API also read a complete run created by the prior addon worker. The
+request format remains readable. Resumption still checks the original exact
+software binding, so an unfinished run created before this source change
+requires its originating runtime or a newly reviewed linked run.
+
+The selected suite passed 205 cases. The independent pilot used one allowed
+CPU, one numerical thread and the existing worker limits of 2 GiB address
+space, 60 CPU seconds, 180 elapsed seconds and 128 MiB per file. Peak worker RSS
+was 345 MiB. Bounded public acquisition and reusable prepared collections are
+tracked in [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664) and
+[MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646), respectively.
+
+The same three-conformer Jupyter scenario passed in Chromium 158 after the
+move. Studio remounted with one saved work item, resumed the other two and
+displayed all three original outcomes. Both controls passed with zero page
+errors. The worker reached 365 MiB peak RSS, and aggregate process RSS peaked
+at 2,494 MiB under a 3 GiB monitored stop threshold on one logical CPU.
+
+An additional isolated source test verifies capture and reattachment while
+both Viewer imports are blocked. All 27 distribution contract tests passed.
+A disposable wheel with the fallback version and existing development
+dependencies included the 246 declared resources. Both addon discovery orders
+passed, and a cold installed run reproduced the three confirmations while
+MolSysViewer and the addon were blocked in the parent and worker.
+
 ## PubChem3D pilot screening — 2026-11-24
 
 `screening.attach_pubchem3d_pilot` receives the fixed three-conformer capsule
