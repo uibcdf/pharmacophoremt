@@ -38,11 +38,15 @@ receipt in the public PharmacophoreMT API. The addon delegates both operations
 and keeps the View-specific query selection, review and display.
 [Ownership and headless verification](viewer_addon_workflow.md#headless-prepared-screening-api--2026-11-24)
 
+The PharmacophoreMT panel and Python facade compare two attached saved runs
+through the native labelled-cohort comparison. The panel shows both arm
+denominators, the shared scored population and paired metric differences.
+[Workflow and evidence](viewer_addon_workflow.md#paired-saved-run-comparison--2026-11-24)
+
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
 when their public contracts are available. The next independent addon slice
-is paired native saved-run inspection and comparison, followed by retrospective
-and leave-one-out receiving.
+is retrospective and leave-one-out receiving through their native APIs.
 Free placement, dragging and stable batch picking still need public Viewer receiving.
 Filled disk and per-site opacity remain tracked in
 [MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361).

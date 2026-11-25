@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
@@ -35,6 +37,9 @@ _CONSENSUS_LIMITS = {
         "max_matrix_entries": 100_000,
     },
 }
+_COMPARISON_INPUT_BYTES = 256 * 1024
+_COMPARISON_RUN_BYTES = 8 * 1024**2
+_COMPARISON_ITEMS = 256
 
 _ESM = """
 function render({ model, el }) {
@@ -203,6 +208,23 @@ function render({ model, el }) {
         <button data-action="inspect_saved">View saved progress</button>
         <p id="pharmt-run-help">Use Python inspect_saved after the writer closes to attach a run.</p>
         <pre id="pharmt-progress" aria-live="polite"></pre>
+        <details class="pharmt-task">
+          <summary>Compare two saved runs</summary>
+          <label for="pharmt-baseline-run">Baseline run</label>
+          <select id="pharmt-baseline-run"></select>
+          <label for="pharmt-comparison-run">Comparison run</label>
+          <select id="pharmt-comparison-run"></select>
+          <label for="pharmt-run-criterion">Score criterion</label>
+          <select id="pharmt-run-criterion">
+            <option value="">Choose a criterion</option>
+            <option value="checked_pose_coverage">Checked pose coverage</option>
+            <option value="seeded_hit">Seeded hit</option>
+          </select>
+          <label for="pharmt-cohort-file">Cohort and work mappings (JSON)</label>
+          <input type="file" id="pharmt-cohort-file" accept=".json,application/json">
+          <button data-action="compare_saved" disabled>Compare saved runs</button>
+          <div id="pharmt-run-comparison" aria-live="polite"></div>
+        </details>
       </details>
       <p id="pharmt-work-status" role="status"></p>
     </div>
@@ -276,6 +298,9 @@ function render({ model, el }) {
   let poseViews = { poses: [], handles: {}, destinations: [] };
   let preparedReview = null;
   let preparedState = null;
+  let comparisonRequest = 0;
+  let cohortText = null;
+  let comparing = false;
   const actions = new AbortController();
   const listen = { signal: actions.signal };
   const sourceFields = () => ({
@@ -283,10 +308,10 @@ function render({ model, el }) {
     chemical_state: optional("state-index") ?? value("state"),
   });
 
-  function fill(selector, rows, chosen) {
+  function fill(selector, rows, chosen, placeholder = "Choose " + selector) {
     const select = find(selector);
     const current = chosen ?? select.value;
-    select.replaceChildren(new Option("Choose " + selector, ""));
+    select.replaceChildren(new Option(placeholder, ""));
     for (const row of rows) select.add(new Option(row.label, row.id));
     if (rows.some(row => row.id === current)) select.value = current;
   }
@@ -304,6 +329,17 @@ function render({ model, el }) {
     fill("candidate", msg.models);
     fill("overlay", msg.overlays, msg.overlay);
     fill("run", msg.runs);
+    fill("baseline-run", msg.runs, undefined, "Choose the baseline run");
+    fill("comparison-run", msg.runs, undefined, "Choose the comparison run");
+    if (msg.saved_comparison_request === comparisonRequest) {
+      comparing = false;
+      if (msg.saved_comparison_error) {
+        find("run-comparison").textContent = msg.saved_comparison_error;
+      } else {
+        renderRunComparison(msg.saved_comparison);
+      }
+    }
+    updateRunComparison();
     const previousPrepared = value("prepared");
     const onlyPrepared = msg.prepared_runs.length === 1 ? msg.prepared_runs[0].id : undefined;
     fill("prepared", msg.prepared_runs, onlyPrepared);
@@ -358,6 +394,52 @@ function render({ model, el }) {
     find("prepared-launch").hidden = !preparedReview;
     el.querySelector('[data-action="start_prepared"]').disabled =
       !preparedReview || !selected || current?.active || current?.phase === "complete";
+  }
+
+  function updateRunComparison() {
+    const baseline = value("baseline-run");
+    const comparison = value("comparison-run");
+    el.querySelector('[data-action="compare_saved"]').disabled =
+      comparing || !cohortText || !baseline || !comparison || baseline === comparison || !value("run-criterion");
+  }
+
+  function resetRunComparison() {
+    comparisonRequest += 1;
+    comparing = false;
+    find("run-comparison").replaceChildren();
+    updateRunComparison();
+  }
+
+  function renderRunComparison(result) {
+    const target = find("run-comparison");
+    const makeTable = (caption, columns, rows) => {
+      const table = document.createElement("table");
+      table.createCaption().textContent = caption;
+      const head = table.createTHead().insertRow();
+      for (const title of columns) {
+        const cell = document.createElement("th");
+        cell.scope = "col";
+        cell.textContent = title;
+        head.append(cell);
+      }
+      const body = table.createTBody();
+      for (const [label, ...values] of rows) {
+        const row = body.insertRow();
+        const name = document.createElement("th");
+        name.scope = "row";
+        name.textContent = label;
+        row.append(name);
+        for (const value of values) row.insertCell().textContent = value ?? "Undefined";
+      }
+      return table;
+    };
+    const description = document.createElement("p");
+    description.textContent = `${result.criterion} · ${result.paired} scored in both runs (${result.actives} active, ${result.inactives} inactive)`;
+    target.replaceChildren(
+      description,
+      makeTable("Cohort coverage", ["Status", "Baseline", "Comparison"], result.coverage),
+      makeTable("Paired metrics", ["Metric", "Baseline", "Comparison", "Comparison − baseline"], result.metrics),
+    );
   }
 
   function updatePoseControls() {
@@ -428,6 +510,30 @@ function render({ model, el }) {
   find("consensus-method").addEventListener("change", updateConsensusControls, listen);
   updateConsensusControls();
   const send = (id, payload) => model.send({ type: "action", id, payload });
+  for (const id of ["baseline-run", "comparison-run", "run-criterion"]) {
+    find(id).addEventListener("change", resetRunComparison, listen);
+  }
+  let cohortSelection = 0;
+  find("cohort-file").addEventListener("change", async () => {
+    const selection = ++cohortSelection;
+    const file = find("cohort-file").files[0];
+    cohortText = null;
+    resetRunComparison();
+    if (!file) return;
+    if (file.size > 256 * 1024) {
+      find("run-comparison").textContent = "Choose a JSON file up to 256 KiB, or compare from Python.";
+      return;
+    }
+    try {
+      const text = await file.text();
+      if (mounted && selection === cohortSelection) {
+        cohortText = text;
+        updateRunComparison();
+      }
+    } catch (error) {
+      if (mounted && selection === cohortSelection) find("run-comparison").textContent = String(error);
+    }
+  }, listen);
   const preparedSection = find("prepared").closest("details");
   preparedSection.addEventListener("toggle", () => {
     const id = value("prepared");
@@ -475,6 +581,16 @@ function render({ model, el }) {
         payload.max_confirmations = optional("prepared-limit");
         preparedReview = null;
         updatePreparedControls();
+      }
+      if (id === "compare_saved") {
+        Object.assign(payload, {
+          baseline_id: value("baseline-run"), comparison_id: value("comparison-run"),
+          score_method: value("run-criterion"), cohort_text: cohortText,
+          saved_comparison_request: ++comparisonRequest,
+        });
+        comparing = true;
+        find("run-comparison").textContent = "Comparing saved runs…";
+        updateRunComparison();
       }
       if (reviewTasks.includes(id) || id === "inspect_chemistry")
         Object.assign(payload, sourceFields());
@@ -626,6 +742,9 @@ _CSS = """
 .pharmt-panel .pharmt-task :focus-visible { outline: 2px solid #498deb; outline-offset: 2px; }
 .pharmt-panel textarea { width: 100%; }
 .pharmt-panel pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pharmt-panel #pharmt-run-comparison table { border-collapse: collapse; width: 100%; margin: 0.6rem 0; }
+.pharmt-panel #pharmt-run-comparison caption { text-align: left; font-weight: 600; }
+.pharmt-panel #pharmt-run-comparison :is(th, td) { text-align: left; padding: 0.25rem; border-bottom: 1px solid currentColor; }
 """
 
 
@@ -636,6 +755,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         "refresh_pharmacophore",
         "inspect_model",
         "inspect_saved",
+        "compare_saved",
         "prepared_status",
     )
 
@@ -743,6 +863,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
+            if action == "compare_saved":
+                self._refresh_workspace(
+                    workspace,
+                    saved_comparison_request=values.get("saved_comparison_request"),
+                    saved_comparison_error=str(exc)[:1000],
+                )
+                return
             self._refresh_workspace(
                 workspace,
                 message=str(exc)[:1000],
@@ -796,6 +923,11 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 rows.append("First work items in manifest order")
                 rows.extend(row["work_key"] for row in run["first_items"])
             state = {"progress": "\n".join(rows)}
+        elif action == "compare_saved":
+            state = {
+                "saved_comparison_request": values.get("saved_comparison_request"),
+                "saved_comparison": self._compare_saved(workspace.screening, values),
+            }
         elif action in {
             "review_prepared",
             "start_prepared",
@@ -878,6 +1010,95 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         else:
             return
         self._refresh_workspace(workspace, **{"message": "", **state})
+
+    @staticmethod
+    def _compare_saved(screen, values):
+        text = values.get("cohort_text")
+        if (
+            not isinstance(text, str)
+            or len(text.encode("utf-8")) > _COMPARISON_INPUT_BYTES
+        ):
+            raise ValueError(
+                "Choose a JSON file up to 256 KiB, or compare from Python."
+            )
+        document = json.loads(text)
+        required = {"cohort", "baseline", "comparison"}
+        options = {"ef_fractions", "bedroc_alpha"}
+        if (
+            not isinstance(document, dict)
+            or not required <= document.keys() <= required | options
+        ):
+            raise ValueError("Supply cohort, baseline and comparison in the JSON file.")
+        cohort = document["cohort"]
+        if not isinstance(cohort, list) or len(cohort) > _COMPARISON_ITEMS:
+            raise ValueError(
+                "Supply up to 256 labelled cohort entries here, or compare from Python."
+            )
+        fractions = document.get("ef_fractions", ())
+        if not isinstance(fractions, (list, tuple)) or len(fractions) > 10:
+            raise ValueError(
+                "Supply up to ten enrichment fractions here, or compare from Python."
+            )
+
+        arms = []
+        for name in ("baseline", "comparison"):
+            fields = document[name]
+            if (
+                not isinstance(fields, dict)
+                or "input_mapping" not in fields
+                or fields.keys() - {"input_mapping", "unscored", "source_metadata"}
+            ):
+                raise ValueError(
+                    f"Supply the explicit work mapping for the {name} arm."
+                )
+            attachment = values.get(name + "_id")
+            saved = screen._saved_run(attachment)
+            if (
+                saved["progress"]["counts"]["declared_work"] > _COMPARISON_ITEMS
+                or Path(saved["path"]).stat().st_size > _COMPARISON_RUN_BYTES
+            ):
+                raise ValueError(
+                    "This panel compares up to 256 work items and 8 MiB per run. Use Python for larger runs."
+                )
+            arms.append(
+                dict(
+                    fields,
+                    attachment_id=attachment,
+                    score_method=values.get("score_method"),
+                )
+            )
+        report = screen.compare_saved(
+            cohort, *arms, **{key: document[key] for key in options if key in document}
+        )
+        coverage = [
+            (label, report["arms"]["baseline"][key], report["arms"]["comparison"][key])
+            for label, key in (
+                ("Original cohort", "n_total"),
+                ("Scored", "n_evaluated"),
+                ("Pending", "n_pending_work"),
+                ("Failed", "n_native_failed"),
+                ("Unavailable upstream", "n_upstream_unscored"),
+            )
+        ]
+        common = report["common_subset"]
+        baseline, comparison = (
+            common["metrics"][key] for key in ("baseline", "comparison")
+        )
+
+        def metric(value):
+            return None if value is None else f"{value:.6g}"
+
+        return {
+            "criterion": report["score_method"],
+            "paired": baseline["n_evaluated"],
+            "actives": baseline["n_actives"],
+            "inactives": baseline["n_inactives"],
+            "coverage": coverage,
+            "metrics": [
+                (key, metric(baseline[key]), metric(comparison[key]), metric(delta))
+                for key, delta in common["delta_comparison_minus_baseline"].items()
+            ],
+        }
 
     def _prepared_action(self, workspace, action, values):
         screening = workspace.screening

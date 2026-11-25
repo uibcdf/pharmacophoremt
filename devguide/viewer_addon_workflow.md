@@ -1,5 +1,35 @@
 # MolSysViewer addon workflow
 
+## Paired saved-run comparison — 2026-11-24
+
+The PharmacophoreMT panel under Add-ons can compare two attached closed runs.
+The caller supplies an independently labelled original cohort, explicit
+work mappings and one common score criterion. The panel shows full coverage
+for each arm and paired metrics with a comparison-minus-baseline difference.
+The Python facade, `screening.compare_saved`, calls the public native
+`compare_screening_runs` and returns its complete detached report. It verifies
+the saved identities when reopening and closes both readers after the call.
+Panel requests are bounded to 256 originals, a 256 KiB cohort file and 256
+declared items and 8 MiB per run. Larger inputs can use the Python API.
+[User workflow](../docs/content/cookbook/viewer_addon.md#compare-two-saved-screening-runs) ·
+[Native comparison](../docs/content/cookbook/saved_run_comparison.md)
+
+The selected source suite passed 221 cases. An adapter control compared its
+full output to the native operation, preserved valid zero scores, and kept
+pending, failed and upstream-unavailable work separate. It also checked an
+incomplete mapping, refused an active native writer and verified unchanged
+database bytes. It used one logical CPU and one numerical thread in
+`MolI_dev@3.14` with a 3 GiB address-space limit and 454 MiB peak process RSS.
+
+The live Jupyter scenario `PHMT_BROWSER_SCENARIO=saved_run_comparison` passed
+both controls in Chromium 158. It displayed two common scores, asymmetric
+arm coverage and the expected AUC difference of `-1`. Uploading an incomplete
+mapping replaced the old tables with the native error. There were zero page
+errors. Aggregate browser-process RSS peaked at 2,062 MiB under a monitored
+3 GiB threshold on one logical CPU. A disposable local wheel contained all
+246 declared resources and reproduced the native scores and AUC difference
+from a cold installed addon, preserving both input databases.
+
 ## Headless prepared screening API — 2026-11-24
 
 `pharmacophoremt.screening.LocalPreparedScreeningRun` now owns local prepared

@@ -8,6 +8,14 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Viewer paired saved-run comparison — 2026-11-24
+
+The PharmacophoreMT panel compares two attached runs using a supplied cohort,
+explicit work mappings and the native comparison. It displays each arm's
+coverage and paired metric differences. The Python facade returns the full
+native report. Continue with retrospective and leave-one-out validation.
+[Workflow and evidence](viewer_addon_workflow.md#paired-saved-run-comparison--2026-11-24)
+
 ## Headless prepared screening API — 2026-11-24
 
 PharmacophoreMT now owns local worker execution, exact prepared-file capture

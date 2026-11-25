@@ -142,6 +142,37 @@ async function inspectPreparedRun(expected){
  results.push({control:'remount, resume, and inspect positive and zero-score native outcomes',final});
  await page.screenshot({path:base+'/prepared-screening.png'});
 }
+async function compareSavedRuns(){
+ await page.getByText('Saved screening runs',{exact:true}).click();
+ await page.getByText('Compare two saved runs',{exact:true}).click();
+ await page.getByLabel('Baseline run',{exact:true}).selectOption({label:'Baseline control'});
+ await page.getByLabel('Comparison run',{exact:true}).selectOption({label:'Comparison control'});
+ await page.getByLabel('Score criterion',{exact:true}).selectOption('checked_pose_coverage');
+ const upload = page.getByLabel('Cohort and work mappings (JSON)',{exact:true});
+ const compare = page.getByRole('button',{name:'Compare saved runs',exact:true});
+ const path = base+'/notebooks/comparison-cohort.json';
+ await upload.setInputFiles(path);
+ await compare.click();
+ const coverage = page.getByRole('table',{name:'Cohort coverage'});
+ const metrics = page.getByRole('table',{name:'Paired metrics'});
+ const scored = coverage.getByRole('row',{name:'Scored 2 3',exact:true});
+ await scored.waitFor();
+ assert.deepEqual(await scored.getByRole('cell').allTextContents(), ['2','3']);
+ await coverage.getByRole('row',{name:'Pending 1 0'}).waitFor();
+ await coverage.getByRole('row',{name:'Failed 1 1'}).waitFor();
+ await coverage.getByRole('row',{name:'Unavailable upstream 1 1'}).waitFor();
+ await metrics.getByRole('row',{name:'AUC 1 0 -1'}).waitFor();
+ results.push({control:'paired metrics keep full arm coverage and valid zero scores', coverage:await coverage.innerText(), metrics:await metrics.innerText()});
+ await page.screenshot({path:base+'/saved-run-comparison.png'});
+
+ const incomplete = JSON.parse(fs.readFileSync(path,'utf8'));
+ incomplete.comparison.input_mapping.pop();
+ await upload.setInputFiles({name:'incomplete.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(incomplete))});
+ await compare.click();
+ await page.getByText(/map every declared work item exactly once/).waitFor();
+ assert.equal(await metrics.count(),0);
+ results.push({control:'incomplete mapping reports the native error and clears stale metrics'});
+}
 try{
  await page.goto(`http://127.0.0.1:${connection.port}/lab/workspaces/phmt-${Date.now()}/tree/${notebook}?token=${connection.token}`,{waitUntil:'domcontentloaded'});
  await page.locator('.jp-Notebook .jp-CodeCell').first().waitFor({timeout:60000});
@@ -159,6 +190,8 @@ try{
  assert.equal(await page.locator('#pharmt-render').isEnabled(),true);
  if (Object.hasOwn(preparedCases, process.env.PHMT_BROWSER_SCENARIO)) {
   await inspectPreparedRun(preparedCases[process.env.PHMT_BROWSER_SCENARIO]);
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'saved_run_comparison') {
+  await compareSavedRuns();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

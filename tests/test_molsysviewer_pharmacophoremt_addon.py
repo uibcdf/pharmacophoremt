@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 import time
+from contextlib import ExitStack
 from hashlib import sha256
 
 import molsysviewer
@@ -31,6 +32,8 @@ from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 from pharmacophoremt.interaction_site import HBAcceptorSphere, HydrophobicSphere
 from tests.test_prepared_library_recovery import prepared_run as prepared_run
+from tests.test_saved_run_comparison import paired as paired
+from tests.test_saved_run_comparison import saved as saved
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -627,6 +630,80 @@ def test_studio_reads_confirmed_snapshot_and_writer_can_resume(prepared_run):
     with reopen(prepared_run) as writer:
         assert len(list(writer.resume(iter(prepared_run["entries"])))) == 1
     widget.on_unmount(view)
+
+
+def test_addon_compares_attached_runs_through_the_native_api(paired):
+    from pharmacophoremt.validation import compare_screening_runs
+    from pharmacophoremt_results import ScreeningRunError, ScreeningRunView
+
+    arms = (paired.left, paired.right)
+    original = tuple(run.path.read_bytes() for run in arms)
+    fields = [
+        dict(input_mapping=run.input_mapping, unscored=run.unscored) for run in arms
+    ]
+    with ExitStack() as stack:
+        native = [
+            dict(
+                arm,
+                run_view=stack.enter_context(ScreeningRunView.open(run.path)),
+                score_method="seeded_hit",
+            )
+            for run, arm in zip(arms, fields, strict=True)
+        ]
+        expected = compare_screening_runs(paired.cohort, *native, ef_fractions=(0.5,))
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        screening = view.addons.pharmacophoremt.screening
+        attachments = [
+            screening.inspect_saved(run.path)["attachment_id"] for run in arms
+        ]
+        descriptors = [
+            dict(arm, attachment_id=key, score_method="seeded_hit")
+            for key, arm in zip(attachments, fields, strict=True)
+        ]
+        assert (
+            screening.compare_saved(paired.cohort, *descriptors, ef_fractions=(0.5,))
+            == expected
+        )
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        sent = []
+        widget.send = sent.append
+        widget.on_mount(view)
+        document = dict(
+            cohort=paired.cohort,
+            baseline=fields[0],
+            comparison=fields[1],
+            ef_fractions=[0.5],
+        )
+        request = dict(
+            baseline_id=attachments[0],
+            comparison_id=attachments[1],
+            score_method="seeded_hit",
+            saved_comparison_request=1,
+        )
+        widget.handle_action(
+            view, "compare_saved", dict(request, cohort_text=json.dumps(document))
+        )
+        table = sent[-1]["saved_comparison"]
+        assert table["paired"] == 2
+        assert ("Scored", 2, 3) in table["coverage"]
+        assert ("Pending", 2, 1) in table["coverage"]
+        assert ("Failed", 1, 1) in table["coverage"]
+        assert ("Unavailable upstream", 1, 1) in table["coverage"]
+        assert ("AUC", "1", "0", "-1") in table["metrics"]
+
+        document["comparison"] = {"input_mapping": fields[1]["input_mapping"][:-1]}
+        widget.handle_action(
+            view, "compare_saved", dict(request, cohort_text=json.dumps(document))
+        )
+        assert "map every declared work item" in sent[-1]["saved_comparison_error"]
+        assert "saved_comparison" not in sent[-1]
+        with paired.right.reopen():
+            with pytest.raises(ScreeningRunError, match="locked"):
+                screening.compare_saved(paired.cohort, *descriptors)
+        widget.on_unmount(view)
+    assert tuple(run.path.read_bytes() for run in arms) == original
 
 
 def test_complex_model_from_stored_native_observations():

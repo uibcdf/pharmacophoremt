@@ -1,7 +1,7 @@
-"""View-scoped operations shared by Python and the Studio panel."""
+"""View-scoped operations shared by Python and the PharmacophoreMT panel."""
 
 from collections.abc import Callable
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from copy import deepcopy
 from hashlib import sha256
 from itertools import islice
@@ -14,7 +14,7 @@ import molsysmt as msm
 import numpy as np
 from argdigest import DigestConfig, FunctionContract, arg_digest
 
-from pharmacophoremt import Pharmacophore, io, modeler, screening
+from pharmacophoremt import Pharmacophore, io, modeler, screening, validation
 from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt.comparison import compare_pharmacophores
 from pharmacophoremt.interaction_site import InteractionSite
@@ -68,6 +68,7 @@ _METHODS = {
         "evaluate_poses",
         "last_studio_fit",
         "inspect_saved",
+        "compare_saved",
         "plan_prepared",
         "attach_prepared",
         "attach_pubchem3d_pilot",
@@ -986,7 +987,10 @@ class Screening:
                 }
                 for row in islice(reader.results(), 20)
             ]
-        return self._remember_saved(job.result_path, job.name, snapshot)
+            configuration = reader.configuration
+        return self._remember_saved(
+            job.result_path, job.name, snapshot, configuration, job=job
+        )
 
     @arg_digest(config=_CONFIG)
     def evaluate(
@@ -1121,15 +1125,77 @@ class Screening:
     def inspect_saved(
         self, path, *, name=None, allow_legacy=False, skip_digestion=False
     ):
-        """Read a closed run and offer its progress snapshot in Studio.
+        """Attach a closed run and return its attachment ID and progress snapshot.
 
         This can verify a large file. Call from Python after the writer closes.
-        The native reader is released before Studio receives the snapshot.
+        The native reader closes before the addon panel receives the snapshot.
         """
         self._workspace._view()
         with ScreeningRunView.open(path, allow_legacy=allow_legacy) as reader:
             snapshot = self._saved_progress(reader)
-        return self._remember_saved(path, name, snapshot)
+            configuration = reader.configuration
+        return self._remember_saved(path, name, snapshot, configuration)
+
+    @arg_digest(config=_CONFIG)
+    def compare_saved(
+        self,
+        cohort,
+        baseline,
+        comparison,
+        *,
+        ef_fractions=(0.01, 0.05, 0.1),
+        bedroc_alpha=20.0,
+        skip_digestion=False,
+    ):
+        """Compare the current saved evidence for two distinct attachments.
+
+        Each arm uses the native comparison descriptor with an ``attachment_id``
+        from ``inspect_saved`` or ``inspect_prepared`` in place of ``run_view``.
+        The shared cohort, complete work mappings, score criterion and optional
+        causes/metadata are interpreted by the native comparison. Returns its
+        complete detached report, including both arms and the paired subset.
+        """
+        self._workspace._view()
+        if not all(
+            isinstance(arm, dict) and "attachment_id" in arm
+            for arm in (baseline, comparison)
+        ):
+            raise ValueError("Each arm requires an attached saved run.")
+        if baseline["attachment_id"] == comparison["attachment_id"]:
+            raise ValueError("Choose two distinct saved runs.")
+        with ExitStack() as readers:
+            arms = []
+            for arm in (baseline, comparison):
+                fields = dict(arm)
+                saved = self._saved_run(fields.pop("attachment_id"))
+                if "run_view" in fields:
+                    raise ValueError("Use an attachment ID to select each saved run.")
+                job = saved["job"]
+                view = readers.enter_context(
+                    job.open_results()
+                    if job is not None
+                    else ScreeningRunView.open(
+                        saved["path"],
+                        allow_legacy=saved["configuration"]["format"]
+                        == "pharmacophoremt.reference-ledger@1",
+                    )
+                )
+                if view.configuration != saved["configuration"]:
+                    raise ValueError(
+                        "A saved run's identity changed. Attach it again from Python."
+                    )
+                arms.append(dict(fields, run_view=view))
+            return validation.compare_screening_runs(
+                cohort, *arms, ef_fractions=ef_fractions, bedroc_alpha=bedroc_alpha
+            )
+
+    def _saved_run(self, attachment_id):
+        if (
+            not isinstance(attachment_id, str)
+            or attachment_id not in self._workspace._saved_runs
+        ):
+            raise ValueError("Choose a saved run attached to this view.")
+        return self._workspace._saved_runs[attachment_id]
 
     @staticmethod
     def _saved_progress(reader):
@@ -1138,7 +1204,7 @@ class Screening:
             "first_items": list(islice(reader.work_items(), 20)),
         }
 
-    def _remember_saved(self, path, name, snapshot):
+    def _remember_saved(self, path, name, snapshot, configuration, *, job=None):
         work = self._workspace
         key = str(Path(path).resolve())
         previous = next(
@@ -1153,7 +1219,9 @@ class Screening:
         work._saved_runs[run_id] = {
             "path": key,
             "label": name or Path(path).name,
+            "configuration": configuration,
+            "job": job,
             **snapshot,
         }
         work._notify()
-        return deepcopy(snapshot)
+        return {**deepcopy(snapshot), "attachment_id": run_id}

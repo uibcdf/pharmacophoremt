@@ -183,6 +183,60 @@ the received order. The addon delegates capture, execution and saved reading
 to `LocalPreparedScreeningRun`. Use the [same workflow without MolSysViewer](recoverable_prepared_screening.md#run-in-a-bounded-local-process)
 from a script or notebook. Automatic PubChem3D acquisition is a separate increment.
 
+## Compare two saved screening runs
+
+Attach two closed runs with `ph.screening.inspect_saved(path, name=...)`, or
+attach closed prepared runs with `ph.screening.inspect_prepared(run_id)`. In
+**Saved screening runs → Compare two saved runs**, choose a baseline, a
+comparison and their shared score criterion. Upload a JSON file with the
+labelled original cohort and the explicit work mapping for each run.
+
+```json
+{
+  "cohort": [{"input_index": 10, "label": 1}, {"input_index": 3, "label": 0}],
+  "baseline": {"input_mapping": [
+    {"work_key": "baseline:active", "input_index": 10},
+    {"work_key": "baseline:inactive", "input_index": 3}
+  ]},
+  "comparison": {"input_mapping": [
+    {"work_key": "candidate:one", "input_index": 10},
+    {"work_key": "candidate:two", "input_index": 3}
+  ]},
+  "ef_fractions": [0.5]
+}
+```
+
+Use your independently supplied labels and map every declared work item in
+each run. For an original sample unavailable before screening, declare its
+`input_index`, `stage` and `reason` under that arm's `unscored` field. The panel
+shows each arm's original, scored, pending, failed and upstream-unavailable
+counts. It displays paired metrics for the samples scored in both arms and
+the comparison-minus-baseline difference. A native zero remains a score.
+An undefined metric is displayed as **Undefined**.
+
+The panel reads the current closed run snapshots. Its limits are a 256 KiB
+JSON file and 256 original samples. Each run may have up to 256 declared
+items and occupy up to 8 MiB.
+For the full report or larger runs, use `ph.screening.compare_saved()` in
+Python. Its arm descriptors use the `attachment_id` returned by either
+inspection method in place of `run_view`. The remaining fields and metric
+settings follow the [native comparison recipe](saved_run_comparison.md).
+
+```python
+left = ph.screening.inspect_saved("baseline.sqlite3", name="Baseline")
+right = ph.screening.inspect_saved("comparison.sqlite3", name="Comparison")
+report = ph.screening.compare_saved(
+    document["cohort"],
+    dict(document["baseline"], attachment_id=left["attachment_id"],
+         score_method="checked_pose_coverage"),
+    dict(document["comparison"], attachment_id=right["attachment_id"],
+         score_method="checked_pose_coverage"),
+    ef_fractions=(0.5,),
+)
+```
+
+Here `document` is the decoded JSON file from the panel example.
+
 ## Add a cached site batch directly
 
 Use the native model's method to add its cached sites to an existing view in
