@@ -6,20 +6,27 @@ canvas. Use **Models and overlays** to open a native JSON model, inspect its
 sites and control which representations appear in the scene. Opening a model
 preserves the molecule already on screen. Imported geometry is displayed in
 the coordinates in its file. Use a model already aligned with your system
-when superposing them.
+when superposing them. The panel opens native model JSON files up to 4 MiB.
+Reopening the same downloaded file in the same view selects its original
+revision and reuses its overlay.
 
 Use **Add a site** to choose a chemical feature and geometry separately.
 Enter coordinates with units, or anchor the center to a molecular selection.
 Use **Curate a variant** to change a site's radius, weight or essential flag
-and keep the original revision available. A Disk appears as an oriented
-outline. A Point uses a small marker whose size does not affect matching.
+and optionally name the new revision. The original remains available. A Disk
+appears as an oriented outline. A Point uses a small marker whose size does
+not affect matching.
 
 On a prepared molecular system, enter a MolSysMT ligand selection or use
 the active atom selection. Under **Build and evaluate**, review the atoms,
 frame and state policy before running ligand modeling or placed-pose
 evaluation. Choose a model revision before evaluating. The evaluation
 shows assignments, unfilled essential sites and exclusion clashes. The panel
-provides a Python recipe with the reviewed input options.
+provides a Python recipe with the reviewed input options. **Last placed
+evaluation** continues to identify the evaluated query when you select or
+create another revision. From Python, `ph.screening.last_panel_evaluation()`
+returns its model ID, native query SHA-256 and complete native report, along
+with the source recipe when you captured a molecular snapshot.
 
 For a receptor, choose a prepared region and review the donor and aromatic
 offsets, matching radius and enumeration budget. Each returned hypothesis
@@ -326,7 +333,7 @@ Python callers can capture the same recipe and result using
 `json.dump()` to write the returned recipe or `ph.recipes.replay()` with a
 recipe mapping or JSON text.
 
-The panel accepts recipe JSON up to 1 MiB, saved runs up to 8 MiB each and
+The panel accepts recipe JSON up to 4 MiB, saved runs up to 8 MiB each and
 molecular snapshots up to 32 MiB, 4,096 atoms and 32 frames. Use Python
 for larger files and sources. Source recipes retain the supported operation
 profiles and their declared search bounds.
@@ -514,7 +521,7 @@ if report["status"] == "restored":
     run_attachment = report["attachment_id"]
 ```
 
-The panel reads query JSON up to 1 MiB and results up to 8 MiB. Use Python
+The panel reads query JSON up to 4 MiB and results up to 8 MiB. Use Python
 for larger files. The project restores the query and read-only result
 attachment, with the current scene still available. When additional screening
 work changes the database, save a new manifest for the updated evidence.

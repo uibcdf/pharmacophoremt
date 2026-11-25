@@ -71,6 +71,7 @@ _METHODS = {
         "evaluate",
         "evaluate_poses",
         "last_studio_fit",
+        "last_panel_evaluation",
         "plot_frame_scores",
         "score_frames",
         "frame_score_report",
@@ -220,6 +221,7 @@ class PharmacophoreWorkspace:
         self._saved_runs = {}
         self._prepared_runs = {}
         self._last_studio_fit = None
+        self._last_panel_evaluation = None
         self._last_panel_validation = None
         self._frame_scores = None
         self._frame_score_tag = f"pharmacophoremt:frame-scores:{uuid4().hex}"
@@ -565,7 +567,10 @@ class Models:
     @arg_digest(config=_CONFIG)
     def export_json(self, model_id, *, skip_digestion=False):
         """Return a revision in the native JSON format."""
-        return io.as_json(self._workspace._models[model_id])
+        work = self._workspace
+        text = io.as_json(work._models[model_id])
+        work._opened.setdefault(sha256(text.encode("utf-8")).hexdigest(), model_id)
+        return text
 
     @arg_digest(config=_CONFIG)
     def open(self, file_name, *, show=True, skip_digestion=False):
@@ -575,7 +580,7 @@ class Models:
     @arg_digest(config=_CONFIG)
     def save(self, model_id, file_name, *, skip_digestion=False):
         """Write a registered revision as native JSON on the Python host."""
-        io.to_json(self._workspace._models[model_id], file_name)
+        Path(file_name).write_text(self.export_json(model_id), encoding="utf-8")
 
     @arg_digest(config=_CONFIG)
     def add_site(
@@ -1249,6 +1254,16 @@ class Screening:
             evaluation_options or {},
             capture=True,
         )
+
+    @arg_digest(config=_CONFIG)
+    def last_panel_evaluation(self, *, skip_digestion=False):
+        """Return the latest placed evaluation and its exact panel query revision.
+
+        The detached receipt includes the native report, query SHA-256, and
+        the portable source recipe when the operation captured a snapshot.
+        """
+        self._workspace._view()
+        return deepcopy(self._workspace._last_panel_evaluation)
 
     @arg_digest(config=_CONFIG)
     def last_studio_fit(self, *, skip_digestion=False):

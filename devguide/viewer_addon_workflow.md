@@ -1,5 +1,70 @@
 # MolSysViewer addon workflow
 
+## Existing ERα complex — 2026-11-25
+
+The prepared ERα/estradiol control reuses the fixed archived molecular system
+and its stored interactions from [the receptor workflow](prepared_receptor_workflow.md).
+The uncompressed input SHA-256 is
+`a42ef9868578ba16c62d52a1267d24160b973dca0d50dbc804ca46b6b2fe316a`.
+The observed interface supplies an external six-site overlay. The native
+ligand builder recognizes 14 sites from the 44 EST atoms in the 4,047-atom
+complex. The placed-pose control returns a fit of 1.0 with 14 assignments.
+
+A variant can have a distinct name. Opening a file whose native JSON matches
+an export in the same view reuses that revision and its managed geometry.
+The panel accepts native model, project query and recipe JSON up to 4 MiB.
+The native ligand query from this control includes approximately 1.4 MiB of
+JSON with provenance. The panel can retain the native evidence, registered
+model ID and native query hash through `ph.screening.last_panel_evaluation()`.
+When the evaluation captures H5MSM, its receipt includes the portable source
+recipe. Selecting a different revision after review requires another review.
+[User workflow](../docs/content/cookbook/viewer_addon.md)
+
+The selected source suite passed 262 cases, including exact reopening on
+both export routes, query and frame review invalidation, and retry after a
+render failure without losing the native result. It emitted the existing
+legacy H5MSM warning from the Dialanine demo. Peak process RSS was 577 MiB
+on one allowed CPU and one numerical thread with a 3 GiB address-space cap.
+
+The `eralpha_complex` browser scenario passed in Chromium 158.0.8127.36
+against MolSysViewer `2a58c31d` and MolSysMT `be9aadc06`. It opened the
+observed interface, placed a site at the EST selection center and checked
+the displayed Disk normal against the native query. The placed report's 14
+assignments matched the direct evaluator. Reopening the 1,902,346-byte
+variant twice preserved its revision and glyph tags, the molecule's
+coordinate hash, frame and caller-owned sphere. Replaying the downloaded
+recipe while the variant was selected used the captured H5MSM and the
+original query. The browser reported zero page errors. Aggregate peak RSS was
+2,703 MiB with one allowed CPU, one numerical thread and a monitored 3 GiB
+process-family limit.
+
+An offline wheel verified both import orders and all 246 declared resources.
+An isolated process exercised the scientific core with the optional Viewer
+unavailable. A fresh installed addon reopened the browser's variant twice
+with stable geometry and replayed the original 44-atom pose from its captured
+source with 14 assignments and a fit of 1.0. The local wheel used the archive
+fallback version `1+unknown` and the existing provider environment, which
+reports optional `beartype` checks as disabled. Peak process RSS was 407 MiB.
+The [full qualification report](pending_bugs/full_ci_routes_and_skipped_push_recovery.md)
+tracks candidate-level evidence.
+
+## Empty canvas — 2026-11-25
+
+The `empty_canvas` browser scenario opens a native two-sphere model on a
+view without a molecular system and adds an oriented aromatic Disk by
+coordinates in angstroms. Canvas captures with the panel closed show both
+imported spheres, the new disk and an unrelated caller-owned sphere.
+The authored site retains its center and normal, and adding it preserves
+the deliberately chosen camera position and target. A remount restores the
+model and overlay lists and preserves the hidden disk. Removing the disk
+overlay keeps both model revisions available.
+
+The panel-only popup redrew the same authored disk. The canvas popup removed
+its overlay from the shared scene and retained the imported geometry and
+the caller-owned sphere. Chromium 158.0.8127.36 reported zero page errors.
+Aggregate peak RSS was 2,521 MiB on one allowed CPU and one numerical thread
+with a monitored 3 GiB process-family limit.
+
 ## Portable trajectory scores — 2026-11-25
 
 `ph.screening.score_frames()` computes detached checked pose coverage and
@@ -353,8 +418,9 @@ files produce separate remediation messages. The operation preserves the
 displayed molecular system and unrelated shapes. Repeated reopening keeps
 the same overlay and project attachment. Comparing a project-bound run
 rechecks its exact database bytes, even when its native configuration is
-unchanged. The panel limits query JSON to 1 MiB and results to 8 MiB. Python
-can use larger files. The manifest covers one query and one run.
+unchanged. This increment initially limited query JSON to 1 MiB and results
+to 8 MiB. Python can use larger files. The manifest covers one query and one
+run.
 [User workflow](../docs/content/cookbook/viewer_addon.md#save-and-reopen-a-screening-project)
 
 The selected source suite passed 167 cases against MolSysViewer `2a58c31d`

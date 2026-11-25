@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from hashlib import sha256
 from math import isfinite
 from pathlib import Path
 from typing import Any
@@ -27,7 +28,8 @@ _CONSENSUS_LABELS = {
 _COMPARISON_INPUT_BYTES = 256 * 1024
 _COMPARISON_RUN_BYTES = 8 * 1024**2
 _COMPARISON_ITEMS = 256
-_NATIVE_JSON_BYTES = 1024**2
+_NATIVE_JSON_MIB = 4
+_NATIVE_JSON_BYTES = _NATIVE_JSON_MIB * 1024**2
 _PROJECT_RUN_BYTES = 8 * 1024**2
 _PROJECT_SESSION_BYTES = 32 * 1024**2
 _SAVED_WORK_PAGE_SIZE = 20
@@ -47,6 +49,8 @@ _LOO_OPTIONS = {
 
 _ESM = """
 function render({ model, el }) {
+  const nativeJsonMiB = __NATIVE_JSON_MIB__;
+  const nativeJsonBytes = nativeJsonMiB * 1024 ** 2;
   let state = {
     has_pharmacophore: false,
     payload_error: false,
@@ -189,6 +193,7 @@ function render({ model, el }) {
           <button data-action="review_rigid_pose">Review rigid fitting</button>
         </details>
         <pre id="pharmt-result" aria-live="polite"></pre>
+        <pre id="pharmt-last-placed" aria-live="polite" hidden></pre>
         <div id="pharmt-frame-evidence" hidden>
           <pre id="pharmt-frame-report" aria-live="polite"></pre>
           <button data-action="clear_frame_scores">Clear frame scores</button>
@@ -216,6 +221,7 @@ function render({ model, el }) {
       </details>
       <details class="pharmt-task">
         <summary>Curate a variant</summary>
+        <label>Variant name <input id="pharmt-variant-name" placeholder="Optional"></label>
         <label>Site index <input id="pharmt-site-index" type="number" min="0" step="1" value="0"></label>
         <label>New radius (nm) <input id="pharmt-edit-radius" type="number" min="0" step="any"></label>
         <label>New weight <input id="pharmt-edit-weight" type="number" min="0" step="any"></label>
@@ -549,6 +555,10 @@ function render({ model, el }) {
     if (msg.review_request != null && msg.review_request !== reviewRequest) return;
     if (msg.message !== undefined) find("work-status").textContent = msg.message;
     if (msg.result !== undefined) find("result").textContent = msg.result;
+    if (msg.last_placed !== undefined) {
+      find("last-placed").textContent = msg.last_placed ?? "";
+      find("last-placed").hidden = !msg.last_placed;
+    }
     if (msg.sites !== undefined) find("sites").textContent = msg.sites;
     if (msg.progress !== undefined) find("progress").textContent = msg.progress;
     if (msg.comparison !== undefined) find("comparison").textContent = msg.comparison;
@@ -824,8 +834,8 @@ function render({ model, el }) {
     }
     const file = find("replay-file").files[0];
     if (!file) return;
-    if (file.size > 1024 * 1024) {
-      find("replay-status").textContent = "Use Python to replay recipes larger than 1 MiB.";
+    if (file.size > nativeJsonBytes) {
+      find("replay-status").textContent = `Use Python to replay recipes larger than ${nativeJsonMiB} MiB.`;
       return;
     }
     try {
@@ -987,8 +997,8 @@ function render({ model, el }) {
   find("file").addEventListener("change", async () => {
     const file = find("file").files[0];
     if (!file) return;
-    if (file.size > 1024 * 1024) {
-      find("work-status").textContent = "Use Python to open native files larger than 1 MiB.";
+    if (file.size > nativeJsonBytes) {
+      find("work-status").textContent = `Use Python to open native files larger than ${nativeJsonMiB} MiB.`;
     } else {
       try {
         const text = await file.text();
@@ -1136,6 +1146,7 @@ function render({ model, el }) {
         radius: optional("radius"), sigma: optional("sigma"),
       });
       if (id === "edit_model") Object.assign(payload, {
+        name: value("variant-name").trim() || null,
         site_index: optional("site-index"), radius: optional("edit-radius"),
         weight: optional("edit-weight"), essential: value("essential") || null,
       });
@@ -1160,7 +1171,7 @@ function render({ model, el }) {
   };
 }
 export default { render };
-"""
+""".replace("__NATIVE_JSON_MIB__", str(_NATIVE_JSON_MIB))
 
 _CSS = """
 .pharmt-panel {
@@ -1388,6 +1399,12 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             if report is not None:
                 state["project_status"] = self._project_status(report)
         state.setdefault("frame_score", self._frame_score_text(workspace))
+        if (evaluation := workspace._last_panel_evaluation) is not None:
+            report = evaluation["report"]
+            state["last_placed"] = (
+                f"Last placed evaluation · {evaluation['model_name']} · {report['status']}"
+                f" · frame {report['structure_index']}\nQuery SHA-256 {evaluation['query_sha256']}"
+            )
         self.send(
             {
                 "type": "phmt-workspace",
@@ -1473,7 +1490,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 or len(text.encode("utf-8")) > _NATIVE_JSON_BYTES
             ):
                 raise ValueError(
-                    "Open a native JSON file of up to 1 MiB here, or use Python."
+                    f"Open a native JSON file of up to {_NATIVE_JSON_MIB} MiB here, or use Python."
                 )
             model_id = workspace.models.import_json(text)
             state = self._shown(workspace, model_id)
@@ -1595,6 +1612,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             state = self._shown(workspace, model_id)
         elif action == "edit_model":
             edit = {
+                "name": values.get("name"),
                 "site_indices": values["site_index"],
                 "weight": values["weight"],
                 "essential": {"true": True, "false": False, None: None}[
@@ -1757,7 +1775,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 not isinstance(text, str)
                 or len(text.encode("utf-8")) > _NATIVE_JSON_BYTES
             ):
-                raise ValueError("Choose a recipe JSON file up to 1 MiB.")
+                raise ValueError(
+                    f"Choose a recipe JSON file up to {_NATIVE_JSON_MIB} MiB."
+                )
             replay = workspace.recipes._replay(
                 text,
                 values.get("base_dir") or ".",
@@ -2669,12 +2689,12 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             self._refresh_workspace(workspace, **self._shown(workspace, revisions[0]))
 
     @staticmethod
-    def _query_recipe(workspace, model_id, statement):
+    def _query_recipe(query_json, statement):
         return (
             "# Use a view loaded with the original molecular system.\n"
             "from pharmacophoremt.io import from_json\n"
             "ph = view.addons.pharmacophoremt\n"
-            f"query = from_json({workspace.models.export_json(model_id)!r})\n"
+            f"query = from_json({query_json!r})\n"
             f"{statement}"
         )
 
@@ -2700,6 +2720,11 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             projection,
             snapshot,
         ) = review
+        if (
+            action in {"review_evaluate", "review_rigid_pose", "review_frame_scores"}
+            and values.get("model_id", model_id) != model_id
+        ):
+            raise ValueError("Review the currently selected query before running.")
         options = {
             "selection": selection,
             "structure_index": frame,
@@ -2725,10 +2750,6 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             return getattr(workspace.modeler, operation)(**options)
 
         if action == "review_frame_scores":
-            if model_id != values.get("model_id"):
-                raise ValueError(
-                    "Review frame scores for the currently selected query."
-                )
             score_options = {"selection": selection, "chemical_state": chemical_state}
             if snapshot is None:
                 report = workspace.screening.plot_frame_scores(
@@ -2748,8 +2769,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     workspace._view(), inspection, "capture"
                 )
             recipe = self._query_recipe(
-                workspace,
-                model_id,
+                workspace.models.export_json(model_id),
                 f"report = ph.screening.plot_frame_scores(query, **{score_options!r})",
             )
             self._refresh_workspace(
@@ -2840,8 +2860,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             for pose, message in inspection["pose_errors"].items():
                 result += f"\nUnable to capture the {pose} view: {message[:200]}"
             recipe = self._query_recipe(
-                workspace,
-                model_id,
+                workspace.models.export_json(model_id),
                 f"inspection = ph.screening.evaluate_poses(query, **{options!r})",
             )
             self._refresh_workspace(
@@ -2853,10 +2872,17 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 **state,
             )
         else:
+            query_json = workspace.models.export_json(model_id)
             report = run("evaluate", with_query=True)
+            workspace._last_panel_evaluation = {
+                "model_id": model_id,
+                "model_name": workspace._model(model_id).name or "Unnamed query",
+                "query_sha256": sha256(query_json.encode("utf-8")).hexdigest(),
+                "report": report,
+                "source_recipe": state["source_recipe"],
+            }
             recipe = self._query_recipe(
-                workspace,
-                model_id,
+                query_json,
                 f"report = ph.screening.evaluate(query, **{options!r})",
             )
             self._refresh_workspace(

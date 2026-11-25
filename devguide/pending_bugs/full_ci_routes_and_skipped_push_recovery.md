@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Viewer revision and placed-pose workflow — 2026-11-25
+
+The [ERα workflow receipt](../viewer_addon_workflow.md#existing-erα-complex--2026-11-25)
+records the local verification of exact native JSON reopening and retained
+placed-pose evidence. Routine Forgejo delivery uses `[skip ci]`. Full source,
+installed and public qualification at the eventual tag candidate remain
+pending while GitHub access is suspended. Rendered Qt receiving also remains
+pending on a host with working WebGL.
+
 ## Explicit local pause — 2026-11-15
 
 Liliana requested a pause and no origin interaction. The [local restart handoff](../pause_and_restart_20261115.md)

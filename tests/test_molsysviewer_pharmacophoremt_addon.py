@@ -518,13 +518,45 @@ def test_linked_show_and_native_ligand_workflow():
     assert report["assignments"][0]["atom_indices"] == list(range(6))
 
 
-def test_studio_placement_then_review_and_evaluate(tmp_path):
+@pytest.mark.parametrize("export_route", ["download", "save"])
+def test_reopen_a_saved_variant_reuses_the_original_revision_and_glyphs(
+    tmp_path, export_route
+):
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        ph = view.addons.pharmacophoremt
+        original = ph.models.add(_make_pharmacophore())
+        variant = ph.models.edit(original, site_indices=0, radius="0.2 nm")
+        ph.scene.show(variant)
+        view.shapes.add_sphere(center="[0,0,0] nm", radius="0.1 nm", tag="caller")
+        before = view.shapes.tags()
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        replies = []
+        widget.send = replies.append
+        if export_route == "download":
+            widget.handle_action(view, "save_model", {"model_id": variant})
+            text = replies[-1]["download"]
+        else:
+            path = tmp_path / "variant.json"
+            ph.models.save(variant, path)
+            text = path.read_text()
+        for _ in range(2):
+            widget.handle_action(view, "open_model", {"text": text})
+            assert replies[-1]["selected"] == variant
+            assert view.shapes.tags() == before
+        assert list(ph._models) == [original, variant]
+
+
+def test_studio_placement_then_review_and_evaluate(tmp_path, monkeypatch):
     import molsysmt as msm
 
     from tests.test_reference_ligand import benzene
 
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    view = msm.view(benzene(), viewer="MolSysViewer")
+    source = benzene()
+    coordinates = puw.get_value(msm.get(source, coordinates=True), to_unit="nm")
+    source.structures.append(coordinates=puw.quantity(coordinates + 0.5, "nm"))
+    view = msm.view(source, viewer="MolSysViewer")
     widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
     replies = []
     widget.send = replies.append
@@ -562,6 +594,14 @@ def test_studio_placement_then_review_and_evaluate(tmp_path):
     assert portable["options"]["selection"] == list(range(6))
     snapshot = tmp_path / "pose.h5msm"
     assert snapshot.is_file()
+    screening = view.addons.pharmacophoremt.screening
+    placed = screening.last_panel_evaluation()
+    assert placed["model_id"] == key
+    assert placed["query_sha256"] == portable["query"]["sha256"]
+    assert placed["source_recipe"] == portable
+    assert placed["report"]["status"] == "matched"
+    placed["report"]["status"] = "mutated locally"
+    assert screening.last_panel_evaluation()["report"]["status"] == "matched"
     assert key not in recipe
     with msm.view(benzene(), viewer="MolSysViewer") as receiver:
         namespace = {"view": receiver}
@@ -570,6 +610,50 @@ def test_studio_placement_then_review_and_evaluate(tmp_path):
         assert namespace["report"]["selected_atom_indices"] == list(range(6))
     widget.handle_action(view, "confirm_source", {"review": token})
     assert "Review the current" in replies[-1]["message"]
+    widget.handle_action(
+        view,
+        "review_evaluate",
+        {
+            "model_id": key,
+            "selection": "all",
+            "chemical_state": "reference",
+        },
+    )
+    widget.handle_action(
+        view,
+        "confirm_source",
+        {"review": replies[-1]["review"], "model_id": "another-query"},
+    )
+    assert "Review the currently selected query" in replies[-1]["message"]
+    assert screening.last_panel_evaluation()["model_id"] == key
+    widget.handle_action(
+        view,
+        "review_evaluate",
+        {"model_id": key, "selection": "all", "chemical_state": "reference"},
+    )
+    review = replies[-1]["review"]
+    view.set_structure(1)
+    widget.handle_action(view, "confirm_source", {"review": review, "model_id": key})
+    assert "Review the current system, frame and selection" in replies[-1]["message"]
+    view.set_structure(0)
+    tags = view.shapes.tags()
+
+    def fail_to_draw(*args, **kwargs):
+        raise RuntimeError("Test ring rendering failure")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(view.shapes, "add_rings", fail_to_draw)
+        widget.handle_action(view, "show_model", {"model_id": key})
+        assert "Test ring rendering failure" in replies[-1]["message"]
+        assert view.shapes.tags() == tags
+        assert screening.last_panel_evaluation()["source_recipe"] == portable
+    widget.handle_action(view, "show_model", {"model_id": key})
+    assert replies[-1]["selected"] == key
+    assert len(view.shapes.tags()) == len(tags)
+    widget.on_unmount(view)
+    widget.on_mount(view)
+    widget.handle_action(view, "refresh_pharmacophore", {})
+    assert portable["query"]["sha256"] in replies[-1]["last_placed"]
     with molsysviewer.MolSysView() as receiver:
         other = receiver.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
         result = []

@@ -341,33 +341,30 @@ async function inspectPortableFrameScores(){
  results.push({control:'a relocated trajectory recipe keeps its scores and uses independent window frame authority',frames:control.slice(0,3),scores:control[4]});
 }
 
-async function inspectHostPopups(){
- const selectAddon = async (target) => {
-  const addTab = '[data-molsysviewer-addon-workspace-tab=pharmacophoremt]';
-  await target.waitForFunction(selector => {
-   if (document.querySelector('#pharmt-render')?.getClientRects().length) return true;
-   if (document.querySelector(selector)?.getClientRects().length) return true;
-   const addons = [...document.querySelectorAll('button')].find(button =>
-     button.textContent.trim()==='Add-ons' && button.getClientRects().length);
-   if (addons) addons.click();
-   return false;
-  }, addTab);
-  if (!await target.locator('#pharmt-render').isVisible()) await target.locator(addTab).click();
-  await target.locator('#pharmt-render').waitFor();
- };
- await cell('view.set_panel_mode("addons", expanded=True)', 'True');
- await selectAddon(page);
+async function selectAddonOn(target){
+ const addTab = '[data-molsysviewer-addon-workspace-tab=pharmacophoremt]';
+ await target.waitForFunction(selector => {
+  if (document.querySelector('#pharmt-render')?.getClientRects().length) return true;
+  if (document.querySelector(selector)?.getClientRects().length) return true;
+  const addons = [...document.querySelectorAll('button')].find(button =>
+    button.textContent.trim()==='Add-ons' && button.getClientRects().length);
+  if (addons) addons.click();
+  return false;
+ }, addTab);
+ if (!await target.locator('#pharmt-render').isVisible()) await target.locator(addTab).click();
+ await target.locator('#pharmt-render').waitFor();
+}
+
+async function openAddonPanelPopup(){
  const panelOpened = page.waitForEvent('popup');
  await page.getByTitle('Popout panel to external window',{exact:true}).click();
  const panel = await panelOpened;
  panel.on('pageerror',error => errors.push(`Add-ons popup: ${error}`));
- await selectAddon(panel);
- await panel.locator('#pharmt-render').click();
- await panel.locator('#pharmt-status').filter({hasText:'Rendered.'}).waitFor();
- assert.deepEqual((await cell('', 'view.shapes.tags()')).sort(),['pharmt-site:0','pharmt-site:1','unrelated-control']);
- results.push({control:'the panel-only popup renders two glyphs on the owning source'});
- await panel.close();
+ await selectAddonOn(panel);
+ return panel;
+}
 
+async function openAddonCanvasPopup(){
  const trigger = page.getByTitle('Open popup',{exact:true});
  if (!await trigger.isVisible()) {
   const controls = page.getByRole('button',{name:'Show canvas controls',exact:true});
@@ -384,7 +381,21 @@ async function inspectHostPopups(){
   const mode = canvas.getByTitle('Panel mode (N / W)',{exact:true});
   if (await mode.isVisible()) await mode.press('Enter');
  }
- await selectAddon(canvas);
+ await selectAddonOn(canvas);
+ return canvas;
+}
+
+async function inspectHostPopups(){
+ await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await selectAddonOn(page);
+ const panel = await openAddonPanelPopup();
+ await panel.locator('#pharmt-render').click();
+ await panel.locator('#pharmt-status').filter({hasText:'Rendered.'}).waitFor();
+ assert.deepEqual((await cell('', 'view.shapes.tags()')).sort(),['pharmt-site:0','pharmt-site:1','unrelated-control']);
+ results.push({control:'the panel-only popup renders two glyphs on the owning source'});
+ await panel.close();
+
+ const canvas = await openAddonCanvasPopup();
  await canvas.locator('#pharmt-clear').click();
  const cleared = await cell([
    'import asyncio',
@@ -396,6 +407,169 @@ async function inspectHostPopups(){
  await canvas.close();
  results.push({control:'the canvas popup clears addon glyphs and retains the unrelated source shape'});
 }
+
+async function inspectEralphaComplex(){
+ page.setDefaultTimeout(20000);
+ const addons = page.getByRole('button',{name:'Add-ons',exact:true});
+ if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await addons.click();
+ await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
+ const revision = page.locator('#pharmt-model');
+ const upload = page.locator('#pharmt-file');
+ const sourceIdentity = 'hashlib.sha256(np.asarray(puw.get_value(msm.get(view.molsys, coordinates=True), to_unit="nm")).tobytes()).hexdigest()';
+ const initial = await cell('import hashlib', `[${sourceIdentity}, view.molsys.get_n_atoms(), view.current_structure_index, view.shapes.tags()]`);
+ assert.deepEqual(initial.slice(1),[4047,0,['unrelated-control']]);
+ await upload.setInputFiles(base+'/notebooks/observed-est.json');
+ await revision.locator('option:checked').filter({hasText:'Observed EST interface · 6 sites'}).waitFor({state:'attached'});
+ const external = await revision.inputValue();
+ console.log('ERα external overlay opened');
+
+ await page.getByText('Build and evaluate',{exact:true}).click();
+ await page.locator('#pharmt-selection').fill('group_name == "EST"');
+ await page.getByText('Add a site',{exact:true}).click();
+ await page.locator('#pharmt-name').fill('Manual EST center');
+ await page.locator('#pharmt-geometry').selectOption('sphere');
+ await page.locator('#pharmt-feature').selectOption('hydrophobicity');
+ await page.locator('#pharmt-anchor').check();
+ await page.getByRole('button',{name:'Add site',exact:true}).click();
+ await revision.locator('option:checked').filter({hasText:'Manual EST center · 1 sites'}).waitFor({state:'attached'});
+ const manual = await revision.inputValue();
+ console.log('ERα manual site placed');
+
+ await page.getByRole('button',{name:'Review ligand query',exact:true}).click();
+ await page.locator('#pharmt-result').filter({hasText:'44 atoms'}).waitFor();
+ await confirmReviewedAction();
+ await page.locator('#pharmt-result').filter({hasText:'Query with 14 sites.'}).waitFor();
+ await revision.locator('option:checked').filter({hasText:'14 sites'}).waitFor({state:'attached'});
+ const built = await revision.inputValue();
+ console.log('ERα native ligand query built');
+ await page.getByRole('button',{name:'Inspect sites',exact:true}).click();
+ await page.locator('#pharmt-sites').filter({hasText:'aromatic ring · disk'}).waitFor();
+ const glyph = await cell([
+   `active_model = ph.models.get(${JSON.stringify(built)})`,
+   `disk_row, = [row for row in ph._overlays[${JSON.stringify(built)}]['records'] if row['profile']=='disk outline']`,
+   'shape, = [shape for shape in view.export_state()["shapes"] if shape["tag"] == disk_row["tag"]]',
+   'disk = active_model.interaction_sites[disk_row["index"]].shape',
+ ].join('\n'), '[disk_row["index"], shape["op"], float(abs(np.dot(np.array(shape["options"]["normals"][0]), np.asarray(puw.get_value(disk.normal, to_unit="dimensionless")))))]');
+ assert.equal(glyph[0],13);
+ assert.equal(glyph[1],'add_rings');
+ assert.ok(glyph[2] > 1 - 1e-10);
+ results.push({control:'loaded the external interface, added a site anchored to EST and displayed the native ligand disk with its expected normal',glyph});
+
+ await page.locator('#pharmt-source-snapshot').fill('est-capture.h5msm');
+ await page.getByRole('button',{name:'Review placed pose',exact:true}).click();
+ await confirmReviewedAction();
+ await page.locator('#pharmt-result').filter({hasText:'matched · fit 1.0'}).waitFor();
+ const placed = await downloadRecipe(page.getByRole('button',{name:'Download source recipe',exact:true}),'est-placed-recipe.json');
+ assert.equal(placed.operation,'evaluate');
+ assert.equal(placed.options.selection.length,44);
+ console.log('ERα placed evaluation downloaded');
+ await page.getByText('Curate a variant',{exact:true}).click();
+ await page.getByLabel('Variant name',{exact:true}).fill('EST wider site 0');
+ await page.locator('#pharmt-edit-radius').fill('0.2');
+ await page.getByRole('button',{name:'Create variant',exact:true}).click();
+ await revision.locator('option:checked').filter({hasText:'EST wider site 0 · 14 sites'}).waitFor({state:'attached'});
+ const variant = await revision.inputValue();
+ const saved = await downloadRecipe(page.getByRole('button',{name:'Download JSON',exact:true}),'est-variant.json');
+ assert.equal(saved.name,'EST wider site 0');
+ assert.ok(fs.statSync(base+'/notebooks/est-variant.json').size > 1024**2);
+ const before = await cell('', '[len(ph._models),view.shapes.tags()]');
+ for (let reopen=0;reopen<2;reopen++) {
+  await revision.selectOption(built);
+  await upload.setInputFiles(base+'/notebooks/est-variant.json');
+  await revision.locator('option:checked').filter({hasText:'EST wider site 0 · 14 sites'}).waitFor({state:'attached'});
+  assert.equal(await revision.inputValue(),variant);
+ }
+ assert.deepEqual(await cell('', '[len(ph._models),view.shapes.tags()]'),before);
+ await page.locator('#pharmt-last-placed').filter({hasText:placed.query.sha256}).waitFor();
+ const check = await cell([
+  'retained = ph.screening.last_panel_evaluation()',
+  'direct = screening.PoseEvaluator(ph.models.get(retained["model_id"])).evaluate(view.molsys, selection=ligand)',
+  'public_hashes = [hashlib.sha256(ph.models.export_json(key).encode("utf-8")).hexdigest() for key in ph._models]',
+ ].join('\n'), `[retained["model_id"], retained["query_sha256"], retained["report"]["fit_value"], len(retained["report"]["assignments"]), direct["assignments"] == retained["report"]["assignments"], ${sourceIdentity}, view.current_structure_index, view.shapes.contains('unrelated-control'), sorted(ph._overlays), public_hashes]`);
+ assert.deepEqual(check.slice(0,8),[built,placed.query.sha256,1,14,true,initial[0],0,true]);
+ assert.deepEqual(check[8],[external,manual,built,variant].sort());
+ assert.equal(new Set(check[9]).size,4);
+ results.push({control:'evaluated EST against the original query, then reopened the downloaded variant twice with no duplicate revision or glyph', atomCount:4047, fit:check[2], assignments:check[3], variantBytes:fs.statSync(base+'/notebooks/est-variant.json').size});
+ await page.getByText('Replay a recipe',{exact:true}).click();
+ await page.getByLabel('Recipe JSON',{exact:true}).setInputFiles(base+'/notebooks/est-placed-recipe.json');
+ await page.getByRole('button',{name:'Replay recipe',exact:true}).click();
+ await page.locator('#pharmt-replay-report').filter({hasText:'matched · fit 1.0'}).waitFor();
+ results.push({control:'replayed the exact original query and captured source after selecting a different variant'});
+ await page.screenshot({path:base+'/eralpha-complex-journey.png'});
+}
+
+async function inspectEmptyCanvas(){
+ page.setDefaultTimeout(20000);
+ const openAddon = async () => {
+  assert.equal(await cell('view.set_panel_mode("addons", expanded=True)', 'view.molsys is None'),true);
+  await selectAddonOn(page);
+ };
+ const captureCanvas = async (filename) => {
+  await toggle();
+  await page.locator('.pharmt-panel').waitFor({state:'hidden'});
+  const capture = await page.locator('canvas').first().screenshot({path:base+'/'+filename});
+  await openAddon();
+  return capture;
+ };
+ await openAddon();
+ assert.deepEqual(await cell('', 'view.shapes.tags()'),['unrelated-control']);
+ const revision = page.locator('#pharmt-model');
+ const overlay = page.locator('#pharmt-overlay');
+ await page.locator('#pharmt-file').setInputFiles(base+'/notebooks/canvas-model.json');
+ await revision.locator('option:checked').filter({hasText:'Imported diagram · 2 sites'}).waitFor({state:'attached'});
+ const imported = await revision.inputValue();
+ const camera = await cell([
+  'snapshot = view.camera.get_snapshot() or {}',
+  'snapshot.update(position=[6, 8, 38], target=[1, 2, 3], up=[0, 1, 0])',
+  'view.camera.set_snapshot(snapshot)',
+ ].join('\n'), 'view.camera.get_snapshot()');
+ const before = await captureCanvas('empty-imported.png');
+ await page.getByText('Add a site',{exact:true}).click();
+ await page.locator('#pharmt-name').fill('Loose aromatic site');
+ await page.locator('#pharmt-geometry').selectOption('disk');
+ await page.locator('#pharmt-feature').selectOption('aromatic ring');
+ await page.locator('#pharmt-center').fill('2, 4, 6');
+ await page.locator('#pharmt-direction').fill('0, 1, 0');
+ await page.getByRole('button',{name:'Add site',exact:true}).click();
+ await revision.locator('option:checked').filter({hasText:'Loose aromatic site · 1 sites'}).waitFor({state:'attached'});
+ const loose = await revision.inputValue();
+ const drawn = await cell(`loose_tag = ph._overlays[${JSON.stringify(loose)}]['records'][0]['tag']`,
+  '[view.molsys is None, view.camera.get_snapshot(), [s["options"] for s in view.export_state()["shapes"] if s["tag"] == loose_tag]]');
+ assert.equal(drawn[0],true);
+ assert.deepEqual(drawn[1].position,camera.position);
+ assert.deepEqual(drawn[1].target,camera.target);
+ assert.deepEqual(drawn[2][0].centers,[[2,4,6]]);
+ assert.deepEqual(drawn[2][0].normals,[[0,1,0]]);
+ assert.notDeepEqual(await captureCanvas('empty-authored.png'),before);
+
+ await overlay.selectOption(loose);
+ await page.getByRole('button',{name:'Hide',exact:true}).click();
+ await remount();
+ await revision.locator('option').filter({hasText:'Loose aromatic site'}).waitFor({state:'attached'});
+ await overlay.selectOption(loose);
+ assert.equal(await cell('', 'next(s["hidden"] for s in view.export_state()["shapes"] if s["tag"] == loose_tag)'),true);
+ await page.getByRole('button',{name:'Remove overlay',exact:true}).click();
+ await overlay.locator(`option[value="${loose}"]`).waitFor({state:'detached'});
+ assert.deepEqual(await cell('', '[len(view.shapes.tags()), view.shapes.contains("unrelated-control"), len(ph._models)]'),[3,true,2]);
+ results.push({control:'an empty canvas displayed imported and authored geometry, preserved the selected camera and restored hidden state across panel remount', imported, loose});
+
+ const panel = await openAddonPanelPopup();
+ await panel.locator('#pharmt-model').selectOption(loose);
+ await panel.getByRole('button',{name:'Show',exact:true}).click();
+ await panel.locator('#pharmt-work-status').filter({hasText:'disk outline'}).waitFor();
+ assert.deepEqual(await cell('', '[len(view.shapes.tags()), view.shapes.contains("unrelated-control")]'),[4,true]);
+ await panel.close();
+ const canvas = await openAddonCanvasPopup();
+ const popupOverlays = canvas.locator('#pharmt-overlay');
+ await popupOverlays.selectOption(loose);
+ await canvas.getByRole('button',{name:'Remove overlay',exact:true}).click();
+ await popupOverlays.locator(`option[value="${loose}"]`).waitFor({state:'detached'});
+ await canvas.close();
+ assert.deepEqual(await cell('', '[len(view.shapes.tags()), view.shapes.contains("unrelated-control"), view.molsys is None]'),[3,true,true]);
+ results.push({control:'the panel-only popup drew the authored geometry and the canvas popup removed its overlay from the same empty scene'});
+}
+
 async function reopenWorkspaceProject(){
  await page.getByText('Save and reopen a project',{exact:true}).click();
  const manifest = page.locator('#pharmt-project-path');
@@ -723,7 +897,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','linked_frame_scores','portable_frame_scores','host_popups'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','empty_canvas'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (!await addonTab.isVisible()) {
    const hotspot = page.getByRole('button',{name:'Show canvas controls',exact:true});
@@ -768,6 +942,10 @@ try{
   await inspectHostPopups();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'host_popups') {
   await inspectHostPopups();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'eralpha_complex') {
+  await inspectEralphaComplex();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'empty_canvas') {
+  await inspectEmptyCanvas();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

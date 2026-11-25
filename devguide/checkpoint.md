@@ -108,11 +108,27 @@ trajectory with the retained native scores. The live plot path still serves
 interactive analysis of the current molecular view.
 [Trajectory workflow and host evidence](viewer_addon_workflow.md#portable-trajectory-scores--2026-11-25)
 
+The PharmacophoreMT panel can name curated variants and reopen the exact
+download against the original registered revision and overlay. Placed-pose
+evidence retains the evaluated revision and native query hash when the
+chosen revision changes. The prepared ERα/estradiol case exercises the
+scientific path with a native query above the previous upload limit.
+[Existing complex workflow](viewer_addon_workflow.md#existing-erα-complex--2026-11-25)
+
+The empty-canvas journey imports a native model, adds an oriented site by
+coordinates and keeps the chosen camera. Remount, panel-only drawing and
+canvas-popup removal retain the other scene graphics.
+[Empty canvas workflow](viewer_addon_workflow.md#empty-canvas--2026-11-25)
+
+Next qualify the recoverable screening journey through an explicit Stop,
+reopening and resuming the same prepared run, and export of the retained
+native results. Check that confirmed work keys stay stable and that failures
+and pending items retain distinct evidence when the closed writer hands off
+to the reader.
+
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
-when their public contracts are available. Continue with the remaining
-visualization-only, modeling and recoverable-screening journeys against the
-addon redesign acceptance criteria and the user-facing handoff. Notebook
+when their public contracts are available. Notebook
 result, canvas and panel popups passed their selected receiving checks.
 The native Qt ownership check passed. Rerun graphical Qt receiving on a
 host with a working WebGL context.
