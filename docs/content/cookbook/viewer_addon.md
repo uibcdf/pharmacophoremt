@@ -349,6 +349,42 @@ for larger files. The project restores the query and read-only result
 attachment, with the current scene still available. When additional screening
 work changes the database, save a new manifest for the updated evidence.
 
+### Reopen with a saved molecular scene
+
+MolSysViewer saves the molecular system and visual scene in a separate
+`.msv` session. For a displayed notebook view, capture its live camera and
+frame using a later cell:
+
+```python
+await view.save_session_async("scene.msv")
+```
+
+Open the session in a new view. If it already includes the query graphics,
+check **Scene already contains the query overlay** before choosing
+**Reopen project** in the PharmacophoreMT panel. The add-on attaches the
+native model and run, and the existing graphics remain in the Viewer
+scene. In Python:
+
+```python
+import molsysviewer as msv
+
+view = msv.load_session("scene.msv")
+ph = view.addons.pharmacophoremt
+report = ph.project.open("project.json", show=False)
+view
+```
+
+For a session saved before adding query graphics, use **Reopen project**
+with the checkbox clear, or omit `show=False` in Python. The add-on draws
+and manages one overlay for the reopened model. Keep the manifest, native
+query, closed run and `.msv` file together to reproduce both parts of the
+workflow.
+
+Save selections you want to reuse as named Viewer selections. In the tested
+Jupyter host, the active selection cleared as the restored canvas mounted.
+The named selection remained available.
+[MolSysViewer #364](https://git.uibcdf.org/MolI/molsysviewer/issues/364)
+
 ## Add a cached site batch directly
 
 Use the native model's method to add its cached sites to an existing view in

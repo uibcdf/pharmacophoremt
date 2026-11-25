@@ -227,6 +227,7 @@ class Project:
         By default, look for both files beside the manifest. Attach anything
         only after both files verify. Returns detached results or unresolved
         references that can be retried with exact copies at new locations.
+        Use `show=False` if the scene already includes the query graphics.
         """
         work = self._workspace
         work._view()

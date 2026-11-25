@@ -913,6 +913,100 @@ def test_project_reopens_exact_native_query_and_closed_result(tmp_path, prepared
         assert reopened.shapes.tags() == tags
 
 
+def test_native_session_and_project_reopen_with_one_query_overlay(
+    tmp_path, prepared_run
+):
+    import molsysmt as msm
+
+    from pharmacophoremt_results import ScreeningRunStore
+
+    query = prepared_run["query_path"]
+    run = prepared_run["path"]
+    with ScreeningRunStore.create(
+        run,
+        run_id="project:session",
+        query_bytes=query.read_bytes(),
+        context=prepared_run["plan"].context,
+        manifest_path=prepared_run["manifest"],
+    ):
+        pass
+    source = prepared_run["source"]
+    xyz = msm.get(source, coordinates=True)
+    shifted = puw.get_value(xyz, to_unit="nm") + [0.04, 0.0, 0.0]
+    source.structures.append(coordinates=puw.quantity(shifted, "nm"))
+    expected_coordinates = puw.get_value(
+        msm.get(source, coordinates=True), to_unit="nm"
+    )
+    project = tmp_path / "project.json"
+    scene_only = tmp_path / "molecular-scene.msv"
+    with_query = tmp_path / "scene-and-query.msv"
+    camera = {"position": [1, 3, 32], "target": [1, 3, 0], "up": [0, 1, 0]}
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with msm.view(source, viewer="MolSysViewer") as original:
+        original.shapes.add_sphere(
+            center="[0, 0.8, 0] nm", radius="0.15 nm", tag="caller-marker"
+        )
+        original.selections.add("prepared-ligand", atom_indices=[0, 1, 2])
+        original.active_selection.set([0, 2])
+        original.set_structure(1)
+        original.camera.set_snapshot(camera)
+        ph = original.addons.pharmacophoremt
+        ph.project.save(project, query_path=query, run_path=run)
+        original.save_session(scene_only)
+        ph.models.open(query)
+        saved_tags = original.shapes.tags()
+        assert len(saved_tags) > 1
+        original.save_session(with_query)
+
+    with molsysviewer.load_session(with_query) as restored:
+        np.testing.assert_allclose(
+            puw.get_value(msm.get(restored.molsys, coordinates=True), to_unit="nm"),
+            expected_coordinates,
+        )
+        assert restored.current_structure_index == 1
+        assert restored.camera.get_snapshot() == camera
+        assert restored.selections.get("prepared-ligand").atom_indices == [0, 1, 2]
+        assert restored.active_selection.atom_indices == [0, 2]
+        assert restored.shapes.tags() == saved_tags
+        expected_state = restored.export_state()
+        widget = restored.addons.resolve_panel_widget(
+            "pharmacophoremt", "pharmacophore"
+        )
+        messages = []
+        widget.send = messages.append
+        widget.on_mount(restored)
+        widget.handle_action(
+            restored, "open_project", {"path": str(project), "show": False}
+        )
+        ph = restored.addons.pharmacophoremt
+        report = ph.project.last_report()
+        assert messages[-1]["selected"] == report["model_id"]
+        assert messages[-1]["selected_run"] == report["attachment_id"]
+        assert (
+            ph.models.export_json(report["model_id"]).encode("utf-8")
+            == query.read_bytes()
+        )
+        assert ph.project.open(project, show=False) == report
+        assert restored.export_state() == expected_state
+        widget.handle_action(
+            restored, "inspect_saved", {"run_id": report["attachment_id"]}
+        )
+        assert "0 of 2 confirmed" in messages[-1]["progress"]
+        widget.on_unmount(restored)
+
+    with molsysviewer.load_session(scene_only) as restored:
+        assert restored.shapes.tags() == ["caller-marker"]
+        ph = restored.addons.pharmacophoremt
+        report = ph.project.open(project)
+        tags = restored.shapes.tags()
+        assert len(tags) == len(saved_tags)
+        assert restored.shapes.get("caller-marker") is not None
+        assert ph.project.open(project) == report
+        assert restored.shapes.tags() == tags
+        ph.scene.remove(report["model_id"])
+        assert restored.shapes.tags() == ["caller-marker"]
+
+
 def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypatch):
     import molsysmt as msm
 

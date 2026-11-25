@@ -307,6 +307,59 @@ async function reopenWorkspaceProject(){
  results.push({control:'exact copies at new locations reopen the query and original saved progress'});
  await page.screenshot({path:base+'/workspace-project.png'});
 }
+async function reopenSessionAndProject(){
+ const [beforeTags, afterTags, frame, camera, selection] = await cell([
+  'ph = view.addons.pharmacophoremt',
+  'ph.project.save("project.json", query_path="project-query.json", run_path="project-results.sqlite3")',
+  'ph.models.open("project-query.json")',
+  'view.active_selection.set([0, 2])',
+  'view.selections.add("session-ligand", atom_indices=[0, 2])',
+  'view.set_structure(1)',
+  'view.camera.set_snapshot({"position": [1, 3, 38], "target": [1, 3, 0], "up": [0, 1, 0]})',
+  'await view.save_session_async("visual-project.msv", timeout=15)',
+  'before_tags = view.shapes.tags()',
+  'receiver = mv.load_session("visual-project.msv")',
+  'received = [receiver.shapes.tags(), receiver.current_structure_index, receiver.camera.get_snapshot(), receiver.active_selection.atom_indices]',
+  'view.close()',
+  'view = receiver',
+  'view.set_panel_mode("addons", expanded=True)',
+  'view.set_workspace_panel(workspace="pharmacophoremt", panel="pharmacophore")',
+  'display(view)',
+ ].join('\n'), '[before_tags, *received]');
+ assert.deepEqual(beforeTags, afterTags);
+ assert.ok(afterTags.length > 1 && afterTags.includes('unrelated-control'));
+ assert.equal(frame,1);
+ assert.deepEqual(selection,[0,2]);
+ assert.ok(camera.position.every((value,index) => Math.abs(value - [1,3,38][index]) < 0.01));
+ results.push({control:'async capture reopened the same frame, live camera, selection and shapes', frame, camera, selection});
+
+ await page.locator('canvas').last().waitFor({state:'visible'});
+ const afterMount = await cell('', '[view.active_selection.atom_indices, view.get_last_active_selection_event()]');
+ results.push({control:'observed Viewer selection after mounting the restored widget', selection:afterMount[0], event:afterMount[1]});
+ const addons = page.getByRole('button',{name:'Add-ons',exact:true}).last();
+ if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await addons.click();
+ await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').last().click();
+ const panel = page.locator('.pharmt-panel').last();
+ await panel.getByText('Save and reopen a project',{exact:true}).click();
+ await panel.locator('#pharmt-project-path').fill('project.json');
+ await panel.getByLabel('Scene already contains the query overlay').check();
+ const sceneExpr = '[view.shapes.tags(), view.current_structure_index, view.active_selection.atom_indices, view.selections.get("session-ligand").atom_indices]';
+ const beforeProject = await cell('', sceneExpr);
+ assert.deepEqual(beforeProject.slice(0,2),[afterTags,frame]);
+ assert.deepEqual(beforeProject[3],selection);
+ await panel.getByRole('button',{name:'Reopen project',exact:true}).click();
+ await panel.locator('#pharmt-project-status').filter({hasText:'Reopened the query and saved run browser:project'}).waitFor();
+ assert.match(await panel.locator('#pharmt-model option:checked').innerText(),/Original project query/);
+ const retained = await cell('', sceneExpr);
+ assert.deepEqual(retained,beforeProject);
+ await panel.getByText('Saved screening runs',{exact:true}).click();
+ await panel.getByRole('button',{name:'View saved progress',exact:true}).click();
+ const progress = panel.locator('#pharmt-progress').filter({hasText:'1 of 1 confirmed'});
+ await progress.scrollIntoViewIfNeeded();
+ await page.screenshot({path:base+'/session-and-project.png'});
+ results.push({control:'reopening the project kept the saved shape tags and attached the verified model and run'});
+}
 try{
  await page.goto(`http://127.0.0.1:${connection.port}/lab/workspaces/phmt-${Date.now()}/tree/${notebook}?token=${connection.token}`,{waitUntil:'domcontentloaded'});
  await page.locator('.jp-Notebook .jp-CodeCell').first().waitFor({timeout:60000});
@@ -315,22 +368,24 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
- if (!await addonTab.isVisible()) {
-  const hotspot = page.getByRole('button',{name:'Show canvas controls',exact:true});
-  if (await hotspot.isVisible()) await hotspot.press('Enter');
+ if (process.env.PHMT_BROWSER_SCENARIO !== 'workspace_session') {
+  const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (!await addonTab.isVisible()) {
-   const mode = page.getByTitle('Panel mode (N / W)',{exact:true});
-   await mode.waitFor({state:'visible'});
-   if (!await addonTab.isVisible()) await mode.press('Enter');
+   const hotspot = page.getByRole('button',{name:'Show canvas controls',exact:true});
+   if (await hotspot.isVisible()) await hotspot.press('Enter');
+   if (!await addonTab.isVisible()) {
+    const mode = page.getByTitle('Panel mode (N / W)',{exact:true});
+    await mode.waitFor({state:'visible'});
+    if (!await addonTab.isVisible()) await mode.press('Enter');
+   }
   }
+  await addonTab.click();
+  await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
+  await page.locator('.pharmt-panel').waitFor({timeout:30000});
+  await page.waitForFunction(()=>document.querySelector('#pharmt-summary')?.textContent?.toLowerCase().includes('hydrophobicity'));
+  assert.equal(await page.locator('.pharmt-row').count(),2);
+  assert.equal(await page.locator('#pharmt-render').isEnabled(),true);
  }
- await addonTab.click();
- await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
- await page.locator('.pharmt-panel').waitFor({timeout:30000});
- await page.waitForFunction(()=>document.querySelector('#pharmt-summary')?.textContent?.toLowerCase().includes('hydrophobicity'));
- assert.equal(await page.locator('.pharmt-row').count(),2);
- assert.equal(await page.locator('#pharmt-render').isEnabled(),true);
  if (Object.hasOwn(preparedCases, process.env.PHMT_BROWSER_SCENARIO)) {
   await inspectPreparedRun(preparedCases[process.env.PHMT_BROWSER_SCENARIO]);
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'saved_run_comparison') {
@@ -341,6 +396,8 @@ try{
   await inspectLinkedFrameScores();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace_project') {
   await reopenWorkspaceProject();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace_session') {
+  await reopenSessionAndProject();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

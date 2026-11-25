@@ -60,12 +60,20 @@ An absent or changed asset retains its expected identity for a retry with an
 exact copy. The model reuses its projection on repeated reopening.
 [Project workflow and evidence](viewer_addon_workflow.md#exact-native-project-reopening--2026-11-25)
 
+The project can be reopened alongside a native MolSysViewer session in a
+fresh view. The panel offers an explicit choice to keep the query graphics
+already in the scene. A session saved without them can receive one managed
+overlay when the native project opens. Jupyter preserves named selections.
+An active-selection reset at Viewer mount is tracked in
+[MolSysViewer #364](https://git.uibcdf.org/MolI/molsysviewer/issues/364).
+[Session workflow and evidence](viewer_addon_workflow.md#session-and-project-reopening--2026-11-25)
+
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
-when their public contracts are available. Next, exercise the two initial
-addon journeys in a fresh Python host using saved assets. Qualify a new-view
-Viewer session together with project reopening before adding scene or
-operation recipe references to the manifest.
+when their public contracts are available. Next, design and qualify an
+optional exact Viewer session reference in the project manifest. Restore
+verified saved query graphics as a managed overlay where their identity can
+be established. Operation recipe references remain a separate slice.
 Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking still need public Viewer receiving.

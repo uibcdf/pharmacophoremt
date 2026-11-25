@@ -97,6 +97,7 @@ function render({ model, el }) {
         <label>Project manifest path <input id="pharmt-project-path" placeholder="project.json"></label>
         <label>Native query JSON path <input id="pharmt-project-query"></label>
         <label>Saved screening result path <input id="pharmt-project-run"></label>
+        <label><input type="checkbox" id="pharmt-project-keep-overlay"> Scene already contains the query overlay</label>
         <div class="pharmt-actions">
           <button data-action="save_project">Save project manifest</button>
           <button data-action="open_project">Reopen project</button>
@@ -666,6 +667,7 @@ function render({ model, el }) {
           path: value("project-path").trim(),
           query_path: value("project-query").trim() || null,
           run_path: value("project-run").trim() || null,
+          show: !find("project-keep-overlay").checked,
         });
         find("project-status").textContent = "Verifying project files…";
       }
@@ -1184,7 +1186,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             return {
                 "project_status": f"Saved project for run {manifest['run']['run_id']}."
             }
-        report = workspace.project.open(path, **options)
+        report = workspace.project.open(path, show=values.get("show", True), **options)
         state = {"project_status": self._project_status(report)}
         if report["status"] == "restored":
             state.update(

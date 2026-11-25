@@ -1,5 +1,46 @@
 # MolSysViewer addon workflow
 
+## Session and project reopening — 2026-11-25
+
+MolSysViewer writes and reloads the experimental `.msv` molecular session.
+PharmacophoreMT reopens the existing native project against the new view.
+When the session already carries the query graphics, the panel's
+**Scene already contains the query overlay** control forwards `show=False`
+to the same project API used from Python. The native model and run become
+available in the addon while the restored graphics stay in the Viewer
+scene. A separate session captured without the query graphics receives a
+single managed overlay on ordinary reopen. The project manifest remains
+v1 and tracks its two scientific files. The session is opened separately.
+[User workflow](../docs/content/cookbook/viewer_addon.md#reopen-with-a-saved-molecular-scene)
+
+The source suite passed 168 cases with MolSysViewer `2a58c31d` and
+MolSysMT `be9aadc06`. A two-frame native session restored coordinates,
+the second frame, a saved camera, active and persistent selections, the
+query projection and an unrelated marker. Opening the exact project
+twice preserved the complete exported scene and returned the same model
+and run attachment. A session saved without the query received one
+managed projection, which could be removed independently. Tests ran in
+`MolI_dev@3.14` with one CPU and one numerical thread under a 3 GiB
+address-space cap. Peak process RSS was 561 MiB.
+
+The live Jupyter scenario `PHMT_BROWSER_SCENARIO=workspace_session`
+passed in Chromium 158 with zero page errors. It used native asynchronous
+capture and opened the project from the mounted receiver's Add-ons panel.
+The receiver kept the second frame, the acknowledged live camera, the
+named selection and the three original shapes. The project selected the
+query and attached the run with its one confirmed outcome. The active
+selection was restored in Python and cleared at widget mount before
+any project action. The project preserved the mounted scene.
+[MolSysViewer #364](https://git.uibcdf.org/MolI/molsysviewer/issues/364)
+Peak browser-family RSS was 2,207 MiB with one allowed CPU and a monitored
+3 GiB family limit.
+
+An offline wheel verified all 246 declared resources and the addon entry
+point. Separate installed processes wrote and reopened the scene and
+project. Reopening through the Python facade and the panel action kept the
+entire saved scene and one copy of its graphics. Peak process RSS was
+348 MiB on one allowed CPU under a 3 GiB address-space cap.
+
 ## Exact native project reopening — 2026-11-25
 
 The v1 project records the native query JSON and its closed public-format

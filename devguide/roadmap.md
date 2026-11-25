@@ -8,12 +8,19 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Viewer session and native project reopening — 2026-11-25
+
+A native session can be restored into a fresh view before attaching the
+verified project. The panel and Python can keep the existing graphics or draw
+an addon-managed query overlay when the scene has none. Continue with an
+optional exact session reference and qualify ownership of rebound overlays.
+[Workflow and evidence](viewer_addon_workflow.md#session-and-project-reopening--2026-11-25)
+
 ## Viewer native project reopening — 2026-11-25
 
 The PharmacophoreMT panel and Python save and reopen one native query and its
 closed screening result. Model and run bytes are checked before restoration.
-Missing and changed files can be replaced by exact copies. Continue with
-separate Viewer-session replay and explicit recipe references.
+Missing and changed files can be replaced by exact copies.
 [Workflow and evidence](viewer_addon_workflow.md#exact-native-project-reopening--2026-11-25)
 
 ## Viewer linked frame scores — 2026-11-24
