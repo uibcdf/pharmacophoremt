@@ -68,12 +68,18 @@ An active-selection reset at Viewer mount is tracked in
 [MolSysViewer #364](https://git.uibcdf.org/MolI/molsysviewer/issues/364).
 [Session workflow and evidence](viewer_addon_workflow.md#session-and-project-reopening--2026-11-25)
 
+Projects can link the exact bytes of an optional MolSysViewer session.
+The panel and Python verify the three original assets before reopening
+them in an independent view. The manifest follows the author's choice
+to keep the archived query graphics or draw one new overlay.
+[Linked session workflow and evidence](viewer_addon_workflow.md#linked-session-projects--2026-11-25)
+
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
-when their public contracts are available. Next, design and qualify an
-optional exact Viewer session reference in the project manifest. Restore
-verified saved query graphics as a managed overlay where their identity can
-be established. Operation recipe references remain a separate slice.
+when their public contracts are available. Next, establish persistent
+query graphics identity and qualify rebinding those verified Viewer
+shapes as a managed addon overlay. Operation recipe references remain a
+separate slice.
 Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking still need public Viewer receiving.

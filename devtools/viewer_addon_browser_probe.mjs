@@ -360,6 +360,50 @@ async function reopenSessionAndProject(){
  await page.screenshot({path:base+'/session-and-project.png'});
  results.push({control:'reopening the project kept the saved shape tags and attached the verified model and run'});
 }
+async function reopenLinkedSession(){
+ const tags = await cell([
+  'view.addons.pharmacophoremt.models.open("project-query.json")',
+  'await view.save_session_async("linked-scene.msv", timeout=15)',
+ ].join('\n'), 'view.shapes.tags()');
+ const addons = page.getByRole('button',{name:'Add-ons',exact:true});
+ if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await addons.click();
+ await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
+ await page.getByText('Save and reopen a project',{exact:true}).click();
+ const manifest = page.locator('#pharmt-project-path');
+ const session = page.locator('#pharmt-project-session');
+ const status = page.locator('#pharmt-project-status');
+ const reopen = page.getByRole('button',{name:'Reopen project',exact:true});
+ await manifest.fill('linked.json');
+ await page.locator('#pharmt-project-query').fill('project-query.json');
+ await page.locator('#pharmt-project-run').fill('project-results.sqlite3');
+ await session.fill('linked-scene.msv');
+ await page.getByLabel('Scene already contains the query overlay').check();
+ await page.getByRole('button',{name:'Save project manifest',exact:true}).click();
+ await status.filter({hasText:'Saved project for run browser:project'}).waitFor();
+ const prefix = base+'/notebooks/';
+ fs.renameSync(prefix+'linked-scene.msv',prefix+'relocated-scene.msv');
+ await session.fill('');
+ await reopen.click();
+ await status.filter({hasText:'Session · linked-scene.msv · missing'}).waitFor();
+ assert.equal(await page.locator('.jp-Notebook canvas').count(),1);
+ results.push({control:'missing session is diagnosed before preparing the linked project'});
+
+ await session.fill('relocated-scene.msv');
+ await reopen.click();
+ await status.filter({hasText:'Choose where to show the verified project'}).waitFor();
+ await page.getByRole('button',{name:'Show project below the notebook cell',exact:true}).click();
+ await page.waitForFunction(() => document.querySelectorAll('.jp-Notebook canvas').length >= 2);
+ const opened = await cell([
+  'host = view.addons.manager.presentations',
+  'record, = host.records()',
+  'child = host.get(record["id"])',
+  'project_report = child.addons.pharmacophoremt.project.last_report()',
+ ].join('\n'), '[view.shapes.tags(), child.shapes.tags(), record["destination"], project_report["manifest"]["session"]["file"], project_report["status"]]');
+ assert.deepEqual(opened,[tags,tags,'notebook','linked-scene.msv','restored']);
+ results.push({control:'an exact relocated session and its bound project opened in a separate view', shapes:tags.length});
+ await page.screenshot({path:base+'/linked-session.png'});
+}
 try{
  await page.goto(`http://127.0.0.1:${connection.port}/lab/workspaces/phmt-${Date.now()}/tree/${notebook}?token=${connection.token}`,{waitUntil:'domcontentloaded'});
  await page.locator('.jp-Notebook .jp-CodeCell').first().waitFor({timeout:60000});
@@ -368,7 +412,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (process.env.PHMT_BROWSER_SCENARIO !== 'workspace_session') {
+ if (!['workspace_session','workspace_linked_session'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (!await addonTab.isVisible()) {
    const hotspot = page.getByRole('button',{name:'Show canvas controls',exact:true});
@@ -398,6 +442,8 @@ try{
   await reopenWorkspaceProject();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace_session') {
   await reopenSessionAndProject();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace_linked_session') {
+  await reopenLinkedSession();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

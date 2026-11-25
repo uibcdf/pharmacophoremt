@@ -1007,6 +1007,90 @@ def test_native_session_and_project_reopen_with_one_query_overlay(
         assert restored.shapes.tags() == ["caller-marker"]
 
 
+def test_linked_session_verifies_exact_bytes_before_opening(tmp_path, prepared_run):
+    from pharmacophoremt_results import ScreeningRunStore
+
+    query = prepared_run["query_path"]
+    run = prepared_run["path"]
+    with ScreeningRunStore.create(
+        run,
+        run_id="project:linked-session",
+        query_bytes=query.read_bytes(),
+        context=prepared_run["plan"].context,
+        manifest_path=prepared_run["manifest"],
+    ):
+        pass
+    session = tmp_path / "scene.msv"
+    project = tmp_path / "linked.json"
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as capture:
+        capture.load(prepared_run["source"])
+        capture.shapes.add_sphere(
+            center="[0, 0.8, 0] nm", radius="0.15 nm", tag="saved-marker"
+        )
+        ph = capture.addons.pharmacophoremt
+        ph.models.open(query)
+        recorded = capture.export_state()
+        capture.save_session(session)
+        manifest = ph.project.save(
+            project,
+            query_path=query,
+            run_path=run,
+            session_path=session,
+            session_has_overlay=True,
+        )
+        assert manifest["format"] == "pharmacophoremt.viewer-project@2"
+        assert manifest["session"]["sha256"] == sha256(session.read_bytes()).hexdigest()
+
+    with molsysviewer.MolSysView() as source:
+        source.shapes.add_sphere(
+            center="[0, 0.8, 0] nm", radius="0.15 nm", tag="current-marker"
+        )
+        ph = source.addons.pharmacophoremt
+        with pytest.raises(ValueError, match="project.open_session"):
+            ph.project.open(project)
+        receiver, report = ph.project.open_session(project, max_session_bytes=1)
+        assert receiver is None and report["assets"][-1]["status"] == "unavailable"
+        relocated = session.rename(tmp_path / "relocated.msv")
+        receiver, report = ph.project.open_session(project)
+        assert receiver is None and report["assets"][-1]["status"] == "missing"
+        session.write_bytes(b"!" + relocated.read_bytes()[1:])
+        receiver, report = ph.project.open_session(project)
+        assert receiver is None and report["assets"][-1]["status"] == "changed"
+        assert source.shapes.tags() == ["current-marker"]
+
+        receiver, report = ph.project.open_session(project, session_path=relocated)
+        with receiver:
+            assert report["status"] == "restored"
+            assert receiver.export_state() == recorded
+            received = receiver.addons.pharmacophoremt
+            assert received.project.last_report() == report
+            assert (
+                received.models.export_json(report["model_id"]).encode()
+                == query.read_bytes()
+            )
+        assert ph.project.last_report() == report
+
+        widget = source.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        messages = []
+        widget.send = messages.append
+        widget.on_mount(source)
+        widget.handle_action(
+            source,
+            "open_project",
+            {"path": str(project), "session_path": str(relocated)},
+        )
+        host = source.addons.manager.presentations
+        handle = messages[-1]["project_view"]["id"]
+        assert not messages[-1]["models"] and not messages[-1]["runs"]
+        target = host.get(handle)
+        assert target.export_state() == recorded
+        assert source.shapes.tags() == ["current-marker"]
+        widget.on_unmount(source)
+        assert target.closed
+        assert not host.records()
+
+
 def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypatch):
     import molsysmt as msm
 

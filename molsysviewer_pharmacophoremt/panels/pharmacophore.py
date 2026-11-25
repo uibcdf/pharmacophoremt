@@ -45,6 +45,7 @@ _COMPARISON_RUN_BYTES = 8 * 1024**2
 _COMPARISON_ITEMS = 256
 _NATIVE_JSON_BYTES = 1024**2
 _PROJECT_RUN_BYTES = 8 * 1024**2
+_PROJECT_SESSION_BYTES = 32 * 1024**2
 _LOO_OPTIONS = {
     "consensus_method": "aligned_cliques",
     "max_graph_nodes": 64,
@@ -97,12 +98,17 @@ function render({ model, el }) {
         <label>Project manifest path <input id="pharmt-project-path" placeholder="project.json"></label>
         <label>Native query JSON path <input id="pharmt-project-query"></label>
         <label>Saved screening result path <input id="pharmt-project-run"></label>
+        <label>MolSysViewer session path (optional) <input id="pharmt-project-session" placeholder="scene.msv"></label>
         <label><input type="checkbox" id="pharmt-project-keep-overlay"> Scene already contains the query overlay</label>
         <div class="pharmt-actions">
           <button data-action="save_project">Save project manifest</button>
           <button data-action="open_project">Reopen project</button>
         </div>
         <pre id="pharmt-project-status" aria-live="polite"></pre>
+        <div id="pharmt-project-view" class="pharmt-actions" hidden>
+          <button data-project-destination="notebook">Show project below the notebook cell</button>
+          <button data-project-destination="window">Open project in a window</button>
+        </div>
       </details>
       <details class="pharmt-task">
         <summary>Add a site</summary>
@@ -350,6 +356,7 @@ function render({ model, el }) {
   let reviewRequest = 0;
   let mounted = true;
   let poseViews = { poses: [], handles: {}, destinations: [] };
+  let projectView = null;
   let preparedReview = null;
   let preparedState = null;
   let comparisonRequest = 0;
@@ -380,6 +387,7 @@ function render({ model, el }) {
       return;
     }
     if (msg?.type === "presentation_closed") {
+      if (projectView?.id === msg.id) showProjectView(null);
       for (const [pose, id] of Object.entries(poseViews.handles)) {
         if (id === msg.id) delete poseViews.handles[pose];
       }
@@ -404,6 +412,7 @@ function render({ model, el }) {
     updateRunComparison();
     if (msg.validation_report !== undefined) find("validation-report").textContent = msg.validation_report;
     if (msg.project_status !== undefined) find("project-status").textContent = msg.project_status;
+    if (msg.project_view !== undefined) showProjectView(msg.project_view);
     if (msg.validation_request === validationRequest) {
       validationToken = msg.validation_review ?? null;
       runValidation.disabled = !validationToken;
@@ -455,6 +464,29 @@ function render({ model, el }) {
   function showFrameScore(report) {
     find("frame-evidence").hidden = report === null;
     find("frame-report").textContent = report ?? "";
+  }
+
+  function showProjectView(view) {
+    projectView = view;
+    find("project-view").hidden = !view;
+    for (const button of el.querySelectorAll("[data-project-destination]")) {
+      button.hidden = !view?.destinations.includes(button.dataset.projectDestination);
+    }
+  }
+
+  for (const button of el.querySelectorAll("[data-project-destination]")) {
+    button.addEventListener("click", async () => {
+      if (!projectView) return;
+      button.disabled = true;
+      try {
+        const notice = await model.present_view(projectView.id, button.dataset.projectDestination);
+        if (mounted && notice) find("project-status").textContent = notice;
+      } catch (error) {
+        if (mounted) find("project-status").textContent = String(error);
+      } finally {
+        if (mounted) button.disabled = false;
+      }
+    }, listen);
   }
 
   function updatePreparedControls() {
@@ -667,8 +699,10 @@ function render({ model, el }) {
           path: value("project-path").trim(),
           query_path: value("project-query").trim() || null,
           run_path: value("project-run").trim() || null,
+          session_path: value("project-session").trim() || null,
           show: !find("project-keep-overlay").checked,
         });
+        showProjectView(null);
         find("project-status").textContent = "Verifying project files…";
       }
       if (id === "start_prepared") {
@@ -891,6 +925,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             view.off_frame_change(callback)
             self._frame_callback = None
         self._release_pose_views(view)
+        self._discard_project_view(view)
         self._inspection = None
         self._review = None
         self._prepared_review = None
@@ -996,7 +1031,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             self._perform(view, workspace, action, values)
         except Exception as exc:
             if action in {"save_project", "open_project"}:
-                self._refresh_workspace(workspace, project_status=str(exc)[:1000])
+                self._refresh_workspace(
+                    workspace, project_status=str(exc)[:1000], project_view=None
+                )
                 return
             if action in {"review_validation", "run_validation"}:
                 self._validation_review = None
@@ -1167,6 +1204,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         self._refresh_workspace(workspace, **{"message": "", **state})
 
     def _project_action(self, workspace, action, values):
+        view = workspace._view()
+        self._discard_project_view(view)
         path = values.get("path")
         if not isinstance(path, str) or not path:
             raise ValueError("Enter the project manifest path on the Python host.")
@@ -1174,25 +1213,53 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         options = dict(
             query_path=query_path,
             run_path=run_path,
+            session_path=values.get("session_path"),
             max_query_bytes=_NATIVE_JSON_BYTES,
             max_run_bytes=_PROJECT_RUN_BYTES,
+            max_session_bytes=_PROJECT_SESSION_BYTES,
         )
         if action == "save_project":
             if not query_path or not run_path:
                 raise ValueError(
                     "Enter the native query and closed screening result paths."
                 )
-            manifest = workspace.project.save(path, **options)
+            manifest = workspace.project.save(
+                path,
+                session_has_overlay=options["session_path"] is not None
+                and not values.get("show", True),
+                **options,
+            )
             return {
-                "project_status": f"Saved project for run {manifest['run']['run_id']}."
+                "project_status": f"Saved project for run {manifest['run']['run_id']}.",
+                "project_view": None,
             }
-        report = workspace.project.open(path, show=values.get("show", True), **options)
-        state = {"project_status": self._project_status(report)}
-        if report["status"] == "restored":
+        handle, report = workspace.project._open_panel(
+            path, show=values.get("show", True), **options
+        )
+        state = {"project_status": self._project_status(report), "project_view": None}
+        if handle is not None:
+            self._project_handle = handle
+            state["project_view"] = {
+                "id": handle,
+                "destinations": list(view.addons.manager.presentations.destinations),
+            }
+            state["project_status"] += "\nChoose where to show the verified project."
+        elif report["status"] == "restored":
             state.update(
                 selected=report["model_id"], selected_run=report["attachment_id"]
             )
         return state
+
+    def _discard_project_view(self, view):
+        handle = getattr(self, "_project_handle", None)
+        if handle is not None:
+            self._project_handle = None
+            host = view.addons.manager.presentations
+            if any(
+                row["id"] == handle and row["destination"] is None
+                for row in host.records()
+            ):
+                host.close(handle)
 
     @staticmethod
     def _project_status(report):

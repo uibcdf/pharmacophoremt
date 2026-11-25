@@ -2,19 +2,22 @@
 
 import json
 import os
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from copy import deepcopy
 from hashlib import file_digest, sha256
 from pathlib import Path
 from stat import S_ISREG
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
+from zipfile import BadZipFile, ZipFile
 
+import molsysviewer as msv
 from argdigest import DigestConfig, FunctionContract, arg_digest
 
 from pharmacophoremt import io
 from pharmacophoremt_results import ScreeningRunError, ScreeningRunView
 
 _FORMAT = "pharmacophoremt.viewer-project@1"
+_SESSION_FORMAT = "pharmacophoremt.viewer-project@2"
 _MANIFEST_LIMIT = 16 * 1024
 _CONFIG = DigestConfig(
     argument_digestion=False,
@@ -24,7 +27,7 @@ _CONFIG = DigestConfig(
 )
 CONTRACTS = [
     FunctionContract(caller=f"{__name__}.Project.{name}", admits="signature")
-    for name in ("save", "open", "last_report")
+    for name in ("save", "open", "open_session", "last_report")
 ]
 
 
@@ -61,7 +64,7 @@ def _match_identity(actual, expected):
         raise _AssetChanged("The byte size or SHA-256 differs from the project.")
 
 
-def _run_identity(stream, size, expected=None):
+def _binary_identity(stream, size, expected=None):
     identity = {"bytes": size, "sha256": file_digest(stream, "sha256").hexdigest()}
     _match_identity(identity, expected)
     return identity
@@ -86,7 +89,7 @@ def _exact_run(path, expected=None, max_bytes=None):
     with _asset(path, max_bytes) as (stream, size):
         if expected is not None and size != expected["bytes"]:
             raise _AssetChanged("The byte size differs from the project.")
-        identity = _run_identity(stream, size, expected)
+        identity = _binary_identity(stream, size, expected)
         with ScreeningRunView.open(path) as reader:
             if (
                 expected is not None
@@ -98,10 +101,45 @@ def _exact_run(path, expected=None, max_bytes=None):
             yield reader, identity
 
 
+def _session_archive(stream, max_bytes):
+    try:
+        with ZipFile(stream) as archive:
+            if (
+                max_bytes is not None
+                and sum(entry.file_size for entry in archive.infolist()) > max_bytes
+            ):
+                raise ValueError(f"The expanded session exceeds {max_bytes:,} bytes.")
+    except BadZipFile as error:
+        raise ValueError("Choose a readable MolSysViewer session archive.") from error
+
+
+@contextmanager
+def _session_copy(path, expected, max_bytes):
+    with TemporaryDirectory(prefix="phmt-project-scene-") as directory:
+        target = Path(directory) / "scene.msv"
+        with _asset(path, max_bytes) as (stream, size):
+            if size != expected["bytes"]:
+                raise _AssetChanged("The byte size differs from the project.")
+            digest = sha256()
+            copied = 0
+            with target.open("wb") as output:
+                while block := stream.read(1024 * 1024):
+                    copied += len(block)
+                    if copied > size:
+                        raise _AssetChanged("The session grew during verification.")
+                    digest.update(block)
+                    output.write(block)
+            _match_identity({"bytes": copied, "sha256": digest.hexdigest()}, expected)
+        _session_archive(target, max_bytes)
+        yield target
+
+
 def _admit_reference(role, item):
     expected = {"file", "bytes", "sha256"}
     if role == "run":
         expected.add("run_id")
+    if role == "session":
+        expected.add("has_query_overlay")
     if not isinstance(item, dict) or set(item) != expected:
         raise ValueError(f"Invalid project {role} reference.")
     name, size, digest = item["file"], item["bytes"], item["sha256"]
@@ -120,18 +158,21 @@ def _admit_reference(role, item):
         not isinstance(item["run_id"], str) or not item["run_id"].strip()
     ):
         raise ValueError("Invalid native run identifier.")
+    if role == "session" and not isinstance(item["has_query_overlay"], bool):
+        raise ValueError("The session overlay flag must be True or False.")
 
 
 def _read_manifest(path):
     with _asset(path, _MANIFEST_LIMIT) as (stream, _):
         manifest = json.loads(stream.read(_MANIFEST_LIMIT + 1))
-    if (
-        not isinstance(manifest, dict)
-        or set(manifest) != {"format", "query", "run"}
-        or manifest["format"] != _FORMAT
-    ):
-        raise ValueError(f"Choose a {_FORMAT} manifest.")
-    for role in ("query", "run"):
+    roles = ("query", "run")
+    if isinstance(manifest, dict) and manifest.get("format") == _SESSION_FORMAT:
+        roles += ("session",)
+    elif not isinstance(manifest, dict) or manifest.get("format") != _FORMAT:
+        raise ValueError("Choose a supported PharmacophoreMT project manifest.")
+    if set(manifest) != {"format", *roles}:
+        raise ValueError("The project manifest does not match its declared format.")
+    for role in roles:
         _admit_reference(role, manifest[role])
     return manifest
 
@@ -182,18 +223,27 @@ class Project:
         *,
         query_path,
         run_path,
+        session_path=None,
+        session_has_overlay=False,
         max_query_bytes=None,
         max_run_bytes=None,
+        max_session_bytes=None,
         skip_digestion=False,
     ):
-        """Write a v1 manifest for a saved native query and its closed run.
+        """Write a manifest for a saved native query and its closed run.
 
         Paths are on the Python host. Place the files beside the manifest, or
         supply their new locations when reopening. Saving never replaces a file.
-        Optional byte limits bound the reads in interactive hosts.
+        A linked session records the exact archive bytes and whether the
+        archived scene already displays the query. Optional byte limits bound
+        interactive reads, including the archive's declared expanded size.
         """
         self._workspace._view()
-        self._validate_limits(max_query_bytes, max_run_bytes)
+        self._validate_limits(max_query_bytes, max_run_bytes, max_session_bytes)
+        if not isinstance(session_has_overlay, bool):
+            raise TypeError("The session overlay flag must be True or False.")
+        if session_has_overlay and session_path is None:
+            raise ValueError("Supply the session that contains the query graphics.")
         query_path, run_path = Path(query_path), Path(run_path)
         _, query = _query_asset(query_path, max_bytes=max_query_bytes)
         with _exact_run(run_path, max_bytes=max_run_bytes) as (reader, run):
@@ -205,7 +255,18 @@ class Project:
             "query": {"file": query_path.name, **query},
             "run": {"file": run_path.name, "run_id": configuration["run_id"], **run},
         }
-        for role in ("query", "run"):
+        if session_path is not None:
+            session_path = Path(session_path)
+            with _asset(session_path, max_session_bytes) as (stream, size):
+                session = _binary_identity(stream, size)
+                _session_archive(stream, max_session_bytes)
+            manifest["format"] = _SESSION_FORMAT
+            manifest["session"] = {
+                "file": session_path.name,
+                "has_query_overlay": session_has_overlay,
+                **session,
+            }
+        for role in manifest.keys() - {"format"}:
             _admit_reference(role, manifest[role])
         _publish_manifest(Path(path), manifest)
         return manifest
@@ -229,15 +290,98 @@ class Project:
         references that can be retried with exact copies at new locations.
         Use `show=False` if the scene already includes the query graphics.
         """
+        _, report = self._restore(
+            path,
+            query_path=query_path,
+            run_path=run_path,
+            show=show,
+            max_query_bytes=max_query_bytes,
+            max_run_bytes=max_run_bytes,
+        )
+        return report
+
+    @arg_digest(config=_CONFIG)
+    def open_session(
+        self,
+        path,
+        *,
+        query_path=None,
+        run_path=None,
+        session_path=None,
+        max_query_bytes=None,
+        max_run_bytes=None,
+        max_session_bytes=None,
+        skip_digestion=False,
+    ):
+        """Return a new Viewer and report for a project with a linked session.
+
+        The files must match before the session opens. Missing or changed
+        files return `(None, report)`. The caller owns the returned view.
+        """
+
+        def receive(source, attach):
+            restored = msv.load_session(source)
+            try:
+                attach(restored)
+            except BaseException:
+                restored.close()
+                raise
+            return restored
+
+        return self._restore(
+            path,
+            query_path=query_path,
+            run_path=run_path,
+            session_path=session_path,
+            max_query_bytes=max_query_bytes,
+            max_run_bytes=max_run_bytes,
+            max_session_bytes=max_session_bytes,
+            receive_session=receive,
+            require_session=True,
+        )
+
+    def _open_panel(self, path, **options):
+        def receive(source, attach):
+            host = self._workspace._view().addons.manager.presentations
+            if not host.destinations:
+                raise RuntimeError("Open the linked session from Python on this host.")
+
+            def initialize(view):
+                msv.load_session(source, view=view)
+                attach(view)
+
+            return host.prepare(initialize, title="PharmacophoreMT project")
+
+        return self._restore(path, receive_session=receive, **options)
+
+    def _restore(
+        self,
+        path,
+        *,
+        query_path=None,
+        run_path=None,
+        session_path=None,
+        show=True,
+        max_query_bytes=None,
+        max_run_bytes=None,
+        max_session_bytes=None,
+        receive_session=None,
+        require_session=False,
+    ):
         work = self._workspace
         work._view()
         if not isinstance(show, bool):
             raise TypeError("Show must be True or False.")
-        self._validate_limits(max_query_bytes, max_run_bytes)
+        self._validate_limits(max_query_bytes, max_run_bytes, max_session_bytes)
         path = Path(path).resolve()
         manifest = _read_manifest(path)
         query = manifest["query"]
         run = manifest["run"]
+        session = manifest.get("session")
+        if session is not None and receive_session is None:
+            raise ValueError("Use project.open_session() for a linked Viewer session.")
+        if session is None and (require_session or session_path is not None):
+            raise ValueError("This project has no linked Viewer session.")
         query_path = (
             path.parent / query["file"] if query_path is None else Path(query_path)
         )
@@ -264,21 +408,63 @@ class Project:
             "manifest": manifest,
             "assets": [query_status, run_status],
         }
-        if query_data is not None and run_data is not None:
-            text, _ = query_data
-            snapshot, configuration = run_data
-            model_id = work.models.import_json(text, show=show)
-            saved = work.screening._remember_saved(
-                run_path, run["file"], snapshot, configuration, exact_run=run
-            )
-            report.update(
-                status="restored",
-                model_id=model_id,
-                attachment_id=saved["attachment_id"],
-            )
+        restored = None
+        destination = None
+        attachment = None
+        with ExitStack() as sources:
+            source = None
+            if session is not None:
+                session_path = (
+                    path.parent / session["file"]
+                    if session_path is None
+                    else Path(session_path)
+                )
+                status, source = _verify_asset(
+                    "session",
+                    session_path,
+                    session,
+                    lambda: sources.enter_context(
+                        _session_copy(session_path, session, max_session_bytes)
+                    ),
+                )
+                report["assets"].append(status)
+            if query_data is not None and run_data is not None:
+                text, _ = query_data
+                snapshot, configuration = run_data
+
+                def attach(view):
+                    nonlocal destination, attachment
+                    destination = view.addons.pharmacophoremt
+                    draw = show if session is None else not session["has_query_overlay"]
+                    model_id = destination.models.import_json(text, show=draw)
+                    saved = destination.screening._remember_saved(
+                        run_path, run["file"], snapshot, configuration, exact_run=run
+                    )
+                    attachment = {
+                        "model_id": model_id,
+                        "attachment_id": saved["attachment_id"],
+                    }
+
+                if session is None:
+                    attach(work._view())
+                elif source is not None:
+                    status, restored = _verify_asset(
+                        "session",
+                        session_path,
+                        session,
+                        lambda: receive_session(source, attach),
+                    )
+                    report["assets"][-1] = status
+        if attachment is not None and (session is None or restored is not None):
+            report.update(status="restored", **attachment)
+            if destination is not work:
+                destination.project._record(report)
+        self._record(report)
+        return restored, self.last_report()
+
+    def _record(self, report):
         self._last_report = report
-        work._notify()
-        return self.last_report()
+        self._workspace._notify()
 
     @arg_digest(config=_CONFIG)
     def last_report(self, *, skip_digestion=False):

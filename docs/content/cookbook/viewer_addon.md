@@ -359,6 +359,37 @@ frame using a later cell:
 await view.save_session_async("scene.msv")
 ```
 
+To link that exact session to a project, enter its path in
+**MolSysViewer session path (optional)** before choosing **Save project
+manifest**. Set **Scene already contains the query overlay** if the
+session includes those graphics. The manifest records that choice along
+with the file's size and SHA-256.
+
+Choose **Reopen project** and a presentation destination to open the
+verified scene, model and result in a new view. Leave the asset fields
+blank to look beside the manifest. If you moved an asset, enter its new
+path. An exact copy is accepted. In Python:
+
+```python
+ph.project.save(
+    "linked-project.json",
+    query_path="query.json",
+    run_path="results.sqlite3",
+    session_path="scene.msv",
+    session_has_overlay=True,
+)
+restored, report = ph.project.open_session("linked-project.json")
+if restored is not None:
+    display(restored)
+```
+
+The panel limits the session archive and its declared expanded size to
+32 MiB each. Use Python for larger sessions. The model and run attachment
+IDs in a successful report belong to the returned view. The original
+two-file project format continues to use `ph.project.open()`.
+
+### Reopen a separate session and project
+
 Open the session in a new view. If it already includes the query graphics,
 check **Scene already contains the query overlay** before choosing
 **Reopen project** in the PharmacophoreMT panel. The add-on attaches the

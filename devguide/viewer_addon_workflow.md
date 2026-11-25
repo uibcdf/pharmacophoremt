@@ -1,5 +1,46 @@
 # MolSysViewer addon workflow
 
+## Linked session projects — 2026-11-25
+
+The project writer emits v2 when the caller supplies a native `.msv`
+archive. The reference stores its name, byte size, SHA-256 and the author's
+query-overlay choice. The v1 format and Python attachment API retain their
+existing behavior. The panel uses the public host presentation service
+and Python returns a separate View with the project attached. The add-on
+verifies all required files, then hands a private exact copy of the archive
+to the native Viewer loader. A missing or changed archive retains enough
+reference information for retry with an exact relocated copy. The native
+loader validates its own session content. The original view is preserved.
+On the panel route the archive and its declared expanded content each
+have a 32 MiB size limit. Python accepts caller-defined limits.
+
+Archived query graphics stay in the Viewer scene when the author declares
+they are present. The add-on draws one managed overlay in the other
+profile. Associating individual archived shapes with the native model
+remains a separate increment.
+[User workflow](../docs/content/cookbook/viewer_addon.md#reopen-with-a-saved-molecular-scene)
+
+The selected source suite passed 169 cases with MolSysViewer `2a58c31d`
+and MolSysMT `be9aadc06`. The new control distinguished missing, changed
+and over-limit sessions, reopened an exact relocated copy, and verified
+the archived scene and unchanged source view through Python and the panel.
+Unmounting released an unpresented child. Checks ran in `MolI_dev@3.14`
+on one allowed CPU with one numerical thread. Peak process RSS was 563 MiB
+under a 3 GiB address-space cap.
+
+The live Jupyter scenario `PHMT_BROWSER_SCENARIO=workspace_linked_session`
+passed in Chromium 158 with zero page errors. The panel saved the link,
+diagnosed an absent archive and opened the exact relocated copy below
+the source output. The source and receiver retained the same three
+shape tags, and the receiver held the verified project and its saved run.
+Peak browser-family RSS was 2,202 MiB on one allowed CPU with a monitored
+3 GiB family limit.
+
+An offline wheel verified all 246 declared resources and addon discovery.
+Separate installed Python processes saved the linked project, detected a
+missing archive, and opened the exact relocated copy in a new view. Peak
+process RSS was 346 MiB on one allowed CPU.
+
 ## Session and project reopening — 2026-11-25
 
 MolSysViewer writes and reloads the experimental `.msv` molecular session.
