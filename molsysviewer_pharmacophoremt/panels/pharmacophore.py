@@ -43,6 +43,8 @@ _CONSENSUS_LIMITS = {
 _COMPARISON_INPUT_BYTES = 256 * 1024
 _COMPARISON_RUN_BYTES = 8 * 1024**2
 _COMPARISON_ITEMS = 256
+_NATIVE_JSON_BYTES = 1024**2
+_PROJECT_RUN_BYTES = 8 * 1024**2
 _LOO_OPTIONS = {
     "consensus_method": "aligned_cliques",
     "max_graph_nodes": 64,
@@ -88,6 +90,18 @@ function render({ model, el }) {
           <button data-action="show_overlay">Show overlay</button>
           <button data-action="remove_overlay">Remove overlay</button>
         </div>
+      </details>
+      <details class="pharmt-task">
+        <summary>Save and reopen a project</summary>
+        <p>Use paths on the Python host. When reopening, files default to the manifest folder.</p>
+        <label>Project manifest path <input id="pharmt-project-path" placeholder="project.json"></label>
+        <label>Native query JSON path <input id="pharmt-project-query"></label>
+        <label>Saved screening result path <input id="pharmt-project-run"></label>
+        <div class="pharmt-actions">
+          <button data-action="save_project">Save project manifest</button>
+          <button data-action="open_project">Reopen project</button>
+        </div>
+        <pre id="pharmt-project-status" aria-live="polite"></pre>
       </details>
       <details class="pharmt-task">
         <summary>Add a site</summary>
@@ -375,7 +389,7 @@ function render({ model, el }) {
     fill("model", msg.models, msg.selected);
     fill("candidate", msg.models);
     fill("overlay", msg.overlays, msg.overlay);
-    fill("run", msg.runs);
+    fill("run", msg.runs, msg.selected_run);
     fill("baseline-run", msg.runs, undefined, "Choose the baseline run");
     fill("comparison-run", msg.runs, undefined, "Choose the comparison run");
     if (msg.saved_comparison_request === comparisonRequest) {
@@ -388,6 +402,7 @@ function render({ model, el }) {
     }
     updateRunComparison();
     if (msg.validation_report !== undefined) find("validation-report").textContent = msg.validation_report;
+    if (msg.project_status !== undefined) find("project-status").textContent = msg.project_status;
     if (msg.validation_request === validationRequest) {
       validationToken = msg.validation_review ?? null;
       runValidation.disabled = !validationToken;
@@ -646,6 +661,14 @@ function render({ model, el }) {
         run_id: value("run") || null,
         prepared_id: value("prepared") || null,
       };
+      if (id === "save_project" || id === "open_project") {
+        Object.assign(payload, {
+          path: value("project-path").trim(),
+          query_path: value("project-query").trim() || null,
+          run_path: value("project-run").trim() || null,
+        });
+        find("project-status").textContent = "Verifying project files…";
+      }
       if (id === "start_prepared") {
         payload.prepared_review = preparedReview;
         payload.max_confirmations = optional("prepared-limit");
@@ -949,6 +972,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             state.setdefault(
                 "validation_report", workspace._last_panel_validation["presentation"]
             )
+        if "project_status" not in state:
+            report = workspace.project.last_report()
+            if report is not None:
+                state["project_status"] = self._project_status(report)
         state.setdefault("frame_score", self._frame_score_text(workspace))
         self.send(
             {
@@ -966,6 +993,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
+            if action in {"save_project", "open_project"}:
+                self._refresh_workspace(workspace, project_status=str(exc)[:1000])
+                return
             if action in {"review_validation", "run_validation"}:
                 self._validation_review = None
                 self._refresh_workspace(
@@ -994,12 +1024,17 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         state = {}
         if action == "open_model":
             text = values["text"]
-            if not isinstance(text, str) or len(text.encode("utf-8")) > 1024 * 1024:
+            if (
+                not isinstance(text, str)
+                or len(text.encode("utf-8")) > _NATIVE_JSON_BYTES
+            ):
                 raise ValueError(
                     "Open a native JSON file of up to 1 MiB here, or use Python."
                 )
             model_id = workspace.models.import_json(text)
             state = self._shown(workspace, model_id)
+        elif action in {"save_project", "open_project"}:
+            state = self._project_action(workspace, action, values)
         elif action == "show_model":
             workspace.scene.show(self._selected(model_id))
             state = self._shown(workspace, model_id)
@@ -1090,7 +1125,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 workspace.scene.set_visible(overlay, action == "show_overlay")
         elif action == "save_model":
             text = workspace.models.export_json(self._selected(model_id))
-            if len(text.encode("utf-8")) > 1024 * 1024:
+            if len(text.encode("utf-8")) > _NATIVE_JSON_BYTES:
                 raise ValueError("Use Python to export this model.")
             state = {"download": text}
         elif action == "add_site":
@@ -1128,6 +1163,46 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         else:
             return
         self._refresh_workspace(workspace, **{"message": "", **state})
+
+    def _project_action(self, workspace, action, values):
+        path = values.get("path")
+        if not isinstance(path, str) or not path:
+            raise ValueError("Enter the project manifest path on the Python host.")
+        query_path, run_path = values.get("query_path"), values.get("run_path")
+        options = dict(
+            query_path=query_path,
+            run_path=run_path,
+            max_query_bytes=_NATIVE_JSON_BYTES,
+            max_run_bytes=_PROJECT_RUN_BYTES,
+        )
+        if action == "save_project":
+            if not query_path or not run_path:
+                raise ValueError(
+                    "Enter the native query and closed screening result paths."
+                )
+            manifest = workspace.project.save(path, **options)
+            return {
+                "project_status": f"Saved project for run {manifest['run']['run_id']}."
+            }
+        report = workspace.project.open(path, **options)
+        state = {"project_status": self._project_status(report)}
+        if report["status"] == "restored":
+            state.update(
+                selected=report["model_id"], selected_run=report["attachment_id"]
+            )
+        return state
+
+    @staticmethod
+    def _project_status(report):
+        if report["status"] == "restored":
+            return f"Reopened the query and saved run {report['manifest']['run']['run_id']}."
+        rows = ["Provide the original assets or exact copies, then reopen the project."]
+        for asset in report["assets"]:
+            line = f"{asset['role'].capitalize()} · {asset['file']} · {asset['status']}"
+            if "detail" in asset:
+                line += "\n" + asset["detail"][:260]
+            rows.append(line)
+        return "\n".join(rows)
 
     def _review_validation(self, workspace, values):
         self._validation_review = None

@@ -267,6 +267,46 @@ async function inspectLinkedFrameScores(){
  await report.waitFor({state:'hidden'});
  results.push({control:'remount retains the inspected frame and clear removes the addon card'});
 }
+async function reopenWorkspaceProject(){
+ await page.getByText('Save and reopen a project',{exact:true}).click();
+ const manifest = page.locator('#pharmt-project-path');
+ const query = page.locator('#pharmt-project-query');
+ const run = page.locator('#pharmt-project-run');
+ const open = page.getByRole('button',{name:'Reopen project',exact:true});
+ const status = page.locator('#pharmt-project-status');
+ await manifest.fill('project.json');
+ await query.fill('project-query.json');
+ await run.fill('project-results.sqlite3');
+ await page.getByRole('button',{name:'Save project manifest',exact:true}).click();
+ await status.filter({hasText:'Saved project for run browser:project'}).waitFor();
+
+ await query.fill('');
+ await run.fill('');
+ const prefix = base+'/notebooks/';
+ fs.renameSync(prefix+'project-query.json',prefix+'moved-query.json');
+ const bytes = fs.readFileSync(prefix+'project-results.sqlite3');
+ fs.renameSync(prefix+'project-results.sqlite3',prefix+'moved-results.sqlite3');
+ fs.writeFileSync(prefix+'project-results.sqlite3',Buffer.concat([Buffer.from('!'),bytes.subarray(1)]));
+ await open.click();
+ await status.filter({hasText:'Query · project-query.json · missing'}).waitFor();
+ assert.ok((await status.innerText()).includes('Run · project-results.sqlite3 · changed'));
+ assert.equal(await page.locator('#pharmt-model option').count(),1);
+ assert.equal(await page.locator('#pharmt-run option').count(),1);
+ results.push({control:'missing query and changed result leave the current view untouched'});
+
+ await query.fill('moved-query.json');
+ await run.fill('moved-results.sqlite3');
+ await open.click();
+ await status.filter({hasText:'Reopened the query and saved run browser:project'}).waitFor();
+ assert.match(await page.locator('#pharmt-model option:checked').innerText(),/Original project query/);
+ await page.getByText('Saved screening runs',{exact:true}).click();
+ await page.getByRole('button',{name:'View saved progress',exact:true}).click();
+ const progress = page.locator('#pharmt-progress').filter({hasText:'1 of 1 confirmed'});
+ await progress.waitFor();
+ assert.ok((await progress.innerText()).includes('0 matched · 1 not matched'));
+ results.push({control:'exact copies at new locations reopen the query and original saved progress'});
+ await page.screenshot({path:base+'/workspace-project.png'});
+}
 try{
  await page.goto(`http://127.0.0.1:${connection.port}/lab/workspaces/phmt-${Date.now()}/tree/${notebook}?token=${connection.token}`,{waitUntil:'domcontentloaded'});
  await page.locator('.jp-Notebook .jp-CodeCell').first().waitFor({timeout:60000});
@@ -299,6 +339,8 @@ try{
   await validateCohortAndPlot();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'linked_frame_scores') {
   await inspectLinkedFrameScores();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace_project') {
+  await reopenWorkspaceProject();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

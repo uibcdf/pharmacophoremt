@@ -1,5 +1,45 @@
 # MolSysViewer addon workflow
 
+## Exact native project reopening — 2026-11-25
+
+The v1 project records the native query JSON and its closed public-format
+results database. It uses file names, byte sizes, SHA-256 digests and the
+native run identifier. The public run reader verifies stored evidence and
+supplies the original query hash. The panel and Python reopen both assets
+only after matching the manifest and native binding. Both asset locations
+can be supplied explicitly to recover a moved project. Missing and changed
+files produce separate remediation messages. The operation preserves the
+displayed molecular system and unrelated shapes. Repeated reopening keeps
+the same overlay and project attachment. Comparing a project-bound run
+rechecks its exact database bytes, even when its native configuration is
+unchanged. The panel limits query JSON to 1 MiB and results to 8 MiB. Python
+can use larger files. The manifest covers one query and one run.
+[User workflow](../docs/content/cookbook/viewer_addon.md#save-and-reopen-a-screening-project)
+
+The selected source suite passed 167 cases against MolSysViewer `2a58c31d`
+and MolSysMT `be9aadc06`. The new control opened a project in a fresh
+view, exercised size limits and rejected invalid file references. It
+restored exact relocated copies without duplicating overlays and refused
+a later native-valid database edit even though its configuration still
+matched. The checks used `MolI_dev@3.14`, one allowed CPU, one numerical
+thread and a 3 GiB address-space cap. Peak process RSS was 561 MiB.
+
+The live `PHMT_BROWSER_SCENARIO=workspace_project` Jupyter run verified
+both cases in Chromium 158. A missing query and changed database produced
+separate diagnostics without attaching either asset. Supplying exact
+copies at new paths selected the query and showed the original progress
+with one confirmed non-match. There were zero page errors. Peak aggregate
+family RSS was 2,176 MiB on one allowed CPU with a monitored 3 GiB RSS limit.
+The fixture opens the shared card through the public Viewer
+`set_panel_mode("addons")` route. The older `"workbench"` examples failed
+argument digestion during qualification.
+[MolSysViewer #363](https://git.uibcdf.org/MolI/molsysviewer/issues/363)
+
+An offline wheel verified all 246 declared resources and the addon entry
+point. Separate installed Python processes saved and reopened the project,
+then recovered from a missing query by using an exact copy at a new path.
+Peak process RSS was 284 MiB under a 3 GiB address-space cap on one allowed CPU.
+
 ## Linked frame scores in the addon — 2026-11-24
 
 The panel under Add-ons and the Python facade review one atom selection in a

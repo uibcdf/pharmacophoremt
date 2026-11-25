@@ -315,6 +315,40 @@ value per loaded structure. Keep failed or missing outcomes in the native
 report. To plot a subset with valid scores, load those structures into a
 separate view in the same order and pass the original frame indices as `x`.
 
+## Save and reopen a screening project
+
+Use **Add-ons → PharmacophoreMT → Save and reopen a project** to keep a native
+query JSON and its closed screening result together. Enter the three paths on
+the Python host and choose **Save project manifest**. Use the original query
+file for that run, such as `query.json` in a local prepared run's directory.
+The manifest records the run identifier, file names, sizes and SHA-256 hashes.
+It leaves the native files in place and can travel with exact copies of them.
+
+In a new or existing molecular view, enter the manifest path and choose
+**Reopen project**. The add-on looks for both assets beside the manifest. If
+you moved or renamed either asset, enter its new path. The add-on reports a
+missing or changed file and waits for both to verify. A successful reopening
+shows the query and selects the run in **Saved screening runs**, where you
+can inspect progress. To reuse those files in Python:
+
+```python
+ph = view.addons.pharmacophoremt
+ph.project.save(
+    "project.json",
+    query_path="query.json",
+    run_path="results.sqlite3",
+)
+report = ph.project.open("project.json")
+if report["status"] == "restored":
+    model_id = report["model_id"]
+    run_attachment = report["attachment_id"]
+```
+
+The panel reads query JSON up to 1 MiB and results up to 8 MiB. Use Python
+for larger files. The project restores the query and read-only result
+attachment, with the current scene still available. When additional screening
+work changes the database, save a new manifest for the updated evidence.
+
 ## Add a cached site batch directly
 
 Use the native model's method to add its cached sites to an existing view in

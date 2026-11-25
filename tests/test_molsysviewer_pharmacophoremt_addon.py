@@ -795,6 +795,124 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out():
         widget.on_unmount(view)
 
 
+def test_project_reopens_exact_native_query_and_closed_result(tmp_path, prepared_run):
+    from pharmacophoremt_results import ScreeningRunStore
+
+    query = prepared_run["query_path"]
+    run = prepared_run["path"]
+    bindings = {
+        "query_bytes": query.read_bytes(),
+        "context": prepared_run["plan"].context,
+        "manifest_path": prepared_run["manifest"],
+    }
+    work = prepared_run["mappings"][0]
+    with ScreeningRunStore.create(run, run_id="project:original", **bindings) as writer:
+        attempt = writer.begin(work["work_key"])
+        writer.stage(
+            attempt,
+            dict(
+                work,
+                native_result={"pose_id": work["work_key"], "status": "not_matched"},
+                ranking_score=0.0,
+                score_method="checked_pose_coverage@1",
+            ),
+        )
+        writer.publish(attempt)
+    original_run = run.read_bytes()
+    manifest = tmp_path / "project.json"
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as creating:
+        ph = creating.addons.pharmacophoremt
+        record = ph.project.save(manifest, query_path=query, run_path=run)
+        assert record["query"]["sha256"] == sha256(bindings["query_bytes"]).hexdigest()
+        assert record["run"]["sha256"] == sha256(original_run).hexdigest()
+        with pytest.raises(FileExistsError):
+            ph.project.save(manifest, query_path=query, run_path=run)
+        other = tmp_path / "reformatted.json"
+        other.write_bytes(bindings["query_bytes"] + b"\n")
+        with pytest.raises(ValueError, match="different native query"):
+            ph.project.save(
+                tmp_path / "mismatched.json", query_path=other, run_path=run
+            )
+        assert not (tmp_path / "mismatched.json").exists()
+
+    with molsysviewer.MolSysView() as reopened:
+        reopened.load(prepared_run["source"])
+        ph = reopened.addons.pharmacophoremt
+        source = reopened.molsys
+        reopened.shapes.add_sphere(
+            center="[0, 0.8, 0] nm", radius="0.15 nm", tag="unrelated"
+        )
+        widget = reopened.addons.resolve_panel_widget(
+            "pharmacophoremt", "pharmacophore"
+        )
+        messages = []
+        widget.send = messages.append
+        widget.on_mount(reopened)
+        values = {"path": str(manifest)}
+        limited = ph.project.open(manifest, max_query_bytes=1, max_run_bytes=1)
+        assert [asset["status"] for asset in limited["assets"]] == [
+            "unavailable",
+            "unavailable",
+        ]
+        invalid = tmp_path / "invalid-project.json"
+        invalid.write_text(
+            json.dumps(
+                {**record, "query": {**record["query"], "file": "../query.json"}}
+            )
+        )
+        with pytest.raises(ValueError, match="Invalid project query file identity"):
+            ph.project.open(invalid)
+
+        new_query = query.rename(tmp_path / "moved-query.json")
+        run.write_bytes(b"!" + original_run[1:])
+        widget.handle_action(reopened, "open_project", values)
+        assert "missing" in messages[-1]["project_status"]
+        assert "changed" in messages[-1]["project_status"]
+        assert not messages[-1]["models"] and not messages[-1]["runs"]
+        assert reopened.shapes.tags() == ["unrelated"]
+        report = ph.project.last_report()
+        assert [asset["status"] for asset in report["assets"]] == ["missing", "changed"]
+        assert report["manifest"] == record
+
+        moved_run = tmp_path / "moved-run.sqlite3"
+        moved_run.write_bytes(original_run)
+        options = {"query_path": str(new_query), "run_path": str(moved_run)}
+        widget.handle_action(reopened, "open_project", dict(values, **options))
+        assert "Reopened" in messages[-1]["project_status"]
+        result = ph.project.last_report()
+        model_id, run_id = result["model_id"], result["attachment_id"]
+        assert messages[-1]["selected"] == model_id
+        assert messages[-1]["selected_run"] == run_id
+        assert (
+            ph.models.export_json(model_id).encode("utf-8") == bindings["query_bytes"]
+        )
+        assert reopened.molsys is source
+        tags = reopened.shapes.tags()
+        assert "unrelated" in tags and len(tags) > 1
+        assert ph.project.open(manifest, **options) == result
+        assert reopened.shapes.tags() == tags
+        widget.handle_action(reopened, "inspect_saved", {"run_id": run_id})
+        assert "1 of 2 confirmed" in messages[-1]["progress"]
+        assert "0 matched · 1 not matched" in messages[-1]["progress"]
+        widget.on_unmount(reopened)
+
+        other_id = ph.screening.inspect_saved(moved_run)["attachment_id"]
+        assert other_id != run_id
+        # Publishing or staging new work keeps the configuration, but changes
+        # the project-bound evidence. Even a native-valid edit requires a new manifest.
+        with ScreeningRunStore.open(moved_run, **bindings) as writer:
+            writer.begin(prepared_run["mappings"][1]["work_key"])
+        with pytest.raises(ValueError, match="differs from the project"):
+            ph.screening.compare_saved(
+                [], {"attachment_id": run_id}, {"attachment_id": other_id}
+            )
+        failed = ph.project.open(manifest, **options)
+        assert failed["assets"][1]["status"] == "changed"
+        assert "attachment_id" not in failed
+        assert reopened.shapes.tags() == tags
+
+
 def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypatch):
     import molsysmt as msm
 

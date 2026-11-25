@@ -54,12 +54,18 @@ evidence in the panel. Offline source tests verify that an unscored frame,
 a valid zero and a full-coverage exclusion clash retain distinct outcomes.
 [Linked plot workflow and evidence](viewer_addon_workflow.md#linked-frame-scores-in-the-addon--2026-11-24)
 
+The panel and Python can now save and reopen a project for one native query
+and its exact closed screening result. Both files verify before attachment.
+An absent or changed asset retains its expected identity for a retry with an
+exact copy. The model reuses its projection on repeated reopening.
+[Project workflow and evidence](viewer_addon_workflow.md#exact-native-project-reopening--2026-11-25)
+
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
-when their public contracts are available. The next independent addon slice
-is qualifying workspace replay with exact saved inputs and result identities.
-Start by reopening a native query and a closed screening run in a fresh view,
-then exercise missing and changed asset diagnostics.
+when their public contracts are available. Next, exercise the two initial
+addon journeys in a fresh Python host using saved assets. Qualify a new-view
+Viewer session together with project reopening before adding scene or
+operation recipe references to the manifest.
 Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking still need public Viewer receiving.

@@ -8,12 +8,19 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Viewer native project reopening — 2026-11-25
+
+The PharmacophoreMT panel and Python save and reopen one native query and its
+closed screening result. Model and run bytes are checked before restoration.
+Missing and changed files can be replaced by exact copies. Continue with
+separate Viewer-session replay and explicit recipe references.
+[Workflow and evidence](viewer_addon_workflow.md#exact-native-project-reopening--2026-11-25)
+
 ## Viewer linked frame scores — 2026-11-24
 
 The PharmacophoreMT panel reviews an explicit selection on a short prepared
 trajectory and opens the native floating coverage plot. Navigation updates the
 panel's pose evidence. Python can open the same chart and read the full reports.
-Continue with workspace replay of native queries and closed screening runs.
 [Workflow and evidence](viewer_addon_workflow.md#linked-frame-scores-in-the-addon--2026-11-24)
 
 ## Viewer cohort validation and frame scores — 2026-11-24

@@ -30,6 +30,7 @@ from pharmacophoremt.interaction_site.shape import (
 from pharmacophoremt_results import ScreeningRunView
 
 from .payloads import pharmacophore_payload
+from .project import Project, _exact_run
 from .render import DEFAULT_SITE_ALPHA, _draw_overlay, _live_tag, _remove_records
 from .runtime import ensure_runtime
 
@@ -221,6 +222,7 @@ class PharmacophoreWorkspace:
         self.modeler = Modeler(self)
         self.screening = Screening(self)
         self.validation = Validation(self)
+        self.project = Project(self)
 
     def _view(self):
         view = self._view_ref()
@@ -1420,15 +1422,20 @@ class Screening:
                 if "run_view" in fields:
                     raise ValueError("Use an attachment ID to select each saved run.")
                 job = saved["job"]
-                view = readers.enter_context(
-                    job.open_results()
-                    if job is not None
-                    else ScreeningRunView.open(
-                        saved["path"],
-                        allow_legacy=saved["configuration"]["format"]
-                        == "pharmacophoremt.reference-ledger@1",
+                if saved["exact_run"] is not None:
+                    view, _ = readers.enter_context(
+                        _exact_run(Path(saved["path"]), saved["exact_run"])
                     )
-                )
+                else:
+                    view = readers.enter_context(
+                        job.open_results()
+                        if job is not None
+                        else ScreeningRunView.open(
+                            saved["path"],
+                            allow_legacy=saved["configuration"]["format"]
+                            == "pharmacophoremt.reference-ledger@1",
+                        )
+                    )
                 if view.configuration != saved["configuration"]:
                     raise ValueError(
                         "A saved run's identity changed. Attach it again from Python."
@@ -1453,14 +1460,16 @@ class Screening:
             "first_items": list(islice(reader.work_items(), 20)),
         }
 
-    def _remember_saved(self, path, name, snapshot, configuration, *, job=None):
+    def _remember_saved(
+        self, path, name, snapshot, configuration, *, job=None, exact_run=None
+    ):
         work = self._workspace
         key = str(Path(path).resolve())
         previous = next(
             (
                 run_id
                 for run_id, record in work._saved_runs.items()
-                if record["path"] == key
+                if record["path"] == key and record["exact_run"] == exact_run
             ),
             None,
         )
@@ -1470,6 +1479,7 @@ class Screening:
             "label": name or Path(path).name,
             "configuration": configuration,
             "job": job,
+            "exact_run": exact_run,
             **snapshot,
         }
         work._notify()
