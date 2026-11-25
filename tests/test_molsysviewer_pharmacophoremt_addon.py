@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 from contextlib import ExitStack
+from functools import wraps
 from hashlib import sha256
 
 import molsysviewer
@@ -791,6 +792,114 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out():
             ].name
             != "changed copy"
         )
+        widget.on_unmount(view)
+
+
+def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypatch):
+    import molsysmt as msm
+
+    from pharmacophoremt._private.smonitor.exceptions import PoseEvaluationError
+    from pharmacophoremt.screening import PoseEvaluator
+    from phmt_test_support.absence_inputs import system
+
+    placed = np.array([[0, 0, 0], [0.15, 0, 0], [0.30, 0, 0]])
+    source = msm.convert(
+        msm.convert("smiles:CCC", to_form="rdkit.Mol"), to_form="molsysmt.MolSys"
+    )
+    source.structures.append(
+        coordinates=puw.quantity(
+            [placed, placed + [2, 0, 0], placed + [0.02, 0, 0]], "nm"
+        )
+    )
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with msm.view(source, viewer="MolSysViewer") as view:
+        ph = view.addons.pharmacophoremt
+        query = ph.modeler.from_ligand(
+            source, features=["hydrophobicity"], radius="0.08 nm"
+        )
+        query_id = ph.models.add(query)
+        model_id = ph.models.add_site(
+            "sphere",
+            "excluded volume",
+            center="[0.32, 0, 0] nm",
+            radius="0.009 nm",
+            model_id=query_id,
+        )
+        view.trajectory_plot.show([3, 2, 1], tag="caller-owned")
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        sent = []
+        widget.send = sent.append
+        widget.on_mount(view)
+        values = {
+            "model_id": model_id,
+            "selection": "all",
+            "chemical_state": "reference",
+        }
+        widget.handle_action(view, "review_frame_scores", values)
+        token = sent[-1]["review"]
+        assert "all 3 loaded frames" in sent[-1]["result"]
+        widget.handle_action(view, "confirm_source", dict(values, review=token))
+        assert "3 of 3 frames scored" in sent[-1]["result"]
+        analysis = ph.screening.frame_score_report()
+        assert [frame["score"] for frame in analysis["frames"]] == [1.0, 0.0, 1.0]
+        assert analysis["frames"][2]["report"]["excluded_volume_clashes"]
+        assert analysis["frames"][2]["report"]["status"] == "not_matched"
+        visible = {card["tag"]: card for card in view.trajectory_plot.records()}
+        assert len(visible) == 2
+        (owned,) = [card for tag, card in visible.items() if tag != "caller-owned"]
+        assert owned["series"][0]["values"] == [1.0, 0.0, 1.0]
+        assert (
+            owned["series"][0]["observation"]["query_sha256"]
+            == analysis["query_sha256"]
+        )
+
+        original_evaluate = PoseEvaluator.evaluate
+
+        @wraps(original_evaluate)
+        def fail_one(self, *args, **kwargs):
+            if kwargs.get("structure_index") == 1:
+                raise PoseEvaluationError(
+                    pose_id=0, stage="source", reason="synthetic unavailable frame"
+                )
+            return original_evaluate(self, *args, **kwargs)
+
+        def forbidden(*args, **kwargs):
+            pytest.fail("Viewing retained frame evidence must not invoke the evaluator")
+
+        monkeypatch.setattr(PoseEvaluator, "evaluate", forbidden)
+        view.set_structure(1)
+        assert sent[-1]["type"] == "phmt-frame-score"
+        assert (
+            "Frame 1" in sent[-1]["frame_score"]
+            and "coverage 0" in sent[-1]["frame_score"]
+        )
+        assert "Missing essential sites: [" in sent[-1]["frame_score"]
+        widget.on_unmount(view)
+        previous = len(sent)
+        view.set_structure(2)
+        assert len(sent) == previous
+        widget.on_mount(view)
+        widget.handle_action(view, "refresh_pharmacophore", {})
+        assert "Frame 2" in sent[-1]["frame_score"]
+
+        monkeypatch.setattr(PoseEvaluator, "evaluate", fail_one)
+        incomplete = ph.screening.plot_frame_scores(model_id, selection="all")
+        assert incomplete["plotted"] is False
+        assert [frame["score"] for frame in incomplete["frames"]] == [1.0, None, 1.0]
+        view.set_structure(1)
+        assert "Unscored · source" in sent[-1]["frame_score"]
+        assert "synthetic unavailable frame" in sent[-1]["frame_score"]
+        assert [card["tag"] for card in view.trajectory_plot.records()] == [
+            "caller-owned"
+        ]
+        other = system("CCC", placed)
+        other.structures.append(coordinates=puw.quantity([placed, placed], "nm"))
+        view.load(other, mode="replace")
+        assert not ph.screening.frame_score_report()["source_current"]
+        widget.handle_action(view, "refresh_pharmacophore", {})
+        assert "historical" in sent[-1]["frame_score"]
+        ph.screening.clear_frame_scores()
+        assert ph.screening.frame_score_report() is None
         widget.on_unmount(view)
 
 

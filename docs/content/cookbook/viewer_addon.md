@@ -265,10 +265,31 @@ and [leave-one-out recall](ligand_based_modeler.md#leave-one-ligand-out).
 
 ## Explore frame scores in a floating plot
 
-Use the public MolSysViewer trajectory plot when each value belongs to one
-structure in the displayed trajectory. This example scores a short prepared
-trajectory. Replace `query_id` and `selection` with the model and candidate
-atom selection that correspond to all loaded frames.
+In **Add-ons → PharmacophoreMT → Build and evaluate**, select a model and
+enter the candidate atom selection. Choose **Review frame scores** and then
+**Run reviewed operation**. The analysis uses the same selected atoms in
+every loaded frame. Click a point in the floating chart to move the viewer to
+that frame. The panel shows the assignments, missing essential sites and
+exclusion clashes for the displayed pose. Checked pose coverage measures the
+matched sites. An exclusion clash can still reject a pose with full coverage.
+If the panel covers the chart, use MolSysViewer's **Dock panel (Split)**
+control and drag the chart by its title to place it beside the evaluation.
+
+This route accepts 2–32 prepared frames, a displayed system of up to 256
+atoms, 1–64 candidate atoms and a model with up to 64 sites. If any frame
+cannot be scored, use the normal frame controls to inspect the retained
+outcomes. The native chart requires a finite score for every loaded frame.
+**Clear frame scores** removes this analysis and its associated card.
+
+From Python, `ph.screening.plot_frame_scores(query_id, selection="all")`
+opens the same card and returns the evaluation. Read the latest report with
+`ph.screening.frame_score_report()`. The report belongs to the current view
+session. After the molecular source changes, the panel marks the retained
+report as historical. Run a new review to analyze the new source.
+
+For additional control over the figure, pass your own per-frame series to
+MolSysViewer's public trajectory plot. Replace `query_id` and `selection`
+with the model and candidate atom selection for the loaded frames.
 
 ```python
 import molsysmt as msm

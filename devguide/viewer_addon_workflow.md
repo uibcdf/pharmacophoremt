@@ -1,5 +1,41 @@
 # MolSysViewer addon workflow
 
+## Linked frame scores in the addon — 2026-11-24
+
+The panel under Add-ons and the Python facade review one atom selection in a
+prepared trajectory and retain its resolved atom indices for every frame.
+The adapter delegates checked placement to `PoseEvaluator` and coverage
+extraction to `get_screening_score`. The panel limits the job to 2–32 frames,
+256 displayed atoms, 64 candidate atoms and 64 query sites. The native
+MolSysViewer chart receives complete finite series and records the query
+digest, selection, chemical state and score method as observations when
+supported. Its public frame callback refreshes the existing pose summary.
+The panel observer is released on unmount and the retained session evidence
+is available when the panel reopens. Any unscored frame blocks the chart
+while keeping its native failure stage and reason available in the panel and
+Python report. The report is marked historical when the view source changes.
+`clear_frame_scores()` removes the addon's own card and report.
+[User workflow](../docs/content/cookbook/viewer_addon.md#explore-frame-scores-in-a-floating-plot)
+
+The selected source suite passed 173 cases. The new control verified the
+complete series `[1, 0, 1]`, a full-coverage pose with an exclusion clash,
+navigation through retained results and a failed series `[1, null, 1]`.
+It also exercised panel teardown and remount, historical evidence after
+source replacement and independent card ownership. The tests ran in
+`MolI_dev@3.14` on one allowed CPU with one numerical thread and a 3 GiB
+address-space cap. Peak process RSS was 561 MiB. The provider checkouts
+were MolSysViewer `2a58c31d` and MolSysMT `be9aadc06`.
+
+The live Jupyter scenario `PHMT_BROWSER_SCENARIO=linked_frame_scores` ran
+in Chromium 158. The operator docked the panel, moved the chart beside it,
+clicked the middle sample and saw the zero-coverage report and missing
+essential site in the mounted panel. The report was restored on remount and
+clearing removed the card. Chromium reported zero page errors, with a peak
+aggregate browser-family RSS of 2,146 MiB on one allowed CPU. An offline wheel
+verified all 246 declared resources, discovered the addon after a Viewer-first
+import and created and cleared the same three-frame plot. The cold wheel
+check peaked at 319 MiB RSS on one allowed CPU with a 3 GiB address-space cap.
+
 ## Prepared cohort validation and frame plots — 2026-11-24
 
 The PharmacophoreMT panel reviews complete, distinct ligand selections from

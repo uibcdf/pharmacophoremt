@@ -53,6 +53,18 @@ async function confirmReviewedAction(){
  await page.waitForFunction(() => !document.querySelector('[data-action="confirm_source"]').disabled);
  await confirm.click();
 }
+async function clickPlotFrame(svg, sample){
+ await svg.waitFor({state:'visible'});
+ const point = await svg.evaluate((node,index) => {
+  const coordinates = node.querySelector('polyline').getAttribute('points').trim().split(/\s+/)[index].split(',').map(Number);
+  const location = node.createSVGPoint();
+  [location.x, location.y] = coordinates;
+  const screen = location.matrixTransform(node.getScreenCTM());
+  const rect = node.getBoundingClientRect();
+  return {x:screen.x - rect.left,y:screen.y - rect.top};
+ }, sample);
+ await svg.click({position:point});
+}
 async function inspectConsensusAndPoses(){
  await page.getByText('Build and evaluate',{exact:true}).click();
  await page.getByText('Ligand consensus',{exact:true}).click();
@@ -207,20 +219,53 @@ async function validateCohortAndPlot(){
  ].join('\n'), 'scores');
  assert.deepEqual(scores,[1,0,1]);
  const svg = page.locator('[data-molsysviewer-datacard="phmt-frame-scores"] svg:has(polyline)');
- await svg.waitFor({state:'visible'});
- const point = await svg.evaluate(node => {
-  const coordinates = node.querySelector('polyline').getAttribute('points').trim().split(/\s+/)[1].split(',').map(Number);
-  const location = node.createSVGPoint();
-  [location.x, location.y] = coordinates;
-  const screen = location.matrixTransform(node.getScreenCTM());
-  const rect = node.getBoundingClientRect();
-  return {x:screen.x - rect.left,y:screen.y - rect.top};
- });
- await svg.click({position:point});
+ await clickPlotFrame(svg,1);
  const destination = await cell('', '[view.current_structure_index, frame_events[-1]["frame"] if frame_events else None]');
  assert.deepEqual(destination,[1,1]);
  results.push({control:'a click on the floating score plot changes the authoritative Viewer frame', scores, destination});
  await page.screenshot({path:base+'/pharmacophore-frame-plot.png'});
+}
+async function inspectLinkedFrameScores(){
+ await page.getByTitle('Dock panel (Split)',{exact:true}).click();
+ await page.getByTitle('Float panel',{exact:true}).waitFor({state:'visible'});
+ await page.getByText('Build and evaluate',{exact:true}).click();
+ await page.locator('#pharmt-model').selectOption({index:1});
+ await page.locator('#pharmt-selection').fill('atom_index < 3');
+ await page.getByRole('button',{name:'Review frame scores',exact:true}).click();
+ await page.waitForFunction(() => document.querySelector('#pharmt-result')?.textContent?.includes('all 3 loaded frames'));
+ await confirmReviewedAction();
+ const card = page.locator('[data-molsysviewer-datacard^="pharmacophoremt:frame-scores:"]');
+ const report = page.locator('#pharmt-frame-report');
+ const svg = card.locator('svg:has(polyline)');
+ await card.waitFor({state:'visible'});
+ await page.waitForFunction(() => document.querySelector('#pharmt-frame-report')?.textContent?.includes('Frame 0 · Validation query · coverage 1'));
+ const header = card.locator('[data-molsysviewer-datacard-header]');
+ await header.scrollIntoViewIfNeeded();
+ const chart = await header.boundingBox();
+ assert.ok(chart);
+ const handleX = chart.x + chart.width * 0.70;
+ const handleY = chart.y + chart.height * 0.5;
+ await page.mouse.move(handleX, handleY);
+ await page.mouse.down();
+ await page.mouse.move(handleX + chart.width * 0.55, handleY, {steps:8});
+ await page.mouse.up();
+ const movedChart = await header.boundingBox();
+ assert.ok(movedChart && movedChart.x > chart.x + chart.width * 0.3);
+ await clickPlotFrame(svg,1);
+ await page.waitForFunction(() => document.querySelector('#pharmt-frame-report')?.textContent?.includes('Frame 1 · Validation query · coverage 0'));
+ await report.scrollIntoViewIfNeeded();
+ const first = await report.innerText();
+ assert.ok(first.includes('Missing essential sites: [') && first.includes('not_matched'));
+ results.push({control:'clicking a frame updates mounted addon evidence', report:first});
+ await page.screenshot({path:base+'/linked-frame-scores.png'});
+
+ await remount();
+ await page.getByText('Build and evaluate',{exact:true}).click();
+ await page.waitForFunction(() => document.querySelector('#pharmt-frame-report')?.textContent?.includes('Frame 1 · Validation query · coverage 0'));
+ await page.getByRole('button',{name:'Clear frame scores',exact:true}).click();
+ await card.waitFor({state:'detached'});
+ await report.waitFor({state:'hidden'});
+ results.push({control:'remount retains the inspected frame and clear removes the addon card'});
 }
 try{
  await page.goto(`http://127.0.0.1:${connection.port}/lab/workspaces/phmt-${Date.now()}/tree/${notebook}?token=${connection.token}`,{waitUntil:'domcontentloaded'});
@@ -252,6 +297,8 @@ try{
   await compareSavedRuns();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation') {
   await validateCohortAndPlot();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'linked_frame_scores') {
+  await inspectLinkedFrameScores();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

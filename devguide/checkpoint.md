@@ -44,16 +44,22 @@ denominators, the shared scored population and paired metric differences.
 [Workflow and evidence](viewer_addon_workflow.md#paired-saved-run-comparison--2026-11-24)
 
 The PharmacophoreMT panel also runs bounded retrospective validation and
-leave-one-out from distinct prepared ligands in the displayed frame. The
-Python facade delegates to the same native validators. The floating plot
-example uses native per-frame coverage scores and MolSysViewer navigation.
-[Workflow and evidence](viewer_addon_workflow.md#prepared-cohort-validation-and-frame-plots--2026-11-24)
+leave-one-out from distinct prepared ligands. The Python facade delegates
+to the same native validators.
+[Cohort workflow and evidence](viewer_addon_workflow.md#prepared-cohort-validation-and-frame-plots--2026-11-24)
+
+The panel and Python can open a native MolSysViewer floating chart of checked
+pose coverage. A click selects the frame and refreshes its native pose
+evidence in the panel. Offline source tests verify that an unscored frame,
+a valid zero and a full-coverage exclusion clash retain distinct outcomes.
+[Linked plot workflow and evidence](viewer_addon_workflow.md#linked-frame-scores-in-the-addon--2026-11-24)
 
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
 when their public contracts are available. The next independent addon slice
-is exposing native per-frame result plots directly from the panel and
-qualifying workspace replay with exact saved inputs and result identities.
+is qualifying workspace replay with exact saved inputs and result identities.
+Start by reopening a native query and a closed screening run in a fresh view,
+then exercise missing and changed asset diagnostics.
 Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking still need public Viewer receiving.

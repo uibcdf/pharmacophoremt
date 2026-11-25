@@ -131,6 +131,7 @@ function render({ model, el }) {
         <div class="pharmt-actions">
           <button data-action="review_build">Review ligand query</button>
           <button data-action="review_evaluate">Review placed pose</button>
+          <button data-action="review_frame_scores">Review frame scores</button>
           <button data-action="inspect_chemistry">Inspect chemistry</button>
           <button data-action="confirm_source" disabled>Run reviewed operation</button>
         </div>
@@ -167,6 +168,10 @@ function render({ model, el }) {
           <button data-action="review_rigid_pose">Review rigid fitting</button>
         </details>
         <pre id="pharmt-result" aria-live="polite"></pre>
+        <div id="pharmt-frame-evidence" hidden>
+          <pre id="pharmt-frame-report" aria-live="polite"></pre>
+          <button data-action="clear_frame_scores">Clear frame scores</button>
+        </div>
         <div id="pharmt-poses" hidden>
           <p id="pharmt-pose-label"></p>
           <label>Pose <select id="pharmt-pose"></select></label>
@@ -355,6 +360,10 @@ function render({ model, el }) {
 
   function onState(msg) {
     if (msg?.type === "state") applyState(msg.state);
+    if (msg?.type === "phmt-frame-score") {
+      showFrameScore(msg.frame_score);
+      return;
+    }
     if (msg?.type === "presentation_closed") {
       for (const [pose, id] of Object.entries(poseViews.handles)) {
         if (id === msg.id) delete poseViews.handles[pose];
@@ -362,6 +371,7 @@ function render({ model, el }) {
       updatePoseControls();
     }
     if (msg?.type !== "phmt-workspace") return;
+    if (msg.frame_score !== undefined) showFrameScore(msg.frame_score);
     fill("model", msg.models, msg.selected);
     fill("candidate", msg.models);
     fill("overlay", msg.overlays, msg.overlay);
@@ -424,6 +434,11 @@ function render({ model, el }) {
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
+  }
+
+  function showFrameScore(report) {
+    find("frame-evidence").hidden = report === null;
+    find("frame-report").textContent = report ?? "";
   }
 
   function updatePreparedControls() {
@@ -536,7 +551,7 @@ function render({ model, el }) {
   find("geometry").addEventListener("change", showGeometry, listen);
   find("anchor").addEventListener("change", showGeometry, listen);
   const reviewTasks = ["review_build", "review_evaluate", "review_receptor", "review_complex",
-    "review_consensus", "review_rigid_pose"];
+    "review_consensus", "review_rigid_pose", "review_frame_scores"];
   for (const id of ["selection", "state", "state-index", "model",
     "donor-offsets", "aromatic-offsets", "projection-radius", "max-models", "interaction-names",
     "ligands", "consensus-method", "aligned-frame", "min-support", "consensus-tolerance",
@@ -838,9 +853,18 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         workspace = view.addons.pharmacophoremt
         self._inspection = workspace._last_studio_fit
         workspace._panels.add(self)
+        if callable(getattr(view, "on_frame_change", None)):
+            self._frame_callback = lambda event: self._send_frame_score(
+                workspace, event["frame"]
+            )
+            view.on_frame_change(self._frame_callback)
 
     def on_unmount(self, view: Any) -> None:
         view.addons.pharmacophoremt._panels.discard(self)
+        callback = getattr(self, "_frame_callback", None)
+        if callback is not None:
+            view.off_frame_change(callback)
+            self._frame_callback = None
         self._release_pose_views(view)
         self._inspection = None
         self._review = None
@@ -925,6 +949,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             state.setdefault(
                 "validation_report", workspace._last_panel_validation["presentation"]
             )
+        state.setdefault("frame_score", self._frame_score_text(workspace))
         self.send(
             {
                 "type": "phmt-workspace",
@@ -1014,6 +1039,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "saved_comparison_request": values.get("saved_comparison_request"),
                 "saved_comparison": self._compare_saved(workspace.screening, values),
             }
+        elif action == "clear_frame_scores":
+            workspace.screening.clear_frame_scores()
         elif action == "review_validation":
             return self._review_validation(workspace, values)
         elif action == "run_validation":
@@ -1091,6 +1118,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             "review_complex",
             "review_consensus",
             "review_rigid_pose",
+            "review_frame_scores",
         }:
             return self._review_source(workspace, action, values)
         elif action == "confirm_source":
@@ -1533,7 +1561,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
 
     def _review_source(self, workspace, action, values):
         model_id = values["model_id"]
-        if action in {"review_evaluate", "review_rigid_pose"}:
+        if action in {"review_evaluate", "review_rigid_pose", "review_frame_scores"}:
             workspace._model(self._selected(model_id))
 
         def resolve(source, selection, frame, state):
@@ -1551,6 +1579,17 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         projection = {}
         if action == "review_consensus":
             selection, frame, projection = self._review_ligands(workspace, values)
+        elif action == "review_frame_scores":
+
+            def scope(source, atoms, frame, state):
+                _, resolved, count = workspace.screening._frame_scope(
+                    model_id, source, atoms, frame, state
+                )
+                return resolved, frame, {"frame_count": count}
+
+            selection, frame, projection = workspace._read(
+                scope, None, values["selection"], None, chemical_state
+            )
         else:
             selection, frame = workspace._read(
                 resolve, None, values["selection"], None, chemical_state
@@ -1643,6 +1682,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 )
             else:
                 result += f"\nRigid fit · up to {trials} candidate trials · supplied pose checked separately"
+        elif action == "review_frame_scores":
+            result += f"\nChecked pose coverage for all {projection['frame_count']} loaded frames. The reviewed atom selection is fixed."
         self._refresh_workspace(
             workspace,
             result=result,
@@ -1730,7 +1771,25 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             "structure_index": frame,
             "chemical_state": chemical_state,
         }
-        if action in {"review_build", "review_complex"}:
+        if action == "review_frame_scores":
+            if model_id != values.get("model_id"):
+                raise ValueError(
+                    "Review frame scores for the currently selected query."
+                )
+            score_options = {"selection": selection, "chemical_state": chemical_state}
+            report = workspace.screening.plot_frame_scores(model_id, **score_options)
+            scored = sum(row["score"] is not None for row in report["frames"])
+            summary = f"{scored} of {len(report['frames'])} frames scored."
+            if not report["plotted"]:
+                summary += " Use the trajectory controls to inspect unscored frames."
+            recipe = (
+                "ph = view.addons.pharmacophoremt\n"
+                f"report = ph.screening.plot_frame_scores({model_id!r}, **{score_options!r})"
+            )
+            self._refresh_workspace(
+                workspace, result=summary, review=None, recipe=recipe
+            )
+        elif action in {"review_build", "review_complex"}:
             operation = "from_complex" if action == "review_complex" else "from_ligand"
             options.update(projection)
             builder = getattr(workspace.modeler, operation)
@@ -1853,6 +1912,33 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             f"Missing essential sites: {missing[:20]}\n"
             f"Exclusion clashes: {clashes[:20]}\n{assignments}"
         )
+
+    def _send_frame_score(self, workspace, frame):
+        if workspace._frame_scores is not None:
+            self.send(
+                {
+                    "type": "phmt-frame-score",
+                    "frame_score": self._frame_score_text(workspace, frame),
+                }
+            )
+
+    def _frame_score_text(self, workspace, frame=None):
+        data = workspace._frame_scores
+        if data is None:
+            return None
+        identity, analysis = data
+        if identity != workspace._frame_source_identity():
+            return "Frame analysis is historical. Review the current molecular system to calculate its scores."
+        if frame is None:
+            frame = workspace._view().current_structure_index
+        if not 0 <= frame < len(analysis["frames"]):
+            return "This frame has no retained evidence."
+        row = analysis["frames"][frame]
+        label = f"Frame {frame} · {analysis['model_name']}"
+        if row["score"] is None:
+            error = row["report"]["error"]
+            return f"{label}\nUnscored · {error['stage']} · {error['message'][:200]}"
+        return f"{label} · coverage {row['score']:.6g}\n{self._pose_report_text(row['report'])}"
 
     def _pose_views(self, view):
         inspection = getattr(self, "_inspection", None)

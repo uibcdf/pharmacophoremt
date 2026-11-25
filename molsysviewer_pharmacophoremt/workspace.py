@@ -4,6 +4,7 @@ from collections.abc import Callable
 from contextlib import ExitStack, contextmanager
 from copy import deepcopy
 from hashlib import sha256
+from inspect import signature
 from itertools import islice
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -67,6 +68,9 @@ _METHODS = {
         "evaluate",
         "evaluate_poses",
         "last_studio_fit",
+        "plot_frame_scores",
+        "frame_score_report",
+        "clear_frame_scores",
         "inspect_saved",
         "compare_saved",
         "plan_prepared",
@@ -209,6 +213,8 @@ class PharmacophoreWorkspace:
         self._prepared_runs = {}
         self._last_studio_fit = None
         self._last_panel_validation = None
+        self._frame_scores = None
+        self._frame_score_tag = f"pharmacophoremt:frame-scores:{uuid4().hex}"
         self._panels = set()
         self.scene = Scene(self)
         self.models = Models(self)
@@ -276,12 +282,19 @@ class PharmacophoreWorkspace:
             indices,
         )
 
+    def _frame_source_identity(self):
+        view = self._view()
+        status = view.addons.manager.system_edits.get_status()
+        return id(view.molsys), status["target_revision"], status["state"]
+
     def _clear(self):
         view = self._view_ref()
         if view is None or view.closed:
             self._overlays.clear()
             self._last_studio_fit = None
+            self._frame_scores = None
             return
+        self.screening.clear_frame_scores()
         for key in list(self._overlays):
             self.scene.remove(key)
         _remove_records(view, ensure_runtime(view).pending_cleanup)
@@ -1181,6 +1194,137 @@ class Screening:
             else msm.copy(inspection["fitted"]),
             "pose_errors": dict(inspection["pose_errors"]),
         }
+
+    def _frame_scope(self, pharmacophore, source, selection, frame, state):
+        query = self._workspace._model(pharmacophore)
+        count, n_structures = msm.get(source, n_atoms=True, n_structures=True)
+        if not 2 <= n_structures <= 32 or count > 256:
+            raise ValueError(
+                "Use a prepared view with 2–32 frames and at most 256 atoms."
+            )
+        atoms = msm.select(
+            source, selection=selection, structure_indices=[frame], chemical_state=state
+        )
+        if not 1 <= len(atoms) <= 64 or query.n_interaction_sites > 64:
+            raise ValueError(
+                "Choose 1–64 candidate atoms and a query of up to 64 sites."
+            )
+        return query, [int(atom) for atom in atoms], n_structures
+
+    @arg_digest(config=_CONFIG)
+    def plot_frame_scores(
+        self,
+        pharmacophore,
+        *,
+        selection=None,
+        chemical_state="reference",
+        evaluator_options=None,
+        skip_digestion=False,
+    ):
+        """Evaluate the loaded prepared frames and open the owning Viewer card.
+
+        The selection resolves once in the current frame. Each pose keeps its
+        native report and score. Unscored frames leave a report available for
+        inspection. A complete scored series opens the trajectory card.
+        """
+        work = self._workspace
+        view = work._view()
+        if not callable(getattr(view, "on_frame_change", None)):
+            raise RuntimeError(
+                "Frame score plots need MolSysViewer's public frame-change callbacks."
+            )
+        criterion = "checked_pose_coverage"
+
+        def evaluate(source, selected, frame, state):
+            query, atoms, count = self._frame_scope(
+                pharmacophore, source, selected, frame, state
+            )
+            source_identity = work._frame_source_identity()
+            evaluator = screening.PoseEvaluator(query, **(evaluator_options or {}))
+            frames = []
+            for index in range(count):
+                (native,) = evaluator.run(
+                    [source],
+                    selection=atoms,
+                    structure_index=index,
+                    chemical_state=state,
+                    on_error="record",
+                )
+                frames.append(
+                    {
+                        "structure_index": index,
+                        "score": screening.get_screening_score(
+                            native, score_method=criterion
+                        ),
+                        "report": native,
+                    }
+                )
+            return source_identity, {
+                "model_id": pharmacophore if isinstance(pharmacophore, str) else None,
+                "model_name": query.name or "Selected model",
+                "query_sha256": sha256(io.as_json(query).encode("utf-8")).hexdigest(),
+                "selected_atom_indices": atoms,
+                "chemical_state": state,
+                "score_method": criterion + "@1",
+                "frames": frames,
+            }
+
+        identity, report = work._read(evaluate, None, selection, None, chemical_state)
+        if identity != work._frame_source_identity():
+            raise RuntimeError(
+                "The displayed molecular source changed during the evaluation."
+            )
+        scores = [row["score"] for row in report["frames"]]
+        report["plotted"] = all(score is not None for score in scores)
+        if report["plotted"]:
+            context = {}
+            if "observations" in signature(view.trajectory_plot.show).parameters:
+                context["observations"] = [
+                    {
+                        "schema": "pharmacophoremt.viewer-frame-scores@1",
+                        "query_sha256": report["query_sha256"],
+                        "score_method": report["score_method"],
+                        "selected_atom_indices": report["selected_atom_indices"],
+                        "chemical_state": report["chemical_state"],
+                    }
+                ]
+            view.trajectory_plot.show(
+                {"Checked pose coverage": scores},
+                x_label="Loaded frame index",
+                y_label="Coverage",
+                title=f"Pharmacophore scores · {report['model_name']}",
+                tag=work._frame_score_tag,
+                **context,
+            )
+        elif work._frame_scores is not None and work._frame_scores[1]["plotted"]:
+            view.trajectory_plot.clear(tag=work._frame_score_tag)
+        work._frame_scores = (identity, report)
+        work._notify()
+        return self.frame_score_report()
+
+    @arg_digest(config=_CONFIG)
+    def frame_score_report(self, *, skip_digestion=False):
+        """Return detached frame evidence and whether it matches the loaded source."""
+        work = self._workspace
+        work._view()
+        if work._frame_scores is None:
+            return None
+        identity, report = work._frame_scores
+        return {
+            **deepcopy(report),
+            "source_current": identity == work._frame_source_identity(),
+        }
+
+    @arg_digest(config=_CONFIG)
+    def clear_frame_scores(self, *, skip_digestion=False):
+        """Remove this view's owned score card and its associated report."""
+        work = self._workspace
+        view = work._view()
+        if work._frame_scores is not None:
+            if work._frame_scores[1]["plotted"]:
+                view.trajectory_plot.clear(tag=work._frame_score_tag)
+            work._frame_scores = None
+            work._notify()
 
     def _evaluate(
         self,
