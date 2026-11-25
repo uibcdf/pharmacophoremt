@@ -74,7 +74,9 @@ _METHODS = {
         "clear_frame_scores",
         "inspect_saved",
         "page_saved_work",
+        "rank_saved_work",
         "inspect_saved_work",
+        "inspect_saved_poses",
         "compare_saved",
         "plan_prepared",
         "attach_prepared",
@@ -390,6 +392,19 @@ class Scene:
         molecular_system = inspection[pose]
         if molecular_system is None:
             raise ValueError(f"This result has no {pose} pose to display.")
+        chemical_state = (inspection.get("report") or {}).get("chemical_state")
+        if chemical_state not in (None, "reference"):
+            reference = msm.get(molecular_system, reference_chemical_state_index=True)
+            evaluated = chemical_state
+            if chemical_state == "structure":
+                evaluated = msm.get(
+                    molecular_system, structure_chemical_state_index=True
+                )[0]
+            if evaluated != reference:
+                raise ValueError(
+                    f"This pose used chemical state {evaluated}. "
+                    "MolSysViewer currently displays reference-state chemistry."
+                )
         host = self._workspace._view().addons.manager.presentations
 
         def initialize(child):
@@ -1435,6 +1450,70 @@ class Screening:
         """Return the original native work item, outcome and attempt counts."""
         with self._open_saved(attachment_id) as reader:
             return reader.work_item(work_key)
+
+    @arg_digest(config=_CONFIG)
+    def rank_saved_work(
+        self, attachment_id, *, score_method, limit=20, skip_digestion=False
+    ):
+        """Return the native top scored work under one explicit versioned criterion."""
+        with self._open_saved(attachment_id) as reader:
+            return reader.top_results(score_method=score_method, limit=limit)
+
+    @arg_digest(config=_CONFIG)
+    def inspect_saved_poses(self, attachment_id, work_key, *, skip_digestion=False):
+        """Read saved evidence and available poses from a result-bound local input.
+
+        Geometry is detached from the exact prepared snapshot and saved query.
+        The native work item is returned even when a pose cannot be recovered.
+        This operation never reruns matching, alignment or feature recognition.
+        """
+        with self._open_saved(attachment_id) as reader:
+            work = reader.work_item(work_key)
+            job = self._saved_run(attachment_id)["job"]
+            outcome = work["outcome"]
+            report = None if outcome is None else outcome["native_result"]
+            result = {
+                "work": work,
+                "snapshot": None,
+                "report": report,
+                "query": None,
+                "original": None,
+                "fitted": None,
+                "pose_errors": {},
+            }
+            if work["status"] in {"pending", "failed"}:
+                reason = "This work item has no confirmed pose evaluation."
+            elif report.get("structure_index") is None or not report.get(
+                "selected_atom_indices"
+            ):
+                reason = "This evaluation does not identify one source frame and atom selection."
+            elif job is None:
+                reason = "No result-bound prepared snapshots are attached for this run."
+            elif job.plan.context["execution"]["screening_method"] not in {
+                "placed",
+                "rigid",
+            }:
+                reason = (
+                    "This saved method does not have a supported single-pose receipt."
+                )
+            else:
+                try:
+                    source = job.read_pose_input(work_key)
+                    if (
+                        source["run_id"] != work["run_id"]
+                        or source["work_item"] != work["work_item"]
+                    ):
+                        raise ValueError(
+                            "Prepared input and outcome refer to different work items."
+                        )
+                    query = io.from_json(reader.query_bytes.decode("utf-8"))
+                    poses = _capture_poses(source["molecular_system"], query, report)
+                except (OSError, ValueError) as error:
+                    reason = str(error)
+                else:
+                    return {**result, **poses, "snapshot": source["snapshot"]}
+            result["pose_errors"]["original"] = reason
+            return result
 
     @arg_digest(config=_CONFIG)
     def compare_saved(

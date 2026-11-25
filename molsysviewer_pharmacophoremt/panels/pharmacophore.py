@@ -47,6 +47,12 @@ _NATIVE_JSON_BYTES = 1024**2
 _PROJECT_RUN_BYTES = 8 * 1024**2
 _PROJECT_SESSION_BYTES = 32 * 1024**2
 _SAVED_WORK_PAGE_SIZE = 20
+_SAVED_WORK_ACTIONS = {
+    "page_saved_work",
+    "rank_saved_work",
+    "inspect_saved_work",
+    "prepare_saved_pose",
+}
 _LOO_OPTIONS = {
     "consensus_method": "aligned_cliques",
     "max_graph_nodes": 64,
@@ -252,6 +258,13 @@ function render({ model, el }) {
         <pre id="pharmt-progress" aria-live="polite"></pre>
         <details class="pharmt-task">
           <summary>Browse saved work items</summary>
+          <label for="pharmt-work-criterion">Ranking criterion</label>
+          <select id="pharmt-work-criterion">
+            <option value="">Choose a criterion</option>
+            <option value="checked_pose_coverage@1">Checked pose coverage</option>
+            <option value="seeded_hit@1">Seeded hit</option>
+          </select>
+          <button data-action="rank_saved_work" disabled>Rank observed scores</button>
           <label>Work status <select id="pharmt-work-filter">
             <option value="">All work</option><option value="matched">Matched</option>
             <option value="not_matched">Not matched</option><option value="failed">Failed</option>
@@ -264,9 +277,21 @@ function render({ model, el }) {
             <button data-action="page_saved_work" data-page-step="1" disabled>Next page</button>
           </div>
           <p id="pharmt-work-page" aria-live="polite"></p>
-          <label>Work item <select id="pharmt-work-item"></select></label>
+          <label for="pharmt-work-item">Work item</label>
+          <select id="pharmt-work-item"></select>
           <button data-action="inspect_saved_work" disabled>Inspect work item</button>
           <pre id="pharmt-work-detail" aria-live="polite"></pre>
+          <p id="pharmt-saved-pose-status" role="status"></p>
+          <div id="pharmt-saved-poses" hidden>
+            <p id="pharmt-saved-pose-label"></p>
+            <label for="pharmt-saved-pose">Saved pose</label>
+            <select id="pharmt-saved-pose"></select>
+            <div class="pharmt-actions">
+              <button data-action="prepare_saved_pose">Prepare saved pose view</button>
+              <button data-destination="notebook">Show below the notebook cell</button>
+              <button data-destination="window">Open in a window</button>
+            </div>
+          </div>
         </details>
         <details class="pharmt-task">
           <summary>Compare two saved runs</summary>
@@ -380,7 +405,6 @@ function render({ model, el }) {
   let reviewToken = null;
   let reviewRequest = 0;
   let mounted = true;
-  let poseViews = { poses: [], handles: {}, destinations: [] };
   let projectView = null;
   let preparedReview = null;
   let preparedState = null;
@@ -415,10 +439,8 @@ function render({ model, el }) {
     }
     if (msg?.type === "presentation_closed") {
       if (projectView?.id === msg.id) showProjectView(null);
-      for (const [pose, id] of Object.entries(poseViews.handles)) {
-        if (id === msg.id) delete poseViews.handles[pose];
-      }
-      updatePoseControls();
+      fitPoses.closed(msg.id);
+      savedPoses.closed(msg.id);
     }
     if (msg?.type !== "phmt-workspace") return;
     if (msg.frame_score !== undefined) showFrameScore(msg.frame_score);
@@ -430,9 +452,13 @@ function render({ model, el }) {
     const priorRun = value("run");
     fill("run", msg.runs, msg.selected_run);
     if (priorRun !== value("run")) resetSavedWork();
+    updateRankControls();
     if (msg.saved_work_request === workRequest) {
       if (msg.saved_work_page) renderSavedWork(msg.saved_work_page);
+      if (msg.saved_work_ranking) renderSavedWork(msg.saved_work_ranking, true);
       if (msg.saved_work_detail !== undefined) find("work-detail").textContent = msg.saved_work_detail;
+      if (msg.saved_pose_views !== undefined) savedPoses.show(msg.saved_pose_views);
+      if (msg.saved_pose_error !== undefined) find("saved-pose-status").textContent = msg.saved_pose_error;
     }
     fill("baseline-run", msg.runs, undefined, "Choose the baseline run");
     fill("comparison-run", msg.runs, undefined, "Choose the comparison run");
@@ -468,10 +494,7 @@ function render({ model, el }) {
       send("prepared_status", {prepared_id: onlyPrepared});
     }
     updatePreparedControls();
-    if (msg.pose_views) {
-      poseViews = msg.pose_views;
-      updatePoseControls();
-    }
+    if (msg.pose_views) fitPoses.show(msg.pose_views);
     if (msg.review_request != null && msg.review_request !== reviewRequest) return;
     if (msg.message !== undefined) find("work-status").textContent = msg.message;
     if (msg.result !== undefined) find("result").textContent = msg.result;
@@ -551,19 +574,30 @@ function render({ model, el }) {
     updateRunComparison();
   }
 
-  function renderSavedWork(page) {
-    workPage = page;
+  function updateRankControls() {
+    el.querySelector('[data-action="rank_saved_work"]').disabled =
+      !value("run") || !value("work-criterion");
+  }
+
+  function renderSavedWork(page, ranked = false) {
+    workPage = ranked ? null : page;
     const rows = page?.records ?? [];
     let label = "";
     if (page && rows.length === 0) label = "No work items match.";
     if (rows.length === 1) label = `Work item ${page.offset + 1}`;
     if (rows.length > 1) label = `Work items ${page.offset + 1}–${page.offset + rows.length}`;
+    if (ranked) {
+      const counts = page.summary.counts;
+      label = `Showing ${rows.length} of ${counts.scored_work} scored · ${page.summary.score_method} · ${counts.failed_work} failed · ${counts.pending_work} pending`;
+    }
     find("work-page").textContent = label;
-    fill("work-item", rows.map(row => ({
-      id: row.work_key, label: `${row.work_key} · ${row.source_key} · ${row.occurrence_key}`,
+    fill("work-item", rows.map((row, index) => ({
+      id: row.work_key,
+      label: (ranked ? `${index + 1}. Score ${row.ranking_score} · ` : "") +
+        `${row.work_key} · ${row.source_key} · ${row.occurrence_key}`,
     })), rows[0]?.work_key, "Choose a work item");
-    el.querySelector('[data-page-step="-1"]').disabled = !page?.offset;
-    el.querySelector('[data-page-step="1"]').disabled = page?.next_offset == null;
+    el.querySelector('[data-page-step="-1"]').disabled = !workPage?.offset;
+    el.querySelector('[data-page-step="1"]').disabled = workPage?.next_offset == null;
     el.querySelector('[data-action="inspect_saved_work"]').disabled = !rows.length;
   }
 
@@ -571,6 +605,9 @@ function render({ model, el }) {
     ++workRequest;
     renderSavedWork(null);
     find("work-detail").textContent = "";
+    find("saved-pose-status").textContent = "";
+    savedPoses.show(null);
+    updateRankControls();
   }
 
   for (const id of ["run", "work-filter", "work-source"]) {
@@ -613,39 +650,58 @@ function render({ model, el }) {
     );
   }
 
-  function updatePoseControls() {
-    const previous = value("pose");
-    const choices = poseViews.poses.map(pose => ({
-      id: pose, label: pose === "original" ? "Original" : "Fitted",
-    }));
-    const selected = poseViews.poses.includes(previous) ? previous : poseViews.poses[0];
-    fill("pose", choices, selected);
-    find("poses").hidden = !choices.length || !poseViews.destinations.length;
-    find("pose-label").textContent = poseViews.label || "";
-    const handle = poseViews.handles[value("pose")];
-    el.querySelector('[data-action="prepare_pose"]').disabled = !selected || Boolean(handle);
-    for (const button of el.querySelectorAll("[data-destination]")) {
-      button.hidden = !poseViews.destinations.includes(button.dataset.destination);
-      button.disabled = !handle;
-    }
-  }
-
-  find("pose").addEventListener("change", updatePoseControls, listen);
-  for (const button of el.querySelectorAll("[data-destination]")) {
-    button.addEventListener("click", async () => {
-      const handle = poseViews.handles[value("pose")];
-      if (!handle) return;
-      button.disabled = true;
-      try {
-        const notice = await model.present_view(handle, button.dataset.destination);
-        if (mounted) find("work-status").textContent = notice || "";
-      } catch (error) {
-        if (mounted) find("work-status").textContent = String(error);
-      } finally {
-        if (mounted) updatePoseControls();
+  function bindPoseControls(field, action, status) {
+    const group = find(`${field}s`);
+    const destinations = [...group.querySelectorAll("[data-destination]")];
+    const prepare = group.querySelector(`[data-action="${action}"]`);
+    let state = { poses: [], handles: {}, destinations: [] };
+    function update() {
+      const previous = value(field);
+      const choices = state.poses.map(pose => ({
+        id: pose, label: pose === "original" ? "Original" : "Fitted",
+      }));
+      const selected = state.poses.includes(previous) ? previous : state.poses[0];
+      fill(field, choices, selected);
+      group.hidden = !choices.length || !state.destinations.length;
+      find(`${field}-label`).textContent = state.label || "";
+      const handle = state.handles[value(field)];
+      prepare.disabled = !selected || Boolean(handle);
+      for (const button of destinations) {
+        button.hidden = !state.destinations.includes(button.dataset.destination);
+        button.disabled = !handle;
       }
-    }, listen);
+    }
+    find(field).addEventListener("change", update, listen);
+    for (const button of destinations) {
+      button.addEventListener("click", async () => {
+        const handle = state.handles[value(field)];
+        if (!handle) return;
+        button.disabled = true;
+        try {
+          const notice = await model.present_view(handle, button.dataset.destination);
+          if (mounted) find(status).textContent = notice || "";
+        } catch (error) {
+          if (mounted) find(status).textContent = String(error);
+        } finally {
+          if (mounted) update();
+        }
+      }, listen);
+    }
+    return {
+      show(next) {
+        state = next ?? { poses: [], handles: {}, destinations: [] };
+        update();
+      },
+      closed(id) {
+        for (const [pose, handle] of Object.entries(state.handles)) {
+          if (handle === id) delete state.handles[pose];
+        }
+        update();
+      },
+    };
   }
+  const fitPoses = bindPoseControls("pose", "prepare_pose", "work-status");
+  const savedPoses = bindPoseControls("saved-pose", "prepare_saved_pose", "saved-pose-status");
 
   function showGeometry() {
     const geo = value("geometry");
@@ -696,6 +752,13 @@ function render({ model, el }) {
   for (const id of ["baseline-run", "comparison-run", "run-criterion"]) {
     find(id).addEventListener("change", resetRunComparison, listen);
   }
+  find("work-criterion").addEventListener("change", resetSavedWork, listen);
+  find("work-item").addEventListener("change", () => {
+    ++workRequest;
+    savedPoses.show(null);
+    find("work-detail").textContent = "";
+    find("saved-pose-status").textContent = "";
+  }, listen);
   let cohortSelection = 0;
   find("cohort-file").addEventListener("change", async () => {
     const selection = ++cohortSelection;
@@ -788,16 +851,23 @@ function render({ model, el }) {
         find("run-comparison").textContent = "Comparing saved runs…";
         updateRunComparison();
       }
-      if (id === "page_saved_work" || id === "inspect_saved_work") {
+      if (["page_saved_work", "rank_saved_work", "inspect_saved_work", "prepare_saved_pose"].includes(id)) {
         payload.saved_work_request = ++workRequest;
-        find("work-detail").textContent = "Reading saved work…";
+        find("saved-pose-status").textContent = "";
+        if (id !== "prepare_saved_pose") {
+          savedPoses.show(null);
+          find("work-detail").textContent = "Reading saved work…";
+        }
         if (id === "page_saved_work") {
           const step = Number(button.dataset.pageStep);
           payload.offset = step > 0 ? workPage.next_offset : step < 0 ? Math.max(0, workPage.offset - workPage.limit) : 0;
           payload.status = value("work-filter") || null;
           payload.source_key = value("work-source") || null;
+        } else if (id === "rank_saved_work") {
+          payload.score_method = value("work-criterion");
         } else {
           payload.work_key = value("work-item");
+          if (id === "prepare_saved_pose") payload.pose = value("saved-pose");
         }
       }
       if (id === "review_validation") {
@@ -982,6 +1052,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         "inspect_model",
         "inspect_saved",
         "page_saved_work",
+        "rank_saved_work",
         "inspect_saved_work",
         "compare_saved",
         "prepared_status",
@@ -1006,6 +1077,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             view.off_frame_change(callback)
             self._frame_callback = None
         self._release_pose_views(view)
+        self._release_saved_poses(view)
         self._discard_project_view(view)
         self._inspection = None
         self._review = None
@@ -1141,11 +1213,16 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     saved_comparison_error=str(exc)[:1000],
                 )
                 return
-            if action in {"page_saved_work", "inspect_saved_work"}:
+            if action in _SAVED_WORK_ACTIONS:
+                field = (
+                    "saved_pose_error"
+                    if action == "prepare_saved_pose"
+                    else "saved_work_detail"
+                )
                 self._refresh_workspace(
                     workspace,
                     saved_work_request=values.get("saved_work_request"),
-                    saved_work_detail=str(exc)[:1000],
+                    **{field: str(exc)[:1000]},
                 )
                 return
             self._refresh_workspace(
@@ -1211,8 +1288,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "saved_comparison_request": values.get("saved_comparison_request"),
                 "saved_comparison": self._compare_saved(workspace.screening, values),
             }
-        elif action in {"page_saved_work", "inspect_saved_work"}:
-            state = self._saved_work_action(workspace.screening, action, values)
+        elif action in _SAVED_WORK_ACTIONS:
+            state = self._saved_work_action(view, workspace, action, values)
         elif action == "clear_frame_scores":
             workspace.screening.clear_frame_scores()
         elif action == "review_validation":
@@ -1310,13 +1387,34 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             return
         self._refresh_workspace(workspace, **{"message": "", **state})
 
-    @staticmethod
-    def _saved_work_action(screen, action, values):
+    def _saved_work_action(self, view, workspace, action, values):
+        screen = workspace.screening
         attachment = values.get("run_id")
         saved = screen._saved_run(attachment)
         if Path(saved["path"]).stat().st_size > _COMPARISON_RUN_BYTES:
             raise ValueError("Use Python for saved screening runs larger than 8 MiB.")
         state = {"saved_work_request": values.get("saved_work_request")}
+        key = (attachment, values.get("work_key"))
+        if action == "prepare_saved_pose":
+            inspection = getattr(self, "_saved_inspection", None)
+            if inspection is None or key != self._saved_inspection_key:
+                raise ValueError(
+                    "Inspect this saved work item before opening its views."
+                )
+            label = self._saved_pose_label(inspection)
+            self._prepare_pose_handle(
+                view,
+                workspace,
+                inspection,
+                self._saved_pose_handles,
+                values.get("pose"),
+                title=f"{label} · {values.get('pose')}",
+            )
+            state["saved_pose_views"] = self._pose_view_state(
+                view, inspection, self._saved_pose_handles, label
+            )
+            return state
+        self._release_saved_poses(view)
         if action == "page_saved_work":
             state["saved_work_page"] = screen.page_saved_work(
                 attachment,
@@ -1327,7 +1425,31 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             )
             state["saved_work_detail"] = ""
             return state
-        report = screen.inspect_saved_work(attachment, values.get("work_key"))
+        if action == "rank_saved_work":
+            ranking = screen.rank_saved_work(
+                attachment,
+                score_method=values.get("score_method"),
+                limit=_SAVED_WORK_PAGE_SIZE,
+            )
+            state["saved_work_ranking"] = {
+                "summary": ranking["summary"],
+                "records": [
+                    {
+                        key: row["outcome"][key]
+                        for key in (
+                            "work_key",
+                            "source_key",
+                            "occurrence_key",
+                            "ranking_score",
+                        )
+                    }
+                    for row in ranking["records"]
+                ],
+            }
+            state["saved_work_detail"] = ""
+            return state
+        inspection = screen.inspect_saved_poses(*key)
+        report = inspection["work"]
         work = report["work_item"]
         attempts = report["attempts"]
         lines = [
@@ -1346,8 +1468,25 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             error = outcome["native_result"].get("error")
             if error:
                 lines.append(str(error)[:400])
+        for pose, error in inspection["pose_errors"].items():
+            lines.append(f"{pose.capitalize()} pose unavailable · {error[:400]}")
+        if inspection["original"] is not None:
+            self._saved_inspection = inspection
+            self._saved_inspection_key = key
+            state["saved_pose_views"] = self._pose_view_state(
+                view,
+                inspection,
+                self._saved_pose_handles,
+                self._saved_pose_label(inspection),
+            )
         state["saved_work_detail"] = "\n".join(lines)
         return state
+
+    @staticmethod
+    def _saved_pose_label(inspection):
+        work = inspection["work"]["work_item"]
+        frame = inspection["report"]["structure_index"]
+        return f"{work['work_key']} · {work['occurrence_key']} · frame {frame}"
 
     def _project_action(self, workspace, action, values):
         view = workspace._view()
@@ -2237,6 +2376,15 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             return {"poses": [], "handles": {}, "destinations": []}
         report = inspection["report"]
         label = inspection["query"].name or "Unnamed query"
+        return self._pose_view_state(
+            view,
+            inspection,
+            getattr(self, "_pose_handles", {}),
+            f"Last inspected fit · {label} · frame {report.get('structure_index')} · {report['status']}",
+        )
+
+    @staticmethod
+    def _pose_view_state(view, inspection, handles, label):
         host = view.addons.manager.presentations
         live = {record["id"] for record in host.records()}
         return {
@@ -2244,33 +2392,38 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 pose for pose in ("original", "fitted") if inspection[pose] is not None
             ],
             "handles": {
-                pose: handle
-                for pose, handle in getattr(self, "_pose_handles", {}).items()
-                if handle in live
+                pose: handle for pose, handle in handles.items() if handle in live
             },
             "destinations": list(host.destinations),
-            "label": f"Last inspected fit · {label} · frame {report.get('structure_index')} · {report['status']}",
+            "label": label,
         }
 
     def _prepare_pose(self, view, workspace, pose):
         inspection = getattr(self, "_inspection", None)
         if inspection is None:
             raise ValueError("Fit a pose before opening its views.")
-        if not view.addons.manager.presentations.destinations:
-            raise RuntimeError(
-                "This MolSysViewer host has no independent view destination."
-            )
         handles = getattr(self, "_pose_handles", {})
-        live = {record["id"] for record in view.addons.manager.presentations.records()}
-        if handles.get(pose) not in live:
-            handles[pose] = workspace.scene.prepare_pose(inspection, pose=pose)
+        self._prepare_pose_handle(view, workspace, inspection, handles, pose)
         self._pose_handles = handles
         self._refresh_workspace(
             workspace, pose_views=self._pose_views(view), message=""
         )
 
-    def _release_pose_views(self, view):
-        handles = getattr(self, "_pose_handles", {})
+    @staticmethod
+    def _prepare_pose_handle(view, workspace, inspection, handles, pose, *, title=None):
+        host = view.addons.manager.presentations
+        if not host.destinations:
+            raise RuntimeError(
+                "This MolSysViewer host has no independent view destination."
+            )
+        live = {record["id"] for record in host.records()}
+        if handles.get(pose) not in live:
+            handles[pose] = workspace.scene.prepare_pose(
+                inspection, pose=pose, title=title
+            )
+
+    @staticmethod
+    def _close_unpresented(view, handles):
         if handles:
             host = view.addons.manager.presentations
             unused = {
@@ -2280,7 +2433,16 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             }
             for handle in unused.intersection(handles.values()):
                 host.close(handle)
+
+    def _release_pose_views(self, view):
+        self._close_unpresented(view, getattr(self, "_pose_handles", {}))
         self._pose_handles = {}
+
+    def _release_saved_poses(self, view):
+        self._close_unpresented(view, getattr(self, "_saved_pose_handles", {}))
+        self._saved_pose_handles = {}
+        self._saved_inspection = None
+        self._saved_inspection_key = None
 
     @staticmethod
     def _build_state(runtime: Any) -> dict:

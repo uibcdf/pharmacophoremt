@@ -42,6 +42,7 @@ CONTRACTS = [
         "start",
         "stop",
         "open_results",
+        "read_pose_input",
     )
 ]
 _CONFIG = DigestConfig(
@@ -127,6 +128,20 @@ def _input_file(directory, index):
     return directory / "inputs" / f"{index:03d}.h5msm"
 
 
+def _read_input(directory, index, record):
+    raw = _bytes(_input_file(directory, index), _MAX_INPUT_BYTES)
+    if _hash(raw) != record["sha256"]:
+        raise ValueError(
+            f"Prepared source snapshot changed for {record['work_key']!r}."
+        )
+    return raw
+
+
+def _bound_run_id(request):
+    fields = {key: value for key, value in request.items() if key != "run_id"}
+    return "local:" + _hash(_json_bytes(fields))
+
+
 def _declared_identity(record):
     digest, size = record.get("sha256"), record.get("bytes")
     if (
@@ -201,17 +216,16 @@ def _create_request(directory, plan, records, name):
         (directory / "context.json").write_bytes(context)
         (directory / "manifest.jsonl").write_bytes(_work_manifest(inputs))
         (directory / "worker.lock").touch()
-        _write_json(
-            directory / "request.json",
-            {
-                "version": 1,
-                "run_id": uuid4().hex,
-                "name": name or directory.name,
-                "query_sha256": _hash(plan.query_bytes),
-                "context_sha256": _hash(context),
-                "inputs": inputs,
-            },
-        )
+        request = {
+            "version": 2,
+            "nonce": uuid4().hex,
+            "name": name or directory.name,
+            "query_sha256": _hash(plan.query_bytes),
+            "context_sha256": _hash(context),
+            "inputs": inputs,
+        }
+        request["run_id"] = _bound_run_id(request)
+        _write_json(directory / "request.json", request)
     except BaseException:
         rmtree(directory)
         raise
@@ -219,8 +233,12 @@ def _create_request(directory, plan, records, name):
 
 def _load_request(directory):
     request = json.loads(_bytes(directory / "request.json"))
-    if request.get("version") != 1:
+    if request.get("version") not in (1, 2):
         raise ValueError("Unsupported local prepared-run request.")
+    if request["version"] == 2 and request.get("run_id") != _bound_run_id(request):
+        raise ValueError(
+            "The local request no longer matches its captured run identity."
+        )
     records = request["inputs"]
     _validate_records(records, attached=True)
     query = _bytes(directory / "query.json")
@@ -564,6 +582,45 @@ class LocalPreparedScreeningRun:
         ):
             raise ValueError("The saved database does not belong to this reviewed run.")
 
+    @arg_digest(config=_CONFIG)
+    def read_pose_input(self, work_key, *, skip_digestion=False):
+        """Read one molecular snapshot and its originating work receipt.
+
+        Version 2 local requests bind the ordered input SHA-256 values to the
+        native run ID. The returned MolSys is detached. Verify native outcome
+        membership with ``open_results`` when using the snapshot with a saved
+        result. Version 1 requests can still resume and open results.
+        """
+        if not isinstance(work_key, str) or not work_key.strip():
+            raise ValueError("Choose an exact prepared work key.")
+        request, _ = _load_request(self.directory)
+        if _hash(_json_bytes(request)) != self.request_hash:
+            raise ValueError("The attached request has changed. Review it again.")
+        if request["version"] != 2:
+            raise ValueError("This older run has no result-bound prepared snapshots.")
+        for index, row in enumerate(request["inputs"]):
+            if row["work_key"] == work_key:
+                break
+        else:
+            raise ValueError("Unknown prepared work key.")
+        raw = _read_input(self.directory, index, row)
+
+        import molsysmt as msm
+
+        with TemporaryDirectory(prefix="phmt-pose-") as directory:
+            scratch = Path(directory) / "input.h5msm"
+            scratch.write_bytes(raw)
+            molecular_system = msm.h5msm.read(str(scratch))
+        return {
+            "run_id": self.id,
+            "work_item": {
+                "manifest_ordinal": index,
+                **{key: row[key] for key in _KEYS},
+            },
+            "snapshot": {"sha256": row["sha256"], "bytes": len(raw)},
+            "molecular_system": molecular_system,
+        }
+
 
 def _run_worker(directory, settings):
     import resource
@@ -617,11 +674,7 @@ def _run_worker(directory, settings):
                 if reason:
                     publish("stopped", reason)
                     return
-                raw = _bytes(_input_file(directory, index), _MAX_INPUT_BYTES)
-                if _hash(raw) != row["sha256"]:
-                    raise ValueError(
-                        f"Prepared source snapshot changed for {row['work_key']!r}."
-                    )
+                raw = _read_input(directory, index, row)
                 (scratch / f"{index:03d}.h5msm").write_bytes(raw)
 
             def inputs():

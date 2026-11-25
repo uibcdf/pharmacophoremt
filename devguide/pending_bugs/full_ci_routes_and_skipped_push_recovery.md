@@ -676,3 +676,10 @@ pass; captures contain job-only logs, not a complete attempt archive. No full
 checkpoint is accepted and no successful job is rerun. Retain original handles
 for the remaining scientific/control gates; later exercise/docs do not relabel
 that source or qualify a later head. #9 stays partial.
+
+## Viewer ranking and exact saved poses — 2026-11-25
+
+The [addon receipt](../viewer_addon_workflow.md#ranking-and-exact-saved-poses--2026-11-25)
+records the selected source tests and local browser and installed evidence.
+The routine Forgejo delivery uses `[skip ci]`. This increment remains part
+of the future exact-candidate source and installed qualification.

@@ -1,5 +1,50 @@
 # MolSysViewer addon workflow
 
+## Ranking and exact saved poses — 2026-11-25
+
+`rank_saved_work()` delegates to the saved run reader with the selected
+versioned criterion. The panel shows up to 20 observed results and reports
+scored, failed and pending counts. Confirmed zero scores remain in the
+ranking, and ties follow manifest order. The selected work and occurrence
+identities lead back to the original native outcome and attempts.
+
+New local prepared requests keep a nonce and bind their original ordered
+input SHA-256 values to the native run ID. `read_pose_input()` verifies
+the captured H5MSM bytes and returns a detached molecular input with its
+work identity and file receipt. The addon verifies native run and work
+membership, reads the exact saved query, and uses the recorded atom/frame
+indices and alignment coordinates. Placed and rigid original poses and
+retained rigid fits can open in independent host presentations. Version 1
+local requests still resume and rank. Scalar evidence remains readable
+for standalone databases and when an input snapshot is missing or changed.
+[User workflow](../docs/content/cookbook/viewer_addon.md#rank-observed-scores-and-open-a-saved-pose)
+
+The host currently projects reference-state chemistry. The addon keeps
+the detached pose and its evaluated state available in Python and rejects
+a presentation when its graph would display a different chemical state.
+[MolSysViewer #367](https://git.uibcdf.org/MolI/molsysviewer/issues/367)
+
+The selected source suite passed 257 cases with MolSysViewer `2a58c31d`
+and MolSysMT `be9aadc06`. The controls covered placed and fitted poses,
+native ranking and ties, older local requests, missing and altered input
+bytes, a rewritten input manifest, and alternate chemical-state refusal.
+Execution used one allowed CPU and one numerical thread. Peak process RSS
+was 564 MiB under a 3 GiB address-space cap.
+
+The live `ranked_saved_pose` and `saved_work_pages` scenarios passed in
+Chromium 158 with zero page errors. The first selected the second of two
+tied scores and showed the exact saved fit and query in a new notebook
+canvas. The source view retained its independent marker. The other
+verified confirmed zeros, failures, pending work, and bidirectional pages.
+Peak browser-family RSS was 2,393 MiB and 2,179 MiB respectively with one
+allowed CPU and a monitored 3 GiB family limit.
+
+An offline wheel verified addon discovery and all 246 declared resources.
+A fresh installed process reopened a relocated copy of the closed rigid run,
+ranked both occurrences and recovered the exact original and fitted
+coordinates of the second. Peak process RSS was 310 MiB. Full candidate
+qualification remains under the [exact-head recovery report](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
 ## Saved work pages in the addon — 2026-11-25
 
 The Python facade and panel browse native work in original manifest order.

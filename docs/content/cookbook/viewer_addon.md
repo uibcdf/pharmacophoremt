@@ -207,6 +207,47 @@ Use `next_offset` for the next page with the same filters. The panel
 receives saved files up to 8 MiB. Python supports larger files, and the
 native reader verifies the complete saved run on each open.
 
+### Rank observed scores and open a saved pose
+
+In **Browse saved work items**, choose a **Ranking criterion** that matches
+the run and select **Rank observed scores**. The panel shows the top 20
+observed scores. The ranking includes confirmed zeros and follows the
+original manifest order for ties. The summary reports scored, failed and
+pending totals. **Browse work** returns to manifest order and applies the
+status and source filters.
+
+For local prepared runs, reopen the run directory through
+`ph.screening.attach_prepared()` and attach its closed results through
+`ph.screening.inspect_prepared()`. Choose a work item by its original key
+and select **Inspect work item**. When geometry is available, choose
+**Original** or **Fitted**, select **Prepare saved pose view** and choose
+a destination supported by the host. A fitted view uses the coordinates
+stored by the original alignment. Both views include the saved query and
+open independently of the current scene.
+
+```python
+job = ph.screening.attach_prepared("prepared-screening-run")
+attachment = ph.screening.inspect_prepared(job)["attachment_id"]
+ranking = ph.screening.rank_saved_work(
+    attachment, score_method="seeded_hit@1", limit=20
+)
+if ranking["records"]:
+    key = ranking["records"][0]["outcome"]["work_key"]
+    inspection = ph.screening.inspect_saved_poses(attachment, key)
+    if inspection["fitted"] is not None:
+        handle = ph.scene.prepare_pose(inspection, pose="fitted")
+```
+
+Use `checked_pose_coverage@1` for a prepared placed-screening run under
+that criterion. A placed evaluation with a result-bound molecular snapshot
+can show the original pose. Rigid runs can additionally show a retained
+fit. Changed or missing snapshots, standalone result files and older local
+requests retain their scalar evidence. The inspection explains geometry
+availability. Keep the complete local run directory for pose recovery.
+The current MolSysViewer molecular scene displays reference-state chemistry.
+If the evaluated state differs, the addon retains the coordinates and state
+in Python and explains why the independent molecular view is unavailable.
+
 ## Compare two saved screening runs
 
 Attach two closed runs with `ph.screening.inspect_saved(path, name=...)`, or

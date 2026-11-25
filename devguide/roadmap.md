@@ -8,12 +8,14 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
-## Viewer saved work browsing — 2026-11-25
+## Viewer saved work, ranking and poses — 2026-11-25
 
 Browse bounded pages of declared work in original manifest order and
-inspect native evidence by exact work key. Filters use the saved status
-and literal source identity. Continue with ranking, linked poses and recipes.
-[Workflow and evidence](viewer_addon_workflow.md#saved-work-pages-in-the-addon--2026-11-25)
+inspect native evidence by exact work key. Rank observed scores under one
+versioned criterion. Open original and fitted saved poses when their exact
+prepared input is bound to the native run. Continue with portable operation
+recipes and qualify the remaining host journeys.
+[Workflow and evidence](viewer_addon_workflow.md#ranking-and-exact-saved-poses--2026-11-25)
 
 ## Managed query overlays after Viewer replay — 2026-11-25
 

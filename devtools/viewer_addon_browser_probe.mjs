@@ -468,7 +468,55 @@ async function inspectSavedWorkPages(){
  await detail.filter({hasText:'fixture source unavailable'}).waitFor();
  assert.match(await detail.innerText(),/Unscored/);
  results.push({control:'exact source and status filters distinguish a confirmed zero from a native failure'});
+ await page.getByLabel('Ranking criterion',{exact:true}).selectOption('checked_pose_coverage@1');
+ await page.getByRole('button',{name:'Rank observed scores',exact:true}).click();
+ await pageLabel.filter({hasText:'Showing 2 of 2 scored · checked_pose_coverage@1 · 1 failed · 20 pending'}).waitFor();
+ await page.getByLabel('Work item',{exact:true}).selectOption('work:01');
+ await inspect.click();
+ await detail.filter({hasText:'Score 0 · checked_pose_coverage@1'}).waitFor();
+ assert.equal(await page.getByLabel('Saved pose',{exact:true}).isVisible(),false);
+ results.push({control:'native ranking includes an observed zero and keeps failed and pending counts visible'});
  await page.screenshot({path:base+'/saved-work-pages.png'});
+}
+
+async function inspectRankedSavedPose(){
+ const addons = page.getByRole('button',{name:'Add-ons',exact:true});
+ if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await addons.click();
+ await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
+ const panel = page.locator('.pharmt-panel');
+ await panel.getByText('Prepared library screening',{exact:true}).click();
+ await panel.getByRole('button',{name:'Review plan',exact:true}).click();
+ await panel.getByRole('button',{name:'Start or resume screening',exact:true}).click();
+ await panel.locator('#pharmt-prepared-progress').filter({hasText:'2 matched · 0 not matched'}).waitFor();
+ await panel.locator('[data-action="inspect_prepared"]').click();
+ await panel.getByText('Saved screening runs',{exact:true}).click();
+ const run = panel.locator('#pharmt-run');
+ if (!await run.inputValue()) await run.selectOption({index:1});
+ await panel.getByText('Browse saved work items',{exact:true}).click();
+ await panel.getByLabel('Ranking criterion',{exact:true}).selectOption('seeded_hit@1');
+ await panel.getByRole('button',{name:'Rank observed scores',exact:true}).click();
+ await panel.locator('#pharmt-work-page').filter({hasText:'Showing 2 of 2 scored · seeded_hit@1'}).waitFor();
+ const items = panel.getByLabel('Work item',{exact:true});
+ assert.match(await items.locator('option').nth(1).textContent(),/1\. Score 1 · first/);
+ assert.match(await items.locator('option').nth(2).textContent(),/2\. Score 1 · second/);
+ await items.selectOption('second');
+ await panel.getByRole('button',{name:'Inspect work item',exact:true}).click();
+ await panel.locator('#pharmt-work-detail').filter({hasText:'occurrence repeated:second'}).waitFor();
+ const poseGroup = panel.locator('#pharmt-saved-poses');
+ await poseGroup.getByLabel('Saved pose',{exact:true}).selectOption('fitted');
+ await poseGroup.getByRole('button',{name:'Prepare saved pose view',exact:true}).click();
+ await poseGroup.getByRole('button',{name:'Show below the notebook cell',exact:true}).click();
+ await page.waitForFunction(() => document.querySelectorAll('.jp-Notebook canvas').length >= 2);
+ const opened = await cell([
+  'host = view.addons.manager.presentations',
+  'record, = host.records()',
+  'child = host.get(record["id"])',
+  'coords = puw.get_value(msm.get(child.molsys, coordinates=True), to_unit="nm")',
+ ].join('\n'), '[record["title"], record["destination"], coords.round(8).tolist(), view.shapes.tags(), len(child.shapes.tags())]');
+ assert.deepEqual(opened,['second · repeated:second · frame 0 · fitted','notebook',[[[0,0,0],[1,0,0],[0,1,0]]],['unrelated-control'],3]);
+ results.push({control:'tied native ranking opens the exact selected occurrence and fitted coordinates in an independent view',opened});
+ await page.screenshot({path:base+'/ranked-saved-pose.png'});
 }
 try{
  await page.goto(`http://127.0.0.1:${connection.port}/lab/workspaces/phmt-${Date.now()}/tree/${notebook}?token=${connection.token}`,{waitUntil:'domcontentloaded'});
@@ -478,7 +526,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (!await addonTab.isVisible()) {
    const hotspot = page.getByRole('button',{name:'Show canvas controls',exact:true});
@@ -514,6 +562,8 @@ try{
   await reopenLinkedSession(true);
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'saved_work_pages') {
   await inspectSavedWorkPages();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'ranked_saved_pose') {
+  await inspectRankedSavedPose();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

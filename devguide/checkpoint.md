@@ -85,11 +85,17 @@ status and exact source key. The selected item returns its native
 confirmation, attempts and score or failure.
 [Saved work workflow and evidence](viewer_addon_workflow.md#saved-work-pages-in-the-addon--2026-11-25)
 
+The addon ranks observed saved scores under an explicit native criterion
+and can open the selected occurrence's original and retained fitted poses.
+New local requests bind their prepared snapshots to the native run ID.
+Older requests and standalone databases retain native scalar inspection.
+[Ranking and pose workflow](viewer_addon_workflow.md#ranking-and-exact-saved-poses--2026-11-25)
+
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
-when their public contracts are available. Continue with ranking saved
-results by an explicit criterion and opening exact available poses.
-Portable operation recipe references remain a separate slice.
+when their public contracts are available. Continue with portable operation
+recipes that reference exact native artifacts, then qualify the remaining
+host journeys against the redesign acceptance criteria.
 Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking are tracked in
@@ -98,6 +104,9 @@ Geometric camera focus on an individual shape requires
 [MolSysViewer #365](https://git.uibcdf.org/MolI/molsysviewer/issues/365).
 Filled disk and per-site opacity remain tracked in
 [MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361).
+Presenting a pose evaluated with alternate chemistry requires the explicit
+state projection tracked in
+[MolSysViewer #367](https://git.uibcdf.org/MolI/molsysviewer/issues/367).
 Prepare the next source-only tag in Forgejo after the addon redesign acceptance
 criteria and exact-candidate source qualification are satisfied.
 

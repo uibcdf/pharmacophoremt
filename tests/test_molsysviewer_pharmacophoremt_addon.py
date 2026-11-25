@@ -822,6 +822,25 @@ def test_addon_pages_saved_work_and_reads_original_item_evidence(saved):
         assert screening.inspect_saved_work(handle, "gamma")["status"] == "failed"
         pending = screening.inspect_saved_work(handle, "delta")
         assert pending["outcome"] is None and pending["attempts"]["staged"] == 1
+        for work_key in ("delta", "gamma"):
+            poses = screening.inspect_saved_poses(handle, work_key)
+            assert poses["original"] is None and poses["fitted"] is None
+            assert "no confirmed pose" in poses["pose_errors"]["original"]
+        ranking = screening.rank_saved_work(handle, score_method="seeded_hit@1")
+        assert [
+            (row["outcome"]["work_key"], row["outcome"]["ranking_score"])
+            for row in ranking["records"]
+        ] == [("alpha", 1), ("beta", 0)]
+        assert ranking["summary"]["counts"]["pending_work"] == 2
+        assert ranking["summary"]["counts"]["failed_work"] == 1
+        assert (
+            screening.rank_saved_work(handle, score_method="seeded_hit@1", limit=0)[
+                "records"
+            ]
+            == []
+        )
+        with pytest.raises(ValueError, match="score criterion"):
+            screening.rank_saved_work(handle, score_method="checked_pose_coverage@1")
         with pytest.raises(ValueError, match="positive integer"):
             screening.page_saved_work(handle, limit=0)
 
@@ -835,6 +854,13 @@ def test_addon_pages_saved_work_and_reads_original_item_evidence(saved):
         assert [
             row["work_key"] for row in messages[-1]["saved_work_page"]["records"]
         ] == ["delta", "epsilon"]
+        widget.handle_action(
+            view, "rank_saved_work", {**payload, "score_method": "seeded_hit@1"}
+        )
+        ranked = messages[-1]["saved_work_ranking"]
+        assert [
+            (row["work_key"], row["ranking_score"]) for row in ranked["records"]
+        ] == [("alpha", 1), ("beta", 0)]
         widget.handle_action(
             view, "inspect_saved_work", {**payload, "work_key": "beta"}
         )
@@ -1549,6 +1575,35 @@ def test_rigid_pose_views_capture_the_source_selection_and_own_their_lifetime():
             workspace.scene.prepare_pose(placed, pose="fitted")
 
 
+def test_pose_presentation_rejects_chemistry_the_host_cannot_render():
+    import molsysmt as msm
+
+    from phmt_test_support.absence_inputs import system
+
+    source = system("CC", [[0, 0, 0], [0.15, 0, 0]])
+    alternate = source.chemical_states.append_state()
+    msm.set(source, element="atom", chemical_state=alternate, formal_charge=[-1, 0])
+    msm.set(source, structure_chemical_state_index=[alternate])
+    assert msm.get(source, reference_chemical_state_index=True) == 0
+    assert list(msm.get(source, chemical_state="structure", formal_charge=True)) == [
+        -1,
+        0,
+    ]
+    assert list(msm.get(source, formal_charge=True)) == [0, 0]
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        original = {"original": source, "query": _make_pharmacophore()}
+        scene = view.addons.pharmacophoremt.scene
+        host = view.addons.manager.presentations
+        for state in (alternate, "structure"):
+            with pytest.raises(ValueError, match="currently displays reference-state"):
+                scene.prepare_pose(dict(original, report={"chemical_state": state}))
+        assert host.records() == []
+        handle = scene.prepare_pose(dict(original, report={"chemical_state": 0}))
+        assert host.get(handle).molsys.get_n_atoms() == 2
+
+
 def test_studio_conformer_fit_opens_the_original_frame_of_the_selected_result():
     import molsysmt as msm
 
@@ -1690,8 +1745,179 @@ def test_prepared_studio_worker_resumes_the_same_saved_job(prepared_run, tmp_pat
         assert completed["confirmed"]["pending_work"] == 0
         saved = screen.inspect_prepared(run_id)
         assert [row["ranking_score"] for row in saved["first_outcomes"]] == [1.0, 0.0]
+        placed = screen.inspect_saved_poses(saved["attachment_id"], "work:1")
+        assert placed["work"]["outcome"]["ranking_score"] == 0.0
+        assert placed["original"] is not None and placed["fitted"] is None
         with ScreeningRunView.open(directory / "results.sqlite3") as reader:
             assert reader.progress()["attempts"]["committed"] == 2
+
+
+def test_reopening_a_ranked_rigid_pose_uses_exact_snapshot_and_saved_fit(
+    prepared_run, tmp_path, monkeypatch
+):
+    import molsysmt as msm
+
+    from pharmacophoremt import io, screening
+    from pharmacophoremt_results import canonical_json
+    from tests.test_seeded_scoring import ionic_case
+
+    reference, query = ionic_case()
+    query.name = "Saved ionic query"
+    io.to_json(query, str(prepared_run["query_path"]))
+    translated = msm.structure.translate(
+        reference, translation="[2,1,3] nm", in_place=False
+    )
+    source = tmp_path / "prepared.h5msm"
+    msm.h5msm.write(translated, str(source), format_version="1.0")
+    plan = screening.build_prepared_run_plan(
+        prepared_run["query_path"],
+        compatibility=prepared_run["compatibility"],
+        screening_method="rigid",
+        score_method="seeded_hit",
+        constructor_options={"search_method": "seeded_hit"},
+    )
+    mapping, second = prepared_run["mappings"]
+    directory = tmp_path / "rigid"
+    job = screening.LocalPreparedScreeningRun(
+        directory,
+        plan=plan,
+        records=[dict(row, path=source) for row in (mapping, second)],
+        local_execution=True,
+    )
+    captured = source.read_bytes()
+    source.unlink()
+    job.start()
+    deadline = time.monotonic() + 25
+    while (progress := job.progress())["active"]:
+        if time.monotonic() >= deadline:
+            job.stop()
+            pytest.fail("The prepared worker exceeded the test deadline.")
+        time.sleep(0.1)
+    assert progress["phase"] == "complete", progress
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Inspecting persisted evidence must not rerun rigid screening.")
+
+    monkeypatch.setattr(screening.RigidPoseSearch, "evaluate", forbidden)
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        addon = view.addons.pharmacophoremt
+        assert addon.screening.attach_prepared(directory) == job.id
+        attachment = addon.screening.inspect_prepared(job.id)["attachment_id"]
+        ranked = addon.screening.rank_saved_work(
+            attachment, score_method="seeded_hit@1"
+        )
+        assert [row["outcome"]["work_key"] for row in ranked["records"]] == [
+            mapping["work_key"],
+            second["work_key"],
+        ]
+        assert all(row["outcome"]["ranking_score"] == 1 for row in ranked["records"])
+        inspection = addon.screening.inspect_saved_poses(attachment, second["work_key"])
+        assert (
+            inspection["work"]["work_item"]["occurrence_key"]
+            == second["occurrence_key"]
+        )
+        assert inspection["query"].name == query.name
+        assert inspection["snapshot"] == {
+            "bytes": len(captured),
+            "sha256": sha256(captured).hexdigest(),
+        }
+        assert inspection["pose_errors"] == {}
+        for pose, exact in (("original", translated), ("fitted", reference)):
+            coords = msm.get(inspection[pose], coordinates=True)
+            np.testing.assert_allclose(
+                puw.get_value(coords, to_unit="nm"),
+                puw.get_value(msm.get(exact, coordinates=True), to_unit="nm"),
+                atol=1e-12,
+            )
+
+        snapshot = directory / "inputs" / "001.h5msm"
+        snapshot.unlink()
+        missing = addon.screening.inspect_saved_poses(attachment, second["work_key"])
+        assert missing["original"] is None
+        assert missing["work"]["outcome"] == inspection["work"]["outcome"]
+        snapshot.write_bytes(b"different")
+        changed = addon.screening.inspect_saved_poses(attachment, second["work_key"])
+        assert changed["original"] is None and changed["fitted"] is None
+        assert "snapshot changed" in changed["pose_errors"]["original"]
+        assert changed["work"]["outcome"] == inspection["work"]["outcome"]
+        request_file = directory / "request.json"
+        request = json.loads(request_file.read_bytes())
+        request["inputs"][1]["sha256"] = sha256(snapshot.read_bytes()).hexdigest()
+        request_file.write_text(canonical_json(request))
+        with pytest.raises(ValueError, match="captured run identity"):
+            screening.LocalPreparedScreeningRun(directory)
+        request.pop("run_id")
+        request["run_id"] = (
+            "local:" + sha256(canonical_json(request).encode()).hexdigest()
+        )
+        request_file.write_text(canonical_json(request))
+        with pytest.raises(ValueError, match="different|does not belong"):
+            with screening.LocalPreparedScreeningRun(directory).open_results():
+                pytest.fail("A rewritten request cannot claim the original database.")
+
+        file_only = addon.screening.inspect_saved(job.result_path)["attachment_id"]
+        unavailable = addon.screening.inspect_saved_poses(
+            file_only, mapping["work_key"]
+        )
+        assert "No result-bound" in unavailable["pose_errors"]["original"]
+        assert unavailable["work"]["outcome"]["ranking_score"] == 1
+
+
+def test_older_prepared_run_still_opens_and_ranks_without_geometry_binding(
+    prepared_run, tmp_path
+):
+    import molsysmt as msm
+
+    from pharmacophoremt import screening
+    from pharmacophoremt_results import canonical_json
+
+    original = prepared_run["source"]
+    path = tmp_path / "legacy.h5msm"
+    msm.h5msm.write(original, str(path), format_version="1.0")
+    directory = tmp_path / "legacy"
+    screening.LocalPreparedScreeningRun(
+        directory,
+        plan=prepared_run["plan"],
+        records=[dict(row, path=path) for row in prepared_run["mappings"]],
+    )
+    request_file = directory / "request.json"
+    request = json.loads(request_file.read_bytes())
+    request.pop("nonce")
+    request.update(version=1, run_id="abcdef0123456789abcdef0123456789")
+    request_file.write_text(canonical_json(request))
+    job = screening.LocalPreparedScreeningRun(directory)
+    with screening.PreparedScreeningRun.create(
+        job.result_path,
+        plan=job.plan,
+        manifest_path=directory / "manifest.jsonl",
+        run_id=job.id,
+    ) as writer:
+        list(
+            writer.resume(
+                [
+                    screening.PreparedInput(molecular_system=original, **row)
+                    for row in prepared_run["mappings"]
+                ]
+            )
+        )
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        screen = view.addons.pharmacophoremt.screening
+        screen.attach_prepared(directory)
+        attachment = screen.inspect_prepared(job.id)["attachment_id"]
+        inspection = screen.inspect_saved_poses(attachment, "work:0")
+        assert inspection["work"]["outcome"]["ranking_score"] == 1
+        assert inspection["original"] is None
+        assert "older run" in inspection["pose_errors"]["original"]
+        assert (
+            len(
+                screen.rank_saved_work(
+                    attachment, score_method="checked_pose_coverage@1"
+                )["records"]
+            )
+            == 2
+        )
 
 
 def test_studio_receives_the_ordered_pubchem3d_pilot_from_a_moved_capsule(tmp_path):

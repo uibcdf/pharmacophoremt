@@ -57,6 +57,14 @@ stop at a confirmation boundary. Reopen the same directory with
 Enable local execution when the host permits this route. Resume requires the
 same native software binding. Saved inspection also works for earlier bindings.
 
+New local requests bind the ordered snapshot SHA-256 values to the native
+run ID. Call `run.read_pose_input(work_key)` to recover one detached MolSys
+and its file receipt from a new request. Use `run.open_results()` to confirm
+the result identity and compare the original work mappings before using the
+snapshot with an outcome. The viewer addon does this automatically for its
+[saved pose views](viewer_addon.md#rank-observed-scores-and-open-a-saved-pose).
+Version 1 local requests retain their resume and result inspection operations.
+
 ## Start and resume a run
 
 Use the [plan inspection recipe](prepared_run_plan_inspection.md) to review exact
