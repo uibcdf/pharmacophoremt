@@ -66,7 +66,8 @@ H5MSM path when replaying.
 Source recipes cover ligand, consensus, receptor and stored-observation
 complex modeling, placed evaluation, and rigid or conformer fitting. They
 retain the operation settings and the original native query for evaluation
-and fitting. Live frame plots use the trajectory loaded in the view.
+and fitting. Frame scoring can capture the complete loaded trajectory in
+the same way.
 
 Python callers can request the same capture from the current view:
 
@@ -461,6 +462,28 @@ Click a point to move the view to its frame. MolSysViewer requires one finite
 value per loaded structure. Keep failed or missing outcomes in the native
 report. To plot a subset with valid scores, load those structures into a
 separate view in the same order and pass the original frame indices as `x`.
+
+### Replay an exact trajectory analysis
+
+To make the analysis portable, enter a new H5MSM path under **Save molecular
+snapshot for replay**, then use **Review frame scores** and **Run reviewed
+operation**. The recipe stores the query, the frame where the atom selection
+was resolved, the selected indices, the chemical state and the
+`checked_pose_coverage@1` criterion. The same selection is evaluated across
+every frame of the exact captured source.
+
+After capture or replay, choose **Prepare trajectory view** and one of the
+destinations offered by the host. The independent view shows the query and
+trajectory. Clicking a point on its chart seeks the corresponding frame in
+that view. If some frames are unscored, inspect their retained reports using
+the frame controls and the PharmacophoreMT panel in the independent view.
+The Viewer molecular scene displays reference-state chemistry.
+
+Python can evaluate frames directly with `ph.screening.score_frames()` or
+recover the exact captured source with `ph.recipes.replay_file()`. Pass the
+replayed `result` to `ph.scene.prepare_frame_scores()` to prepare the
+independent presentation. The result includes the trajectory, query and the
+native report for each frame.
 
 ## Save and reopen a screening project
 

@@ -205,6 +205,7 @@ function render({ model, el }) {
         <textarea id="pharmt-recipe" rows="4" readonly aria-label="Python recipe" hidden></textarea>
         <button id="pharmt-copy-recipe" hidden>Copy Python recipe</button>
         <button id="pharmt-source-recipe" hidden>Download source recipe</button>
+        <div id="pharmt-trajectory-capture"></div>
       </details>
       <details class="pharmt-task">
         <summary>Compare models</summary>
@@ -336,7 +337,14 @@ function render({ model, el }) {
           </div>
         </div>
         <p id="pharmt-replay-status" role="status"></p>
+        <div id="pharmt-trajectory-replay"></div>
       </details>
+      <div id="pharmt-trajectory-view" hidden>
+        <button data-action="prepare_trajectory_view">Prepare trajectory view</button>
+        <button data-trajectory-destination="notebook">Show trajectory below the notebook cell</button>
+        <button data-trajectory-destination="window">Open trajectory in a window</button>
+        <p id="pharmt-trajectory-status" role="status"></p>
+      </div>
       <details class="pharmt-task">
         <summary>Validate prepared ligands</summary>
         <label for="pharmt-validation-kind">Validation method</label>
@@ -442,6 +450,7 @@ function render({ model, el }) {
   let replayRequest = 0;
   let replayToken = null;
   let replayText = null;
+  let trajectoryView = null;
   let validationRequest = 0;
   let validationToken = null;
   const runValidation = el.querySelector('[data-action="run_validation"]');
@@ -471,6 +480,7 @@ function render({ model, el }) {
       fitPoses.closed(msg.id);
       savedPoses.closed(msg.id);
       replayPoses.closed(msg.id);
+      if (trajectoryView?.handle === msg.id) showTrajectory({...trajectoryView, handle: null});
     }
     if (msg?.type !== "phmt-workspace") return;
     if (msg.frame_score !== undefined) showFrameScore(msg.frame_score);
@@ -508,6 +518,10 @@ function render({ model, el }) {
       if (msg.replay_pose_views !== undefined) replayPoses.show(msg.replay_pose_views);
       if (msg.replay_status !== undefined) find("replay-status").textContent = msg.replay_status;
     }
+    if (msg.trajectory_token && msg.trajectory_token === trajectoryView?.token) {
+      if (msg.trajectory_view) showTrajectory(msg.trajectory_view);
+      if (msg.trajectory_error) find("trajectory-status").textContent = msg.trajectory_error;
+    }
     if (msg.validation_report !== undefined) find("validation-report").textContent = msg.validation_report;
     if (msg.project_status !== undefined) find("project-status").textContent = msg.project_status;
     if (msg.project_view !== undefined) showProjectView(msg.project_view);
@@ -544,6 +558,7 @@ function render({ model, el }) {
       find("copy-recipe").hidden = !msg.recipe;
     }
     if (msg.source_recipe !== undefined) sourceRecipe(msg.source_recipe);
+    if (msg.review_request === reviewRequest && msg.trajectory_view) showTrajectory(msg.trajectory_view);
     if (msg.review !== undefined && (msg.review_request === undefined || msg.review_request === reviewRequest)) {
       reviewToken = msg.review;
       confirm.disabled = !reviewToken;
@@ -744,6 +759,37 @@ function render({ model, el }) {
   const savedPoses = bindPoseControls("saved-pose", "prepare_saved_pose", "saved-pose-status");
   const replayPoses = bindPoseControls("replay-pose", "prepare_replayed_pose", "replay-status");
 
+  const trajectoryGroup = find("trajectory-view");
+  const prepareTrajectory = trajectoryGroup.querySelector('[data-action="prepare_trajectory_view"]');
+  const trajectoryButtons = [...trajectoryGroup.querySelectorAll('[data-trajectory-destination]')];
+  function showTrajectory(receipt) {
+    trajectoryView = receipt;
+    trajectoryGroup.hidden = !receipt?.destinations.length;
+    if (receipt) find(`trajectory-${receipt.slot}`).append(trajectoryGroup);
+    prepareTrajectory.disabled = !receipt || Boolean(receipt.handle);
+    for (const button of trajectoryButtons) {
+      button.hidden = !receipt?.destinations.includes(button.dataset.trajectoryDestination);
+      button.disabled = !receipt?.handle;
+    }
+    find("trajectory-status").textContent = "";
+  }
+  for (const button of trajectoryButtons) button.addEventListener("click", async () => {
+    const result = trajectoryView;
+    if (!result?.handle) return;
+    button.disabled = true;
+    let status = "";
+    try {
+      status = await model.present_view(result.handle, button.dataset.trajectoryDestination) || "";
+    } catch (error) {
+      status = String(error);
+    } finally {
+      if (mounted && trajectoryView === result) {
+        button.disabled = false;
+        find("trajectory-status").textContent = status;
+      }
+    }
+  }, listen);
+
   const replayButton = el.querySelector('[data-action="replay_recipe"]');
   const replayFields = [...el.querySelectorAll("[data-replay-role]")];
   function showReplay(receipt) {
@@ -756,6 +802,8 @@ function render({ model, el }) {
     find("replay-models").hidden = !models.length;
     fill("replay-model", models, models[0]?.id);
     replayPoses.show(receipt?.pose_views);
+    if (receipt?.trajectory_view) showTrajectory(receipt.trajectory_view);
+    else if (trajectoryView?.slot === "replay") showTrajectory(null);
     find("replay-status").textContent = "";
   }
   function resetReplay() {
@@ -969,6 +1017,7 @@ function render({ model, el }) {
           .filter(([, path]) => path));
         find("replay-report").textContent = "Verifying recipe assets…";
       }
+      if (id === "prepare_trajectory_view") payload.trajectory_token = trajectoryView?.token;
       if (id === "prepare_replayed_pose" || id === "show_replayed_model") {
         payload.replay_request = replayRequest;
         payload.replay_token = replayToken;
@@ -1049,6 +1098,7 @@ function render({ model, el }) {
         payload.review_request = ++reviewRequest;
         payload.source_snapshot = value("source-snapshot").trim() || null;
         sourceRecipe(null);
+        if (trajectoryView?.slot === "capture") showTrajectory(null);
         reviewToken = null;
         confirm.disabled = true;
       }
@@ -1238,6 +1288,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         self._release_pose_views(view)
         self._release_saved_poses(view)
         self._release_replay(view)
+        self._discard_trajectory(view)
         self._discard_project_view(view)
         self._inspection = None
         self._review = None
@@ -1353,6 +1404,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
+            if action == "prepare_trajectory_view":
+                self._refresh_workspace(
+                    workspace,
+                    trajectory_token=values.get("trajectory_token"),
+                    trajectory_error=str(exc)[:1000],
+                )
+                return
             if action in _RECIPE_ACTIONS:
                 self._refresh_workspace(
                     workspace,
@@ -1466,6 +1524,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             state = self._saved_work_action(view, workspace, action, values)
         elif action in _RECIPE_ACTIONS:
             state = self._recipe_action(view, workspace, action, values)
+        elif action == "prepare_trajectory_view":
+            state = self._prepare_trajectory(
+                view, workspace, values.get("trajectory_token")
+            )
         elif action == "clear_frame_scores":
             workspace.screening.clear_frame_scores()
         elif action == "review_validation":
@@ -1689,6 +1751,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         state = {"replay_request": values.get("replay_request")}
         if action == "replay_recipe":
             self._release_replay(view)
+            self._discard_trajectory(view, slot="replay")
             text = values.get("text")
             if (
                 not isinstance(text, str)
@@ -1776,6 +1839,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 lines.append(f"{pose.capitalize()} pose unavailable · {detail[:250]}")
         elif operation == "evaluate":
             lines.append(self._pose_report_text(result))
+        elif operation == "score_frames":
+            lines.extend(self._trajectory_lines(result["report"]))
+            receipt["trajectory_view"] = self._retain_trajectory(view, result, "replay")
         else:
             models = result["models"] if isinstance(result, dict) else [result]
             lines.append(f"{len(models)} replayed models.")
@@ -1816,6 +1882,67 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         if stored is not None:
             self._close_unpresented(view, stored["handles"])
         self._replayed = None
+
+    @staticmethod
+    def _trajectory_lines(report):
+        frames = report["frames"]
+        scored = sum(row["score"] is not None for row in frames)
+        lines = [f"{scored} of {len(frames)} frames scored · {report['score_method']}"]
+        lines.extend(
+            f"Frame {row['structure_index']} · "
+            + ("unscored" if row["score"] is None else f"coverage {row['score']:.6g}")
+            for row in frames
+        )
+        if scored != len(frames):
+            lines.append("Use trajectory controls to inspect unscored frames.")
+        if report["chemical_state"] != "reference":
+            lines.append("The molecular scene displays reference-state chemistry.")
+        return lines
+
+    def _retain_trajectory(self, view, inspection, slot):
+        self._discard_trajectory(view)
+        self._retained_trajectory = {
+            "slot": slot,
+            "inspection": inspection,
+            "token": uuid4().hex,
+            "handles": {},
+        }
+        return self._trajectory_state(view)
+
+    def _trajectory_state(self, view):
+        record = self._retained_trajectory
+        host = view.addons.manager.presentations
+        return {
+            "slot": record["slot"],
+            "token": record["token"],
+            "handle": record["handles"].get("trajectory"),
+            "destinations": list(host.destinations),
+        }
+
+    def _prepare_trajectory(self, view, workspace, token):
+        record = getattr(self, "_retained_trajectory", None)
+        if record is None or token != record["token"]:
+            raise ValueError(
+                "Capture or replay the frame scores before preparing a view."
+            )
+        host = view.addons.manager.presentations
+        if not host.destinations:
+            raise RuntimeError("This host has no independent view destination.")
+        live = {item["id"] for item in host.records()}
+        if record["handles"].get("trajectory") not in live:
+            record["handles"]["trajectory"] = workspace.scene.prepare_frame_scores(
+                record["inspection"]
+            )
+        return {
+            "trajectory_view": self._trajectory_state(view),
+            "trajectory_token": token,
+        }
+
+    def _discard_trajectory(self, view, *, slot=None):
+        record = getattr(self, "_retained_trajectory", None)
+        if record is not None and (slot is None or record["slot"] == slot):
+            self._close_unpresented(view, record["handles"])
+            self._retained_trajectory = None
 
     @staticmethod
     def _saved_pose_label(inspection):
@@ -2333,6 +2460,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         return {"selected": key, "overlay": key, "message": message}
 
     def _review_source(self, workspace, action, values):
+        self._discard_trajectory(workspace._view(), slot="capture")
         model_id = values["model_id"]
         snapshot = values.get("source_snapshot")
         if snapshot is not None:
@@ -2342,10 +2470,6 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 or Path(snapshot).suffix.lower() != ".h5msm"
             ):
                 raise ValueError("Enter a new .h5msm path on the Python host.")
-            if action == "review_frame_scores":
-                raise ValueError(
-                    "Clear the snapshot path to plot scores on the live trajectory."
-                )
         if action in {"review_evaluate", "review_rigid_pose", "review_frame_scores"}:
             workspace._model(self._selected(model_id))
 
@@ -2606,11 +2730,23 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     "Review frame scores for the currently selected query."
                 )
             score_options = {"selection": selection, "chemical_state": chemical_state}
-            report = workspace.screening.plot_frame_scores(model_id, **score_options)
-            scored = sum(row["score"] is not None for row in report["frames"])
-            summary = f"{scored} of {len(report['frames'])} frames scored."
-            if not report["plotted"]:
-                summary += " Use the trajectory controls to inspect unscored frames."
+            if snapshot is None:
+                report = workspace.screening.plot_frame_scores(
+                    model_id, **score_options
+                )
+                scored = sum(row["score"] is not None for row in report["frames"])
+                summary = f"{scored} of {len(report['frames'])} frames scored."
+                if not report["plotted"]:
+                    summary += (
+                        " Use the trajectory controls to inspect unscored frames."
+                    )
+            else:
+                options["score_method"] = "checked_pose_coverage@1"
+                inspection = run("score_frames", with_query=True)
+                summary = "\n".join(self._trajectory_lines(inspection["report"]))
+                state["trajectory_view"] = self._retain_trajectory(
+                    workspace._view(), inspection, "capture"
+                )
             recipe = self._query_recipe(
                 workspace,
                 model_id,

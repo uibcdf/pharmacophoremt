@@ -100,15 +100,22 @@ Python evaluation snippets now include the exact query revision.
 The panel replays saved work, comparison and source recipes with verified
 asset locations and explicit model and pose presentation. Reviewed modeling,
 placed evaluation and fitting can capture the complete molecular source as
-H5MSM and run on that exact snapshot before publishing it. Live trajectory
-plots use their existing view-bound workflow.
+H5MSM and run on that exact snapshot before publishing it.
 [Source capture and panel replay](viewer_addon_workflow.md#source-capture-and-panel-replay--2026-11-25)
+
+Frame scoring now supports exact H5MSM capture, replay and an independent
+trajectory with the retained native scores. The live plot path still serves
+interactive analysis of the current molecular view.
+[Trajectory workflow and host evidence](viewer_addon_workflow.md#portable-trajectory-scores--2026-11-25)
 
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
 when their public contracts are available. Continue with the remaining
-host journeys and acceptance checks in the addon redesign plan, including
-desktop and popup receiving and portable live trajectory analysis.
+visualization-only, modeling and recoverable-screening journeys against the
+addon redesign acceptance criteria and the user-facing handoff. Notebook
+result, canvas and panel popups passed their selected receiving checks.
+The native Qt ownership check passed. Rerun graphical Qt receiving on a
+host with a working WebGL context.
 Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking are tracked in

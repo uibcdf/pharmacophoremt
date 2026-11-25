@@ -1,5 +1,56 @@
 # MolSysViewer addon workflow
 
+## Portable trajectory scores — 2026-11-25
+
+`ph.screening.score_frames()` computes detached checked pose coverage and
+native evidence on an explicit molecular system or the loaded source. The
+selection resolves once in the declared frame. The live plot and portable
+recipe share the same native evaluation. The portable recipe verifies
+the query and complete H5MSM trajectory before replay and retains the
+verified source SHA-256 in the frame report and chart context.
+
+`ph.scene.prepare_frame_scores()` hands the retained report and trajectory
+to the public independent presentation service. The child owns the score
+card, frame events and molecular scene. A complete scored series opens a chart
+that seeks the child's frame. Incomplete series retain selected-frame
+diagnostics for the ordinary trajectory controls. Opening the child and
+seeking frames reuse the result. The Viewer scene uses reference-state
+chemistry, including when the native evaluation selected another state.
+[User workflow](../docs/content/cookbook/viewer_addon.md#replay-an-exact-trajectory-analysis)
+
+The selected source suite passed 260 cases with MolSysViewer `2a58c31d`
+and MolSysMT `be9aadc06`. The controls cover detached frame scoring,
+capture in a nonzero selection frame, relocation, independent presentation
+without reevaluation and a failed frame retained without a numerical score.
+The Dialanine demo emits its existing legacy H5MSM warning. Peak process
+RSS was 577 MiB on one allowed CPU and one numerical thread, with a 3 GiB
+address-space cap.
+
+The live Jupyter controls passed in Chromium 158 with zero page errors.
+Reopening the moved H5MSM in an independent result window retained scores
+`[1, 0, 1]`. Clicking the zero selected child frame 1 while the parent
+remained at frame 2. The same run rendered glyphs from the panel-only
+popup and cleared them from the canvas popup while retaining the caller's
+sphere. The separate live trajectory control also passed its card movement,
+frame seek, remount, and clear steps. Peak aggregate browser-family RSS was
+2,682 MiB for the combined run and 2,152 MiB for the live control. Each used
+one CPU and a monitored 3 GiB family limit.
+
+The Qt 6.11.2 ownership probe replayed the browser-authored trajectory,
+created a native result with a separate Qt channel, held parent frame 2
+while moving the child to frame 1, and released the child independently.
+Peak process RSS was 525 MiB on one CPU. Rendered Qt receiving remains
+pending on a display with working WebGL. The isolated Xvfb run lacked
+GLX, and the offscreen software run failed to initialize Mol* WebGL.
+The [Qt probe](../devtools/viewer_addon_qt_probe.py) retains the rendered
+journey and the separate ownership mode.
+
+An offline wheel verified addon discovery and all 246 declared resources.
+A fresh installed process replayed the browser-authored recipe with the
+relocated trajectory, then prepared and closed its independent view. Peak
+process RSS was 312 MiB. Full candidate qualification remains under the
+[exact-head recovery report](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
 ## Source capture and panel replay — 2026-11-25
 
 **Replay a recipe** receives either supported JSON profile and verifies the

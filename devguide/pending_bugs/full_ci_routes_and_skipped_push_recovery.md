@@ -695,3 +695,9 @@ Full candidate qualification remains a separate checkpoint.
 The [addon receipt](../viewer_addon_workflow.md#source-capture-and-panel-replay--2026-11-25)
 records the selected native source and live panel replay checks. Full
 candidate source and installed qualification remains separate.
+
+## Portable trajectory scores — 2026-11-25
+
+The [trajectory receipt](../viewer_addon_workflow.md#portable-trajectory-scores--2026-11-25)
+records the selected local controls. Full source and installed candidate
+qualification remains separate.

@@ -150,9 +150,10 @@ class Recipes:
 
         Supply a new H5MSM destination and resolved original atom indices,
         frame and state. The supported profiles are ligand, consensus, complex
-        and receptor modeling, placed evaluation, and rigid or conformer fit.
-        Supply the query as a model or registered revision for evaluation and
-        fit. Returns ``(recipe, result)`` and publishes the snapshot exclusively
+        and receptor modeling, placed evaluation, rigid or conformer fit,
+        and checked pose coverage across a trajectory. Supply the query as a
+        model or registered revision for evaluation, fitting and frame scores.
+        Returns ``(recipe, result)`` and publishes the snapshot exclusively
         after successful execution. The receiving view and its scene are unchanged.
         """
         return source_recipes.capture(

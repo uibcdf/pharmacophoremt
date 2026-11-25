@@ -42,6 +42,7 @@ _METHODS = {
         "show_features",
         "focus_site",
         "prepare_pose",
+        "prepare_frame_scores",
         "remove",
         "set_visible",
     ),
@@ -71,6 +72,7 @@ _METHODS = {
         "evaluate_poses",
         "last_studio_fit",
         "plot_frame_scores",
+        "score_frames",
         "frame_score_report",
         "clear_frame_scores",
         "inspect_saved",
@@ -415,6 +417,40 @@ class Scene:
 
         return host.prepare(
             initialize, title=title or f"{pose.capitalize()} pharmacophore pose"
+        )
+
+    @arg_digest(config=_CONFIG)
+    def prepare_frame_scores(self, inspection, *, title=None, skip_digestion=False):
+        """Prepare an independent trajectory view for a captured frame-score recipe.
+
+        The inspection comes from source recipe capture or replay. The child
+        uses the retained molecular system, query and frame report. Presenting
+        it uses the host's destinations and leaves the caller's scene intact.
+        """
+        from molsysviewer import new_view
+
+        source = inspection["trajectory"]
+        query = inspection["query"]
+        report = deepcopy(inspection["report"])
+        if (
+            report["query_sha256"]
+            != sha256(io.as_json(query).encode("utf-8")).hexdigest()
+        ):
+            raise ValueError("The query differs from the captured frame analysis.")
+        host = self._workspace._view().addons.manager.presentations
+
+        def initialize(child):
+            new_view(source, view=child)
+            child.addons.enable("pharmacophoremt")
+            child_workspace = child.addons.pharmacophoremt
+            child_workspace.scene.show(query)
+            child_workspace.screening._present_frame_scores(
+                report, child_workspace._frame_source_identity()
+            )
+
+        return host.prepare(
+            initialize,
+            title=title or f"Pharmacophore trajectory · {report['model_name']}",
         )
 
     @arg_digest(config=_CONFIG)
@@ -1251,6 +1287,73 @@ class Screening:
         return query, [int(atom) for atom in atoms], n_structures
 
     @arg_digest(config=_CONFIG)
+    def score_frames(
+        self,
+        pharmacophore,
+        molecular_system=None,
+        *,
+        selection=None,
+        structure_index=None,
+        chemical_state="reference",
+        evaluator_options=None,
+        skip_digestion=False,
+    ):
+        """Read native checked pose coverage for each frame of a prepared source.
+
+        Resolve the atom selection once in ``structure_index``. When omitted,
+        use the visible frame or frame zero of an explicit molecular system.
+        Each frame retains its native evaluation, including any failures.
+        """
+        if molecular_system is not None and selection is None:
+            selection = "all"
+        return self._workspace._read(
+            lambda source, selected, frame, state: self._score_frames(
+                pharmacophore, source, selected, frame, state, evaluator_options
+            ),
+            molecular_system,
+            selection,
+            structure_index,
+            chemical_state,
+        )
+
+    def _score_frames(
+        self, pharmacophore, source, selected, frame, state, evaluator_options
+    ):
+        query, atoms, count = self._frame_scope(
+            pharmacophore, source, selected, frame, state
+        )
+        criterion = "checked_pose_coverage"
+        evaluator = screening.PoseEvaluator(query, **(evaluator_options or {}))
+        frames = []
+        for index in range(count):
+            (native,) = evaluator.run(
+                [source],
+                selection=atoms,
+                structure_index=index,
+                chemical_state=state,
+                on_error="record",
+            )
+            frames.append(
+                {
+                    "structure_index": index,
+                    "score": screening.get_screening_score(
+                        native, score_method=criterion
+                    ),
+                    "report": native,
+                }
+            )
+        return {
+            "model_id": pharmacophore if isinstance(pharmacophore, str) else None,
+            "model_name": query.name or "Selected model",
+            "query_sha256": sha256(io.as_json(query).encode("utf-8")).hexdigest(),
+            "selected_atom_indices": atoms,
+            "selection_frame": frame,
+            "chemical_state": state,
+            "score_method": criterion + "@1",
+            "frames": frames,
+        }
+
+    @arg_digest(config=_CONFIG)
     def plot_frame_scores(
         self,
         pharmacophore,
@@ -1267,51 +1370,36 @@ class Screening:
         inspection. A complete scored series opens the trajectory card.
         """
         work = self._workspace
+        if not callable(getattr(work._view(), "on_frame_change", None)):
+            raise RuntimeError(
+                "Frame score plots need MolSysViewer's public frame-change callbacks."
+            )
+
+        def evaluate(source, selected, frame, state):
+            return work._frame_source_identity(), self._score_frames(
+                pharmacophore, source, selected, frame, state, evaluator_options
+            )
+
+        identity, report = work._read(evaluate, None, selection, None, chemical_state)
+        self._present_frame_scores(report, identity)
+        return self.frame_score_report()
+
+    def _present_frame_scores(self, report, identity):
+        work = self._workspace
         view = work._view()
+        if identity != work._frame_source_identity():
+            raise RuntimeError(
+                "The displayed molecular source changed during the evaluation."
+            )
         if not callable(getattr(view, "on_frame_change", None)):
             raise RuntimeError(
                 "Frame score plots need MolSysViewer's public frame-change callbacks."
             )
-        criterion = "checked_pose_coverage"
-
-        def evaluate(source, selected, frame, state):
-            query, atoms, count = self._frame_scope(
-                pharmacophore, source, selected, frame, state
-            )
-            source_identity = work._frame_source_identity()
-            evaluator = screening.PoseEvaluator(query, **(evaluator_options or {}))
-            frames = []
-            for index in range(count):
-                (native,) = evaluator.run(
-                    [source],
-                    selection=atoms,
-                    structure_index=index,
-                    chemical_state=state,
-                    on_error="record",
-                )
-                frames.append(
-                    {
-                        "structure_index": index,
-                        "score": screening.get_screening_score(
-                            native, score_method=criterion
-                        ),
-                        "report": native,
-                    }
-                )
-            return source_identity, {
-                "model_id": pharmacophore if isinstance(pharmacophore, str) else None,
-                "model_name": query.name or "Selected model",
-                "query_sha256": sha256(io.as_json(query).encode("utf-8")).hexdigest(),
-                "selected_atom_indices": atoms,
-                "chemical_state": state,
-                "score_method": criterion + "@1",
-                "frames": frames,
-            }
-
-        identity, report = work._read(evaluate, None, selection, None, chemical_state)
-        if identity != work._frame_source_identity():
-            raise RuntimeError(
-                "The displayed molecular source changed during the evaluation."
+        if [row["structure_index"] for row in report["frames"]] != list(
+            range(msm.get(view.molsys, n_structures=True))
+        ):
+            raise ValueError(
+                "The frame report does not cover the loaded trajectory in its original order."
             )
         scores = [row["score"] for row in report["frames"]]
         report["plotted"] = all(score is not None for score in scores)
@@ -1325,6 +1413,11 @@ class Screening:
                         "score_method": report["score_method"],
                         "selected_atom_indices": report["selected_atom_indices"],
                         "chemical_state": report["chemical_state"],
+                        **(
+                            {"source_sha256": report["source_sha256"]}
+                            if "source_sha256" in report
+                            else {}
+                        ),
                     }
                 ]
             view.trajectory_plot.show(
@@ -1339,7 +1432,6 @@ class Screening:
             view.trajectory_plot.clear(tag=work._frame_score_tag)
         work._frame_scores = (identity, report)
         work._notify()
-        return self.frame_score_report()
 
     @arg_digest(config=_CONFIG)
     def frame_score_report(self, *, skip_digestion=False):

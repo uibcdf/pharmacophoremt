@@ -1611,6 +1611,146 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
         widget.on_unmount(view)
 
 
+def test_portable_frame_scores_replay_independently_on_exact_trajectory(
+    tmp_path, monkeypatch
+):
+    import molsysmt as msm
+
+    from pharmacophoremt._private.smonitor.exceptions import PoseEvaluationError
+    from pharmacophoremt.screening import PoseEvaluator
+    from phmt_test_support.absence_inputs import system
+
+    placed = np.array([[0, 0, 0], [0.15, 0, 0], [0.30, 0, 0]])
+    original_evaluate = PoseEvaluator.evaluate
+    source = system("CCC", placed)
+    source.structures.append(
+        coordinates=puw.quantity([placed + [2, 0, 0], placed], "nm")
+    )
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with msm.view(source, viewer="MolSysViewer") as view:
+        ph = view.addons.pharmacophoremt
+        query = ph.modeler.from_ligand(
+            source, features=["hydrophobicity"], radius="0.08 nm"
+        )
+        model = ph.models.add(query)
+        direct = ph.screening.score_frames(query, source, structure_index=1)
+        assert direct["selection_frame"] == 1
+        assert [row["score"] for row in direct["frames"]] == [1, 0, 1]
+        assert not view.trajectory_plot.records()
+        view.set_structure(1)
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        sent = []
+        widget.send = sent.append
+        widget.on_mount(view)
+        path = tmp_path / "trajectory.h5msm"
+        widget.handle_action(
+            view,
+            "review_frame_scores",
+            {
+                "model_id": model,
+                "selection": "all",
+                "chemical_state": "reference",
+                "source_snapshot": str(path),
+            },
+        )
+        widget.handle_action(
+            view, "confirm_source", {"review": sent[-1]["review"], "model_id": model}
+        )
+        source_recipe = sent[-1]["source_recipe"]
+        assert sent[-1]["trajectory_view"]["slot"] == "capture"
+        assert source_recipe["options"]["structure_index"] == 1
+        assert source_recipe["options"]["score_method"] == "checked_pose_coverage@1"
+        assert ph.screening.frame_score_report() is None
+        assert view.current_structure_index == 1 and not view.trajectory_plot.records()
+        widget.on_unmount(view)
+
+    relocated = path.rename(tmp_path / "relocated.h5msm")
+    with molsysviewer.demo["dialanine"] as receiver:
+        workspace = receiver.addons.pharmacophoremt
+        receiver.shapes.add_sphere(
+            center="[0, 0, 0] nm", radius="0.15 nm", tag="unrelated"
+        )
+        widget = receiver.addons.resolve_panel_widget(
+            "pharmacophoremt", "pharmacophore"
+        )
+        messages = []
+        widget.send = messages.append
+        widget.on_mount(receiver)
+        values = {
+            "text": json.dumps(source_recipe),
+            "base_dir": str(tmp_path),
+            "replay_request": 4,
+        }
+        widget.handle_action(receiver, "replay_recipe", values)
+        assert "trajectory.h5msm · missing" in messages[-1]["replay_result"]["text"]
+        widget.handle_action(
+            receiver, "replay_recipe", {**values, "paths": {"source": str(relocated)}}
+        )
+        result = messages[-1]["replay_result"]
+        assert "Frame 1 · coverage 0" in result["text"]
+        assert result["trajectory_view"]["slot"] == "replay"
+
+        def forbidden(*args, **kwargs):
+            pytest.fail(
+                "Preparing and navigating the child must use the retained report."
+            )
+
+        monkeypatch.setattr(PoseEvaluator, "evaluate", forbidden)
+        widget.handle_action(
+            receiver,
+            "prepare_trajectory_view",
+            {"trajectory_token": result["trajectory_view"]["token"]},
+        )
+        handle = messages[-1]["trajectory_view"]["handle"]
+        host = receiver.addons.manager.presentations
+        child = host.get(handle)
+        assert child.addons.is_enabled("pharmacophoremt")
+        child_report = child.addons.pharmacophoremt.screening.frame_score_report()
+        assert child_report["source_current"] and child_report["plotted"]
+        assert child_report["source_sha256"] == source_recipe["source"]["sha256"]
+        assert [row["score"] for row in child_report["frames"]] == [1, 0, 1]
+        assert (
+            child.trajectory_plot.records()[0]["series"][0]["observation"][
+                "source_sha256"
+            ]
+            == child_report["source_sha256"]
+        )
+        child.set_structure(1)
+        assert (
+            child.current_structure_index == 1 and receiver.current_structure_index == 0
+        )
+        assert (
+            receiver.shapes.tags() == ["unrelated"]
+            and workspace.screening.frame_score_report() is None
+        )
+        widget.on_unmount(receiver)
+        assert host.records() == []
+
+        @wraps(original_evaluate)
+        def unavailable(self, *args, **kwargs):
+            if kwargs.get("structure_index") == 1:
+                raise PoseEvaluationError(
+                    pose_id=0, stage="source", reason="unavailable control frame"
+                )
+            return original_evaluate(self, *args, **kwargs)
+
+        monkeypatch.setattr(PoseEvaluator, "evaluate", unavailable)
+        partial = workspace.recipes.replay(source_recipe, paths={"source": relocated})[
+            "result"
+        ]
+        handle = workspace.scene.prepare_frame_scores(partial)
+        child = host.get(handle)
+        assert child.trajectory_plot.records() == []
+        report = child.addons.pharmacophoremt.screening.frame_score_report()
+        assert not report["plotted"]
+        assert [row["score"] for row in report["frames"]] == [1, None, 1]
+        assert (
+            "unavailable control frame"
+            in report["frames"][1]["report"]["error"]["message"]
+        )
+        host.close(handle)
+
+
 def test_complex_model_from_stored_native_observations(tmp_path):
     import molsysmt as msm
 

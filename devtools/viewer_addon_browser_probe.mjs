@@ -246,6 +246,10 @@ async function validateCohortAndPlot(){
  await page.screenshot({path:base+'/pharmacophore-frame-plot.png'});
 }
 async function inspectLinkedFrameScores(){
+ const addons = page.getByRole('button',{name:'Add-ons',exact:true});
+ if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await addons.click();
+ await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
  await page.getByTitle('Dock panel (Split)',{exact:true}).click();
  await page.getByTitle('Float panel',{exact:true}).waitFor({state:'visible'});
  await page.getByText('Build and evaluate',{exact:true}).click();
@@ -286,6 +290,111 @@ async function inspectLinkedFrameScores(){
  await card.waitFor({state:'detached'});
  await report.waitFor({state:'hidden'});
  results.push({control:'remount retains the inspected frame and clear removes the addon card'});
+}
+
+async function inspectPortableFrameScores(){
+ const addons = page.getByRole('button',{name:'Add-ons',exact:true});
+ if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await addons.click();
+ await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
+ await page.getByText('Build and evaluate',{exact:true}).click();
+ await page.locator('#pharmt-model').selectOption({index:1});
+ await page.locator('#pharmt-selection').fill('atom_index < 3');
+ await page.getByLabel('Save molecular snapshot for replay',{exact:true}).fill('score-source.h5msm');
+ await page.getByRole('button',{name:'Review frame scores',exact:true}).click();
+ await page.locator('#pharmt-result').filter({hasText:'all 3 loaded frames'}).waitFor();
+ await confirmReviewedAction();
+ const recipe = await downloadRecipe(page.getByRole('button',{name:'Download source recipe',exact:true}),'frame-score-recipe.json');
+ assert.equal(recipe.operation,'score_frames');
+ assert.equal(recipe.options.score_method,'checked_pose_coverage@1');
+ assert.deepEqual(recipe.options.selection,[0,1,2]);
+ assert.equal(await page.locator('[data-molsysviewer-datacard^="pharmacophoremt:frame-scores:"]').count(),0);
+ await cell('view.set_structure(2)', 'view.current_structure_index');
+ fs.renameSync(base+'/notebooks/score-source.h5msm',base+'/notebooks/relocated-trajectory.h5msm');
+ await page.getByText('Replay a recipe',{exact:true}).click();
+ await page.getByLabel('Recipe JSON',{exact:true}).setInputFiles(base+'/notebooks/frame-score-recipe.json');
+ await page.getByText('Relocated files',{exact:true}).click();
+ await page.locator('[data-replay-role="source"] input').fill('relocated-trajectory.h5msm');
+ await page.getByRole('button',{name:'Replay recipe',exact:true}).click();
+ await page.locator('#pharmt-replay-report').filter({hasText:'Frame 1 · coverage 0'}).waitFor();
+ await page.getByRole('button',{name:'Prepare trajectory view',exact:true}).click();
+ const popupPromise = page.waitForEvent('popup');
+ await page.getByRole('button',{name:'Open trajectory in a window',exact:true}).click();
+ const popup = await popupPromise;
+ popup.on('pageerror',error => errors.push(`Trajectory popup: ${error}`));
+ const svg = popup.locator('[data-molsysviewer-datacard^="pharmacophoremt:frame-scores:"] svg:has(polyline)');
+ await clickPlotFrame(svg,1);
+ const control = await cell([
+   'import asyncio',
+   'host = view.addons.manager.presentations',
+   'record, = host.records()',
+   'child = host.get(record["id"])',
+   'for _ in range(20):',
+   '    if child.current_structure_index == 1: break',
+   '    await asyncio.sleep(0.1)',
+   'evidence = child.addons.pharmacophoremt.screening.frame_score_report()',
+ ].join('\n'),'[view.current_structure_index, child.current_structure_index, host.records()[0]["destination"], evidence["source_sha256"], [row["score"] for row in evidence["frames"]], view.shapes.tags()]');
+ assert.deepEqual(control,[2,1,'window',recipe.source.sha256,[1,0,1],['unrelated-control']]);
+ await popup.screenshot({path:base+'/portable-trajectory-popup.png'});
+ await popup.close();
+ assert.deepEqual(await cell('for _ in range(20):\n    if not host.records(): break\n    await asyncio.sleep(0.1)', 'host.records()'),[]);
+ results.push({control:'a relocated trajectory recipe keeps its scores and uses independent window frame authority',frames:control.slice(0,3),scores:control[4]});
+}
+
+async function inspectHostPopups(){
+ const selectAddon = async (target) => {
+  const addTab = '[data-molsysviewer-addon-workspace-tab=pharmacophoremt]';
+  await target.waitForFunction(selector => {
+   if (document.querySelector('#pharmt-render')?.getClientRects().length) return true;
+   if (document.querySelector(selector)?.getClientRects().length) return true;
+   const addons = [...document.querySelectorAll('button')].find(button =>
+     button.textContent.trim()==='Add-ons' && button.getClientRects().length);
+   if (addons) addons.click();
+   return false;
+  }, addTab);
+  if (!await target.locator('#pharmt-render').isVisible()) await target.locator(addTab).click();
+  await target.locator('#pharmt-render').waitFor();
+ };
+ await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await selectAddon(page);
+ const panelOpened = page.waitForEvent('popup');
+ await page.getByTitle('Popout panel to external window',{exact:true}).click();
+ const panel = await panelOpened;
+ panel.on('pageerror',error => errors.push(`Add-ons popup: ${error}`));
+ await selectAddon(panel);
+ await panel.locator('#pharmt-render').click();
+ await panel.locator('#pharmt-status').filter({hasText:'Rendered.'}).waitFor();
+ assert.deepEqual((await cell('', 'view.shapes.tags()')).sort(),['pharmt-site:0','pharmt-site:1','unrelated-control']);
+ results.push({control:'the panel-only popup renders two glyphs on the owning source'});
+ await panel.close();
+
+ const trigger = page.getByTitle('Open popup',{exact:true});
+ if (!await trigger.isVisible()) {
+  const controls = page.getByRole('button',{name:'Show canvas controls',exact:true});
+  if (await controls.isVisible()) await controls.press('Enter');
+ }
+ const canvasOpened = page.waitForEvent('popup');
+ await trigger.click();
+ const canvas = await canvasOpened;
+ canvas.on('pageerror',error => errors.push(`Canvas popup: ${error}`));
+ await canvas.locator('canvas').first().waitFor({state:'visible'});
+ if (!await canvas.getByRole('button',{name:'Add-ons',exact:true}).isVisible()) {
+  const controls = canvas.getByRole('button',{name:'Show canvas controls',exact:true});
+  if (await controls.isVisible()) await controls.press('Enter');
+  const mode = canvas.getByTitle('Panel mode (N / W)',{exact:true});
+  if (await mode.isVisible()) await mode.press('Enter');
+ }
+ await selectAddon(canvas);
+ await canvas.locator('#pharmt-clear').click();
+ const cleared = await cell([
+   'import asyncio',
+   'for _ in range(30):',
+   '    if view.shapes.tags() == ["unrelated-control"]: break',
+   '    await asyncio.sleep(0.1)',
+ ].join('\n'),'[view.shapes.tags(), sum(event["event"] == "panel_clear_pharmacophore" for event in runtime.event_log)]');
+ assert.deepEqual(cleared,[['unrelated-control'],1]);
+ await canvas.close();
+ results.push({control:'the canvas popup clears addon glyphs and retains the unrelated source shape'});
 }
 async function reopenWorkspaceProject(){
  await page.getByText('Save and reopen a project',{exact:true}).click();
@@ -614,7 +723,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','linked_frame_scores','portable_frame_scores','host_popups'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (!await addonTab.isVisible()) {
    const hotspot = page.getByRole('button',{name:'Show canvas controls',exact:true});
@@ -654,6 +763,11 @@ try{
   await inspectRankedSavedPose();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'source_recipe') {
   await captureAndReplayMolecularSource();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'portable_frame_scores') {
+  await inspectPortableFrameScores();
+  await inspectHostPopups();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'host_popups') {
+  await inspectHostPopups();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

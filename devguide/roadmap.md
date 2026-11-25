@@ -16,7 +16,9 @@ versioned criterion. Open original and fitted saved poses when their exact
 prepared input is bound to the native run. Download and replay exact saved
 operation recipes for those results and paired comparisons. Capture the
 exact native molecular source for reviewed modeling and fitting, and replay
-both recipe profiles from the panel. Qualify the remaining host journeys.
+both recipe profiles from the panel. Frame scores replay against the exact
+captured trajectory and can open an independent receiving view. Qualify
+the remaining host journeys from the addon redesign plan.
 [Workflow and evidence](viewer_addon_workflow.md#source-capture-and-panel-replay--2026-11-25)
 
 ## Managed query overlays after Viewer replay — 2026-11-25

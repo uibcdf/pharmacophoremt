@@ -21,7 +21,7 @@ from .project import (
 
 FORMAT = "pharmacophoremt.viewer-source-recipe@1"
 _COMMON = {"structure_index", "chemical_state"}
-_SCREENS = {"evaluate", "evaluate_poses"}
+_SCREENS = {"evaluate", "evaluate_poses", "score_frames"}
 _METHOD_OPTIONS = {
     "from_ligand": (set(), {"features", "radius", "name"}),
     "from_ligands": ({"method", "options"}, set()),
@@ -32,6 +32,7 @@ _METHOD_OPTIONS = {
     ),
     "evaluate": (set(), set()),
     "evaluate_poses": ({"method", "evaluator_options"}, {"evaluation_options"}),
+    "score_frames": ({"score_method"}, set()),
 }
 CONSENSUS_LIMITS = {
     "aligned": {"max_matrix_entries": 100_000},
@@ -104,6 +105,11 @@ def _settings(operation, options):
         _consensus_settings(options)
     elif operation == "evaluate_poses":
         _fit_settings(options)
+    elif (
+        operation == "score_frames"
+        and options["score_method"] != "checked_pose_coverage@1"
+    ):
+        raise ValueError("Choose checked_pose_coverage@1 for a frame score recipe.")
     return options
 
 
@@ -184,7 +190,14 @@ def _receive_document(document):
     return operation, options, dict(file), query
 
 
-def _run(work, operation, source, query, options):
+def _run(work, operation, source, query, options, source_identity):
+    if operation == "score_frames":
+        settings = {
+            key: value for key, value in options.items() if key != "score_method"
+        }
+        report = work.screening.score_frames(query, molecular_system=source, **settings)
+        report["source_sha256"] = source_identity["sha256"]
+        return {"trajectory": source, "query": query, "report": report}
     if operation in _SCREENS:
         return getattr(work.screening, operation)(
             query, molecular_system=source, **options
@@ -250,6 +263,14 @@ def capture(
             raise ValueError("Review the current molecular source before capturing it.")
         if panel:
             _panel_axes(*msm.get(system, n_atoms=True, n_structures=True))
+        if operation == "score_frames":
+            work.screening._frame_scope(
+                query,
+                system,
+                options["selection"],
+                options["structure_index"],
+                options["chemical_state"],
+            )
         msm.h5msm.write(system, str(staged), format_version="1.0")
 
     with TemporaryDirectory(dir=path.parent, prefix=".phmt-source-") as directory:
@@ -257,7 +278,14 @@ def capture(
         work._read(save, None, "all", None, "reference")
         with _asset(staged, max_bytes) as (stream, size):
             recipe["source"] = {"file": path.name, **_binary_identity(stream, size)}
-            result = _run(work, operation, msm.h5msm.read(str(staged)), query, options)
+            result = _run(
+                work,
+                operation,
+                msm.h5msm.read(str(staged)),
+                query,
+                options,
+                recipe["source"],
+            )
         os.link(staged, path)
     return recipe, result
 
@@ -283,7 +311,9 @@ def replay(work, recipe, base_dir, paths, max_bytes, *, panel=False):
             return msm.h5msm.read(str(exact))
 
     status, source = _verify_asset("source", path, ref, receive)
-    result = None if source is None else _run(work, operation, source, query, options)
+    result = (
+        None if source is None else _run(work, operation, source, query, options, ref)
+    )
     return {
         "status": "unresolved" if source is None else "replayed",
         "operation": operation,
