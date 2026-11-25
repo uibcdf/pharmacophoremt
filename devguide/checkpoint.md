@@ -17,12 +17,16 @@ and inspection of attached saved-run snapshots.
 [Current workflow and evidence](viewer_addon_workflow.md#view-scoped-workspace--2026-11-24) ·
 [Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
 
-The next scientific increment is Studio consensus from multiple prepared
-ligands and inspection of original and fitted poses. Free placement,
-dragging and stable batch picking still need public Viewer receiving.
+Studio now builds aligned, aligned-clique and rigid consensus from distinct
+prepared ligand selections. It fits poses on one frame or a prepared ensemble
+and can open the original and fitted geometry in independent host views.
+[Consensus, pose workflow and evidence](viewer_addon_workflow.md#consensus-and-independent-poses--2026-11-24)
+
+The next implementation increment is prepared-library plan review in Studio,
+followed by bounded execution and exclusive recovery through the native writer.
+Free placement, dragging and stable batch picking still need public Viewer receiving.
 Filled disk and per-site opacity remain tracked in
 [MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361).
-Studio library acquisition and recoverable job launch are subsequent increments.
 
 ## BindingMT regional recognition handoff — 2026-11-24
 

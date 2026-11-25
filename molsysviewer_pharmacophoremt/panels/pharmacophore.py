@@ -11,6 +11,30 @@ from molsysviewer.addons import AddonPanelWidget
 from pharmacophoremt import pyunitwizard as puw
 
 from ..runtime import ensure_runtime, record_event
+from ..workspace import _ligand_selections
+
+_CONSENSUS_LABELS = {
+    "aligned": "Aligned to the first ligand",
+    "aligned_cliques": "Aligned, alternative hypotheses",
+    "rigid": "Rigid consensus",
+}
+_CONSENSUS_LIMITS = {
+    "aligned": {"max_matrix_entries": 100_000},
+    "aligned_cliques": {
+        "max_graph_nodes": 64,
+        "max_cliques": 200,
+        "max_combinations": 200,
+    },
+    "rigid": {
+        "max_graph_nodes": 64,
+        "max_cliques": 200,
+        "max_trials": 1000,
+        "max_fits": 50,
+        "max_layouts": 50,
+        "max_combinations": 200,
+        "max_matrix_entries": 100_000,
+    },
+}
 
 _ESM = """
 function render({ model, el }) {
@@ -109,7 +133,35 @@ function render({ model, el }) {
           <label>Names of stored MolSysMT analyses <input id="pharmt-interaction-names" placeholder="Separate names with commas"></label>
           <button data-action="review_complex">Review complex model</button>
         </details>
+        <details class="pharmt-task">
+          <summary>Ligand consensus</summary>
+          <label>Prepared ligand selections, one per line <textarea id="pharmt-ligands" rows="3"></textarea></label>
+          <label>Method <select id="pharmt-consensus-method">
+            <option value="aligned">Aligned to the first ligand</option>
+            <option value="aligned_cliques">Aligned, alternative hypotheses</option>
+            <option value="rigid">Rigid consensus</option>
+          </select></label>
+          <label><input id="pharmt-aligned-frame" type="checkbox"> Ligands already share an aligned frame</label>
+          <label>Minimum supporting ligands <input id="pharmt-min-support" type="number" value="2" min="2" max="8" step="1"></label>
+          <label>Center tolerance <input id="pharmt-consensus-tolerance" value="1.5 angstrom"></label>
+          <button data-action="review_consensus">Review ligand consensus</button>
+        </details>
+        <details class="pharmt-task">
+          <summary>Fit a ligand pose</summary>
+          <label>Maximum rigid trials <input id="pharmt-pose-trials" type="number" value="1000" min="1" max="10000" step="1"></label>
+          <label>Prepared conformer frames <input id="pharmt-conformer-frames" placeholder="Current frame, or e.g. 0, 3, 5"></label>
+          <button data-action="review_rigid_pose">Review rigid fitting</button>
+        </details>
         <pre id="pharmt-result" aria-live="polite"></pre>
+        <div id="pharmt-poses" hidden>
+          <p id="pharmt-pose-label"></p>
+          <label>Pose <select id="pharmt-pose"></select></label>
+          <div class="pharmt-actions">
+            <button data-action="prepare_pose">Prepare pose view</button>
+            <button data-destination="notebook">Show below the notebook cell</button>
+            <button data-destination="window">Open in a window</button>
+          </div>
+        </div>
         <textarea id="pharmt-recipe" rows="4" readonly aria-label="Python recipe" hidden></textarea>
       </details>
       <details class="pharmt-task">
@@ -205,6 +257,7 @@ function render({ model, el }) {
   let reviewToken = null;
   let reviewRequest = 0;
   let mounted = true;
+  let poseViews = { poses: [], handles: {}, destinations: [] };
   const actions = new AbortController();
   const listen = { signal: actions.signal };
   const sourceFields = () => ({
@@ -222,11 +275,22 @@ function render({ model, el }) {
 
   function onState(msg) {
     if (msg?.type === "state") applyState(msg.state);
+    if (msg?.type === "presentation_closed") {
+      for (const [pose, id] of Object.entries(poseViews.handles)) {
+        if (id === msg.id) delete poseViews.handles[pose];
+      }
+      updatePoseControls();
+    }
     if (msg?.type !== "phmt-workspace") return;
     fill("model", msg.models, msg.selected);
     fill("candidate", msg.models);
     fill("overlay", msg.overlays, msg.overlay);
     fill("run", msg.runs);
+    if (msg.pose_views) {
+      poseViews = msg.pose_views;
+      updatePoseControls();
+    }
+    if (msg.review_request != null && msg.review_request !== reviewRequest) return;
     if (msg.message !== undefined) find("work-status").textContent = msg.message;
     if (msg.result !== undefined) find("result").textContent = msg.result;
     if (msg.sites !== undefined) find("sites").textContent = msg.sites;
@@ -250,6 +314,40 @@ function render({ model, el }) {
     }
   }
 
+  function updatePoseControls() {
+    const previous = value("pose");
+    const choices = poseViews.poses.map(pose => ({
+      id: pose, label: pose === "original" ? "Original" : "Fitted",
+    }));
+    const selected = poseViews.poses.includes(previous) ? previous : poseViews.poses[0];
+    fill("pose", choices, selected);
+    find("poses").hidden = !choices.length || !poseViews.destinations.length;
+    find("pose-label").textContent = poseViews.label || "";
+    const handle = poseViews.handles[value("pose")];
+    el.querySelector('[data-action="prepare_pose"]').disabled = !selected || Boolean(handle);
+    for (const button of el.querySelectorAll("[data-destination]")) {
+      button.hidden = !poseViews.destinations.includes(button.dataset.destination);
+      button.disabled = !handle;
+    }
+  }
+
+  find("pose").addEventListener("change", updatePoseControls, listen);
+  for (const button of el.querySelectorAll("[data-destination]")) {
+    button.addEventListener("click", async () => {
+      const handle = poseViews.handles[value("pose")];
+      if (!handle) return;
+      button.disabled = true;
+      try {
+        const notice = await model.present_view(handle, button.dataset.destination);
+        if (mounted) find("work-status").textContent = notice || "";
+      } catch (error) {
+        if (mounted) find("work-status").textContent = String(error);
+      } finally {
+        if (mounted) updatePoseControls();
+      }
+    }, listen);
+  }
+
   function showGeometry() {
     const geo = value("geometry");
     for (const label of el.querySelectorAll("[data-geometry]")) {
@@ -266,15 +364,23 @@ function render({ model, el }) {
   }
   find("geometry").addEventListener("change", showGeometry, listen);
   find("anchor").addEventListener("change", showGeometry, listen);
-  const reviewTasks = ["review_build", "review_evaluate", "review_receptor", "review_complex"];
+  const reviewTasks = ["review_build", "review_evaluate", "review_receptor", "review_complex",
+    "review_consensus", "review_rigid_pose"];
   for (const id of ["selection", "state", "state-index", "model",
-    "donor-offsets", "aromatic-offsets", "projection-radius", "max-models", "interaction-names"]) {
+    "donor-offsets", "aromatic-offsets", "projection-radius", "max-models", "interaction-names",
+    "ligands", "consensus-method", "aligned-frame", "min-support", "consensus-tolerance",
+    "pose-trials", "conformer-frames"]) {
     find(id).addEventListener("input", () => {
       reviewRequest += 1;
       confirm.disabled = true;
       reviewToken = null;
     }, listen);
   }
+  function updateConsensusControls() {
+    find("aligned-frame").closest("label").hidden = value("consensus-method") === "rigid";
+  }
+  find("consensus-method").addEventListener("change", updateConsensusControls, listen);
+  updateConsensusControls();
   const send = (id, payload) => model.send({ type: "action", id, payload });
   find("file").addEventListener("change", async () => {
     const file = find("file").files[0];
@@ -313,6 +419,15 @@ function render({ model, el }) {
       });
       if (id === "review_complex") payload.interaction_names =
         value("interaction-names").split(",").map(x => x.trim()).filter(Boolean);
+      if (id === "review_consensus") Object.assign(payload, {
+        selections: value("ligands").split("\\n").map(x => x.trim()).filter(Boolean),
+        method: value("consensus-method"), aligned_frame: find("aligned-frame").checked,
+        min_support: optional("min-support"), distance_tolerance: value("consensus-tolerance").trim(),
+      });
+      if (id === "review_rigid_pose") Object.assign(payload, {
+        max_trials: optional("pose-trials"), conformer_frames: value("conformer-frames").trim(),
+      });
+      if (id === "prepare_pose") payload.pose = value("pose");
       if (id === "compare_models") Object.assign(payload, {
         candidate: value("candidate"), shared_frame: find("shared-frame").checked,
       });
@@ -448,10 +563,14 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
     def on_mount(self, view: Any) -> None:
         runtime = ensure_runtime(view)
         self.push_state(self._build_state(runtime))
-        view.addons.pharmacophoremt._panels.add(self)
+        workspace = view.addons.pharmacophoremt
+        self._inspection = workspace._last_studio_fit
+        workspace._panels.add(self)
 
     def on_unmount(self, view: Any) -> None:
         view.addons.pharmacophoremt._panels.discard(self)
+        self._release_pose_views(view)
+        self._inspection = None
         self._review = None
 
     def handle_action(self, view: Any, action_id: str, payload: dict) -> None:
@@ -522,6 +641,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             {"id": key, "label": run["label"]}
             for key, run in workspace._saved_runs.items()
         ]
+        if getattr(self, "_inspection", None) and "pose_views" not in state:
+            state["pose_views"] = self._pose_views(workspace._view())
         self.send(
             {
                 "type": "phmt-workspace",
@@ -537,7 +658,12 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
-            self._refresh_workspace(workspace, message=str(exc)[:1000], review=None)
+            self._refresh_workspace(
+                workspace,
+                message=str(exc)[:1000],
+                review=None,
+                review_request=values.get("review_request"),
+            )
 
     def _perform(self, view, workspace, action, values):
         model_id = values.get("model_id")
@@ -559,6 +685,11 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             sites = [
                 f"{index}. {', '.join(site['features'])} · {site['shape']} · "
                 f"{'essential' if site['essential'] else 'optional'} · weight {site['weight']:g}"
+                + (
+                    f" · supported by {', '.join(site['supporting_ligands'][:8])}"
+                    if site.get("supporting_ligands")
+                    else ""
+                )
                 for index, site in enumerate(summary["sites"][:30])
             ]
             if summary["n_sites"] > len(sites):
@@ -643,10 +774,14 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             "review_evaluate",
             "review_receptor",
             "review_complex",
+            "review_consensus",
+            "review_rigid_pose",
         }:
-            return self._review_source(view, workspace, action, values)
+            return self._review_source(workspace, action, values)
         elif action == "confirm_source":
             return self._confirm_source(workspace, values)
+        elif action == "prepare_pose":
+            return self._prepare_pose(view, workspace, values["pose"])
         else:
             return
         self._refresh_workspace(workspace, **{"message": "", **state})
@@ -713,9 +848,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             message += f" {len(overlay['omitted'])} sites have no display profile."
         return {"selected": key, "overlay": key, "message": message}
 
-    def _review_source(self, view, workspace, action, values):
+    def _review_source(self, workspace, action, values):
         model_id = values["model_id"]
-        if action == "review_evaluate":
+        if action in {"review_evaluate", "review_rigid_pose"}:
             workspace._model(self._selected(model_id))
 
         def resolve(source, selection, frame, state):
@@ -730,10 +865,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             return [int(atom) for atom in atoms], frame
 
         chemical_state = values["chemical_state"]
-        selection, frame = workspace._read(
-            resolve, None, values["selection"], None, chemical_state
-        )
         projection = {}
+        if action == "review_consensus":
+            selection, frame, projection = self._review_ligands(workspace, values)
+        else:
+            selection, frame = workspace._read(
+                resolve, None, values["selection"], None, chemical_state
+            )
         if action == "review_receptor":
             projection = {
                 key: values[key]
@@ -756,6 +894,29 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     "Enter the names of interaction analyses stored on the view's MolSys."
                 )
             projection = {"interaction_names": names}
+        elif action == "review_rigid_pose":
+            trials = values["max_trials"]
+            if type(trials) is not int or not 1 <= trials <= 10_000:
+                raise ValueError(
+                    "Choose 1–10,000 trials in Studio or set a larger budget in Python."
+                )
+            projection = {
+                "method": "rigid",
+                "evaluator_options": {"max_trials": trials},
+            }
+            if values.get("conformer_frames"):
+                frames = self._review_conformers(workspace, values["conformer_frames"])
+                if trials * len(frames) > 10_000:
+                    raise ValueError(
+                        "Choose at most 10,000 total candidate trials in Studio."
+                    )
+                projection.update(
+                    method="conformers",
+                    evaluation_options={
+                        "structure_indices": frames,
+                        "on_error": "record",
+                    },
+                )
         token = uuid4().hex
         self._review = (
             token,
@@ -767,9 +928,22 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             chemical_state,
             projection,
         )
-        indices = ", ".join(map(str, selection[:12]))
-        suffix = ", …" if len(selection) > 12 else ""
-        result = f"Frame {frame} · chemical state {chemical_state} · {len(selection)} atoms ({indices}{suffix})"
+        result = f"Frame {frame} · chemical state {chemical_state}"
+        if action == "review_consensus":
+            details = " · ".join(
+                f"ligand {index}: {len(atoms)} atoms"
+                for index, atoms in enumerate(selection, 1)
+            )
+            method = projection["method"]
+            settings = ", ".join(
+                f"{key.replace('_', ' ')}: {value}"
+                for key, value in projection["options"].items()
+            )
+            result += f"\n{_CONSENSUS_LABELS[method]} · {details}\n{settings}"
+        else:
+            indices = ", ".join(map(str, selection[:12]))
+            suffix = ", …" if len(selection) > 12 else ""
+            result += f" · {len(selection)} atoms ({indices}{suffix})"
         if action == "review_receptor":
             result += (
                 f"\nDonor offsets {projection['donor_distances']} · "
@@ -778,6 +952,14 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             )
         elif action == "review_complex":
             result += "\nStored analyses: " + ", ".join(projection["interaction_names"])
+        elif action == "review_rigid_pose":
+            if projection["method"] == "conformers":
+                result += (
+                    f"\nPrepared frames {frames} · up to {trials} candidate trials per frame"
+                    "\nEach frame uses the displayed atom selection."
+                )
+            else:
+                result += f"\nRigid fit · up to {trials} candidate trials · supplied pose checked separately"
         self._refresh_workspace(
             workspace,
             result=result,
@@ -785,6 +967,68 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             recipe="",
             review_request=values.get("review_request"),
         )
+
+    @staticmethod
+    def _review_ligands(workspace, values):
+        selections = values["selections"]
+        method = values["method"]
+        support = values["min_support"]
+        if not isinstance(selections, list) or not 2 <= len(selections) <= 8:
+            raise ValueError(
+                "Enter 2–8 prepared ligand selections or use Python for more."
+            )
+        if method not in _CONSENSUS_LIMITS:
+            raise ValueError("Choose a consensus method.")
+        if method != "rigid" and values["aligned_frame"] is not True:
+            raise ValueError("Confirm that the ligands already share an aligned frame.")
+        if type(support) is not int or not 2 <= support <= len(selections):
+            raise ValueError(
+                "Supporting ligands must be between two and the number of selections."
+            )
+        settings = {
+            "min_support": support,
+            "distance_tolerance": values["distance_tolerance"],
+            **_CONSENSUS_LIMITS[method],
+        }
+        groups, frame = workspace._read(
+            lambda source, groups, frame, state: (
+                _ligand_selections(source, groups, frame, state),
+                frame,
+            ),
+            None,
+            selections,
+            None,
+            values["chemical_state"],
+        )
+        return groups, frame, {"method": method, "options": settings}
+
+    @staticmethod
+    def _review_conformers(workspace, text):
+        try:
+            frames = [int(part) for part in text.split(",")]
+        except (AttributeError, ValueError) as error:
+            raise ValueError(
+                "Enter comma-separated, zero-based conformer frame indices."
+            ) from error
+        if not 1 <= len(frames) <= 8 or len(set(frames)) != len(frames):
+            raise ValueError("Choose up to eight distinct prepared frames in Studio.")
+        count = workspace._read(
+            lambda source, *_: msm.get(source, n_structures=True),
+            None,
+            "all",
+            None,
+            "reference",
+        )
+        if any(frame < 0 or frame >= count for frame in frames):
+            raise ValueError(f"Choose conformer frames between 0 and {count - 1}.")
+        return frames
+
+    def _show_first_hypothesis(self, workspace, models, *, result, recipe):
+        revisions = workspace.models._add_many(models)
+        self._refresh_workspace(workspace, result=result, review=None, recipe=recipe)
+        if revisions:
+            workspace.scene.show(revisions[0])
+            self._refresh_workspace(workspace, **self._shown(workspace, revisions[0]))
 
     def _confirm_source(self, workspace, values):
         review = getattr(self, "_review", None)
@@ -826,44 +1070,157 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         elif action == "review_receptor":
             options.update(projection)
             report = workspace.modeler.from_receptor(**options)
-            revisions = [workspace.models.add(model) for model in report["models"]]
             enumerated = report["report"]["enumeration"]
             result = (
-                f"{len(revisions)} hypotheses · {enumerated['total_possible']} possible · "
+                f"{len(report['models'])} hypotheses · {enumerated['total_possible']} possible · "
                 f"{'complete' if report['complete'] else 'incomplete enumeration'}"
             )
             recipe = (
                 "ph = view.addons.pharmacophoremt\n"
                 f"report = ph.modeler.from_receptor(**{options!r})"
             )
-            self._refresh_workspace(
-                workspace, result=result, review=None, recipe=recipe
+            self._show_first_hypothesis(
+                workspace, report["models"], result=result, recipe=recipe
             )
-            if revisions:
-                workspace.scene.show(revisions[0])
-                self._refresh_workspace(
-                    workspace, **self._shown(workspace, revisions[0])
+        elif action == "review_consensus":
+            options["selections"] = options.pop("selection")
+            options.update(projection)
+            report = workspace.modeler.from_ligands(**options)
+            models = [report] if projection["method"] == "aligned" else report["models"]
+            recipe = (
+                "ph = view.addons.pharmacophoremt\n"
+                f"outcome = ph.modeler.from_ligands(**{options!r})"
+            )
+            label = _CONSENSUS_LABELS[projection["method"]]
+            result = (
+                f"{label} · {len(selection)} ligands · {len(models)} consensus models"
+            )
+            self._show_first_hypothesis(workspace, models, result=result, recipe=recipe)
+        elif action == "review_rigid_pose":
+            options.update(projection)
+            inspection = workspace.screening.evaluate_poses(model_id, **options)
+            self._release_pose_views(workspace._view())
+            workspace._last_studio_fit = inspection
+            self._inspection = inspection
+            report = inspection["report"]
+            result = self._pose_report_text(report)
+            if projection["method"] == "conformers":
+                ensemble = report["ensemble"]
+                best = report["best_conformer_index"]
+                result += (
+                    f"\n{ensemble['n_evaluated']} of {ensemble['n_requested']} frames evaluated"
+                    f" · {ensemble['n_failed']} failed · "
+                    + ("pose unresolved" if best is None else f"selected frame {best}")
                 )
+                result += "\n" + "\n".join(
+                    f"Frame {record['conformer_index']} · {record['status']} · fit {record['fit_value']}"
+                    for record in report["conformers"]
+                )
+            else:
+                result += (
+                    f"\nRigid search: {report['search']['n_trials']} trials, "
+                    f"{report['search']['n_fitted']} fittings"
+                )
+            if (
+                inspection["original"] is not None
+                and inspection["fitted"] is None
+                and not inspection["pose_errors"]
+            ):
+                result += "\nThe selected result retained the original pose."
+            for pose, message in inspection["pose_errors"].items():
+                result += f"\nUnable to capture the {pose} view: {message[:200]}"
+            recipe = (
+                "ph = view.addons.pharmacophoremt\n"
+                f"inspection = ph.screening.evaluate_poses({model_id!r}, **{options!r})"
+            )
+            self._refresh_workspace(
+                workspace,
+                result=result,
+                review=None,
+                recipe=recipe,
+                pose_views=self._pose_views(workspace._view()),
+            )
         else:
             report = workspace.screening.evaluate(model_id, **options)
-            assignments = "\n".join(
-                f"Site {entry['site_index']}: atoms {entry['atom_indices']}"
-                for entry in report["assignments"][:20]
-            )
-            missing = report["missing_essential_sites"]
-            clashes = report["excluded_volume_clashes"]
-            result = (
-                f"{report['status']} · fit {report['fit_value']}\n"
-                f"Missing essential sites: {missing[:20]}\n"
-                f"Exclusion clashes: {clashes[:20]}\n{assignments}"
-            )
             recipe = (
                 "ph = view.addons.pharmacophoremt\n"
                 f"report = ph.screening.evaluate({model_id!r}, **{options!r})"
             )
             self._refresh_workspace(
-                workspace, result=result, review=None, recipe=recipe
+                workspace,
+                result=self._pose_report_text(report),
+                review=None,
+                recipe=recipe,
+                pose_views=self._pose_views(workspace._view()),
             )
+
+    @staticmethod
+    def _pose_report_text(report):
+        outcome = f"{report['status']} · fit {report.get('fit_value')}"
+        if "assignments" not in report:
+            return outcome
+        assignments = "\n".join(
+            f"Site {entry['site_index']}: atoms {entry['atom_indices']}"
+            for entry in report.get("assignments", [])[:20]
+        )
+        missing = report.get("missing_essential_sites", [])
+        clashes = report.get("excluded_volume_clashes", [])
+        return (
+            f"{outcome}\n"
+            f"Missing essential sites: {missing[:20]}\n"
+            f"Exclusion clashes: {clashes[:20]}\n{assignments}"
+        )
+
+    def _pose_views(self, view):
+        inspection = getattr(self, "_inspection", None)
+        if inspection is None:
+            return {"poses": [], "handles": {}, "destinations": []}
+        report = inspection["report"]
+        label = inspection["query"].name or "Unnamed query"
+        host = view.addons.manager.presentations
+        live = {record["id"] for record in host.records()}
+        return {
+            "poses": [
+                pose for pose in ("original", "fitted") if inspection[pose] is not None
+            ],
+            "handles": {
+                pose: handle
+                for pose, handle in getattr(self, "_pose_handles", {}).items()
+                if handle in live
+            },
+            "destinations": list(host.destinations),
+            "label": f"Last inspected fit · {label} · frame {report.get('structure_index')} · {report['status']}",
+        }
+
+    def _prepare_pose(self, view, workspace, pose):
+        inspection = getattr(self, "_inspection", None)
+        if inspection is None:
+            raise ValueError("Fit a pose before opening its views.")
+        if not view.addons.manager.presentations.destinations:
+            raise RuntimeError(
+                "This MolSysViewer host has no independent view destination."
+            )
+        handles = getattr(self, "_pose_handles", {})
+        live = {record["id"] for record in view.addons.manager.presentations.records()}
+        if handles.get(pose) not in live:
+            handles[pose] = workspace.scene.prepare_pose(inspection, pose=pose)
+        self._pose_handles = handles
+        self._refresh_workspace(
+            workspace, pose_views=self._pose_views(view), message=""
+        )
+
+    def _release_pose_views(self, view):
+        handles = getattr(self, "_pose_handles", {})
+        if handles:
+            host = view.addons.manager.presentations
+            unused = {
+                record["id"]
+                for record in host.records()
+                if record["destination"] is None
+            }
+            for handle in unused.intersection(handles.values()):
+                host.close(handle)
+        self._pose_handles = {}
 
     @staticmethod
     def _build_state(runtime: Any) -> dict:

@@ -9,9 +9,11 @@ from uuid import uuid4
 from weakref import ref
 
 import molsysmt as msm
+import numpy as np
 from argdigest import DigestConfig, FunctionContract, arg_digest
 
 from pharmacophoremt import Pharmacophore, io, modeler, screening
+from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt.comparison import compare_pharmacophores
 from pharmacophoremt.interaction_site import InteractionSite
 from pharmacophoremt.interaction_site.shape import (
@@ -34,6 +36,7 @@ _METHODS = {
         "add_sites",
         "show_features",
         "focus_site",
+        "prepare_pose",
         "remove",
         "set_visible",
     ),
@@ -51,13 +54,14 @@ _METHODS = {
     ),
     "Modeler": (
         "from_ligand",
+        "from_ligands",
         "get_features",
         "from_receptor",
         "from_complex",
         "inspect_source",
         "build",
     ),
-    "Screening": ("evaluate", "inspect_saved"),
+    "Screening": ("evaluate", "evaluate_poses", "last_studio_fit", "inspect_saved"),
 }
 CONTRACTS = [
     FunctionContract(caller=f"{__name__}.{cls}.{name}", admits="signature")
@@ -78,6 +82,97 @@ _SHAPES = {
     "cylinder": Cylinder,
     "gaussian kernel": GaussianKernel,
 }
+_CONSENSUS = {
+    "aligned": modeler.from_aligned_ligands,
+    "aligned_cliques": modeler.from_aligned_ligand_cliques,
+    "rigid": modeler.from_rigid_ligands,
+}
+_EVALUATORS = {
+    "placed": screening.PoseEvaluator,
+    "rigid": screening.RigidPoseSearch,
+    "conformers": screening.ConformerScreening,
+}
+
+
+def _ligand_selections(source, selections, frame, state):
+    if not isinstance(selections, (list, tuple)) or len(selections) < 2:
+        raise ValueError(
+            "Provide a separate selection for each of at least two ligands."
+        )
+    resolved = []
+    used = set()
+    for number, selection in enumerate(selections, 1):
+        atoms = [
+            int(atom)
+            for atom in msm.select(
+                source,
+                selection=selection,
+                structure_indices=[frame],
+                chemical_state=state,
+            )
+        ]
+        if not atoms:
+            raise ValueError(f"Ligand {number} selects no atoms.")
+        if used.intersection(atoms):
+            raise ValueError(f"Ligand {number} overlaps another ligand selection.")
+        used.update(atoms)
+        resolved.append(atoms)
+    return resolved
+
+
+def _capture_poses(source, query, report):
+    result = {
+        "report": report,
+        "query": query,
+        "original": None,
+        "fitted": None,
+        "pose_errors": {},
+    }
+    if report.get("structure_index") is None or not report.get("selected_atom_indices"):
+        return result
+    frame = report["structure_index"]
+    atoms = report["selected_atom_indices"]
+    # Native MolSys extraction retains ascending source atom order.
+    try:
+        original = msm.extract(
+            source,
+            selection=sorted(atoms),
+            structure_indices=[frame],
+            to_form="molsysmt.MolSys",
+        )
+    except Exception as error:
+        result["pose_errors"]["original"] = str(error)
+        return result
+    result["original"] = original
+    alignment = report.get("alignment")
+    if alignment is None:
+        return result
+
+    try:
+        if (
+            alignment["structure_index"] != frame
+            or alignment["selected_atom_indices"] != atoms
+        ):
+            raise ValueError(
+                "Fitted pose and evaluation refer to different source axes."
+            )
+        fitted = puw.QuantityRecord.from_dict(
+            alignment["aligned_atom_coordinates"]
+        ).to_quantity(unit="nm", dimensionality={"[L]": 1})
+        values = np.asarray(puw.get_value(fitted, to_unit="nm"))
+        if values.shape != (1, len(atoms), 3) or not np.isfinite(values).all():
+            raise ValueError(
+                "The fitted pose does not contain one finite XYZ row per selected atom."
+            )
+        fitted_system = msm.copy(original)
+        msm.set(
+            fitted_system,
+            coordinates=puw.quantity(values[:, np.argsort(atoms), :], "nm"),
+        )
+        result["fitted"] = fitted_system
+    except Exception as error:
+        result["pose_errors"]["fitted"] = str(error)
+    return result
 
 
 class PharmacophoreWorkspace:
@@ -89,6 +184,7 @@ class PharmacophoreWorkspace:
         self._opened = {}
         self._overlays = {}
         self._saved_runs = {}
+        self._last_studio_fit = None
         self._panels = set()
         self.scene = Scene(self)
         self.models = Models(self)
@@ -159,6 +255,7 @@ class PharmacophoreWorkspace:
         view = self._view_ref()
         if view is None or view.closed:
             self._overlays.clear()
+            self._last_studio_fit = None
             return
         for key in list(self._overlays):
             self.scene.remove(key)
@@ -240,6 +337,28 @@ class Scene:
         raise ValueError("Show this site before focusing it.")
 
     @arg_digest(config=_CONFIG)
+    def prepare_pose(
+        self, inspection, *, pose="original", title=None, skip_digestion=False
+    ):
+        """Prepare an independent host view of a captured pose and its query."""
+        from molsysviewer import new_view
+
+        if pose not in {"original", "fitted"}:
+            raise ValueError("Choose the original or fitted pose.")
+        molecular_system = inspection[pose]
+        if molecular_system is None:
+            raise ValueError(f"This result has no {pose} pose to display.")
+        host = self._workspace._view().addons.manager.presentations
+
+        def initialize(child):
+            new_view(molecular_system, view=child)
+            child.addons.pharmacophoremt.scene.show(inspection["query"])
+
+        return host.prepare(
+            initialize, title=title or f"{pose.capitalize()} pharmacophore pose"
+        )
+
+    @arg_digest(config=_CONFIG)
     def remove(self, overlay_id, *, skip_digestion=False):
         """Remove the registered graphics while keeping the scientific model."""
         work = self._workspace
@@ -274,13 +393,18 @@ class Models:
     @arg_digest(config=_CONFIG)
     def add(self, pharmacophore, *, name=None, skip_digestion=False):
         """Copy the scientific fields into an independent model revision."""
+        return self._add_many([pharmacophore], name=name)[0]
+
+    def _add_many(self, pharmacophores, *, name=None):
         work = self._workspace
         work._view()
-        native = modeler.copy_pharmacophore(pharmacophore, name=name)
-        key = uuid4().hex
-        work._models[key] = native
+        revisions = {
+            uuid4().hex: modeler.copy_pharmacophore(model, name=name)
+            for model in pharmacophores
+        }
+        work._models.update(revisions)
         work._notify()
-        return key
+        return list(revisions)
 
     @arg_digest(config=_CONFIG)
     def get(self, model_id, *, skip_digestion=False):
@@ -290,7 +414,24 @@ class Models:
     @arg_digest(config=_CONFIG)
     def describe(self, model_id, *, skip_digestion=False):
         """Return an inspection record for the registered revision."""
-        return pharmacophore_payload(self._workspace._models[model_id])
+        model = self._workspace._models[model_id]
+        summary = pharmacophore_payload(model)
+        for site, row in zip(model.interaction_sites, summary["sites"]):
+            metadata = site.metadata
+            if (
+                not isinstance(metadata, dict)
+                or type(metadata.get("support_count")) is not int
+            ):
+                continue
+            members = metadata.get("members")
+            if isinstance(members, list):
+                row["supporting_ligands"] = [
+                    member["ligand_id"]
+                    for member in members
+                    if isinstance(member, dict)
+                    and isinstance(member.get("ligand_id"), str)
+                ]
+        return summary
 
     @arg_digest(config=_CONFIG)
     def import_json(self, text, *, show=True, skip_digestion=False):
@@ -457,6 +598,68 @@ class Modeler:
             chemical_state,
             options,
         )
+
+    @arg_digest(config=_CONFIG)
+    def from_ligands(
+        self,
+        ligands=None,
+        *,
+        selections=None,
+        structure_index=None,
+        chemical_state="reference",
+        method="aligned",
+        options=None,
+        skip_digestion=False,
+    ):
+        """Build consensus from prepared records or distinct selections in this view.
+
+        For `aligned` and `aligned_cliques`, supply ligands already in a common
+        frame. With `selections`, each ligand contributes part of one visible
+        structure and chemical state. Explicit `ligands` carry their own source,
+        structure, selection and state. The chosen native tool owns `options` and
+        returns its usual model or report.
+        """
+        work = self._workspace
+        work._view()
+        if method not in _CONSENSUS:
+            raise ValueError("Choose aligned, aligned_cliques or rigid consensus.")
+        builder = _CONSENSUS[method]
+        native_options = {} if options is None else options
+        if not isinstance(native_options, dict):
+            raise TypeError(
+                "Consensus options must be a dictionary for the selected method."
+            )
+        if selections is None:
+            if ligands is None:
+                raise ValueError(
+                    "Supply prepared ligand records or selections in the view."
+                )
+            if structure_index is not None or chemical_state != "reference":
+                raise ValueError(
+                    "Declare frame and chemical state on the individual ligand records."
+                )
+            return builder(ligands, **native_options)
+        if ligands is not None:
+            raise ValueError(
+                "Choose either prepared ligand records or selections in the view."
+            )
+
+        def build(source, selected, frame, state):
+            records = [
+                {
+                    "ligand_id": f"ligand-{number}",
+                    "molecular_system": source,
+                    "selection": atoms,
+                    "structure_index": frame,
+                    "chemical_state": state,
+                }
+                for number, atoms in enumerate(
+                    _ligand_selections(source, selected, frame, state), 1
+                )
+            ]
+            return builder(records, **native_options)
+
+        return work._read(build, None, selections, structure_index, chemical_state)
 
     @arg_digest(config=_CONFIG)
     def get_features(
@@ -631,33 +834,115 @@ class Screening:
         **options,
     ):
         """Return a placed, rigid, or conformer result in its native representation."""
-        work = self._workspace
-        evaluators = {
-            "placed": screening.PoseEvaluator,
-            "rigid": screening.RigidPoseSearch,
-            "conformers": screening.ConformerScreening,
-        }
-        if method not in evaluators:
-            raise ValueError(f"Unknown evaluation method {method!r}.")
-        evaluator = evaluators[method](
-            work._model(pharmacophore), **(evaluator_options or {})
+        return self._evaluate(
+            pharmacophore,
+            molecular_system,
+            selection,
+            structure_index,
+            chemical_state,
+            method,
+            evaluator_options,
+            options,
         )
+
+    @arg_digest(config=_CONFIG)
+    def evaluate_poses(
+        self,
+        pharmacophore,
+        molecular_system=None,
+        *,
+        selection=None,
+        structure_index=None,
+        chemical_state="reference",
+        method="rigid",
+        evaluator_options=None,
+        evaluation_options=None,
+        skip_digestion=False,
+    ):
+        """Capture the native report, query and independently owned pose systems.
+
+        The fitted system is present only when the evaluator retained an
+        alignment. The original system contains the selected atoms of the
+        reported frame, once the result identifies that frame. An unresolved
+        ensemble can return a report without either pose. Pose capture problems
+        appear in `pose_errors` and leave the native report available. Use
+        Scene.prepare_pose to visualize a captured system through the host.
+        """
+        if evaluation_options is not None and not isinstance(evaluation_options, dict):
+            raise TypeError(
+                "Evaluation options must be a dictionary for the selected method."
+            )
+        return self._evaluate(
+            pharmacophore,
+            molecular_system,
+            selection,
+            structure_index,
+            chemical_state,
+            method,
+            evaluator_options,
+            evaluation_options or {},
+            capture=True,
+        )
+
+    @arg_digest(config=_CONFIG)
+    def last_studio_fit(self, *, skip_digestion=False):
+        """Return an independent copy of the latest rigid result from Studio."""
+        work = self._workspace
+        work._view()
+        inspection = work._last_studio_fit
+        if inspection is None:
+            return None
+        return {
+            "report": deepcopy(inspection["report"]),
+            "query": modeler.copy_pharmacophore(inspection["query"]),
+            "original": None
+            if inspection["original"] is None
+            else msm.copy(inspection["original"]),
+            "fitted": None
+            if inspection["fitted"] is None
+            else msm.copy(inspection["fitted"]),
+            "pose_errors": dict(inspection["pose_errors"]),
+        }
+
+    def _evaluate(
+        self,
+        pharmacophore,
+        molecular_system,
+        selection,
+        structure_index,
+        chemical_state,
+        method,
+        evaluator_options,
+        options,
+        *,
+        capture=False,
+    ):
+        work = self._workspace
+        if method not in _EVALUATORS:
+            raise ValueError(f"Unknown evaluation method {method!r}.")
+        query = work._model(pharmacophore)
+        if capture:
+            query = modeler.copy_pharmacophore(query)
+            query.molecular_system = None
+        evaluator = _EVALUATORS[method](query, **(evaluator_options or {}))
         if molecular_system is not None and selection is None:
             selection = "all"
 
         def evaluate(source, atoms, frame, state):
             frame_options = {"structure_index": frame}
+            settings = options.copy()
             if method == "conformers":
                 frame_options = {
-                    "structure_indices": options.pop("structure_indices", [frame])
+                    "structure_indices": settings.pop("structure_indices", [frame])
                 }
-            return evaluator.evaluate(
+            report = evaluator.evaluate(
                 source,
                 selection=atoms,
                 chemical_state=state,
                 **frame_options,
-                **options,
+                **settings,
             )
+            return _capture_poses(source, query, report) if capture else report
 
         return work._read(
             evaluate, molecular_system, selection, structure_index, chemical_state

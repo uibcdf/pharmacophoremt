@@ -26,6 +26,25 @@ gets its own revision. For a complex, select the ligand atoms and name the
 MolSysMT interaction analyses already stored on the system. The complex
 builder uses the analyses' recorded coverage and chemistry.
 
+## Build consensus and inspect poses
+
+In **Build and evaluate → Ligand consensus**, enter one MolSysMT selection
+per prepared ligand in the visible structure. The selections must be distinct.
+Choose **Aligned to the first ligand** or **Aligned, alternative hypotheses**
+when all ligands already share a frame. **Rigid consensus** fits the ligands
+through the native solver. Review the support threshold, center tolerance and
+calculation bounds before running. Each hypothesis has its own revision, and
+**Inspect sites** shows which ligands support the consensus sites.
+
+To compare positions, choose a query revision and enter the candidate
+selection under **Fit a ligand pose**. Leave the conformer list empty for the
+current frame or enter up to eight zero-based frame indices for the same
+reviewed atoms. The report retains the per-frame status and distinguishes
+failed evaluations from unmatched poses. Choose **Original** or **Fitted**,
+prepare the view, then open it in a destination offered by the host. A fitted
+view is available when the selected result contains an alignment. The latest
+fit stays available when reopening Studio on the same view.
+
 ## Use the same view from Python
 
 ```python
@@ -59,6 +78,27 @@ ph.scene.show(revision)
 pose = ph.screening.evaluate(revision, selection=ligand_selection)
 ph.models.save(revision, "ligand-query.json")
 ```
+
+Use `ph.modeler.from_ligands(selections=[first, second])` for aligned
+selections from the view. For separately prepared systems, pass a list of
+native ligand records with `ligand_id`, `molecular_system` and each record's
+selection, frame and chemical state. Choose `method="aligned_cliques"` or
+`method="rigid"` to receive the corresponding native hypotheses and report.
+
+```python
+from IPython.display import display
+
+inspection = ph.screening.evaluate_poses(revision, selection=candidate_selection)
+handle = ph.scene.prepare_pose(inspection, pose="original")
+presentations = view.addons.manager.presentations
+original = presentations.get(handle)
+display(original)
+# Call presentations.close(handle) when finished.
+```
+
+Use `pose="fitted"` when the inspection contains a fitted system.
+`ph.screening.last_studio_fit()` copies the latest Studio report, query and
+captured systems for use in Python.
 
 Run library screening through the
 [prepared screening workflow](recoverable_prepared_screening.md).

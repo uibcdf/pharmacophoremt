@@ -666,3 +666,169 @@ def test_complex_model_from_stored_native_observations():
     assert "Stored analyses: contacts" in sent[-1]["result"]
     widget.handle_action(view, "confirm_source", {"review": sent[-1]["review"]})
     assert work.models.get(sent[-1]["selected"]).n_interaction_sites == 1
+
+
+@pytest.mark.parametrize("method", ["aligned", "aligned_cliques", "rigid"])
+def test_studio_consensus_uses_distinct_ligands_and_returns_native_models(method):
+    import molsysmt as msm
+
+    from phmt_test_support.absence_inputs import COORDINATES, SMILES, system
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    atoms = len(COORDINATES)
+    shift = [0.04, 0, 0] if method != "rigid" else [2, 1, 3]
+    coordinates = np.concatenate((COORDINATES, COORDINATES + shift))
+    with msm.view(
+        system(f"{SMILES}.{SMILES}", coordinates), viewer="MolSysViewer"
+    ) as view:
+        workspace = view.addons.pharmacophoremt
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        replies = []
+        widget.send = replies.append
+        widget.on_mount(view)
+        payload = {
+            "model_id": None,
+            "chemical_state": "reference",
+            "selections": [f"atom_index < {atoms}", f"atom_index >= {atoms}"],
+            "method": method,
+            "min_support": 2,
+            "distance_tolerance": "0.15 nm",
+            "aligned_frame": method != "rigid",
+        }
+        widget.handle_action(view, "review_consensus", payload)
+        assert "ligand 2: 8 atoms" in replies[-1]["result"]
+        widget.handle_action(view, "confirm_source", {"review": replies[-1]["review"]})
+        revision = workspace.models.get(replies[-1]["selected"])
+        assert revision.n_interaction_sites >= 3
+        widget.handle_action(
+            view, "inspect_model", {"model_id": replies[-1]["selected"]}
+        )
+        assert "supported by ligand-1, ligand-2" in replies[-1]["sites"]
+        assert any(
+            "ph.modeler.from_ligands" in reply.get("recipe", "") for reply in replies
+        )
+        with pytest.raises(ValueError, match="overlaps"):
+            workspace.modeler.from_ligands(selections=[[0, 1], [1, 2]])
+        widget.on_unmount(view)
+
+
+def test_rigid_pose_views_capture_the_source_selection_and_own_their_lifetime():
+    import molsysmt as msm
+
+    from phmt_test_support.absence_inputs import COORDINATES, moved, reference
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    source, query = reference()
+    candidate = moved(source)
+    order = [7, 5, 3, 2, 0, 4, 6, 1]
+    with msm.view(candidate, viewer="MolSysViewer") as view:
+        workspace = view.addons.pharmacophoremt
+        host = view.addons.manager.presentations
+        before = puw.get_value(msm.get(view.molsys, coordinates=True), to_unit="nm")
+        inspection = workspace.screening.evaluate_poses(query, selection=order)
+        assert inspection["report"]["status"] == "matched"
+        assert inspection["pose_errors"] == {}
+        assert inspection["query"].molecular_system is None
+        np.testing.assert_allclose(
+            puw.get_value(
+                msm.get(inspection["original"], coordinates=True), to_unit="nm"
+            ),
+            before,
+        )
+        np.testing.assert_allclose(
+            puw.get_value(
+                msm.get(inspection["fitted"], coordinates=True), to_unit="nm"
+            ),
+            [COORDINATES],
+            atol=1e-11,
+        )
+        label = workspace.models.add(query)
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        replies = []
+        widget.send = replies.append
+        widget.on_mount(view)
+        widget.handle_action(
+            view,
+            "review_rigid_pose",
+            {
+                "model_id": label,
+                "selection": "all",
+                "chemical_state": "reference",
+                "max_trials": 1000,
+            },
+        )
+        widget.handle_action(view, "confirm_source", {"review": replies[-1]["review"]})
+        assert "matched · fit" in replies[-1]["result"]
+        assert replies[-1]["pose_views"]["poses"] == ["original", "fitted"]
+        widget.handle_action(view, "prepare_pose", {"pose": "fitted"})
+        handle = replies[-1]["pose_views"]["handles"]["fitted"]
+        child = host.get(handle)
+        assert child.shapes.tags()
+        widget.handle_action(view, "prepare_pose", {"pose": "fitted"})
+        assert replies[-1]["pose_views"]["handles"]["fitted"] == handle
+        np.testing.assert_allclose(
+            puw.get_value(msm.get(view.molsys, coordinates=True), to_unit="nm"), before
+        )
+        widget.on_unmount(view)
+        assert child.closed
+        assert host.records() == []
+        assert workspace.screening.last_studio_fit()["report"]["status"] == "matched"
+        remounted = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        remounted.send = replies.append
+        remounted.on_mount(view)
+        remounted.handle_action(view, "refresh_pharmacophore", {})
+        assert replies[-1]["pose_views"]["poses"] == ["original", "fitted"]
+        assert replies[-1]["pose_views"]["handles"] == {}
+        remounted.on_unmount(view)
+        placed = workspace.screening.evaluate_poses(query, source)
+        assert placed["report"]["status"] == "matched"
+        assert placed["fitted"] is None
+        with pytest.raises(ValueError, match="no fitted pose"):
+            workspace.scene.prepare_pose(placed, pose="fitted")
+
+
+def test_studio_conformer_fit_opens_the_original_frame_of_the_selected_result():
+    import molsysmt as msm
+
+    from phmt_test_support.absence_inputs import COORDINATES, moved, reference
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    source, query = reference()
+    candidate = moved(source)
+    first = puw.get_value(msm.get(candidate, coordinates=True), to_unit="nm")
+    second = first + [0.4, -0.2, 0.3]
+    candidate.structures.append(coordinates=puw.quantity(second, "nm"))
+    with msm.view(candidate, viewer="MolSysViewer") as view:
+        workspace = view.addons.pharmacophoremt
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        replies = []
+        widget.send = replies.append
+        widget.on_mount(view)
+        payload = {
+            "model_id": workspace.models.add(query),
+            "selection": "all",
+            "chemical_state": "reference",
+            "max_trials": 1000,
+            "conformer_frames": "1, 0",
+        }
+        widget.handle_action(
+            view, "review_rigid_pose", {**payload, "max_trials": 10_000}
+        )
+        assert "total candidate trials" in replies[-1]["message"]
+        widget.handle_action(view, "review_rigid_pose", payload)
+        assert "Prepared frames [1, 0]" in replies[-1]["result"]
+        widget.handle_action(view, "confirm_source", {"review": replies[-1]["review"]})
+        result = workspace.screening.last_studio_fit()
+        assert "2 of 2 frames evaluated" in replies[-1]["result"]
+        assert "selected frame 1" in replies[-1]["result"]
+        assert result["report"]["best_conformer_index"] == 1
+        np.testing.assert_allclose(
+            puw.get_value(msm.get(result["original"], coordinates=True), to_unit="nm"),
+            second,
+        )
+        np.testing.assert_allclose(
+            puw.get_value(msm.get(result["fitted"], coordinates=True), to_unit="nm"),
+            [COORDINATES],
+            atol=1e-11,
+        )
+        widget.on_unmount(view)

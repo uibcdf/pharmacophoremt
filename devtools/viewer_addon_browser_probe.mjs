@@ -43,10 +43,59 @@ async function toggle(){
  }
 }
 async function remount(){
- await page.locator('[data-molsysviewer-addon-workspace-tab=core]').click();
+ await page.locator('[data-molsysviewer-addon-workspace-tab=core]:not([data-molsysviewer-result] *)').click();
  await page.locator('.pharmt-panel').waitFor({state:'detached'});
- await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
+ await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]:not([data-molsysviewer-result] *)').click();
  await page.locator('.pharmt-panel').waitFor();
+}
+async function confirmReviewedAction(){
+ const confirm = page.locator('[data-action="confirm_source"]');
+ await page.waitForFunction(() => !document.querySelector('[data-action="confirm_source"]').disabled);
+ await confirm.click();
+}
+async function inspectConsensusAndPoses(){
+ await page.getByText('Build and evaluate',{exact:true}).click();
+ await page.getByText('Ligand consensus',{exact:true}).click();
+ await page.locator('#pharmt-ligands').fill('atom_index < 8\natom_index >= 8 and atom_index < 16');
+ await page.locator('#pharmt-aligned-frame').check();
+ await page.locator('[data-action="review_consensus"]').click();
+ await confirmReviewedAction();
+ await page.waitForFunction(() => document.querySelector('#pharmt-result')?.textContent?.includes('1 consensus models'));
+ const consensus=await cell('',"[model.n_interaction_sites for model in view.addons.pharmacophoremt._models.values()]");
+ assert.ok(consensus.length===1 && consensus[0]>=3);
+ results.push({control:'aligned consensus from two prepared selections',consensus});
+ await page.locator('#pharmt-selection').fill('atom_index >= 16');
+ await page.getByText('Fit a ligand pose',{exact:true}).click();
+ await page.locator('#pharmt-conformer-frames').fill('0');
+ await page.locator('[data-action="review_rigid_pose"]').click();
+ await confirmReviewedAction();
+ await page.waitForFunction(() => document.querySelector('#pharmt-result')?.textContent?.startsWith('matched · fit'));
+ await page.locator('#pharmt-pose').selectOption('fitted');
+ await page.locator('[data-action="prepare_pose"]').click();
+ const open=page.getByRole('button',{name:'Show below the notebook cell',exact:true});
+ await open.click();
+ await page.waitForFunction(() => document.querySelectorAll('.jp-Notebook canvas').length >= 2);
+ const result=await cell(
+  'host = view.addons.manager.presentations\npose_id = host.records()[0]["id"]\npose_view = host.get(pose_id)',
+  '[host.records()[0]["title"], pose_view.molsys.get_n_atoms(), len(pose_view.shapes.tags()), view.molsys.get_n_atoms()]',
+ );
+ assert.deepEqual(result.slice(0,2),['Fitted pharmacophore pose',8]);
+ assert.ok(result[2]>=3);
+ assert.equal(result[3],24);
+ await page.locator('.jp-Notebook canvas').last().screenshot({path:base+'/fitted-pose.png'});
+ results.push({control:'fitted pose and query in an independent notebook view',result});
+ await remount();
+ await page.getByText('Build and evaluate',{exact:true}).click();
+ await page.locator('#pharmt-poses').waitFor({state:'visible'});
+ assert.deepEqual(await cell('', '[record["state"] for record in host.records()]'), ['shown']);
+ await cell('host.close(pose_id)', 'host.records()');
+ await page.locator('#pharmt-pose').selectOption('original');
+ await page.locator('[data-action="prepare_pose"]').click();
+ await open.click();
+ await page.waitForFunction(() => document.querySelectorAll('.jp-Notebook canvas').length >= 2);
+ const original=await cell('', '[host.records()[0]["title"], host.get(host.records()[0]["id"]).molsys.get_n_atoms()]');
+ assert.deepEqual(original,['Original pharmacophore pose',8]);
+ results.push({control:'remounted Studio recovers the fit while the presented view survives',original});
 }
 try{
  await page.goto(`http://127.0.0.1:${connection.port}/lab/workspaces/phmt-${Date.now()}/tree/${notebook}?token=${connection.token}`,{waitUntil:'domcontentloaded'});
@@ -63,7 +112,9 @@ try{
  await page.waitForFunction(()=>document.querySelector('#pharmt-summary')?.textContent?.toLowerCase().includes('hydrophobicity'));
  assert.equal(await page.locator('.pharmt-row').count(),2);
  assert.equal(await page.locator('#pharmt-render').isEnabled(),true);
- if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {
+ if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
+  await inspectConsensusAndPoses();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {
  await page.getByText('Add a site', {exact:true}).click();
  await page.locator('#pharmt-geometry').selectOption('disk');
  await page.locator('#pharmt-feature').selectOption('aromatic ring');

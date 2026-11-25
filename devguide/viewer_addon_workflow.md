@@ -1,5 +1,40 @@
 # MolSysViewer addon workflow
 
+## Consensus and independent poses — 2026-11-24
+
+Two or more distinct prepared ligand selections in the visible structure can
+feed reference-anchored aligned, aligned-clique or rigid consensus.
+The notebook API also accepts native prepared ligand records with independent
+systems, frames and states. Studio reports the selected method and its bounds,
+keeps each hypothesis as a separate revision and exposes its site support.
+
+The pose inspector evaluates the declared selection on the visible frame or a
+bounded list of prepared conformers. `screening.evaluate_poses` returns the
+native report with query and selected-atom snapshots. The fitted snapshot uses
+the recorded physical coordinates reordered to the provider's extracted atom
+axis. An unresolved ensemble retains its report. Unavailable geometry and
+capture failures keep their own status. `scene.prepare_pose` uses the public
+MolSysViewer presentation service, which initializes and owns an independent
+result View. Each panel releases its unpresented views on unmount. The latest
+Studio inspection stays available through `screening.last_studio_fit()`.
+
+The focused suite passed 138 source cases in `MolI_dev@3.14`. It covers all
+three consensus routes, site support, a permuted atom selection, native
+matched and unmatched outcomes, independent view preparation and cleanup,
+and the original coordinates of the winning prepared conformer. The provider
+checkouts were MolSysViewer `2a58c31d` and MolSysMT `be9aadc0`.
+
+The live `PHMT_BROWSER_SCENARIO=consensus_pose` scenario in Jupyter builds an
+aligned consensus from two prepared selections and evaluates a third through
+the prepared-conformer route. It presents the fitted pose with the query,
+remounts Studio with the presented view still open and recovers the original
+pose from the retained inspection. Chromium 158 observed five consensus sites
+and a fitted eight-atom child with six shape objects while the original View
+retained its 24 atoms. The three controls completed with no page errors.
+The run used one allowed CPU and single-thread backend settings.
+Aggregate browser-process RSS peaked at 2,395 MiB under a 3 GiB monitored
+stop threshold. [User workflow](../docs/content/cookbook/viewer_addon.md#build-consensus-and-inspect-poses)
+
 ## View-scoped workspace — 2026-11-24
 
 `view.addons.pharmacophoremt` now owns model revisions and overlay handles for

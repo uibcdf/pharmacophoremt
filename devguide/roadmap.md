@@ -8,14 +8,21 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Viewer ligand consensus and pose inspection — 2026-11-24
+
+Studio receives the aligned, aligned-clique and rigid consensus tools, and can
+inspect original and fitted poses from a frame or prepared conformer run in an
+independent Viewer result. Continue with prepared-run plan review, library
+acquisition and recoverable execution.
+[Implementation and evidence](viewer_addon_workflow.md#consensus-and-independent-poses--2026-11-24)
+
 ## View-scoped MolSysViewer workspace — 2026-11-24
 
 Studio and Python now share the native-model and manual authoring workflows,
 reference-ligand construction and placed-pose evaluation. The workspace also
 receives closed prepared-run progress snapshots. Continue the
-[redesign plan](viewer_addon_redesign_plan.md) through the remaining modeling
-routes, independent pose presentation and recoverable Studio execution after
-the host and execution contracts are qualified.
+[redesign plan](viewer_addon_redesign_plan.md) records the staged modeling
+routes, pose presentation and recoverable Studio execution.
 [Implementation and evidence](viewer_addon_workflow.md#view-scoped-workspace--2026-11-24)
 
 ## Cached MolSysViewer overlay contract — 2026-11-24
