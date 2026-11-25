@@ -15,6 +15,7 @@ from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt.modeler import LigandBasedModeler
 from pharmacophoremt.screening import PoseEvaluator
 
+from .. import source_recipes
 from ..runtime import ensure_runtime, record_event
 from ..workspace import _ligand_selections
 
@@ -22,23 +23,6 @@ _CONSENSUS_LABELS = {
     "aligned": "Aligned to the first ligand",
     "aligned_cliques": "Aligned, alternative hypotheses",
     "rigid": "Rigid consensus",
-}
-_CONSENSUS_LIMITS = {
-    "aligned": {"max_matrix_entries": 100_000},
-    "aligned_cliques": {
-        "max_graph_nodes": 64,
-        "max_cliques": 200,
-        "max_combinations": 200,
-    },
-    "rigid": {
-        "max_graph_nodes": 64,
-        "max_cliques": 200,
-        "max_trials": 1000,
-        "max_fits": 50,
-        "max_layouts": 50,
-        "max_combinations": 200,
-        "max_matrix_entries": 100_000,
-    },
 }
 _COMPARISON_INPUT_BYTES = 256 * 1024
 _COMPARISON_RUN_BYTES = 8 * 1024**2
@@ -53,6 +37,7 @@ _SAVED_WORK_ACTIONS = {
     "inspect_saved_work",
     "prepare_saved_pose",
 }
+_RECIPE_ACTIONS = {"replay_recipe", "prepare_replayed_pose", "show_replayed_model"}
 _LOO_OPTIONS = {
     "consensus_method": "aligned_cliques",
     "max_graph_nodes": 64,
@@ -162,6 +147,8 @@ function render({ model, el }) {
           <select id="pharmt-state"><option value="reference">Reference</option><option value="structure">Associated with frame</option></select>
         </label>
         <label>Explicit state index <input id="pharmt-state-index" type="number" min="0" step="1" placeholder="Optional"></label>
+        <label for="pharmt-source-snapshot">Save molecular snapshot for replay</label>
+        <input id="pharmt-source-snapshot" placeholder="Optional new .h5msm path on Python host">
         <div class="pharmt-actions">
           <button data-action="review_build">Review ligand query</button>
           <button data-action="review_evaluate">Review placed pose</button>
@@ -217,6 +204,7 @@ function render({ model, el }) {
         </div>
         <textarea id="pharmt-recipe" rows="4" readonly aria-label="Python recipe" hidden></textarea>
         <button id="pharmt-copy-recipe" hidden>Copy Python recipe</button>
+        <button id="pharmt-source-recipe" hidden>Download source recipe</button>
       </details>
       <details class="pharmt-task">
         <summary>Compare models</summary>
@@ -313,6 +301,41 @@ function render({ model, el }) {
           <button id="pharmt-comparison-recipe" hidden>Download comparison recipe</button>
           <div id="pharmt-run-comparison" aria-live="polite"></div>
         </details>
+      </details>
+      <details class="pharmt-task">
+        <summary>Replay a recipe</summary>
+        <label for="pharmt-replay-file">Recipe JSON</label>
+        <input type="file" id="pharmt-replay-file" accept=".json,application/json">
+        <label for="pharmt-replay-base">Asset folder on Python host</label>
+        <input id="pharmt-replay-base" placeholder="Current folder">
+        <details class="pharmt-task" id="pharmt-replay-paths" hidden>
+          <summary>Relocated files</summary>
+          <label data-replay-role="run" hidden>Run file <input placeholder="Optional path on Python host"></label>
+          <label data-replay-role="baseline" hidden>Baseline file <input placeholder="Optional path on Python host"></label>
+          <label data-replay-role="comparison" hidden>Comparison file <input placeholder="Optional path on Python host"></label>
+          <label data-replay-role="prepared" hidden>Prepared run folder <input placeholder="Optional path on Python host"></label>
+          <label data-replay-role="source" hidden>Molecular snapshot file <input placeholder="Optional path on Python host"></label>
+        </details>
+        <p id="pharmt-replay-description"></p>
+        <button data-action="replay_recipe" disabled>Replay recipe</button>
+        <pre id="pharmt-replay-report" aria-live="polite"></pre>
+        <div id="pharmt-replay-comparison" class="pharmt-comparison-table"></div>
+        <div id="pharmt-replay-models" hidden>
+          <label for="pharmt-replay-model">Replayed model</label>
+          <select id="pharmt-replay-model"></select>
+          <button data-action="show_replayed_model">Add and show replayed model</button>
+        </div>
+        <div id="pharmt-replay-poses" hidden>
+          <p id="pharmt-replay-pose-label"></p>
+          <label for="pharmt-replay-pose">Replayed pose</label>
+          <select id="pharmt-replay-pose"></select>
+          <div class="pharmt-actions">
+            <button data-action="prepare_replayed_pose">Prepare replayed pose view</button>
+            <button data-destination="notebook">Show below the notebook cell</button>
+            <button data-destination="window">Open in a window</button>
+          </div>
+        </div>
+        <p id="pharmt-replay-status" role="status"></p>
       </details>
       <details class="pharmt-task">
         <summary>Validate prepared ligands</summary>
@@ -416,6 +439,9 @@ function render({ model, el }) {
   let workPage = null;
   let cohortText = null;
   let comparing = false;
+  let replayRequest = 0;
+  let replayToken = null;
+  let replayText = null;
   let validationRequest = 0;
   let validationToken = null;
   const runValidation = el.querySelector('[data-action="run_validation"]');
@@ -444,6 +470,7 @@ function render({ model, el }) {
       if (projectView?.id === msg.id) showProjectView(null);
       fitPoses.closed(msg.id);
       savedPoses.closed(msg.id);
+      replayPoses.closed(msg.id);
     }
     if (msg?.type !== "phmt-workspace") return;
     if (msg.frame_score !== undefined) showFrameScore(msg.frame_score);
@@ -476,6 +503,11 @@ function render({ model, el }) {
       }
     }
     updateRunComparison();
+    if (msg.replay_request === replayRequest) {
+      if (msg.replay_result !== undefined) showReplay(msg.replay_result);
+      if (msg.replay_pose_views !== undefined) replayPoses.show(msg.replay_pose_views);
+      if (msg.replay_status !== undefined) find("replay-status").textContent = msg.replay_status;
+    }
     if (msg.validation_report !== undefined) find("validation-report").textContent = msg.validation_report;
     if (msg.project_status !== undefined) find("project-status").textContent = msg.project_status;
     if (msg.project_view !== undefined) showProjectView(msg.project_view);
@@ -511,6 +543,7 @@ function render({ model, el }) {
       find("recipe").hidden = !msg.recipe;
       find("copy-recipe").hidden = !msg.recipe;
     }
+    if (msg.source_recipe !== undefined) sourceRecipe(msg.source_recipe);
     if (msg.review !== undefined && (msg.review_request === undefined || msg.review_request === reviewRequest)) {
       reviewToken = msg.review;
       confirm.disabled = !reviewToken;
@@ -626,8 +659,7 @@ function render({ model, el }) {
     find("work-detail").textContent = "";
   }, listen);
 
-  function renderRunComparison(result) {
-    const target = find("run-comparison");
+  function renderRunComparison(result, target = find("run-comparison")) {
     const makeTable = (caption, columns, rows) => {
       const table = document.createElement("table");
       table.createCaption().textContent = caption;
@@ -668,7 +700,7 @@ function render({ model, el }) {
       const choices = state.poses.map(pose => ({
         id: pose, label: pose === "original" ? "Original" : "Fitted",
       }));
-      const selected = state.poses.includes(previous) ? previous : state.poses[0];
+      const selected = state.poses.includes(previous) ? previous : state.preferred ?? state.poses[0];
       fill(field, choices, selected);
       group.hidden = !choices.length || !state.destinations.length;
       find(`${field}-label`).textContent = state.label || "";
@@ -710,6 +742,67 @@ function render({ model, el }) {
   }
   const fitPoses = bindPoseControls("pose", "prepare_pose", "work-status");
   const savedPoses = bindPoseControls("saved-pose", "prepare_saved_pose", "saved-pose-status");
+  const replayPoses = bindPoseControls("replay-pose", "prepare_replayed_pose", "replay-status");
+
+  const replayButton = el.querySelector('[data-action="replay_recipe"]');
+  const replayFields = [...el.querySelectorAll("[data-replay-role]")];
+  function showReplay(receipt) {
+    replayToken = receipt?.token ?? null;
+    find("replay-report").textContent = receipt?.text ?? "";
+    const comparison = find("replay-comparison");
+    comparison.replaceChildren();
+    if (receipt?.comparison) renderRunComparison(receipt.comparison, comparison);
+    const models = receipt?.models ?? [];
+    find("replay-models").hidden = !models.length;
+    fill("replay-model", models, models[0]?.id);
+    replayPoses.show(receipt?.pose_views);
+    find("replay-status").textContent = "";
+  }
+  function resetReplay() {
+    ++replayRequest;
+    showReplay(null);
+    replayButton.disabled = !replayText;
+  }
+  let fileRead = 0;
+  find("replay-file").addEventListener("change", async () => {
+    const read = ++fileRead;
+    replayText = null;
+    resetReplay();
+    find("replay-description").textContent = "";
+    find("replay-paths").hidden = true;
+    for (const field of replayFields) {
+      field.hidden = true;
+      field.querySelector("input").value = "";
+    }
+    const file = find("replay-file").files[0];
+    if (!file) return;
+    if (file.size > 1024 * 1024) {
+      find("replay-status").textContent = "Use Python to replay recipes larger than 1 MiB.";
+      return;
+    }
+    try {
+      const text = await file.text();
+      const document = JSON.parse(text);
+      if (!mounted || read !== fileRead) return;
+      if (!["pharmacophoremt.viewer-recipe@1", "pharmacophoremt.viewer-source-recipe@1"].includes(document?.format)) {
+        throw new Error("Choose a PharmacophoreMT recipe JSON file.");
+      }
+      replayText = text;
+      find("replay-description").textContent = document.source
+        ? "Replays the saved molecular operation using its captured source."
+        : "Reads the exact saved screening evidence.";
+      for (const field of replayFields) {
+        const role = field.dataset.replayRole;
+        field.hidden = !(document[role] || document.runs?.[role]);
+      }
+      find("replay-paths").hidden = replayFields.every(field => field.hidden);
+      replayButton.disabled = false;
+    } catch (error) {
+      if (mounted && read === fileRead) find("replay-status").textContent = String(error);
+    }
+  }, listen);
+  find("replay-base").addEventListener("input", resetReplay, listen);
+  for (const field of replayFields) field.querySelector("input").addEventListener("input", resetReplay, listen);
 
   function bindRecipeDownload(field, name) {
     const button = find(field);
@@ -731,6 +824,7 @@ function render({ model, el }) {
   }
   const workRecipe = bindRecipeDownload("work-recipe", "pharmacophoremt-work.json");
   const comparisonRecipe = bindRecipeDownload("comparison-recipe", "pharmacophoremt-comparison.json");
+  const sourceRecipe = bindRecipeDownload("source-recipe", "pharmacophoremt-source.json");
   find("copy-recipe").addEventListener("click", async () => {
     const source = find("recipe");
     try {
@@ -763,7 +857,7 @@ function render({ model, el }) {
   find("anchor").addEventListener("change", showGeometry, listen);
   const reviewTasks = ["review_build", "review_evaluate", "review_receptor", "review_complex",
     "review_consensus", "review_rigid_pose", "review_frame_scores"];
-  for (const id of ["selection", "state", "state-index", "model",
+  for (const id of ["selection", "state", "state-index", "model", "source-snapshot",
     "donor-offsets", "aromatic-offsets", "projection-radius", "max-models", "interaction-names",
     "ligands", "consensus-method", "aligned-frame", "min-support", "consensus-tolerance",
     "pose-trials", "conformer-frames"]) {
@@ -865,6 +959,22 @@ function render({ model, el }) {
         run_id: value("run") || null,
         prepared_id: value("prepared") || null,
       };
+      if (id === "replay_recipe") {
+        resetReplay();
+        payload.replay_request = replayRequest;
+        payload.text = replayText;
+        payload.base_dir = value("replay-base").trim() || ".";
+        payload.paths = Object.fromEntries(replayFields.filter(field => !field.hidden)
+          .map(field => [field.dataset.replayRole, field.querySelector("input").value.trim()])
+          .filter(([, path]) => path));
+        find("replay-report").textContent = "Verifying recipe assets…";
+      }
+      if (id === "prepare_replayed_pose" || id === "show_replayed_model") {
+        payload.replay_request = replayRequest;
+        payload.replay_token = replayToken;
+        payload.pose = value("replay-pose");
+        payload.result_index = optional("replay-model");
+      }
       if (id === "save_project" || id === "open_project") {
         Object.assign(payload, {
           path: value("project-path").trim(),
@@ -937,6 +1047,8 @@ function render({ model, el }) {
         Object.assign(payload, sourceFields());
       if (reviewTasks.includes(id)) {
         payload.review_request = ++reviewRequest;
+        payload.source_snapshot = value("source-snapshot").trim() || null;
+        sourceRecipe(null);
         reviewToken = null;
         confirm.disabled = true;
       }
@@ -962,6 +1074,7 @@ function render({ model, el }) {
       });
       if (id === "confirm_source") {
         payload.review = reviewToken;
+        payload.review_request = reviewRequest;
         confirm.disabled = true;
         reviewToken = null;
       }
@@ -1083,9 +1196,9 @@ _CSS = """
 .pharmt-panel .pharmt-task :focus-visible { outline: 2px solid #498deb; outline-offset: 2px; }
 .pharmt-panel textarea { width: 100%; }
 .pharmt-panel pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
-.pharmt-panel #pharmt-run-comparison table { border-collapse: collapse; width: 100%; margin: 0.6rem 0; }
-.pharmt-panel #pharmt-run-comparison caption { text-align: left; font-weight: 600; }
-.pharmt-panel #pharmt-run-comparison :is(th, td) { text-align: left; padding: 0.25rem; border-bottom: 1px solid currentColor; }
+.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table) table { border-collapse: collapse; width: 100%; margin: 0.6rem 0; }
+.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table) caption { text-align: left; font-weight: 600; }
+.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table) :is(th, td) { text-align: left; padding: 0.25rem; border-bottom: 1px solid currentColor; }
 """
 
 
@@ -1100,6 +1213,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         "rank_saved_work",
         "inspect_saved_work",
         "compare_saved",
+        "replay_recipe",
         "prepared_status",
     )
 
@@ -1123,6 +1237,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             self._frame_callback = None
         self._release_pose_views(view)
         self._release_saved_poses(view)
+        self._release_replay(view)
         self._discard_project_view(view)
         self._inspection = None
         self._review = None
@@ -1238,6 +1353,18 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
+            if action in _RECIPE_ACTIONS:
+                self._refresh_workspace(
+                    workspace,
+                    replay_request=values.get("replay_request"),
+                    replay_status=str(exc)[:1000],
+                    **(
+                        {"replay_result": {"text": "Recipe could not be replayed."}}
+                        if action == "replay_recipe"
+                        else {}
+                    ),
+                )
+                return
             if action in {"save_project", "open_project"}:
                 self._refresh_workspace(
                     workspace, project_status=str(exc)[:1000], project_view=None
@@ -1337,6 +1464,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             }
         elif action in _SAVED_WORK_ACTIONS:
             state = self._saved_work_action(view, workspace, action, values)
+        elif action in _RECIPE_ACTIONS:
+            state = self._recipe_action(view, workspace, action, values)
         elif action == "clear_frame_scores":
             workspace.screening.clear_frame_scores()
         elif action == "review_validation":
@@ -1519,8 +1648,25 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         )
         state["saved_work_recipe"] = recipe
         report = inspection["work"]
-        work = report["work_item"]
-        attempts = report["attempts"]
+        lines = self._work_detail_lines(report)
+        for pose, error in inspection["pose_errors"].items():
+            lines.append(f"{pose.capitalize()} pose unavailable · {error[:400]}")
+        if inspection["original"] is not None:
+            self._saved_inspection = inspection
+            self._saved_inspection_key = key
+            self._saved_recipe = recipe
+            state["saved_pose_views"] = self._pose_view_state(
+                view,
+                inspection,
+                self._saved_pose_handles,
+                self._saved_pose_label(inspection),
+            )
+        state["saved_work_detail"] = "\n".join(lines)
+        return state
+
+    @staticmethod
+    def _work_detail_lines(report):
+        work, attempts = report["work_item"], report["attempts"]
         lines = [
             f"Run {report['run_id']} · {work['work_key']}",
             f"Source {work['source_key']} · occurrence {work['occurrence_key']}",
@@ -1537,20 +1683,139 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             error = outcome["native_result"].get("error")
             if error:
                 lines.append(str(error)[:400])
-        for pose, error in inspection["pose_errors"].items():
-            lines.append(f"{pose.capitalize()} pose unavailable · {error[:400]}")
-        if inspection["original"] is not None:
-            self._saved_inspection = inspection
-            self._saved_inspection_key = key
-            self._saved_recipe = recipe
-            state["saved_pose_views"] = self._pose_view_state(
-                view,
-                inspection,
-                self._saved_pose_handles,
-                self._saved_pose_label(inspection),
+        return lines
+
+    def _recipe_action(self, view, workspace, action, values):
+        state = {"replay_request": values.get("replay_request")}
+        if action == "replay_recipe":
+            self._release_replay(view)
+            text = values.get("text")
+            if (
+                not isinstance(text, str)
+                or len(text.encode("utf-8")) > _NATIVE_JSON_BYTES
+            ):
+                raise ValueError("Choose a recipe JSON file up to 1 MiB.")
+            replay = workspace.recipes._replay(
+                text,
+                values.get("base_dir") or ".",
+                values.get("paths"),
+                _COMPARISON_RUN_BYTES,
+                source_recipes.PANEL_SOURCE_BYTES,
+                panel=True,
             )
-        state["saved_work_detail"] = "\n".join(lines)
-        return state
+            state["replay_result"] = self._receive_replay(view, replay)
+            return state
+        stored = getattr(self, "_replayed", None)
+        if stored is None or stored["token"] != values.get("replay_token"):
+            raise ValueError("Replay the current recipe before showing its results.")
+        if action == "prepare_replayed_pose":
+            inspection = stored["inspection"]
+            if inspection is None:
+                raise ValueError("This recipe has no pose to show.")
+            self._prepare_pose_handle(
+                view,
+                workspace,
+                inspection,
+                stored["handles"],
+                values.get("pose"),
+                title=f"Replayed pharmacophore pose · {values.get('pose')}",
+            )
+            state["replay_pose_views"] = self._replayed_pose_views(view, stored)
+            return state
+        index = values.get("result_index")
+        if type(index) is not int or not 0 <= index < len(stored["models"]):
+            raise ValueError("Choose a replayed model to show.")
+        if index not in stored["model_ids"]:
+            stored["model_ids"][index] = workspace.models.add(stored["models"][index])
+        revision = stored["model_ids"][index]
+        workspace.scene.show(revision)
+        return {
+            **state,
+            **self._shown(workspace, revision),
+            "replay_status": "Replayed model added to this view.",
+        }
+
+    def _receive_replay(self, view, replay):
+        lines = [
+            f"{asset['role'].capitalize()} · {asset.get('file', 'retained snapshot')} · {asset['status']}"
+            + (f" · {asset['detail'][:250]}" if "detail" in asset else "")
+            for asset in replay["assets"]
+        ]
+        if replay["status"] != "replayed":
+            return {"text": "\n".join(lines)}
+        lines.append("Recipe replayed.")
+        operation, result = replay["operation"], replay["result"]
+        receipt = {}
+        inspection, models = None, []
+        if operation == "page":
+            offset = result["offset"]
+            lines.extend(
+                f"{offset + index}. {row['work_key']} · {row['source_key']} · {row['occurrence_key']}"
+                for index, row in enumerate(result["records"], 1)
+            )
+        elif operation == "rank":
+            counts = result["summary"]["counts"]
+            lines.append(
+                f"{result['summary']['score_method']} · {counts['scored_work']} scored · {counts['failed_work']} failed · {counts['pending_work']} pending"
+            )
+            lines.extend(
+                f"{index}. {row['outcome']['work_key']} · Score {row['outcome']['ranking_score']:g}"
+                for index, row in enumerate(result["records"], 1)
+            )
+        elif operation == "inspect":
+            lines.extend(self._work_detail_lines(result))
+        elif operation == "compare":
+            receipt["comparison"] = self._comparison_presentation(result)
+        elif operation in {"poses", "evaluate_poses"}:
+            inspection = result
+            if operation == "poses":
+                lines.extend(self._work_detail_lines(result["work"]))
+            else:
+                lines.append(self._pose_report_text(result["report"]))
+            for pose, detail in result["pose_errors"].items():
+                lines.append(f"{pose.capitalize()} pose unavailable · {detail[:250]}")
+        elif operation == "evaluate":
+            lines.append(self._pose_report_text(result))
+        else:
+            models = result["models"] if isinstance(result, dict) else [result]
+            lines.append(f"{len(models)} replayed models.")
+        stored = {
+            "token": uuid4().hex,
+            "models": models,
+            "model_ids": {},
+            "handles": {},
+            "inspection": inspection,
+        }
+        self._replayed = stored
+        if inspection is not None:
+            receipt["pose_views"] = self._replayed_pose_views(view, stored)
+        if models:
+            receipt["models"] = [
+                {
+                    "id": str(index),
+                    "label": f"{model.name or 'Untitled'} · {model.n_interaction_sites} sites",
+                }
+                for index, model in enumerate(models)
+            ]
+        return {**receipt, "text": "\n".join(lines), "token": stored["token"]}
+
+    def _replayed_pose_views(self, view, stored):
+        inspection = stored["inspection"]
+        label = (
+            self._saved_pose_label(inspection)
+            if "work" in inspection
+            else "Replayed fit"
+        )
+        return {
+            **self._pose_view_state(view, inspection, stored["handles"], label),
+            "preferred": inspection.get("selected_pose"),
+        }
+
+    def _release_replay(self, view):
+        stored = getattr(self, "_replayed", None)
+        if stored is not None:
+            self._close_unpresented(view, stored["handles"])
+        self._replayed = None
 
     @staticmethod
     def _saved_pose_label(inspection):
@@ -1872,6 +2137,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             max_run_bytes=_COMPARISON_RUN_BYTES,
             **{key: document[key] for key in options if key in document},
         )
+        return recipe, PharmacophMTPharmacophorePanel._comparison_presentation(report)
+
+    @staticmethod
+    def _comparison_presentation(report):
         coverage = [
             (label, report["arms"]["baseline"][key], report["arms"]["comparison"][key])
             for label, key in (
@@ -1890,7 +2159,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         def metric(value):
             return None if value is None else f"{value:.6g}"
 
-        return recipe, {
+        return {
             "criterion": report["score_method"],
             "paired": baseline["n_evaluated"],
             "actives": baseline["n_actives"],
@@ -2065,6 +2334,18 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
 
     def _review_source(self, workspace, action, values):
         model_id = values["model_id"]
+        snapshot = values.get("source_snapshot")
+        if snapshot is not None:
+            if (
+                not isinstance(snapshot, str)
+                or not snapshot.strip()
+                or Path(snapshot).suffix.lower() != ".h5msm"
+            ):
+                raise ValueError("Enter a new .h5msm path on the Python host.")
+            if action == "review_frame_scores":
+                raise ValueError(
+                    "Clear the snapshot path to plot scores on the live trajectory."
+                )
         if action in {"review_evaluate", "review_rigid_pose", "review_frame_scores"}:
             workspace._model(self._selected(model_id))
 
@@ -2153,6 +2434,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             frame,
             chemical_state,
             projection,
+            snapshot,
         )
         result = f"Frame {frame} · chemical state {chemical_state}"
         if action == "review_consensus":
@@ -2188,6 +2470,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 result += f"\nRigid fit · up to {trials} candidate trials · supplied pose checked separately"
         elif action == "review_frame_scores":
             result += f"\nChecked pose coverage for all {projection['frame_count']} loaded frames. The reviewed atom selection is fixed."
+        if snapshot is not None:
+            result += f"\nMolecular snapshot · {snapshot}"
         self._refresh_workspace(
             workspace,
             result=result,
@@ -2205,7 +2489,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             raise ValueError(
                 "Enter 2–8 prepared ligand selections or use Python for more."
             )
-        if method not in _CONSENSUS_LIMITS:
+        if method not in source_recipes.CONSENSUS_LIMITS:
             raise ValueError("Choose a consensus method.")
         if method != "rigid" and values["aligned_frame"] is not True:
             raise ValueError("Confirm that the ligands already share an aligned frame.")
@@ -2216,7 +2500,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         settings = {
             "min_support": support,
             "distance_tolerance": values["distance_tolerance"],
-            **_CONSENSUS_LIMITS[method],
+            **source_recipes.CONSENSUS_LIMITS[method],
         }
         groups, frame = workspace._read(
             lambda source, groups, frame, state: (
@@ -2251,9 +2535,11 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             raise ValueError(f"Choose conformer frames between 0 and {count - 1}.")
         return frames
 
-    def _show_first_hypothesis(self, workspace, models, *, result, recipe):
+    def _show_first_hypothesis(self, workspace, models, *, result, recipe, **state):
         revisions = workspace.models._add_many(models)
-        self._refresh_workspace(workspace, result=result, review=None, recipe=recipe)
+        self._refresh_workspace(
+            workspace, result=result, review=None, recipe=recipe, **state
+        )
         if revisions:
             workspace.scene.show(revisions[0])
             self._refresh_workspace(workspace, **self._shown(workspace, revisions[0]))
@@ -2279,12 +2565,41 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             raise ValueError(
                 "Review the current system, frame and selection before running."
             )
-        _, _, action, model_id, selection, frame, chemical_state, projection = review
+        (
+            _,
+            revision,
+            action,
+            model_id,
+            selection,
+            frame,
+            chemical_state,
+            projection,
+            snapshot,
+        ) = review
         options = {
             "selection": selection,
             "structure_index": frame,
             "chemical_state": chemical_state,
         }
+        state = {"source_recipe": None, "review_request": values.get("review_request")}
+
+        def run(operation, *, with_query=False):
+            if snapshot is not None:
+                state["source_recipe"], result = source_recipes.capture(
+                    workspace,
+                    snapshot,
+                    operation,
+                    options,
+                    model_id if with_query else None,
+                    source_recipes.PANEL_SOURCE_BYTES,
+                    panel=True,
+                    expected_source=revision,
+                )
+                return result
+            if with_query:
+                return getattr(workspace.screening, operation)(model_id, **options)
+            return getattr(workspace.modeler, operation)(**options)
+
         if action == "review_frame_scores":
             if model_id != values.get("model_id"):
                 raise ValueError(
@@ -2302,13 +2617,12 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 f"report = ph.screening.plot_frame_scores(query, **{score_options!r})",
             )
             self._refresh_workspace(
-                workspace, result=summary, review=None, recipe=recipe
+                workspace, result=summary, review=None, recipe=recipe, **state
             )
         elif action in {"review_build", "review_complex"}:
             operation = "from_complex" if action == "review_complex" else "from_ligand"
             options.update(projection)
-            builder = getattr(workspace.modeler, operation)
-            query = builder(**options)
+            query = run(operation)
             model_id = workspace.models.add(query)
             recipe = (
                 "ph = view.addons.pharmacophoremt\n"
@@ -2321,12 +2635,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 result=f"Query with {query.n_interaction_sites} sites.",
                 recipe=recipe,
                 review=None,
+                **state,
             )
             workspace.scene.show(model_id)
             self._refresh_workspace(workspace, **self._shown(workspace, model_id))
         elif action == "review_receptor":
             options.update(projection)
-            report = workspace.modeler.from_receptor(**options)
+            report = run("from_receptor")
             enumerated = report["report"]["enumeration"]
             result = (
                 f"{len(report['models'])} hypotheses · {enumerated['total_possible']} possible · "
@@ -2337,12 +2652,12 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 f"report = ph.modeler.from_receptor(**{options!r})"
             )
             self._show_first_hypothesis(
-                workspace, report["models"], result=result, recipe=recipe
+                workspace, report["models"], result=result, recipe=recipe, **state
             )
         elif action == "review_consensus":
             options["selections"] = options.pop("selection")
             options.update(projection)
-            report = workspace.modeler.from_ligands(**options)
+            report = run("from_ligands")
             models = [report] if projection["method"] == "aligned" else report["models"]
             recipe = (
                 "ph = view.addons.pharmacophoremt\n"
@@ -2352,10 +2667,12 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             result = (
                 f"{label} · {len(selection)} ligands · {len(models)} consensus models"
             )
-            self._show_first_hypothesis(workspace, models, result=result, recipe=recipe)
+            self._show_first_hypothesis(
+                workspace, models, result=result, recipe=recipe, **state
+            )
         elif action == "review_rigid_pose":
             options.update(projection)
-            inspection = workspace.screening.evaluate_poses(model_id, **options)
+            inspection = run("evaluate_poses", with_query=True)
             self._release_pose_views(workspace._view())
             workspace._last_studio_fit = inspection
             self._inspection = inspection
@@ -2397,9 +2714,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 review=None,
                 recipe=recipe,
                 pose_views=self._pose_views(workspace._view()),
+                **state,
             )
         else:
-            report = workspace.screening.evaluate(model_id, **options)
+            report = run("evaluate", with_query=True)
             recipe = self._query_recipe(
                 workspace,
                 model_id,
@@ -2411,6 +2729,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 review=None,
                 recipe=recipe,
                 pose_views=self._pose_views(workspace._view()),
+                **state,
             )
 
     @staticmethod

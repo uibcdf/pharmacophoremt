@@ -689,3 +689,9 @@ of the future exact-candidate source and installed qualification.
 The [recipe receipt](../viewer_addon_workflow.md#portable-saved-operation-recipes--2026-11-25)
 reports local source, browser and installed checks for saved evidence replay.
 Full candidate qualification remains a separate checkpoint.
+
+## Source capture and panel recipe replay — 2026-11-25
+
+The [addon receipt](../viewer_addon_workflow.md#source-capture-and-panel-replay--2026-11-25)
+records the selected native source and live panel replay checks. Full
+candidate source and installed qualification remains separate.

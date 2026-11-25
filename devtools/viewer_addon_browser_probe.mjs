@@ -508,9 +508,58 @@ async function inspectSavedWorkPages(){
   '    report = receiver.addons.pharmacophoremt.recipes.replay_file("rank-recipe.json")',
  ].join('\n'), '[report["status"], [row["outcome"]["ranking_score"] for row in report["result"]["records"]]]');
  assert.deepEqual(replayed,['replayed',[1,0]]);
+ await page.getByText('Replay a recipe',{exact:true}).click();
+ const replayButton = page.getByRole('button',{name:'Replay recipe',exact:true});
+ const replayReport = page.locator('#pharmt-replay-report');
+ await page.getByLabel('Recipe JSON',{exact:true}).setInputFiles(base+'/notebooks/rank-recipe.json');
+ fs.renameSync(base+'/notebooks/saved-work.sqlite3',base+'/notebooks/moved-work.sqlite3');
+ await replayButton.click();
+ await replayReport.filter({hasText:'saved-work.sqlite3 · missing'}).waitFor();
+ await page.getByText('Relocated files',{exact:true}).click();
+ await page.locator('[data-replay-role="run"] input').fill('moved-work.sqlite3');
+ await replayButton.click();
+ await replayReport.filter({hasText:'2. work:01 · Score 0'}).waitFor();
+ assert.match(await replayReport.innerText(),/20 pending/);
  results.push({control:'native ranking includes an observed zero and keeps failed and pending counts visible'});
  results.push({control:'the downloaded rank and scalar recipes retain their exact choices across independent workspaces'});
+ results.push({control:'the panel diagnoses a missing run and replays its relocated bytes with the original zero and counts'});
  await page.screenshot({path:base+'/saved-work-pages.png'});
+}
+
+async function captureAndReplayMolecularSource(){
+ const addons = page.getByRole('button',{name:'Add-ons',exact:true});
+ if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await addons.click();
+ await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
+ await page.getByText('Build and evaluate',{exact:true}).click();
+ await page.locator('#pharmt-selection').fill('all');
+ await page.getByLabel('Save molecular snapshot for replay',{exact:true}).fill('captured.h5msm');
+ await page.getByRole('button',{name:'Review ligand query',exact:true}).click();
+ await page.locator('#pharmt-result').filter({hasText:'Molecular snapshot · captured.h5msm'}).waitFor();
+ await confirmReviewedAction();
+ const recipe = await downloadRecipe(page.getByRole('button',{name:'Download source recipe',exact:true}),'source-recipe.json');
+ assert.equal(recipe.operation,'from_ligand');
+ assert.deepEqual(recipe.options.selection,[0,1,2]);
+ fs.renameSync(base+'/notebooks/captured.h5msm',base+'/notebooks/exact-relocated.h5msm');
+ await page.getByText('Replay a recipe',{exact:true}).click();
+ await page.getByLabel('Recipe JSON',{exact:true}).setInputFiles(base+'/notebooks/source-recipe.json');
+ const replay = page.getByRole('button',{name:'Replay recipe',exact:true});
+ const report = page.locator('#pharmt-replay-report');
+ await replay.click();
+ await report.filter({hasText:'captured.h5msm · missing'}).waitFor();
+ await page.getByText('Relocated files',{exact:true}).click();
+ await page.locator('[data-replay-role="source"] input').fill('exact-relocated.h5msm');
+ await replay.click();
+ await report.filter({hasText:'1 replayed models'}).waitFor();
+ const before = await cell('', '[len(view.addons.pharmacophoremt._models), view.shapes.tags()]');
+ assert.equal(before[0],1);
+ await page.getByRole('button',{name:'Add and show replayed model',exact:true}).click();
+ await page.locator('#pharmt-replay-status').filter({hasText:'Replayed model added to this view.'}).waitFor();
+ const after = await cell('', '[len(view.addons.pharmacophoremt._models), view.shapes.tags()]');
+ assert.equal(after[0],2);
+ assert.ok(after[1].includes('unrelated-control'));
+ results.push({control:'source recipe captures reviewed inputs, opens relocated H5MSM, and adds the replayed model only on request'});
+ await page.screenshot({path:base+'/source-recipe.png'});
 }
 
 async function inspectRankedSavedPose(){
@@ -565,7 +614,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (!await addonTab.isVisible()) {
    const hotspot = page.getByRole('button',{name:'Show canvas controls',exact:true});
@@ -603,6 +652,8 @@ try{
   await inspectSavedWorkPages();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'ranked_saved_pose') {
   await inspectRankedSavedPose();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'source_recipe') {
+  await captureAndReplayMolecularSource();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

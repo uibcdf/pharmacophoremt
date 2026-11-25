@@ -518,7 +518,7 @@ def test_linked_show_and_native_ligand_workflow():
     assert report["assignments"][0]["atom_indices"] == list(range(6))
 
 
-def test_studio_placement_then_review_and_evaluate():
+def test_studio_placement_then_review_and_evaluate(tmp_path):
     import molsysmt as msm
 
     from tests.test_reference_ligand import benzene
@@ -549,11 +549,19 @@ def test_studio_placement_then_review_and_evaluate():
             "model_id": key,
             "selection": "all",
             "chemical_state": "reference",
+            "source_snapshot": str(tmp_path / "pose.h5msm"),
         },
     )
     widget.handle_action(view, "confirm_source", {"review": replies[-1]["review"]})
     assert "matched · fit" in replies[-1]["result"]
     recipe = replies[-1]["recipe"]
+    portable = replies[-1]["source_recipe"]
+    assert portable["query"]["json"] == view.addons.pharmacophoremt.models.export_json(
+        key
+    )
+    assert portable["options"]["selection"] == list(range(6))
+    snapshot = tmp_path / "pose.h5msm"
+    assert snapshot.is_file()
     assert key not in recipe
     with msm.view(benzene(), viewer="MolSysViewer") as receiver:
         namespace = {"view": receiver}
@@ -562,6 +570,30 @@ def test_studio_placement_then_review_and_evaluate():
         assert namespace["report"]["selected_atom_indices"] == list(range(6))
     widget.handle_action(view, "confirm_source", {"review": token})
     assert "Review the current" in replies[-1]["message"]
+    with molsysviewer.MolSysView() as receiver:
+        other = receiver.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        result = []
+        other.send = result.append
+        relocated = snapshot.rename(tmp_path / "retained.h5msm")
+        values = {
+            "text": json.dumps(portable),
+            "base_dir": str(tmp_path),
+            "replay_request": 8,
+        }
+        other.handle_action(receiver, "replay_recipe", values)
+        assert "pose.h5msm · missing" in result[-1]["replay_result"]["text"]
+        other.handle_action(
+            receiver, "replay_recipe", {**values, "paths": {"source": str(relocated)}}
+        )
+        assert "matched · fit" in result[-1]["replay_result"]["text"]
+        assert not receiver.addons.pharmacophoremt._models
+        assert not receiver.shapes.tags()
+        raw = relocated.read_bytes()
+        relocated.write_bytes(raw[:-1] + bytes([raw[-1] ^ 1]))
+        other.handle_action(
+            receiver, "replay_recipe", {**values, "paths": {"source": str(relocated)}}
+        )
+        assert "pose.h5msm · changed" in result[-1]["replay_result"]["text"]
     widget.handle_action(
         view,
         "review_receptor",
@@ -708,6 +740,19 @@ def test_addon_compares_attached_runs_through_the_native_api(paired):
             == fields[1]["input_mapping"]
         )
         assert not any(key in json.dumps(recipe) for key in attachments)
+        widget.handle_action(
+            view,
+            "replay_recipe",
+            {
+                "text": json.dumps(recipe),
+                "replay_request": 6,
+                "paths": {
+                    "baseline": str(paired.left.path),
+                    "comparison": str(paired.right.path),
+                },
+            },
+        )
+        assert sent[-1]["replay_result"]["comparison"] == table
         with molsysviewer.MolSysView() as receiver:
             ph = receiver.addons.pharmacophoremt
             locations = {"baseline": paired.left.path, "comparison": paired.right.path}
@@ -949,6 +994,22 @@ def test_saved_recipe_replays_exact_bytes_and_resolves_relocated_assets(
         exact = target.recipes.replay_file(manifest, paths=paths)
         assert exact["status"] == "replayed" and exact["result"] == result
         assert not target._saved_runs
+        widget = receiver.addons.resolve_panel_widget(
+            "pharmacophoremt", "pharmacophore"
+        )
+        messages = []
+        widget.send = messages.append
+        widget.handle_action(
+            receiver,
+            "replay_recipe",
+            {
+                "text": json.dumps(recipe),
+                "paths": {"run": str(moved)},
+                "replay_request": 3,
+            },
+        )
+        assert messages[-1]["replay_request"] == 3
+        assert "2. beta · Score 0" in messages[-1]["replay_result"]["text"]
         moved.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
         updated = target.recipes.replay_file(manifest, paths=paths)
         assert updated["assets"][0]["status"] == "changed" and updated["result"] is None
@@ -956,6 +1017,63 @@ def test_saved_recipe_replays_exact_bytes_and_resolves_relocated_assets(
         recipe["runs"]["run"]["file"] = "../outside.sqlite3"
         with pytest.raises(ValueError, match="file identity"):
             target.recipes.replay(recipe, base_dir=new_dir)
+
+
+def test_source_recipe_publishes_only_a_successful_new_native_snapshot(tmp_path):
+    import molsysmt as msm
+
+    from tests.test_reference_ligand import benzene
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with (
+        msm.view(benzene(), viewer="MolSysViewer") as view,
+        molsysviewer.MolSysView() as receiver,
+    ):
+        ph = view.addons.pharmacophoremt
+        path = tmp_path / "molecule.h5msm"
+        options = dict(
+            selection=list(range(6)), structure_index=0, chemical_state="reference"
+        )
+        recipe, original = ph.recipes.capture_source(
+            path, "from_ligand", options=options
+        )
+        assert (
+            path.is_file()
+            and recipe["source"]["sha256"] == sha256(path.read_bytes()).hexdigest()
+        )
+        with pytest.raises(FileExistsError, match="new source"):
+            ph.recipes.capture_source(path, "from_ligand", options=options)
+        failed = tmp_path / "never-published.h5msm"
+        with pytest.raises(Exception, match="frame|structure|index"):
+            ph.recipes.capture_source(
+                failed, "from_ligand", options={**options, "structure_index": 9}
+            )
+        assert not failed.exists()
+        target = receiver.addons.pharmacophoremt
+        replayed = target.recipes.replay(recipe, base_dir=tmp_path)
+        assert replayed["status"] == "replayed"
+        assert replayed["result"].n_interaction_sites == original.n_interaction_sites
+        assert target._models == {}
+        widget = receiver.addons.resolve_panel_widget(
+            "pharmacophoremt", "pharmacophore"
+        )
+        messages = []
+        widget.send = messages.append
+        widget.handle_action(
+            receiver,
+            "replay_recipe",
+            {"base_dir": str(tmp_path), "text": json.dumps(recipe)},
+        )
+        receipt = messages[-1]["replay_result"]
+        assert not target._models
+        for _ in range(2):
+            widget.handle_action(
+                receiver,
+                "show_replayed_model",
+                {"replay_token": receipt["token"], "result_index": 0},
+            )
+        assert len(target._models) == 1
+        assert len(target._overlays) == 1
 
 
 def test_project_reopens_exact_native_query_and_closed_result(tmp_path, prepared_run):
@@ -1493,7 +1611,7 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
         widget.on_unmount(view)
 
 
-def test_complex_model_from_stored_native_observations():
+def test_complex_model_from_stored_native_observations(tmp_path):
     import molsysmt as msm
 
     from tests.test_pose_evaluation import system
@@ -1528,15 +1646,27 @@ def test_complex_model_from_stored_native_observations():
             "selection": [0, 1, 2],
             "chemical_state": "reference",
             "interaction_names": ["contacts"],
+            "source_snapshot": str(tmp_path / "exact-complex.h5msm"),
         },
     )
     assert "Stored analyses: contacts" in sent[-1]["result"]
     widget.handle_action(view, "confirm_source", {"review": sent[-1]["review"]})
     assert work.models.get(sent[-1]["selected"]).n_interaction_sites == 1
+    recipe = next(
+        state["source_recipe"] for state in reversed(sent) if state.get("source_recipe")
+    )
+    with molsysviewer.MolSysView() as receiver:
+        portable = receiver.addons.pharmacophoremt.recipes.replay(
+            recipe, base_dir=tmp_path
+        )
+        assert portable["result"].n_interaction_sites == 1
+        assert portable["result"].metadata["components"][0]["label"] == "contacts"
 
 
 @pytest.mark.parametrize("method", ["aligned", "aligned_cliques", "rigid"])
-def test_studio_consensus_uses_distinct_ligands_and_returns_native_models(method):
+def test_studio_consensus_uses_distinct_ligands_and_returns_native_models(
+    method, tmp_path
+):
     import molsysmt as msm
 
     from phmt_test_support.absence_inputs import COORDINATES, SMILES, system
@@ -1561,6 +1691,9 @@ def test_studio_consensus_uses_distinct_ligands_and_returns_native_models(method
             "min_support": 2,
             "distance_tolerance": "0.15 nm",
             "aligned_frame": method != "rigid",
+            "source_snapshot": str(tmp_path / "consensus.h5msm")
+            if method == "aligned"
+            else None,
         }
         widget.handle_action(view, "review_consensus", payload)
         assert "ligand 2: 8 atoms" in replies[-1]["result"]
@@ -1574,12 +1707,26 @@ def test_studio_consensus_uses_distinct_ligands_and_returns_native_models(method
         assert any(
             "ph.modeler.from_ligands" in reply.get("recipe", "") for reply in replies
         )
+        if method == "aligned":
+            recipe = next(
+                reply["source_recipe"]
+                for reply in reversed(replies)
+                if reply.get("source_recipe")
+            )
+            with molsysviewer.MolSysView() as receiver:
+                portable = receiver.addons.pharmacophoremt.recipes.replay(
+                    recipe, base_dir=tmp_path
+                )
+                assert (
+                    portable["result"].n_interaction_sites
+                    == revision.n_interaction_sites
+                )
         with pytest.raises(ValueError, match="overlaps"):
             workspace.modeler.from_ligands(selections=[[0, 1], [1, 2]])
         widget.on_unmount(view)
 
 
-def test_rigid_pose_views_capture_the_source_selection_and_own_their_lifetime():
+def test_rigid_pose_views_capture_the_source_selection_and_own_their_lifetime(tmp_path):
     import molsysmt as msm
 
     from phmt_test_support.absence_inputs import COORDINATES, moved, reference
@@ -1652,6 +1799,31 @@ def test_rigid_pose_views_capture_the_source_selection_and_own_their_lifetime():
         assert placed["fitted"] is None
         with pytest.raises(ValueError, match="no fitted pose"):
             workspace.scene.prepare_pose(placed, pose="fitted")
+        recipe, fitted = workspace.recipes.capture_source(
+            tmp_path / "fit-source.h5msm",
+            "evaluate_poses",
+            pharmacophore=query,
+            options={
+                "selection": order,
+                "structure_index": 0,
+                "chemical_state": "reference",
+                "method": "rigid",
+                "evaluator_options": {"max_trials": 1000},
+            },
+        )
+        with molsysviewer.MolSysView() as receiver:
+            result = receiver.addons.pharmacophoremt.recipes.replay(
+                recipe, base_dir=tmp_path
+            )["result"]
+            assert result["report"]["status"] == fitted["report"]["status"] == "matched"
+            assert result["report"]["selected_atom_indices"] == order
+            np.testing.assert_allclose(
+                puw.get_value(
+                    msm.get(result["fitted"], coordinates=True), to_unit="nm"
+                ),
+                [COORDINATES],
+                atol=1e-11,
+            )
 
 
 def test_pose_presentation_rejects_chemistry_the_host_cannot_render():
@@ -1934,6 +2106,37 @@ def test_reopening_a_ranked_rigid_pose_uses_exact_snapshot_and_saved_fit(
                 atol=1e-12,
             )
             assert receiver.addons.manager.presentations.records() == []
+            widget = receiver.addons.resolve_panel_widget(
+                "pharmacophoremt", "pharmacophore"
+            )
+            messages = []
+            widget.send = messages.append
+            widget.on_mount(receiver)
+            widget.handle_action(
+                receiver,
+                "replay_recipe",
+                {
+                    "text": json.dumps(recipe),
+                    "paths": {"prepared": str(relocated)},
+                    "replay_request": 2,
+                },
+            )
+            receipt = messages[-1]["replay_result"]
+            assert receipt["pose_views"]["preferred"] == "fitted"
+            widget.handle_action(
+                receiver,
+                "prepare_replayed_pose",
+                {
+                    "replay_token": receipt["token"],
+                    "pose": "fitted",
+                    "replay_request": 2,
+                },
+            )
+            handles = messages[-1]["replay_pose_views"]["handles"]
+            host = receiver.addons.manager.presentations
+            assert host.get(handles["fitted"]).molsys.get_n_atoms() == 3
+            widget.on_unmount(receiver)
+            assert host.records() == []
             (relocated / "inputs" / "001.h5msm").write_bytes(b"changed")
             refused = recipes.replay(recipe, paths={"prepared": relocated})
             assert refused["assets"][-1]["role"] == "snapshot"

@@ -9,6 +9,7 @@ from argdigest import DigestConfig, FunctionContract, arg_digest
 
 from pharmacophoremt import screening, validation
 
+from . import source_recipes
 from .project import (
     _admit_reference,
     _asset,
@@ -41,7 +42,13 @@ _CONFIG = DigestConfig(
 )
 CONTRACTS = [
     FunctionContract(caller=f"{__name__}.Recipes.{name}", admits="signature")
-    for name in ("capture_saved", "capture_comparison", "replay", "replay_file")
+    for name in (
+        "capture_saved",
+        "capture_comparison",
+        "capture_source",
+        "replay",
+        "replay_file",
+    )
 ]
 
 
@@ -127,6 +134,35 @@ class Recipes:
 
     def __init__(self, workspace):
         self._workspace = workspace
+
+    @arg_digest(config=_CONFIG)
+    def capture_source(
+        self,
+        source_path,
+        operation,
+        *,
+        options,
+        pharmacophore=None,
+        max_source_bytes=None,
+        skip_digestion=False,
+    ):
+        """Capture the current system and run the operation on that exact snapshot.
+
+        Supply a new H5MSM destination and resolved original atom indices,
+        frame and state. The supported profiles are ligand, consensus, complex
+        and receptor modeling, placed evaluation, and rigid or conformer fit.
+        Supply the query as a model or registered revision for evaluation and
+        fit. Returns ``(recipe, result)`` and publishes the snapshot exclusively
+        after successful execution. The receiving view and its scene are unchanged.
+        """
+        return source_recipes.capture(
+            self._workspace,
+            source_path,
+            operation,
+            options,
+            pharmacophore,
+            max_source_bytes,
+        )
 
     @contextmanager
     def _attached_run(self, attachment_id, max_run_bytes):
@@ -245,7 +281,13 @@ class Recipes:
 
     @arg_digest(config=_CONFIG)
     def replay_file(
-        self, path, *, paths=None, max_run_bytes=None, skip_digestion=False
+        self,
+        path,
+        *,
+        paths=None,
+        max_run_bytes=None,
+        max_source_bytes=None,
+        skip_digestion=False,
     ):
         """Replay JSON with default asset locations relative to the recipe file."""
         path = Path(path)
@@ -254,6 +296,7 @@ class Recipes:
             base_dir=path.parent,
             paths=paths,
             max_run_bytes=max_run_bytes,
+            max_source_bytes=max_source_bytes,
         )
 
     @arg_digest(config=_CONFIG)
@@ -264,17 +307,50 @@ class Recipes:
         base_dir=".",
         paths=None,
         max_run_bytes=None,
+        max_source_bytes=None,
         skip_digestion=False,
     ):
-        """Verify the exact files and replay a known read-only operation.
+        """Verify the exact files and replay a supported recipe operation.
 
         Input is a detached recipe mapping or JSON text. ``paths`` can replace
         a named run location (``run``, ``baseline``, ``comparison``) or the
-        ``prepared`` directory. Returns a detached result or unresolved asset
-        diagnostics. Replay never starts a worker or opens a presentation.
+        ``prepared`` directory or ``source`` H5MSM. Returns a detached result or
+        unresolved asset diagnostics. Saved recipes read existing evidence.
+        Source recipes execute the declared modeling or fitting operation.
         """
+        return self._replay(recipe, base_dir, paths, max_run_bytes, max_source_bytes)
+
+    def _replay(
+        self, recipe, base_dir, paths, max_run_bytes, max_source_bytes, *, panel=False
+    ):
         self._workspace._view()
+        if isinstance(recipe, str):
+            recipe = json.loads(recipe)
+        paths = {} if paths is None else paths
+        if isinstance(recipe, dict) and recipe.get("format") == source_recipes.FORMAT:
+            return source_recipes.replay(
+                self._workspace, recipe, base_dir, paths, max_source_bytes, panel=panel
+            )
         recipe = _admit_recipe(recipe)
+        if panel:
+            self._limit_saved_replay(recipe)
+        return self._replay_saved(recipe, base_dir, paths, max_run_bytes)
+
+    @staticmethod
+    def _limit_saved_replay(recipe):
+        operation, options = recipe["operation"], recipe["options"]
+        if operation in {"page", "rank"} and (
+            type(options["limit"]) is not int or options["limit"] > 20
+        ):
+            raise ValueError(
+                "Use Python to replay more than twenty saved results at once."
+            )
+        if operation == "compare":
+            for key, maximum in (("cohort", 256), ("ef_fractions", 10)):
+                if not isinstance(options[key], list) or len(options[key]) > maximum:
+                    raise ValueError("Use Python for this larger comparison recipe.")
+
+    def _replay_saved(self, recipe, base_dir, paths, max_run_bytes):
         operation = recipe["operation"]
         options, refs = recipe["options"], recipe["runs"]
         assets = []
@@ -285,7 +361,6 @@ class Recipes:
             "result": None,
         }
         prepared = recipe.get("prepared")
-        paths = {} if paths is None else paths
         roles = set(refs) | ({"prepared"} if prepared else set())
         if not isinstance(paths, dict) or paths.keys() - roles:
             raise ValueError("Use explicit locations keyed by recipe asset role.")

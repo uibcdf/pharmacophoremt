@@ -53,6 +53,30 @@ selection, frame and operation settings. Evaluation and fit recipes also
 include their original native query revision. Run the snippet in a notebook
 with the original molecular system loaded in `view`.
 
+### Capture the exact molecular source
+
+In **Build and evaluate**, enter a new `.h5msm` path under **Save molecular
+snapshot for replay** before reviewing the operation. The review lists the
+resolved atom selection, original frame and chemical state. **Run reviewed
+operation** captures the complete molecular system, reads it back and runs
+the native operation against that snapshot. Use **Download source recipe**
+after success. Move the JSON and H5MSM together, or provide the relocated
+H5MSM path when replaying.
+
+Source recipes cover ligand, consensus, receptor and stored-observation
+complex modeling, placed evaluation, and rigid or conformer fitting. They
+retain the operation settings and the original native query for evaluation
+and fitting. Live frame plots use the trajectory loaded in the view.
+
+Python callers can request the same capture from the current view:
+
+```python
+recipe, model = ph.recipes.capture_source(
+    "ligand-source.h5msm", "from_ligand",
+    options={"selection": [0, 1, 2], "structure_index": 0, "chemical_state": "reference"},
+)
+```
+
 ```python
 from molsysviewer import MolSysView
 
@@ -261,12 +285,19 @@ choice of the original or fitted view. After comparing two runs, use
 **Download comparison recipe** to retain the cohort, both input mappings,
 score criterion and metric settings.
 
-Place the downloaded JSON next to its original run files or prepared run
-directories. The recipe records file names, SHA-256 values and native run
-and query identities. A pose also records the native prepared request and
-selected snapshot identities. The transferred files keep their existing
-formats. Replay is an explicit Python operation and returns native evidence
-in a fresh workspace.
+In **Replay a recipe**, choose the downloaded JSON and enter the asset
+folder on the Python host. **Relocated files** lets you override an exact
+file or directory location. Select **Replay recipe** to verify the assets
+and display the result. A replayed model becomes part of the current view
+when you select **Add and show replayed model**. The model retains its
+captured coordinates. You can prepare an available pose as an independent
+Viewer presentation.
+
+The recipe records file names, SHA-256 values and native run and query
+identities. A saved pose also records the prepared request and selected
+snapshot identities. For Python replay, place the JSON next to its run
+files, prepared directories or molecular snapshot to use the default
+asset locations. Use the same API from a fresh workspace:
 
 ```python
 from molsysviewer import MolSysView
@@ -283,7 +314,8 @@ with MolSysView() as receiving_view:
 Use `paths={"run": "new-name.sqlite3"}` to supply an exact relocated copy.
 Comparison roles are `baseline` and `comparison`. Use `prepared` for a
 relocated pose directory. If the run is also renamed, supply its `run`
-location. Missing or changed files return diagnostics so you can retry
+location. For a source recipe use `paths={"source": "moved.h5msm"}`.
+Missing or changed files return diagnostics so you can retry
 with the original bytes. For a replayed pose, pass `result` and its
 `selected_pose` to `ph.scene.prepare_pose()` when you want a presentation.
 If the recipe recorded both poses for inspection, choose a pose explicitly.
@@ -292,6 +324,11 @@ Python callers can capture the same recipe and result using
 `ph.recipes.capture_saved()` or `ph.recipes.capture_comparison()`. Use
 `json.dump()` to write the returned recipe or `ph.recipes.replay()` with a
 recipe mapping or JSON text.
+
+The panel accepts recipe JSON up to 1 MiB, saved runs up to 8 MiB each and
+molecular snapshots up to 32 MiB, 4,096 atoms and 32 frames. Use Python
+for larger files and sources. Source recipes retain the supported operation
+profiles and their declared search bounds.
 
 ## Compare two saved screening runs
 

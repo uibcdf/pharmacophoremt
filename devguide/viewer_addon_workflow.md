@@ -1,5 +1,51 @@
 # MolSysViewer addon workflow
 
+## Source capture and panel replay — 2026-11-25
+
+**Replay a recipe** receives either supported JSON profile and verifies the
+referenced assets on the Python host. The panel shows verified, missing
+and changed files and accepts relocated copies. Saved work, ranking,
+comparison and pose results use their native reports. Independent pose
+presentation and adding a model to the receiving scene are explicit actions.
+
+For reviewed modeling, placed evaluation and rigid or conformer fitting,
+the optional H5MSM path captures the current synchronized molecular system
+with its original atom and structure axes, chemistry and named analyses.
+The operation runs on a reloaded copy before publishing the new snapshot.
+The `pharmacophoremt.viewer-source-recipe@1` document records the resolved
+options, file identity and native query, when used. Replay verifies and
+reads a private copy of the snapshot and calls the existing addon API with
+the explicit molecular system. Model placement uses captured coordinates.
+The native H5MSM provider owns the supported domain round trips.
+
+The interactive route uses bounded JSON, run and snapshot sizes, a 4,096-atom
+and 32-frame source limit, and the reviewed search profiles. Python supports
+larger source files within the same operation profiles. Frame score plots
+remain bound to the loaded trajectory.
+[User workflow](../docs/content/cookbook/viewer_addon.md#capture-the-exact-molecular-source)
+
+The selected source suite passed 259 cases with MolSysViewer `2a58c31d`
+and MolSysMT `be9aadc06`. Controls include an original selection and fitted
+coordinates, retained named complex observations, consensus, an occupied
+output path and cleanup after a failed capture. Replay also checked an
+explicit model insertion, a saved comparison and an independent pose.
+Peak process RSS was 566 MiB on one allowed CPU and one numerical thread,
+with a 3 GiB address-space cap.
+
+The live `source_recipe` and `saved_work_pages` scenarios passed in
+Chromium 158 with zero page errors. The first captured a reviewed ligand
+build, diagnosed the missing snapshot after relocation, replayed the exact
+file and added the replayed model explicitly. The second reopened a moved
+saved run and retained its zero score and pending coverage. Peak browser-family
+RSS was 2,175 MiB and 2,178 MiB respectively, with one allowed CPU and a
+monitored 3 GiB family limit.
+
+An offline wheel verified addon discovery and all 246 declared resources.
+A fresh installed process replayed both browser-authored JSON profiles
+with relocated files and retained the saved ranking zero. Peak process
+RSS was 312 MiB. Full candidate qualification remains under the
+[exact-head recovery report](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
 ## Portable saved operation recipes — 2026-11-25
 
 `ph.recipes` captures a saved operation and its result from the same open

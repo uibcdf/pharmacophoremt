@@ -673,6 +673,7 @@ class Modeler:
         self,
         ligands=None,
         *,
+        molecular_system=None,
         selections=None,
         structure_index=None,
         chemical_state="reference",
@@ -684,7 +685,8 @@ class Modeler:
 
         For `aligned` and `aligned_cliques`, supply ligands already in a common
         frame. With `selections`, each ligand contributes part of one visible
-        structure and chemical state. Explicit `ligands` carry their own source,
+        structure and chemical state. Pass `molecular_system` to resolve these
+        selections against an explicit source. Explicit `ligands` carry their own source,
         structure, selection and state. The chosen native tool owns `options` and
         returns its usual model or report.
         """
@@ -699,6 +701,10 @@ class Modeler:
                 "Consensus options must be a dictionary for the selected method."
             )
         if selections is None:
+            if molecular_system is not None:
+                raise ValueError(
+                    "Supply ligand selections for the explicit molecular system."
+                )
             if ligands is None:
                 raise ValueError(
                     "Supply prepared ligand records or selections in the view."
@@ -728,7 +734,9 @@ class Modeler:
             ]
             return builder(records, **native_options)
 
-        return work._read(build, None, selections, structure_index, chemical_state)
+        return work._read(
+            build, molecular_system, selections, structure_index, chemical_state
+        )
 
     @arg_digest(config=_CONFIG)
     def get_features(

@@ -122,22 +122,32 @@ def _session_archive(stream, max_bytes):
 
 @contextmanager
 def _session_copy(path, expected, max_bytes):
-    with TemporaryDirectory(prefix="phmt-project-scene-") as directory:
-        target = Path(directory) / "scene.msv"
+    with _verified_copy(path, expected, max_bytes, "scene.msv") as target:
+        _session_archive(target, max_bytes)
+        yield target
+
+
+@contextmanager
+def _verified_copy(path, expected, max_bytes, name, *, manifest_kind="project"):
+    with TemporaryDirectory(prefix="phmt-asset-") as directory:
+        target = Path(directory) / name
         with _asset(path, max_bytes) as (stream, size):
             if size != expected["bytes"]:
-                raise _AssetChanged("The byte size differs from the project.")
+                raise _AssetChanged(f"The byte size differs from the {manifest_kind}.")
             digest = sha256()
             copied = 0
             with target.open("wb") as output:
                 while block := stream.read(1024 * 1024):
                     copied += len(block)
                     if copied > size:
-                        raise _AssetChanged("The session grew during verification.")
+                        raise _AssetChanged("The file grew during verification.")
                     digest.update(block)
                     output.write(block)
-            _match_identity({"bytes": copied, "sha256": digest.hexdigest()}, expected)
-        _session_archive(target, max_bytes)
+            _match_identity(
+                {"bytes": copied, "sha256": digest.hexdigest()},
+                expected,
+                manifest_kind=manifest_kind,
+            )
         yield target
 
 
