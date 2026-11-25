@@ -124,10 +124,10 @@ run_id = ph.screening.attach_prepared(
 ```
 
 Set `local_execution=True` when the host's policy permits the local route.
-It supports pose evaluation on Linux with up to 32 prepared snapshots of
-8 MiB each. The worker uses one CPU and one numerical thread. Larger runs
-and other methods can use the native workflow in a qualified execution
-environment.
+On Linux it supports placed screening and rigid `seeded_hit` with at most
+10,000 trials per input. The worker accepts up to 32 prepared snapshots of
+8 MiB each and uses one CPU and one numerical thread. Larger runs and other
+methods can use the native workflow in a qualified execution environment.
 
 In **Prepared library screening**, choose the attached run and select
 **Review plan**. Check the query, ordered work, score criterion and effective
@@ -152,6 +152,32 @@ is still active and `ph.screening.stop_prepared(run_id)` to request a stop.
 Once the worker closes and `saved` is true, call
 `ph.screening.inspect_prepared(run_id)` for the saved counts and a preview of
 the first 20 confirmed outcomes in manifest order.
+
+## Screen the received PubChem3D pilot
+
+Use the complete local capsule from the [three-record PubChem3D case](../validation/pubchem3d_library_pilot.md).
+Keep `snapshot-manifest.json` alongside the three `cid-*/prepared.h5msm`
+files. The directory can move with its contents. The receiver verifies each
+snapshot's hash and byte count as it captures the run and keeps the CID,
+conformer ID and original SDF identity declared in the manifest.
+
+```python
+from pathlib import Path
+
+capsule = Path("received-pubchem3d")
+query = ph.models.open(capsule / "query.json", show=False)
+run_id = ph.screening.attach_pubchem3d_pilot(
+    "my-pubchem3d-run",
+    capsule / "snapshot-manifest.json",
+    query,
+    local_execution=True,
+)
+```
+
+In Studio, expand **Prepared library screening** and review **PubChem3D pilot**.
+It uses rigid `seeded_hit` for frame 0 of the supplied reference state. The
+review lists the exact three conformers. Saved inspection retains them in
+the received order. Automatic PubChem3D acquisition is a separate increment.
 
 ## Add a cached site batch directly
 

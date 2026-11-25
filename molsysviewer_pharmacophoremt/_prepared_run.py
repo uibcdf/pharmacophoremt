@@ -6,6 +6,7 @@ PreparedScreeningRun owns the database, science, and recovery.
 
 import json
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -29,6 +30,11 @@ _MAX_INPUTS = 32
 _MAX_INPUT_BYTES = 8 * 1024**2
 _MAX_TEXT_BYTES = 2 * 1024**2
 _LIMITS = {"memory_mib": 2048, "cpu_seconds": 60, "wall_seconds": 180, "file_mib": 128}
+_MAX_SEEDED_TRIALS = 10_000
+_METHOD_ERROR = (
+    "The local worker supports placed screening and rigid seeded_hit with "
+    f"at most {_MAX_SEEDED_TRIALS:,} trials per input on Linux."
+)
 _KEYS = ("work_key", "source_key", "occurrence_key")
 _LAUNCH_LOCK = Lock()
 _WORKER = None
@@ -96,6 +102,18 @@ def _input_file(directory, index):
     return directory / "inputs" / f"{index:03d}.h5msm"
 
 
+def _declared_identity(record):
+    digest, size = record.get("sha256"), record.get("bytes")
+    if (
+        not isinstance(digest, str)
+        or re.fullmatch(r"[0-9a-f]{64}", digest) is None
+        or type(size) is not int
+        or not 1 <= size <= _MAX_INPUT_BYTES
+    ):
+        raise ValueError("A file identity requires a SHA-256 and a bounded byte count.")
+    return {"sha256": digest, "bytes": size}
+
+
 def _validate_records(records, *, attached):
     if not isinstance(records, (list, tuple)) or not 1 <= len(records) <= _MAX_INPUTS:
         raise ValueError(
@@ -103,11 +121,16 @@ def _validate_records(records, *, attached):
         )
     seen = set()
     field = "sha256" if attached else "path"
+    required = {*_KEYS, field}
+    admitted = [required] if attached else [required, required | {"sha256", "bytes"}]
     for row in records:
-        if not isinstance(row, dict) or set(row) != {*_KEYS, field}:
+        if not isinstance(row, dict) or set(row) not in admitted:
             raise ValueError(
-                f"Each work record requires work_key, source_key, occurrence_key and {field}."
+                f"Each work record requires work_key, source_key, occurrence_key and {field}. "
+                "Supplied file identities need both sha256 and bytes."
             )
+        if "bytes" in row:
+            _declared_identity(row)
         if any(
             not isinstance(row[key], str) or not row[key].strip() or len(row[key]) > 256
             for key in _KEYS
@@ -142,8 +165,13 @@ def _create_request(directory, plan, records, name):
             if source.suffix.lower() != ".h5msm":
                 raise ValueError("Supply local prepared .h5msm snapshots.")
             raw = _bytes(source, _MAX_INPUT_BYTES)
+            digest = _hash(raw)
+            if "bytes" in row and (digest, len(raw)) != (row["sha256"], row["bytes"]):
+                raise ValueError(
+                    f"Prepared snapshot identity changed for {row['work_key']!r}."
+                )
             _input_file(directory, index).write_bytes(raw)
-            inputs.append({**{key: row[key] for key in _KEYS}, "sha256": _hash(raw)})
+            inputs.append({**{key: row[key] for key in _KEYS}, "sha256": digest})
         (directory / "query.json").write_bytes(plan.query_bytes)
         (directory / "context.json").write_bytes(context)
         (directory / "manifest.jsonl").write_bytes(_work_manifest(inputs))
@@ -234,6 +262,21 @@ def _stop_requested(directory, launch):
         return False
 
 
+def _bounded_method(plan):
+    execution = plan.context["execution"]
+    if execution["screening_method"] == "placed":
+        return True
+    options = execution["constructor_options"]
+    trials = options.get("max_trials")
+    return (
+        execution["screening_method"] == "rigid"
+        and options.get("search_method") == "seeded_hit"
+        and execution["score_method"] == "seeded_hit"
+        and type(trials) is int
+        and 1 <= trials <= _MAX_SEEDED_TRIALS
+    )
+
+
 class _PreparedRunTask:
     def __init__(
         self, directory, *, plan=None, records=None, name=None, local_execution=False
@@ -256,6 +299,9 @@ class _PreparedRunTask:
         self.work_count = len(request["inputs"])
         self.request_hash = _hash(_json_bytes(request))
         self.manifest_hash = _hash(_work_manifest(request["inputs"]))
+        self.work_items = tuple(
+            {key: row[key] for key in _KEYS} for row in request["inputs"]
+        )
         self.local_execution = local_execution
 
     def review(self):
@@ -266,6 +312,7 @@ class _PreparedRunTask:
             "run_id": self.id,
             "work_count": self.work_count,
             "manifest_sha256": self.manifest_hash,
+            "work_items": [dict(row) for row in self.work_items],
             "destination": str(self.directory / "results.sqlite3"),
             "local_execution": self._can_execute(),
             "limits": {"cpu_count": 1, "numeric_threads": 1, **_LIMITS},
@@ -275,7 +322,7 @@ class _PreparedRunTask:
         return (
             self.local_execution
             and sys.platform == "linux"
-            and self.plan.context["execution"]["screening_method"] == "placed"
+            and _bounded_method(self.plan)
         )
 
     def progress(self):
@@ -303,7 +350,7 @@ class _PreparedRunTask:
 
         if not self._can_execute():
             raise RuntimeError(
-                "This run needs an authorized execution route. The local worker supports placed screening on Linux."
+                f"This run needs an authorized execution route. {_METHOD_ERROR}"
             )
         if max_confirmations is not None and (
             type(max_confirmations) is not int
@@ -451,8 +498,8 @@ def _run_worker(directory, settings):
             raise ValueError(
                 "The attached request has changed. Review it again before running."
             )
-        if plan.context["execution"]["screening_method"] != "placed":
-            raise ValueError("The local worker only accepts placed screening.")
+        if not _bounded_method(plan):
+            raise ValueError(_METHOD_ERROR)
         outcome_path = directory / "results.sqlite3"
         with TemporaryDirectory(prefix=".prepared-", dir=directory) as temporary:
             # Use checked private copies so the exact prepared bytes remain fixed

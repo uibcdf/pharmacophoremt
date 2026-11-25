@@ -2,9 +2,11 @@
 
 import importlib
 import importlib.metadata
+import json
 import subprocess
 import sys
 import time
+from hashlib import sha256
 
 import molsysviewer
 import numpy as np
@@ -931,3 +933,69 @@ def test_prepared_studio_worker_resumes_the_same_saved_job(prepared_run, tmp_pat
         assert [row["ranking_score"] for row in saved["first_outcomes"]] == [1.0, 0.0]
         with ScreeningRunView.open(directory / "results.sqlite3") as reader:
             assert reader.progress()["attempts"]["committed"] == 2
+
+
+def test_studio_receives_the_ordered_pubchem3d_pilot_from_a_moved_capsule(tmp_path):
+    from phmt_test_support.absence_inputs import reference
+
+    _, query = reference()
+    capsule = tmp_path / "received"
+    rows = []
+    files = []
+    for cid, conformer in (
+        (1983, "000007BF00000001"),
+        (2244, "000008C400000001"),
+        (2519, "000009D700000001"),
+    ):
+        # These bytes test receipt admission without molecular parsing.
+        snapshot = capsule / f"cid-{cid}" / "prepared.h5msm"
+        snapshot.parent.mkdir(parents=True)
+        contents = str(cid).encode()
+        snapshot.write_bytes(contents)
+        files.append(snapshot)
+        rows.append(
+            {
+                "cid": cid,
+                "conformer_id": conformer,
+                "path": f"/old-checkout/cid-{cid}/prepared.h5msm",
+                "sha256": sha256(contents).hexdigest(),
+                "bytes": len(contents),
+                "source_sdf": {"sha256": "a" * 64, "bytes": 100},
+            }
+        )
+    manifest = capsule / "snapshot-manifest.json"
+    header = {
+        "schema": "pharmacophoremt.pubchem3d-prepared-snapshots@1",
+        "plan_sha256": "c3d5cf966de3538c9cd9c2864b6ddba96e2c60d0fe2214c926794bab5054b9df",
+    }
+    directory = tmp_path / "screening"
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        screen = view.addons.pharmacophoremt.screening
+        manifest.write_text(json.dumps({**header, "records": rows[:-1]}))
+        with pytest.raises(ValueError, match="all three"):
+            screen.attach_pubchem3d_pilot(directory, manifest, query)
+        manifest.write_text(json.dumps({**header, "records": rows[::-1]}))
+        with pytest.raises(ValueError, match="order changed"):
+            screen.attach_pubchem3d_pilot(directory, manifest, query)
+        manifest.write_text(json.dumps({**header, "records": rows}))
+        with pytest.raises(ValueError, match="trials per conformer"):
+            screen.attach_pubchem3d_pilot(directory, manifest, query, max_trials=10_001)
+        files[1].write_bytes(b"changed")
+        with pytest.raises(ValueError, match="identity changed"):
+            screen.attach_pubchem3d_pilot(directory, manifest, query)
+        assert not directory.exists()
+        files[1].write_bytes(b"2244")
+        run_id = screen.attach_pubchem3d_pilot(directory, manifest, query)
+        plan = screen.review_prepared(run_id)
+        execution = plan["context"]["execution"]
+        assert execution["screening_method"] == "rigid"
+        assert execution["constructor_options"]["max_trials"] == 10_000
+        assert execution["score_method"] == "seeded_hit"
+        assert [row["source_key"] for row in plan["work_items"]] == [
+            f"PubChemCID:{row['cid']}" for row in rows
+        ]
+        source = plan["context"]["compatibility"]["prepared_snapshot"]
+        assert source["manifest_sha256"] == sha256(manifest.read_bytes()).hexdigest()
+        assert source["records"][1]["source_sdf"] == rows[1]["source_sdf"]
+        assert source["records"][1]["prepared_h5msm"]["sha256"] == rows[1]["sha256"]

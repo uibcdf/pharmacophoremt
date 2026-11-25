@@ -8,6 +8,16 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Viewer PubChem3D pilot — 2026-11-24
+
+Studio and Python receive the three prepared conformers with verified snapshot
+bytes and source identities. A bounded rigid `seeded_hit` run retains the
+original work and occurrence keys through native interruption and recovery.
+Continue with source acquisition, larger collection execution and validation.
+The next source-only tag follows completion and qualification of the
+[addon redesign plan](viewer_addon_redesign_plan.md).
+[Implementation and evidence](viewer_addon_workflow.md#pubchem3d-pilot-screening--2026-11-24)
+
 ## Viewer prepared library screening — 2026-11-24
 
 Studio can review the native plan and run or resume local placed screening

@@ -27,7 +27,8 @@ from pharmacophoremt.interaction_site.shape import (
 )
 from pharmacophoremt_results import ScreeningRunView
 
-from ._prepared_run import _PreparedRunTask
+from ._prepared_run import _MAX_SEEDED_TRIALS, _PreparedRunTask
+from ._pubchem3d_pilot import _pilot_inputs
 from .payloads import pharmacophore_payload
 from .render import DEFAULT_SITE_ALPHA, _draw_overlay, _live_tag, _remove_records
 from .runtime import ensure_runtime
@@ -70,6 +71,7 @@ _METHODS = {
         "inspect_saved",
         "plan_prepared",
         "attach_prepared",
+        "attach_pubchem3d_pilot",
         "review_prepared",
         "start_prepared",
         "stop_prepared",
@@ -879,8 +881,10 @@ class Screening:
 
         Supply a native plan and ordered records with path/work/source/occurrence
         keys to create a run directory and capture copies of the prepared H5MSM
-        bytes. Supply the directory alone to reattach a saved request. Pass
-        local_execution=True when the host permits the bounded direct worker.
+        bytes. Include both ``sha256`` and ``bytes`` in a record to verify its
+        expected file identity during capture. Supply the directory alone to
+        reattach a saved request. Pass local_execution=True when the host permits
+        the bounded direct worker.
         """
         work = self._workspace
         work._view()
@@ -902,6 +906,47 @@ class Screening:
         work._prepared_runs[job.id] = job
         work._notify()
         return job.id
+
+    @arg_digest(config=_CONFIG)
+    def attach_pubchem3d_pilot(
+        self,
+        directory,
+        snapshot_manifest,
+        pharmacophore,
+        *,
+        max_trials=_MAX_SEEDED_TRIALS,
+        local_execution=False,
+        skip_digestion=False,
+    ):
+        """Attach the three received PubChem3D conformers to a rigid seeded run.
+
+        The manifest and its relative ``cid-*/prepared.h5msm`` files must be
+        available locally. The chosen query must admit rigid seeded searching.
+        Capture verifies prepared file hashes and retains the source SDF
+        identities declared by the producer. Return the view-scoped run ID.
+        """
+        self._workspace._view()
+        if type(max_trials) is not int or not 1 <= max_trials <= _MAX_SEEDED_TRIALS:
+            raise ValueError(f"Choose 1–{_MAX_SEEDED_TRIALS:,} trials per conformer.")
+        records, compatibility = _pilot_inputs(snapshot_manifest)
+        plan = self.plan_prepared(
+            pharmacophore,
+            compatibility=compatibility,
+            screening_method="rigid",
+            score_method="seeded_hit",
+            constructor_options={
+                "search_method": "seeded_hit",
+                "max_trials": max_trials,
+            },
+            evaluation_options={"structure_index": 0, "chemical_state": "reference"},
+        )
+        return self.attach_prepared(
+            directory,
+            plan=plan,
+            records=records,
+            name="PubChem3D pilot",
+            local_execution=local_execution,
+        )
 
     def _prepared(self, run_id):
         self._workspace._view()
@@ -940,6 +985,8 @@ class Screening:
             snapshot["first_outcomes"] = [
                 {
                     "work_key": row["work_key"],
+                    "source_key": row["source_key"],
+                    "occurrence_key": row["occurrence_key"],
                     "status": row["native_result"]["status"],
                     "ranking_score": row["ranking_score"],
                     "score_method": row["score_method"],

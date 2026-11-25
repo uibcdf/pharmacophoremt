@@ -184,7 +184,7 @@ function render({ model, el }) {
       <details class="pharmt-task">
         <summary>Prepared library screening</summary>
         <label>Prepared run <select id="pharmt-prepared"></select></label>
-        <p id="pharmt-prepared-help">Attach a prepared run with <code>ph.screening.attach_prepared</code> in Python.</p>
+        <p id="pharmt-prepared-help">Attach local inputs with <code>ph.screening.attach_prepared</code> or the received PubChem3D pilot with <code>ph.screening.attach_pubchem3d_pilot</code> in Python.</p>
         <div class="pharmt-actions">
           <button data-action="review_prepared">Review plan</button>
           <button data-action="stop_prepared" disabled>Stop after current work</button>
@@ -889,7 +889,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             options = recipe["constructor_options"]
             settings = recipe["evaluation_options"]
             declaration = plan["context"]["compatibility"]["prepared_snapshot"]
+            if isinstance(declaration, dict) and "provider" in declaration:
+                declaration = declaration["provider"]
             limit = plan["limits"]
+            items = plan["work_items"]
+            preview = "\n".join(row["work_key"] for row in items[:6])
+            if len(items) > 6:
+                preview += f"\n… {len(items) - 6} additional work items"
             extra["prepared_plan"] = (
                 f"{plan['name']} · {plan['work_count']} declared work items\n"
                 f"{recipe['screening_method']} · {recipe['score_method']} · errors {recipe['on_error']}\n"
@@ -898,6 +904,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 f"Work manifest SHA-256 {plan['manifest_sha256']}\n"
                 f"Evaluator {str(options)[:450]}\n"
                 f"Input options {str(settings)[:450]}\n"
+                f"{preview}\n"
                 f"Results {plan['destination']}\n"
             )
             progress = screening.prepared_progress(run_id)

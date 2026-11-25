@@ -1,5 +1,55 @@
 # MolSysViewer addon workflow
 
+## PubChem3D pilot screening — 2026-11-24
+
+`screening.attach_pubchem3d_pilot` receives the fixed three-conformer capsule
+through its prepared snapshot manifest. It verifies the original selection and
+order and resolves the prepared H5MSM files next to the manifest. This supports
+relocation from the previous checkout. The run capture verifies each prepared
+file's expected size and SHA-256 against the bytes it saves. The native plan
+retains the manifest and receiving-plan hashes plus each CID, conformer ID,
+snapshot identity and declared upstream SDF identity. The original SDFs remain
+producer-owned. Studio can review the exact work keys before launch and inspect
+them alongside the native scores after the writer closes.
+
+The Linux worker admits rigid `seeded_hit` with up to 10,000 trials per input
+alongside placed evaluation. The existing worker limits still apply. The pilot
+uses frame 0 in the supplied reference chemical state. General acquisition and
+preparation receiving, broader rigid methods, and managed execution remain
+separate work. [User workflow](../docs/content/cookbook/viewer_addon.md#screen-the-received-pubchem3d-pilot) ·
+[Original pilot](pubchem3d_receiving_pilot.md) ·
+[Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38)
+
+An offline `MolI_dev@3.14` control used the three original, private `attempt3`
+snapshots and loaded the saved caffeine query before capturing the new run.
+The first pass confirmed CID 1983 as a zero-score nonmatch. A fresh View
+attached the same request, preserved that result and confirmed only the two
+pending conformers. CIDs 2244 and 2519 each scored 1.0, giving three committed
+attempts and zero pending. These are rigid geometric observations of the
+original three records. Actual worker limits were one allowed CPU, 2 GiB
+address space, 60 CPU seconds, 180 elapsed seconds and 128 MiB per file. The
+worker reached 357 MiB peak RSS.
+
+The selected source suite passed 205 cases, including rejection of a changed
+snapshot, reversed order or incomplete selection. The live Jupyter scenario
+`PHMT_BROWSER_SCENARIO=pubchem3d_pilot` uses `PHMT_PUBCHEM3D_MANIFEST` to point
+to the retained private manifest. Chromium 158 reviewed all three conformer
+keys, recovered the first confirmation after remounting, resumed the two
+remaining items and displayed all three keys with their outcomes. Both
+controls passed with zero page errors. The worker reached 365 MiB peak RSS.
+Aggregate process RSS peaked at 2,424 MiB with one allowed CPU and a monitored
+3 GiB browser-process stop threshold. The provider checkouts were MolSysViewer
+`2a58c31d` and MolSysMT `be9aadc06`.
+
+The distribution inventory now includes the pilot receiver and the existing
+retrospective and Viewer overlay digestion modules. All 27 distribution
+contract tests passed with the pinned local MolSysSuite SDK `1c248b6`. A
+disposable offline wheel with the fallback version received all 246 declared
+resources. Both cold import orders discovered the addon, and the installed
+core exercised native JSON with the optional Viewer unavailable. The separate
+installed worker reproduced the three pilot outcomes after stopping and resuming.
+The wheel used the existing development dependencies.
+
 ## Prepared library screening — 2026-11-24
 
 The Studio workflow receives a native `PreparedRunPlan` and an ordered local

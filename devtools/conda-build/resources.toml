@@ -3,6 +3,7 @@ version_file = "site-packages/pharmacophoremt/_version.py"
 required_paths = [
   "site-packages/molsysviewer_pharmacophoremt/__init__.py",
   "site-packages/molsysviewer_pharmacophoremt/_prepared_run.py",
+  "site-packages/molsysviewer_pharmacophoremt/_pubchem3d_pilot.py",
   "site-packages/molsysviewer_pharmacophoremt/addon.py",
   "site-packages/molsysviewer_pharmacophoremt/panels/__init__.py",
   "site-packages/molsysviewer_pharmacophoremt/panels/pharmacophore.py",
@@ -33,7 +34,9 @@ required_paths = [
   "site-packages/pharmacophoremt/_private/arg_digestion/screening_facade.py",
   "site-packages/pharmacophoremt/_private/arg_digestion/screening_exports.py",
   "site-packages/pharmacophoremt/_private/arg_digestion/screening_run.py",
+  "site-packages/pharmacophoremt/_private/arg_digestion/retrospective_run.py",
   "site-packages/pharmacophoremt/_private/arg_digestion/validation_results.py",
+  "site-packages/pharmacophoremt/_private/arg_digestion/viewer_overlay.py",
   "site-packages/pharmacophoremt/_private/arg_digestion/argument/cation_mapping.py",
   "site-packages/pharmacophoremt/_private/arg_digestion/argument/center.py",
   "site-packages/pharmacophoremt/_private/arg_digestion/argument/description.py",

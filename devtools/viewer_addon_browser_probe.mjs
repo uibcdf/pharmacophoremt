@@ -97,36 +97,47 @@ async function inspectConsensusAndPoses(){
  assert.deepEqual(original,['Original pharmacophore pose',8]);
  results.push({control:'remounted Studio recovers the fit while the presented view survives',original});
 }
-async function inspectPreparedRun(){
+const preparedCases = {
+ prepared_run: { name:'Two prepared poses', method:'checked_pose_coverage', total:2, matched:1 },
+ pubchem3d_pilot: { name:'PubChem3D pilot', method:'seeded_hit', total:3, matched:2,
+  workKeys:['pubchem:1983:conformer:000007BF00000001:structure:0',
+            'pubchem:2244:conformer:000008C400000001:structure:0',
+            'pubchem:2519:conformer:000009D700000001:structure:0'] },
+};
+async function inspectPreparedRun(expected){
  const openPrepared = async () => {
   await page.getByText('Prepared library screening',{exact:true}).click();
-  await page.waitForFunction(() => document.querySelector('#pharmt-prepared option:checked')?.text === 'Two prepared poses');
+  await page.waitForFunction(name => document.querySelector('#pharmt-prepared option:checked')?.text === name, expected.name);
  };
  const progress = page.locator('#pharmt-prepared-progress');
  const start = page.locator('[data-action="start_prepared"]');
  await openPrepared();
  await page.locator('[data-action="review_prepared"]').click();
- await page.waitForFunction(() => document.querySelector('#pharmt-prepared-plan')?.textContent?.includes('checked_pose_coverage'));
+ await page.waitForFunction(method => document.querySelector('#pharmt-prepared-plan')?.textContent?.includes(method), expected.method);
+ const reviewed = await page.locator('#pharmt-prepared-plan').textContent();
+ for (const key of expected.workKeys ?? []) assert.ok(reviewed.includes(key), key);
  await page.locator('#pharmt-prepared-limit').fill('1');
  await start.click();
- await page.waitForFunction(() => {
+ await page.waitForFunction(total => {
   const text = document.querySelector('#pharmt-prepared-progress')?.textContent;
-  return text?.startsWith('Stopped') && text.includes('1 of 2 confirmed');
- });
+  return text?.startsWith('Stopped') && text.includes(`1 of ${total} confirmed`);
+ }, expected.total);
  results.push({control:'one confirmation survives a bounded pass',progress:await progress.innerText()});
  await remount();
  await openPrepared();
- await page.waitForFunction(() => document.querySelector('#pharmt-prepared-progress')?.textContent?.includes('1 pending'));
+ await page.waitForFunction(total => document.querySelector('#pharmt-prepared-progress')?.textContent?.includes(`${total - 1} pending`), expected.total);
  await page.locator('[data-action="review_prepared"]').click();
  await start.click();
- await page.waitForFunction(() => {
+ await page.waitForFunction(matched => {
   const text = document.querySelector('#pharmt-prepared-progress')?.textContent;
-  return text?.startsWith('Complete') && text.includes('1 matched · 1 not matched');
- });
+  return text?.startsWith('Complete') && text.includes(`${matched} matched · 1 not matched`);
+ }, expected.matched);
  await page.locator('[data-action="inspect_prepared"]').click();
  await page.waitForFunction(() => document.querySelector('#pharmt-prepared-plan')?.textContent?.includes('not_matched · score 0'));
+ const displayed = await page.locator('#pharmt-prepared-plan').textContent();
+ for (const key of expected.workKeys ?? []) assert.ok(displayed.includes(key), key);
  const final = await cell('', 'ph.screening.prepared_progress(prepared_id)');
- assert.equal(final.confirmed.committed_work,2);
+ assert.equal(final.confirmed.committed_work,expected.total);
  assert.equal(final.confirmed.pending_work,0);
  results.push({control:'remount, resume, and inspect positive and zero-score native outcomes',final});
  await page.screenshot({path:base+'/prepared-screening.png'});
@@ -146,8 +157,8 @@ try{
  await page.waitForFunction(()=>document.querySelector('#pharmt-summary')?.textContent?.toLowerCase().includes('hydrophobicity'));
  assert.equal(await page.locator('.pharmt-row').count(),2);
  assert.equal(await page.locator('#pharmt-render').isEnabled(),true);
- if (process.env.PHMT_BROWSER_SCENARIO === 'prepared_run') {
-  await inspectPreparedRun();
+ if (Object.hasOwn(preparedCases, process.env.PHMT_BROWSER_SCENARIO)) {
+  await inspectPreparedRun(preparedCases[process.env.PHMT_BROWSER_SCENARIO]);
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

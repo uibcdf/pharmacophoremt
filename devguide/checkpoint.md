@@ -27,11 +27,19 @@ launch, stop and resume the bounded Linux placed-screening worker.
 Confirmed work remains in the native database and can be inspected after the
 exclusive writer closes. [Prepared-run workflow and evidence](viewer_addon_workflow.md#prepared-library-screening--2026-11-24)
 
-The next increment is acquisition and receiving for the existing public-source
-pilot, then larger prepared collections and scheduler-backed execution.
+The PubChem3D pilot now receives the three original native snapshots in Studio
+and Python. Run capture verifies each file identity and the native run carries
+the original CIDs, conformers and declared SDF identities. The worker also
+supports bounded rigid `seeded_hit` for the pilot.
+[PubChem3D receiving and evidence](viewer_addon_workflow.md#pubchem3d-pilot-screening--2026-11-24)
+
+The next increment is public-source acquisition and preparation receiving,
+then larger prepared collections and scheduler-backed execution.
 Free placement, dragging and stable batch picking still need public Viewer receiving.
 Filled disk and per-site opacity remain tracked in
 [MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361).
+Prepare the next source-only tag in Forgejo after the addon redesign acceptance
+criteria and exact-candidate source qualification are satisfied.
 
 ## BindingMT regional recognition handoff — 2026-11-24
 

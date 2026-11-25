@@ -27,7 +27,7 @@ assessments and deferrals, without executed PHMT integration evidence.
 | Input/source | Discovery and acquisition | Local import and preparation | Pharmacophore screening | Availability or updates |
 | --- | --- | --- | --- | --- |
 | Your authorized prepared inputs | Caller | Caller, using public MolSysMT operations; the recipe demonstrates prepared H5MSM files | Public prepared-input iterator and recoverable-run workflow in the stated development context | Caller |
-| PubChem3D CIDs 1983, 2244, 2519 | Case: fixed identifiers, six successful requests | Case: supplied state/H/geometry, public MolSysMT preparation and native snapshot readback | Case: three original records, native outcomes and interrupted-run recovery | Not exercised |
+| PubChem3D CIDs 1983, 2244, 2519 | Case: fixed identifiers, six successful requests | Case: supplied state/H/geometry, public MolSysMT preparation and native snapshot readback | [Studio and Python receiving](../cookbook/viewer_addon.md#screen-the-received-pubchem3d-pilot) for the three prepared conformers with native interruption and recovery | Not exercised |
 | Other registered libraries and benchmark datasets | Source-specific registry decision | Source-specific registry decision | Admitted prepared inputs can use the generic workflow; a source-wide integration is not qualified | Source-specific registry decision |
 
 The [three-record PubChem3D case](../validation/pubchem3d_library_pilot.md) retains
