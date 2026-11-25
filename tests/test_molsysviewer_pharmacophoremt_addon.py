@@ -27,6 +27,7 @@ from pharmacophoremt import Pharmacophore, __version__
 from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 from pharmacophoremt.interaction_site import HBAcceptorSphere, HydrophobicSphere
+from tests.test_prepared_library_recovery import prepared_run as prepared_run
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -99,7 +100,9 @@ def test_addon_spec_matches_molsysviewer_contract():
     assert not addon.workbench_sections
     assert not addon.shape_providers
     assert not addon.export_helpers
-    assert addon.meta["supported_shapes"] == ["sphere"]
+    assert {"point", "sphere", "sphere and vector", "disk"}.issubset(
+        addon.meta["supported_shapes"]
+    )
     entry = addon.context_actions[0].entry
     module, _, attribute = entry.rpartition(".")
     assert callable(getattr(importlib.import_module(module), attribute))
@@ -227,18 +230,17 @@ def test_render_pharmacophore_elements_adds_spheres():
     assert view.messages[1]["op"] == "add_sphere"
 
 
-def test_render_pharmacophore_elements_rejects_unsupported_geometry_before_render():
+def test_render_pharmacophore_elements_marks_a_point_with_visible_radius():
     from pharmacophoremt.interaction_site import IncludedVolumePoint
 
-    pharma = Pharmacophore()
     pharma = _make_pharmacophore()
     pharma.interaction_sites.append(IncludedVolumePoint(position="[0.0, 0.0, 0.0] nm"))
     pharma.n_interaction_sites += 1
 
     view = DummyView()
-    with pytest.raises(ArgumentError, match="sphere sites only"):
-        render_pharmacophore_elements(view, pharma)
-    assert not view.messages
+    rendered = render_pharmacophore_elements(view, pharma)
+    assert rendered["rendered"][-1]["profile"] == "point marker"
+    assert view.messages[-1]["options"]["radius"] == pytest.approx(0.5)
 
 
 # ---------------------------------------------------------------------------
@@ -433,11 +435,12 @@ def test_disabling_addon_removes_its_rendered_tags():
 def test_panel_refresh_reads_current_model_and_preserves_payload_errors():
     from molsysviewer_pharmacophoremt import PharmacophMTPharmacophorePanel
 
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
     view = molsysviewer.MolSysView()
     runtime = ensure_runtime(view)
     widget = PharmacophMTPharmacophorePanel()
     sent = []
-    widget.send = lambda msg: sent.append(msg)
+    widget.send = lambda msg: sent.append(msg) if msg.get("type") == "state" else None
     widget.handle_action(view, "refresh_pharmacophore", {})
     assert sent[-1]["state"]["n_sites"] == 0
     assert sent[-1]["state"]["has_pharmacophore"] is False
@@ -462,3 +465,204 @@ def test_panel_refresh_reads_current_model_and_preserves_payload_errors():
     assert sent[-1]["state"]["status"] == "error"
     assert sent[-1]["state"]["payload_error"] is True
     assert sent[-1]["state"]["error"]
+
+
+def test_native_revision_reopens_once_and_keeps_caller_owned_shapes(tmp_path):
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    view = molsysviewer.MolSysView()
+    view.shapes.add_sphere(tag="unrelated")
+    workspace = view.addons.pharmacophoremt
+    original = workspace.models.add(_make_pharmacophore())
+    variant = workspace.models.edit(original, site_indices=0, radius="0.8 nm")
+    target = tmp_path / "query.json"
+    workspace.models.save(variant, target)
+    reopened = workspace.models.open(target)
+    assert workspace.models.open(target) == reopened
+    assert view.shapes.contains("unrelated")
+    assert len(view.shapes.tags()) == 3
+    assert puw.get_value(
+        workspace.models.get(original).interaction_sites[0].radius, to_unit="nm"
+    ) == pytest.approx(0.5)
+    assert puw.get_value(
+        workspace.models.get(reopened).interaction_sites[0].radius, to_unit="nm"
+    ) == pytest.approx(0.8)
+    workspace.scene.remove(reopened)
+    assert view.shapes.tags() == ["unrelated"]
+
+
+def test_linked_show_and_native_ligand_workflow():
+    from tests.test_reference_ligand import benzene
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    source = benzene()
+    direct = _make_pharmacophore()
+    direct.molecular_system = source
+    view = direct.show()
+    assert view.molsys is not None
+    workspace = view.addons.pharmacophoremt
+    model = workspace.modeler.from_ligand(selection="all", features=["aromatic ring"])
+    assert model.interaction_sites[0].shape_name == "disk"
+    key = workspace.models.add(model)
+    assert workspace.scene.show(key) == key
+    assert workspace._overlays[key]["records"][0]["profile"] == "disk outline"
+    report = workspace.screening.evaluate(key, selection="all")
+    assert report["status"] == "matched"
+    assert report["assignments"][0]["atom_indices"] == list(range(6))
+
+
+def test_studio_placement_then_review_and_evaluate():
+    import molsysmt as msm
+
+    from tests.test_reference_ligand import benzene
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    view = msm.view(benzene(), viewer="MolSysViewer")
+    widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+    replies = []
+    widget.send = replies.append
+    widget.on_mount(view)
+    widget.handle_action(
+        view,
+        "review_build",
+        {
+            "model_id": None,
+            "selection": "all",
+            "chemical_state": "reference",
+        },
+    )
+    assert "6 atoms" in replies[-1]["result"]
+    token = replies[-1]["review"]
+    widget.handle_action(view, "confirm_source", {"review": token})
+    key = replies[-1]["selected"]
+    widget.handle_action(
+        view,
+        "review_evaluate",
+        {
+            "model_id": key,
+            "selection": "all",
+            "chemical_state": "reference",
+        },
+    )
+    widget.handle_action(view, "confirm_source", {"review": replies[-1]["review"]})
+    assert "matched · fit" in replies[-1]["result"]
+    widget.handle_action(view, "confirm_source", {"review": token})
+    assert "Review the current" in replies[-1]["message"]
+    widget.handle_action(
+        view,
+        "review_receptor",
+        {
+            "model_id": None,
+            "selection": "all",
+            "chemical_state": "reference",
+            "donor_distances": ["0.28 nm"],
+            "aromatic_distances": ["0.35 nm"],
+            "radius": "0.15 nm",
+            "max_hypotheses": 1,
+        },
+    )
+    widget.handle_action(view, "confirm_source", {"review": replies[-1]["review"]})
+    assert any(
+        "1 hypotheses" in msg.get("result", "") and "2 possible" in msg["result"]
+        for msg in replies
+    )
+    widget.on_unmount(view)
+
+
+def test_molecular_center_and_distinct_geometry_reach_provider():
+    import molsysmt as msm
+
+    from tests.test_reference_ligand import benzene
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    view = msm.view(benzene(), viewer="MolSysViewer")
+    work = view.addons.pharmacophoremt
+    donor = work.models.add_site(
+        "sphere and vector",
+        "hb donor",
+        selection=[0],
+        direction=[0, 0, 2],
+        radius="0.2 nm",
+    )
+    site = work.models.get(donor).interaction_sites[0]
+    assert site.metadata["anchor"]["atom_indices"] == [0]
+    np.testing.assert_allclose(puw.get_value(site.center, to_unit="nm"), [0.14, 0, 0])
+    work.scene.show(donor)
+    assert [row["profile"] for row in work._overlays[donor]["records"]] == [
+        "sphere",
+        "direction marker",
+    ]
+    cylinder = work.models.add_site(
+        "cylinder",
+        "included volume",
+        start="[0,0,0] nm",
+        end="[0,0,1] nm",
+        radius="0.2 nm",
+    )
+    work.scene.show(cylinder)
+    assert work._overlays[cylinder]["records"][0]["profile"] == "cylinder"
+    view.close()
+
+
+def test_studio_reads_confirmed_snapshot_and_writer_can_resume(prepared_run):
+    from tests.test_public_prepared_runs import create, reopen
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    view = molsysviewer.MolSysView()
+    widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+    sent = []
+    widget.send = sent.append
+    widget.on_mount(view)
+    with create(prepared_run) as writer:
+        results = writer.resume(iter(prepared_run["entries"]))
+        next(results)
+        results.close()
+    snapshot = view.addons.pharmacophoremt.screening.inspect_saved(prepared_run["path"])
+    assert snapshot["progress"]["counts"]["pending_work"] == 1
+    widget.handle_action(view, "inspect_saved", {"run_id": sent[-1]["runs"][0]["id"]})
+    assert "1 of 2 confirmed" in sent[-1]["progress"]
+    assert "1 pending" in sent[-1]["progress"]
+    with reopen(prepared_run) as writer:
+        assert len(list(writer.resume(iter(prepared_run["entries"])))) == 1
+    widget.on_unmount(view)
+
+
+def test_complex_model_from_stored_native_observations():
+    import molsysmt as msm
+
+    from tests.test_pose_evaluation import system
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    source = system()
+    source.interactions = {
+        "contacts": msm.interactions.hydrophobic.get_hydrophobic_interactions(
+            source,
+            selection=[0, 1, 2],
+            selection_2=[3, 4, 5],
+            structure_indices=[0],
+            selection_mode="between",
+            pbc=False,
+        ),
+    }
+    view = msm.view(source, viewer="MolSysViewer")
+    work = view.addons.pharmacophoremt
+    query = work.modeler.from_complex(["contacts"], selection=[0, 1, 2])
+    assert query.n_interaction_sites == 1
+    assert query.metadata["components"][0]["label"] == "contacts"
+    assert query.interaction_sites[0].feature_name == "hydrophobicity"
+
+    widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+    sent = []
+    widget.send = sent.append
+    widget.handle_action(
+        view,
+        "review_complex",
+        {
+            "model_id": None,
+            "selection": [0, 1, 2],
+            "chemical_state": "reference",
+            "interaction_names": ["contacts"],
+        },
+    )
+    assert "Stored analyses: contacts" in sent[-1]["result"]
+    widget.handle_action(view, "confirm_source", {"review": sent[-1]["review"]})
+    assert work.models.get(sent[-1]["selected"]).n_interaction_sites == 1

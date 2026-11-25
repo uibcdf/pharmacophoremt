@@ -4,7 +4,7 @@ from argdigest import DigestConfig, FunctionContract
 
 CONTRACTS = [
     FunctionContract(caller=f"pharmacophoremt.io.phmt.{name}", admits="signature")
-    for name in ("load_json", "load_yaml", "to_json", "to_yaml")
+    for name in ("as_json", "from_json", "load_json", "load_yaml", "to_json", "to_yaml")
 ]
 
 # Python open owns path/descriptor admission; native codec bodies own validated

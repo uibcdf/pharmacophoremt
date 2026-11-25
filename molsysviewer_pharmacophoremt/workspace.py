@@ -1,0 +1,698 @@
+"""View-scoped operations shared by Python and the Studio panel."""
+
+from collections.abc import Callable
+from copy import deepcopy
+from hashlib import sha256
+from itertools import islice
+from pathlib import Path
+from uuid import uuid4
+from weakref import ref
+
+import molsysmt as msm
+from argdigest import DigestConfig, FunctionContract, arg_digest
+
+from pharmacophoremt import Pharmacophore, io, modeler, screening
+from pharmacophoremt.comparison import compare_pharmacophores
+from pharmacophoremt.interaction_site import InteractionSite
+from pharmacophoremt.interaction_site.shape import (
+    Cylinder,
+    Disk,
+    GaussianKernel,
+    Point,
+    Sphere,
+    SphereAndVector,
+)
+from pharmacophoremt_results import ScreeningRunView
+
+from .payloads import pharmacophore_payload
+from .render import DEFAULT_SITE_ALPHA, _draw_overlay, _live_tag, _remove_records
+from .runtime import ensure_runtime
+
+_METHODS = {
+    "Scene": (
+        "show",
+        "add_sites",
+        "show_features",
+        "focus_site",
+        "remove",
+        "set_visible",
+    ),
+    "Models": (
+        "add",
+        "get",
+        "describe",
+        "open",
+        "save",
+        "import_json",
+        "export_json",
+        "add_site",
+        "edit",
+        "compare",
+    ),
+    "Modeler": (
+        "from_ligand",
+        "get_features",
+        "from_receptor",
+        "from_complex",
+        "inspect_source",
+        "build",
+    ),
+    "Screening": ("evaluate", "inspect_saved"),
+}
+CONTRACTS = [
+    FunctionContract(caller=f"{__name__}.{cls}.{name}", admits="signature")
+    for cls, names in _METHODS.items()
+    for name in names
+]
+_CONFIG = DigestConfig(
+    argument_digestion=False,
+    standardizer=None,
+    function_source=__name__,
+    contract_owner="definition",
+)
+_SHAPES = {
+    "point": Point,
+    "sphere": Sphere,
+    "sphere and vector": SphereAndVector,
+    "disk": Disk,
+    "cylinder": Cylinder,
+    "gaussian kernel": GaussianKernel,
+}
+
+
+class PharmacophoreWorkspace:
+    """Operations and model revisions for one MolSysViewer view."""
+
+    def __init__(self, view):
+        self._view_ref = ref(view)
+        self._models = {}
+        self._opened = {}
+        self._overlays = {}
+        self._saved_runs = {}
+        self._panels = set()
+        self.scene = Scene(self)
+        self.models = Models(self)
+        self.modeler = Modeler(self)
+        self.screening = Screening(self)
+
+    def _view(self):
+        view = self._view_ref()
+        if view is None or view.closed:
+            raise RuntimeError("The MolSysViewer view is closed.")
+        return view
+
+    def _notify(self):
+        for panel in tuple(self._panels):
+            panel._refresh_workspace(self)
+
+    def _model(self, value):
+        if isinstance(value, str):
+            return self._models[value]
+        if isinstance(value, Pharmacophore):
+            return value
+        raise TypeError("Supply a Pharmacophore or a registered model ID.")
+
+    def _read(
+        self, callback, molecular_system, selection, structure_index, chemical_state
+    ):
+        view = self._view()
+        if molecular_system is not None:
+            frame = 0 if structure_index is None else structure_index
+            return callback(molecular_system, selection, frame, chemical_state)
+        edits = view.addons.manager.system_edits
+
+        def read(source):
+            status = edits.get_status()
+            if status["state"] != "synchronized":
+                raise RuntimeError(
+                    "Reconcile the molecular scene before using its system."
+                )
+            frame = (
+                view.current_structure_index
+                if structure_index is None
+                else structure_index
+            )
+            if selection is None:
+                active = view.active_selection
+                if active is None or not active.atom_indices:
+                    raise ValueError(
+                        "Supply a selection or select ligand atoms in the view."
+                    )
+                return callback(source, active.atom_indices, frame, chemical_state)
+            return callback(source, selection, frame, chemical_state)
+
+        return edits.read(read)
+
+    def _source_key(self):
+        view = self._view()
+        status = view.addons.manager.system_edits.get_status()
+        active = view.active_selection
+        indices = tuple(active.atom_indices) if active is not None else ()
+        return (
+            id(view.molsys),
+            status["target_revision"],
+            view.current_structure_index,
+            indices,
+        )
+
+    def _clear(self):
+        view = self._view_ref()
+        if view is None or view.closed:
+            self._overlays.clear()
+            return
+        for key in list(self._overlays):
+            self.scene.remove(key)
+        _remove_records(view, ensure_runtime(view).pending_cleanup)
+
+
+class Scene:
+    """Project native objects and manage the overlays this addon owns."""
+
+    def __init__(self, workspace):
+        self._workspace = workspace
+
+    @arg_digest(config=_CONFIG)
+    def show(
+        self,
+        pharmacophore,
+        *,
+        name=None,
+        alpha=DEFAULT_SITE_ALPHA,
+        color_palette="pharmacophoremt",
+        skip_digestion=False,
+    ):
+        """Show a model in its given coordinates and return an overlay ID."""
+        work = self._workspace
+        view = work._view()
+        model = work._model(pharmacophore)
+        key = pharmacophore if isinstance(pharmacophore, str) else uuid4().hex
+        previous = work._overlays.get(key)
+        if previous is not None and name is None:
+            name = previous["name"]
+        if name is not None and (not isinstance(name, str) or not name.strip()):
+            raise ValueError("An overlay name must be a nonempty string.")
+        label = name or model.name or "Pharmacophore"
+        # Keep a unique host group even when models share their display names.
+        records, omitted = _draw_overlay(
+            view, model, alpha, f"{label} ({key[:8]})", color_palette
+        )
+        if previous is not None:
+            try:
+                _remove_records(view, previous["records"])
+            except Exception as exc:
+                try:
+                    _remove_records(view, records)
+                except Exception as cleanup_error:
+                    ensure_runtime(view).pending_cleanup.extend(records)
+                    exc.add_note(f"Overlay rollback was incomplete: {cleanup_error}")
+                raise
+        work._overlays[key] = {"name": label, "records": records, "omitted": omitted}
+        work._notify()
+        return key
+
+    @arg_digest(config=_CONFIG)
+    def add_sites(
+        self, sites, *, name=None, alpha=DEFAULT_SITE_ALPHA, skip_digestion=False
+    ):
+        """Show independently supplied native sites in their existing coordinates."""
+        model = Pharmacophore(name=name)
+        for site in sites:
+            model.add_interaction_site(site)
+        return self.show(model, alpha=alpha)
+
+    @arg_digest(config=_CONFIG)
+    def show_features(
+        self, inventory, *, radius="0.15 nm", name=None, skip_digestion=False
+    ):
+        """Project a native reference feature inventory using its declared geometry."""
+        model = modeler.from_feature_inventory(inventory, radius=radius, name=name)
+        return self.show(model)
+
+    @arg_digest(config=_CONFIG)
+    def focus_site(self, overlay_id, site_index, *, skip_digestion=False):
+        """Focus the visible site through its primary owned shape."""
+        work = self._workspace
+        view = work._view()
+        for record in work._overlays[overlay_id]["records"]:
+            if record["index"] == site_index and _live_tag(view, record) is not None:
+                record["layer"].focus()
+                return
+        raise ValueError("Show this site before focusing it.")
+
+    @arg_digest(config=_CONFIG)
+    def remove(self, overlay_id, *, skip_digestion=False):
+        """Remove the registered graphics while keeping the scientific model."""
+        work = self._workspace
+        view = work._view()
+        overlay = work._overlays.get(overlay_id)
+        if overlay is not None:
+            _remove_records(view, overlay["records"])
+            del work._overlays[overlay_id]
+            work._notify()
+
+    @arg_digest(config=_CONFIG)
+    def set_visible(self, overlay_id, visible, *, skip_digestion=False):
+        """Show or hide a registered overlay without changing the native model."""
+        if not isinstance(visible, bool):
+            raise TypeError("Visible must be True or False.")
+        work = self._workspace
+        view = work._view()
+        operation = view.shapes.show if visible else view.shapes.hide
+        for record in work._overlays[overlay_id]["records"]:
+            tag = _live_tag(view, record)
+            if tag is not None:
+                operation(tag)
+        work._notify()
+
+
+class Models:
+    """Register, curate and exchange independent native model revisions."""
+
+    def __init__(self, workspace):
+        self._workspace = workspace
+
+    @arg_digest(config=_CONFIG)
+    def add(self, pharmacophore, *, name=None, skip_digestion=False):
+        """Copy the scientific fields into an independent model revision."""
+        work = self._workspace
+        work._view()
+        native = modeler.copy_pharmacophore(pharmacophore, name=name)
+        key = uuid4().hex
+        work._models[key] = native
+        work._notify()
+        return key
+
+    @arg_digest(config=_CONFIG)
+    def get(self, model_id, *, skip_digestion=False):
+        """Return an independent copy of the registered revision."""
+        return modeler.copy_pharmacophore(self._workspace._models[model_id])
+
+    @arg_digest(config=_CONFIG)
+    def describe(self, model_id, *, skip_digestion=False):
+        """Return an inspection record for the registered revision."""
+        return pharmacophore_payload(self._workspace._models[model_id])
+
+    @arg_digest(config=_CONFIG)
+    def import_json(self, text, *, show=True, skip_digestion=False):
+        """Register native JSON. Reopening identical content reuses its revision."""
+        if not isinstance(text, str):
+            raise TypeError("Native JSON must be text.")
+        if not isinstance(show, bool):
+            raise TypeError("Show must be True or False.")
+        work = self._workspace
+        work._view()
+        fingerprint = sha256(text.encode("utf-8")).hexdigest()
+        key = work._opened.get(fingerprint)
+        if key is None:
+            key = self.add(io.from_json(text))
+            work._opened[fingerprint] = key
+        if show:
+            previous = work._overlays.get(key)
+            if previous is not None and all(
+                _live_tag(work._view(), row) is not None for row in previous["records"]
+            ):
+                work.scene.set_visible(key, True)
+            else:
+                work.scene.show(key)
+        return key
+
+    @arg_digest(config=_CONFIG)
+    def export_json(self, model_id, *, skip_digestion=False):
+        """Return a revision in the native JSON format."""
+        return io.as_json(self._workspace._models[model_id])
+
+    @arg_digest(config=_CONFIG)
+    def open(self, file_name, *, show=True, skip_digestion=False):
+        """Open native JSON from a path in the Python host."""
+        return self.import_json(Path(file_name).read_text(encoding="utf-8"), show=show)
+
+    @arg_digest(config=_CONFIG)
+    def save(self, model_id, file_name, *, skip_digestion=False):
+        """Write a registered revision as native JSON on the Python host."""
+        io.to_json(self._workspace._models[model_id], file_name)
+
+    @arg_digest(config=_CONFIG)
+    def add_site(
+        self,
+        geometry,
+        features,
+        *,
+        name=None,
+        model_id=None,
+        selection=None,
+        structure_index=None,
+        chemical_state="reference",
+        skip_digestion=False,
+        **parameters,
+    ):
+        """Create a new revision with one site in explicit or molecular coordinates."""
+        work = self._workspace
+        if selection is not None:
+            location = "position" if geometry == "point" else "center"
+            if geometry == "cylinder" or location in parameters:
+                raise ValueError(
+                    "Supply either explicit geometry or a molecular center."
+                )
+
+            def center(source, resolved, frame, state):
+                atoms = msm.select(
+                    source,
+                    selection=resolved,
+                    structure_indices=[frame],
+                    chemical_state=state,
+                )
+                if len(atoms) == 0:
+                    raise ValueError("The anchor selection contains no atoms.")
+                centers = msm.structure.get_center(
+                    source,
+                    selection=atoms,
+                    structure_indices=[frame],
+                    weights=None,
+                )
+                return centers[0, 0], [int(atom) for atom in atoms], frame
+
+            coordinates, atoms, frame = work._read(
+                center, None, selection, structure_index, chemical_state
+            )
+            parameters[location] = coordinates
+            anchor = {
+                "atom_indices": atoms,
+                "structure_index": frame,
+                "chemical_state": chemical_state,
+            }
+        else:
+            anchor = None
+        if geometry not in _SHAPES:
+            raise ValueError(f"Unsupported site geometry {geometry!r}.")
+        shape = _SHAPES[geometry](**parameters)
+        metadata = {"origin": "manual", "anchor": anchor}
+        site = InteractionSite(shape, features, metadata=metadata)
+        model = (
+            Pharmacophore(name=name or "Manual sites")
+            if model_id is None
+            else self.get(model_id)
+        )
+        model.add_interaction_site(site)
+        return self.add(model, name=name)
+
+    @arg_digest(config=_CONFIG)
+    def edit(
+        self,
+        model_id,
+        *,
+        site_indices="all",
+        name=None,
+        radius=None,
+        sigma=None,
+        weight=None,
+        essential=None,
+        reason=None,
+        skip_digestion=False,
+    ):
+        """Register a curated variant while keeping the original revision."""
+        model = modeler.edit_pharmacophore(
+            self._workspace._models[model_id],
+            site_indices=site_indices,
+            name=name,
+            radius=radius,
+            sigma=sigma,
+            weight=weight,
+            essential=essential,
+            reason=reason,
+        )
+        return self.add(model)
+
+    @arg_digest(config=_CONFIG)
+    def compare(self, reference, candidate, *, skip_digestion=False, **options):
+        """Compare two native models or revisions in an admitted coordinate frame."""
+        work = self._workspace
+        return compare_pharmacophores(
+            work._model(reference), work._model(candidate), **options
+        )
+
+
+class Modeler:
+    """Bind native modeling operations to the visible source when requested."""
+
+    def __init__(self, workspace):
+        self._workspace = workspace
+
+    @arg_digest(config=_CONFIG)
+    def from_ligand(
+        self,
+        molecular_system=None,
+        *,
+        selection=None,
+        structure_index=None,
+        chemical_state="reference",
+        skip_digestion=False,
+        **options,
+    ):
+        """Build the native reference-ligand query from the declared input."""
+        return self._run(
+            modeler.from_ligand,
+            molecular_system,
+            selection,
+            structure_index,
+            chemical_state,
+            options,
+        )
+
+    @arg_digest(config=_CONFIG)
+    def get_features(
+        self,
+        molecular_system=None,
+        *,
+        selection=None,
+        structure_index=None,
+        chemical_state="reference",
+        skip_digestion=False,
+        **options,
+    ):
+        """Return native recognition evidence for the selected source and frame."""
+        return self._run(
+            modeler.get_features,
+            molecular_system,
+            selection,
+            structure_index,
+            chemical_state,
+            options,
+        )
+
+    @arg_digest(config=_CONFIG)
+    def inspect_source(
+        self,
+        molecular_system=None,
+        *,
+        selection=None,
+        structure_index=None,
+        chemical_state="reference",
+        skip_digestion=False,
+    ):
+        """Inspect stored chemistry for the selected source without preparing it."""
+        if molecular_system is not None and selection is None:
+            selection = "all"
+        return self._workspace._read(
+            lambda source, atoms, frame, state: msm.physchem.get_chemical_readiness(
+                source,
+                selection=atoms,
+                structure_indices=[frame],
+                chemical_state=state,
+            ),
+            molecular_system,
+            selection,
+            structure_index,
+            chemical_state,
+        )
+
+    @arg_digest(config=_CONFIG)
+    def from_receptor(
+        self,
+        molecular_system=None,
+        *,
+        selection=None,
+        structure_index=None,
+        chemical_state="reference",
+        donor_distances,
+        aromatic_distances,
+        radius,
+        max_hypotheses,
+        name=None,
+        skip_digestion=False,
+    ):
+        """Enumerate donor and aromatic projections from a prepared region."""
+        inventory = self.get_features(
+            molecular_system,
+            selection=selection,
+            structure_index=structure_index,
+            chemical_state=chemical_state,
+            features=["hb donor", "aromatic ring"],
+        )
+        return modeler.from_receptor_features(
+            inventory,
+            receptor_profile="donor_aromatic_faces",
+            donor_distances=donor_distances,
+            aromatic_distances=aromatic_distances,
+            radius=radius,
+            max_hypotheses=max_hypotheses,
+            name=name,
+        )
+
+    @arg_digest(config=_CONFIG)
+    def from_complex(
+        self,
+        interaction_names,
+        molecular_system=None,
+        *,
+        selection=None,
+        structure_index=None,
+        chemical_state="reference",
+        radius="0.15 nm",
+        name=None,
+        skip_digestion=False,
+    ):
+        """Build a query from named MolSysMT analyses stored on the source."""
+        names = (
+            [interaction_names]
+            if isinstance(interaction_names, str)
+            else list(interaction_names)
+        )
+        if not names or len(set(names)) != len(names):
+            raise ValueError("Choose distinct stored interaction analyses.")
+        if molecular_system is not None and selection is None:
+            raise ValueError("Specify the ligand selection for an independent complex.")
+
+        def build(source, atoms, frame, state):
+            try:
+                observations = {label: source.interactions[label] for label in names}
+            except KeyError as error:
+                raise ValueError(
+                    f"No stored interaction analysis named {error.args[0]!r}."
+                ) from error
+            ligand = msm.select(
+                source, selection=atoms, structure_indices=[frame], chemical_state=state
+            )
+            return modeler.from_interaction_collection(
+                source,
+                observations,
+                ligand,
+                structure_index=frame,
+                radius=radius,
+                name=name,
+            )
+
+        return self._workspace._read(
+            build, molecular_system, selection, structure_index, chemical_state
+        )
+
+    def _run(self, method: Callable, source, selection, frame, state, options):
+        if source is not None and selection is None:
+            selection = "all"
+        return self._workspace._read(
+            lambda system, atoms, index, state: method(
+                system,
+                selection=atoms,
+                structure_index=index,
+                chemical_state=state,
+                **options,
+            ),
+            source,
+            selection,
+            frame,
+            state,
+        )
+
+    @arg_digest(config=_CONFIG)
+    def build(self, molecular_system, *, method, skip_digestion=False, **options):
+        """Run another native modeling route with explicitly prepared inputs."""
+        from pharmacophoremt import model
+
+        return model(molecular_system, method=method, **options)
+
+
+class Screening:
+    """Evaluate declared poses using the native scoring operations."""
+
+    def __init__(self, workspace):
+        self._workspace = workspace
+
+    @arg_digest(config=_CONFIG)
+    def evaluate(
+        self,
+        pharmacophore,
+        molecular_system=None,
+        *,
+        selection=None,
+        structure_index=None,
+        chemical_state="reference",
+        method="placed",
+        evaluator_options=None,
+        skip_digestion=False,
+        **options,
+    ):
+        """Return a placed, rigid, or conformer result in its native representation."""
+        work = self._workspace
+        evaluators = {
+            "placed": screening.PoseEvaluator,
+            "rigid": screening.RigidPoseSearch,
+            "conformers": screening.ConformerScreening,
+        }
+        if method not in evaluators:
+            raise ValueError(f"Unknown evaluation method {method!r}.")
+        evaluator = evaluators[method](
+            work._model(pharmacophore), **(evaluator_options or {})
+        )
+        if molecular_system is not None and selection is None:
+            selection = "all"
+
+        def evaluate(source, atoms, frame, state):
+            frame_options = {"structure_index": frame}
+            if method == "conformers":
+                frame_options = {
+                    "structure_indices": options.pop("structure_indices", [frame])
+                }
+            return evaluator.evaluate(
+                source,
+                selection=atoms,
+                chemical_state=state,
+                **frame_options,
+                **options,
+            )
+
+        return work._read(
+            evaluate, molecular_system, selection, structure_index, chemical_state
+        )
+
+    @arg_digest(config=_CONFIG)
+    def inspect_saved(
+        self, path, *, name=None, allow_legacy=False, skip_digestion=False
+    ):
+        """Read a closed run and offer its progress snapshot in Studio.
+
+        This can verify a large file. Call from Python after the writer closes.
+        The native reader is released before Studio receives the snapshot.
+        """
+        work = self._workspace
+        work._view()
+        with ScreeningRunView.open(path, allow_legacy=allow_legacy) as reader:
+            snapshot = {
+                "progress": reader.progress(),
+                "first_items": list(islice(reader.work_items(), 20)),
+            }
+        key = str(Path(path).resolve())
+        previous = next(
+            (
+                run_id
+                for run_id, record in work._saved_runs.items()
+                if record["path"] == key
+            ),
+            None,
+        )
+        run_id = previous or uuid4().hex
+        work._saved_runs[run_id] = {
+            "path": key,
+            "label": name or Path(path).name,
+            **snapshot,
+        }
+        work._notify()
+        return deepcopy(snapshot)

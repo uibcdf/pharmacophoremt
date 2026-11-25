@@ -1,59 +1,71 @@
-# Inspect a cached pharmacophore with MolSysViewer
+# Work with pharmacophores in MolSysViewer
 
-The development PharmacophoreMT distribution bundles its MolSysViewer addon.
-MolSysViewer is an optional installation input. The minimal addon displays native
-spherical sites; it rejects other shapes before changing the scene. Python-side
-installed controls pass with MolSysViewer 0.24.0 on Linux/Python 3.14.
-Nine live-widget browser controls pass in the development environment with a
-molecular scene. The shape-only workspace remains blocked by
-[MolSysViewer #240](https://github.com/uibcdf/molsysviewer/issues/240); public
-MolSysViewer 0.24.0 browser behavior has not been qualified.
+PharmacophoreMT includes a MolSysViewer addon. Open **Studio → Add-ons →
+PharmacophoreMT** on a loaded view or an empty canvas. Use **Models and
+overlays** to open a native JSON model, inspect its sites and control which
+representations appear in the scene. Opening a model preserves the molecule
+already on screen. Imported geometry is displayed in the coordinates in its
+file, so use a model already aligned with your system when superposing them.
 
-Create a small analytical model or supply your already constructed native model:
+Use **Add a site** to choose a chemical feature and geometry separately.
+Enter coordinates with units, or anchor the center to a molecular selection.
+Use **Curate a variant** to change a site's radius, weight or essential flag
+and keep the original revision available. A Disk appears as an oriented
+outline. A Point uses a small marker whose size does not affect matching.
+
+On a prepared molecular system, enter a MolSysMT ligand selection or use
+the active atom selection. Under **Build and evaluate**, review the atoms,
+frame and state policy before running ligand modeling or placed-pose
+evaluation. Choose a model revision before evaluating. The evaluation
+shows assignments, unfilled essential sites and exclusion clashes. The panel
+provides a Python recipe with the reviewed input options.
+
+For a receptor, choose a prepared region and review the donor and aromatic
+offsets, matching radius and enumeration budget. Each returned hypothesis
+gets its own revision. For a complex, select the ligand atoms and name the
+MolSysMT interaction analyses already stored on the system. The complex
+builder uses the analyses' recorded coverage and chemistry.
+
+## Use the same view from Python
 
 ```python
-import molsysviewer as viewer
-from pharmacophoremt import Pharmacophore
-from pharmacophoremt.interaction_site import HBAcceptorSphere
-from molsysviewer_pharmacophoremt import (
-    clear_pharmacophore_elements,
-    ensure_runtime,
-    render_pharmacophore_elements,
-)
+from molsysviewer import MolSysView
 
-model = Pharmacophore()
-model.interaction_sites.append(
-    HBAcceptorSphere(center="[0.1, 0.2, 0.3] nm", radius="0.5 nm")
+view = MolSysView()
+ph = view.addons.pharmacophoremt
+site = ph.models.add_site(
+    "disk", "aromatic ring",
+    name="Aromatic site",
+    center="[2, 4, 6] angstrom",
+    normal=[0, 1, 0],
+    radius="1.5 angstrom",
 )
-model.n_interaction_sites = 1
-
-# The executed browser fixture includes the provider's native molecular demo.
-# Its cached pharmacophoric sites are analytical controls, not extracted features.
-view = viewer.demo["dialanine"]
-ensure_runtime(view).pharmacophore = model
-result = render_pharmacophore_elements(view, model)
-assert result["n_rendered"] == 1
-view.camera.reset()
-# Display `view` in the notebook frontend to inspect its scene.
-# Remove the addon shapes when finished:
-assert clear_pharmacophore_elements(view) == 1
+ph.scene.show(site)
+ph.models.save(site, "aromatic-site.json")
 ```
 
-For your own molecular scene, use the existing prepared system with
-`viewer.new_view(prepared_system)`. Creating a dummy molecular system to enable a
-shape-only addon is not the proposed solution to the provider issue.
+On an existing view, pass an explicit ligand selection or select atoms in
+the viewer. Detached modeling inputs can be supplied as native MolSysMT
+objects.
 
-The host discovers the addon through the installed entry point; no separate addon
-distribution or checkout insertion is needed. Its panel summarizes the attached
-cached model and offers Render/Clear controls. Rendering again replaces addon
-shapes. Clearing preserves unrelated tags; reserve `pharmt-site` for this addon
-within the view, or set an explicit prefix for the rendering call.
+```python
+ph = view.addons.pharmacophoremt
+query = ph.modeler.from_ligand(
+    selection=ligand_selection,
+    chemical_state="reference",
+)
+revision = ph.models.add(query)
+ph.scene.show(revision)
+pose = ph.screening.evaluate(revision, selection=ligand_selection)
+ph.models.save(revision, "ligand-query.json")
+```
 
-Lengths carry explicit units and the viewer owns their display conversion. A
-provider failure is reported and remaining owned tags can be cleared again.
-Neither rendering nor inspecting a saved model prepares or modifies a molecular
-system. Use MolSysMT for molecular operations and PharmacophoreMT's native tools
-to construct the hypothesis beforehand.
+Run library screening through the
+[prepared screening workflow](recoverable_prepared_screening.md).
+After its writer closes, call
+`ph.screening.inspect_saved("screening.sqlite3")` to make a detached progress
+snapshot available under **Saved screening runs**. Repeating the call
+refreshes the snapshot after additional work is confirmed.
 
 ## Add a cached site batch directly
 

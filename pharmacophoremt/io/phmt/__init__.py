@@ -273,8 +273,7 @@ def to_json(pharmacophore, file_name):
     file_name : str
         Path to the output JSON file.
     """
-    data = _export_record(pharmacophore)
-    text = json.dumps(data, indent=4, allow_nan=False)
+    text = as_json(pharmacophore)
     with open(file_name, "w", encoding="utf-8") as f:
         f.write(text)
 
@@ -294,8 +293,21 @@ def load_json(file_name):
     Pharmacophore
     """
     with open(file_name, "r", encoding="utf-8") as f:
-        data = json.load(f)
-    return _from_dict(data)
+        return from_json(f.read())
+
+
+@signal(tags=["io", "native", "write"])
+@arg_digest(config=CONFIG)
+def as_json(pharmacophore, *, skip_digestion=False):
+    """Encode a native pharmacophore as JSON text."""
+    return json.dumps(_export_record(pharmacophore), indent=4, allow_nan=False)
+
+
+@signal(tags=["io", "native", "read"])
+@arg_digest(config=CONFIG)
+def from_json(text, *, skip_digestion=False):
+    """Decode JSON text through the native schema and geometry validators."""
+    return _from_dict(json.loads(text))
 
 
 @signal(tags=["io", "native", "write"])

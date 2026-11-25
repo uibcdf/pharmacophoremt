@@ -4,6 +4,26 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## MolSysViewer addon redesign
+
+The [redesign plan](viewer_addon_redesign_plan.md) now has a first
+view-scoped implementation in Studio and Python. It repairs the linked
+`Pharmacophore.show()` route, opens native JSON without replacing the scene,
+authors and curates independent model revisions, and obtains reference-ligand
+queries and placed-pose reports from the visible MolSys. Studio and Python
+also receive donor/aromatic receptor projections and complex modeling from
+named analyses on the source. The workspace exposes point/sphere comparison
+and inspection of attached saved-run snapshots.
+[Current workflow and evidence](viewer_addon_workflow.md#view-scoped-workspace--2026-11-24) ·
+[Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
+
+The next scientific increment is Studio consensus from multiple prepared
+ligands and inspection of original and fitted poses. Free placement,
+dragging and stable batch picking still need public Viewer receiving.
+Filled disk and per-site opacity remain tracked in
+[MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361).
+Studio library acquisition and recoverable job launch are subsequent increments.
+
 ## BindingMT regional recognition handoff — 2026-11-24
 
 [Forgejo #86](https://git.uibcdf.org/MolI/pharmacophoremt/issues/86)
@@ -23,10 +43,10 @@ the batch through its public API. See
 [Forgejo #192](https://git.uibcdf.org/MolI/pharmacophoremt/issues/192) and the
 [verification report](archive/molsysviewer_cached_overlay_contract.md).
 
-Next resolve [Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193).
 `Pharmacophore.show()` with a linked system passes an obsolete `standardize`
-keyword to MolSysMT. Review which backend it opens and select the matching
-overlay under the [partial ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md).
+keyword to MolSysMT. [Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
+tracks the backend and overlay repair within the addon redesign and the
+[partial ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md).
 
 ## Cached site selection and properties — 2026-11-24
 

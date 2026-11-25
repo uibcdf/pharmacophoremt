@@ -1,10 +1,11 @@
 # Visualization Strategies
 
-> Status reviewed2026-11-06: Design roadmap containing future interactions as well as current integration ideas. Source addon/payload code exists, but live-browser acceptance remains issue58 and addon development is deferred. Use the capability inventory for delivered scope; molecular rendering belongs to MolSysViewer. See [capabilities](capability_inventory.md), [roadmap](roadmap.md) and [testing](testing_and_validation.md).
+The [addon redesign and implementation plan](viewer_addon_redesign_plan.md)
+owns the current development direction. This page preserves the earlier
+visualization proposals and the October delivery checkpoint. See the
+[capability inventory](capability_inventory.md) for delivered scope.
 
-This document defines the integration roadmap between **PharmacophoreMT** and **MolSysViewer**, ensuring a high-performance and interactive experience.
-
-## Current delivered contract — 2026-10-13
+## Delivered contract — 2026-10-13
 
 The minimal addon is bundled in the `pharmacophoremt` distribution as
 `molsysviewer_pharmacophoremt`, with a `molsysviewer.addons` entry point.
@@ -13,10 +14,12 @@ spherical sites through the public viewer shape API. Exact owned-tag clearing,
 explicit input/error feedback and frontend teardown are delivered under #56/#59.
 See the [maintained workflow and measured scope](viewer_addon_workflow.md).
 
-General molecular work remains in MolSysMT; host navigation, transport and
-general visualization remain in MolSysViewer. Shape-only navigation is still
-blocked by MolSysViewer #240 under local #58. Installed/public matrices,
-session persistence and hardware/Qt remain separate acceptance work.
+General molecular work belongs to MolSysMT. Host navigation, transport and
+general visualization belong to MolSysViewer. At the October checkpoint,
+shape-only addon navigation was blocked by MolSysViewer #240 under historical
+PharmacophoreMT #58. The redesign plan calls for receiving the newer host
+contract. Installed and public matrices, session persistence and hardware or
+Qt remain separate acceptance work.
 
 The plans and naming table below retain earlier design proposals. Vectorized
 bulk transfer, site editing, molecular recognition context actions and labels

@@ -11,6 +11,7 @@ from molsysviewer.addons import (
 from pharmacophoremt import __version__
 
 from .runtime import ensure_runtime, record_event
+from .workspace import PharmacophoreWorkspace
 
 
 def on_enable(view) -> None:
@@ -23,7 +24,15 @@ def on_disable(view) -> None:
     from .render import clear_pharmacophore_elements
 
     runtime = ensure_runtime(view)
-    clear_pharmacophore_elements(view)
+    if getattr(view, "closed", False):
+        runtime.compatibility_records.clear()
+        runtime.rendered_tags.clear()
+        runtime.pending_cleanup.clear()
+    else:
+        clear_pharmacophore_elements(view)
+    workspace = getattr(getattr(view, "addons", None), "pharmacophoremt", None)
+    if workspace is not None:
+        workspace._clear()
     runtime.enabled = False
     record_event(view, "disable", workspace=runtime.workspace)
 
@@ -54,7 +63,8 @@ addon = AddonSpec(
     name="pharmacophoremt",
     package="pharmacophoremt",
     version=__version__,
-    description="PharmacophoreMT workspace with a minimal spherical-site renderer.",
+    description="Inspect, author and evaluate pharmacophore models.",
+    state_factory=PharmacophoreWorkspace,
     workspaces=(
         AddonWorkspaceSpec(
             id="pharmacophoremt",
@@ -86,8 +96,14 @@ addon = AddonSpec(
     ),
     meta={
         "domain": "pharmacophore",
-        "status": "minimal",
-        "supported_shapes": ["sphere"],
+        "supported_shapes": [
+            "point",
+            "sphere",
+            "sphere and vector",
+            "disk",
+            "gaussian kernel",
+            "cylinder",
+        ],
     },
 )
 

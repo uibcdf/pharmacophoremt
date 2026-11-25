@@ -232,34 +232,18 @@ class Pharmacophore:
     @signal(tags=["core", "pharmacophore", "view"])
     @arg_digest(config=_VIEWER_CONFIG)
     def add_to_molsysviewer(self, view, tag=None, skip_digestion=False):
-        """Send cached sites as one batch to a MolSysViewer instance.
+        """Show cached native sites in an existing MolSysViewer instance.
 
         The viewer owns tag admission and conversion of center and radius
         quantities to its display units. An empty model leaves the view alone.
         Literal ``skip_digestion=True`` skips this wrapper's ArgDigest pass for
-        canonical inputs. The viewer validates the batch in both modes.
+        canonical inputs. Geometry validation remains active in both modes.
         """
-        if self.n_interaction_sites == 0:
+        if not self.interaction_sites:
             return
+        from molsysviewer_pharmacophoremt.render import _add_cached_overlay
 
-        centers, radii, directions, features = self.get(
-            get_center=True,
-            get_radius=True,
-            get_direction=True,
-            get_features=True,
-            skip_digestion=True,
-        )
-
-        kinds = [f[0] for f in features]
-
-        view.shapes.add_interaction_sites(
-            centers=centers,
-            kinds=kinds,
-            radii=radii,
-            directions=directions,
-            tag=tag,
-            name=self.name,
-        )
+        _add_cached_overlay(view, self, tag)
 
     @signal(tags=["core", "pharmacophore", "query"])
     @arg_digest(config=_cached_contracts.CONFIG)
@@ -568,12 +552,21 @@ class Pharmacophore:
     @signal(tags=["core", "pharmacophore", "view"])
     @arg_digest(type_check=True)
     def show(self, color_palette="pharmacophoremt", skip_digestion=False):
+        """Open a MolSysViewer view and draw this model in its stored frame."""
         if self.molecular_system is not None:
-            view = msm.view(self.molecular_system, standardize=False)
-            self.add_to_NGLView(view, color_palette=color_palette)
+            view = msm.view(self.molecular_system, viewer="MolSysViewer")
         else:
             from pharmacophoremt._private.viewer import new_view
 
             view = new_view()
-            self.add_to_molsysviewer(view, skip_digestion=True)
+        workspace = getattr(view.addons, "pharmacophoremt", None)
+        if workspace is None:
+            from molsysviewer_pharmacophoremt.render import (
+                DEFAULT_SITE_ALPHA,
+                _draw_overlay,
+            )
+
+            _draw_overlay(view, self, DEFAULT_SITE_ALPHA, None, color_palette)
+        else:
+            workspace.scene.show(self, color_palette=color_palette)
         return view

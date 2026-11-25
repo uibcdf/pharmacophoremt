@@ -19,7 +19,7 @@ page.on('pageerror',e=>{errors.push(String(e));pageErrorDetails.push({message:St
 page.on('console',m=>consoleMessages.push({type:m.type(),text:m.text().replace(/token=[A-Za-z0-9_-]+/g,'token=<redacted>')}));
 let sequence=0;
 async function cell(code, expression){
- const marker='PHMT_CONTROL_'+(++sequence)+':';
+ const marker='PHMT_CONTROL_'+process.pid+'_'+(++sequence)+':';
  const editor=page.locator('.jp-Notebook .jp-CodeCell .cm-content').last();
  await editor.click();
  await editor.fill(code+`\nimport json\nprint('${marker}' + json.dumps(${expression}, default=str))`);
@@ -63,6 +63,51 @@ try{
  await page.waitForFunction(()=>document.querySelector('#pharmt-summary')?.textContent?.toLowerCase().includes('hydrophobicity'));
  assert.equal(await page.locator('.pharmt-row').count(),2);
  assert.equal(await page.locator('#pharmt-render').isEnabled(),true);
+ if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {
+ await page.getByText('Add a site', {exact:true}).click();
+ await page.locator('#pharmt-geometry').selectOption('disk');
+ await page.locator('#pharmt-feature').selectOption('aromatic ring');
+ await page.locator('#pharmt-name').fill('Manual disk');
+ await page.locator('#pharmt-center').fill('2, 4, 6');
+ await page.locator('#pharmt-direction').fill('0, 1, 0');
+ await page.locator('[data-action="add_site"]').click();
+ await page.waitForFunction(()=>document.querySelector('#pharmt-work-status')?.textContent?.includes('disk outline'));
+ const authored=await cell('',"[(r['profile'], r['layer'].tag) for overlay in view.addons.pharmacophoremt._overlays.values() for r in overlay['records']]");
+ assert.equal(authored.length,1);
+ assert.equal(authored[0][0],'disk outline');
+ await page.locator('[data-action="inspect_model"]').click();
+ await page.waitForFunction(()=>document.querySelector('#pharmt-sites')?.textContent?.includes('aromatic ring'));
+ await page.locator('canvas').first().screenshot({path:base+'/manual-disk.png'});
+ results.push({control:'manual disk projects an oriented ring from Studio',authored});
+  const models=await cell('from pharmacophoremt.io import as_json\nview_phmt = view.addons.pharmacophoremt',
+   "[as_json(model), view.molsys is not None]");
+  const saved={name:'cached-query.json',mimeType:'application/json',buffer:Buffer.from(models[0])};
+  for(let i=0;i<2;i++){
+   await page.locator('#pharmt-work-status').evaluate(status=>{status.textContent='';});
+   await page.locator('#pharmt-file').setInputFiles(saved);
+   await page.waitForFunction(()=>document.querySelector('#pharmt-work-status')?.textContent?.includes('sphere'));
+  }
+  const opened=await cell('',"[len(view_phmt._models), len(view.shapes.tags()), view.shapes.contains('unrelated-control')]");
+  assert.deepEqual(opened,[2,4,true]);
+  if(models[1]){
+   await page.getByText('Build and evaluate',{exact:true}).click();
+   await page.locator('#pharmt-selection').fill('all');
+   await page.locator('[data-action="review_build"]').click();
+   await page.locator('[data-action="confirm_source"]').waitFor();
+   await page.waitForFunction(()=>!document.querySelector('[data-action="confirm_source"]').disabled);
+   await page.locator('[data-action="confirm_source"]').click();
+   await page.waitForFunction(()=>document.querySelector('#pharmt-result')?.textContent?.includes('Query with'));
+   await page.locator('[data-action="review_evaluate"]').click();
+   await page.waitForFunction(()=>!document.querySelector('[data-action="confirm_source"]').disabled);
+   await page.locator('[data-action="confirm_source"]').click();
+   await page.waitForFunction(()=>document.querySelector('#pharmt-result')?.textContent?.startsWith('matched'));
+   results.push({control:'build and evaluate against the visible source'});
+  }
+  results.push({control:'opening native JSON twice preserves caller shapes',opened});
+  await toggle();
+  await page.locator('.pharmt-panel').waitFor({state:'hidden'});
+  await page.locator('canvas').first().screenshot({path:base+'/workspace-canvas.png'});
+ } else {
  results.push({control:'initial summary',summary:await page.locator('#pharmt-summary').innerText()});
  await toggle();
  await cell('view.camera.reset()', stateExpr);
@@ -115,16 +160,16 @@ try{
  await toggle();
  await page.locator('#pharmt-render').click();
  await page.waitForFunction(()=>document.querySelector('#pharmt-status')?.textContent==='Rendered.');
- await cell('from pharmacophoremt.interaction_site import IncludedVolumePoint\nmodel.interaction_sites.append(IncludedVolumePoint(position="[0, 0, 0] nm"))\nmodel.n_interaction_sites = 3',stateExpr);
+ await cell('from pharmacophoremt import pyunitwizard as puw\noriginal_radius = model.interaction_sites[0].radius\nmodel.interaction_sites[0].shape.radius = puw.quantity(0, "nm")',stateExpr);
  await page.locator('#pharmt-render').click();
- await page.waitForFunction(()=>document.querySelector('#pharmt-status')?.textContent?.includes('sphere sites only'));
+ await page.waitForFunction(()=>document.querySelector('#pharmt-status')?.textContent?.includes('positive length'));
  const invalidError=await page.locator('#pharmt-status').innerText();
  const invalid=await cell('',stateExpr);
  assert.equal(invalid.tags.length,3);
  assert.equal(invalid.owned.length,2);
- results.push({control:'unsupported point rejected and error visible',error:invalidError,...invalid});
- await page.screenshot({path:base+'/unsupported-input.png',fullPage:true});
- await cell('model.interaction_sites.pop()\nmodel.n_interaction_sites = 2\noriginal_clear = view.shapes.clear\ndef reject_clear(*args, **kwargs):\n    raise RuntimeError("controlled provider clear failure")\nview.shapes.clear = reject_clear',stateExpr);
+ results.push({control:'invalid radius rejected and error visible',error:invalidError,...invalid});
+ await page.screenshot({path:base+'/invalid-input.png',fullPage:true});
+ await cell('model.interaction_sites[0].shape.radius = original_radius\noriginal_clear = view.shapes.clear\ndef reject_clear(*args, **kwargs):\n    raise RuntimeError("controlled provider clear failure")\nview.shapes.clear = reject_clear',stateExpr);
  await page.locator('#pharmt-clear').click();
  await page.waitForFunction(()=>document.querySelector('#pharmt-status')?.textContent?.includes('controlled provider clear failure'));
  const providerClearError=await page.locator('#pharmt-status').innerText();
@@ -179,10 +224,12 @@ try{
  await page.waitForFunction(()=>document.querySelector('#pharmt-summary')?.textContent?.toLowerCase().includes('hydrophobicity'));
  await page.locator('#pharmt-render').click();
  await page.waitForFunction(()=>document.querySelector('#pharmt-status')?.textContent==='Rendered.');
+
  const disabled=await cell('view.addons.disable("pharmacophoremt")',stateExpr);
  assert.deepEqual(disabled.tags,['unrelated-control']);
  assert.deepEqual(disabled.owned,[]);
  results.push({control:'disable clears own shapes',...disabled});
+ }
  assert.ok(!consoleMessages.some(m=>m.type==='warning' && m.text.includes('Deprecation Warning for molsysviewer_pharmacophoremt')));
  assert.deepEqual(errors,[]);
  fs.writeFileSync(base+'/live-controls.json',JSON.stringify({status:'passed',browser:browser.version(),results,errors,pageErrorDetails,consoleMessages},null,2));

@@ -38,7 +38,7 @@ correspondence and score interpretation.
 | MolSysMT | Molecular forms/formats, inspection, selection, chemistry, preparation, state/atom maps, general calculations, geometry and transforms. Request unmet reusable capabilities there; no molecular fallback here. |
 | TopoMT | Cavities, pockets, tunnels and topography. Optional pocket receiving is separate; the cached receptor builder does not discover pockets. |
 | DockingMT | Docking workflows. PHMT rigid search is not a docking implementation. |
-| MolSysViewer | Molecular rendering/interaction. Source PHMT payload/addon integration exists; browser acceptance remains #58 and further addon work is deferred. |
+| MolSysViewer | Molecular rendering and interaction. Follow the [addon redesign plan](viewer_addon_redesign_plan.md) for integrating the shared Studio and Python workflows and qualifying browser behavior. |
 | ElastNetMT | Elastic-network analysis. Flexibility-informed PHMT methods are a future direction, not a qualified scoring path. |
 | MolSysSuite | Common engineering policy, workspace/dependency tooling, platform and release/publication contracts. |
 

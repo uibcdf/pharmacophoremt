@@ -1,4 +1,54 @@
-# Minimal MolSysViewer addon
+# MolSysViewer addon workflow
+
+## View-scoped workspace — 2026-11-24
+
+`view.addons.pharmacophoremt` now owns model revisions and overlay handles for
+one view. Studio uses the same Python operations for native JSON, manual sites,
+curation, model comparison, reference-ligand construction, bounded donor and
+aromatic receptor projections, complex models from stored observations, and
+placed-pose evaluation. Confirming a molecular task checks the reviewed source identity,
+managed revision, current frame and active selection. Native model revisions
+remain available when a display action fails. A view can also inspect a
+detached snapshot of a closed prepared screening run.
+
+The new renderer handles point markers, spheres, directed spheres, oriented
+disk outlines, cylinders and one-sigma Gaussian contours. It records omitted
+geometries. Filled disks and per-site opacity in the legacy batch remain a
+provider issue. Model reopening reuses existing shapes for the same saved JSON
+content. It preserves the molecule and caller-owned graphics.
+[`show()` compatibility fix](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193) ·
+[Viewer batch gap](https://git.uibcdf.org/MolI/molsysviewer/issues/361) ·
+[User workflow](../docs/content/cookbook/viewer_addon.md)
+
+The current browser scenario uses a fresh notebook and the existing provider
+launcher. Set `PHMT_BROWSER_SCENARIO=workspace` to exercise authoring a disk,
+opening the same model twice and preserving independent shapes. With a
+prepared ligand loaded in the fixture, the scenario also builds a reference
+query and evaluates the original pose through Studio.
+
+The selected source suite passed 80 cases in `MolI_dev@3.14`, including
+the addon, native I/O, reference ligand, prepared-run recovery and regional
+binding-site controls. The provider checkouts were MolSysViewer `2a58c31d`
+and MolSysMT `be9aadc0`. Chromium 158 in live Jupyter passed the empty-canvas
+and prepared aromatic ligand journeys with no page errors. Reopening the
+same native model twice retained one overlay and the caller's shape.
+The linked journey built a query from the displayed ligand and returned a
+matched result on its original pose.
+
+A local wheel from a disposable non-editable source copy received all
+242 declared resources. Both fresh import orders discovered and exercised
+the addon. The installed core imported and round-tripped native JSON with
+MolSysViewer unavailable. The smoke wheel used the development dependencies
+and the fallback version because the copy had no Git history. It establishes
+local package discovery only.
+
+Runs used one allowed CPU, single-thread numeric settings and reduced priority.
+The selected source run reached about 441 MiB maximum RSS. The live linked
+browser process family reached about 2.2 GiB aggregate RSS, monitored against
+a 3 GiB stop threshold. Full browser compatibility and the public delivery
+matrix remain for later qualification.
+
+## Original minimal addon
 
 Owned by [PharmacophoreMT #56](https://github.com/uibcdf/pharmacophoremt/issues/56).
 The `pharmacophoremt` distribution includes the top-level
@@ -6,7 +56,7 @@ The `pharmacophoremt` distribution includes the top-level
 `molsysviewer.addons`. Its spec uses the installed toolkit version and package
 identity. MolSysViewer remains optional for importing the scientific core.
 
-## Tools and ownership
+### Original tools and ownership
 
 `pharmacophore_payload(model)` reads cached native sites and returns explicit
 shape names, feature counts and lengths in nm. It performs no molecular

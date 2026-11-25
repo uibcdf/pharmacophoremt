@@ -12,6 +12,8 @@ from .ligandscout import (
 )
 from .pharmer import from_pharmer as from_pharmer
 from .pharmer import to_pharmer as to_pharmer
+from .phmt import as_json as as_json
+from .phmt import from_json as from_json
 from .phmt import (
     load_json as load_json,
 )

@@ -64,8 +64,9 @@ the design. A tiny demonstration does not establish large-library performance.
   scientific domains; ownership does not imply a qualified PHMT integration.
 
 See [core architecture](core_architecture.md) and
-[testing/validation](testing_and_validation.md). Source viewer/addon work exists,
-but browser acceptance is separate and further addon development is deferred.
+[testing/validation](testing_and_validation.md). The
+[viewer addon plan](viewer_addon_redesign_plan.md) describes authoring and
+scientific workflows in Studio and Python, with separate browser qualification.
 
 ## Longer-term directions
 

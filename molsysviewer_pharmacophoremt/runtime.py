@@ -13,6 +13,8 @@ class PharmacophMTAddonRuntime:
     pharmacophore: Any = None
     tag_prefix: str = "pharmt-site"
     rendered_tags: list[str] = field(default_factory=list)
+    compatibility_records: list[dict[str, Any]] = field(default_factory=list)
+    pending_cleanup: list[dict[str, Any]] = field(default_factory=list)
     last_context_action: dict[str, Any] | None = None
     event_log: list[dict[str, Any]] = field(default_factory=list)
 

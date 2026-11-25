@@ -8,11 +8,24 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## View-scoped MolSysViewer workspace — 2026-11-24
+
+Studio and Python now share the native-model and manual authoring workflows,
+reference-ligand construction and placed-pose evaluation. The workspace also
+receives closed prepared-run progress snapshots. Continue the
+[redesign plan](viewer_addon_redesign_plan.md) through the remaining modeling
+routes, independent pose presentation and recoverable Studio execution after
+the host and execution contracts are qualified.
+[Implementation and evidence](viewer_addon_workflow.md#view-scoped-workspace--2026-11-24)
+
 ## Cached MolSysViewer overlay contract — 2026-11-24
 
 The [cached overlay](archive/molsysviewer_cached_overlay_contract.md) preserves
 units and forwards the original tag. The verified wire output retains the
-physical values in angstroms. Next repair
+physical values in angstroms. The
+[addon redesign plan](viewer_addon_redesign_plan.md) connects manual authoring
+and workflows over an existing view with the mature 0.x goals. Its first
+implementation slice includes the repair to
 [`Pharmacophore.show()`](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
 for models with a linked molecular system.
 
