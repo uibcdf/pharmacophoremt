@@ -365,6 +365,16 @@ manifest**. Set **Scene already contains the query overlay** if the
 session includes those graphics. The manifest records that choice along
 with the file's size and SHA-256.
 
+To keep controlling graphics from the add-on, select their registered
+overlay in **Query overlay to manage after reopening** when saving the
+project. The add-on verifies that the overlay belongs to the saved query
+revision and that the session contains its exact shapes. The saved
+project can then attach those shapes as the query's overlay. In the new
+view, use **Models and overlays** to hide or show a site by index or
+remove the complete overlay. The underlying query stays available.
+Python callers pass the overlay ID as `session_overlay_id` and can
+use the returned `report["overlay_id"]` in the new view.
+
 Choose **Reopen project** and a presentation destination to open the
 verified scene, model and result in a new view. Leave the asset fields
 blank to look beside the manifest. If you moved an asset, enter its new

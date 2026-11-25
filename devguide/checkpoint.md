@@ -74,15 +74,22 @@ them in an independent view. The manifest follows the author's choice
 to keep the archived query graphics or draw one new overlay.
 [Linked session workflow and evidence](viewer_addon_workflow.md#linked-session-projects--2026-11-25)
 
+A linked project can bind the complete managed query overlay to its exact
+saved shapes and site indices. On reopen, the add-on adopts those Viewer
+handles and exposes per-site visibility and whole-overlay removal. The
+record retains archived visibility and unrelated shapes.
+[Managed overlay workflow and evidence](viewer_addon_workflow.md#managed-query-overlays-after-reopening--2026-11-25)
+
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
-when their public contracts are available. Next, establish persistent
-query graphics identity and qualify rebinding those verified Viewer
-shapes as a managed addon overlay. Operation recipe references remain a
-separate slice.
+when their public contracts are available. Continue with paged saved-run
+inspection by work identity, followed by portable operation recipe references.
 Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
-Free placement, dragging and stable batch picking still need public Viewer receiving.
+Free placement, dragging and stable batch picking are tracked in
+[MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366).
+Geometric camera focus on an individual shape requires
+[MolSysViewer #365](https://git.uibcdf.org/MolI/molsysviewer/issues/365).
 Filled disk and per-site opacity remain tracked in
 [MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361).
 Prepare the next source-only tag in Forgejo after the addon redesign acceptance

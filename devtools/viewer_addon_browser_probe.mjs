@@ -360,7 +360,7 @@ async function reopenSessionAndProject(){
  await page.screenshot({path:base+'/session-and-project.png'});
  results.push({control:'reopening the project kept the saved shape tags and attached the verified model and run'});
 }
-async function reopenLinkedSession(){
+async function reopenLinkedSession(managed=false){
  const tags = await cell([
   'view.addons.pharmacophoremt.models.open("project-query.json")',
   'await view.save_session_async("linked-scene.msv", timeout=15)',
@@ -378,7 +378,8 @@ async function reopenLinkedSession(){
  await page.locator('#pharmt-project-query').fill('project-query.json');
  await page.locator('#pharmt-project-run').fill('project-results.sqlite3');
  await session.fill('linked-scene.msv');
- await page.getByLabel('Scene already contains the query overlay').check();
+ if (managed) await page.locator('#pharmt-project-overlay').selectOption({index:1});
+ else await page.getByLabel('Scene already contains the query overlay').check();
  await page.getByRole('button',{name:'Save project manifest',exact:true}).click();
  await status.filter({hasText:'Saved project for run browser:project'}).waitFor();
  const prefix = base+'/notebooks/';
@@ -402,6 +403,33 @@ async function reopenLinkedSession(){
  ].join('\n'), '[view.shapes.tags(), child.shapes.tags(), record["destination"], project_report["manifest"]["session"]["file"], project_report["status"]]');
  assert.deepEqual(opened,[tags,tags,'notebook','linked-scene.msv','restored']);
  results.push({control:'an exact relocated session and its bound project opened in a separate view', shapes:tags.length});
+ if (managed) {
+  const overlay = await cell([
+   'child.set_panel_mode("addons", expanded=True)',
+   'child.set_workspace_panel("pharmacophore", workspace="pharmacophoremt")',
+  ].join('\n'), 'project_report["overlay_id"]');
+  const result = page.locator('[data-molsysviewer-result]');
+  await result.scrollIntoViewIfNeeded();
+  const panel = result.locator('.pharmt-panel');
+  if (!await panel.isVisible()) {
+   await result.getByRole('button',{name:'Add-ons',exact:true}).click();
+   await result.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
+  }
+  const selected = panel.locator('#pharmt-overlay');
+  await selected.locator('option').filter({hasText:'Original project query'}).waitFor({state:'attached'});
+  assert.equal(await selected.inputValue(),overlay);
+  const hidden = '[row["tag"] for row in child.export_state()["shapes"] if row["hidden"]]';
+  await panel.locator('#pharmt-overlay-site').fill('0');
+  await panel.getByRole('button',{name:'Hide site',exact:true}).click();
+  assert.deepEqual(await cell('',hidden),tags.filter(tag => tag.endsWith(':0')));
+  await panel.getByRole('button',{name:'Hide',exact:true}).click();
+  assert.deepEqual(await cell('',hidden),tags.filter(tag => tag !== 'unrelated-control'));
+  await panel.getByRole('button',{name:'Show overlay',exact:true}).click();
+  assert.deepEqual(await cell('',hidden),[]);
+  await panel.getByRole('button',{name:'Remove overlay',exact:true}).click();
+  assert.deepEqual(await cell('', '[view.shapes.tags(), child.shapes.tags()]'),[tags,['unrelated-control']]);
+  results.push({control:'the opened overlay was hidden, shown and removed in its own panel'});
+ }
  await page.screenshot({path:base+'/linked-session.png'});
 }
 try{
@@ -412,7 +440,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (!await addonTab.isVisible()) {
    const hotspot = page.getByRole('button',{name:'Show canvas controls',exact:true});
@@ -444,6 +472,8 @@ try{
   await reopenSessionAndProject();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace_linked_session') {
   await reopenLinkedSession();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace_bound_overlay') {
+  await reopenLinkedSession(true);
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {

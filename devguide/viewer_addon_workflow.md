@@ -1,5 +1,43 @@
 # MolSysViewer addon workflow
 
+## Managed query overlays after reopening — 2026-11-25
+
+The optional v3 binding records the exact native query file checksum and
+the tag, site index, projection profile and fingerprint of each shape.
+Saving verifies the registered model against the native query and reads
+the exact archived session through MolSysViewer before writing the manifest.
+Reopening checks the full set of drawable sites and the attributed scene
+records before attaching their live handles. The add-on retains archived
+visibility and leaves other geometry in the same scene. The existing v1
+and v2 profiles still open. The panel and Python can set visibility for
+one entire site projection or remove the selected overlay.
+[User workflow](../docs/content/cookbook/viewer_addon.md#reopen-with-a-saved-molecular-scene)
+
+The selected source suite passed 170 cases against MolSysViewer `2a58c31d`
+and MolSysMT `be9aadc06`. The regression verified a renamed and hidden
+direction marker, an oriented disk, two independently registered models
+and an unrelated Viewer marker. It rejected a different query, a stale
+archive and a changed shape fingerprint. It exercised site visibility and
+removal from the restored panel. Execution used one allowed CPU and one
+numerical thread with a 3 GiB address-space cap. Peak process RSS was 562 MiB.
+
+The live `PHMT_BROWSER_SCENARIO=workspace_bound_overlay` run passed in
+Chromium 158 with zero page errors. The panel saved the binding, opened
+a relocated exact session, and hid one site, hid and showed the overlay,
+then removed it from the new view. The source shapes and unrelated
+marker remained. Peak browser-family RSS was 2,374 MiB with one allowed
+CPU and a monitored 3 GiB family limit.
+
+An offline wheel verified all 246 declared resources. A separate installed
+process rebound the original glyph and controlled its visibility and
+removal, keeping the unrelated marker. Peak process RSS was 347 MiB.
+
+An independent Viewer control found a tenfold sphere focus error and a
+ring focus fallback to scene center. Per-site focus and direct canvas
+placement remain provider interfaces.
+[MolSysViewer #365](https://git.uibcdf.org/MolI/molsysviewer/issues/365) ·
+[MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366)
+
 ## Linked session projects — 2026-11-25
 
 The project writer emits v2 when the caller supplies a native `.msv`

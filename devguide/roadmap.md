@@ -8,11 +8,19 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Managed query overlays after Viewer replay — 2026-11-25
+
+The v3 project validates the source query revision and exact archived
+shapes. Reopening attaches their original Viewer handles to the new query
+revision, with controls for site visibility and overlay removal. Continue
+with paged saved-run inspection and portable recipes.
+[Workflow and evidence](viewer_addon_workflow.md#managed-query-overlays-after-reopening--2026-11-25)
+
 ## Viewer linked session projects — 2026-11-25
 
 The optional v2 session reference pins a native Viewer archive to the query
 and closed run. The panel and Python open all three in a fresh independent
-view. Continue with ownership and identity of restored query overlays.
+view.
 [Workflow and evidence](viewer_addon_workflow.md#linked-session-projects--2026-11-25)
 
 ## Viewer session and native project reopening — 2026-11-25

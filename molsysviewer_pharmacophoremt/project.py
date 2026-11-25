@@ -16,9 +16,12 @@ from argdigest import DigestConfig, FunctionContract, arg_digest
 from pharmacophoremt import io
 from pharmacophoremt_results import ScreeningRunError, ScreeningRunView
 
+from .render import _native_model_digest, _overlay_receipt, _receive_overlay
+
 _FORMAT = "pharmacophoremt.viewer-project@1"
 _SESSION_FORMAT = "pharmacophoremt.viewer-project@2"
-_MANIFEST_LIMIT = 16 * 1024
+_OVERLAY_FORMAT = "pharmacophoremt.viewer-project@3"
+_MANIFEST_LIMIT = 256 * 1024
 _CONFIG = DigestConfig(
     argument_digestion=False,
     standardizer=None,
@@ -134,12 +137,22 @@ def _session_copy(path, expected, max_bytes):
         yield target
 
 
-def _admit_reference(role, item):
+def _is_digest(digest):
+    return (
+        isinstance(digest, str)
+        and len(digest) == 64
+        and all(char in "0123456789abcdef" for char in digest)
+    )
+
+
+def _admit_reference(role, item, *, bound_overlay=False):
     expected = {"file", "bytes", "sha256"}
     if role == "run":
         expected.add("run_id")
     if role == "session":
         expected.add("has_query_overlay")
+        if bound_overlay:
+            expected.add("overlay")
     if not isinstance(item, dict) or set(item) != expected:
         raise ValueError(f"Invalid project {role} reference.")
     name, size, digest = item["file"], item["bytes"], item["sha256"]
@@ -149,9 +162,7 @@ def _admit_reference(role, item):
         or any(char in name for char in ("/", "\\", ":", "\x00"))
         or type(size) is not int
         or size <= 0
-        or not isinstance(digest, str)
-        or len(digest) != 64
-        or any(char not in "0123456789abcdef" for char in digest)
+        or not _is_digest(digest)
     ):
         raise ValueError(f"Invalid project {role} file identity.")
     if role == "run" and (
@@ -162,25 +173,70 @@ def _admit_reference(role, item):
         raise ValueError("The session overlay flag must be True or False.")
 
 
+def _admit_overlay(receipt, query):
+    if (
+        not isinstance(receipt, dict)
+        or set(receipt) != {"name", "query_sha256", "shapes"}
+        or receipt["query_sha256"] != query["sha256"]
+        or not isinstance(receipt["name"], str)
+        or not receipt["name"].strip()
+        or not isinstance(receipt["shapes"], list)
+        or not receipt["shapes"]
+    ):
+        raise ValueError("Invalid archived query overlay.")
+    tags = set()
+    projections = set()
+    for row in receipt["shapes"]:
+        if not isinstance(row, dict) or set(row) != {
+            "tag",
+            "site_index",
+            "profile",
+            "sha256",
+        }:
+            raise ValueError("Invalid archived query shape.")
+        tag, site, profile = row["tag"], row["site_index"], row["profile"]
+        if (
+            not isinstance(tag, str)
+            or not tag.strip()
+            or type(site) is not int
+            or site < 0
+            or not isinstance(profile, str)
+            or not profile
+            or not _is_digest(row["sha256"])
+            or tag in tags
+            or (site, profile) in projections
+        ):
+            raise ValueError("Invalid or duplicate archived query shape.")
+        tags.add(tag)
+        projections.add((site, profile))
+
+
 def _read_manifest(path):
     with _asset(path, _MANIFEST_LIMIT) as (stream, _):
         manifest = json.loads(stream.read(_MANIFEST_LIMIT + 1))
     roles = ("query", "run")
-    if isinstance(manifest, dict) and manifest.get("format") == _SESSION_FORMAT:
+    format_name = manifest.get("format") if isinstance(manifest, dict) else None
+    if format_name in (_SESSION_FORMAT, _OVERLAY_FORMAT):
         roles += ("session",)
-    elif not isinstance(manifest, dict) or manifest.get("format") != _FORMAT:
+    elif format_name != _FORMAT:
         raise ValueError("Choose a supported PharmacophoreMT project manifest.")
     if set(manifest) != {"format", *roles}:
         raise ValueError("The project manifest does not match its declared format.")
     for role in roles:
-        _admit_reference(role, manifest[role])
+        _admit_reference(
+            role, manifest[role], bound_overlay=format_name == _OVERLAY_FORMAT
+        )
+    if format_name == _OVERLAY_FORMAT:
+        if not manifest["session"]["has_query_overlay"]:
+            raise ValueError("The linked session must contain the bound query overlay.")
+        _admit_overlay(manifest["session"]["overlay"], manifest["query"])
     return manifest
 
 
 def _publish_manifest(path, manifest):
     text = json.dumps(manifest, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     if len(text.encode("utf-8")) > _MANIFEST_LIMIT:
-        raise ValueError("The project manifest exceeds 16 KiB.")
+        raise ValueError("The project manifest exceeds 256 KiB.")
     with NamedTemporaryFile(
         mode="w", encoding="utf-8", dir=path.parent, prefix=".phmt-project-"
     ) as staged:
@@ -225,6 +281,7 @@ class Project:
         run_path,
         session_path=None,
         session_has_overlay=False,
+        session_overlay_id=None,
         max_query_bytes=None,
         max_run_bytes=None,
         max_session_bytes=None,
@@ -237,15 +294,20 @@ class Project:
         A linked session records the exact archive bytes and whether the
         archived scene already displays the query. Optional byte limits bound
         interactive reads, including the archive's declared expanded size.
+        To manage archived shapes after reopening, pass the ID of the query's
+        registered overlay as `session_overlay_id`.
         """
-        self._workspace._view()
+        work = self._workspace
+        view = work._view()
         self._validate_limits(max_query_bytes, max_run_bytes, max_session_bytes)
         if not isinstance(session_has_overlay, bool):
             raise TypeError("The session overlay flag must be True or False.")
-        if session_has_overlay and session_path is None:
+        if (
+            session_has_overlay or session_overlay_id is not None
+        ) and session_path is None:
             raise ValueError("Supply the session that contains the query graphics.")
         query_path, run_path = Path(query_path), Path(run_path)
-        _, query = _query_asset(query_path, max_bytes=max_query_bytes)
+        query_text, query = _query_asset(query_path, max_bytes=max_query_bytes)
         with _exact_run(run_path, max_bytes=max_run_bytes) as (reader, run):
             configuration = reader.configuration
             if configuration["query_sha256"] != query["sha256"]:
@@ -266,8 +328,37 @@ class Project:
                 "has_query_overlay": session_has_overlay,
                 **session,
             }
+            if session_overlay_id is not None:
+                if (
+                    not isinstance(session_overlay_id, str)
+                    or session_overlay_id not in work._overlays
+                    or session_overlay_id not in work._models
+                ):
+                    raise ValueError(
+                        "Choose the displayed overlay of a registered query model."
+                    )
+                model = work._models[session_overlay_id]
+                if _native_model_digest(model) != _native_model_digest(
+                    io.from_json(query_text)
+                ):
+                    raise ValueError(
+                        "The selected overlay belongs to a different query revision."
+                    )
+                receipt = _overlay_receipt(
+                    view, work._overlays[session_overlay_id], query["sha256"]
+                )
+                with _session_copy(session_path, session, max_session_bytes) as exact:
+                    with msv.load_session(exact) as archived:
+                        _receive_overlay(archived, model, receipt)
+                _admit_overlay(receipt, query)
+                manifest["format"] = _OVERLAY_FORMAT
+                manifest["session"].update(has_query_overlay=True, overlay=receipt)
         for role in manifest.keys() - {"format"}:
-            _admit_reference(role, manifest[role])
+            _admit_reference(
+                role,
+                manifest[role],
+                bound_overlay=manifest["format"] == _OVERLAY_FORMAT,
+            )
         _publish_manifest(Path(path), manifest)
         return manifest
 
@@ -444,6 +535,11 @@ class Project:
                         "model_id": model_id,
                         "attachment_id": saved["attachment_id"],
                     }
+                    if session is not None and "overlay" in session:
+                        destination._overlays[model_id] = _receive_overlay(
+                            view, destination._model(model_id), session["overlay"]
+                        )
+                        attachment["overlay_id"] = model_id
 
                 if session is None:
                     attach(work._view())

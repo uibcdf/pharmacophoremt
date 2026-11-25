@@ -410,17 +410,27 @@ class Scene:
             work._notify()
 
     @arg_digest(config=_CONFIG)
-    def set_visible(self, overlay_id, visible, *, skip_digestion=False):
-        """Show or hide a registered overlay without changing the native model."""
+    def set_visible(
+        self, overlay_id, visible, *, site_index=None, skip_digestion=False
+    ):
+        """Show or hide a registered overlay or one site in its native revision."""
         if not isinstance(visible, bool):
             raise TypeError("Visible must be True or False.")
         work = self._workspace
         view = work._view()
         operation = view.shapes.show if visible else view.shapes.hide
-        for record in work._overlays[overlay_id]["records"]:
-            tag = _live_tag(view, record)
-            if tag is not None:
-                operation(tag)
+        if site_index is not None and (type(site_index) is not int or site_index < 0):
+            raise ValueError("Enter a nonnegative overlay site index.")
+        tags = [
+            tag
+            for record in work._overlays[overlay_id]["records"]
+            if (site_index is None or record["index"] == site_index)
+            and (tag := _live_tag(view, record)) is not None
+        ]
+        if site_index is not None and not tags:
+            raise ValueError("This site has no graphics in the selected overlay.")
+        for tag in tags:
+            operation(tag)
         work._notify()
 
 

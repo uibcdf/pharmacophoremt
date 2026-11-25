@@ -91,6 +91,11 @@ function render({ model, el }) {
           <button data-action="show_overlay">Show overlay</button>
           <button data-action="remove_overlay">Remove overlay</button>
         </div>
+        <label>Overlay site index <input id="pharmt-overlay-site" type="number" min="0" step="1"></label>
+        <div class="pharmt-actions">
+          <button data-action="hide_overlay_site">Hide site</button>
+          <button data-action="show_overlay_site">Show site</button>
+        </div>
       </details>
       <details class="pharmt-task">
         <summary>Save and reopen a project</summary>
@@ -99,6 +104,7 @@ function render({ model, el }) {
         <label>Native query JSON path <input id="pharmt-project-query"></label>
         <label>Saved screening result path <input id="pharmt-project-run"></label>
         <label>MolSysViewer session path (optional) <input id="pharmt-project-session" placeholder="scene.msv"></label>
+        <label>Query overlay to manage after reopening <select id="pharmt-project-overlay"></select></label>
         <label><input type="checkbox" id="pharmt-project-keep-overlay"> Scene already contains the query overlay</label>
         <div class="pharmt-actions">
           <button data-action="save_project">Save project manifest</button>
@@ -398,6 +404,8 @@ function render({ model, el }) {
     fill("model", msg.models, msg.selected);
     fill("candidate", msg.models);
     fill("overlay", msg.overlays, msg.overlay);
+    const modelIds = new Set(msg.models.map(row => row.id));
+    fill("project-overlay", msg.overlays.filter(row => modelIds.has(row.id)), undefined, "Choose an overlay (optional)");
     fill("run", msg.runs, msg.selected_run);
     fill("baseline-run", msg.runs, undefined, "Choose the baseline run");
     fill("comparison-run", msg.runs, undefined, "Choose the comparison run");
@@ -700,11 +708,13 @@ function render({ model, el }) {
           query_path: value("project-query").trim() || null,
           run_path: value("project-run").trim() || null,
           session_path: value("project-session").trim() || null,
+          session_overlay_id: value("project-overlay") || null,
           show: !find("project-keep-overlay").checked,
         });
         showProjectView(null);
         find("project-status").textContent = "Verifying project files…";
       }
+      if (id === "hide_overlay_site" || id === "show_overlay_site") payload.site_index = optional("overlay-site");
       if (id === "start_prepared") {
         payload.prepared_review = preparedReview;
         payload.max_confirmations = optional("prepared-limit");
@@ -936,7 +946,17 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
 
         if action_id == "refresh_pharmacophore":
             self.push_state(self._build_state(runtime))
-            self._refresh_workspace(view.addons.pharmacophoremt)
+            workspace = view.addons.pharmacophoremt
+            report = workspace.project.last_report() or {}
+            overlay = report.get("overlay_id")
+            selection = {}
+            if overlay in workspace._overlays:
+                selection = dict(
+                    selected=report["model_id"],
+                    overlay=overlay,
+                    selected_run=report["attachment_id"],
+                )
+            self._refresh_workspace(workspace, **selection)
 
         elif action_id == "render_pharmacophore":
             if runtime.pharmacophore is None:
@@ -1162,6 +1182,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 workspace.scene.remove(overlay)
             else:
                 workspace.scene.set_visible(overlay, action == "show_overlay")
+        elif action in {"hide_overlay_site", "show_overlay_site"}:
+            index = values.get("site_index")
+            if type(index) is not int or index < 0:
+                raise ValueError("Enter a nonnegative overlay site index.")
+            workspace.scene.set_visible(
+                self._selected(overlay), action == "show_overlay_site", site_index=index
+            )
         elif action == "save_model":
             text = workspace.models.export_json(self._selected(model_id))
             if len(text.encode("utf-8")) > _NATIVE_JSON_BYTES:
@@ -1227,6 +1254,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 path,
                 session_has_overlay=options["session_path"] is not None
                 and not values.get("show", True),
+                session_overlay_id=values.get("session_overlay_id"),
                 **options,
             )
             return {

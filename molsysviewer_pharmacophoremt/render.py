@@ -1,11 +1,14 @@
 """Project cached native geometries through public MolSysViewer shapes."""
 
+import json
 from contextlib import nullcontext
+from hashlib import sha256
 from math import isfinite
 from uuid import uuid4
 
 from argdigest import DigestConfig, FunctionContract, arg_digest
 
+from pharmacophoremt import io
 from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt._private.arg_digestion.argument import _contracts
 from pharmacophoremt.viewer.color_palettes import get_color_from_palette_for_feature
@@ -149,6 +152,74 @@ def _live_tag(view, record):
     if current is layer:
         return tag
     return None
+
+
+def _native_model_digest(model):
+    return _json_digest(json.loads(io.as_json(model)))
+
+
+def _json_digest(record):
+    encoded = json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return sha256(encoded.encode("utf-8")).hexdigest()
+
+
+def _owned_shape_digests(view):
+    return {
+        record["tag"]: _json_digest(record)
+        for record in view.export_state()["shapes"]
+        if record.get("owner") == "pharmacophoremt"
+    }
+
+
+def _overlay_receipt(view, overlay, query_sha256):
+    actual = _owned_shape_digests(view)
+    shapes = []
+    for row in overlay["records"]:
+        tag = _live_tag(view, row)
+        if tag not in actual:
+            raise ValueError("Show the complete query overlay before linking it.")
+        shapes.append(
+            {
+                "tag": tag,
+                "site_index": row["index"],
+                "profile": row["profile"],
+                "sha256": actual[tag],
+            }
+        )
+    if not shapes:
+        raise ValueError("The selected query has no graphics to link.")
+    return {"name": overlay["name"], "query_sha256": query_sha256, "shapes": shapes}
+
+
+def _receive_overlay(view, model, receipt):
+    commands, omitted = _projection(view, model, DEFAULT_SITE_ALPHA)
+    expected = {
+        (index, profile): features for index, features, profile, _, _ in commands
+    }
+    actual = _owned_shape_digests(view)
+    claimed = {(row["site_index"], row["profile"]) for row in receipt["shapes"]}
+    if claimed != set(expected):
+        raise ValueError(
+            "The archived projection does not describe every drawable query site."
+        )
+    records = []
+    for row in receipt["shapes"]:
+        tag = row["tag"]
+        if actual.get(tag) != row["sha256"]:
+            raise ValueError(
+                f"The saved scene is missing the exact query shape {tag!r}."
+            )
+        site = row["site_index"], row["profile"]
+        records.append(
+            {
+                "index": site[0],
+                "tag": tag,
+                "layer": view.shapes.get(tag),
+                "features": expected[site],
+                "profile": site[1],
+            }
+        )
+    return {"name": receipt["name"], "records": records, "omitted": omitted}
 
 
 def _remove_records(view, records):

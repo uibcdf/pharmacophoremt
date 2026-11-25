@@ -1091,6 +1091,137 @@ def test_linked_session_verifies_exact_bytes_before_opening(tmp_path, prepared_r
         assert not host.records()
 
 
+def test_project_rebinds_exact_query_shapes_including_renamed_glyphs(
+    tmp_path, prepared_run
+):
+    from pharmacophoremt_results import ScreeningRunStore
+
+    query = prepared_run["query_path"]
+    run = prepared_run["path"]
+    session = tmp_path / "scene.msv"
+    empty_session = tmp_path / "before-query.msv"
+    project = tmp_path / "bound-overlay.json"
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as capture:
+        capture.load(prepared_run["source"])
+        capture.shapes.add_sphere(
+            center="[0, 0.8, 0] nm", radius="0.15 nm", tag="caller-marker"
+        )
+        capture.save_session(empty_session)
+        ph = capture.addons.pharmacophoremt
+        primary = ph.models.add_site(
+            "sphere and vector",
+            "hb donor",
+            center="[0, 0, 0] nm",
+            radius="0.2 nm",
+            direction=[1, 0, 0],
+        )
+        key = ph.models.add_site(
+            "disk",
+            "aromatic ring",
+            center="[0.3, 0, 0] nm",
+            radius="0.2 nm",
+            normal=[0, 0, 1],
+            model_id=primary,
+        )
+        ph.models.save(key, query)
+        with ScreeningRunStore.create(
+            run,
+            run_id="project:bound-overlay",
+            query_bytes=query.read_bytes(),
+            context={"execution": {"score_method": "checked_pose_coverage"}},
+            manifest_path=prepared_run["manifest"],
+        ):
+            pass
+        ph.scene.show(primary)
+        independent = set(capture.shapes.tags())
+        ph.scene.show(key)
+        owned = set(capture.shapes.tags()) - independent
+        assert len(owned) == 3
+        original_tag = next(tag for tag in owned if tag.endswith(":direction"))
+        capture.shapes.set_tag(original_tag, "renamed-direction")
+        capture.shapes.hide("renamed-direction")
+        owned = owned - {original_tag} | {"renamed-direction"}
+        capture.save_session(session)
+        with pytest.raises(ValueError, match="different query revision"):
+            ph.project.save(
+                project,
+                query_path=query,
+                run_path=run,
+                session_path=session,
+                session_overlay_id=primary,
+            )
+        with pytest.raises(ValueError, match="missing the exact query shape"):
+            ph.project.save(
+                project,
+                query_path=query,
+                run_path=run,
+                session_path=empty_session,
+                session_overlay_id=key,
+            )
+        manifest = ph.project.save(
+            project,
+            query_path=query,
+            run_path=run,
+            session_path=session,
+            session_overlay_id=key,
+        )
+        assert manifest["format"] == "pharmacophoremt.viewer-project@3"
+        rows = manifest["session"]["overlay"]["shapes"]
+        assert {row["tag"] for row in rows} == owned
+        assert {(row["site_index"], row["profile"]) for row in rows} == {
+            (0, "sphere"),
+            (0, "direction marker"),
+            (1, "disk outline"),
+        }
+
+    with molsysviewer.MolSysView() as source:
+        ph = source.addons.pharmacophoremt
+        altered = tmp_path / "changed-binding.json"
+        bad = json.loads(json.dumps(manifest))
+        bad["session"]["overlay"]["shapes"][0]["sha256"] = "0" * 64
+        altered.write_text(json.dumps(bad), encoding="utf-8")
+        view, report = ph.project.open_session(altered)
+        assert view is None and report["assets"][-1]["status"] == "unavailable"
+
+        view, report = ph.project.open_session(project)
+        with view:
+            receiver = view.addons.pharmacophoremt
+            overlay = report["overlay_id"]
+            assert overlay == report["model_id"]
+            assert set(view.shapes.tags()) == independent | owned
+            hidden = {
+                row["tag"] for row in view.export_state()["shapes"] if row["hidden"]
+            }
+            assert hidden == {"renamed-direction"}
+            widget = view.addons.resolve_panel_widget(
+                "pharmacophoremt", "pharmacophore"
+            )
+            messages = []
+            widget.send = messages.append
+            widget.on_mount(view)
+            widget.handle_action(view, "refresh_pharmacophore", {})
+            assert messages[-1]["overlay"] == overlay
+            widget.handle_action(
+                view, "hide_overlay_site", {"overlay_id": overlay, "site_index": 0}
+            )
+            sphere_tags = {row["tag"] for row in rows if row["site_index"] == 0}
+            assert {
+                row["tag"] for row in view.export_state()["shapes"] if row["hidden"]
+            } == sphere_tags
+            receiver.scene.set_visible(overlay, True, site_index=0)
+            assert not any(row["hidden"] for row in view.export_state()["shapes"])
+            widget.handle_action(view, "hide_overlay", {"overlay_id": overlay})
+            assert {
+                row["tag"] for row in view.export_state()["shapes"] if row["hidden"]
+            } == owned
+            widget.handle_action(view, "remove_overlay", {"overlay_id": overlay})
+            assert set(view.shapes.tags()) == independent
+            assert receiver.models.describe(overlay)["n_sites"] == 2
+            widget.on_unmount(view)
+        assert not source.shapes.tags()
+
+
 def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypatch):
     import molsysmt as msm
 
