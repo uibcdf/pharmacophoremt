@@ -8,6 +8,15 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Placed-pose and trajectory evidence
+
+Inspect native assignments, missing essential sites and exclusion clashes
+for the evaluated pose in the PharmacophoreMT panel. Link the evaluated
+query site and original ligand atoms to the corresponding molecular scene.
+Next, browse the native report for the frame selected on the trajectory plot
+and apply the same scene checks before executing row actions.
+[Workflow and evidence](viewer_addon_workflow.md#placed-pose-evidence)
+
 ## Site-by-site model comparison — 2026-11-25
 
 Expose matched and unpaired positive centers, distances and exact revision

@@ -6,7 +6,7 @@ import json
 import subprocess
 import sys
 import time
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from functools import wraps
 from hashlib import sha256
 from shutil import copytree
@@ -1898,12 +1898,9 @@ def test_panel_model_comparison_pages_and_focus_keeps_compared_revisions(monkeyp
         assert view.shapes.get(marker.tag) is marker
 
 
-def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypatch):
+@contextmanager
+def _placed_pose_control():
     import molsysmt as msm
-
-    from pharmacophoremt._private.smonitor.exceptions import PoseEvaluationError
-    from pharmacophoremt.screening import PoseEvaluator
-    from phmt_test_support.absence_inputs import system
 
     placed = np.array([[0, 0, 0], [0.15, 0, 0], [0.30, 0, 0]])
     source = msm.convert(
@@ -1920,7 +1917,7 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
         query = ph.modeler.from_ligand(
             source, features=["hydrophobicity"], radius="0.08 nm"
         )
-        query_id = ph.models.add(query)
+        query_id = ph.models.add(query, name="Hydrophobic sites")
         model_id = ph.models.add_site(
             "sphere",
             "excluded volume",
@@ -1928,6 +1925,138 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
             radius="0.009 nm",
             model_id=query_id,
         )
+        yield source, view, ph, query_id, model_id, placed
+
+
+def test_panel_placed_pose_links_native_evidence(monkeypatch):
+    import molsysmt as msm
+
+    with _placed_pose_control() as (source, view, ph, other_id, model_id, _):
+        marker = view.shapes.add_sphere(
+            center="[0,1,0] nm", radius="0.1 nm", tag="caller-marker"
+        )
+        replies, focused = [], []
+
+        def record_focus(shape):
+            focused.append(shape)
+
+        monkeypatch.setattr(type(marker), "focus", record_focus)
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        widget.send = replies.append
+        widget.on_mount(view)
+
+        def action(kind, **values):
+            widget.handle_action(view, kind, values)
+            return replies[-1]
+
+        def evaluate(chemical_state="reference"):
+            review = action(
+                "review_evaluate",
+                model_id=model_id,
+                selection="all",
+                chemical_state=chemical_state,
+            )["review"]
+            return action("confirm_source", review=review)["placed_page"]
+
+        def page(group, result):
+            return action(
+                "page_placed_evidence",
+                group=group,
+                offset=0,
+                placed_token=result["token"],
+            )["placed_page"]
+
+        first = evaluate()
+        assert first["status"] == "matched"
+        assert first["fit_value"] == 1.0
+        assert first["counts"] == {"assignments": 1, "missing": 0, "clashes": 0}
+        assert page("clashes", first)["rows"] == []
+        report = ph.screening.last_panel_evaluation()
+        assert report["model_id"] == model_id
+        row = first["rows"][0]
+        native = report["report"]["assignments"][0]
+        assert row["site_index"] == native["site_index"]
+        assert row["atom_indices"] == native["atom_indices"]
+        assert row["distance_nm"] == pytest.approx(0)
+        target = {
+            "placed_token": first["token"],
+            "group": "assignments",
+            "evidence_index": 0,
+            "model_id": other_id,
+        }
+        assert (
+            "Show the evaluated query"
+            in action("focus_placed_site", **target)["placed_status"]
+        )
+        assert action("show_placed_query", **target)["placed_status"] == (
+            "Showing the evaluated query."
+        )
+        assert set(ph._overlays) == {model_id}
+        assert action("focus_placed_site", **target)["placed_status"] == (
+            f"Focused query site {row['site_index']}."
+        )
+        (shape,) = focused
+        assert shape is view.shapes.get(ph._overlays[model_id]["records"][0]["tag"])
+        assert "Selected" in action("select_placed_atoms", **target)["placed_status"]
+        assert view.active_selection.atom_indices == row["atom_indices"]
+        assert (
+            ph.screening.select_last_panel_evaluation_atoms("assignments", 0)
+            == (native["atom_indices"])
+        )
+        malformed = action("select_placed_atoms", **{**target, "evidence_index": True})
+        assert "Choose an evidence row" in malformed["placed_status"]
+
+        widget.on_unmount(view)
+        widget.on_mount(view)
+        assert action("refresh_pharmacophore")["placed_page"] == first
+        view.set_structure(1)
+        assert page("assignments", first) == first
+        assert (
+            "Return to the evaluated"
+            in action("select_placed_atoms", **target)["placed_status"]
+        )
+        missing = evaluate()
+        assert missing["status"] == "not_matched" and missing["fit_value"] == 0.0
+        missing_rows = page("missing", missing)["rows"]
+        assert [item["site_index"] for item in missing_rows] == (
+            ph.screening.last_panel_evaluation()["report"]["missing_essential_sites"]
+        )
+        assert len(missing_rows) == 1
+        assert (
+            "Inspect the latest"
+            in action("focus_placed_site", **target)["placed_status"]
+        )
+
+        view.set_structure(2)
+        clash = evaluate()
+        assert clash["status"] == "not_matched" and clash["fit_value"] == 1.0
+        assert clash["counts"] == {"assignments": 1, "missing": 0, "clashes": 1}
+        (veto,) = page("clashes", clash)["rows"]
+        assert veto["atom_indices"] == [2]
+        assert clash["rows"][0]["distance_nm"] == pytest.approx(0.02)
+        assert ph.screening.select_last_panel_evaluation_atoms("clashes", 0) == [2]
+        assert view.active_selection.atom_indices == [2]
+        assert view.shapes.get(marker.tag) is marker
+
+        states = source.chemical_states
+        alternate = states._append_state(states._states[0].copy())
+        msm.set(source, structure_chemical_state_index=[0, 0, alternate])
+        view.load(source, mode="replace")
+        view.set_structure(2)
+        with pytest.raises(ValueError, match="Return to the evaluated"):
+            ph.screening.select_last_panel_evaluation_atoms("clashes", 0)
+        alternate_result = evaluate("structure")
+        assert page("clashes", alternate_result)["rows"] == [veto]
+        with pytest.raises(ValueError, match="different chemical state"):
+            ph.screening.select_last_panel_evaluation_atoms("clashes", 0)
+
+
+def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypatch):
+    from pharmacophoremt._private.smonitor.exceptions import PoseEvaluationError
+    from pharmacophoremt.screening import PoseEvaluator
+    from phmt_test_support.absence_inputs import system
+
+    with _placed_pose_control() as (_, view, ph, _, model_id, placed):
         view.trajectory_plot.show([3, 2, 1], tag="caller-owned")
         widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
         sent = []

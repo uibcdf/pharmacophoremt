@@ -73,6 +73,7 @@ _METHODS = {
         "evaluate_poses",
         "last_studio_fit",
         "last_panel_evaluation",
+        "select_last_panel_evaluation_atoms",
         "plot_frame_scores",
         "score_frames",
         "frame_score_report",
@@ -99,6 +100,11 @@ _METHODS = {
         "leave_one_out",
         "last_panel_report",
     ),
+}
+_PLACED_EVIDENCE_FIELDS = {
+    "assignments": "assignments",
+    "missing": "missing_essential_sites",
+    "clashes": "excluded_volume_clashes",
 }
 CONTRACTS = [
     FunctionContract(caller=f"{__name__}.{cls}.{name}", admits="signature")
@@ -224,6 +230,7 @@ class PharmacophoreWorkspace:
         self._prepared_runs = {}
         self._last_studio_fit = None
         self._last_panel_evaluation = None
+        self._last_panel_evaluation_scope = None
         self._last_panel_validation = None
         self._last_panel_model_comparison = None
         self._frame_scores = None
@@ -1319,6 +1326,72 @@ class Screening:
         """
         self._workspace._view()
         return deepcopy(self._workspace._last_panel_evaluation)
+
+    def _placed_link(self):
+        work = self._workspace
+        view = work._view()
+        evaluation = work._last_panel_evaluation
+        if evaluation is None or work._last_panel_evaluation_scope is None:
+            raise ValueError("Evaluate a placed pose before inspecting it in the view.")
+        _, identity = work._last_panel_evaluation_scope
+        report = evaluation["report"]
+        frame = report["structure_index"]
+        if (
+            identity != work._frame_source_identity()
+            or identity[2] != "synchronized"
+            or frame != view.current_structure_index
+        ):
+            raise ValueError(
+                "Return to the evaluated molecular system and frame, or evaluate the current pose."
+            )
+        policy = report["chemical_state"]
+        if policy not in (None, "reference"):
+
+            def matches_view(source, _selection, frame, policy):
+                state = policy
+                if policy == "structure":
+                    state = msm.get(
+                        source,
+                        structure_indices=[frame],
+                        structure_chemical_state_index=True,
+                    )[0]
+                return state == msm.get(source, reference_chemical_state_index=True)
+
+            if not work._read(matches_view, None, "all", frame, policy):
+                raise ValueError(
+                    "The evaluation used a different chemical state from the displayed reference state."
+                )
+        return view, evaluation
+
+    @staticmethod
+    def _placed_row(report, group, evidence_index):
+        if group not in _PLACED_EVIDENCE_FIELDS:
+            raise ValueError("Choose an evidence group from the placed-pose report.")
+        rows = report[_PLACED_EVIDENCE_FIELDS[group]]
+        if type(evidence_index) is not int or not 0 <= evidence_index < len(rows):
+            raise ValueError("Choose an evidence row from the placed-pose report.")
+        return rows[evidence_index]
+
+    @arg_digest(config=_CONFIG)
+    def select_last_panel_evaluation_atoms(
+        self, group, evidence_index, *, skip_digestion=False
+    ):
+        """Select the original atoms of a retained placed-pose report row.
+
+        Use `group="assignments"` or `group="clashes"` and the zero-based
+        index in that native list. Returns the selected original atom indices.
+        The current view must match the evaluated molecular system, frame and
+        chemical state. Replaces the view's active selection.
+        """
+        view, evaluation = self._placed_link()
+        if group not in ("assignments", "clashes"):
+            raise ValueError("Choose an assignment or exclusion clash from the report.")
+        row = self._placed_row(evaluation["report"], group, evidence_index)
+        atoms = (
+            list(row["atom_indices"]) if group == "assignments" else [row["atom_index"]]
+        )
+        view.active_selection.set(atoms)
+        return atoms
 
     @arg_digest(config=_CONFIG)
     def last_studio_fit(self, *, skip_digestion=False):

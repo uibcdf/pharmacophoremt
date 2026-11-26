@@ -19,14 +19,14 @@ const results=[];
 page.on('pageerror',e=>{errors.push(String(e));pageErrorDetails.push({message:String(e),stack:e.stack});});
 page.on('console',m=>consoleMessages.push({type:m.type(),text:m.text().replace(/token=[A-Za-z0-9_-]+/g,'token=<redacted>')}));
 let sequence=0;
-async function cell(code, expression){
+async function cell(code, expression, timeout = 30000){
  const marker='PHMT_CONTROL_'+process.pid+'_'+(++sequence)+':';
  const editor=page.locator('.jp-Notebook .jp-CodeCell .cm-content').last();
  await editor.click();
  await editor.fill(code+`\nimport json\nprint('${marker}' + json.dumps(${expression}, default=str))`);
  await page.keyboard.press('Shift+Enter');
  const output=page.locator('.jp-OutputArea-output').filter({hasText:marker});
- await output.waitFor({timeout:30000});
+ await output.waitFor({timeout});
  const text=await output.innerText();
  return JSON.parse(text.split(marker).at(-1).split('\n')[0]);
 }
@@ -587,6 +587,76 @@ async function inspectHostPopups(){
  results.push({control:'the canvas popup clears addon glyphs and retains the unrelated source shape'});
 }
 
+async function inspectPlacedPoseEvidence(revision, sourceIdentity, initial) {
+ page.setDefaultTimeout(45000);
+ const query = fs.existsSync(base+'/notebooks/est-query.json')
+  ? 'io.load_json("est-query.json")'
+  : 'ph.modeler.from_ligand(selection=ligand)';
+ const [built, manual] = await cell([
+  `built = ph.models.add(${query}, name="Evaluated EST query")`,
+  'manual = ph.models.add(observed, name="Observed EST interface")',
+ ].join('\n'), '[built, manual]', 60000);
+ await page.getByText('Build and evaluate',{exact:true}).click();
+ await page.locator('#pharmt-selection').fill('group_name == "EST"');
+ await revision.selectOption(built);
+ await page.getByRole('button',{name:'Review placed pose',exact:true}).click();
+ await confirmReviewedAction();
+ await page.locator('#pharmt-result').filter({hasText:'matched · fit 1.0'}).waitFor();
+ await page.getByText('Inspect placed-pose evidence',{exact:true}).click();
+ const table = page.locator('#pharmt-placed-table');
+ const ring = table.locator('tbody tr').filter({hasText:'aromatic ring'});
+ await ring.waitFor();
+ assert.equal(await table.locator('tbody tr').count(),14);
+ assert.equal(await table.getByRole('columnheader',{name:'Distance (nm)'}).count(),1);
+ assert.equal(Number(await ring.locator('td').last().innerText()),0);
+ await revision.selectOption(manual);
+ const status = page.locator('#pharmt-placed-status');
+ await page.getByRole('button',{name:'Show evaluated query',exact:true}).click();
+ await status.filter({hasText:'Showing the evaluated query.'}).waitFor();
+ await ring.getByRole('button',{name:'Select atoms for query site 13'}).click();
+ await status.filter({hasText:'Selected 6 ligand atoms.'}).waitFor();
+ await cell([
+  'focus_requests = []',
+  'send_to_view = view._send',
+  'def capture_focus(message):',
+  '    if message.get("op") == "zoom_to_position":',
+  '        focus_requests.append(message["center"])',
+  '    send_to_view(message)',
+  'view._send = capture_focus',
+ ].join('\n'), 'True');
+ await ring.getByRole('button',{name:'Focus evaluated query site 13'}).click();
+ await status.filter({hasText:'Focused query site 13.'}).waitFor();
+ // Keep the canvas in view while the host completes its camera transition.
+ await page.locator('canvas').first().scrollIntoViewIfNeeded();
+ await page.waitForTimeout(1100);
+ const evidence = await cell([
+  'import asyncio, math',
+  'retained = ph.screening.last_panel_evaluation()',
+  'pose = retained["report"]',
+  'selected = next(row["atom_indices"] for row in pose["assignments"] if row["site_index"] == 13)',
+  'site = ph.models.get(retained["model_id"]).interaction_sites[13]',
+  'center = puw.get_value(site.shape.center, to_unit="angstrom").tolist()',
+  'for _ in range(80):',
+  '    target = (view.camera.get_snapshot() or {}).get("target", [])',
+  '    if len(target) == 3 and all(math.isclose(a,b,abs_tol=0.05) for a,b in zip(target,center)): break',
+  '    await asyncio.sleep(0.1)',
+ ].join('\n'), `[retained["model_id"], len(pose["selected_atom_indices"]), view.active_selection.atom_indices, selected, target, center, focus_requests, ${sourceIdentity}, view.shapes.contains("unrelated-control"), list(ph._overlays)]`);
+ assert.deepEqual(evidence.slice(0,2),[built,44]);
+ assert.deepEqual(evidence[2],evidence[3]);
+ assert.equal(evidence[3].length,6);
+ const atSite = coords => coords?.length === 3 && coords.every((x,i)=>Math.abs(x-evidence[5][i])<0.05);
+ assert.ok(atSite(evidence[6].at(-1)), `Focus request: ${JSON.stringify(evidence[6])}, expected ${evidence[5]}`);
+ assert.ok(atSite(evidence[4]), `Camera target: ${evidence[4]}, expected ${evidence[5]}`);
+ assert.deepEqual(evidence.slice(7),[initial[0],true,[built]]);
+ const groups = page.getByLabel('Pose evidence',{exact:true});
+ await groups.selectOption('missing');
+ await page.locator('#pharmt-placed-range').filter({hasText:'No sites in this group'}).waitFor();
+ await groups.selectOption('assignments');
+ await ring.waitFor();
+ results.push({control:'the placed-pose inspector selected the six original EST aromatic atoms and focused the evaluated query after changing the selected revision', assignments:14, selected:evidence[3], target:evidence[4]});
+ await page.screenshot({path:base+'/eralpha-placed-evidence.png'});
+}
+
 async function inspectEralphaComplex(){
  page.setDefaultTimeout(20000);
  const addons = page.getByRole('button',{name:'Add-ons',exact:true});
@@ -598,6 +668,10 @@ async function inspectEralphaComplex(){
  const sourceIdentity = 'hashlib.sha256(np.asarray(puw.get_value(msm.get(view.molsys, coordinates=True), to_unit="nm")).tobytes()).hexdigest()';
  const initial = await cell('import hashlib', `[${sourceIdentity}, view.molsys.get_n_atoms(), view.current_structure_index, view.shapes.tags()]`);
  assert.deepEqual(initial.slice(1),[4047,0,['unrelated-control']]);
+ if (process.env.PHMT_BROWSER_POSE_EVIDENCE === '1') {
+  await inspectPlacedPoseEvidence(revision, sourceIdentity, initial);
+  return;
+ }
  await upload.setInputFiles(base+'/notebooks/observed-est.json');
  await revision.locator('option:checked').filter({hasText:'Observed EST interface · 6 sites'}).waitFor({state:'attached'});
  const external = await revision.inputValue();
@@ -622,6 +696,8 @@ async function inspectEralphaComplex(){
  await revision.locator('option:checked').filter({hasText:'14 sites'}).waitFor({state:'attached'});
  const built = await revision.inputValue();
  console.log('ERα native ligand query built');
+
+
  await page.getByRole('button',{name:'Inspect sites',exact:true}).click();
  await page.locator('#pharmt-sites').filter({hasText:'aromatic ring · disk'}).waitFor();
  const glyph = await cell([

@@ -1,5 +1,52 @@
 # MolSysViewer addon workflow
 
+## Placed-pose evidence
+
+The PharmacophoreMT panel paginates the latest successful placed evaluation
+in groups of 20 assignments, missing essential sites or exclusion clashes.
+It reads the native report and uses the original query revision and atom
+indices. Distances are displayed in nanometers. The native evaluator uses
+angular criteria when applicable and retains the assignment outcome and
+distance. Observed angles are unavailable in the report. A clash can veto
+a fully assigned pose.
+[User workflow](../docs/content/cookbook/viewer_addon.md#inspect-a-placed-pose)
+
+The view retains the report when the panel closes or the frame changes.
+Page navigation can read historical evidence. Scene actions require the
+original synchronized system, frame and a compatible chemical state. A
+new successful evaluation supersedes controls for the previous report.
+`ph.screening.last_panel_evaluation()` returns the complete native report
+with its exact query identity.
+`ph.screening.select_last_panel_evaluation_atoms()` replaces the host's
+active selection using the original indices from an assignment or clash.
+The panel uses the same facade. It passes atom lists with default digestion
+to MolSysViewer's public selection method. The explicit `"Indices"` syntax
+is tracked by the provider. [MolSysViewer #372](https://git.uibcdf.org/MolI/molsysviewer/issues/372)
+
+All 65 addon tests, 14 native pose tests and 60 pose argument-control cases
+passed in 47.57 seconds with Python 3.14.10 in `MolI_dev@3.14`,
+MolSysViewer `040156a1` and MolSysMT `be9aadc06`. The three-frame propane
+control distinguishes a match, a missing essential site and an exclusion
+clash with fit 1. It checks native distances and atom indices, the original
+query after changing the selected revision, and refusal after changing the
+frame, replacing the source or evaluating a different chemical state from
+the one displayed. The run used one logical CPU, one numerical thread
+and a 3 GiB per-process address-space limit. Peak pytest RSS was 578 MiB.
+Receptor run `dfce47ade5e74659bde597bb97c7b9a3` has event digest
+`274a4609d544a140835798d7e91fcb3515187e0a4d90a44b37dc3ecf3c13d5cb`.
+
+The Chromium `158.0.8127.36` Jupyter probe opened the same prepared
+4,047-atom ERα complex and reused the archived estradiol query. It showed
+14 assignments for the 44-atom ligand. After selecting the distinct
+observed-interface revision in the selector, the inspector showed the
+evaluated query, selected the six original aromatic atoms and focused its
+site 13. The request and rendered camera target were both
+`[102.81333, 16.71633, 24.51950] Å`. The source coordinates and caller-owned
+shape were preserved. The browser reported zero page errors and peaked at
+2,377 MiB across its process tree on one CPU. The probe monitored a 3 GiB
+limit. The live receipt SHA-256 is
+`9d2bacd2a1591cffa45232a23fb4112bf2a204204116eb6ba6945778821f8406`.
+
 ## Site-by-site model comparison — 2026-11-25
 
 The PharmacophoreMT panel uses the existing `Models.compare()` facade with

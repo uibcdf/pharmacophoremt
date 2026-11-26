@@ -71,6 +71,29 @@ prepare the view, then open it in a destination offered by the host. A fitted
 view is available when the selected result contains an alignment. The latest
 fit stays available when reopening the PharmacophoreMT panel on the same view.
 
+### Inspect a placed pose
+
+Choose the query revision and ligand selection under **Build and evaluate**.
+Review and confirm **Review placed pose** to evaluate the ligand at its
+current position. Open **Inspect placed-pose evidence** and choose
+**Assignments**, **Missing essential sites** or **Exclusion clashes**. An
+assignment shows the original ligand atom indices and its recorded distance in
+nanometers. A clash can make a pose unmatched even when its fit is 1.
+
+Choose **Show evaluated query**, then **Focus** in a row to move the camera to
+that query site. **Select** replaces the view's active atom selection with the
+ligand atoms assigned to that row or the atom involved in its clash. The
+inspector uses the evaluated revision even if you choose another revision in
+the model selector. You can still read the report after switching frames.
+Scene actions require the evaluated molecular system, frame and chemical
+state. The native placed-pose report records distances and the assignment
+outcome. Observed angles are unavailable in that report.
+
+From Python, `ph.screening.last_panel_evaluation()` returns the complete
+retained report and query identity.
+`ph.screening.select_last_panel_evaluation_atoms("assignments", 0)`
+selects the original atoms from the first assignment in that report.
+
 ## Compare two models site by site
 
 Choose the reference under **Models and overlays → Model revision** and the

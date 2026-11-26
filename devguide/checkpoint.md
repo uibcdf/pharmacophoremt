@@ -19,6 +19,13 @@ remains attached to that commit.
 
 ## MolSysViewer addon redesign
 
+**Inspect placed-pose evidence** shows native assignments and distances,
+missing essential sites and exclusion clashes. Focus and atom selection
+resolve the evaluated query and require the matching scene. The next
+increment will link the same types of evidence to the active trajectory
+frame using its retained frame report.
+[Workflow and evidence](viewer_addon_workflow.md#placed-pose-evidence)
+
 The **Compare models** task now shows bounded pages of matched pairs and
 unpaired sites from the complete native report. Each focus action uses the
 original compared revision. Python can read the retained report and both
@@ -199,6 +206,15 @@ projects one explicitly retained donor into a complementary acceptor.
 The archived handoff includes a nonidentity atom-map control and cold
 native readback. BindingMT owns the saved S0/H/S1 association.
 See [the case and verification](archive/binding_site_regional_case.md).
+
+The BindingMT 0.2.0 candidate records joint acceptance and
+PharmacophoreMT's Python check.
+S1 retains the original region `[1]`, the recognition context `[0, 1, 2]`
+and the donor projection `[1, 0]`. The evidence includes native reloading
+from nm/ps into pm/fs and superposition through the PharmacophoreMT addon.
+Direct import from the PharmacophoreMT panel remains a separate follow-up.
+[Joint acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11437) ·
+[PharmacophoreMT check](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/a3869d48132f9f5832abfe753372455133b897be/devguide/archive/binding_site_regional_case.md)
 
 ## Cached MolSysViewer overlay contract — 2026-11-24
 

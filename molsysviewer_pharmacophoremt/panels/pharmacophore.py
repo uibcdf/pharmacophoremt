@@ -19,7 +19,7 @@ from pharmacophoremt.screening import PoseEvaluator
 from .. import source_recipes
 from ..render import DEFAULT_SITE_ALPHA
 from ..runtime import ensure_runtime, record_event
-from ..workspace import _ligand_selections
+from ..workspace import _PLACED_EVIDENCE_FIELDS, _ligand_selections
 
 _CONSENSUS_LABELS = {
     "aligned": "Aligned to the first ligand",
@@ -34,7 +34,13 @@ _NATIVE_JSON_BYTES = _NATIVE_JSON_MIB * 1024**2
 _PROJECT_RUN_BYTES = 8 * 1024**2
 _PROJECT_SESSION_BYTES = 32 * 1024**2
 _SAVED_WORK_PAGE_SIZE = 20
-_MODEL_COMPARISON_PAGE_SIZE = 20
+_EVIDENCE_PAGE_SIZE = 20
+_PLACED_EVIDENCE_ACTIONS = {
+    "page_placed_evidence",
+    "show_placed_query",
+    "focus_placed_site",
+    "select_placed_atoms",
+}
 _MODEL_COMPARISON_ACTIONS = {
     "compare_models",
     "page_model_comparison",
@@ -54,6 +60,27 @@ _LOO_OPTIONS = {
     "max_cliques": 128,
     "max_combinations": 256,
 }
+
+
+def _evidence_window(records, offset):
+    if type(offset) is not int or not 0 <= offset < max(1, len(records)):
+        raise ValueError("Choose an available evidence page.")
+    rows = records[offset : offset + _EVIDENCE_PAGE_SIZE]
+    end = offset + len(rows)
+    return rows, {
+        "offset": offset,
+        "total": len(records),
+        "previous_offset": max(0, offset - _EVIDENCE_PAGE_SIZE) if offset else None,
+        "next_offset": end if end < len(records) else None,
+    }
+
+
+def _length_nm(record, *, field=None):
+    quantity = puw.QuantityRecord.from_dict(record).to_quantity(
+        field=field, unit="nm", dimensionality={"[L]": 1}
+    )
+    return float(puw.get_value(quantity, to_unit="nm"))
+
 
 _ESM = """
 function render({ model, el }) {
@@ -208,6 +235,24 @@ function render({ model, el }) {
         </details>
         <pre id="pharmt-result" aria-live="polite"></pre>
         <pre id="pharmt-last-placed" aria-live="polite" hidden></pre>
+        <details id="pharmt-placed-evidence" hidden>
+          <summary>Inspect placed-pose evidence</summary>
+          <p id="pharmt-placed-outcome"></p>
+          <button id="pharmt-show-placed-query">Show evaluated query</button>
+          <label for="pharmt-placed-group">Pose evidence</label>
+          <select id="pharmt-placed-group">
+            <option value="assignments">Assignments</option>
+            <option value="missing">Missing essential sites</option>
+            <option value="clashes">Exclusion clashes</option>
+          </select>
+          <div id="pharmt-placed-table" class="pharmt-comparison-table"></div>
+          <div class="pharmt-actions">
+            <button id="pharmt-placed-previous">Previous evidence rows</button>
+            <span id="pharmt-placed-range" aria-live="polite"></span>
+            <button id="pharmt-placed-next">Next evidence rows</button>
+          </div>
+          <p id="pharmt-placed-status" role="status"></p>
+        </details>
         <div id="pharmt-frame-evidence" hidden>
           <pre id="pharmt-frame-report" aria-live="polite"></pre>
           <button data-action="clear_frame_scores">Clear frame scores</button>
@@ -505,6 +550,8 @@ function render({ model, el }) {
   let comparisonRequest = 0;
   let modelComparisonRequest = 0;
   let modelComparison = null;
+  let placedRequest = 0;
+  let placedEvidence = null;
   let workRequest = 0;
   let workPage = null;
   let cohortText = null;
@@ -545,6 +592,16 @@ function render({ model, el }) {
       if (trajectoryView?.handle === msg.id) showTrajectory({...trajectoryView, handle: null});
     }
     if (msg?.type !== "phmt-workspace") return;
+    const newPlaced = msg.placed_page && msg.placed_request == null &&
+      msg.placed_page.token !== placedEvidence?.token;
+    const requestedPlaced = placedEvidence && msg.placed_token === placedEvidence.token &&
+      msg.placed_request === placedRequest;
+    if (newPlaced || requestedPlaced) {
+      if (msg.placed_page) renderPlacedEvidence(msg.placed_page);
+      if (newPlaced || msg.placed_status !== undefined) {
+        find("placed-status").textContent = msg.placed_status ?? "";
+      }
+    }
     if (msg.model_comparison_request === modelComparisonRequest ||
         (modelComparisonRequest === 0 && msg.model_comparison_page)) {
       if (msg.model_comparison_page) renderModelComparison(msg.model_comparison_page);
@@ -789,6 +846,105 @@ function render({ model, el }) {
     );
   }
 
+  function evidenceTable(columns) {
+    const table = document.createElement("table");
+    const head = table.createTHead().insertRow();
+    for (const title of columns) {
+      const heading = document.createElement("th");
+      heading.scope = "col";
+      heading.textContent = title;
+      head.append(heading);
+    }
+    return table;
+  }
+
+  function evidenceRange({offset, rows, total}) {
+    if (!rows.length) return "No sites in this group";
+    const first = offset + 1;
+    const last = offset + rows.length;
+    return `${first === last ? first : `${first}–${last}`} of ${total}`;
+  }
+
+  function renderPlacedEvidence(page) {
+    placedEvidence = page;
+    find("placed-evidence").hidden = false;
+    const {group, rows, status, fit_value, counts} = page;
+    find("placed-outcome").textContent =
+      `${status} · fit ${Number(fit_value.toPrecision(6))} · ${counts.assignments} assigned · ` +
+      `${counts.missing} missing essential · ${counts.clashes} exclusion clashes`;
+    find("placed-group").value = group;
+    find("placed-range").textContent = evidenceRange(page);
+    find("placed-previous").disabled = page.previous_offset == null;
+    find("placed-next").disabled = page.next_offset == null;
+    const container = find("placed-table");
+    container.replaceChildren();
+    if (!rows.length) return;
+    const columns = ["Query site", "Feature"];
+    if (group !== "missing") columns.push("Ligand atoms");
+    if (group === "assignments") columns.push("Distance (nm)");
+    const table = evidenceTable(columns);
+    const body = table.createTBody();
+    for (const row of rows) {
+      const tr = body.insertRow();
+      const button = (action, text, label) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.placedAction = action;
+        button.dataset.evidenceIndex = String(row.evidence_index);
+        button.textContent = text;
+        button.setAttribute("aria-label", label);
+        return button;
+      };
+      tr.insertCell().append(
+        `${row.site_index} `,
+        button("focus_placed_site", "Focus", `Focus evaluated query site ${row.site_index}`),
+      );
+      tr.insertCell().textContent = row.features.join(", ");
+      if (group !== "missing") {
+        const atoms = tr.insertCell();
+        if (row.atom_indices.length) {
+          const label = group === "clashes"
+            ? `Select clash atom ${row.atom_indices[0]}`
+            : `Select atoms for query site ${row.site_index}`;
+          atoms.append(
+            `${row.atom_indices.join(", ")} `, button("select_placed_atoms", "Select", label),
+          );
+        }
+      }
+      if (group === "assignments") tr.insertCell().textContent = Number(row.distance_nm.toPrecision(6));
+    }
+    container.append(table);
+  }
+
+  function placedAction(action, values = {}) {
+    if (!placedEvidence) return;
+    send(action, {
+      placed_token: placedEvidence.token, placed_request: placedRequest,
+      group: placedEvidence.group, ...values,
+    });
+  }
+
+  function pagePlacedEvidence(group, offset) {
+    if (!placedEvidence || offset == null) return;
+    find("placed-status").textContent = "Reading pose evidence…";
+    ++placedRequest;
+    placedAction("page_placed_evidence", {group, offset});
+  }
+
+  find("placed-group").addEventListener("change", event => {
+    pagePlacedEvidence(event.target.value, 0);
+  }, listen);
+  for (const side of ["previous", "next"]) {
+    find(`placed-${side}`).addEventListener("click", () => {
+      pagePlacedEvidence(placedEvidence?.group, placedEvidence?.[side + "_offset"]);
+    }, listen);
+  }
+  find("show-placed-query").addEventListener("click", () => placedAction("show_placed_query"), listen);
+  find("placed-table").addEventListener("click", event => {
+    const button = event.target.closest("button[data-placed-action]");
+    if (button) placedAction(button.dataset.placedAction, {evidence_index: Number(button.dataset.evidenceIndex)});
+  }, listen);
+
   function renderModelComparison(result) {
     modelComparison = result;
     find("model-comparison-results").hidden = !result;
@@ -798,7 +954,7 @@ function render({ model, el }) {
       find("comparison").textContent = "";
       return;
     }
-    const {scope, offset, rows, total, names, counts, similarity, tolerance_nm} = result;
+    const {scope, rows, names, counts, similarity, tolerance_nm} = result;
     find("comparison").textContent =
       `Reference: ${names.reference} · Candidate: ${names.candidate}\n` +
       `Center overlap ${similarity.toFixed(3)} · ${counts.pairs} matched pairs · ` +
@@ -807,25 +963,14 @@ function render({ model, el }) {
     find("model-comparison-scope").value = scope;
     find("model-comparison-previous").disabled = result.previous_offset == null;
     find("model-comparison-next").disabled = result.next_offset == null;
-    const first = offset + 1;
-    const last = offset + rows.length;
-    find("model-comparison-range").textContent = rows.length
-      ? `${first === last ? first : `${first}–${last}`} of ${total}`
-      : "No sites in this group";
+    find("model-comparison-range").textContent = evidenceRange(result);
     if (!rows.length) return;
 
     const roles = scope === "pairs" ? ["reference", "candidate"] : [scope];
     const titles = {reference: "Reference site", candidate: "Candidate site"};
-    const table = document.createElement("table");
-    const head = table.createTHead().insertRow();
     const columns = roles.map(role => titles[role]);
     if (scope === "pairs") columns.push("Distance (nm)");
-    for (const title of columns) {
-      const heading = document.createElement("th");
-      heading.scope = "col";
-      heading.textContent = title;
-      head.append(heading);
-    }
+    const table = evidenceTable(columns);
     const body = table.createTBody();
     for (const row of rows) {
       const tr = body.insertRow();
@@ -1469,6 +1614,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         "inspect_model",
         "compare_models",
         "page_model_comparison",
+        "page_placed_evidence",
         "inspect_saved",
         "page_saved_work",
         "rank_saved_work",
@@ -1525,6 +1671,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 selection["model_comparison_page"] = self._model_comparison_page(
                     workspace._last_panel_model_comparison
                 )
+            if workspace._last_panel_evaluation_scope is not None:
+                selection["placed_page"] = self._placed_evidence_page(workspace)
             self._refresh_workspace(workspace, **selection)
 
         elif action_id == "render_pharmacophore":
@@ -1625,6 +1773,14 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
+            if action in _PLACED_EVIDENCE_ACTIONS:
+                self._refresh_workspace(
+                    workspace,
+                    placed_token=values.get("placed_token"),
+                    placed_request=values.get("placed_request"),
+                    placed_status=str(exc)[:1000],
+                )
+                return
             if action in _MODEL_COMPARISON_ACTIONS:
                 self._refresh_workspace(
                     workspace,
@@ -1793,6 +1949,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             return self._prepared_action(workspace, action, values)
         elif action in _MODEL_COMPARISON_ACTIONS:
             state = self._model_comparison_action(workspace, action, values)
+        elif action in _PLACED_EVIDENCE_ACTIONS:
+            state = self._placed_evidence_action(workspace, action, values)
         elif action == "inspect_chemistry":
             report = workspace.modeler.inspect_source(
                 selection=values["selection"],
@@ -1933,8 +2091,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         if scope not in groups:
             raise ValueError("Choose matched pairs or unpaired sites.")
         group = groups[scope]
-        if type(offset) is not int or not 0 <= offset < max(1, len(group)):
-            raise ValueError("Choose an available comparison page.")
+        selected, page = _evidence_window(group, offset)
         inputs = {
             "reference": report["inputs"]["pharmacophore"],
             "candidate": report["inputs"]["other"],
@@ -1946,42 +2103,109 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "features": inputs[role]["sites"][index]["features"],
             }
 
-        def length_nm(record):
-            quantity = puw.QuantityRecord.from_dict(record).to_quantity(
-                unit="nm", dimensionality={"[L]": 1}
-            )
-            return float(puw.get_value(quantity, to_unit="nm"))
-
-        selected = group[offset : offset + _MODEL_COMPARISON_PAGE_SIZE]
         if scope == "pairs":
             rows = [
                 {
                     "reference": site("reference", pair["site_index"]),
                     "candidate": site("candidate", pair["other_site_index"]),
-                    "distance_nm": length_nm(pair["distance"]),
+                    "distance_nm": _length_nm(pair["distance"]),
                 }
                 for pair in selected
             ]
         else:
             rows = [{scope: site(scope, index)} for index in selected]
-        end = offset + len(rows)
         return {
+            **page,
             "token": comparison["token"],
             "scope": scope,
-            "offset": offset,
-            "total": len(group),
-            "previous_offset": max(0, offset - _MODEL_COMPARISON_PAGE_SIZE)
-            if offset
-            else None,
-            "next_offset": end if end < len(group) else None,
             "rows": rows,
             "names": {
                 role: item["name"] or "Untitled" for role, item in inputs.items()
             },
             "counts": {role: len(items) for role, items in groups.items()},
             "similarity": report["similarity"],
-            "tolerance_nm": length_nm(report["criteria"]["distance_tolerance"]),
+            "tolerance_nm": _length_nm(report["criteria"]["distance_tolerance"]),
         }
+
+    @staticmethod
+    def _placed_evidence_page(workspace, group="assignments", offset=0):
+        evaluation = workspace._last_panel_evaluation
+        report = evaluation["report"]
+        if group not in _PLACED_EVIDENCE_FIELDS:
+            raise ValueError("Choose an evidence group from the placed-pose report.")
+        records, page = _evidence_window(report[_PLACED_EVIDENCE_FIELDS[group]], offset)
+        query = workspace._model(evaluation["model_id"])
+        rows = []
+        for index, record in enumerate(records, offset):
+            if group == "assignments":
+                row = {
+                    "site_index": record["site_index"],
+                    "features": [record["feature"]],
+                    "atom_indices": record["atom_indices"],
+                    "distance_nm": _length_nm(record["distance"], field="distance"),
+                }
+            elif group == "missing":
+                row = {
+                    "site_index": record,
+                    "features": query.interaction_sites[record].features,
+                }
+            else:
+                row = {
+                    "site_index": record["site_index"],
+                    "features": ["excluded volume"],
+                    "atom_indices": [record["atom_index"]],
+                }
+            rows.append({"evidence_index": index, **row})
+        return {
+            **page,
+            "token": workspace._last_panel_evaluation_scope[0],
+            "group": group,
+            "rows": rows,
+            "counts": {
+                key: len(report[field])
+                for key, field in _PLACED_EVIDENCE_FIELDS.items()
+            },
+            "status": report["status"],
+            "fit_value": report["fit_value"],
+        }
+
+    def _placed_evidence_action(self, workspace, action, values):
+        scope = workspace._last_panel_evaluation_scope
+        if scope is None or values.get("placed_token") != scope[0]:
+            raise ValueError(
+                "Inspect the latest placed evaluation before choosing evidence."
+            )
+        state = {
+            "placed_token": scope[0],
+            "placed_request": values.get("placed_request"),
+            "placed_status": "",
+        }
+        group, index = values.get("group"), values.get("evidence_index")
+        if action == "page_placed_evidence":
+            state["placed_page"] = self._placed_evidence_page(
+                workspace, group, values.get("offset")
+            )
+        elif action == "select_placed_atoms":
+            atoms = workspace.screening.select_last_panel_evaluation_atoms(group, index)
+            state["placed_status"] = f"Selected {len(atoms)} ligand atoms."
+        else:
+            _, evaluation = workspace.screening._placed_link()
+            model_id = evaluation["model_id"]
+            if action == "show_placed_query":
+                workspace.scene._show_registered_model(model_id)
+                state["placed_status"] = "Showing the evaluated query."
+            else:
+                row = workspace.screening._placed_row(
+                    evaluation["report"], group, index
+                )
+                site = row if group == "missing" else row["site_index"]
+                if model_id not in workspace._overlays:
+                    raise ValueError(
+                        "Show the evaluated query before focusing its sites."
+                    )
+                workspace.scene.focus_site(model_id, site)
+                state["placed_status"] = f"Focused query site {site}."
+        return state
 
     def _saved_work_action(self, view, workspace, action, values):
         screen = workspace.screening
@@ -3244,6 +3468,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             )
         else:
             query_json = workspace.models.export_json(model_id)
+            identity = workspace._frame_source_identity()
             report = run("evaluate", with_query=True)
             workspace._last_panel_evaluation = {
                 "model_id": model_id,
@@ -3252,6 +3477,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "report": report,
                 "source_recipe": state["source_recipe"],
             }
+            workspace._last_panel_evaluation_scope = (uuid4().hex, identity)
+            state["placed_page"] = self._placed_evidence_page(workspace)
             recipe = self._query_recipe(
                 query_json,
                 f"report = ph.screening.evaluate(query, **{options!r})",
