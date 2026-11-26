@@ -135,12 +135,15 @@ lifecycle defect has a minimal provider reproduction.
 [Qt workflow and evidence](viewer_addon_workflow.md#qt-webgl-and-panel-receiving--2026-11-25)
 · [MolSysViewer #369](https://git.uibcdf.org/MolI/molsysviewer/issues/369)
 
-Next complete exact-source qualification with an execution budget suited to
-the measured suite. The local Linux Python 3.14 attempt timed out after 450
-seconds. The offline wheel from `1d84582` passed installed addon discovery,
-resource checks and byte-identical export of the relocated run. Use the
-[qualification record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#qt-software-and-exact-source-attempt--2026-11-25)
-to retain the tested scope and finish the remaining acceptance before the tag.
+Local Linux Python 3.14 source probes completed the ERα attribution and
+fresh-reader case. They also detected and corrected a regression in mixed
+sphere and directed-sphere batches and two stale native reading controls.
+All 1,421 cases passed in the corrected block, including the 60 addon cases.
+The offline wheel from the earlier `1d84582` checkout passed addon
+discovery, resource checks and byte-identical export of the relocated run.
+The next action is to obtain the Ixtlilton validation turn and run the
+complete suite and installed checks on the exact tag candidate.
+[Qualification record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#segmented-source-qualification--2026-11-25)
 
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
@@ -173,16 +176,17 @@ See [the case and verification](archive/binding_site_regional_case.md).
 ## Cached MolSysViewer overlay contract — 2026-11-24
 
 `Pharmacophore.add_to_molsysviewer()` has closed ArgDigest admission and retains
-the positional call. The wrapper forwards explicit center and radius quantities,
-directions, model name and original tag. MolSysViewer validates and converts
-the batch through its public API. See
+the positional call. Sphere and directed-sphere sites share one Viewer batch.
+The wrapper forwards explicit center and radius quantities, directions, model
+name and original tag. MolSysViewer validates and converts the batch through
+its public API. Other supported geometries use the addon's shape projection.
+See
 [Forgejo #192](https://git.uibcdf.org/MolI/pharmacophoremt/issues/192) and the
 [verification report](archive/molsysviewer_cached_overlay_contract.md).
 
-`Pharmacophore.show()` with a linked system passes an obsolete `standardize`
-keyword to MolSysMT. [Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
-tracks the backend and overlay repair within the addon redesign and the
-[partial ecosystem audit](pending_proposals/review_python_ecosystem_policy_adoption.md).
+The addon redesign repaired the linked-system `Pharmacophore.show()` path by
+using the current MolSysMT view factory.
+[Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
 
 ## Cached site selection and properties — 2026-11-24
 

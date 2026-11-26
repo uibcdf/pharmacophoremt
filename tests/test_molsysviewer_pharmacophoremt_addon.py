@@ -32,7 +32,11 @@ from molsysviewer_pharmacophoremt.runtime import (
 from pharmacophoremt import Pharmacophore, __version__
 from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
-from pharmacophoremt.interaction_site import HBAcceptorSphere, HydrophobicSphere
+from pharmacophoremt.interaction_site import (
+    HBAcceptorSphere,
+    HBDonorSphereAndVector,
+    HydrophobicSphere,
+)
 from tests.test_prepared_library_recovery import prepared_run as prepared_run
 from tests.test_saved_run_comparison import paired as paired
 from tests.test_saved_run_comparison import saved as saved
@@ -70,9 +74,20 @@ class DummyView:
 
 @pytest.mark.parametrize("skip", [False, True])
 @pytest.mark.parametrize("tag", [None, "cached-pharmacophore"])
-def test_cached_model_overlay_reaches_provider_with_explicit_lengths(skip, tag):
+@pytest.mark.parametrize("directed", [False, True])
+def test_cached_model_overlay_reaches_provider_with_explicit_lengths(
+    skip, tag, directed
+):
     model = _make_pharmacophore()
     model.name = "cached sites"
+    kinds = ["hb acceptor", "hydrophobicity"]
+    directions = [[0, 0, 0], [0, 0, 0]]
+    if directed:
+        model.interaction_sites[1] = HBDonorSphereAndVector(
+            center="[1.0, 1.1, 1.2] nm", radius="0.4 nm", direction=[0, 2, 0]
+        )
+        kinds[1] = "hb donor"
+        directions[1] = [0, 1, 0]
     view = DummyView()
     with puw.context(standard_units=["pm", "fs", "radians"]):
         assert model.add_to_molsysviewer(view, tag, skip) is None
@@ -81,10 +96,10 @@ def test_cached_model_overlay_reaches_provider_with_explicit_lengths(skip, tag):
     options = payload["options"]
     assert options["tag"] == (tag or "dummy-tag")
     assert options["name"] == "cached sites"
-    assert options["kinds"] == ["hb acceptor", "hydrophobicity"]
+    assert options["kinds"] == kinds
     np.testing.assert_allclose(options["centers"], [[1, 2, 3], [10, 11, 12]])
     np.testing.assert_allclose(options["radii"], [5, 4])
-    assert options["directions"] == [[0, 0, 0], [0, 0, 0]]
+    assert options["directions"] == directions
 
 
 # ---------------------------------------------------------------------------

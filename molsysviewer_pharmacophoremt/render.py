@@ -280,21 +280,29 @@ def _draw_overlay(view, model, alpha, layer_tag, color_palette="pharmacophoremt"
 
 
 def _add_cached_overlay(view, model, tag):
-    if not model.interaction_sites:
+    sites = model.interaction_sites
+    if not sites:
         return
-    if all(site.shape_name == "sphere" for site in model.interaction_sites):
-        commands, _ = _projection(view, model, DEFAULT_SITE_ALPHA)
+    if all(site.shape_name in {"sphere", "sphere and vector"} for site in sites):
+        centers, radii, directions, kinds = [], [], [], []
+        for site in sites:
+            centers.append(
+                puw.get_value(_contracts.digest_center(site.center), to_unit="nm")
+            )
+            radii.append(
+                puw.get_value(_contracts.digest_radius(site.radius), to_unit="nm")
+            )
+            directions.append(
+                _contracts.digest_direction(site.direction).tolist()
+                if site.shape_name == "sphere and vector"
+                else [0, 0, 0]
+            )
+            kinds.append(site.features[0])
         view.shapes.add_interaction_sites(
-            centers=puw.quantity(
-                [puw.get_value(row[4]["center"], to_unit="nm") for row in commands],
-                "nm",
-            ),
-            radii=puw.quantity(
-                [puw.get_value(row[4]["radius"], to_unit="nm") for row in commands],
-                "nm",
-            ),
-            kinds=[row[1][0] for row in commands],
-            directions=[[0, 0, 0] for _ in commands],
+            centers=puw.quantity(centers, "nm"),
+            radii=puw.quantity(radii, "nm"),
+            kinds=kinds,
+            directions=directions,
             tag=tag,
             name=model.name,
         )

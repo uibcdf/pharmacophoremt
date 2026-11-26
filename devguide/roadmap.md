@@ -13,7 +13,10 @@ The active workspace is `MolI_dev@3.14`.
 Exercise the addon recipe, independent chart and visible frame seek in a
 settled Qt window under Xvfb/Vulkan with software WebGL. Receive the fix for
 early selection when MolSysViewer qualifies the panel lifetime contract.
-Complete the candidate source and installed gates before the source-only tag.
+Complete the candidate source and installed gates in the approved Ixtlilton
+turn before the source-only tag. The initial source probes and the restored
+Python batch contract are in the
+[qualification record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#segmented-source-qualification--2026-11-25).
 [Qt evidence](viewer_addon_workflow.md#qt-webgl-and-panel-receiving--2026-11-25)
 · [MolSysViewer #369](https://git.uibcdf.org/MolI/molsysviewer/issues/369)
 

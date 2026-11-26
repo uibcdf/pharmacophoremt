@@ -479,7 +479,9 @@ def test_first_scientific_activation_preserves_application_unit_authority(tmp_pa
         for n in ["pyunitwizard", "argdigest", "smonitor", "depdigest"]
     )
     code = r"""
-import json,sys
+import json
+import math
+import sys
 from pathlib import Path
 sys.path[:0]=json.loads(sys.argv[1])
 import pyunitwizard as puw
@@ -495,7 +497,8 @@ assert 'pharmacophoremt' not in sys.modules
 native=payload.to_inventory(required_families=['hb donor'])
 assert {k:puw.configure.report()[k] for k in keys}==before
 assert native['structure_index']==5
-assert puw.get_value(native['features'][0]['center'],to_unit='pm')[1]==400.
+center_pm = puw.get_value(native['features'][0]['center'], to_unit='pm')
+assert math.isclose(center_pm[1], 400., rel_tol=0., abs_tol=1e-12)
 import pharmacophoremt
 assert Path(pharmacophoremt.__file__).is_relative_to(Path(sys.argv[1] and json.loads(sys.argv[1])[0]))
 print(json.dumps({'first_scientific_activation':True,'application_policy_preserved':True}))

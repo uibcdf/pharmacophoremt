@@ -3,11 +3,13 @@
 import json
 import subprocess
 import sys
+from types import SimpleNamespace
 
 import pytest
 import yaml
 
 from pharmacophoremt import io
+from pharmacophoremt.io import phmt as native_codec
 from tests.test_native_schema_writing import record
 
 
@@ -138,15 +140,16 @@ def test_native_parser_exceptions_keep_their_original_identity(native, monkeypat
     path.write_text("{}")
     if reader is io.load_json:
         error = json.JSONDecodeError("controlled parse failure", "{", 1)
-        module, name = json, "load"
     else:
         error = yaml.YAMLError("controlled parse failure")
-        module, name = yaml, "safe_load"
 
     def fail(*args, **kwargs):
         raise error
 
-    monkeypatch.setattr(module, name, fail)
+    if reader is io.load_json:
+        monkeypatch.setattr(native_codec, "json", SimpleNamespace(loads=fail))
+    else:
+        monkeypatch.setattr(yaml, "safe_load", fail)
     with pytest.raises(type(error)) as caught:
         reader(path)
     assert caught.value is error
@@ -190,7 +193,9 @@ def test_unrelated_encoder_failures_are_not_reclassified(
     def fail(*args, **kwargs):
         raise error
 
-    monkeypatch.setattr(json, "dumps", fail)
+    monkeypatch.setattr(
+        native_codec, "json", SimpleNamespace(loads=json.loads, dumps=fail)
+    )
     with pytest.raises(exception_type) as caught:
         reader(path)
     assert caught.value is error

@@ -15,6 +15,66 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Segmented source qualification — 2026-11-25
+
+The detached source `3da4e33218f73e36a483ba99708ce1b621621b42`
+collected 5,918 cases in 172 modules on Ixtlilton in the `MolI_dev@3.14`
+environment (Python 3.14.10, pytest 9.2.0 and Pytest Receptor
+`1.2.3+6.g4687c72`). The SHA-256 of the ordered node IDs, each with a
+trailing LF, is `c67ccc931bee5404ea6edce88e8b21e161c72b9a6b98cf205c2fe632359519ee`.
+The Viewer was at `2a58c31d1eb6a190401d6b77f86d6e738992526e` and
+MolSysMT at `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`.
+
+| Module selection | Passed | Failed | Pytest time (s) | Peak sampled process-tree RSS (MiB) |
+| --- | ---: | ---: | ---: | ---: |
+| `test_aligned_clique_model_argument_controls.py` through `test_eralpha_interaction_diagnostics.py` | 1,514 | 0 | 358.38 | 778.20 |
+| `test_eralpha_interface.py` | 8 | 0 | 214.97 | 749.07 |
+| `test_molecular_source_aliases.py` through `test_prepared_receptor_sensitivity.py` | 1,413 | 4 | 163.04 | 888.43 |
+
+The isolated ERα module completed the attribution and fresh-reader case that
+the earlier full attempt did not complete. The third block exposed two
+compatibility failures for directed-sphere batches, a parser injection targeting
+the old JSON entry point, and an exact-equality check on a converted length.
+The observed length was `399.99999999999994 pm`. Native JUnit records all four
+failures. The Receptor event artifact ended during the diagnostic test that
+injected a failure into the shared JSON encoder. The parser and encoder
+injections now target the native codec and retain the original exception
+identity checks.
+
+The third block was rerun with the compatibility-batch repair and the two
+diagnostic test corrections, including four new real-provider batch cases.
+All 1,421 passed in 150.92 seconds with one existing legacy H5MSM warning.
+This includes the 60 addon cases and the original mixed-sphere guards. The
+corrected checkout used the same base with a four-file patch, whose
+`git diff --binary` SHA-256 is
+`138e27d25796aeb9f0d3de6facef419e53aef3cb1ecf718d295742e90d430cf9`.
+The complete Receptor receipt is run `92c0322bf9bd4a21b9f9b91a3c00ee5b`,
+with event digest `aa1e617012fffb28ad73bd93a911114b4eed08242d5ea3df5de5db8f91ec7b75`.
+Its native JUnit SHA-256 is
+`1257ad268a4accbfcbf82ddd61754f6cd5e4d95f3c9f91d8e929f6c08876c680`.
+Peak sampled RSS was 901.72 MiB with at least 37,323 MiB available system
+RAM during this rerun.
+
+The local probes used one CPU, one numerical thread, low CPU and I/O
+priority and a 3 GiB per-process address-space limit. A process-tree monitor
+checked a 3 GiB aggregate RSS stop threshold and a 20% physical RAM reserve.
+The minimum observed available RAM across the three original blocks was
+35,743 MiB. Logs, JUnit, the ordered inventory and resource records are in
+`/tmp/phmt-source-3da4e33.P7vxa5Rl` on Ixtlilton. The four normal
+Slurm nodes were unresponsive during preflight.
+
+Three untouched blocks of the original inventory account for 2,979 cases,
+starting at `test_eralpha_receptor.py`, `test_prepared_receptor_workflow.py`
+and `test_reporting_protocol.py`. Complete exact-candidate validation
+requires the full documented suite in the approved, disk-backed Ixtlilton
+turn with a bounded user systemd unit, plus the separate installed-package
+checks. The probe timings cover about 12 serial minutes in three of six
+blocks, before coverage and installed checks. Track the turn through the
+[site coordination issue](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+and publish the complete local result under
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+Hosted and other platform evidence remains deferred.
+
 ## Qt software and exact-source attempt — 2026-11-25
 
 The exact detached checkout `1d8458206bd865437be5ffc8c1f1ee19a7a209d7`
