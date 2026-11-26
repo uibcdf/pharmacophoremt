@@ -903,7 +903,43 @@ def test_addon_compares_attached_runs_through_the_native_api(paired):
         assert ("Failed", 1, 1) in table["coverage"]
         assert ("Unavailable upstream", 1, 1) in table["coverage"]
         assert ("AUC", "1", "0", "-1") in table["metrics"]
-        recipe = sent[-1]["saved_comparison_recipe"]
+        recipe = json.loads(sent[-1]["saved_comparison_recipe"])
+        samples = sent[-1]["saved_comparison_samples"]
+        assert [row["input_index"] for row in samples["rows"]] == [
+            str(row["input_index"]) for row in paired.cohort
+        ]
+        rows = {row["input_index"]: row for row in samples["rows"]}
+        assert rows["30"]["baseline"] == {"status": "Matched", "score": 1}
+        assert rows["30"]["comparison"] == {"status": "Not matched", "score": 0}
+        assert rows["101"]["baseline"] == {
+            "status": "Unavailable upstream",
+            "score": None,
+        }
+        assert rows["101"]["comparison"] == {"status": "Failed", "score": None}
+
+        def select(arm, index, **extra):
+            widget.handle_action(
+                view,
+                "inspect_compared_work",
+                {
+                    "compared_token": samples["token"],
+                    "arm": arm,
+                    "input_index": index,
+                    **extra,
+                },
+            )
+            return sent[-1]["compared_work_detail"]
+
+        assert " · alpha" in select("baseline", "30")
+        right = select("comparison", "30", work_key="alpha", run_id=attachments[0])
+        assert " · v" in right and "Score 0 · seeded_hit@1" in right
+        assert "This evaluation does not identify one source structure" in right
+        assert "pending" in select("baseline", "12")
+        assert "Unavailable upstream · acquisition · unavailable" in select(
+            "baseline", "101"
+        )
+        assert "failed" in select("comparison", "101")
+        assert "Choose an original input" in select("baseline", "999")
         assert recipe["options"]["cohort"] == paired.cohort
         assert (
             recipe["options"]["comparison"]["input_mapping"]
@@ -944,11 +980,85 @@ def test_addon_compares_attached_runs_through_the_native_api(paired):
         )
         assert "map every declared work item" in sent[-1]["saved_comparison_error"]
         assert "saved_comparison" not in sent[-1]
+        assert "current comparison" in select("baseline", "30")
         with paired.right.reopen():
             with pytest.raises(ScreeningRunError, match="locked"):
                 screening.compare_saved(paired.cohort, *descriptors)
         widget.on_unmount(view)
     assert tuple(run.path.read_bytes() for run in arms) == original
+
+
+def test_compared_sample_read_requires_the_captured_run_bytes(paired, tmp_path):
+    import sqlite3
+    from contextlib import closing
+
+    original = paired.right.path.read_bytes()
+    revised = tmp_path / "comparison.sqlite3"
+    revised.write_bytes(original)
+    large_index = 2**60 + 3
+
+    def reindex(records):
+        return [
+            dict(
+                row,
+                input_index=large_index
+                if row["input_index"] == 30
+                else row["input_index"],
+            )
+            for row in records
+        ]
+
+    document = {
+        "cohort": reindex(paired.cohort),
+        "baseline": {
+            "input_mapping": reindex(paired.left.input_mapping),
+            "unscored": paired.left.unscored,
+        },
+        "comparison": {
+            "input_mapping": reindex(paired.right.input_mapping),
+            "unscored": paired.right.unscored,
+        },
+    }
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        screening = view.addons.pharmacophoremt.screening
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        replies = []
+        widget.send = replies.append
+        widget.handle_action(
+            view,
+            "compare_saved",
+            {
+                "baseline_id": screening.inspect_saved(paired.left.path)[
+                    "attachment_id"
+                ],
+                "comparison_id": screening.inspect_saved(revised)["attachment_id"],
+                "score_method": "seeded_hit",
+                "cohort_text": json.dumps(document),
+            },
+        )
+        samples = replies[-1]["saved_comparison_samples"]
+        assert str(large_index) in {row["input_index"] for row in samples["rows"]}
+        recipe = json.loads(replies[-1]["saved_comparison_recipe"])
+        assert large_index in {
+            row["input_index"] for row in recipe["options"]["cohort"]
+        }
+        selection = {
+            "compared_token": samples["token"],
+            "input_index": str(large_index),
+        }
+        with closing(sqlite3.connect(revised)) as connection:
+            connection.execute("VACUUM")
+        assert revised.read_bytes() != original
+        widget.handle_action(
+            view, "inspect_compared_work", {**selection, "arm": "comparison"}
+        )
+        assert "saved run changed" in replies[-1]["compared_work_detail"]
+        widget.handle_action(
+            view, "inspect_compared_work", {**selection, "arm": "baseline"}
+        )
+        assert f"Baseline · input {large_index}" in replies[-1]["compared_work_detail"]
+        assert " · alpha" in replies[-1]["compared_work_detail"]
 
 
 def test_addon_validation_runs_native_retrospective_and_leave_one_out():
@@ -2977,6 +3087,68 @@ def test_reopening_a_ranked_rigid_pose_uses_exact_snapshot_and_saved_fit(
         assert recipe["prepared"]["snapshot"] == inspection["snapshot"]
         relocated = tmp_path / "relocated-rigid"
         copytree(directory, relocated)
+        comparison_id = addon.screening.inspect_saved(relocated / "results.sqlite3")[
+            "attachment_id"
+        ]
+        pairs = [
+            {"work_key": row["work_key"], "input_index": index}
+            for index, row in enumerate((mapping, second))
+        ]
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        messages = []
+        widget.send = messages.append
+        widget.on_mount(view)
+        widget.handle_action(
+            view,
+            "compare_saved",
+            {
+                "baseline_id": attachment,
+                "comparison_id": comparison_id,
+                "score_method": "seeded_hit",
+                "cohort_text": json.dumps(
+                    {
+                        "cohort": [
+                            {"input_index": 0, "label": 1},
+                            {"input_index": 1, "label": 0},
+                        ],
+                        "baseline": {"input_mapping": pairs},
+                        "comparison": {"input_mapping": pairs},
+                    }
+                ),
+            },
+        )
+        sample = {
+            "compared_token": messages[-1]["saved_comparison_samples"]["token"],
+            "input_index": "1",
+        }
+        baseline = {**sample, "arm": "baseline"}
+        widget.handle_action(view, "inspect_compared_work", baseline)
+        assert messages[-1]["compared_pose_views"]["poses"] == ["original", "fitted"]
+        widget.handle_action(
+            view, "prepare_compared_pose", {**baseline, "pose": "fitted"}
+        )
+        host = view.addons.manager.presentations
+        handle = messages[-1]["compared_pose_views"]["handles"]["fitted"]
+        fitted = host.get(handle).molsys
+        np.testing.assert_allclose(
+            puw.get_value(msm.get(fitted, coordinates=True), to_unit="nm"),
+            puw.get_value(msm.get(reference, coordinates=True), to_unit="nm"),
+            atol=1e-12,
+        )
+        other_side = {**sample, "arm": "comparison"}
+        widget.handle_action(view, "inspect_compared_work", other_side)
+        assert (
+            "No result-bound prepared snapshots" in messages[-1]["compared_work_detail"]
+        )
+        assert host.records() == []
+        widget.handle_action(
+            view, "prepare_compared_pose", {**baseline, "pose": "fitted"}
+        )
+        assert (
+            "Inspect this sample on the selected side first"
+            in messages[-1]["compared_pose_error"]
+        )
+        widget.on_unmount(view)
         with molsysviewer.MolSysView() as receiver:
             recipes = receiver.addons.pharmacophoremt.recipes
             reopened = recipes.replay(recipe, paths={"prepared": relocated})

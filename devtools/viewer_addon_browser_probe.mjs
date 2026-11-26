@@ -349,7 +349,16 @@ async function compareSavedRuns(){
  const upload = page.getByLabel('Cohort and work mappings (JSON)',{exact:true});
  const compare = page.getByRole('button',{name:'Compare saved runs',exact:true});
  const path = base+'/notebooks/comparison-cohort.json';
- await upload.setInputFiles(path);
+ const document = JSON.parse(fs.readFileSync(path,'utf8'));
+ for (let index=100;index<116;index++) {
+  document.cohort.push({input_index:index,label:index%2});
+  for (const arm of ['baseline','comparison']) {
+   document[arm].unscored.push({input_index:index,stage:'preparation',reason:'pagination control'});
+  }
+ }
+ const largeIndex = '1152921504606846979';
+ const text = JSON.stringify(document).replaceAll('"input_index":115,',`"input_index":${largeIndex},`);
+ await upload.setInputFiles({name:'comparison-cohort.json',mimeType:'application/json',buffer:Buffer.from(text)});
  await compare.click();
  const coverage = page.getByRole('table',{name:'Cohort coverage'});
  const metrics = page.getByRole('table',{name:'Paired metrics'});
@@ -358,10 +367,30 @@ async function compareSavedRuns(){
  assert.deepEqual(await scored.getByRole('cell').allTextContents(), ['2','3']);
  await coverage.getByRole('row',{name:'Pending 1 0'}).waitFor();
  await coverage.getByRole('row',{name:'Failed 1 1'}).waitFor();
- await coverage.getByRole('row',{name:'Unavailable upstream 1 1'}).waitFor();
+ await coverage.getByRole('row',{name:'Unavailable upstream 17 17'}).waitFor();
  await metrics.getByRole('row',{name:'AUC 1 0 -1'}).waitFor();
+ await page.getByText('Inspect original samples',{exact:true}).click();
+ const detail = page.locator('#pharmt-compared-detail');
+ const baseline = page.getByRole('button',{name:'Inspect baseline evidence for input 0',exact:true});
+ await baseline.click();
+ await detail.filter({hasText:'Baseline · input 0'}).filter({hasText:'baseline:0'}).filter({hasText:'Score 1'}).waitFor();
+ const comparison = page.getByRole('button',{name:'Inspect comparison evidence for input 0',exact:true});
+ await comparison.press('Enter');
+ await detail.filter({hasText:'Comparison · input 0'}).filter({hasText:'comparison:0'}).filter({hasText:'Score 0'}).waitFor();
+ await page.getByRole('button',{name:'Inspect baseline evidence for input 3',exact:true}).click();
+ await detail.filter({hasText:'pending · 0 started'}).waitFor();
+ await page.getByRole('button',{name:'Inspect comparison evidence for input 3',exact:true}).click();
+ await detail.filter({hasText:'synthetic failure'}).waitFor();
+ await page.getByRole('button',{name:'Next samples',exact:true}).click();
+ await page.locator('#pharmt-compared-range').filter({hasText:'21 of 21'}).waitFor();
+ await page.getByRole('button',{name:`Inspect baseline evidence for input ${largeIndex}`,exact:true}).click();
+ await detail.filter({hasText:`Baseline · input ${largeIndex}`}).filter({hasText:'Unavailable upstream · preparation · pagination control'}).waitFor();
+ await page.getByRole('button',{name:'Previous samples',exact:true}).click();
+ await baseline.waitFor();
+ results.push({control:'comparison pages resolve sparse original indices to both saved sides and distinguish zero, pending, failed and upstream evidence'});
  const comparisonRecipe = page.getByRole('button',{name:'Download comparison recipe',exact:true});
  const recipe = await downloadRecipe(comparisonRecipe,'paired-recipe.json');
+ assert.ok(fs.readFileSync(base+'/notebooks/paired-recipe.json','utf8').includes(`"input_index": ${largeIndex},`));
  assert.equal(recipe.operation,'compare');
  assert.deepEqual(recipe.options.ef_fractions,[0.5]);
  assert.equal(recipe.options.baseline.input_mapping.length,4);
@@ -382,6 +411,7 @@ async function compareSavedRuns(){
  await page.getByText(/map every declared work item exactly once/).waitFor();
  assert.equal(await metrics.count(),0);
  assert.equal(await comparisonRecipe.isVisible(),false);
+ assert.equal(await page.locator('#pharmt-compared-samples').isVisible(),false);
  results.push({control:'incomplete mapping reports the native error and clears stale metrics'});
 }
 async function validateCohortAndPlot(){

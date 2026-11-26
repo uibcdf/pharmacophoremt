@@ -449,6 +449,18 @@ counts. It displays paired metrics for the samples scored in both arms and
 the comparison-minus-baseline difference. A native zero remains a score.
 An undefined metric is displayed as **Undefined**.
 
+Open **Inspect original samples** to browse the cohort in its original
+order. Select an entry in the **Baseline** or **Comparison** column to
+inspect that side's saved work. The detail shows its original work, source
+and occurrence keys, plus the available score and attempt counts. An
+upstream-unavailable sample shows its recorded stage and reason. If the
+selected run has changed, compare the runs again before inspecting that side.
+
+For a result-bound prepared run with available geometry, choose **Original**
+or **Fitted** and select **Prepare compared pose view**. The selected pose
+opens independently of your current scene. Use **Download comparison
+recipe** to save the exact original cohort and its two work mappings.
+
 The panel reads the current closed run snapshots. Its limits are a 256 KiB
 JSON file and 256 original samples. Each run may have up to 256 declared
 items and occupy up to 8 MiB.

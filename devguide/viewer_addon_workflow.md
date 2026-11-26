@@ -1,5 +1,48 @@
 # MolSysViewer addon workflow
 
+## Inspect either side of a saved-run comparison
+
+**Inspect original samples** displays the original cohort in pages of
+20. Both arms show the native score and status for each input. Selecting
+a cell binds the current comparison, arm and original input to the
+retained native work mapping. The panel reads the matching saved run
+through its exact comparison receipt. Work identity, source, occurrence
+and attempts come from that reader. Upstream-unavailable entries use
+their declared causes from the comparison.
+[User workflow](../docs/content/cookbook/viewer_addon.md#compare-two-saved-screening-runs)
+
+When a selected work item has a result-bound prepared snapshot, its
+original pose and any retained fit use the independent Viewer
+presentation service. Selecting another sample releases unpresented
+handles for the previous selection. The comparison overview and each
+arm's scalar status distinguish pending work, confirmed failures and
+upstream unavailability. A zero remains a confirmed score. Input indices
+travel as decimal text in the panel, and the complete comparison recipe
+is serialized by Python to retain exact JSON integers.
+
+All 68 addon tests and 80 saved-run comparison tests passed in 43.25
+seconds with Python 3.14.10 in `MolI_dev@3.14`, MolSysViewer `040156a1`
+and MolSysMT `be9aadc06`. Controls check the exact work key on each arm,
+the rejection of a changed run while its counterpart remains available,
+and the saved fitted coordinates in an independent view. Selecting the
+other arm releases its predecessor's unpresented pose handle. Pytest
+peaked at 495 MiB on one CPU and one numerical thread with a 3 GiB
+per-process address-space limit. Receptor run
+`8b4c268cc9e241f59d650f99618c3e98` has event digest
+`4127d886dc4d5bdd668cf97480405ffcdcea98a380364ebd85e791e86f0fd108`.
+
+The `saved_run_comparison` Jupyter probe passed in Chromium `158.0.8127.36`
+with zero page errors. Pointer and keyboard actions opened different
+native work keys for the same original sample. The probe checked the
+confirmed zero, pending work, native failure and upstream cause, then
+navigated a 21-sample cohort across two pages. The exact index
+`1152921504606846979` survived UI dispatch and the downloaded JSON.
+Replay retained the common-subset AUC delta of −1. An incomplete mapping
+cleared the previous metrics and sample controls. Peak process-tree RSS
+was 2,119 MiB on one CPU with a monitored 3 GiB limit. The live receipt
+SHA-256 is
+`0ce42222134155b7c582ef4d4691f38decb73e2d09df18719c59cc1d95682014`.
+
 ## Inspect ranked scores in the panel
 
 The ranked score chart renders the native top 20 observed scores with a

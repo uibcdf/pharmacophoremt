@@ -34,10 +34,15 @@ Unscored structures retain their diagnostics.
 saved work identity. The panel uses the exact ranking receipt to reopen
 its evidence and can prepare its available poses via MolSysViewer.
 An independent floating result card remains tracked in MolSysViewer.
-Next, link the paired-run comparison rows to the corresponding evidence
-in each saved run.
 [Ranked score chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
+
+**Inspect original samples** links each row of a comparison between attached
+runs to the native evidence on either side. The panel verifies the saved file
+receipt before opening work and uses the host's independent presentation
+service for available poses. The next increment will extend sample
+inspection to comparisons opened from detached recipes.
+[Comparison evidence](viewer_addon_workflow.md#inspect-either-side-of-a-saved-run-comparison)
 
 The panel and cookbook use MolSysMT's structure terminology for displayed
 coordinates and prepared conformers. The rule is in `AGENTS.md`.

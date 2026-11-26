@@ -219,7 +219,7 @@ class Recipes:
         with self._attached_run(attachment_id, max_run_bytes) as (reader, ref, job):
             if expected_run is not None and ref != expected_run:
                 raise ValueError(
-                    "The saved run changed. Rank its observed scores again."
+                    "The saved run changed since these results were listed."
                 )
             result = self._read(operation, options, {"run": reader}, job)
             if operation != "poses":
