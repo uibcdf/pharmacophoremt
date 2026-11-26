@@ -217,7 +217,7 @@ def probe(recipe, source, outputs, *, ownership_only=False):
                 item
                 for item in app.topLevelWidgets()
                 if item.isVisible()
-                and item.windowTitle().startswith("Pharmacophore trajectory")
+                and item.windowTitle().startswith("Scored structures")
             )
             child_web = child_window.findChild(QWebEngineView)
             wait(lambda: rendered(child_web), "the child Qt scene to render")

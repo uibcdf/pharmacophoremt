@@ -301,7 +301,7 @@ async function compareModels(){
  await revisions.selectOption(reference);
  await page.getByLabel('Candidate',{exact:true}).selectOption(candidate);
  await page.getByLabel('Center distance tolerance',{exact:true}).fill('0.1 nm');
- await page.getByLabel('Both models use the same frame',{exact:true}).check();
+ await page.getByLabel('Both models use the same coordinate system',{exact:true}).check();
  await page.getByRole('button',{name:'Compare with selected model',exact:true}).click();
  const summary = page.locator('#pharmt-comparison');
  const range = page.locator('#pharmt-model-comparison-range');
@@ -434,14 +434,14 @@ async function inspectLinkedFrameScores(){
  await page.getByText('Build and evaluate',{exact:true}).click();
  await page.locator('#pharmt-model').selectOption({index:1});
  await page.locator('#pharmt-selection').fill('atom_index < 3');
- await page.getByRole('button',{name:'Review frame scores',exact:true}).click();
- await page.waitForFunction(() => document.querySelector('#pharmt-result')?.textContent?.includes('all 3 loaded frames'));
+ await page.getByRole('button',{name:'Review structure scores',exact:true}).click();
+ await page.waitForFunction(() => document.querySelector('#pharmt-result')?.textContent?.includes('all 3 loaded structures'));
  await confirmReviewedAction();
  const card = page.locator('[data-molsysviewer-datacard^="pharmacophoremt:frame-scores:"]');
  const report = page.locator('#pharmt-frame-report');
  const svg = card.locator('svg:has(polyline)');
  await card.waitFor({state:'visible'});
- await page.waitForFunction(() => document.querySelector('#pharmt-frame-report')?.textContent?.includes('Frame 0 · Validation query · coverage 1'));
+ await page.waitForFunction(() => document.querySelector('#pharmt-frame-report')?.textContent?.includes('Structure 0 · Validation query · coverage 1'));
  const header = card.locator('[data-molsysviewer-datacard-header]');
  await header.scrollIntoViewIfNeeded();
  const chart = await header.boundingBox();
@@ -455,7 +455,7 @@ async function inspectLinkedFrameScores(){
  const movedChart = await header.boundingBox();
  assert.ok(movedChart && movedChart.x > chart.x + chart.width * 0.3);
  await clickPlotFrame(svg,1);
- await page.waitForFunction(() => document.querySelector('#pharmt-frame-report')?.textContent?.includes('Frame 1 · Validation query · coverage 0'));
+ await page.waitForFunction(() => document.querySelector('#pharmt-frame-report')?.textContent?.includes('Structure 1 · Validation query · coverage 0'));
  await report.scrollIntoViewIfNeeded();
  const first = await report.innerText();
  assert.ok(first.includes('Missing essential sites: [') && first.includes('not_matched'));
@@ -464,8 +464,8 @@ async function inspectLinkedFrameScores(){
 
  await remount();
  await page.getByText('Build and evaluate',{exact:true}).click();
- await page.waitForFunction(() => document.querySelector('#pharmt-frame-report')?.textContent?.includes('Frame 1 · Validation query · coverage 0'));
- await page.getByRole('button',{name:'Clear frame scores',exact:true}).click();
+ await page.waitForFunction(() => document.querySelector('#pharmt-frame-report')?.textContent?.includes('Structure 1 · Validation query · coverage 0'));
+ await page.getByRole('button',{name:'Clear structure scores',exact:true}).click();
  await card.waitFor({state:'detached'});
  await report.waitFor({state:'hidden'});
  results.push({control:'remount retains the inspected frame and clear removes the addon card'});
@@ -480,8 +480,8 @@ async function inspectPortableFrameScores(){
  await page.locator('#pharmt-model').selectOption({index:1});
  await page.locator('#pharmt-selection').fill('atom_index < 3');
  await page.getByLabel('Save molecular snapshot for replay',{exact:true}).fill('score-source.h5msm');
- await page.getByRole('button',{name:'Review frame scores',exact:true}).click();
- await page.locator('#pharmt-result').filter({hasText:'all 3 loaded frames'}).waitFor();
+ await page.getByRole('button',{name:'Review structure scores',exact:true}).click();
+ await page.locator('#pharmt-result').filter({hasText:'all 3 loaded structures'}).waitFor();
  await confirmReviewedAction();
  const recipe = await downloadRecipe(page.getByRole('button',{name:'Download source recipe',exact:true}),'frame-score-recipe.json');
  assert.equal(recipe.operation,'score_frames');
@@ -495,10 +495,10 @@ async function inspectPortableFrameScores(){
  await page.getByText('Relocated files',{exact:true}).click();
  await page.locator('[data-replay-role="source"] input').fill('relocated-trajectory.h5msm');
  await page.getByRole('button',{name:'Replay recipe',exact:true}).click();
- await page.locator('#pharmt-replay-report').filter({hasText:'Frame 1 · coverage 0'}).waitFor();
- await page.getByRole('button',{name:'Prepare trajectory view',exact:true}).click();
+ await page.locator('#pharmt-replay-report').filter({hasText:'Structure 1 · coverage 0'}).waitFor();
+ await page.getByRole('button',{name:'Prepare a view of scored structures',exact:true}).click();
  const popupPromise = page.waitForEvent('popup');
- await page.getByRole('button',{name:'Open trajectory in a window',exact:true}).click();
+ await page.getByRole('button',{name:'Open scored structures in a window',exact:true}).click();
  const popup = await popupPromise;
  popup.on('pageerror',error => errors.push(`Trajectory popup: ${error}`));
  const svg = popup.locator('[data-molsysviewer-datacard^="pharmacophoremt:frame-scores:"] svg:has(polyline)');
@@ -1191,7 +1191,7 @@ async function inspectRankedSavedPose(){
   'child = host.get(record["id"])',
   'coords = puw.get_value(msm.get(child.molsys, coordinates=True), to_unit="nm")',
  ].join('\n'), '[record["title"], record["destination"], coords.round(8).tolist(), view.shapes.tags(), len(child.shapes.tags())]');
- assert.deepEqual(opened,['second · repeated:second · frame 0 · fitted','notebook',[[[0,0,0],[1,0,0],[0,1,0]]],['unrelated-control'],3]);
+ assert.deepEqual(opened,['second · repeated:second · structure 0 · fitted','notebook',[[[0,0,0],[1,0,0],[0,1,0]]],['unrelated-control'],3]);
  const recipe = await downloadRecipe(panel.getByRole('button',{name:'Download work recipe',exact:true}),'pose-recipe.json');
  assert.equal(recipe.operation,'poses');
  assert.deepEqual(recipe.options,{pose:'fitted',work_key:'second'});

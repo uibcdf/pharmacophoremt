@@ -1,5 +1,21 @@
 # MolSysViewer addon workflow
 
+## Structure terminology
+
+Panel labels, score charts, diagnostics and the cookbook follow MolSysMT's
+general structure axis, including independent conformers and ensembles.
+The panel uses the existing Python methods, recipe fields and Viewer callbacks.
+Model comparison asks whether both coordinate systems are the same.
+[MolSysMT data conventions](https://git.uibcdf.org/MolI/molsysmt/src/branch/main/AGENTS.md#data-conventions)
+
+All 65 addon tests passed with Python 3.14 in `MolI_dev@3.14`,
+MolSysViewer `040156a1` and MolSysMT `be9aadc06`. The tests include
+structure labels for placed poses and conformer ensembles, linked score
+reports and replay of the existing recipe format. The run used one logical
+CPU and one numerical thread with a 3 GiB process address-space limit.
+Receptor run `2b2645639077464b972073fe38385eab` has event digest
+`9aabdbf174ff1af5c82569a16fe2a8102dc98f8b1d285e90d6a15a5671b7ddfb`.
+
 ## Placed-pose evidence
 
 The PharmacophoreMT panel paginates the latest successful placed evaluation
@@ -11,9 +27,9 @@ distance. Observed angles are unavailable in the report. A clash can veto
 a fully assigned pose.
 [User workflow](../docs/content/cookbook/viewer_addon.md#inspect-a-placed-pose)
 
-The view retains the report when the panel closes or the frame changes.
-Page navigation can read historical evidence. Scene actions require the
-original synchronized system, frame and a compatible chemical state. A
+The view retains the report when the panel closes or the displayed structure
+changes. Page navigation can read historical evidence. Scene actions require the
+original synchronized system, structure and a compatible chemical state. A
 new successful evaluation supersedes controls for the previous report.
 `ph.screening.last_panel_evaluation()` returns the complete native report
 with its exact query identity.
@@ -25,11 +41,11 @@ is tracked by the provider. [MolSysViewer #372](https://git.uibcdf.org/MolI/mols
 
 All 65 addon tests, 14 native pose tests and 60 pose argument-control cases
 passed in 47.57 seconds with Python 3.14.10 in `MolI_dev@3.14`,
-MolSysViewer `040156a1` and MolSysMT `be9aadc06`. The three-frame propane
+MolSysViewer `040156a1` and MolSysMT `be9aadc06`. The three-structure propane
 control distinguishes a match, a missing essential site and an exclusion
 clash with fit 1. It checks native distances and atom indices, the original
 query after changing the selected revision, and refusal after changing the
-frame, replacing the source or evaluating a different chemical state from
+structure, replacing the source or evaluating a different chemical state from
 the one displayed. The run used one logical CPU, one numerical thread
 and a 3 GiB per-process address-space limit. Peak pytest RSS was 578 MiB.
 Receptor run `dfce47ade5e74659bde597bb97c7b9a3` has event digest
@@ -50,8 +66,8 @@ limit. The live receipt SHA-256 is
 ## Site-by-site model comparison — 2026-11-25
 
 The PharmacophoreMT panel uses the existing `Models.compare()` facade with
-two explicit revisions, a confirmed shared Cartesian frame and the chosen
-center distance tolerance. It presents 20 rows at a time for matched pairs,
+two explicit revisions, a confirmed common Cartesian coordinate system and the
+chosen center distance tolerance. It presents 20 rows at a time for matched pairs,
 unpaired reference sites or unpaired candidate sites. Pair distances are
 decoded from the native quantity records for display in nanometers. The
 complete native report is retained by the view and is available through
@@ -331,17 +347,17 @@ with a monitored 3 GiB process-family limit.
 
 `ph.screening.score_frames()` computes detached checked pose coverage and
 native evidence on an explicit molecular system or the loaded source. The
-selection resolves once in the declared frame. The live plot and portable
+selection resolves once in the declared structure. The live plot and portable
 recipe share the same native evaluation. The portable recipe verifies
-the query and complete H5MSM trajectory before replay and retains the
-verified source SHA-256 in the frame report and chart context.
+the query and complete H5MSM source before replay and retains the
+verified source SHA-256 in the score report and chart context.
 
-`ph.scene.prepare_frame_scores()` hands the retained report and trajectory
+`ph.scene.prepare_frame_scores()` hands the retained report and structures
 to the public independent presentation service. The child owns the score
-card, frame events and molecular scene. A complete scored series opens a chart
-that seeks the child's frame. Incomplete series retain selected-frame
-diagnostics for the ordinary trajectory controls. Opening the child and
-seeking frames reuse the result. The Viewer scene uses reference-state
+card, structure-change events and molecular scene. A complete scored series opens a chart
+that shows the selected structure in the child view. Incomplete series retain
+diagnostics for each structure. Opening the child and navigating its
+structures reuse the result. The Viewer scene uses reference-state
 chemistry, including when the native evaluation selected another state.
 [User workflow](../docs/content/cookbook/viewer_addon.md#replay-an-exact-trajectory-analysis)
 
@@ -398,9 +414,9 @@ the explicit molecular system. Model placement uses captured coordinates.
 The native H5MSM provider owns the supported domain round trips.
 
 The interactive route uses bounded JSON, run and snapshot sizes, a 4,096-atom
-and 32-frame source limit, and the reviewed search profiles. Python supports
-larger source files within the same operation profiles. Frame score plots
-remain bound to the loaded trajectory.
+and 32-structure source limit, and the reviewed search profiles. Python supports
+larger source files within the same operation profiles. Score plots remain
+bound to the loaded structures.
 [User workflow](../docs/content/cookbook/viewer_addon.md#capture-the-exact-molecular-source)
 
 The selected source suite passed 259 cases with MolSysViewer `2a58c31d`
@@ -714,15 +730,15 @@ Peak process RSS was 284 MiB under a 3 GiB address-space cap on one allowed CPU.
 ## Linked frame scores in the addon — 2026-11-24
 
 The panel under Add-ons and the Python facade review one atom selection in a
-prepared trajectory and retain its resolved atom indices for every frame.
+prepared structure and retain its resolved atom indices for every structure.
 The adapter delegates checked placement to `PoseEvaluator` and coverage
-extraction to `get_screening_score`. The panel limits the job to 2–32 frames,
+extraction to `get_screening_score`. The panel limits the job to 2–32 structures,
 256 displayed atoms, 64 candidate atoms and 64 query sites. The native
 MolSysViewer chart receives complete finite series and records the query
 digest, selection, chemical state and score method as observations when
-supported. Its public frame callback refreshes the existing pose summary.
+supported. Its public `on_frame_change` callback refreshes the existing pose summary.
 The panel observer is released on unmount and the retained session evidence
-is available when the panel reopens. Any unscored frame blocks the chart
+is available when the panel reopens. Any unscored structure blocks the chart
 while keeping its native failure stage and reason available in the panel and
 Python report. The report is marked historical when the view source changes.
 `clear_frame_scores()` removes the addon's own card and report.
@@ -750,7 +766,7 @@ check peaked at 319 MiB RSS on one allowed CPU with a 3 GiB address-space cap.
 ## Prepared cohort validation and frame plots — 2026-11-24
 
 The PharmacophoreMT panel reviews complete, distinct ligand selections from
-the displayed system. MolSysMT extracts one frame of each ligand without
+the displayed system. MolSysMT extracts one structure of each ligand without
 preparing or aligning molecules. The view-scoped Python adapter calls the
 public `RetrospectiveValidator` and `LeaveOneOutValidator` and returns the
 native reports. The panel uses placed evaluation and records failures in the
@@ -759,7 +775,7 @@ and the native first-hypothesis convention. The latest successful report
 and resolved inputs stay available through `validation.last_panel_report()`.
 Retrospective cohorts admit up to eight ligands and leave-one-out three to
 five. The panel uses the reference chemical state and limits the source to
-256 atoms and 64 frames and each selection to 64 atoms. The Python API accepts
+256 atoms and 64 structures and each selection to 64 atoms. The Python API accepts
 independent prepared molecules and explicit native tools for broader workflows.
 [User workflow](../docs/content/cookbook/viewer_addon.md#validate-a-prepared-cohort)
 
@@ -769,7 +785,7 @@ refused a mismatched reviewed model and verified all three held-out rounds.
 The suite ran in `MolI_dev@3.14` with one allowed CPU, one numerical thread
 and a 3 GiB address-space cap. Maximum process RSS was 561 MiB.
 
-The [frame-score recipe](../docs/content/cookbook/viewer_addon.md#explore-frame-scores-in-a-floating-plot)
+The [structure score recipe](../docs/content/cookbook/viewer_addon.md#explore-frame-scores-in-a-floating-plot)
 passes native scores to MolSysViewer's public trajectory card. Plot samples
 have the loaded structure axis. Independent molecules and validation rounds
 retain their own result identities. See the
@@ -962,10 +978,10 @@ behavior with the existing dependency environment.
 Two or more distinct prepared ligand selections in the visible structure can
 feed reference-anchored aligned, aligned-clique or rigid consensus.
 The notebook API also accepts native prepared ligand records with independent
-systems, frames and states. The addon panel reports the selected method and its bounds,
+systems, structures and states. The addon panel reports the selected method and its bounds,
 keeps each hypothesis as a separate revision and exposes its site support.
 
-The pose inspector evaluates the declared selection on the visible frame or a
+The pose inspector evaluates the declared selection on the displayed structure or a
 bounded list of prepared conformers. `screening.evaluate_poses` returns the
 native report with query and selected-atom snapshots. The fitted snapshot uses
 the recorded physical coordinates reordered to the provider's extracted atom

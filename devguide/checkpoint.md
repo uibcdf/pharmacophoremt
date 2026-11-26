@@ -22,9 +22,13 @@ remains attached to that commit.
 **Inspect placed-pose evidence** shows native assignments and distances,
 missing essential sites and exclusion clashes. Focus and atom selection
 resolve the evaluated query and require the matching scene. The next
-increment will link the same types of evidence to the active trajectory
-frame using its retained frame report.
+increment will link the same types of evidence to the structure selected
+in the floating plot using its retained report.
 [Workflow and evidence](viewer_addon_workflow.md#placed-pose-evidence)
+
+The panel and cookbook use MolSysMT's structure terminology for displayed
+coordinates and prepared conformers. The rule is in `AGENTS.md`.
+[Terminology update](viewer_addon_workflow.md#structure-terminology)
 
 The **Compare models** task now shows bounded pages of matched pairs and
 unpaired sites from the complete native report. Each focus action uses the
@@ -56,7 +60,7 @@ and inspection of attached saved-run snapshots.
 [Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
 
 The panel builds aligned, aligned-clique and rigid consensus from distinct
-prepared ligand selections. It fits poses on one frame or a prepared ensemble
+prepared ligand selections. It fits poses on one structure or a prepared ensemble
 and can open the original and fitted geometry in independent host views.
 [Consensus, pose workflow and evidence](viewer_addon_workflow.md#consensus-and-independent-poses--2026-11-24)
 
@@ -87,8 +91,8 @@ to the same native validators.
 [Cohort workflow and evidence](viewer_addon_workflow.md#prepared-cohort-validation-and-frame-plots--2026-11-24)
 
 The panel and Python can open a native MolSysViewer floating chart of checked
-pose coverage. A click selects the frame and refreshes its native pose
-evidence in the panel. Offline source tests verify that an unscored frame,
+pose coverage. A click selects the structure and refreshes its native pose
+evidence in the panel. Offline source tests verify that an unscored structure,
 a valid zero and a full-coverage exclusion clash retain distinct outcomes.
 [Linked plot workflow and evidence](viewer_addon_workflow.md#linked-frame-scores-in-the-addon--2026-11-24)
 
@@ -141,8 +145,8 @@ placed evaluation and fitting can capture the complete molecular source as
 H5MSM and run on that exact snapshot before publishing it.
 [Source capture and panel replay](viewer_addon_workflow.md#source-capture-and-panel-replay--2026-11-25)
 
-Frame scoring now supports exact H5MSM capture, replay and an independent
-trajectory with the retained native scores. The live plot path still serves
+Structure scoring now supports exact H5MSM capture, replay and an independent
+view with the retained native scores. The live plot path still serves
 interactive analysis of the current molecular view.
 [Trajectory workflow and host evidence](viewer_addon_workflow.md#portable-trajectory-scores--2026-11-25)
 
@@ -167,8 +171,8 @@ the native reader's output byte for byte.
 [Recoverable screening workflow](viewer_addon_workflow.md#recoverable-screening--2026-11-25)
 
 The Qt probe completed graphical recipe replay on Xvfb with Vulkan/SwiftShader.
-Its independent chart moved the visible result to frame 1, while the source
-stayed at frame 2. The settled-scene check passed and the early-selection
+Its independent chart moved the visible result to structure 1, while the source
+stayed at structure 2. The settled-scene check passed and the early-selection
 lifecycle defect has a minimal provider reproduction.
 [Qt workflow and evidence](viewer_addon_workflow.md#qt-webgl-and-panel-receiving--2026-11-25)
 · [MolSysViewer #369](https://git.uibcdf.org/MolI/molsysviewer/issues/369)

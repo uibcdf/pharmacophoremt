@@ -111,6 +111,19 @@ PharmacophoreMT panel explicitly in navigation, documentation and evidence.
 Integrate through the public addon and Viewer APIs. Route changes to native
 Studio or the shared card to MolSysViewer. See the [addon redesign plan](devguide/viewer_addon_redesign_plan.md#ownership-and-shared-operations).
 
+## Molecular structure terminology
+
+Use **structure** for a molecular system's general coordinate axis in UI
+text, API descriptions, diagnostics and documentation. This includes
+independent conformations, ensembles and the displayed structure in a viewer.
+Use `structure_index` and `structure_indices` for positions and distinguish
+them from structure IDs. Reserve **frame** for snapshots in molecular dynamics
+trajectories and exact identifiers from external contracts. Use **coordinate
+system** or **aligned coordinates** when discussing spatial alignment.
+Preserve existing callable names, event names and serialized keys.
+Follow the [MolSysMT data conventions](https://git.uibcdf.org/MolI/molsysmt/src/branch/main/AGENTS.md#data-conventions),
+available locally in `../molsysmt/AGENTS.md`.
+
 ## Public and internal argument contracts
 
 At Liliana's direction (2026-11-12), public callable APIs use ArgDigest and expose

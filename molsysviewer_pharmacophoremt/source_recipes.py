@@ -87,7 +87,7 @@ def _settings(operation, options):
     if not _integer(options["structure_index"], 0) or (
         state not in ("reference", "structure") and not _integer(state, 0)
     ):
-        raise ValueError("Supply the original frame and chemical state.")
+        raise ValueError("Supply the original structure index and chemical state.")
     if selector == "selection":
         if not _indices(options[selector]):
             raise ValueError("Supply the resolved source atom indices.")
@@ -109,7 +109,7 @@ def _settings(operation, options):
         operation == "score_frames"
         and options["score_method"] != "checked_pose_coverage@1"
     ):
-        raise ValueError("Choose checked_pose_coverage@1 for a frame score recipe.")
+        raise ValueError("Choose checked_pose_coverage@1 for a structure score recipe.")
     return options
 
 
@@ -152,7 +152,9 @@ def _fit_settings(options):
         or len(evaluations["structure_indices"]) > 8
         or len(evaluations["structure_indices"]) * settings["max_trials"] > 10_000
     ):
-        raise ValueError("Use up to eight frames and 10,000 total conformer trials.")
+        raise ValueError(
+            "Use up to eight structures and 10,000 total conformer trials."
+        )
 
 
 def _receive_document(document):
@@ -208,7 +210,7 @@ def _run(work, operation, source, query, options, source_identity):
 def _panel_axes(atoms, frames):
     if not _integer(atoms, 1, _PANEL_ATOMS) or not _integer(frames, 1, _PANEL_FRAMES):
         raise ValueError(
-            "Use Python for molecular sources above 4,096 atoms or 32 frames."
+            "Use Python for molecular sources above 4,096 atoms or 32 structures."
         )
 
 

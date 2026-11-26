@@ -649,7 +649,9 @@ def test_studio_placement_then_review_and_evaluate(tmp_path, monkeypatch):
     review = replies[-1]["review"]
     view.set_structure(1)
     widget.handle_action(view, "confirm_source", {"review": review, "model_id": key})
-    assert "Review the current system, frame and selection" in replies[-1]["message"]
+    assert (
+        "Review the current system, structure and selection" in replies[-1]["message"]
+    )
     view.set_structure(0)
     tags = view.shapes.tags()
 
@@ -669,6 +671,7 @@ def test_studio_placement_then_review_and_evaluate(tmp_path, monkeypatch):
     widget.on_mount(view)
     widget.handle_action(view, "refresh_pharmacophore", {})
     assert portable["query"]["sha256"] in replies[-1]["last_placed"]
+    assert "structure 0" in replies[-1]["last_placed"]
     with molsysviewer.MolSysView() as receiver:
         other = receiver.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
         result = []
@@ -1802,7 +1805,7 @@ def test_panel_model_comparison_pages_and_focus_keeps_compared_revisions(monkeyp
             model_id=reference, candidate=candidate, distance_tolerance="0.1 nm"
         )
         refused = action("compare_models", **settings)
-        assert "same coordinate frame" in refused["model_comparison_status"]
+        assert "same coordinate system" in refused["model_comparison_status"]
         first = action("compare_models", shared_frame=True, **settings)[
             "model_comparison_page"
         ]
@@ -2069,9 +2072,9 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
         }
         widget.handle_action(view, "review_frame_scores", values)
         token = sent[-1]["review"]
-        assert "all 3 loaded frames" in sent[-1]["result"]
+        assert "all 3 loaded structures" in sent[-1]["result"]
         widget.handle_action(view, "confirm_source", dict(values, review=token))
-        assert "3 of 3 frames scored" in sent[-1]["result"]
+        assert "3 of 3 structures scored" in sent[-1]["result"]
         analysis = ph.screening.frame_score_report()
         assert [frame["score"] for frame in analysis["frames"]] == [1.0, 0.0, 1.0]
         assert analysis["frames"][2]["report"]["excluded_volume_clashes"]
@@ -2091,18 +2094,20 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
         def fail_one(self, *args, **kwargs):
             if kwargs.get("structure_index") == 1:
                 raise PoseEvaluationError(
-                    pose_id=0, stage="source", reason="synthetic unavailable frame"
+                    pose_id=0, stage="source", reason="synthetic unavailable structure"
                 )
             return original_evaluate(self, *args, **kwargs)
 
         def forbidden(*args, **kwargs):
-            pytest.fail("Viewing retained frame evidence must not invoke the evaluator")
+            pytest.fail(
+                "Viewing retained structure evidence must not invoke the evaluator"
+            )
 
         monkeypatch.setattr(PoseEvaluator, "evaluate", forbidden)
         view.set_structure(1)
         assert sent[-1]["type"] == "phmt-frame-score"
         assert (
-            "Frame 1" in sent[-1]["frame_score"]
+            "Structure 1" in sent[-1]["frame_score"]
             and "coverage 0" in sent[-1]["frame_score"]
         )
         assert "Missing essential sites: [" in sent[-1]["frame_score"]
@@ -2112,7 +2117,7 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
         assert len(sent) == previous
         widget.on_mount(view)
         widget.handle_action(view, "refresh_pharmacophore", {})
-        assert "Frame 2" in sent[-1]["frame_score"]
+        assert "Structure 2" in sent[-1]["frame_score"]
 
         monkeypatch.setattr(PoseEvaluator, "evaluate", fail_one)
         incomplete = ph.screening.plot_frame_scores(model_id, selection="all")
@@ -2120,7 +2125,7 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
         assert [frame["score"] for frame in incomplete["frames"]] == [1.0, None, 1.0]
         view.set_structure(1)
         assert "Unscored · source" in sent[-1]["frame_score"]
-        assert "synthetic unavailable frame" in sent[-1]["frame_score"]
+        assert "synthetic unavailable structure" in sent[-1]["frame_score"]
         assert [card["tag"] for card in view.trajectory_plot.records()] == [
             "caller-owned"
         ]
@@ -2211,7 +2216,7 @@ def test_portable_frame_scores_replay_independently_on_exact_trajectory(
             receiver, "replay_recipe", {**values, "paths": {"source": str(relocated)}}
         )
         result = messages[-1]["replay_result"]
-        assert "Frame 1 · coverage 0" in result["text"]
+        assert "Structure 1 · coverage 0" in result["text"]
         assert result["trajectory_view"]["slot"] == "replay"
 
         def forbidden(*args, **kwargs):
@@ -2548,11 +2553,11 @@ def test_studio_conformer_fit_opens_the_original_frame_of_the_selected_result():
         )
         assert "total candidate trials" in replies[-1]["message"]
         widget.handle_action(view, "review_rigid_pose", payload)
-        assert "Prepared frames [1, 0]" in replies[-1]["result"]
+        assert "Prepared structures [1, 0]" in replies[-1]["result"]
         widget.handle_action(view, "confirm_source", {"review": replies[-1]["review"]})
         result = workspace.screening.last_studio_fit()
-        assert "2 of 2 frames evaluated" in replies[-1]["result"]
-        assert "selected frame 1" in replies[-1]["result"]
+        assert "2 of 2 structures evaluated" in replies[-1]["result"]
+        assert "selected structure 1" in replies[-1]["result"]
         assert result["report"]["best_conformer_index"] == 1
         np.testing.assert_allclose(
             puw.get_value(msm.get(result["original"], coordinates=True), to_unit="nm"),

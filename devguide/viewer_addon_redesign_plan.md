@@ -99,7 +99,7 @@ Displaying a caller-owned model projects the fields supplied for that
 operation. An explicit refresh can read later changes. Registering a model
 for authoring creates an independent native revision of its scientific fields
 through the public copy contract. That copy can retain a live molecular
-reference, so record the source and frame separately any time they affect a
+reference, so record the source and structure separately any time they affect a
 result. Use the model revision in an evaluation or run and keep that revision
 available after edits. Bind edits to their reviewed base revision so a stale
 panel or Python edit can be reviewed again before applying it. [Model copy and molecular reference ownership](live_reference_ownership.md#ownership-choices)
@@ -116,7 +116,7 @@ admission active. [Modular tools and ownership](../MOLSYSSUITE_GUIDE.md#modular-
 
 Offer **Use this view's system** and **Use active selection** in molecular task
 forms. Show the selected atoms, coordinate structure and effective chemical
-state before calculating. Seed a new draft from the visible frame and
+state before calculating. Seed a new draft from the displayed structure and
 selection when the user asks for them. Permit explicit overrides and multiple
 caller-supplied sources when the method requires them. A linked Python
 operation can read `view.molsys` through the host's public system-read boundary.
@@ -134,7 +134,7 @@ Resolve and record the molecular source, atom selection, structure, chemical
 state, units and applicable correspondence. Bind an addon panel draft to the values
 it displayed for review. At submission, revalidate the target, revisions and
 resolved values through the host's public read boundary. A changed selection,
-frame or state requires another review or an explicit decision to use the
+structure or state requires another review or an explicit decision to use the
 original verified input. Use independently owned or verifiable saved inputs
 for long-running work. Before attaching source-based geometry, verify the
 current scene against the input that actually produced the result. A suitable
@@ -143,12 +143,12 @@ Otherwise the result remains inspectable in its recorded context or an
 independent view. Managed edits provide host notifications. Direct molecular
 mutations require explicit reconciliation before reusing a bound result.
 Observe `on_frame_change` and managed sync notifications to invalidate or
-refresh drafts. Use the accepted frame event as context and verify visible
+refresh drafts. Use the reported structure index as context and verify visible
 geometry separately. Limit the managed read to resolving inputs or bounded
 reads. Release it before long work on a verified independent input and
 recheck applicability when presenting that result. [Live references](live_reference_ownership.md) ·
 [Viewer read and synchronization API](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/docs/content/developer/addons.md#coordinating-scientific-edits) ·
-[Frame notifications](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/molsysviewer/viewer/interaction.py#L161) ·
+[Structure change callback](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/molsysviewer/viewer/interaction.py#L161) ·
 [Viewer panel state isolation](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/docs/content/developer/addons.md#3-panel-state-isolation)
 
 ### Molecular readiness and preparation
@@ -190,7 +190,7 @@ correspondence. [Native extraction](https://git.uibcdf.org/MolI/molsysmt/src/com
 
 Allow **Open pharmacophore** and **Add site** on an existing view and on an
 empty canvas. Accept a native model, a supported file or independently supplied
-sites. Attach external geometry in a declared coordinate frame. If its mapping
+sites. Attach external geometry in a declared coordinate system. If its mapping
 to the current system is unknown, allow viewing the original coordinates as
 independent geometry, or let the user supply an explicit association or
 alignment. Place sites in a named overlay with independent visibility, color,
@@ -216,7 +216,7 @@ geometry and provenance and can construct a site without a canvas gesture.
 
 | Placement | Interaction and required data |
 | --- | --- |
-| Molecular selection | Choose an atom, selection or explicit center rule on the visible structure. Use two selected points for a direction or three for a plane when the geometry requires it. Preserve the resolved geometry, source atom identities and frame. |
+| Molecular selection | Choose an atom, selection or explicit center rule on the visible structure. Use two selected points for a direction or three for a plane when the geometry requires it. Preserve the resolved geometry, source atom identities and structure. |
 | Coordinates | Enter centers or endpoints with units, and a direction, normal and positive dimensions where applicable. The same route works without a molecule. |
 | Free placement | Use a visible work plane or an explicit depth rule to place a point in space. Preview translation, orientation and size controls with editable coordinates before committing. Qualify the public host interaction for continuous placement and dragging. Raise a concrete gap with MolSysViewer if this requires a new general capability. |
 
@@ -301,10 +301,10 @@ admitted inputs, host capabilities and matching Python and panel tests.
 | Addon panel task | Public PharmacophoreMT work | What the user can inspect |
 | --- | --- | --- |
 | **Models and manual sites** | Native model readers, `InteractionSite` and public copy, composition and curation tools. | Several models, site shapes and constraints, visual filters, variants and source atoms. Link list selection to the scene and support the reverse link where the host supplies stable picking identity. |
-| **Build from one ligand** | `modeler.get_features`, `from_feature_inventory` and `from_ligand` on a prepared ligand frame. | Recognized families, source atoms, chosen sites and the resulting model. |
+| **Build from one ligand** | `modeler.get_features`, `from_feature_inventory` and `from_ligand` on a prepared ligand structure. | Recognized families, source atoms, chosen sites and the resulting model. |
 | **Build a consensus** | `modeler.from_aligned_ligands`, `from_aligned_ligand_cliques` or `from_rigid_ligands` on prepared ligand records. | Accepted inputs, supporting ligands per site, alternative hypotheses and search limits. |
 | **Build from a receptor or complex** | `modeler.from_receptor_projections`, `from_receptor_features` and exclusion tools for receptor features. Use `from_interactions` or `ComplexBasedModeler` for supplied or named observations. | Source features or observations, selected projections, omitted participants and explicit exclusions. |
-| **Evaluate or compare** | `screening.PoseEvaluator`, `RigidPoseSearch`, `ConformerScreening` and `compare_pharmacophores` in the method's admitted frame and geometry. | Original and candidate poses, assigned and unfilled sites, distances and angles where available, exclusion vetoes, score definition, limits and completion. |
+| **Evaluate or compare** | `screening.PoseEvaluator`, `RigidPoseSearch`, `ConformerScreening` and `compare_pharmacophores` with the structures and geometry admitted by the method. | Original and candidate poses, assigned and unfilled sites, distances and angles where available, exclusion vetoes, score definition, limits and completion. |
 | **Libraries and screening** | `screening.screen_prepared` for incremental results or a prepared run plan and `PreparedScreeningRun` for saved work. | Source and occurrence identities, preparation, query revision and settings, followed by progress, failures and recoverable checkpoints. |
 | **Results and validation** | `ScreeningRunView`, public summary and comparison tools, `validation.RetrospectiveValidator` and `LeaveOneOutValidator`. | Bounded result pages, explicit ranking, saved pose geometry when available, and cohort metrics with evaluated denominators. |
 
@@ -331,7 +331,7 @@ Prepare the result in the host-supplied view and present it on request.
 Retain the scientific result if presentation fails, close discarded
 unpresented views, and let the host manage the lifetime of presented
 views. For conformer results indexed by the loaded structures, consider
-`view.trajectory_plot` with the qualified frame correspondence and retained
+`view.trajectory_plot` with the verified structure correspondence and retained
 calculation details. Use result tables and cohort plots for rankings and
 validation metrics whose axes are work items or thresholds. [Independent result views](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/docs/content/developer/addons.md#presenting-an-independent-result-view) ·
 [Trajectory plot](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/docs/content/user/overlays/trajectory_plot.md)
@@ -423,20 +423,20 @@ it becomes available. [User workflow](../docs/content/user/chemical_libraries.md
 
 ## Interactive result plots
 
-Use MolSysViewer's public `view.trajectory_plot` for native per-frame
+Use MolSysViewer's public `view.trajectory_plot` for native per-structure
 evidence from the same loaded system. Start with checked pose coverage.
 Keep score criterion, units, query revision, selection, source identity and
-the original-to-loaded frame mapping available. A click selects the loaded
-frame and can drive a focused assignment or exclusion inspection through the
-public frame-change event. Qualify the plotted data and confirmed Viewer
-frame together. The plot accepts finite values for every loaded frame. A
-separate subset view can carry the known frame mapping when evaluations are
+the original-to-loaded structure mapping available. A click selects the loaded
+structure and can drive a focused assignment or exclusion inspection through the
+public `on_frame_change` callback. Qualify the plotted data and confirmed Viewer
+structure together. The plot accepts finite values for every loaded structure. A
+separate subset view can carry the known structure mapping when evaluations are
 missing. Keep failures and pending work in their original native results.
 [Trajectory plot contract](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/docs/content/user/overlays/trajectory_plot.md)
 
 For chemical-library results and leave-one-out rounds, use result and pose
 identities to open the corresponding independent molecular view. A ranked
-result, original sample, threshold and loaded frame have different identities.
+result, original sample, threshold and loaded structure have different identities.
 ROC or enrichment selections can inspect a set of outcomes at a threshold.
 Qualify a public host contract for these other chart interactions before
 promising them as floating cards. PharmacophoreMT supplies scores and saved
@@ -458,7 +458,7 @@ separately if required. [Persistence fidelity](persistence_fidelity.md) ·
 Use Viewer state for the visual scene, an optional Viewer session for the
 scene plus molecules, and native PharmacophoreMT assets for scientific work.
 Use live async capture when a saved scene must match the current rendered
-camera and frame. Static HTML is a visual result. Live authoring and execution
+camera and displayed structure. Static HTML is a visual result. Live authoring and execution
 require a supported Python host. Opening a native model in a view preserves
 its molecular system, camera, selection and other graphics. Reopening the
 same saved revision reuses its existing projection in that view. Add a
@@ -478,7 +478,7 @@ operations. [Viewer state and live capture](https://git.uibcdf.org/MolI/molsysvi
 
 Provide **Copy Python recipe** or export an equivalent operation description
 for each complete addon panel workflow. Derive it from the actual choices used by
-the shared operation, including selections, frame, state, units, score,
+the shared operation, including selections, structure, state, units, score,
 method, limits and referenced artifacts. Replaying a recipe is an explicit
 user action. Deliver simple recipe replay with the first workflows. Extend
 it to a portable project when the native model, source and run references can
@@ -546,7 +546,7 @@ receiving where applicable.
   report any site without a qualified projection. Save an edited variant and
   reopen it twice in the same view. Check that its overlay appears once and
   that the evaluated model revision, the original molecular scene and
-  caller-owned graphics are preserved. Change the selected frame between
+  caller-owned graphics are preserved. Change the displayed structure between
   preview and confirmation to exercise the review guard. Check state
   resolution on an input whose reference and structure-associated states differ.
   Simulate a render failure after a completed evaluation and recover only the
@@ -580,7 +580,7 @@ on the delivered scope and the existing mature-series roadmap.
   visible glyphs. Use explicit physical units and declared numerical tolerances.
 - Check rendering of distinct shape types and overlapping models, the selected
   and generated site-to-atom maps, repeated render and clear, source replacement,
-  frame and state changes, failed edits, and empty scenes. Include two sites of
+  structure and state changes, failed edits, and empty scenes. Include two sites of
   the same feature kind and check the picked identity when that path is offered.
   Move, rename, delete and undo a scene layer or shape through native Studio,
   then verify that the addon refreshes its state and preserves unrelated

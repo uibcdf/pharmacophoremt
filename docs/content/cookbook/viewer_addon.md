@@ -25,7 +25,7 @@ The default display uses an oriented outline. Filled display requires
 MolSysViewer's oriented aromatic glyph support.
 [MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361)
 
-Use the outline when you need the camera to frame the full radius of a
+Use the outline when you need the camera to show the full radius of a
 large disk. [MolSysViewer #371](https://git.uibcdf.org/MolI/molsysviewer/issues/371)
 
 Use **Add a site** to choose a chemical feature and geometry separately.
@@ -37,8 +37,8 @@ not affect matching.
 
 On a prepared molecular system, enter a MolSysMT ligand selection or use
 the active atom selection. Under **Build and evaluate**, review the atoms,
-frame and state policy before running ligand modeling or placed-pose
-evaluation. Choose a model revision before evaluating. The evaluation
+structure and chemical-state policy before running ligand modeling or
+placed-pose evaluation. Choose a model revision before evaluating. The evaluation
 shows assignments, unfilled essential sites and exclusion clashes. The panel
 provides a Python recipe with the reviewed input options. **Last placed
 evaluation** continues to identify the evaluated query when you select or
@@ -57,15 +57,15 @@ builder uses the analyses' recorded coverage and chemistry.
 In **Build and evaluate → Ligand consensus**, enter one MolSysMT selection
 per prepared ligand in the visible structure. The selections must be distinct.
 Choose **Aligned to the first ligand** or **Aligned, alternative hypotheses**
-when all ligands already share a frame. **Rigid consensus** fits the ligands
-through the native solver. Review the support threshold, center tolerance and
+when the ligand coordinates are already aligned. **Rigid consensus** fits the
+ligands through the native solver. Review the support threshold, center tolerance and
 calculation bounds before running. Each hypothesis has its own revision, and
 **Inspect sites** shows which ligands support the consensus sites.
 
 To compare positions, choose a query revision and enter the candidate
 selection under **Fit a ligand pose**. Leave the conformer list empty for the
-current frame or enter up to eight zero-based frame indices for the same
-reviewed atoms. The report retains the per-frame status and distinguishes
+current structure or enter up to eight zero-based structure indices for the same
+reviewed atoms. The report retains the status of each structure and distinguishes
 failed evaluations from unmatched poses. Choose **Original** or **Fitted**,
 prepare the view, then open it in a destination offered by the host. A fitted
 view is available when the selected result contains an alignment. The latest
@@ -84,8 +84,8 @@ Choose **Show evaluated query**, then **Focus** in a row to move the camera to
 that query site. **Select** replaces the view's active atom selection with the
 ligand atoms assigned to that row or the atom involved in its clash. The
 inspector uses the evaluated revision even if you choose another revision in
-the model selector. You can still read the report after switching frames.
-Scene actions require the evaluated molecular system, frame and chemical
+the model selector. You can still read the report after switching structures.
+Scene actions require the evaluated molecular system, structure and chemical
 state. The native placed-pose report records distances and the assignment
 outcome. Observed angles are unavailable in that report.
 
@@ -98,8 +98,8 @@ selects the original atoms from the first assignment in that report.
 
 Choose the reference under **Models and overlays → Model revision** and the
 other model under **Compare models → Candidate**. Confirm that their coordinates
-share a frame. You can enter a center distance tolerance with units, such as
-`0.1 nm`. The default is `0.15 nm`. The native comparison uses positive
+use the same coordinate system. You can enter a center distance tolerance with
+units, such as `0.1 nm`. The default is `0.15 nm`. The native comparison uses positive
 Point and Sphere sites in their supplied positions. [Comparison method](symmetric_model_comparison.md)
 
 Browse **Matched pairs**, **Unpaired reference sites** or **Unpaired candidate
@@ -113,7 +113,7 @@ revision IDs and the complete native report.
 ## Use the same view from Python
 
 After a reviewed operation, **Copy Python recipe** copies its resolved
-selection, frame and operation settings. Evaluation and fit recipes also
+selection, structure index and operation settings. Evaluation and fit recipes also
 include their original native query revision. Run the snippet in a notebook
 with the original molecular system loaded in `view`.
 
@@ -121,7 +121,7 @@ with the original molecular system loaded in `view`.
 
 In **Build and evaluate**, enter a new `.h5msm` path under **Save molecular
 snapshot for replay** before reviewing the operation. The review lists the
-resolved atom selection, original frame and chemical state. **Run reviewed
+resolved atom selection, original structure index and chemical state. **Run reviewed
 operation** captures the complete molecular system, reads it back and runs
 the native operation against that snapshot. Use **Download source recipe**
 after success. Move the JSON and H5MSM together, or provide the relocated
@@ -130,7 +130,7 @@ H5MSM path when replaying.
 Source recipes cover ligand, consensus, receptor and stored-observation
 complex modeling, placed evaluation, and rigid or conformer fitting. They
 retain the operation settings and the original native query for evaluation
-and fitting. Frame scoring can capture the complete loaded trajectory in
+and fitting. Structure scoring can capture the complete loaded source in
 the same way.
 
 Python callers can request the same capture from the current view:
@@ -177,7 +177,7 @@ ph.models.save(revision, "ligand-query.json")
 Use `ph.modeler.from_ligands(selections=[first, second])` for aligned
 selections from the view. For separately prepared systems, pass a list of
 native ligand records with `ligand_id`, `molecular_system` and each record's
-selection, frame and chemical state. Choose `method="aligned_cliques"` or
+selection, structure index and chemical state. Choose `method="aligned_cliques"` or
 `method="rigid"` to receive the corresponding native hypotheses and report.
 
 ```python
@@ -287,7 +287,7 @@ run_id = ph.screening.attach_pubchem3d_pilot(
 
 In the PharmacophoreMT panel, expand **Prepared library screening** and review
 **PubChem3D pilot**.
-It uses rigid `seeded_hit` for frame 0 of the supplied reference state. The
+It uses rigid `seeded_hit` for structure 0 of the supplied reference state. The
 review lists the exact three conformers. Saved inspection retains them in
 the received order. The addon delegates capture, execution and saved reading
 to `LocalPreparedScreeningRun`. Use the [same workflow without MolSysViewer](recoverable_prepared_screening.md#run-in-a-bounded-local-process)
@@ -407,7 +407,7 @@ Python callers can capture the same recipe and result using
 recipe mapping or JSON text.
 
 The panel accepts recipe JSON up to 4 MiB, saved runs up to 8 MiB each and
-molecular snapshots up to 32 MiB, 4,096 atoms and 32 frames. Use Python
+molecular snapshots up to 32 MiB, 4,096 atoms and 32 structures. Use Python
 for larger files and sources. Source recipes retain the supported operation
 profiles and their declared search bounds.
 
@@ -469,20 +469,20 @@ Here `document` is the decoded JSON file from the panel example.
 
 Open **Validate prepared ligands** in the PharmacophoreMT panel. Enter one
 MolSysMT atom selection per complete ligand. These selections share the
-displayed frame and reference chemical state and must be disjoint.
+displayed structure and reference chemical state and must be disjoint.
 
 - **Retrospective** evaluates the selected query on the supplied active and
   decoy placements. Add at least one of each, up to eight total. The panel
   displays original and evaluated class counts, failures, per-input scores
   and the native AUC, BEDROC and enrichment factors.
-- **Leave one out** uses three to five prepared active ligands in a common
-  aligned frame. Confirm the alignment and choose the minimum consensus
+- **Leave one out** uses three to five prepared active ligands with
+  aligned coordinates. Confirm the alignment and choose the minimum consensus
   sites. The native tool builds aligned clique consensus on each training
   set and evaluates its first hypothesis on the held-out ligand. The report
   shows every round, including rounds with no hypothesis.
 
-Select **Review validation** and check the frame and cohort before running.
-The panel profile accepts sources of up to 256 atoms and 64 frames, and
+Select **Review validation** and check the structure and cohort before running.
+The panel profile accepts sources of up to 256 atoms and 64 structures, and
 ligand selections of up to 64 atoms. For broader jobs, use the Python API
 under `ph.validation`. `capture_ligands` extracts approved selections from
 the view. `retrospective` and `leave_one_out` also accept independently
@@ -491,23 +491,24 @@ successful panel result in Python with `ph.validation.last_panel_report()`.
 The native recipes explain [retrospective metrics](retrospective_validation.md)
 and [leave-one-out recall](ligand_based_modeler.md#leave-one-ligand-out).
 
-## Explore frame scores in a floating plot
+(explore-frame-scores-in-a-floating-plot)=
+## Explore structure scores in a floating plot
 
 In **Add-ons → PharmacophoreMT → Build and evaluate**, select a model and
-enter the candidate atom selection. Choose **Review frame scores** and then
+enter the candidate atom selection. Choose **Review structure scores** and then
 **Run reviewed operation**. The analysis uses the same selected atoms in
-every loaded frame. Click a point in the floating chart to move the viewer to
-that frame. The panel shows the assignments, missing essential sites and
+every loaded structure. Click a point in the floating chart to show that
+structure. The panel shows the assignments, missing essential sites and
 exclusion clashes for the displayed pose. Checked pose coverage measures the
 matched sites. An exclusion clash can still reject a pose with full coverage.
 If the panel covers the chart, use MolSysViewer's **Dock panel (Split)**
 control and drag the chart by its title to place it beside the evaluation.
 
-This route accepts 2–32 prepared frames, a displayed system of up to 256
-atoms, 1–64 candidate atoms and a model with up to 64 sites. If any frame
-cannot be scored, use the normal frame controls to inspect the retained
-outcomes. The native chart requires a finite score for every loaded frame.
-**Clear frame scores** removes this analysis and its associated card.
+This route accepts 2–32 prepared structures, a displayed system of up to 256
+atoms, 1–64 candidate atoms and a model with up to 64 sites. If any structure
+cannot be scored, use the viewer's structure controls to inspect the retained
+outcomes. The native chart requires a finite score for every loaded structure.
+**Clear structure scores** removes this analysis and its associated card.
 
 From Python, `ph.screening.plot_frame_scores(query_id, selection="all")`
 opens the same card and returns the evaluation. Read the latest report with
@@ -515,9 +516,9 @@ opens the same card and returns the evaluation. Read the latest report with
 session. After the molecular source changes, the panel marks the retained
 report as historical. Run a new review to analyze the new source.
 
-For additional control over the figure, pass your own per-frame series to
+For additional control over the figure, pass your own per-structure series to
 MolSysViewer's public trajectory plot. Replace `query_id` and `selection`
-with the model and candidate atom selection for the loaded frames.
+with the model and candidate atom selection for the loaded structures.
 
 ```python
 import molsysmt as msm
@@ -527,43 +528,44 @@ ph = view.addons.pharmacophoremt
 selection = "all"
 scores = [
     get_screening_score(
-        ph.screening.evaluate(query_id, selection=selection, structure_index=frame),
+        ph.screening.evaluate(query_id, selection=selection, structure_index=index),
         score_method="checked_pose_coverage",
     )
-    for frame in range(msm.get(view.molsys, n_structures=True))
+    for index in range(msm.get(view.molsys, n_structures=True))
 ]
 view.trajectory_plot.show(
-    {"Checked pose coverage": scores}, title="Pharmacophore frame scores",
-    y_label="coverage", tag="pharmacophoremt:frame-scores",
+    {"Checked pose coverage": scores}, title="Pharmacophore structure scores",
+    y_label="coverage", tag="example-structure-scores",
 )
 ```
 
-Click a point to move the view to its frame. MolSysViewer requires one finite
+Click a point to show its structure. MolSysViewer requires one finite
 value per loaded structure. Keep failed or missing outcomes in the native
 report. To plot a subset with valid scores, load those structures into a
-separate view in the same order and pass the original frame indices as `x`.
+separate view in the same order and pass the original structure indices as `x`.
 
-### Replay an exact trajectory analysis
+(replay-an-exact-trajectory-analysis)=
+### Replay exact structure scores
 
 To make the analysis portable, enter a new H5MSM path under **Save molecular
-snapshot for replay**, then use **Review frame scores** and **Run reviewed
-operation**. The recipe stores the query, the frame where the atom selection
-was resolved, the selected indices, the chemical state and the
+snapshot for replay**, then use **Review structure scores** and **Run reviewed
+operation**. The recipe stores the query, the structure index where the atom
+selection was resolved, the selected indices, the chemical state and the
 `checked_pose_coverage@1` criterion. The same selection is evaluated across
-every frame of the exact captured source.
+every structure of the exact captured source.
 
-After capture or replay, choose **Prepare trajectory view** and one of the
-destinations offered by the host. The independent view shows the query and
-trajectory. Clicking a point on its chart seeks the corresponding frame in
-that view. If some frames are unscored, inspect their retained reports using
-the frame controls and the PharmacophoreMT panel in the independent view.
+After capture or replay, choose **Prepare a view of scored structures** and one
+of the destinations offered by the host. The independent view shows the query
+and captured structures. Clicking a point on its chart shows the corresponding
+structure. If some structures are unscored, browse them with the viewer's
+structure controls and read their reports in the PharmacophoreMT panel.
 The Viewer molecular scene displays reference-state chemistry.
 
-Python can evaluate frames directly with `ph.screening.score_frames()` or
+Python can evaluate structures directly with `ph.screening.score_frames()` or
 recover the exact captured source with `ph.recipes.replay_file()`. Pass the
 replayed `result` to `ph.scene.prepare_frame_scores()` to prepare the
-independent presentation. The result includes the trajectory, query and the
-native report for each frame.
+independent presentation. The result includes the molecular source, query and
+the native report for each structure.
 
 ## Save and reopen a screening project
 
@@ -603,7 +605,7 @@ work changes the database, save a new manifest for the updated evidence.
 
 MolSysViewer saves the molecular system and visual scene in a separate
 `.msv` session. For a displayed notebook view, capture its live camera and
-frame using a later cell:
+structure using a later cell:
 
 ```python
 await view.save_session_async("scene.msv")

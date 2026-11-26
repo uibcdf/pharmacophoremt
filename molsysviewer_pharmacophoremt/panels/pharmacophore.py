@@ -189,7 +189,7 @@ function render({ model, el }) {
         <summary>Build and evaluate</summary>
         <label>MolSysMT atom selection <input id="pharmt-selection" placeholder="Use active selection"></label>
         <label>Chemical state
-          <select id="pharmt-state"><option value="reference">Reference</option><option value="structure">Associated with frame</option></select>
+          <select id="pharmt-state"><option value="reference">Reference</option><option value="structure">Associated with the structure</option></select>
         </label>
         <label>Explicit state index <input id="pharmt-state-index" type="number" min="0" step="1" placeholder="Optional"></label>
         <label for="pharmt-source-snapshot">Save molecular snapshot for replay</label>
@@ -197,7 +197,7 @@ function render({ model, el }) {
         <div class="pharmt-actions">
           <button data-action="review_build">Review ligand query</button>
           <button data-action="review_evaluate">Review placed pose</button>
-          <button data-action="review_frame_scores">Review frame scores</button>
+          <button data-action="review_frame_scores">Review structure scores</button>
           <button data-action="inspect_chemistry">Inspect chemistry</button>
           <button data-action="confirm_source" disabled>Run reviewed operation</button>
         </div>
@@ -222,7 +222,7 @@ function render({ model, el }) {
             <option value="aligned_cliques">Aligned, alternative hypotheses</option>
             <option value="rigid">Rigid consensus</option>
           </select></label>
-          <label><input id="pharmt-aligned-frame" type="checkbox"> Ligands already share an aligned frame</label>
+          <label><input id="pharmt-aligned-frame" type="checkbox"> Ligand coordinates are already aligned</label>
           <label>Minimum supporting ligands <input id="pharmt-min-support" type="number" value="2" min="2" max="8" step="1"></label>
           <label>Center tolerance <input id="pharmt-consensus-tolerance" value="1.5 angstrom"></label>
           <button data-action="review_consensus">Review ligand consensus</button>
@@ -230,7 +230,7 @@ function render({ model, el }) {
         <details class="pharmt-task">
           <summary>Fit a ligand pose</summary>
           <label>Maximum rigid trials <input id="pharmt-pose-trials" type="number" value="1000" min="1" max="10000" step="1"></label>
-          <label>Prepared conformer frames <input id="pharmt-conformer-frames" placeholder="Current frame, or e.g. 0, 3, 5"></label>
+          <label>Prepared structure indices <input id="pharmt-conformer-frames" placeholder="Current structure or e.g. 0, 3, 5"></label>
           <button data-action="review_rigid_pose">Review rigid fitting</button>
         </details>
         <pre id="pharmt-result" aria-live="polite"></pre>
@@ -255,7 +255,7 @@ function render({ model, el }) {
         </details>
         <div id="pharmt-frame-evidence" hidden>
           <pre id="pharmt-frame-report" aria-live="polite"></pre>
-          <button data-action="clear_frame_scores">Clear frame scores</button>
+          <button data-action="clear_frame_scores">Clear structure scores</button>
         </div>
         <div id="pharmt-poses" hidden>
           <p id="pharmt-pose-label"></p>
@@ -277,7 +277,7 @@ function render({ model, el }) {
         <label for="pharmt-candidate">Candidate</label>
         <select id="pharmt-candidate"></select>
         <label>Center distance tolerance <input id="pharmt-model-tolerance" placeholder="0.15 nm"></label>
-        <label><input type="checkbox" id="pharmt-shared-frame"> Both models use the same frame</label>
+        <label><input type="checkbox" id="pharmt-shared-frame"> Both models use the same coordinate system</label>
         <button data-action="compare_models">Compare with selected model</button>
         <p id="pharmt-comparison" aria-live="polite"></p>
         <p id="pharmt-model-comparison-status" role="status"></p>
@@ -445,9 +445,9 @@ function render({ model, el }) {
         <div id="pharmt-trajectory-replay"></div>
       </details>
       <div id="pharmt-trajectory-view" hidden>
-        <button data-action="prepare_trajectory_view">Prepare trajectory view</button>
-        <button data-trajectory-destination="notebook">Show trajectory below the notebook cell</button>
-        <button data-trajectory-destination="window">Open trajectory in a window</button>
+        <button data-action="prepare_trajectory_view">Prepare a view of scored structures</button>
+        <button data-trajectory-destination="notebook">Show scored structures below the notebook cell</button>
+        <button data-trajectory-destination="window">Open scored structures in a window</button>
         <p id="pharmt-trajectory-status" role="status"></p>
       </div>
       <details class="pharmt-task">
@@ -457,7 +457,7 @@ function render({ model, el }) {
           <option value="retrospective">Retrospective</option>
           <option value="loo">Leave one out</option>
         </select>
-        <p>Use distinct complete ligands in the displayed frame and reference chemical state.</p>
+        <p>Use distinct complete ligands in the displayed structure and reference chemical state.</p>
         <label for="pharmt-validation-actives">Active ligand selections, one per line</label>
         <textarea id="pharmt-validation-actives" rows="3"></textarea>
         <div id="pharmt-validation-decoys-group">
@@ -465,7 +465,7 @@ function render({ model, el }) {
           <textarea id="pharmt-validation-decoys" rows="3"></textarea>
         </div>
         <div id="pharmt-validation-loo-options" hidden>
-          <label><input type="checkbox" id="pharmt-validation-aligned"> Ligands already share an aligned frame</label>
+          <label><input type="checkbox" id="pharmt-validation-aligned"> Ligand coordinates are already aligned</label>
           <label>Minimum consensus sites <input type="number" id="pharmt-validation-sites" value="1" min="1" max="8" step="1"></label>
         </div>
         <div class="pharmt-actions">
@@ -1755,7 +1755,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             report = evaluation["report"]
             state["last_placed"] = (
                 f"Last placed evaluation · {evaluation['model_name']} · {report['status']}"
-                f" · frame {report['structure_index']}\nQuery SHA-256 {evaluation['query_sha256']}"
+                f" · structure {report['structure_index']}\nQuery SHA-256 {evaluation['query_sha256']}"
             )
         self.send(
             {
@@ -1961,7 +1961,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 for field, record in report["fields"].items()
             )
             state = {
-                "result": f"Frame {report['structure_index']} · state {report['chemical_state_index']}"
+                "result": f"Structure {report['structure_index']} · state {report['chemical_state_index']}"
                 f" ({report['chemical_state_status']})\n{states}",
                 "review": None,
                 "recipe": "",
@@ -2033,7 +2033,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         if action == "compare_models":
             if values.get("shared_frame") is not True:
                 raise ValueError(
-                    "Confirm that both models use the same coordinate frame."
+                    "Confirm that both models use the same coordinate system."
                 )
             reference = self._selected(values.get("model_id"))
             candidate = self._selected(values.get("candidate"))
@@ -2471,14 +2471,16 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
     def _trajectory_lines(report):
         frames = report["frames"]
         scored = sum(row["score"] is not None for row in frames)
-        lines = [f"{scored} of {len(frames)} frames scored · {report['score_method']}"]
+        lines = [
+            f"{scored} of {len(frames)} structures scored · {report['score_method']}"
+        ]
         lines.extend(
-            f"Frame {row['structure_index']} · "
+            f"Structure {row['structure_index']} · "
             + ("unscored" if row["score"] is None else f"coverage {row['score']:.6g}")
             for row in frames
         )
         if scored != len(frames):
-            lines.append("Use trajectory controls to inspect unscored frames.")
+            lines.append("Use the structure controls to inspect unscored structures.")
         if report["chemical_state"] != "reference":
             lines.append("The molecular scene displays reference-state chemistry.")
         return lines
@@ -2507,7 +2509,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         record = getattr(self, "_retained_trajectory", None)
         if record is None or token != record["token"]:
             raise ValueError(
-                "Capture or replay the frame scores before preparing a view."
+                "Capture or replay the structure scores before preparing a view."
             )
         host = view.addons.manager.presentations
         if not host.destinations:
@@ -2532,7 +2534,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
     def _saved_pose_label(inspection):
         work = inspection["work"]["work_item"]
         frame = inspection["report"]["structure_index"]
-        return f"{work['work_key']} · {work['occurrence_key']} · frame {frame}"
+        return f"{work['work_key']} · {work['occurrence_key']} · structure {frame}"
 
     def _project_action(self, workspace, action, values):
         view = workspace._view()
@@ -2635,7 +2637,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 )
             if values.get("aligned_frame") is not True:
                 raise ValueError(
-                    "Confirm that the active ligands already share an aligned frame."
+                    "Confirm that the active ligand coordinates are already aligned."
                 )
             minimum = values.get("min_sites")
             if type(minimum) is not int or not 1 <= minimum <= 8:
@@ -2652,7 +2654,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             atoms, frames = msm.get(source, n_atoms=True, n_structures=True)
             if atoms > 256 or frames > 64:
                 raise ValueError(
-                    "Use Python for systems larger than 256 atoms or 64 frames."
+                    "Use Python for systems larger than 256 atoms or 64 structures."
                 )
             groups = _ligand_selections(source, selections, frame, state)
             if any(len(group) > 64 for group in groups):
@@ -2680,7 +2682,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             validation_request=values.get("validation_request"),
             validation_review=token,
             validation_plan=(
-                f"{method}\nFrame {frame} · reference chemical state · "
+                f"{method}\nStructure {frame} · reference chemical state · "
                 f"{len(actives)} active · {len(decoys)} decoy\n"
                 + " · ".join(
                     f"Ligand {index}: {len(group)} atoms"
@@ -2698,7 +2700,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             or review[1] != workspace._source_key()
         ):
             raise ValueError(
-                "Review the current cohort and frame before running validation."
+                "Review the current cohort and structure before running validation."
             )
         _, _, kind, model_id, groups, frame, active_count, modeler_options = review
         if model_id is not None and model_id != values.get("model_id"):
@@ -2745,7 +2747,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
 
         if kind == "loo":
             rows = [
-                f"Leave one out · frame {frame}",
+                f"Leave one out · structure {frame}",
                 f"{report['n_retrieved']} of {report['n_molecules']} retrieved · recall {show(report['loo_recall'])}",
             ]
             for row in report["rounds"]:
@@ -2758,7 +2760,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
 
         active_count, decoy_count = report["n_actives"], report["n_decoys"]
         rows = [
-            f"Placed retrospective · frame {frame} · {report['score_method']}",
+            f"Placed retrospective · structure {frame} · {report['score_method']}",
             f"{report['n_evaluated']} of {active_count + decoy_count} evaluated · {report['n_failed']} failed",
             f"Actives evaluated {report['n_actives_evaluated']} of {active_count} · decoys evaluated {report['n_decoys_evaluated']} of {decoy_count}",
             " · ".join(
@@ -3175,7 +3177,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             projection,
             snapshot,
         )
-        result = f"Frame {frame} · chemical state {chemical_state}"
+        result = f"Structure {frame} · chemical state {chemical_state}"
         if action == "review_consensus":
             details = " · ".join(
                 f"ligand {index}: {len(atoms)} atoms"
@@ -3202,13 +3204,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         elif action == "review_rigid_pose":
             if projection["method"] == "conformers":
                 result += (
-                    f"\nPrepared frames {frames} · up to {trials} candidate trials per frame"
-                    "\nEach frame uses the displayed atom selection."
+                    f"\nPrepared structures {frames} · up to {trials} candidate trials per structure"
+                    "\nEach structure uses the displayed atom selection."
                 )
             else:
                 result += f"\nRigid fit · up to {trials} candidate trials · supplied pose checked separately"
         elif action == "review_frame_scores":
-            result += f"\nChecked pose coverage for all {projection['frame_count']} loaded frames. The reviewed atom selection is fixed."
+            result += f"\nChecked pose coverage for all {projection['frame_count']} loaded structures. The reviewed atom selection is fixed."
         if snapshot is not None:
             result += f"\nMolecular snapshot · {snapshot}"
         self._refresh_workspace(
@@ -3231,7 +3233,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         if method not in source_recipes.CONSENSUS_LIMITS:
             raise ValueError("Choose a consensus method.")
         if method != "rigid" and values["aligned_frame"] is not True:
-            raise ValueError("Confirm that the ligands already share an aligned frame.")
+            raise ValueError("Confirm that the ligand coordinates are already aligned.")
         if type(support) is not int or not 2 <= support <= len(selections):
             raise ValueError(
                 "Supporting ligands must be between two and the number of selections."
@@ -3259,10 +3261,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             frames = [int(part) for part in text.split(",")]
         except (AttributeError, ValueError) as error:
             raise ValueError(
-                "Enter comma-separated, zero-based conformer frame indices."
+                "Enter comma-separated, zero-based structure indices."
             ) from error
         if not 1 <= len(frames) <= 8 or len(set(frames)) != len(frames):
-            raise ValueError("Choose up to eight distinct prepared frames in Studio.")
+            raise ValueError("Choose up to eight distinct prepared structures.")
         count = workspace._read(
             lambda source, *_: msm.get(source, n_structures=True),
             None,
@@ -3271,7 +3273,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             "reference",
         )
         if any(frame < 0 or frame >= count for frame in frames):
-            raise ValueError(f"Choose conformer frames between 0 and {count - 1}.")
+            raise ValueError(f"Choose structure indices between 0 and {count - 1}.")
         return frames
 
     def _show_first_hypothesis(self, workspace, models, *, result, recipe, **state):
@@ -3302,7 +3304,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             or workspace._source_key() != review[1]
         ):
             raise ValueError(
-                "Review the current system, frame and selection before running."
+                "Review the current system, structure and selection before running."
             )
         (
             _,
@@ -3351,10 +3353,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     model_id, **score_options
                 )
                 scored = sum(row["score"] is not None for row in report["frames"])
-                summary = f"{scored} of {len(report['frames'])} frames scored."
+                summary = f"{scored} of {len(report['frames'])} structures scored."
                 if not report["plotted"]:
                     summary += (
-                        " Use the trajectory controls to inspect unscored frames."
+                        " Use the structure controls to inspect unscored structures."
                     )
             else:
                 options["score_method"] = "checked_pose_coverage@1"
@@ -3433,12 +3435,16 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 ensemble = report["ensemble"]
                 best = report["best_conformer_index"]
                 result += (
-                    f"\n{ensemble['n_evaluated']} of {ensemble['n_requested']} frames evaluated"
+                    f"\n{ensemble['n_evaluated']} of {ensemble['n_requested']} structures evaluated"
                     f" · {ensemble['n_failed']} failed · "
-                    + ("pose unresolved" if best is None else f"selected frame {best}")
+                    + (
+                        "pose unresolved"
+                        if best is None
+                        else f"selected structure {best}"
+                    )
                 )
                 result += "\n" + "\n".join(
-                    f"Frame {record['conformer_index']} · {record['status']} · fit {record['fit_value']}"
+                    f"Structure {record['conformer_index']} · {record['status']} · fit {record['fit_value']}"
                     for record in report["conformers"]
                 )
             else:
@@ -3524,13 +3530,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             return None
         identity, analysis = data
         if identity != workspace._frame_source_identity():
-            return "Frame analysis is historical. Review the current molecular system to calculate its scores."
+            return "These structure scores are historical. Review the current molecular system to calculate its scores."
         if frame is None:
             frame = workspace._view().current_structure_index
         if not 0 <= frame < len(analysis["frames"]):
-            return "This frame has no retained evidence."
+            return "This structure has no retained evidence."
         row = analysis["frames"][frame]
-        label = f"Frame {frame} · {analysis['model_name']}"
+        label = f"Structure {frame} · {analysis['model_name']}"
         if row["score"] is None:
             error = row["report"]["error"]
             return f"{label}\nUnscored · {error['stage']} · {error['message'][:200]}"
@@ -3546,7 +3552,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             view,
             inspection,
             getattr(self, "_pose_handles", {}),
-            f"Last inspected fit · {label} · frame {report.get('structure_index')} · {report['status']}",
+            f"Last inspected fit · {label} · structure {report.get('structure_index')} · {report['status']}",
         )
 
     @staticmethod

@@ -13,7 +13,7 @@ The active workspace is `MolI_dev@3.14`.
 Inspect native assignments, missing essential sites and exclusion clashes
 for the evaluated pose in the PharmacophoreMT panel. Link the evaluated
 query site and original ligand atoms to the corresponding molecular scene.
-Next, browse the native report for the frame selected on the trajectory plot
+Next, browse the native report for the structure selected in the floating plot
 and apply the same scene checks before executing row actions.
 [Workflow and evidence](viewer_addon_workflow.md#placed-pose-evidence)
 

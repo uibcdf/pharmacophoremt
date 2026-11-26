@@ -408,7 +408,7 @@ class Scene:
 
     @arg_digest(config=_CONFIG)
     def focus_site(self, overlay_id, site_index, *, skip_digestion=False):
-        """Ask MolSysViewer to frame the visible primary shape of a site."""
+        """Center the MolSysViewer camera on the visible primary shape of a site."""
         if type(site_index) is not int or site_index < 0:
             raise ValueError("Enter a nonnegative overlay site index.")
         work = self._workspace
@@ -459,10 +459,10 @@ class Scene:
 
     @arg_digest(config=_CONFIG)
     def prepare_frame_scores(self, inspection, *, title=None, skip_digestion=False):
-        """Prepare an independent trajectory view for a captured frame-score recipe.
+        """Prepare an independent view of structures from a captured scoring recipe.
 
         The inspection comes from source recipe capture or replay. The child
-        uses the retained molecular system, query and frame report. Presenting
+        uses the retained molecular system, query and report. Presenting
         it uses the host's destinations and leaves the caller's scene intact.
         """
         from molsysviewer import new_view
@@ -474,7 +474,9 @@ class Scene:
             report["query_sha256"]
             != sha256(io.as_json(query).encode("utf-8")).hexdigest()
         ):
-            raise ValueError("The query differs from the captured frame analysis.")
+            raise ValueError(
+                "The query differs from the one used to score the captured structures."
+            )
         host = self._workspace._view().addons.manager.presentations
 
         def initialize(child):
@@ -488,7 +490,7 @@ class Scene:
 
         return host.prepare(
             initialize,
-            title=title or f"Pharmacophore trajectory · {report['model_name']}",
+            title=title or f"Scored structures · {report['model_name']}",
         )
 
     @arg_digest(config=_CONFIG)
@@ -705,7 +707,7 @@ class Models:
 
     @arg_digest(config=_CONFIG)
     def compare(self, reference, candidate, *, skip_digestion=False, **options):
-        """Compare two native models or revisions in an admitted coordinate frame."""
+        """Compare two native models or revisions in a common coordinate system."""
         work = self._workspace
         return compare_pharmacophores(
             work._model(reference), work._model(candidate), **options
@@ -802,7 +804,7 @@ class Modeler:
                 )
             if structure_index is not None or chemical_state != "reference":
                 raise ValueError(
-                    "Declare frame and chemical state on the individual ligand records."
+                    "Declare the structure index and chemical state on the individual ligand records."
                 )
             return builder(ligands, **native_options)
         if ligands is not None:
@@ -840,7 +842,7 @@ class Modeler:
         skip_digestion=False,
         **options,
     ):
-        """Return native recognition evidence for the selected source and frame."""
+        """Return native recognition evidence for the selected source and structure."""
         return self._run(
             modeler.get_features,
             molecular_system,
@@ -991,7 +993,7 @@ class Validation:
     def capture_ligands(
         self, selections, *, structure_index=None, skip_digestion=False
     ):
-        """Extract ordered, distinct prepared ligands at one visible source frame.
+        """Extract ordered, distinct prepared ligands from one displayed structure.
 
         Select complete ligands under the reference chemical state. Each copy
         has one local frame, at index zero. MolSysMT owns extraction and retains
@@ -1342,7 +1344,7 @@ class Screening:
             or frame != view.current_structure_index
         ):
             raise ValueError(
-                "Return to the evaluated molecular system and frame, or evaluate the current pose."
+                "Return to the evaluated molecular system and structure, or evaluate the current pose."
             )
         policy = report["chemical_state"]
         if policy not in (None, "reference"):
@@ -1380,7 +1382,7 @@ class Screening:
 
         Use `group="assignments"` or `group="clashes"` and the zero-based
         index in that native list. Returns the selected original atom indices.
-        The current view must match the evaluated molecular system, frame and
+        The current view must match the evaluated molecular system, structure and
         chemical state. Replaces the view's active selection.
         """
         view, evaluation = self._placed_link()
@@ -1418,7 +1420,7 @@ class Screening:
         count, n_structures = msm.get(source, n_atoms=True, n_structures=True)
         if not 2 <= n_structures <= 32 or count > 256:
             raise ValueError(
-                "Use a prepared view with 2–32 frames and at most 256 atoms."
+                "Use a prepared view with 2–32 structures and at most 256 atoms."
             )
         atoms = msm.select(
             source, selection=selection, structure_indices=[frame], chemical_state=state
@@ -1441,7 +1443,7 @@ class Screening:
         evaluator_options=None,
         skip_digestion=False,
     ):
-        """Read native checked pose coverage for each frame of a prepared source.
+        """Read native checked pose coverage for each structure of a prepared source.
 
         Resolve the atom selection once in ``structure_index``. When omitted,
         use the visible frame or frame zero of an explicit molecular system.
@@ -1506,7 +1508,7 @@ class Screening:
         evaluator_options=None,
         skip_digestion=False,
     ):
-        """Evaluate the loaded prepared frames and open the owning Viewer card.
+        """Evaluate the loaded prepared structures and open the owning Viewer card.
 
         The selection resolves once in the current frame. Each pose keeps its
         native report and score. Unscored frames leave a report available for
@@ -1515,7 +1517,7 @@ class Screening:
         work = self._workspace
         if not callable(getattr(work._view(), "on_frame_change", None)):
             raise RuntimeError(
-                "Frame score plots need MolSysViewer's public frame-change callbacks."
+                "Structure score plots require MolSysViewer's public on_frame_change callback."
             )
 
         def evaluate(source, selected, frame, state):
@@ -1536,13 +1538,13 @@ class Screening:
             )
         if not callable(getattr(view, "on_frame_change", None)):
             raise RuntimeError(
-                "Frame score plots need MolSysViewer's public frame-change callbacks."
+                "Structure score plots require MolSysViewer's public on_frame_change callback."
             )
         if [row["structure_index"] for row in report["frames"]] != list(
             range(msm.get(view.molsys, n_structures=True))
         ):
             raise ValueError(
-                "The frame report does not cover the loaded trajectory in its original order."
+                "The score report does not cover the loaded structures in their original order."
             )
         scores = [row["score"] for row in report["frames"]]
         report["plotted"] = all(score is not None for score in scores)
@@ -1565,7 +1567,7 @@ class Screening:
                 ]
             view.trajectory_plot.show(
                 {"Checked pose coverage": scores},
-                x_label="Loaded frame index",
+                x_label="Loaded structure index",
                 y_label="Coverage",
                 title=f"Pharmacophore scores · {report['model_name']}",
                 tag=work._frame_score_tag,
@@ -1578,7 +1580,7 @@ class Screening:
 
     @arg_digest(config=_CONFIG)
     def frame_score_report(self, *, skip_digestion=False):
-        """Return detached frame evidence and whether it matches the loaded source."""
+        """Return detached structure scores and whether they match the loaded source."""
         work = self._workspace
         work._view()
         if work._frame_scores is None:
@@ -1740,9 +1742,7 @@ class Screening:
         elif report.get("structure_index") is None or not report.get(
             "selected_atom_indices"
         ):
-            reason = (
-                "This evaluation does not identify one source frame and atom selection."
-            )
+            reason = "This evaluation does not identify one source structure and atom selection."
         elif job is None:
             reason = "No result-bound prepared snapshots are attached for this run."
         elif job.plan.context["execution"]["screening_method"] not in {
