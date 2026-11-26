@@ -8,6 +8,13 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Recoverable Viewer screening — 2026-11-25
+
+Reconnect to the prior prepared request from a fresh view, review and resume
+with the original work identity, and export confirmed native reports from
+a closed writer. Preserve failed outcomes and the pending count in partial
+exports. [Workflow and evidence](viewer_addon_workflow.md#recoverable-screening--2026-11-25)
+
 ## Existing complex and model revision identity — 2026-11-25
 
 Keep placed-pose evidence tied to the evaluated native query while working
@@ -15,8 +22,7 @@ with separately named variants. Reopen native exports without duplicating
 their managed overlays on the originating view. Use the prepared
 ERα/estradiol control for the existing-complex journey. Verify shape-only
 authoring, camera preservation and overlay ownership across the empty canvas
-and both popup hosts. Continue with recoverable screening and displayed Qt
-receiving.
+and both popup hosts. Receive rendered Qt on a display with working WebGL.
 [Complex evidence](viewer_addon_workflow.md#existing-erα-complex--2026-11-25) ·
 [Empty canvas evidence](viewer_addon_workflow.md#empty-canvas--2026-11-25)
 

@@ -234,6 +234,13 @@ function render({ model, el }) {
         <summary>Prepared library screening</summary>
         <label>Prepared run <select id="pharmt-prepared"></select></label>
         <p id="pharmt-prepared-help">Attach local inputs with <code>ph.screening.attach_prepared</code> or the received PubChem3D pilot with <code>ph.screening.attach_pubchem3d_pilot</code> in Python.</p>
+        <details class="pharmt-task">
+          <summary>Reopen a prepared run</summary>
+          <label>Run folder on Python host <input id="pharmt-prepared-folder"></label>
+          <label><input id="pharmt-prepared-local" type="checkbox"> Allow the bounded local worker</label>
+          <button data-action="open_prepared">Reopen run</button>
+          <p id="pharmt-prepared-open-status" role="status"></p>
+        </details>
         <div class="pharmt-actions">
           <button data-action="review_prepared">Review plan</button>
           <button data-action="stop_prepared" disabled>Stop after current work</button>
@@ -245,12 +252,23 @@ function render({ model, el }) {
           <button data-action="start_prepared" disabled>Start or resume screening</button>
         </div>
         <pre id="pharmt-prepared-progress" aria-live="polite"></pre>
+        <details class="pharmt-task" id="pharmt-prepared-export" hidden>
+          <summary>Export confirmed results</summary>
+          <label>New result file on Python host <input id="pharmt-prepared-output" placeholder="outcomes.jsonl"></label>
+          <label>Result file format <select id="pharmt-prepared-format">
+            <option value="jsonl">JSONL · native reports</option>
+            <option value="csv">CSV · identifiers, status and score</option>
+          </select></label>
+          <button data-action="export_prepared">Write results</button>
+          <p id="pharmt-prepared-export-status" role="status"></p>
+          <button id="pharmt-prepared-export-receipt" hidden>Download export receipt</button>
+        </details>
       </details>
       <details class="pharmt-task">
         <summary>Saved screening runs</summary>
         <label>Run <select id="pharmt-run"></select></label>
         <button data-action="inspect_saved">View saved progress</button>
-        <p id="pharmt-run-help">Use Python inspect_saved after the writer closes to attach a run.</p>
+        <p id="pharmt-run-help">Inspect saved progress for a prepared run, reopen a project, or attach a native result with <code>ph.screening.inspect_saved</code> in Python.</p>
         <pre id="pharmt-progress" aria-live="polite"></pre>
         <details class="pharmt-task">
           <summary>Browse saved work items</summary>
@@ -497,6 +515,7 @@ function render({ model, el }) {
     fill("project-overlay", msg.overlays.filter(row => modelIds.has(row.id)), undefined, "Choose an overlay (optional)");
     const priorRun = value("run");
     fill("run", msg.runs, msg.selected_run);
+    find("run-help").hidden = msg.runs.length > 0;
     if (priorRun !== value("run")) resetSavedWork();
     updateRankControls();
     if (msg.saved_work_request === workRequest) {
@@ -538,17 +557,26 @@ function render({ model, el }) {
     }
     const previousPrepared = value("prepared");
     const onlyPrepared = msg.prepared_runs.length === 1 ? msg.prepared_runs[0].id : undefined;
-    fill("prepared", msg.prepared_runs, onlyPrepared);
+    fill("prepared", msg.prepared_runs, msg.selected_prepared ?? onlyPrepared);
+    const selectedPrepared = value("prepared");
+    if (previousPrepared !== selectedPrepared || msg.selected_prepared !== undefined) {
+      resetPrepared();
+    }
     find("prepared-help").hidden = msg.prepared_runs.length > 0;
-    if (msg.prepared_state?.run_id === value("prepared")) {
+    if (msg.prepared_open_status !== undefined) find("prepared-open-status").textContent = msg.prepared_open_status;
+    if (msg.prepared_export_id === selectedPrepared) {
+      find("prepared-export-status").textContent = msg.prepared_export_status;
+      preparedExportReceipt(msg.prepared_export ?? null);
+    }
+    if (msg.prepared_state?.run_id === selectedPrepared) {
       preparedState = msg.prepared_state;
       if (msg.prepared_plan !== undefined) {
         preparedReview = msg.prepared_review ?? null;
         find("prepared-plan").textContent = msg.prepared_plan;
       }
       find("prepared-progress").textContent = msg.prepared_text;
-    } else if (preparedSection.open && onlyPrepared && previousPrepared !== onlyPrepared) {
-      send("prepared_status", {prepared_id: onlyPrepared});
+    } else if (preparedSection.open && selectedPrepared && previousPrepared !== selectedPrepared) {
+      send("prepared_status", {prepared_id: selectedPrepared});
     }
     updatePreparedControls();
     if (msg.pose_views) fitPoses.show(msg.pose_views);
@@ -619,6 +647,7 @@ function render({ model, el }) {
       !current?.active || current.phase === "stopping";
     el.querySelector('[data-action="inspect_prepared"]').disabled =
       !current?.saved || current.active;
+    find("prepared-export").hidden = !current?.saved || current.active;
     find("prepared-launch").hidden = !preparedReview;
     el.querySelector('[data-action="start_prepared"]').disabled =
       !preparedReview || !selected || current?.active || current?.phase === "complete";
@@ -862,7 +891,7 @@ function render({ model, el }) {
   find("replay-base").addEventListener("input", resetReplay, listen);
   for (const field of replayFields) field.querySelector("input").addEventListener("input", resetReplay, listen);
 
-  function bindRecipeDownload(field, name) {
+  function bindJsonDownload(field, name) {
     const button = find(field);
     let receipt = null;
     button.addEventListener("click", () => {
@@ -880,9 +909,10 @@ function render({ model, el }) {
       button.hidden = !receipt;
     };
   }
-  const workRecipe = bindRecipeDownload("work-recipe", "pharmacophoremt-work.json");
-  const comparisonRecipe = bindRecipeDownload("comparison-recipe", "pharmacophoremt-comparison.json");
-  const sourceRecipe = bindRecipeDownload("source-recipe", "pharmacophoremt-source.json");
+  const workRecipe = bindJsonDownload("work-recipe", "pharmacophoremt-work.json");
+  const comparisonRecipe = bindJsonDownload("comparison-recipe", "pharmacophoremt-comparison.json");
+  const sourceRecipe = bindJsonDownload("source-recipe", "pharmacophoremt-source.json");
+  const preparedExportReceipt = bindJsonDownload("prepared-export-receipt", "pharmacophoremt-export.json");
   find("copy-recipe").addEventListener("click", async () => {
     const source = find("recipe");
     try {
@@ -980,11 +1010,16 @@ function render({ model, el }) {
     const id = value("prepared");
     if (preparedSection.open && id) send("prepared_status", {prepared_id: id});
   }, listen);
-  find("prepared").addEventListener("change", () => {
+  function resetPrepared() {
     preparedReview = null;
     preparedState = null;
     find("prepared-plan").textContent = "";
     find("prepared-progress").textContent = "";
+    find("prepared-export-status").textContent = "";
+    preparedExportReceipt(null);
+  }
+  find("prepared").addEventListener("change", () => {
+    resetPrepared();
     updatePreparedControls();
     if (value("prepared")) send("prepared_status", {prepared_id: value("prepared")});
   }, listen);
@@ -1052,6 +1087,17 @@ function render({ model, el }) {
         payload.max_confirmations = optional("prepared-limit");
         preparedReview = null;
         updatePreparedControls();
+      }
+      if (id === "open_prepared") {
+        payload.path = value("prepared-folder").trim();
+        payload.local_execution = find("prepared-local").checked;
+        find("prepared-open-status").textContent = "Reading the saved request…";
+      }
+      if (id === "export_prepared") {
+        payload.path = value("prepared-output").trim();
+        payload.file_format = value("prepared-format");
+        preparedExportReceipt(null);
+        find("prepared-export-status").textContent = "Writing confirmed results…";
       }
       if (id === "compare_saved") {
         Object.assign(payload, {
@@ -1421,6 +1467,17 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
+            if action == "open_prepared":
+                self._refresh_workspace(workspace, prepared_open_status=str(exc)[:1000])
+                return
+            if action == "export_prepared":
+                self._refresh_workspace(
+                    workspace,
+                    prepared_export_id=values.get("prepared_id"),
+                    prepared_export_status=str(exc)[:1000],
+                    prepared_export=None,
+                )
+                return
             if action == "prepare_trajectory_view":
                 self._refresh_workspace(
                     workspace,
@@ -1552,11 +1609,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         elif action == "run_validation":
             return self._run_validation(workspace, values)
         elif action in {
+            "open_prepared",
             "review_prepared",
             "start_prepared",
             "stop_prepared",
             "prepared_status",
             "inspect_prepared",
+            "export_prepared",
         }:
             return self._prepared_action(workspace, action, values)
         elif action == "compare_models":
@@ -2322,7 +2381,37 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         screening = workspace.screening
         run_id = values.get("prepared_id")
         extra = {}
-        if action == "review_prepared":
+        if action == "export_prepared":
+            path = values.get("path")
+            if not isinstance(path, str) or not path.strip():
+                raise ValueError("Enter a new result file on the Python host.")
+            receipt = screening.export_prepared(
+                run_id, path, file_format=values.get("file_format", "jsonl")
+            )
+            self._refresh_workspace(
+                workspace,
+                prepared_export=receipt,
+                prepared_export_id=run_id,
+                prepared_export_status=(
+                    f"{receipt['exported_records']} confirmed outcomes exported · "
+                    f"{receipt['pending_work']} pending\n{receipt['path']}"
+                ),
+            )
+            return
+        if action == "open_prepared":
+            path = values.get("path")
+            if not isinstance(path, str) or not path.strip():
+                raise ValueError("Enter the prepared run folder on the Python host.")
+            run_id = screening.attach_prepared(
+                path, local_execution=values.get("local_execution", False)
+            )
+            self._prepared_review = None
+            progress = screening.prepared_progress(run_id)
+            extra.update(
+                selected_prepared=run_id,
+                prepared_open_status=f"Reopened run {run_id}.",
+            )
+        elif action == "review_prepared":
             plan = screening.review_prepared(run_id)
             recipe = plan["context"]["execution"]
             options = recipe["constructor_options"]
@@ -2383,6 +2472,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         if action == "inspect_prepared":
             saved = screening.inspect_prepared(run_id)
             summary = saved["progress"]["counts"]
+            extra["selected_run"] = saved["attachment_id"]
             extra["prepared_plan"] = "\n".join(
                 [
                     f"Saved run {saved['progress']['run_id']}",

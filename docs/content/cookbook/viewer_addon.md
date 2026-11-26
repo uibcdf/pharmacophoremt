@@ -177,11 +177,19 @@ at the next confirmation boundary.
 The run directory retains the query, plan, ordered manifest, prepared input
 copies and native SQLite database. After the worker closes, use **Inspect
 saved progress** to see confirmed outcomes and their scores, including
-unmatched outcomes scored zero. Reopen the same job after changing views
-or kernels by calling
-`ph.screening.attach_prepared("my-screening-run", local_execution=True)`.
-The scientific runtime must still match the saved plan for resumption.
-Use `ph.screening.inspect_saved(path)` to attach other native saved runs.
+unmatched outcomes scored zero. This also selects the run under **Saved
+screening runs**, where you can browse failures and pending work by identity.
+
+After changing views or kernels, choose **Reopen a prepared run** and enter
+the existing folder on the Python host. Enable **Allow the bounded local
+worker** if the host permits local execution. Review the saved plan before
+resuming. The scientific runtime must match the saved plan to resume.
+
+Once the worker closes, use **Export confirmed results** and enter a new
+file path on the Python host. JSONL preserves the full native reports,
+including failure diagnostics. CSV writes identifiers, status and score.
+**Download export receipt** records the run identity, SHA-256, exported count
+and pending count. Keep the receipt with the export when sharing a partial run.
 
 In Python, `ph.screening.review_prepared(run_id)` returns the reviewed plan.
 Pass `max_confirmations` to `ph.screening.start_prepared(run_id)` to limit a
@@ -189,7 +197,15 @@ pass. Use `ph.screening.prepared_progress(run_id)` to check whether the worker
 is still active and `ph.screening.stop_prepared(run_id)` to request a stop.
 Once the worker closes and `saved` is true, call
 `ph.screening.inspect_prepared(run_id)` for the saved counts and a preview of
-the first 20 confirmed outcomes in manifest order.
+the first 20 confirmed outcomes in manifest order. To reopen and export from
+Python, use the existing directory and a fresh destination.
+
+```python
+run_id = ph.screening.attach_prepared("my-screening-run", local_execution=True)
+receipt = ph.screening.export_prepared(run_id, "outcomes.jsonl")
+```
+
+Use `ph.screening.inspect_saved(path)` to attach other native saved runs.
 
 ## Screen the received PubChem3D pilot
 

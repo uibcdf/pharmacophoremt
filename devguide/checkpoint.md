@@ -120,11 +120,18 @@ coordinates and keeps the chosen camera. Remount, panel-only drawing and
 canvas-popup removal retain the other scene graphics.
 [Empty canvas workflow](viewer_addon_workflow.md#empty-canvas--2026-11-25)
 
-Next qualify the recoverable screening journey through an explicit Stop,
-reopening and resuming the same prepared run, and export of the retained
-native results. Check that confirmed work keys stay stable and that failures
-and pending items retain distinct evidence when the closed writer hands off
-to the reader.
+The panel can reopen a prepared run by folder and export confirmed native
+results after the writer closes. The export receipt carries the run identity,
+output hash and pending count. A fresh plan review and explicit local-worker
+opt-in govern resumption. The browser journey exercised Stop, reattachment
+from a fresh view and resumption of pending work. The final export matched
+the native reader's output byte for byte.
+[Recoverable screening workflow](viewer_addon_workflow.md#recoverable-screening--2026-11-25)
+
+Next qualify graphical Qt on a display with working WebGL using the saved
+trajectory and existing [Qt probe](../devtools/viewer_addon_qt_probe.py).
+Review the remaining redesign acceptance criteria and record the exact
+source and installed qualification for the source-only candidate.
 
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)

@@ -1,5 +1,54 @@
 # MolSysViewer addon workflow
 
+## Recoverable screening — 2026-11-25
+
+**Reopen a prepared run** attaches the exact existing directory to a fresh
+view and reconnects the panel to its persisted progress. The local worker
+requires explicit opt-in and a fresh plan review. **Inspect saved progress**
+selects the resulting saved-run attachment for paging by exact work key.
+
+**Export confirmed results** and `ph.screening.export_prepared()` open the
+same verified native reader used for inspection. The worker lease guards
+the reader for the duration of the export. Native JSONL retains complete
+confirmed outcomes and failure diagnostics. CSV retains identifiers,
+status and scores. The native receipt identifies the run and output bytes
+and preserves the pending count for partial exports. The panel offers that
+receipt as a JSON download.
+[User workflow](../docs/content/cookbook/viewer_addon.md#screen-a-local-prepared-library)
+
+The selected source suite passed 262 cases against MolSysViewer `2a58c31d`
+and MolSysMT `be9aadc06`. It verified that a closed reader can be reopened
+for export and returns the same CSV hash as the direct native exporter. It
+also refused a second worker, rejected export while the writer held its lease,
+and left the requested destination absent. Reopening from the panel defaults
+to inspection, with local execution available by explicit opt-in. Peak test
+process RSS was 577 MiB on one CPU and one numerical thread with a 3 GiB
+address-space cap. The Dialanine demo emitted its existing H5MSM warning.
+
+The `recoverable_screening` scenario passed in Chromium 158.0.8127.36 with
+zero page errors. It used four prepared propane occurrences under one source
+key with exact work and occurrence identities. After the initial two
+confirmations, the scenario started the worker again and used the Stop button
+before the next confirmation. The 32,363-byte partial export contained one
+match and one native source failure for a missing frame. Its receipt recorded
+two pending items, whose exact identities were visible in the saved-work page.
+The fresh view reopened the directory with the same run ID, query hash and
+manifest hash. Resumption ended with two matches, one valid zero-score
+negative and one retained failure. The native reader reported four attempts
+for four confirmations. The 95,436-byte final export matched the direct
+native JSONL export byte for byte and contained the unchanged first two
+outcomes. Peak aggregate browser-family RSS was 2,257 MiB with a monitored
+3 GiB family limit. The worker peaked at 405 MiB RSS with one CPU, one numerical
+thread, 2 GiB address space, 60 CPU seconds, 180 wall seconds and 128 MiB per file.
+
+An offline wheel verified both addon import orders and all 246 declared
+resources. A fresh installed process opened the completed directory after
+relocation with local execution disabled, paged the original failure and
+exported the four outcomes with the same bytes and native configuration.
+Peak process RSS was 283 MiB on one allowed CPU with a 3 GiB address-space
+cap. The wheel used the archive fallback version `1+unknown` and the local
+provider environment. [Candidate qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md)
+
 ## Existing ERα complex — 2026-11-25
 
 The prepared ERα/estradiol control reuses the fixed archived molecular system

@@ -2195,6 +2195,12 @@ def test_prepared_studio_worker_resumes_the_same_saved_job(prepared_run, tmp_pat
             ph.screening.start_prepared(run_id)
         with pytest.raises(RuntimeError, match="writer to close"):
             ph.screening.inspect_prepared(run_id)
+        blocked_export = tmp_path / "still-running.jsonl"
+        widget.handle_action(
+            view, "export_prepared", {**payload, "path": str(blocked_export)}
+        )
+        assert "writer to close" in sent[-1]["prepared_export_status"]
+        assert not blocked_export.exists()
         widget.on_unmount(view)
         first = wait_for_stop(ph.screening, run_id)
         assert first["phase"] == "stopped"
@@ -2205,10 +2211,31 @@ def test_prepared_studio_worker_resumes_the_same_saved_job(prepared_run, tmp_pat
 
     with molsysviewer.MolSysView() as fresh:
         screen = fresh.addons.pharmacophoremt.screening
-        assert screen.attach_prepared(directory, local_execution=True) == run_id
+        receiver = fresh.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        received = []
+        receiver.send = received.append
+        receiver.handle_action(fresh, "open_prepared", {"path": ""})
+        assert "prepared run folder" in received[-1]["prepared_open_status"]
+        receiver.handle_action(fresh, "open_prepared", {"path": str(directory)})
+        assert received[-1]["selected_prepared"] == run_id
+        assert not screen.review_prepared(run_id)["local_execution"]
+        receiver.handle_action(
+            fresh, "open_prepared", {"path": str(directory), "local_execution": True}
+        )
+        assert received[-1]["prepared_state"]["run_id"] == run_id
         assert (
             screen.inspect_prepared(run_id)["progress"]["counts"]["pending_work"] == 1
         )
+        partial = tmp_path / "partial.jsonl"
+        receiver.handle_action(
+            fresh, "export_prepared", {**payload, "path": str(partial)}
+        )
+        receipt = received[-1]["prepared_export"]
+        assert receipt["configuration"]["run_id"] == run_id
+        assert receipt["exported_records"] == receipt["pending_work"] == 1
+        assert [
+            json.loads(row)["work_key"] for row in partial.read_text().splitlines()
+        ] == ["work:0"]
         screen.start_prepared(run_id)
         screen.stop_prepared(run_id)
         stopped = wait_for_stop(screen, run_id)
@@ -2225,6 +2252,12 @@ def test_prepared_studio_worker_resumes_the_same_saved_job(prepared_run, tmp_pat
         assert placed["original"] is not None and placed["fitted"] is None
         with ScreeningRunView.open(directory / "results.sqlite3") as reader:
             assert reader.progress()["attempts"]["committed"] == 2
+            direct = reader.to_csv(tmp_path / "native.csv")
+        final = screen.export_prepared(
+            run_id, tmp_path / "final.csv", file_format="csv"
+        )
+        assert final["sha256"] == direct["sha256"]
+        assert final["pending_work"] == 0
 
 
 def test_reopening_a_ranked_rigid_pose_uses_exact_snapshot_and_saved_fit(

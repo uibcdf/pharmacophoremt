@@ -15,6 +15,14 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Recoverable Viewer screening — 2026-11-25
+
+The [recoverable screening receipt](../viewer_addon_workflow.md#recoverable-screening--2026-11-25)
+records the scope of local checks for reattachment, explicit stop, native
+reader handoff and export. Routine Forgejo delivery uses `[skip ci]`.
+Candidate-level source, installed and public qualification and rendered Qt
+receiving remain pending.
+
 ## Viewer revision and placed-pose workflow — 2026-11-25
 
 The [ERα workflow receipt](../viewer_addon_workflow.md#existing-erα-complex--2026-11-25)

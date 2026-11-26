@@ -90,6 +90,7 @@ _METHODS = {
         "stop_prepared",
         "prepared_progress",
         "inspect_prepared",
+        "export_prepared",
     ),
     "Validation": (
         "capture_ligands",
@@ -1189,6 +1190,18 @@ class Screening:
         return self._remember_saved(
             job.result_path, job.name, snapshot, configuration, job=job
         )
+
+    @arg_digest(config=_CONFIG)
+    def export_prepared(
+        self, run_id, path, *, file_format="jsonl", skip_digestion=False
+    ):
+        """Export confirmed prepared results with the native receipt after worker exit."""
+        if file_format not in ("jsonl", "csv"):
+            raise ValueError("Choose JSONL or CSV for the saved results.")
+        with self._prepared(run_id).open_results() as reader:
+            if file_format == "csv":
+                return reader.to_csv(path)
+            return reader.to_jsonl(path)
 
     @arg_digest(config=_CONFIG)
     def evaluate(

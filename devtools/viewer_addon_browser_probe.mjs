@@ -1,5 +1,6 @@
 /** Opt-in PHMT scenario through real Jupyter widget comms; no test transport shim. */
 import { pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const base=process.env.PHMT_BROWSER_WORKSPACE;
@@ -161,6 +162,120 @@ async function inspectPreparedRun(expected){
  results.push({control:'remount, resume, and inspect positive and zero-score native outcomes',final});
  await page.screenshot({path:base+'/prepared-screening.png'});
 }
+
+async function inspectRecoverableScreening(){
+ page.setDefaultTimeout(22000);
+ const section = page.getByText('Prepared library screening',{exact:true});
+ const prepared = page.locator('#pharmt-prepared');
+ const progress = page.locator('#pharmt-prepared-progress');
+ const start = page.getByRole('button',{name:'Start or resume screening',exact:true});
+ const stop = page.getByRole('button',{name:'Stop after current work',exact:true});
+ const inspect = page.getByRole('button',{name:'Inspect saved progress',exact:true});
+ const limit = page.getByLabel('Confirmations this pass',{exact:true});
+ const exportSection = page.locator('#pharmt-prepared-export');
+ const review = async () => {
+  await page.getByRole('button',{name:'Review plan',exact:true}).click();
+  const received = page.locator('#pharmt-prepared-plan').filter({hasText:'Work manifest SHA-256'});
+  await received.waitFor();
+  return received.innerText();
+ };
+ const readExport = async (filename, expectedPending) => {
+  await exportSection.waitFor();
+  if (await exportSection.getAttribute('open') === null) {
+   await page.getByText('Export confirmed results',{exact:true}).click();
+  }
+  await page.getByLabel('New result file on Python host',{exact:true}).fill(filename);
+  await page.getByRole('button',{name:'Write results',exact:true}).click();
+  const receipt = await downloadRecipe(page.getByRole('button',{name:'Download export receipt',exact:true}),filename+'.receipt.json');
+  const raw = fs.readFileSync(base+'/notebooks/'+filename);
+  assert.equal(receipt.configuration.run_id,runId);
+  assert.equal(receipt.file_format,'jsonl');
+  assert.equal(receipt.bytes,raw.length);
+  assert.equal(receipt.sha256,createHash('sha256').update(raw).digest('hex'));
+  assert.equal(receipt.pending_work,expectedPending);
+  assert.equal(receipt.exported_records,4-expectedPending);
+  return {receipt,rows:raw.toString().trim().split('\n').map(row=>JSON.parse(row))};
+ };
+
+ await section.click();
+ await prepared.locator('option:checked').filter({hasText:'Recoverable propane'}).waitFor({state:'attached'});
+ const runId = await prepared.inputValue();
+ const originalPlan = await review();
+ await limit.fill('2');
+ await start.click();
+ await progress.filter({hasText:'1 failed · 2 pending'}).waitFor();
+ await inspect.waitFor();
+ await page.waitForFunction(() => !document.querySelector('[data-action="inspect_prepared"]').disabled);
+ await review();
+ await limit.fill('');
+ await start.click();
+ await stop.click();
+ await progress.filter({hasText:'Stopped at a confirmation boundary.'}).waitFor();
+ await progress.filter({hasText:'2 of 4 confirmed'}).waitFor();
+ await inspect.click();
+ await page.locator('#pharmt-prepared-plan').filter({hasText:'work:missing-frame · failed · score unavailable'}).waitFor();
+ const partial = await readExport('partial-confirmed.jsonl',2);
+ assert.deepEqual(partial.rows.map(row=>[row.work_key,row.native_result.status,row.ranking_score]),[
+  ['work:match','matched',1],['work:missing-frame','failed',null],
+ ]);
+ assert.equal(partial.rows[1].native_result.error.stage,'source');
+ results.push({control:'the explicit stop preserved a confirmed match, a native failure and two pending work items', runId, pending:partial.receipt.pending_work});
+
+ assert.equal(await cell([
+  'view.close()',
+  'view = mv.MolSysView()',
+  'view.addons.enable("pharmacophoremt")',
+  'ph = view.addons.pharmacophoremt',
+  'view.set_workspace_panel(workspace="pharmacophoremt", panel="pharmacophore")',
+  'display(view)',
+ ].join('\n'),'view.molsys is None'),true);
+ await page.locator('canvas').last().waitFor({state:'visible'});
+ await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await selectAddonOn(page);
+ await section.click();
+ await page.getByText('Reopen a prepared run',{exact:true}).click();
+ await page.getByLabel('Run folder on Python host',{exact:true}).fill('recoverable-prepared');
+ await page.getByLabel('Allow the bounded local worker',{exact:true}).check();
+ await page.getByRole('button',{name:'Reopen run',exact:true}).click();
+ await page.locator('#pharmt-prepared-open-status').filter({hasText:runId}).waitFor();
+ assert.equal(await prepared.inputValue(),runId);
+ await progress.filter({hasText:'1 failed · 2 pending'}).waitFor();
+ await inspect.click();
+ await page.getByText('Saved screening runs',{exact:true}).click();
+ await page.getByText('Browse saved work items',{exact:true}).click();
+ await page.locator('#pharmt-work-filter').selectOption('pending');
+ await page.getByRole('button',{name:'Browse work',exact:true}).click();
+ await page.locator('#pharmt-work-item option').filter({hasText:'work:displaced'}).waitFor({state:'attached'});
+ const items = await page.locator('#pharmt-work-item option').allTextContents();
+ assert.deepEqual(items.slice(1),[
+  'work:displaced · analytical:propane · occurrence:displaced',
+  'work:repeat-match · analytical:propane · occurrence:repeat-match',
+ ]);
+
+ const plan = await review();
+ for (const line of originalPlan.split('\n').filter(line=>line.includes('SHA-256'))) assert.ok(plan.includes(line),line);
+ await start.click();
+ await progress.filter({hasText:'4 of 4 confirmed'}).waitFor();
+ await progress.filter({hasText:'1 failed · 0 pending'}).waitFor();
+ const final = await readExport('all-confirmed.jsonl',0);
+ assert.deepEqual(final.receipt.configuration,partial.receipt.configuration);
+ assert.deepEqual(final.rows.slice(0,2),partial.rows);
+ assert.deepEqual(final.rows.slice(2).map(row=>[row.work_key,row.native_result.status,row.ranking_score]),[
+  ['work:displaced','not_matched',0],['work:repeat-match','matched',1],
+ ]);
+ const native = await cell([
+  'from pharmacophoremt_results import ScreeningRunView',
+  'with ScreeningRunView.open("recoverable-prepared/results.sqlite3") as reader:',
+  '    counts = reader.progress()',
+  '    export = reader.to_jsonl("direct-native.jsonl")',
+ ].join('\n'),'[counts, export["sha256"]]');
+ assert.deepEqual(native[0].attempts,{started:4,staged:4,committed:4});
+ assert.equal(native[1],final.receipt.sha256);
+ assert.deepEqual(fs.readFileSync(base+'/notebooks/direct-native.jsonl'),fs.readFileSync(base+'/notebooks/all-confirmed.jsonl'));
+ results.push({control:'a fresh view resumed only pending work and exported the same native evidence and bytes', counts:native[0].counts, attempts:native[0].attempts});
+ await page.screenshot({path:base+'/recoverable-screening.png'});
+}
+
 async function compareSavedRuns(){
  await page.getByText('Saved screening runs',{exact:true}).click();
  await page.getByText('Compare two saved runs',{exact:true}).click();
@@ -915,7 +1030,9 @@ try{
   assert.equal(await page.locator('.pharmt-row').count(),2);
   assert.equal(await page.locator('#pharmt-render').isEnabled(),true);
  }
- if (Object.hasOwn(preparedCases, process.env.PHMT_BROWSER_SCENARIO)) {
+ if (process.env.PHMT_BROWSER_SCENARIO === 'recoverable_screening') {
+  await inspectRecoverableScreening();
+ } else if (Object.hasOwn(preparedCases, process.env.PHMT_BROWSER_SCENARIO)) {
   await inspectPreparedRun(preparedCases[process.env.PHMT_BROWSER_SCENARIO]);
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'saved_run_comparison') {
   await compareSavedRuns();
