@@ -15,6 +15,25 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Qt software and exact-source attempt — 2026-11-25
+
+The exact detached checkout `1d8458206bd865437be5ffc8c1f1ee19a7a209d7`
+collected 5,918 cases with the local Linux Python 3.14 provider environment.
+Its initial native progress report recorded 1,184 cases at 141 seconds.
+The command reached its 450-second bound with exit 124 and no final JUnit.
+It used one allowed CPU, one numerical thread, and a 3 GiB address-space
+limit. Peak process RSS was 931 MiB. The full source cell remains incomplete.
+
+The offline wheel from that Git checkout was
+`pharmacophoremt-0.6.0+89.g1d84582-py3-none-any.whl` with SHA-256
+`8dcda745989ad70b5be8b64f1d5186d10b89c7ff8e9f8368292e8b50363f019f`.
+A fresh install verified both addon import orders, 246 resources, core import
+without Viewer and byte-identical export from the relocated recovered run.
+Peak process RSS was 283 MiB. This evidence covers the local dependency
+closure and this development build. The full source matrix and installed
+candidate/platform scopes retain their own qualification.
+[Qt software receiving](../viewer_addon_workflow.md#qt-webgl-and-panel-receiving--2026-11-25)
+
 ## Recoverable Viewer screening — 2026-11-25
 
 The [recoverable screening receipt](../viewer_addon_workflow.md#recoverable-screening--2026-11-25)

@@ -1,5 +1,47 @@
 # MolSysViewer addon workflow
 
+## Qt WebGL and panel receiving — 2026-11-25
+
+Qt 6.11.2 in `MolI_dev@3.14` can create a WebGL 2 context under
+authenticated Xvfb on this workstation. The tested diagnostic uses `xcb`,
+ANGLE's Vulkan backend and the Vulkan SwiftShader ICD supplied by the local
+Chrome installation. The minimal Qt window read back the expected RGBA
+pixel `[64, 128, 191, 255]` and identified the SwiftShader renderer. The
+same display lacked GLX, so the standard `--use-angle=swiftshader` trial
+did not create the context here. MolSysViewer already uses that standard
+trial in its [experimental Qt diagnostics](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/.github/workflows/CI_qt_experimental.yaml).
+
+The successful software profile used these settings with an isolated
+`DISPLAY` and `XAUTHORITY` and the declared numerical thread limits.
+
+```bash
+export QT_QPA_PLATFORM=xcb
+export VK_DRIVER_FILES=/opt/google/chrome/vk_swiftshader_icd.json
+export QTWEBENGINE_CHROMIUM_FLAGS='--use-gl=angle --use-angle=vulkan --disable-gpu-compositing --enable-unsafe-swiftshader --ignore-gpu-blocklist'
+```
+
+This uses the installed Chrome ICD as a diagnostic dependency. It qualifies
+the software context on the tested host. Native-GPU and published Qt package
+qualification retain their own evidence requirements.
+
+The rendered `viewer_addon_qt_probe.py` journey passed with PharmacophoreMT
+`1d84582`, MolSysViewer `2a58c31d` and MolSysMT `be9aadc06`. It waits for
+the parent scene and its controls to finish drawing before selecting the
+addon. The panel replayed the retained H5MSM recipe and opened an independent
+native result window. Clicking the middle value of `[1, 0, 1]` selected
+index 1, and the visible chart confirmed `Structure 2 of 3`, `index 1` and
+coverage 0. The source stayed at index 2 with its caller-owned sphere.
+The child closed independently. Both windows were captured after the child
+displayed the selected frame. The run took 55 seconds and peaked at
+1,876 MiB in the monitored process family. It used two allowed logical CPUs
+for WebEngine, one numerical thread and a monitored 3 GiB family limit.
+
+With early selection during initial rendering, an independent minimal Echo
+addon reproduced the panel lifetime defect. Qt delivered the action to the
+native channel while the frontend still displayed the button and the Python
+registry had no active panel. The owner has both the failing trace and the
+passing settled-scene sequence. [MolSysViewer #369](https://git.uibcdf.org/MolI/molsysviewer/issues/369)
+
 ## Recoverable screening — 2026-11-25
 
 **Reopen a prepared run** attaches the exact existing directory to a fresh
@@ -153,9 +195,10 @@ one CPU and a monitored 3 GiB family limit.
 The Qt 6.11.2 ownership probe replayed the browser-authored trajectory,
 created a native result with a separate Qt channel, held parent frame 2
 while moving the child to frame 1, and released the child independently.
-Peak process RSS was 525 MiB on one CPU. Rendered Qt receiving remains
-pending on a display with working WebGL. The isolated Xvfb run lacked
-GLX, and the offscreen software run failed to initialize Mol* WebGL.
+Peak process RSS was 525 MiB on one CPU. The initial isolated Xvfb run lacked
+GLX, and the offscreen software run failed to initialize Mol* WebGL. The later
+[Vulkan software receiving](#qt-webgl-and-panel-receiving--2026-11-25)
+exercises the rendered trajectory on the same host.
 The [Qt probe](../devtools/viewer_addon_qt_probe.py) retains the rendered
 journey and the separate ownership mode.
 

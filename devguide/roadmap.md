@@ -8,6 +8,15 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Qt rendered trajectory receiving — 2026-11-25
+
+Exercise the addon recipe, independent chart and visible frame seek in a
+settled Qt window under Xvfb/Vulkan with software WebGL. Receive the fix for
+early selection when MolSysViewer qualifies the panel lifetime contract.
+Complete the candidate source and installed gates before the source-only tag.
+[Qt evidence](viewer_addon_workflow.md#qt-webgl-and-panel-receiving--2026-11-25)
+· [MolSysViewer #369](https://git.uibcdf.org/MolI/molsysviewer/issues/369)
+
 ## Recoverable Viewer screening — 2026-11-25
 
 Reconnect to the prior prepared request from a fresh view, review and resume
@@ -22,7 +31,7 @@ with separately named variants. Reopen native exports without duplicating
 their managed overlays on the originating view. Use the prepared
 ERα/estradiol control for the existing-complex journey. Verify shape-only
 authoring, camera preservation and overlay ownership across the empty canvas
-and both popup hosts. Receive rendered Qt on a display with working WebGL.
+and both popup hosts.
 [Complex evidence](viewer_addon_workflow.md#existing-erα-complex--2026-11-25) ·
 [Empty canvas evidence](viewer_addon_workflow.md#empty-canvas--2026-11-25)
 

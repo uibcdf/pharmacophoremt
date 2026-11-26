@@ -128,17 +128,24 @@ from a fresh view and resumption of pending work. The final export matched
 the native reader's output byte for byte.
 [Recoverable screening workflow](viewer_addon_workflow.md#recoverable-screening--2026-11-25)
 
-Next qualify graphical Qt on a display with working WebGL using the saved
-trajectory and existing [Qt probe](../devtools/viewer_addon_qt_probe.py).
-Review the remaining redesign acceptance criteria and record the exact
-source and installed qualification for the source-only candidate.
+The Qt probe completed graphical recipe replay on Xvfb with Vulkan/SwiftShader.
+Its independent chart moved the visible result to frame 1, while the source
+stayed at frame 2. The settled-scene check passed and the early-selection
+lifecycle defect has a minimal provider reproduction.
+[Qt workflow and evidence](viewer_addon_workflow.md#qt-webgl-and-panel-receiving--2026-11-25)
+· [MolSysViewer #369](https://git.uibcdf.org/MolI/molsysviewer/issues/369)
+
+Next complete exact-source qualification with an execution budget suited to
+the measured suite. The local Linux Python 3.14 attempt timed out after 450
+seconds. The offline wheel from `1d84582` passed installed addon discovery,
+resource checks and byte-identical export of the relocated run. Use the
+[qualification record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#qt-software-and-exact-source-attempt--2026-11-25)
+to retain the tested scope and finish the remaining acceptance before the tag.
 
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
 and reusable collection preparation from [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646)
-when their public contracts are available. Notebook
-result, canvas and panel popups passed their selected receiving checks.
-The native Qt ownership check passed. Rerun graphical Qt receiving on a
-host with a working WebGL context.
+when their public contracts are available. Notebook result, canvas and panel
+popups passed their selected receiving checks.
 Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking are tracked in

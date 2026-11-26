@@ -27,13 +27,19 @@ def probe(recipe, source, outputs, *, ownership_only=False):
             discover_addons=False,
             addon_modules=["molsysviewer_pharmacophoremt"],
             apply_project_config=False,
-            width=1200,
-            height=820,
+            width=1000,
+            height=720,
         )
         app, window, web = runtime["app"], runtime["window"], runtime["webview"]
         view = web._molsysviewer_view
         host = view.addons.manager.presentations
-        deadline = monotonic() + 60
+        started = monotonic()
+        deadline = started + 105
+        stages = {}
+
+        def mark(label):
+            stages[label] = round(monotonic() - started, 3)
+            print(f"{label} at {stages[label]:.3f} s", flush=True)
 
         def wait(condition, label):
             nonlocal peak
@@ -64,6 +70,10 @@ def probe(recipe, source, outputs, *, ownership_only=False):
 
         def selector(query):
             return f"document.querySelector({json.dumps(query)})"
+
+        def rendered(target):
+            bridge = target._molsysviewer_qt_bridge
+            return bridge.ready and not bridge.queue and bridge.inflight is None
 
         def click(target, query):
             element = selector(query)
@@ -109,13 +119,15 @@ def probe(recipe, source, outputs, *, ownership_only=False):
                     "scope": "native ownership",
                 }
             window.show()
-            wait(lambda: web._molsysviewer_qt_bridge.ready, "the Qt bridge")
+            wait(lambda: rendered(web), "the parent Qt scene to render")
+            mark("Parent Qt scene rendered")
             view.addons.enable("pharmacophoremt")
             view.set_structure(2)
             view.shapes.add_sphere(
                 center="[0, 0, 0] nm", radius="0.15 nm", tag="unrelated"
             )
             view.set_panel_mode("addons", expanded=True)
+            wait(lambda: rendered(web), "the parent frame and controls to render")
             wait(
                 lambda: js(
                     web,
@@ -134,8 +146,9 @@ def probe(recipe, source, outputs, *, ownership_only=False):
                 ),
                 "the recipe controls",
             )
+            mark("PharmacophoreMT panel mounted")
+            click(web, ".pharmt-task:has(> #pharmt-replay-file) > summary")
             text = json.dumps(recipe.read_text(encoding="utf-8"))
-            path = json.dumps(str(source))
             assert js(
                 web,
                 f"""(() => {{
@@ -144,9 +157,6 @@ def probe(recipe, source, outputs, *, ownership_only=False):
                 transfer.items.add(new File([{text}], 'trajectory.json', {{type:'application/json'}}));
                 input.files = transfer.files;
                 input.dispatchEvent(new Event('change'));
-                const location = document.querySelector('[data-replay-role="source"] input');
-                location.value = {path};
-                location.dispatchEvent(new Event('input'));
                 return true;
             }})()""",
             )
@@ -155,14 +165,40 @@ def probe(recipe, source, outputs, *, ownership_only=False):
                 lambda: js(web, f"{selector(replay)}?.disabled === false"),
                 "recipe admission",
             )
-            click(web, replay)
-            wait(
-                lambda: js(
-                    web,
-                    "document.querySelector('#pharmt-replay-report')?.textContent.includes('Frame 1 · coverage 0')",
-                ),
-                "verified trajectory scores",
+            mark("Trajectory recipe admitted")
+            click(web, "#pharmt-replay-paths > summary")
+            path = json.dumps(str(source))
+            assert js(
+                web,
+                f"""(() => {{
+                const location = document.querySelector('[data-replay-role="source"] input');
+                location.value = {path};
+                location.dispatchEvent(new Event('input'));
+                return true;
+            }})()""",
             )
+            click(web, replay)
+
+            def replay_ready():
+                status, report = json.loads(
+                    js(
+                        web,
+                        "JSON.stringify([document.querySelector('#pharmt-replay-status')?.textContent, "
+                        "document.querySelector('#pharmt-replay-report')?.textContent])",
+                    )
+                )
+                if status is None or report is None:
+                    raise RuntimeError("The Qt panel detached during recipe replay.")
+                if "Frame 1 · coverage 0" in report:
+                    return True
+                if status or (report and report != "Verifying recipe assets…"):
+                    raise RuntimeError(
+                        f"Qt rejected the trajectory recipe. {status}\n{report}"
+                    )
+                return False
+
+            wait(replay_ready, "verified trajectory scores")
+            mark("Trajectory recipe replayed")
             click(web, '[data-action="prepare_trajectory_view"]')
             wait(lambda: bool(host.records()), "the prepared child")
             handle = host.records()[0]["id"]
@@ -184,7 +220,9 @@ def probe(recipe, source, outputs, *, ownership_only=False):
                 and item.windowTitle().startswith("Pharmacophore trajectory")
             )
             child_web = child_window.findChild(QWebEngineView)
-            svg = '[data-molsysviewer-datacard^="pharmacophoremt:frame-scores:"] svg:has(polyline)'
+            wait(lambda: rendered(child_web), "the child Qt scene to render")
+            card = '[data-molsysviewer-datacard^="pharmacophoremt:frame-scores:"]'
+            svg = f"{card} svg:has(polyline)"
             wait(
                 lambda: js(child_web, f"Boolean({selector(svg)})"),
                 "the rendered child chart",
@@ -204,6 +242,20 @@ def probe(recipe, source, outputs, *, ownership_only=False):
             wait(
                 lambda: child.current_structure_index == 1, "the independent frame seek"
             )
+            slider = selector(f'{card} input[type="range"]')
+            visual_structure = f"{slider}?.getAttribute('aria-valuetext')"
+            wait(
+                lambda: (
+                    rendered(child_web)
+                    and js(
+                        child_web,
+                        f"{visual_structure}?.startsWith('Structure 2 of 3; index 1;')",
+                    )
+                ),
+                "the selected frame to render in the child chart",
+            )
+            child_label = js(child_web, visual_structure)
+            mark("Chart sought the child frame")
             frames = child.addons.pharmacophoremt.screening.frame_score_report()[
                 "frames"
             ]
@@ -211,6 +263,8 @@ def probe(recipe, source, outputs, *, ownership_only=False):
             assert view.current_structure_index == 2 and view.shapes.tags() == [
                 "unrelated"
             ]
+            assert web.grab().save(str(outputs / "parent.png"))
+            assert child_web.grab().save(str(outputs / "trajectory.png"))
             child_window.close()
             wait(lambda: not host.records(), "child window disposal")
             receipt = {
@@ -218,8 +272,10 @@ def probe(recipe, source, outputs, *, ownership_only=False):
                 "platform": app.platformName(),
                 "source_frame": 2,
                 "result_frame": 1,
+                "visible_child_structure": child_label,
                 "scores": [1, 0, 1],
                 "peak_rss_bytes": peak,
+                "stages_seconds": stages,
             }
             (outputs / "result.json").write_text(
                 json.dumps(receipt, indent=2), encoding="utf-8"
