@@ -19,9 +19,12 @@ supersedes: []
 
 The evidence increment passed 322 scoped source cases, the Chromium
 Jupyter probe and a fresh Python read of both browser artifacts.
+The local wheels from `6c009e6` and Viewer `040156a1` passed independent
+installed reads and the rendered Qt open, pose and download journey.
 Complete exact-head source and installed qualification remain pending
 for the approved Ixtlilton validation turn.
 [Scoped receipts](../viewer_addon_workflow.md#share-and-reopen-validation-evidence) ·
+[Installed and Qt receiving](../viewer_addon_workflow.md#installed-wheel-and-native-qt-receiving) ·
 [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
 
 ## Leave-one-out round inspection — 2026-11-26

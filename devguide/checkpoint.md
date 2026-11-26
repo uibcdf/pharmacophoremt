@@ -54,10 +54,12 @@ held-out ligand.
 
 **Download validation evidence** and **Open validation evidence** preserve
 retrospective and leave-one-out reports, original cohort identities and
-prepared ligand snapshots in a verified JSON file. Reopening restores
-inspection and available independent poses. Next, qualify the installed
-addon and Qt receiving path for this workflow.
-[Portable validation](viewer_addon_workflow.md#share-and-reopen-validation-evidence)
+prepared ligand snapshots in a verified JSON file. The exact local wheels
+reopened both browser artifacts, rendered the retained hypothesis in Qt
+and downloaded the original evidence bytes. Next, audit the remaining addon
+acceptance journeys and their exact-candidate coverage for the next tag.
+[Portable validation](viewer_addon_workflow.md#share-and-reopen-validation-evidence) ·
+[Installed and Qt receiving](viewer_addon_workflow.md#installed-wheel-and-native-qt-receiving)
 
 **Inspect original samples** links each row of an attached or replayed
 comparison to its native evidence on either side. The replay retains the

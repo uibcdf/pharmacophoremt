@@ -52,6 +52,43 @@ family peaked at 2,418 MiB on one logical CPU and one numerical thread
 with a monitored 3 GiB stop limit. The live receipt SHA-256 is
 `bdca6eafb96c3e4825ec0ee8a14c8534bb02134f28f0e72568b66a3cce286758`.
 
+### Installed wheel and native Qt receiving
+
+The offline receiving run built two wheels from clean local checkouts and
+installed them into a disposable target. The remaining dependencies came
+from `MolI_dev@3.14`, with MolSysMT at `be9aadc06`. Both wheel imports were
+verified from the target. The PharmacophoreMT wheel contained all 246
+declared resources and the validator codec. Three fresh processes read
+both browser artifacts through the core reader and the two addon import
+orders. The addon returned identical JSON bytes and exact pose coordinates.
+
+| Wheel | Source | SHA-256 |
+| --- | --- | --- |
+| `pharmacophoremt-0.7.0+13.g6c009e6-py3-none-any.whl` | `6c009e670fa291e2801ea831edb1c674b259adc1` | `18d9cdec2604f504aa07691116818e8a923838b6f146c9c3ff2ff8de7c0b1d89` |
+| `molsysviewer-0.24.0+514.g040156a1-py3-none-any.whl` | `040156a1dfc6bbf20a76fa5d304d71b478db4a1b` | `9eb58d9d11e8b77a013f461d1e508600e4a64e53e81127a438469c1f59d1488e` |
+
+The installed Qt 6.11.2 journey used Linux `xcb`, authenticated Xvfb and
+the Vulkan/SwiftShader profile described below. The probe opens each
+artifact through the panel's HTML file input and supplies a fixed path
+to the native save dialog. It recovered the retrospective zero at threshold
+zero and kept the failed input unscored. The independent window drew the
+three-atom held-out ligand and its one-site hypothesis at the exact captured
+coordinates. Closing the child retained the empty source view and its
+caller-owned sphere. Qt downloaded 704,028 bytes identical to the
+leave-one-out input, with SHA-256
+`2a42b0204b899ba2c563ed38576d19e19c1187b5c68f5dcf442b929dcf40ee6c`.
+
+Run `devtools/viewer_addon_qt_probe.py RETROSPECTIVE_JSON LOO_JSON OUTPUT_DIR
+--validation-evidence` with the installed wheels and the software display
+profile. The receiving test used one logical CPU and one numerical thread.
+The monitored Qt family peaked at 1,935 MiB, with 21 MiB separately observed
+for Xvfb. The last assertion ran at 103.259 seconds and the process exited
+in 112.48 seconds. The disposable X server exited and its authentication
+file was removed. The Qt receipt SHA-256 is
+`7acfa08e5f73823230ffe6d66b5735bd73218507d4fe0e4860f49fee1b0a69dd`.
+The native pose capture SHA-256 is
+`9d5257875d885ca691bbbbf387e4ba99018bac5ac791b8a0895fca09c317ea78`.
+
 ## Inspect a leave-one-out round
 
 After a successful leave-one-out validation, **Held-out ligand** opens a

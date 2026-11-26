@@ -1,4 +1,4 @@
-"""Replay an addon trajectory recipe through a live native Qt result window."""
+"""Receive addon trajectory or validation evidence in live native Qt windows."""
 
 import argparse
 import json
@@ -8,14 +8,18 @@ from unittest.mock import patch
 
 import molsysmt as msm
 import molsysviewer.standalone_qt as qt
+import numpy as np
 import psutil
 from molsysviewer.standalone_qt import QtViewChannel
 from PySide6.QtCore import QCoreApplication, QEvent, qVersion
 from PySide6.QtWebEngineWidgets import QWebEngineView
+from PySide6.QtWidgets import QFileDialog
+
+from pharmacophoremt import pyunitwizard as puw
 
 
-def probe(recipe, source, outputs, *, ownership_only=False):
-    system = msm.h5msm.read(str(source))
+def probe(recipe, source, outputs, *, ownership_only=False, validation_evidence=False):
+    system = None if validation_evidence else msm.h5msm.read(str(source))
     parent = psutil.Process()
     peak = 0
     with patch.object(
@@ -34,7 +38,7 @@ def probe(recipe, source, outputs, *, ownership_only=False):
         view = web._molsysviewer_view
         host = view.addons.manager.presentations
         started = monotonic()
-        deadline = started + 105
+        deadline = started + (130 if validation_evidence else 105)
         stages = {}
 
         def mark(label):
@@ -82,6 +86,146 @@ def probe(recipe, source, outputs, *, ownership_only=False):
                 f"(() => {{const e={element}; if(!e || e.disabled) return false; e.click(); return true;}})()",
             )
 
+        def upload(query, text, filename):
+            assert js(
+                web,
+                f"""(() => {{
+                const input = {selector(query)};
+                const transfer = new DataTransfer();
+                transfer.items.add(new File([{json.dumps(text)}], {json.dumps(filename)}, {{type:'application/json'}}));
+                input.files = transfer.files;
+                input.dispatchEvent(new Event('change'));
+                return true;
+            }})()""",
+            )
+
+        def receive_validation():
+            status = "#pharmt-validation-file-status"
+            input_selector = "#pharmt-validation-file"
+            click(web, f".pharmt-task:has({input_selector}) > summary")
+
+            def open_evidence(path, expected):
+                upload(input_selector, path.read_text(encoding="utf-8"), path.name)
+                wait(
+                    lambda: (
+                        js(web, f"{selector(status)}?.textContent")
+                        == "Opened detached validation evidence."
+                        and expected
+                        in js(
+                            web, f"{selector('#pharmt-validation-report')}?.textContent"
+                        )
+                    ),
+                    f"the detached {path.name} report",
+                )
+
+            open_evidence(recipe, "3 of 4 evaluated · 1 failed")
+            assert js(
+                web,
+                "(() => {const e=document.querySelector('#pharmt-validation-threshold');"
+                "e.value='0'; e.dispatchEvent(new Event('input')); return true;})()",
+            )
+            table = json.loads(
+                js(
+                    web,
+                    "JSON.stringify([...document.querySelectorAll('#pharmt-threshold-table tbody tr')].map(row=>[...row.cells].map(cell=>cell.textContent)))",
+                )
+            )
+            assert ["Decoy 1", "0", "At or above", "not matched"] in table
+            assert any(row[0] == "Active 2" and row[2] == "Unscored" for row in table)
+            mark("Retrospective evidence reopened")
+
+            open_evidence(source, "3 of 3 retrieved · recall 1")
+            assert js(
+                web,
+                "(() => {const e=document.querySelector('#pharmt-loo-round');"
+                "e.value='1'; e.dispatchEvent(new Event('change')); return true;})()",
+            )
+            detail = selector("#pharmt-loo-detail")
+            wait(
+                lambda: js(
+                    web, f"{detail}?.textContent.includes('Training ligands 1, 3')"
+                ),
+                "the held-out ligand evidence",
+            )
+            assert "Held-out source atoms 3, 4, 5" in js(web, f"{detail}.textContent")
+            assert js(web, f"{selector('#pharmt-loo-select')}.hidden")
+            mark("Leave-one-out round reopened")
+
+            click(web, '[data-action="prepare_loo_pose"]')
+            destination = '#pharmt-loo-poses [data-destination="window"]'
+            wait(
+                lambda: js(web, f"{selector(destination)}?.disabled === false"),
+                "the prepared pose window destination",
+            )
+            click(web, destination)
+            wait(
+                lambda: any(record["state"] == "shown" for record in host.records()),
+                "the independent pose window",
+            )
+            (record,) = host.records()
+            child = host.get(record["id"])
+            child_window = next(
+                item
+                for item in app.topLevelWidgets()
+                if item.isVisible() and item.windowTitle().startswith(record["title"])
+            )
+            child_web = child_window.findChild(QWebEngineView)
+            wait(lambda: rendered(child_web), "the independent Qt pose to render")
+            assert js(child_web, "Boolean(document.querySelector('canvas'))")
+            coordinates = puw.get_value(
+                msm.get(child.molsys, coordinates=True), to_unit="nm"
+            )
+            np.testing.assert_allclose(
+                coordinates, [[[0, 0, 0], [0.15, 0, 0], [0.3, 0, 0]]], atol=1e-12
+            )
+            workspace = view.addons.pharmacophoremt
+            native = workspace.validation.inspect_last_leave_one_out_round(1)
+            assert native["held_out_atom_indices"] == [3, 4, 5]
+            assert (
+                len(child.shapes.tags())
+                == native["round"]["pharmacophore"].n_interaction_sites
+            )
+            assert view.molsys is None and view.shapes.tags() == ["unrelated"]
+            assert child.widget is not view.widget and record["destination"] == "window"
+            mark("Independent Qt ligand and hypothesis rendered")
+            assert web.grab().save(str(outputs / "validation-panel.png"))
+            assert child_web.grab().save(str(outputs / "held-out-pose.png"))
+            child_window.close()
+            wait(
+                lambda: not host.records() and child.closed,
+                "the held-out window disposal",
+            )
+            assert not view.closed
+
+            downloaded = outputs / "downloaded-evidence.json"
+            with patch.object(
+                QFileDialog, "getSaveFileName", return_value=(str(downloaded), "")
+            ):
+                click(web, "#pharmt-export-validation-evidence")
+                original = source.read_bytes()
+                wait(
+                    lambda: (
+                        downloaded.is_file()
+                        and downloaded.stat().st_size == len(original)
+                    ),
+                    "the Qt download to complete",
+                )
+            assert downloaded.read_bytes() == original
+            mark("Qt downloaded the original evidence bytes")
+            return {
+                "qt": qVersion(),
+                "platform": app.platformName(),
+                "title": record["title"],
+                "coordinates_nm": coordinates.tolist(),
+                "source_atoms": native["held_out_atom_indices"],
+                "hypothesis_sites": native["round"][
+                    "pharmacophore"
+                ].n_interaction_sites,
+                "downloaded_bytes": len(original),
+                "peak_rss_bytes": peak,
+                "stages_seconds": stages,
+            }
+
         try:
             if ownership_only:
                 view.addons.enable("pharmacophoremt")
@@ -122,7 +266,8 @@ def probe(recipe, source, outputs, *, ownership_only=False):
             wait(lambda: rendered(web), "the parent Qt scene to render")
             mark("Parent Qt scene rendered")
             view.addons.enable("pharmacophoremt")
-            view.set_structure(2)
+            if not validation_evidence:
+                view.set_structure(2)
             view.shapes.add_sphere(
                 center="[0, 0, 0] nm", radius="0.15 nm", tag="unrelated"
             )
@@ -147,18 +292,17 @@ def probe(recipe, source, outputs, *, ownership_only=False):
                 "the recipe controls",
             )
             mark("PharmacophoreMT panel mounted")
+            if validation_evidence:
+                receipt = receive_validation()
+                (outputs / "result.json").write_text(
+                    json.dumps(receipt, indent=2), encoding="utf-8"
+                )
+                return receipt
             click(web, ".pharmt-task:has(> #pharmt-replay-file) > summary")
-            text = json.dumps(recipe.read_text(encoding="utf-8"))
-            assert js(
-                web,
-                f"""(() => {{
-                const input = document.querySelector('#pharmt-replay-file');
-                const transfer = new DataTransfer();
-                transfer.items.add(new File([{text}], 'trajectory.json', {{type:'application/json'}}));
-                input.files = transfer.files;
-                input.dispatchEvent(new Event('change'));
-                return true;
-            }})()""",
+            upload(
+                "#pharmt-replay-file",
+                recipe.read_text(encoding="utf-8"),
+                "trajectory.json",
             )
             replay = '[data-action="replay_recipe"]'
             wait(
@@ -291,10 +435,18 @@ def probe(recipe, source, outputs, *, ownership_only=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("recipe", type=Path)
-    parser.add_argument("source", type=Path)
+    parser.add_argument(
+        "recipe", type=Path, help="Trajectory recipe or retrospective evidence JSON"
+    )
+    parser.add_argument(
+        "source",
+        type=Path,
+        help="Trajectory H5MSM source or leave-one-out evidence JSON",
+    )
     parser.add_argument("outputs", type=Path)
-    parser.add_argument("--ownership-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--ownership-only", action="store_true")
+    mode.add_argument("--validation-evidence", action="store_true")
     arguments = parser.parse_args()
     print(
         json.dumps(
@@ -303,6 +455,7 @@ if __name__ == "__main__":
                 arguments.source.resolve(),
                 arguments.outputs,
                 ownership_only=arguments.ownership_only,
+                validation_evidence=arguments.validation_evidence,
             )
         )
     )
