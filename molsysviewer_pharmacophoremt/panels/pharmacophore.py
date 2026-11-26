@@ -523,6 +523,13 @@ function render({ model, el }) {
         </div>
         <pre id="pharmt-validation-plan" role="status"></pre>
         <pre id="pharmt-validation-report" aria-live="polite"></pre>
+        <div id="pharmt-retrospective-evidence" hidden>
+          <label for="pharmt-validation-threshold">Score threshold</label>
+          <input type="number" id="pharmt-validation-threshold" min="0" max="1" step="any" value="0.5" aria-describedby="pharmt-threshold-summary">
+          <p id="pharmt-threshold-summary" aria-live="polite"></p>
+          <div id="pharmt-threshold-table" class="pharmt-evidence-table"></div>
+          <p id="pharmt-retrospective-status" role="status"></p>
+        </div>
       </details>
       <p id="pharmt-work-status" role="status"></p>
     </div>
@@ -701,7 +708,13 @@ function render({ model, el }) {
       if (msg.trajectory_view) showTrajectory(msg.trajectory_view);
       if (msg.trajectory_error) find("trajectory-status").textContent = msg.trajectory_error;
     }
-    if (msg.validation_report !== undefined) find("validation-report").textContent = msg.validation_report;
+    if (msg.validation_report !== undefined) {
+      find("validation-report").textContent = msg.retrospective_evidence?.summary ?? msg.validation_report;
+      showRetrospective(msg.retrospective_evidence);
+    }
+    if (msg.retrospective_token === retrospective?.token && msg.retrospective_status !== undefined) {
+      find("retrospective-status").textContent = msg.retrospective_status;
+    }
     if (msg.project_status !== undefined) find("project-status").textContent = msg.project_status;
     if (msg.project_view !== undefined) showProjectView(msg.project_view);
     if (msg.validation_request === validationRequest) {
@@ -982,6 +995,67 @@ function render({ model, el }) {
     }
     return table;
   }
+
+  let retrospective = null;
+
+  function showRetrospective(receipt) {
+    if (receipt?.token === retrospective?.token) return;
+    retrospective = receipt;
+    find("retrospective-evidence").hidden = !receipt;
+    find("retrospective-status").textContent = "";
+    find("validation-threshold").value = "0.5";
+    renderThreshold();
+  }
+
+  function renderThreshold() {
+    const container = find("threshold-table");
+    container.replaceChildren();
+    if (!retrospective) return;
+    const field = find("validation-threshold");
+    const threshold = field.valueAsNumber;
+    const valid = field.validity.valid && Number.isFinite(threshold);
+    field.setAttribute("aria-invalid", String(!valid));
+    const table = evidenceTable(["Ligand", "Score", "Threshold", "Native outcome", "View"]);
+    table.createCaption().textContent = "Last retrospective cohort";
+    const body = table.createTBody();
+    let active = 0;
+    let decoy = 0;
+    for (const entry of retrospective.rows) {
+      const row = body.insertRow();
+      const ligand = document.createElement("th");
+      ligand.scope = "row";
+      ligand.textContent = entry.label;
+      row.append(ligand);
+      const passes = valid && entry.score !== null && entry.score >= threshold;
+      if (passes && entry.active) active++;
+      if (passes && !entry.active) decoy++;
+      row.insertCell().textContent = entry.score ?? "—";
+      row.insertCell().textContent = entry.score === null ? "Unscored" :
+        !valid ? "—" : passes ? "At or above" : "Below";
+      row.insertCell().textContent = entry.diagnostic ?? entry.status.replaceAll("_", " ");
+      const select = document.createElement("button");
+      select.type = "button";
+      select.dataset.inputIndex = entry.input_index;
+      select.textContent = "Select atoms";
+      select.setAttribute("aria-label", `Select atoms for ${entry.label}`);
+      row.insertCell().append(select);
+    }
+    const counts = retrospective.counts;
+    find("threshold-summary").textContent = valid ?
+      `${active} of ${counts.active} scored actives and ${decoy} of ${counts.decoy} scored decoys at or above · ${counts.unscored} unscored` :
+      "Enter a score threshold from 0 to 1.";
+    container.append(table);
+  }
+
+  find("validation-threshold").addEventListener("input", renderThreshold, listen);
+  find("threshold-table").addEventListener("click", event => {
+    const button = event.target.closest("button[data-input-index]");
+    if (!button || !retrospective) return;
+    find("retrospective-status").textContent = "Selecting ligand atoms…";
+    send("select_retrospective_ligand", {
+      input_index: Number(button.dataset.inputIndex), retrospective_token: retrospective.token,
+    });
+  }, listen);
 
   function bindComparedSamples(prefix) {
     const element = field => find(`${prefix}-${field}`);
@@ -1878,9 +1952,12 @@ _CSS = """
 .pharmt-panel .pharmt-ranking-bars button[aria-current] { border-color: #498deb; }
 .pharmt-panel .pharmt-ranking-bars span:first-child { overflow-wrap: anywhere; }
 .pharmt-panel .pharmt-ranking-bars meter { width: 100%; }
-.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table) table { border-collapse: collapse; width: 100%; margin: 0.6rem 0; }
-.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table) caption { text-align: left; font-weight: 600; }
-.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table) :is(th, td) { text-align: left; padding: 0.25rem; border-bottom: 1px solid currentColor; }
+.pharmt-panel .pharmt-evidence-table { overflow-x: auto; }
+.pharmt-panel .pharmt-evidence-table :is(th, td):not(:nth-child(4)) { white-space: nowrap; }
+.pharmt-panel .pharmt-evidence-table td:nth-child(4) { overflow-wrap: anywhere; }
+.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table, .pharmt-evidence-table) table { border-collapse: collapse; width: 100%; margin: 0.6rem 0; }
+.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table, .pharmt-evidence-table) caption { text-align: left; font-weight: 600; }
+.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table, .pharmt-evidence-table) :is(th, td) { text-align: left; padding: 0.25rem; border-bottom: 1px solid currentColor; }
 """
 
 
@@ -2028,6 +2105,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             state.setdefault(
                 "validation_report", workspace._last_panel_validation["presentation"]
             )
+            retrospective = workspace._last_panel_retrospective
+            state["retrospective_evidence"] = (
+                retrospective["evidence"] if retrospective is not None else None
+            )
         if "project_status" not in state:
             report = workspace.project.last_report()
             if report is not None:
@@ -2127,6 +2208,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     workspace,
                     validation_request=values.get("validation_request"),
                     validation_plan=str(exc)[:1000],
+                )
+                return
+            if action == "select_retrospective_ligand":
+                self._refresh_workspace(
+                    workspace,
+                    retrospective_token=values.get("retrospective_token"),
+                    retrospective_status=str(exc)[:1000],
                 )
                 return
             if action == "compare_saved":
@@ -2258,6 +2346,20 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             return self._review_validation(workspace, values)
         elif action == "run_validation":
             return self._run_validation(workspace, values)
+        elif action == "select_retrospective_ligand":
+            retained = workspace._last_panel_retrospective
+            token = values.get("retrospective_token")
+            if retained is None or token != retained["evidence"]["token"]:
+                raise ValueError(
+                    "Choose a ligand from the latest retrospective cohort."
+                )
+            atoms = workspace.validation.select_last_retrospective_ligand(
+                values.get("input_index")
+            )
+            state = {
+                "retrospective_token": token,
+                "retrospective_status": f"Selected {len(atoms)} ligand atoms.",
+            }
         elif action in {
             "open_prepared",
             "review_prepared",
@@ -3141,6 +3243,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         _, _, kind, model_id, groups, frame, active_count, modeler_options = review
         if model_id is not None and model_id != values.get("model_id"):
             raise ValueError("Review validation for the currently selected query.")
+        identity = workspace._frame_source_identity()
         prepared = workspace.validation.capture_ligands(groups, structure_index=frame)
         if kind == "retrospective":
             report = workspace.validation.retrospective(
@@ -3157,6 +3260,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 evaluator_factory=PoseEvaluator,
                 modeler_kwargs=modeler_options,
             )
+        presentation, evidence = self._validation_presentation(kind, frame, report)
         workspace._last_panel_validation = {
             "method": kind,
             "model_id": model_id,
@@ -3166,8 +3270,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             "active_count": active_count,
             "modeler_kwargs": modeler_options,
             "report": report,
-            "presentation": self._validation_report_text(kind, frame, report),
+            "presentation": presentation,
         }
+        workspace._last_panel_retrospective = (
+            {"source_identity": identity, "evidence": evidence}
+            if evidence is not None
+            else None
+        )
         self._refresh_workspace(
             workspace,
             validation_request=values.get("validation_request"),
@@ -3175,7 +3284,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         )
 
     @staticmethod
-    def _validation_report_text(kind, frame, report):
+    def _validation_presentation(kind, frame, report):
         def show(value):
             return (
                 "Undefined" if value is None or not isfinite(value) else f"{value:.6g}"
@@ -3192,10 +3301,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 if row["fit_value"] is not None:
                     detail += f" · fit {show(row['fit_value'])}"
                 rows.append(f"Held-out ligand {row['held_out_idx'] + 1} · {detail}")
-            return "\n".join(rows)
+            return "\n".join(rows), None
 
         active_count, decoy_count = report["n_actives"], report["n_decoys"]
-        rows = [
+        summary = [
             f"Placed retrospective · structure {frame} · {report['score_method']}",
             f"{report['n_evaluated']} of {active_count + decoy_count} evaluated · {report['n_failed']} failed",
             f"Actives evaluated {report['n_actives_evaluated']} of {active_count} · decoys evaluated {report['n_decoys_evaluated']} of {decoy_count}",
@@ -3206,22 +3315,44 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             ),
         ]
         scores = dict(zip(report["evaluated_indices"], report["scores"], strict=True))
+        rows, details = [], []
         for outcome in report["evaluations"]:
-            index = outcome["input_index"]
+            index = int(outcome["input_index"])
+            active = index < active_count
             label = (
-                f"Active {index + 1}"
-                if index < active_count
-                else f"Decoy {index - active_count + 1}"
+                f"Active {index + 1}" if active else f"Decoy {index - active_count + 1}"
             )
-            if index in scores:
-                rows.append(
-                    f"{label} · {outcome['status']} · score {show(scores[index])}"
-                )
+            score = scores.get(index)
+            status = outcome["status"]
+            diagnostic = None
+            if score is not None:
+                details.append(f"{label} · {status} · score {show(score)}")
             else:
-                rows.append(
-                    f"{label} · {outcome['status']} · {outcome['error']['message'][:200]}"
-                )
-        return "\n".join(rows)
+                error = outcome["error"]
+                message = error["message"][:200]
+                stage = error.get("stage") or "evaluation"
+                diagnostic = f"{status} · {stage} · {message}"
+                details.append(f"{label} · {status} · {message}")
+            rows.append(
+                {
+                    "input_index": index,
+                    "label": label,
+                    "active": active,
+                    "score": None if score is None else float(score),
+                    "status": status,
+                    "diagnostic": diagnostic,
+                }
+            )
+        return "\n".join(summary + details), {
+            "token": uuid4().hex,
+            "summary": "\n".join(summary),
+            "rows": rows,
+            "counts": {
+                "active": report["n_actives_evaluated"],
+                "decoy": report["n_decoys_evaluated"],
+                "unscored": report["n_failed"],
+            },
+        }
 
     @staticmethod
     def _compare_saved(workspace, values):

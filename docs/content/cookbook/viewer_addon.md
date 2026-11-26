@@ -509,6 +509,11 @@ displayed structure and reference chemical state and must be disjoint.
   decoy placements. Add at least one of each, up to eight total. The panel
   displays original and evaluated class counts, failures, per-input scores
   and the native AUC, BEDROC and enrichment factors.
+  Enter a **Score threshold** from 0 to 1 to see which scored ligands meet
+  or exceed it. The default is 0.5. The table displays failed evaluations as
+  **Unscored** with their diagnostics. Use **Select atoms** to locate an input
+  in the matching molecular system and structure. The threshold uses the
+  scores already stored in the report.
 - **Leave one out** uses three to five prepared active ligands with
   aligned coordinates. Confirm the alignment and choose the minimum consensus
   sites. The native tool builds aligned clique consensus on each training
@@ -522,6 +527,9 @@ under `ph.validation`. `capture_ligands` extracts approved selections from
 the view. `retrospective` and `leave_one_out` also accept independently
 prepared systems and explicit native evaluator factories. Read the latest
 successful panel result in Python with `ph.validation.last_panel_report()`.
+When the latest panel result is retrospective, use
+`ph.validation.select_last_retrospective_ligand(input_index)` to select the
+original atoms by zero-based input index, with actives followed by decoys.
 The native recipes explain [retrospective metrics](retrospective_validation.md)
 and [leave-one-out recall](ligand_based_modeler.md#leave-one-ligand-out).
 

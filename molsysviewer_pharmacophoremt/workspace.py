@@ -101,6 +101,7 @@ _METHODS = {
         "retrospective",
         "leave_one_out",
         "last_panel_report",
+        "select_last_retrospective_ligand",
     ),
 }
 _PLACED_EVIDENCE_FIELDS = {
@@ -248,6 +249,7 @@ class PharmacophoreWorkspace:
         self._last_panel_evaluation = None
         self._last_panel_evaluation_scope = None
         self._last_panel_validation = None
+        self._last_panel_retrospective = None
         self._last_panel_model_comparison = None
         self._frame_scores = None
         self._frame_score_tag = f"pharmacophoremt:frame-scores:{uuid4().hex}"
@@ -1098,6 +1100,40 @@ class Validation:
         work = self._workspace
         work._view()
         return deepcopy(work._last_panel_validation)
+
+    @arg_digest(config=_CONFIG)
+    def select_last_retrospective_ligand(self, input_index, *, skip_digestion=False):
+        """Select a ligand by its zero-based input index in the last panel retrospective.
+
+        Indices follow the submitted active ligands and then the decoys. Returns
+        the original atom indices and replaces the active selection in the view.
+        Requires the same molecular system, revision and displayed structure.
+        """
+        work = self._workspace
+        view = work._view()
+        retained = work._last_panel_retrospective
+        if retained is None:
+            raise ValueError("Run retrospective validation in the panel first.")
+        snapshot = work._last_panel_validation
+        identity = retained["source_identity"]
+        if (
+            identity != work._frame_source_identity()
+            or identity[2] != "synchronized"
+            or snapshot["structure_index"] != view.current_structure_index
+        ):
+            raise ValueError("Return to the evaluated molecular system and structure.")
+        groups = snapshot["ligand_atom_indices"]
+        if (
+            isinstance(input_index, bool)
+            or not isinstance(input_index, (int, np.integer))
+            or not 0 <= int(input_index) < len(groups)
+        ):
+            raise ValueError(
+                "Choose an input index from the latest retrospective cohort."
+            )
+        atoms = list(groups[int(input_index)])
+        view.active_selection.set(atoms)
+        return atoms
 
 
 class Screening:

@@ -35,11 +35,17 @@ saved work identity. **Replay a recipe** restores the chart for a saved
 ranking and verifies the selected run before reading each result. Both
 routes can open available poses via MolSysViewer and download the selected
 work recipe. The floating result card remains tracked in MolSysViewer.
-Next, expose the native retrospective outcomes behind a selected score
-threshold in the PharmacophoreMT panel.
 [Replayed rankings](viewer_addon_workflow.md#inspect-a-replayed-ranking) ·
 [Ranked score chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
+
+**Score threshold** inspects retained retrospective scores in the
+PharmacophoreMT panel. The table shows scored actives and decoys above,
+at and below the cut, and keeps failed inputs visible with their reasons.
+The atom-selection command binds the original input to the evaluated
+molecular system and structure. Next, expose per-round evidence for
+leave-one-out validation.
+[Threshold workflow](viewer_addon_workflow.md#inspect-retrospective-outcomes-at-a-score-threshold)
 
 **Inspect original samples** links each row of an attached or replayed
 comparison to its native evidence on either side. The replay retains the

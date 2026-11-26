@@ -437,7 +437,11 @@ missing. Keep failures and pending work in their original native results.
 For chemical-library results and leave-one-out rounds, use result and pose
 identities to open the corresponding independent molecular view. A ranked
 result, original sample, threshold and loaded structure have different identities.
+The retrospective panel accepts a score threshold and exposes the native
+outcomes behind the cut. It projects the original ligand atoms only in
+the evaluated view and displays unsuccessful inputs with their diagnostics.
 ROC or enrichment selections can inspect a set of outcomes at a threshold.
+[Retrospective thresholds](viewer_addon_workflow.md#inspect-retrospective-outcomes-at-a-score-threshold)
 The PharmacophoreMT panel offers a ranked score chart with exact saved work
 identities for attached runs and replayed ranking recipes. It delegates
 available independent poses to the public Viewer presentation service.

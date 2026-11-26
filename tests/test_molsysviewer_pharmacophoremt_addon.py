@@ -1136,9 +1136,10 @@ def test_compared_sample_read_requires_the_captured_run_bytes(paired, tmp_path):
         assert " · alpha" in replies[-1]["compared_work_detail"]
 
 
-def test_addon_validation_runs_native_retrospective_and_leave_one_out():
+def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatch):
     import molsysmt as msm
 
+    from pharmacophoremt._private.smonitor.exceptions import PoseEvaluationError
     from pharmacophoremt.screening import PoseEvaluator
     from pharmacophoremt.validation import RetrospectiveValidator
     from phmt_test_support.absence_inputs import system
@@ -1147,6 +1148,7 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out():
     source = system(
         "CCC.CCC.CCC.CCC", np.concatenate([placed] * 3 + [placed + [2, 0, 0]])
     )
+    source.structures.append(coordinates=msm.get(source, coordinates=True))
     selections = [
         f"atom_index >= {index} and atom_index < {index + 3}" for index in (0, 3, 6, 9)
     ]
@@ -1186,6 +1188,8 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out():
         )
         assert "4 of 4 evaluated · 0 failed" in sent[-1]["validation_report"]
         assert "Decoy 1 · not_matched · score 0" in sent[-1]["validation_report"]
+        first_result = sent[-1]["retrospective_evidence"]
+        assert [row["score"] for row in first_result["rows"]] == [1, 1, 1, 0]
 
         actual = ph.validation.last_panel_report()
         prepared = ph.validation.capture_ligands(
@@ -1196,6 +1200,59 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out():
         )
         np.testing.assert_array_equal(actual["report"]["scores"], direct["scores"])
         assert actual["report"]["AUC"] == direct["AUC"] == 1.0
+
+        evaluate = PoseEvaluator.evaluate
+
+        def fail_one(self, molecular_system, *, pose_id, **options):
+            if pose_id == 1:
+                raise PoseEvaluationError(
+                    pose_id=pose_id,
+                    stage="recognition",
+                    reason="fixture recognition failure",
+                )
+            return evaluate(self, molecular_system, pose_id=pose_id, **options)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(PoseEvaluator, "evaluate", fail_one)
+            widget.handle_action(view, "review_validation", values)
+            widget.handle_action(
+                view,
+                "run_validation",
+                dict(values, validation_review=sent[-1]["validation_review"]),
+            )
+        latest = sent[-1]["retrospective_evidence"]
+        assert latest["token"] != first_result["token"]
+        assert latest["counts"] == {"active": 2, "decoy": 1, "unscored": 1}
+        assert [row["input_index"] for row in latest["rows"]] == [0, 1, 2, 3]
+        assert [row["score"] for row in latest["rows"]] == [1.0, None, 1.0, 0.0]
+        assert "fixture recognition failure" in latest["rows"][1]["diagnostic"]
+
+        def select(index, token=latest["token"]):
+            widget.handle_action(
+                view,
+                "select_retrospective_ligand",
+                {
+                    "input_index": index,
+                    "retrospective_token": token,
+                },
+            )
+            return sent[-1]["retrospective_status"]
+
+        assert "latest retrospective cohort" in select(3, first_result["token"])
+        assert "Choose an input index" in select(True)
+        assert select(3) == "Selected 3 ligand atoms."
+        assert view.active_selection.atom_indices == [9, 10, 11]
+        indices = ph.validation.last_panel_report()["report"]["evaluated_indices"]
+        assert ph.validation.select_last_retrospective_ligand(indices[0]) == [0, 1, 2]
+        assert ph.validation.select_last_retrospective_ligand(1) == [3, 4, 5]
+        view.set_structure(1)
+        assert "Return to the evaluated" in select(3)
+        assert view.active_selection.atom_indices == [3, 4, 5]
+        view.set_structure(0)
+        widget.on_unmount(view)
+        widget.on_mount(view)
+        widget.handle_action(view, "refresh_pharmacophore", {})
+        assert sent[-1]["retrospective_evidence"] == latest
 
         loo = dict(
             values,
@@ -1212,6 +1269,9 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out():
             dict(loo, validation_review=sent[-1]["validation_review"]),
         )
         assert "3 of 3 retrieved · recall 1" in sent[-1]["validation_report"]
+        assert sent[-1]["retrospective_evidence"] is None
+        with pytest.raises(ValueError, match="Run retrospective validation"):
+            ph.validation.select_last_retrospective_ligand(1)
         record = ph.validation.last_panel_report()
         assert [row["held_out_idx"] for row in record["report"]["rounds"]] == [0, 1, 2]
         record["report"]["rounds"][0]["pharmacophore"].name = "changed copy"

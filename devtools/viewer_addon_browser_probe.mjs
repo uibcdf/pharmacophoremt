@@ -446,17 +446,56 @@ async function validateCohortAndPlot(){
  const review = page.getByRole('button',{name:'Review validation',exact:true});
  const run = page.getByRole('button',{name:'Run reviewed validation',exact:true});
  const report = page.locator('#pharmt-validation-report');
+ await cell([
+  'from pharmacophoremt.screening import PoseEvaluator',
+  'from pharmacophoremt._private.smonitor.exceptions import PoseEvaluationError',
+  'original_evaluate = PoseEvaluator.evaluate',
+  'def fail_one(self, molecular_system, *, pose_id, **options):',
+  '    if pose_id == 1:',
+  '        raise PoseEvaluationError(pose_id=pose_id, stage="recognition", reason="fixture recognition failure")',
+  '    return original_evaluate(self, molecular_system, pose_id=pose_id, **options)',
+  'PoseEvaluator.evaluate = fail_one',
+ ].join('\n'), 'None');
  await review.click();
  await run.click();
- await page.waitForFunction(() => document.querySelector('#pharmt-validation-report')?.textContent?.includes('Decoy 1 · not_matched · score 0'));
+ const table = page.getByRole('table',{name:'Last retrospective cohort'});
+ const decoy = table.getByRole('row',{name:/Decoy 1/});
+ const failed = table.getByRole('row',{name:/Active 2/});
+ const threshold = page.getByRole('spinbutton',{name:'Score threshold'});
+ const thresholdSummary = page.locator('#pharmt-threshold-summary');
+ await decoy.getByRole('cell',{name:'Below',exact:true}).waitFor();
+ assert.deepEqual(await decoy.getByRole('cell').allTextContents(),['0','Below','not matched','Select atoms']);
+ assert.match(await failed.innerText(),/Unscored.*fixture recognition failure/s);
  assert.ok((await report.innerText()).includes('AUC 1'));
  results.push({control:'retrospective uses the selected prepared cohort', report:await report.innerText()});
+ await threshold.fill('1');
+ await thresholdSummary.filter({hasText:'2 of 2 scored actives and 0 of 1 scored decoys at or above · 1 unscored'}).waitFor();
+ await threshold.fill('');
+ await thresholdSummary.filter({hasText:'Enter a score threshold from 0 to 1.'}).waitFor();
+ assert.equal(await threshold.getAttribute('aria-invalid'),'true');
+ await threshold.fill('0');
+ await thresholdSummary.filter({hasText:'2 of 2 scored actives and 1 of 1 scored decoys at or above · 1 unscored'}).waitFor();
+ await decoy.getByRole('cell',{name:'At or above',exact:true}).waitFor();
+ await failed.getByRole('cell',{name:'Unscored',exact:true}).waitFor();
+ const selectDecoy = decoy.getByRole('button',{name:'Select atoms for Decoy 1'});
+ const selectionStatus = page.locator('#pharmt-retrospective-status');
+ await selectDecoy.press('Enter');
+ await selectionStatus.filter({hasText:'Selected 3 ligand atoms.'}).waitFor();
+ assert.equal(await threshold.inputValue(),'0');
+ await page.locator('#pharmt-retrospective-evidence').screenshot({path:base+'/retrospective-threshold.png'});
+ assert.deepEqual(await cell('PoseEvaluator.evaluate = original_evaluate','list(view.active_selection.atom_indices)'),[9,10,11]);
+ await cell('view.set_structure(1)','view.current_structure_index');
+ await failed.getByRole('button',{name:'Select atoms for Active 2'}).click();
+ await selectionStatus.filter({hasText:'Return to the evaluated molecular system and structure.'}).waitFor();
+ assert.deepEqual(await cell('view.set_structure(0)','list(view.active_selection.atom_indices)'),[9,10,11]);
+ results.push({control:'threshold endpoints preserve ties, include the valid zero and exclude a failed input; keyboard selection resolves the original atoms and refuses a different structure'});
 
  await page.getByLabel('Validation method',{exact:true}).selectOption('loo');
  await page.locator('#pharmt-validation-aligned').check();
  await review.click();
  await run.click();
  await page.waitForFunction(() => document.querySelector('#pharmt-validation-report')?.textContent?.includes('3 of 3 retrieved · recall 1'));
+ assert.equal(await table.isVisible(),false);
  const retained = await cell('', 'ph.validation.last_panel_report()["report"]["n_retrieved"]');
  assert.equal(retained,3);
  results.push({control:'native leave-one-out retains three rounds', report:await report.innerText()});

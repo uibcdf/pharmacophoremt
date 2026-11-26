@@ -15,6 +15,14 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Retrospective threshold inspection — 2026-11-26
+
+The threshold increment passed 241 scoped source cases and the Chromium
+Jupyter probe. Complete exact-head source and installed qualification
+remain pending for the approved Ixtlilton validation turn.
+[Scoped receipts](../viewer_addon_workflow.md#inspect-retrospective-outcomes-at-a-score-threshold) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Replayed ranking inspection — 2026-11-26
 
 The ranking increment passed 173 scoped source cases and the Chromium

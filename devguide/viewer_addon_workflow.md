@@ -1,5 +1,44 @@
 # MolSysViewer addon workflow
 
+## Inspect retrospective outcomes at a score threshold
+
+The PharmacophoreMT panel classifies the retained native scores at a user
+threshold from 0 to 1, inclusive. Scores equal to the cutoff pass. A valid
+zero passes at threshold zero. Each input retains its active or decoy class
+and native evaluation outcome. Failed inputs appear as unscored with their
+cause. Counts use the evaluated denominators for each class. The threshold
+reads the scores already stored in the native report.
+[User workflow](../docs/content/cookbook/viewer_addon.md#validate-a-prepared-cohort)
+
+**Select atoms** and `ph.validation.select_last_retrospective_ligand()`
+use the same original input indices. The selection uses the captured
+system revision and displayed structure. The panel retains the latest
+successful report across remounts and takes the threshold controls out of
+view after a successful leave-one-out run.
+
+The addon, native retrospective, retrospective contract, saved-run
+comparison and validation metric modules passed 241 tests in 46.83 seconds.
+The checks covered a recorded recognition failure, a valid zero, the exact
+input-to-atom mapping, a stale report token and a different displayed
+structure. The run used Python 3.14.10 in `MolI_dev@3.14`, MolSysViewer
+`040156a1` and MolSysMT `be9aadc06`. Peak RSS was 594,272 KiB on one CPU
+and one numerical thread with a 3 GiB per-process address-space limit.
+Receptor run `3349f3ae667c4a82a0e620531742261b` has event digest
+`5146f281fe4d64db21c7a3a73b568ffff888a65cd05cbb0338e05e78bc16585d`.
+The tested Python patch against `1935416` has SHA-256
+`e854c3206c0ef09f96bb40ad6fa60e948d19ca5cf122c8390ed89bc3ca4ed265`.
+
+The `cohort_validation` Jupyter probe passed in Chromium `158.0.8127.36`
+with zero page errors. It checked threshold 1 with tied scores, threshold 0
+with a scored zero and a failed input, and the empty-field diagnostic.
+Keyboard selection resolved the decoy to source atoms `[9, 10, 11]`, and the
+panel refused atom selection on a different structure. The probe also
+completed leave-one-out and exercised the existing floating structure plot.
+It used one CPU and one numerical thread with a monitored 3 GiB process-family
+limit. Aggregate RSS peaked at 2,258 MiB. The live receipt SHA-256 is
+`5410be0b815310c27b482777328acd7465258dfbf9f4330c5030738a0e2d2cd8`.
+The final table cell wrapping was reviewed statically after this probe.
+
 ## Inspect a replayed ranking
 
 The PharmacophoreMT panel restores the score chart when it replays a
