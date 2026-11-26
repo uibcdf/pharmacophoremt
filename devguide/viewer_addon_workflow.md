@@ -1,5 +1,42 @@
 # MolSysViewer addon workflow
 
+## Focus a site — 2026-11-25
+
+Select an overlay and enter a zero-based site index in **Models and overlays**.
+**Focus site** and `ph.scene.focus_site(overlay_id, site_index)` delegate to the
+same native Viewer shape operation. The facade resolves the currently owned
+primary glyph, including a renamed glyph. A hidden or removed primary glyph
+cannot receive focus. A remaining direction marker or a caller's replacement
+with the same tag leaves the camera alone.
+[User workflow](../docs/content/cookbook/viewer_addon.md)
+
+The addon source suite passed all 61 cases with MolSysViewer
+`6819fc33cf9c3bff660cfc3769b187c9a2f45e16` and MolSysMT `be9aadc06`
+in `MolI_dev@3.14`. The test covers both entry points, visibility, a renamed
+glyph, tag reuse and preservation of the model and caller's shape. The
+provider source was selected through a temporary import path in the existing
+Conda environment. All 61 cases ran in 38.71 seconds on one CPU and one
+numerical thread. The only reported warning was the existing legacy H5MSM
+demo warning. Receptor run `516a4c3a3003471db72fbd587a9f6808` has event
+digest `d6bb14a379a7ce210dbd481d81d006e6be93b864db0a6e0c1b73633a27fb5eec`.
+[Viewer focus fix](https://git.uibcdf.org/MolI/molsysviewer/issues/365)
+
+The live Jupyter `empty_canvas` scenario in Chromium `158.0.8127.36` passed
+three controls with zero page errors. Clicking **Focus site** on an authored
+ring moved the rendered camera target to `[2, 4, 6] Å`. Hiding the site
+produced the local instruction to show it before focusing. The original
+camera preservation, remount and popup checks also passed. The browser
+process tree peaked at 2,642 MiB with one CPU and a 3 GiB monitored limit.
+The successful probe used a short temporary path for the Chromium socket.
+The live receipt SHA-256 is
+`6e6d3fb1e48d12207d279c28775078fb9740bf7c96ce86d2790b0f95544ab0fe`.
+
+A direct wire check under the pm/fs unit policy verified the sphere and ring
+centers `[10, 20, 30]` and `[20, 30, 40] Å` with framing radii `7` and
+`8.24 Å`. The native duration was 249 ms for a 250 ms request under the fs
+policy. A separate Viewer-only control reproduced 250 ms under ps and 249 ms
+under fs. [MolSysViewer #370](https://git.uibcdf.org/MolI/molsysviewer/issues/370)
+
 ## Qt WebGL and panel receiving — 2026-11-25
 
 Qt 6.11.2 in `MolI_dev@3.14` can create a WebGL 2 context under
@@ -41,6 +78,13 @@ addon reproduced the panel lifetime defect. Qt delivered the action to the
 native channel while the frontend still displayed the button and the Python
 registry had no active panel. The owner has both the failing trace and the
 passing settled-scene sequence. [MolSysViewer #369](https://git.uibcdf.org/MolI/molsysviewer/issues/369)
+
+MolSysViewer corrected the mount ownership race in `6819fc33`. Its team
+received both Echo timings and repeated the live PharmacophoreMT probe at
+`3da4e33` under the explicit Vulkan/SwiftShader profile. The host now
+documents both software WebGL profiles and a pixel preflight for addon
+authors. [Provider receiving](https://git.uibcdf.org/MolI/molsysviewer/issues/369) ·
+[Addon validation guide](https://git.uibcdf.org/MolI/molsysviewer/src/commit/6819fc33cf9c3bff660cfc3769b187c9a2f45e16/docs/content/developer/addon_validation.md)
 
 ## Recoverable screening — 2026-11-25
 
@@ -411,8 +455,9 @@ process rebound the original glyph and controlled its visibility and
 removal, keeping the unrelated marker. Peak process RSS was 347 MiB.
 
 An independent Viewer control found a tenfold sphere focus error and a
-ring focus fallback to scene center. Per-site focus and direct canvas
-placement remain provider interfaces.
+ring focus fallback to scene center. The [focus workflow](#focus-a-site--2026-11-25)
+receives the repair. Direct canvas placement still depends on the Viewer
+gesture and picking contract.
 [MolSysViewer #365](https://git.uibcdf.org/MolI/molsysviewer/issues/365) ·
 [MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366)
 

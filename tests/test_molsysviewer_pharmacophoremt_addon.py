@@ -749,6 +749,74 @@ def test_molecular_center_and_distinct_geometry_reach_provider():
     view.close()
 
 
+def test_focus_site_uses_the_current_visible_primary_shape(monkeypatch):
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        ph = view.addons.pharmacophoremt
+        marker = view.shapes.add_sphere(
+            center="[0,0,0] nm", radius="0.1 nm", tag="caller-marker"
+        )
+        donor = ph.models.add_site(
+            "sphere and vector",
+            "hb donor",
+            center="[1,2,3] nm",
+            radius="0.2 nm",
+            direction=[1, 0, 0],
+        )
+        key = ph.models.add_site(
+            "disk",
+            "aromatic ring",
+            center="[2,3,4] nm",
+            radius="0.3 nm",
+            normal=[0, 0, 1],
+            model_id=donor,
+        )
+        overlay = ph.scene.show(key)
+        shapes = {
+            row["kind"]: row["tag"]
+            for row in view.shapes.info()
+            if row["owner"] == "pharmacophoremt"
+        }
+        primary = view.shapes.set_tag(shapes["sphere"], "renamed-donor")
+        ring = view.shapes.get(shapes["rings"])
+        taken = []
+
+        def record_focus(shape):
+            taken.append(shape)
+
+        monkeypatch.setattr(type(primary), "focus", record_focus)
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        replies = []
+        widget.send = replies.append
+        tags_before = view.shapes.tags()
+
+        assert ph.scene.focus_site(overlay, 0, skip_digestion=True) is None
+        widget.handle_action(
+            view, "focus_overlay_site", {"overlay_id": overlay, "site_index": 1}
+        )
+        assert taken == [primary, ring]
+        assert replies[-1]["overlay_status"] == "Focused site 1."
+        assert view.shapes.tags() == tags_before
+
+        view.shapes.hide(primary.tag)
+        widget.handle_action(
+            view, "focus_overlay_site", {"overlay_id": overlay, "site_index": 0}
+        )
+        assert replies[-1]["overlay_status"] == "Show this site before focusing it."
+        assert view.shapes.info(shapes["displacement-vectors"])["visible"]
+        view.shapes.delete(primary.tag)
+        view.shapes.add_sphere(
+            center="[0,0,0] nm", radius="0.1 nm", tag="renamed-donor"
+        )
+        with pytest.raises(ValueError, match="Show this site"):
+            ph.scene.focus_site(overlay, 0)
+        with pytest.raises(ValueError, match="nonnegative overlay site index"):
+            ph.scene.focus_site(overlay, True)
+        assert taken == [primary, ring]
+        assert view.shapes.get(marker.tag) is marker
+        assert ph.models.describe(key)["n_sites"] == 2
+
+
 def test_studio_reads_confirmed_snapshot_and_writer_can_resume(prepared_run):
     from tests.test_public_prepared_runs import create, reopen
 

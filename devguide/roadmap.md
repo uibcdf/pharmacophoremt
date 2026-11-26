@@ -8,13 +8,22 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Source checkpoint and overlay focus — 2026-11-25
+
+Forgejo records `0.7.0` as an internal development tag at `04af3dd` under
+Liliana's source-only decision. Complete source and installed qualification
+remain pending. After the tag, the PharmacophoreMT panel exposes native Viewer
+camera focus for a visible site through the same scene facade as Python.
+[Tag decision](checkpoint.md#070-development-tag--2026-11-25) ·
+[Overlay focus](viewer_addon_workflow.md#focus-a-site--2026-11-25)
+
 ## Qt rendered trajectory receiving — 2026-11-25
 
 Exercise the addon recipe, independent chart and visible frame seek in a
-settled Qt window under Xvfb/Vulkan with software WebGL. Receive the fix for
-early selection when MolSysViewer qualifies the panel lifetime contract.
-Complete the candidate source and installed gates in the approved Ixtlilton
-turn before the source-only tag. The initial source probes and the restored
+settled Qt window under Xvfb/Vulkan with software WebGL. MolSysViewer has
+received the early-selection fix through its Echo and PharmacophoreMT probes.
+Complete the source and installed gates for the tagged commit in the approved
+Ixtlilton turn. The initial source probes and the restored
 Python batch contract are in the
 [qualification record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#segmented-source-qualification--2026-11-25).
 [Qt evidence](viewer_addon_workflow.md#qt-webgl-and-panel-receiving--2026-11-25)
@@ -117,8 +126,8 @@ The panel and Python receive the three prepared conformers with verified snapsho
 bytes and source identities. A bounded rigid `seeded_hit` run retains the
 original work and occurrence keys through native interruption and recovery.
 Continue with source acquisition, larger collection execution and validation.
-The next source-only tag follows completion and qualification of the
-[addon redesign plan](viewer_addon_redesign_plan.md).
+The [addon redesign plan](viewer_addon_redesign_plan.md) continues after the
+`0.7.0` development tag.
 [Implementation and evidence](viewer_addon_workflow.md#pubchem3d-pilot-screening--2026-11-24)
 
 ## Viewer prepared library screening — 2026-11-24

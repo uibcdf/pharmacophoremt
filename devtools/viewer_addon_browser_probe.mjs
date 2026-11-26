@@ -659,6 +659,29 @@ async function inspectEmptyCanvas(){
  assert.notDeepEqual(await captureCanvas('empty-authored.png'),before);
 
  await overlay.selectOption(loose);
+ await page.locator('#pharmt-overlay-site').fill('0');
+ const focusSite = page.getByRole('button',{name:'Focus site',exact:true});
+ const focusStatus = page.locator('#pharmt-overlay-status');
+ await focusSite.click();
+ await focusStatus.filter({hasText:'Focused site 0.'}).waitFor();
+ const target = await cell([
+  'import asyncio, math',
+  'async def focused_target():',
+  '    for attempt in range(50):',
+  '        target = (view.camera.get_snapshot() or {}).get("target", [])',
+  '        if len(target) == 3 and all(math.isclose(a, b, abs_tol=0.01) for a, b in zip(target, [2, 4, 6])):',
+  '            return target',
+  '        await asyncio.sleep(0.1)',
+  '    return target',
+  'target = await focused_target()',
+ ].join('\n'), 'target');
+ assert.equal(target.length,3);
+ assert.ok(target.every((x,i)=>Math.abs(x-[2,4,6][i])<0.01), `Unexpected focus target: ${target}`);
+ await page.getByRole('button',{name:'Hide site',exact:true}).click();
+ await focusSite.click();
+ await focusStatus.filter({hasText:'Show this site before focusing it.'}).waitFor();
+ results.push({control:'the addon focused the rendered ring and refused to focus a hidden site', target});
+
  await page.getByRole('button',{name:'Hide',exact:true}).click();
  await remount();
  await revision.locator('option').filter({hasText:'Loose aromatic site'}).waitFor({state:'attached'});

@@ -10,6 +10,13 @@ when superposing them. The panel opens native model JSON files up to 4 MiB.
 Reopening the same downloaded file in the same view selects its original
 revision and reuses its overlay.
 
+To center the camera on a site, select its overlay, enter the zero-based site
+index shown by **Inspect sites**, and choose **Focus site**. Use **Show site**
+first if its glyph is hidden. From Python, call
+`ph.scene.focus_site(overlay_id, site_index=0)`. Accurate sphere and ring
+framing requires a MolSysViewer build that includes the
+[shape focus correction](https://git.uibcdf.org/MolI/molsysviewer/commit/d738842d08dc5371e969032454535eac3495658a).
+
 Use **Add a site** to choose a chemical feature and geometry separately.
 Enter coordinates with units, or anchor the center to a molecular selection.
 Use **Curate a variant** to change a site's radius, weight or essential flag
@@ -614,9 +621,9 @@ and manages one overlay for the reopened model. Keep the manifest, native
 query, closed run and `.msv` file together to reproduce both parts of the
 workflow.
 
-Save selections you want to reuse as named Viewer selections. In the tested
-Jupyter host, the active selection cleared as the restored canvas mounted.
-The named selection remained available.
+Save selections you want to reuse as named Viewer selections. MolSysViewer
+builds with the session-mount correction also preserve the restored active
+selection when the Jupyter canvas mounts.
 [MolSysViewer #364](https://git.uibcdf.org/MolI/molsysviewer/issues/364)
 
 ## Add a cached site batch directly

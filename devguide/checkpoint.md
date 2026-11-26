@@ -4,7 +4,26 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## 0.7.0 development tag — 2026-11-25
+
+Liliana selected an internal source checkpoint at
+`04af3dd59193b7e03565008f0f0117610bcdd281`. Forgejo resolves the annotated
+`0.7.0` tag object `bf7b6b0f9a925aa33bfd938cf325f0d7809d7b96` to that
+commit. The authorized delivery was the tag alone, with complete CI and
+installed qualification deferred. Seventeen targeted tests passed on that
+exact source, and 5,922 cases were collected. The pending Ixtlilton turn
+remains attached to that commit.
+[Tag](https://git.uibcdf.org/MolI/pharmacophoremt/src/tag/0.7.0) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) ·
+[Qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#segmented-source-qualification--2026-11-25)
+
 ## MolSysViewer addon redesign
+
+The **Focus site** action in the PharmacophoreMT panel delegates to the
+same Python scene facade and MolSysViewer's repaired shape focus. Select an
+overlay and a zero-based site index. A live renamed glyph can still receive
+focus, and a hidden or removed primary shape prompts the user to show it.
+[Workflow and evidence](viewer_addon_workflow.md#focus-a-site--2026-11-25)
 
 The [redesign plan](viewer_addon_redesign_plan.md) now has a first
 view-scoped implementation in the PharmacophoreMT panel and Python. It repairs the linked
@@ -64,7 +83,7 @@ The project can be reopened alongside a native MolSysViewer session in a
 fresh view. The panel offers an explicit choice to keep the query graphics
 already in the scene. A session saved without them can receive one managed
 overlay when the native project opens. Jupyter preserves named selections.
-An active-selection reset at Viewer mount is tracked in
+MolSysViewer also fixed the active-selection reset during mount in `1b0826d5`.
 [MolSysViewer #364](https://git.uibcdf.org/MolI/molsysviewer/issues/364).
 [Session workflow and evidence](viewer_addon_workflow.md#session-and-project-reopening--2026-11-25)
 
@@ -141,8 +160,8 @@ sphere and directed-sphere batches and two stale native reading controls.
 All 1,421 cases passed in the corrected block, including the 60 addon cases.
 The offline wheel from the earlier `1d84582` checkout passed addon
 discovery, resource checks and byte-identical export of the relocated run.
-The next action is to obtain the Ixtlilton validation turn and run the
-complete suite and installed checks on the exact tag candidate.
+The Ixtlilton turn remains pending for complete suite and installed checks
+on the exact tagged commit.
 [Qualification record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#segmented-source-qualification--2026-11-25)
 
 Receive bounded PubChem3D acquisition from [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664)
@@ -153,15 +172,13 @@ Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking are tracked in
 [MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366).
-Geometric camera focus on an individual shape requires
-[MolSysViewer #365](https://git.uibcdf.org/MolI/molsysviewer/issues/365).
 Filled disk and per-site opacity remain tracked in
 [MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361).
 Presenting a pose evaluated with alternate chemistry requires the explicit
 state projection tracked in
 [MolSysViewer #367](https://git.uibcdf.org/MolI/molsysviewer/issues/367).
-Prepare the next source-only tag in Forgejo after the addon redesign acceptance
-criteria and exact-candidate source qualification are satisfied.
+Receive the remaining canvas placement and picking contracts when
+MolSysViewer qualifies them.
 
 ## BindingMT regional recognition handoff — 2026-11-24
 

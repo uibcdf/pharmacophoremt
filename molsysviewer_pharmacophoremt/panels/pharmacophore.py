@@ -91,7 +91,9 @@ function render({ model, el }) {
         <div class="pharmt-actions">
           <button data-action="hide_overlay_site">Hide site</button>
           <button data-action="show_overlay_site">Show site</button>
+          <button data-action="focus_overlay_site">Focus site</button>
         </div>
+        <p id="pharmt-overlay-status" role="status"></p>
       </details>
       <details class="pharmt-task">
         <summary>Save and reopen a project</summary>
@@ -582,6 +584,7 @@ function render({ model, el }) {
     if (msg.pose_views) fitPoses.show(msg.pose_views);
     if (msg.review_request != null && msg.review_request !== reviewRequest) return;
     if (msg.message !== undefined) find("work-status").textContent = msg.message;
+    if (msg.overlay_status !== undefined) find("overlay-status").textContent = msg.overlay_status;
     if (msg.result !== undefined) find("result").textContent = msg.result;
     if (msg.last_placed !== undefined) {
       find("last-placed").textContent = msg.last_placed ?? "";
@@ -1081,7 +1084,10 @@ function render({ model, el }) {
         showProjectView(null);
         find("project-status").textContent = "Verifying project files…";
       }
-      if (id === "hide_overlay_site" || id === "show_overlay_site") payload.site_index = optional("overlay-site");
+      if (["hide_overlay_site", "show_overlay_site", "focus_overlay_site"].includes(id)) {
+        payload.site_index = optional("overlay-site");
+        find("overlay-status").textContent = "";
+      }
       if (id === "start_prepared") {
         payload.prepared_review = preparedReview;
         payload.max_confirmations = optional("prepared-limit");
@@ -1467,6 +1473,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
+            if action == "focus_overlay_site":
+                self._refresh_workspace(workspace, overlay_status=str(exc)[:1000])
+                return
             if action == "open_prepared":
                 self._refresh_workspace(workspace, prepared_open_status=str(exc)[:1000])
                 return
@@ -1660,6 +1669,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             workspace.scene.set_visible(
                 self._selected(overlay), action == "show_overlay_site", site_index=index
             )
+        elif action == "focus_overlay_site":
+            index = values.get("site_index")
+            workspace.scene.focus_site(self._selected(overlay), index)
+            state = {"overlay_status": f"Focused site {index}."}
         elif action == "save_model":
             text = workspace.models.export_json(self._selected(model_id))
             if len(text.encode("utf-8")) > _NATIVE_JSON_BYTES:

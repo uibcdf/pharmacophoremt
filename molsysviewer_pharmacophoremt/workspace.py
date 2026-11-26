@@ -378,12 +378,17 @@ class Scene:
 
     @arg_digest(config=_CONFIG)
     def focus_site(self, overlay_id, site_index, *, skip_digestion=False):
-        """Focus the visible site through its primary owned shape."""
+        """Ask MolSysViewer to frame the visible primary shape of a site."""
+        if type(site_index) is not int or site_index < 0:
+            raise ValueError("Enter a nonnegative overlay site index.")
         work = self._workspace
         view = work._view()
         for record in work._overlays[overlay_id]["records"]:
-            if record["index"] == site_index and _live_tag(view, record) is not None:
-                record["layer"].focus()
+            if record["index"] != site_index or record["profile"] == "direction marker":
+                continue
+            shape = record["layer"]
+            if _live_tag(view, record) is not None and shape.info()["visible"]:
+                shape.focus()
                 return
         raise ValueError("Show this site before focusing it.")
 
