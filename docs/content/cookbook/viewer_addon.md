@@ -408,6 +408,14 @@ with the original bytes. For a replayed pose, pass `result` and its
 `selected_pose` to `ph.scene.prepare_pose()` when you want a presentation.
 If the recipe recorded both poses for inspection, choose a pose explicitly.
 
+For a replayed comparison, open **Inspect original samples** below its
+metrics to select either side of the original cohort. The panel uses the
+two file locations verified during replay. If you relocate a prepared
+run, point the corresponding role at its SQLite file inside the relocated
+prepared folder. A verified standalone SQLite file supplies the saved
+score, status and attempt details. The associated prepared folder supplies
+the original or fitted poses when its snapshots verify.
+
 Python callers can capture the same recipe and result using
 `ph.recipes.capture_saved()` or `ph.recipes.capture_comparison()`. Use
 `json.dump()` to write the returned recipe or `ph.recipes.replay()` with a

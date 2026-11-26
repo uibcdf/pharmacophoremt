@@ -120,6 +120,31 @@ function render({ model, el }) {
         </details>`;
   }
 
+  function comparedSamplesMarkup(prefix) {
+    return `
+          <details id="pharmt-${prefix}-samples" hidden>
+            <summary>Inspect original samples</summary>
+            <div id="pharmt-${prefix}-table" class="pharmt-comparison-table"></div>
+            <div class="pharmt-actions">
+              <button id="pharmt-${prefix}-prev">Previous samples</button>
+              <span id="pharmt-${prefix}-range" aria-live="polite"></span>
+              <button id="pharmt-${prefix}-next">Next samples</button>
+            </div>
+            <pre id="pharmt-${prefix}-detail" aria-live="polite"></pre>
+            <p id="pharmt-${prefix}-pose-status" role="status"></p>
+            <div id="pharmt-${prefix}-poses" hidden>
+              <p id="pharmt-${prefix}-pose-label"></p>
+              <label for="pharmt-${prefix}-pose">Compared pose</label>
+              <select id="pharmt-${prefix}-pose"></select>
+              <div class="pharmt-actions">
+                <button data-action="prepare_compared_pose">Prepare compared pose view</button>
+                <button data-destination="notebook">Show below the notebook cell</button>
+                <button data-destination="window">Open in a window</button>
+              </div>
+            </div>
+          </details>`;
+  }
+
   el.innerHTML = `
     <div class="pharmt-panel">
       <div class="pharmt-summary" id="pharmt-summary">
@@ -418,27 +443,7 @@ function render({ model, el }) {
           <button data-action="compare_saved" disabled>Compare saved runs</button>
           <button id="pharmt-comparison-recipe" hidden>Download comparison recipe</button>
           <div id="pharmt-run-comparison" aria-live="polite"></div>
-          <details id="pharmt-compared-samples" hidden>
-            <summary>Inspect original samples</summary>
-            <div id="pharmt-compared-table" class="pharmt-comparison-table"></div>
-            <div class="pharmt-actions">
-              <button id="pharmt-compared-prev">Previous samples</button>
-              <span id="pharmt-compared-range" aria-live="polite"></span>
-              <button id="pharmt-compared-next">Next samples</button>
-            </div>
-            <pre id="pharmt-compared-detail" aria-live="polite"></pre>
-            <p id="pharmt-compared-pose-status" role="status"></p>
-            <div id="pharmt-compared-poses" hidden>
-              <p id="pharmt-compared-pose-label"></p>
-              <label for="pharmt-compared-pose">Compared pose</label>
-              <select id="pharmt-compared-pose"></select>
-              <div class="pharmt-actions">
-                <button data-action="prepare_compared_pose">Prepare compared pose view</button>
-                <button data-destination="notebook">Show below the notebook cell</button>
-                <button data-destination="window">Open in a window</button>
-              </div>
-            </div>
-          </details>
+          ${comparedSamplesMarkup("compared")}
         </details>
       </details>
       <details class="pharmt-task">
@@ -459,6 +464,7 @@ function render({ model, el }) {
         <button data-action="replay_recipe" disabled>Replay recipe</button>
         <pre id="pharmt-replay-report" aria-live="polite"></pre>
         <div id="pharmt-replay-comparison" class="pharmt-comparison-table"></div>
+        ${comparedSamplesMarkup("replayed-compared")}
         <div id="pharmt-replay-models" hidden>
           <label for="pharmt-replay-model">Replayed model</label>
           <select id="pharmt-replay-model"></select>
@@ -581,10 +587,6 @@ function render({ model, el }) {
   let preparedReview = null;
   let preparedState = null;
   let comparisonRequest = 0;
-  let comparedSamples = null;
-  let comparedOffset = 0;
-  let comparedWorkRequest = 0;
-  let comparedSelection = null;
   let modelComparisonRequest = 0;
   let modelComparison = null;
   let workRequest = 0;
@@ -625,7 +627,8 @@ function render({ model, el }) {
       if (projectView?.id === msg.id) showProjectView(null);
       fitPoses.closed(msg.id);
       savedPoses.closed(msg.id);
-      comparedPoses.closed(msg.id);
+      attachedComparison.closed(msg.id);
+      replayedComparison.closed(msg.id);
       replayPoses.closed(msg.id);
       if (trajectoryView?.handle === msg.id) showTrajectory({...trajectoryView, handle: null});
     }
@@ -667,15 +670,11 @@ function render({ model, el }) {
       } else {
         renderRunComparison(msg.saved_comparison);
         comparisonRecipe(msg.saved_comparison_recipe);
-        showComparedSamples(msg.saved_comparison_samples);
+        attachedComparison.show(msg.saved_comparison_samples);
       }
     }
-    if (msg.compared_work_request === comparedWorkRequest &&
-        msg.compared_token === comparedSamples?.token) {
-      if (msg.compared_work_detail !== undefined) find("compared-detail").textContent = msg.compared_work_detail;
-      if (msg.compared_pose_views !== undefined) comparedPoses.show(msg.compared_pose_views);
-      if (msg.compared_pose_error !== undefined) find("compared-pose-status").textContent = msg.compared_pose_error;
-    }
+    attachedComparison.update(msg);
+    replayedComparison.update(msg);
     updateRunComparison();
     if (msg.replay_request === replayRequest) {
       if (msg.replay_result !== undefined) showReplay(msg.replay_result);
@@ -804,7 +803,7 @@ function render({ model, el }) {
     comparing = false;
     comparisonRecipe(null);
     find("run-comparison").replaceChildren();
-    showComparedSamples(null);
+    attachedComparison.show(null);
     updateRunComparison();
   }
 
@@ -962,70 +961,98 @@ function render({ model, el }) {
     return table;
   }
 
-  function showComparedSamples(samples) {
-    comparedSamples = samples;
-    comparedOffset = 0;
-    comparedSelection = null;
-    ++comparedWorkRequest;
-    find("compared-detail").textContent = "";
-    find("compared-pose-status").textContent = "";
-    comparedPoses.show(null);
-    renderComparedSamples();
-  }
+  function bindComparedSamples(prefix) {
+    const element = field => find(`${prefix}-${field}`);
+    const poses = bindPoseControls(`${prefix}-pose`, "prepare_compared_pose", `${prefix}-pose-status`);
+    let samples = null;
+    let offset = 0;
+    let request = 0;
+    let selection = null;
 
-  function renderComparedSamples() {
-    const tableBox = find("compared-table");
-    tableBox.replaceChildren();
-    const total = comparedSamples?.rows.length ?? 0;
-    find("compared-samples").hidden = total === 0;
-    if (!total) return;
-    const rows = comparedSamples.rows.slice(comparedOffset, comparedOffset + 20);
-    const table = evidenceTable(["Input index", "Class", "Baseline", "Comparison"]);
-    const body = table.createTBody();
-    for (const sample of rows) {
-      const row = body.insertRow();
-      const name = document.createElement("th");
-      name.scope = "row";
-      name.textContent = sample.input_index;
-      row.append(name);
-      row.insertCell().textContent = sample.label ? "Active" : "Inactive";
-      for (const role of ["baseline", "comparison"]) {
-        const side = sample[role];
-        const button = document.createElement("button");
-        button.type = "button";
-        button.dataset.arm = role;
-        button.dataset.inputIndex = String(sample.input_index);
-        button.textContent = side.score === null ? side.status : `${side.status} · ${side.score}`;
-        button.setAttribute("aria-label", `Inspect ${role} evidence for input ${sample.input_index}`);
-        row.insertCell().append(button);
-      }
+    function show(next) {
+      samples = next;
+      offset = 0;
+      selection = null;
+      ++request;
+      element("detail").textContent = "";
+      element("pose-status").textContent = "";
+      poses.show(null);
+      render();
     }
-    tableBox.append(table);
-    find("compared-range").textContent = evidenceRange({offset: comparedOffset, rows, total});
-    find("compared-prev").disabled = comparedOffset === 0;
-    find("compared-next").disabled = comparedOffset + rows.length >= total;
-  }
 
-  for (const [button, step] of [["compared-prev", -20], ["compared-next", 20]]) {
-    find(button).addEventListener("click", () => {
-      comparedOffset += step;
-      renderComparedSamples();
+    function render() {
+      const tableBox = element("table");
+      tableBox.replaceChildren();
+      const total = samples?.rows.length ?? 0;
+      element("samples").hidden = total === 0;
+      if (!total) return;
+      const rows = samples.rows.slice(offset, offset + 20);
+      const table = evidenceTable(["Input index", "Class", "Baseline", "Comparison"]);
+      const body = table.createTBody();
+      for (const sample of rows) {
+        const row = body.insertRow();
+        const name = document.createElement("th");
+        name.scope = "row";
+        name.textContent = sample.input_index;
+        row.append(name);
+        row.insertCell().textContent = sample.label ? "Active" : "Inactive";
+        for (const role of ["baseline", "comparison"]) {
+          const side = sample[role];
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.arm = role;
+          button.dataset.inputIndex = String(sample.input_index);
+          button.textContent = side.score === null ? side.status : `${side.status} · ${side.score}`;
+          button.setAttribute("aria-label", `Inspect ${role} evidence for input ${sample.input_index}`);
+          row.insertCell().append(button);
+        }
+      }
+      tableBox.append(table);
+      element("range").textContent = evidenceRange({offset, rows, total});
+      element("prev").disabled = offset === 0;
+      element("next").disabled = offset + rows.length >= total;
+    }
+
+    for (const [button, step] of [["prev", -20], ["next", 20]]) {
+      element(button).addEventListener("click", () => {
+        offset += step;
+        render();
+      }, listen);
+    }
+    element("table").addEventListener("click", event => {
+      const button = event.target.closest("button[data-arm]");
+      if (!button || !samples) return;
+      selection = {
+        arm: button.dataset.arm, input_index: button.dataset.inputIndex,
+        compared_token: samples.token,
+      };
+      poses.show(null);
+      element("pose-status").textContent = "";
+      element("detail").textContent = "Reading saved evidence…";
+      send("inspect_compared_work", {
+        ...selection, compared_work_request: ++request,
+      });
     }, listen);
-  }
-  find("compared-table").addEventListener("click", event => {
-    const button = event.target.closest("button[data-arm]");
-    if (!button || !comparedSamples) return;
-    comparedSelection = {
-      arm: button.dataset.arm, input_index: button.dataset.inputIndex,
-      compared_token: comparedSamples.token,
+
+    element("poses").querySelector('[data-action="prepare_compared_pose"]').addEventListener("click", () => {
+      if (!selection) return;
+      element("pose-status").textContent = "";
+      send("prepare_compared_pose", {
+        ...selection, pose: value(`${prefix}-pose`), compared_work_request: ++request,
+      });
+    }, listen);
+
+    return {
+      show,
+      closed: poses.closed,
+      update(msg) {
+        if (msg.compared_work_request !== request || msg.compared_token !== samples?.token) return;
+        if (msg.compared_work_detail !== undefined) element("detail").textContent = msg.compared_work_detail;
+        if (msg.compared_pose_views !== undefined) poses.show(msg.compared_pose_views);
+        if (msg.compared_pose_error !== undefined) element("pose-status").textContent = msg.compared_pose_error;
+      },
     };
-    comparedPoses.show(null);
-    find("compared-pose-status").textContent = "";
-    find("compared-detail").textContent = "Reading saved evidence…";
-    send("inspect_compared_work", {
-      ...comparedSelection, compared_work_request: ++comparedWorkRequest,
-    });
-  }, listen);
+  }
 
   function evidenceRange({offset, rows, total}) {
     if (!rows.length) return "No sites in this group";
@@ -1279,7 +1306,8 @@ function render({ model, el }) {
   }
   const fitPoses = bindPoseControls("pose", "prepare_pose", "work-status");
   const savedPoses = bindPoseControls("saved-pose", "prepare_saved_pose", "saved-pose-status");
-  const comparedPoses = bindPoseControls("compared-pose", "prepare_compared_pose", "compared-pose-status");
+  const attachedComparison = bindComparedSamples("compared");
+  const replayedComparison = bindComparedSamples("replayed-compared");
   const replayPoses = bindPoseControls("replay-pose", "prepare_replayed_pose", "replay-status");
 
   const trajectoryGroup = find("trajectory-view");
@@ -1321,6 +1349,7 @@ function render({ model, el }) {
     const comparison = find("replay-comparison");
     comparison.replaceChildren();
     if (receipt?.comparison) renderRunComparison(receipt.comparison, comparison);
+    replayedComparison.show(receipt?.comparison_samples);
     const models = receipt?.models ?? [];
     find("replay-models").hidden = !models.length;
     fill("replay-model", models, models[0]?.id);
@@ -1529,7 +1558,7 @@ function render({ model, el }) {
     }
     if (mounted) find("file").value = "";
   }, listen);
-  for (const button of el.querySelectorAll("[data-action]")) {
+  for (const button of el.querySelectorAll('[data-action]:not([data-action="prepare_compared_pose"])')) {
     button.addEventListener("click", () => {
       const id = button.dataset.action;
       const payload = {
@@ -1592,7 +1621,7 @@ function render({ model, el }) {
         find("prepared-export-status").textContent = "Writing confirmed results…";
       }
       if (id === "compare_saved") {
-        showComparedSamples(null);
+        attachedComparison.show(null);
         Object.assign(payload, {
           baseline_id: value("baseline-run"), comparison_id: value("comparison-run"),
           score_method: value("run-criterion"), cohort_text: cohortText,
@@ -1602,13 +1631,6 @@ function render({ model, el }) {
         comparisonRecipe(null);
         find("run-comparison").textContent = "Comparing saved runs…";
         updateRunComparison();
-      }
-      if (id === "prepare_compared_pose") {
-        if (!comparedSelection) return;
-        find("compared-pose-status").textContent = "";
-        Object.assign(payload, comparedSelection, {
-          pose: value("compared-pose"), compared_work_request: ++comparedWorkRequest,
-        });
       }
       if (["page_saved_work", "rank_saved_work", "inspect_saved_work", "prepare_saved_pose"].includes(id)) {
         payload.saved_work_request = beginSavedWork(id === "prepare_saved_pose");
@@ -1859,7 +1881,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         self._release_pose_views(view)
         self._release_saved_poses(view)
         self._saved_ranking = None
-        self._release_compared_pose(view)
+        self._release_compared_pose(view, getattr(self, "_compared_run", None))
         self._compared_run = None
         self._release_replay(view)
         self._discard_trajectory(view)
@@ -2155,10 +2177,14 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 rows.extend(row["work_key"] for row in run["first_items"])
             state = {"progress": "\n".join(rows)}
         elif action == "compare_saved":
-            self._release_compared_pose(view)
+            self._release_compared_pose(view, getattr(self, "_compared_run", None))
             self._compared_run = None
             recipe, report = self._compare_saved(workspace, values)
-            samples = self._retain_compared_run(report, recipe, values)
+            sources = {
+                role: {"attachment": values[role + "_id"], "run": ref}
+                for role, ref in recipe["runs"].items()
+            }
+            self._compared_run, samples = self._compared_samples(report, sources)
             state = {
                 "saved_comparison_request": values.get("saved_comparison_request"),
                 "saved_comparison": self._comparison_presentation(report),
@@ -2695,6 +2721,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         operation, result = replay["operation"], replay["result"]
         receipt = {}
         inspection, models = None, []
+        compared_run = None
         if operation == "page":
             offset = result["offset"]
             lines.extend(
@@ -2714,6 +2741,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             lines.extend(self._work_detail_lines(result))
         elif operation == "compare":
             receipt["comparison"] = self._comparison_presentation(result)
+            compared_run, receipt["comparison_samples"] = self._compared_samples(
+                result, replay["comparison_sources"]
+            )
         elif operation in {"poses", "evaluate_poses"}:
             inspection = result
             if operation == "poses":
@@ -2736,6 +2766,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             "model_ids": {},
             "handles": {},
             "inspection": inspection,
+            "compared_run": compared_run,
         }
         self._replayed = stored
         if inspection is not None:
@@ -2766,6 +2797,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         stored = getattr(self, "_replayed", None)
         if stored is not None:
             self._close_unpresented(view, stored["handles"])
+            self._release_compared_pose(view, stored.get("compared_run"))
         self._replayed = None
 
     @staticmethod
@@ -3153,20 +3185,18 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         )
         return recipe, report
 
-    def _retain_compared_run(self, report, recipe, values):
+    def _compared_samples(self, report, sources):
         token = uuid4().hex
         arms = {
             role: {
-                "attachment": values[role + "_id"],
-                "run": recipe["runs"][role],
+                **source,
                 "records": {
                     str(row["input_index"]): row
                     for row in report["arms"][role]["records"]
                 },
             }
-            for role in ("baseline", "comparison")
+            for role, source in sources.items()
         }
-        self._compared_run = {"token": token, "arms": arms}
         rows = [
             {
                 "input_index": index,
@@ -3178,7 +3208,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             }
             for index, baseline in arms["baseline"]["records"].items()
         ]
-        return {"token": token, "rows": rows}
+        return {"token": token, "arms": arms}, {"token": token, "rows": rows}
 
     @staticmethod
     def _compared_sample_status(record):
@@ -3192,9 +3222,15 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         return {"status": status, "score": record["score"]}
 
     def _compared_work_action(self, view, workspace, action, values):
-        scope = getattr(self, "_compared_run", None)
         token = values.get("compared_token")
-        if scope is None or scope["token"] != token:
+        scopes = (
+            getattr(self, "_compared_run", None),
+            (getattr(self, "_replayed", None) or {}).get("compared_run"),
+        )
+        scope = next(
+            (entry for entry in scopes if entry and entry["token"] == token), None
+        )
+        if scope is None:
             raise ValueError("Choose a sample from the current comparison.")
         role, index = values.get("arm"), values.get("input_index")
         if role not in ("baseline", "comparison") or not isinstance(index, str):
@@ -3209,7 +3245,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         }
         heading = f"{role.capitalize()} · input {index}"
         if action == "prepare_compared_pose":
-            stored = getattr(self, "_compared_inspection", None)
+            stored = scope.get("inspection")
             if stored is None or stored["key"] != key:
                 raise ValueError("Inspect this sample on the selected side first.")
             inspection, handles = stored["inspection"], stored["handles"]
@@ -3227,7 +3263,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             )
             return state
 
-        self._release_compared_pose(view)
+        self._release_compared_pose(view, scope)
         record = arm["records"][index]
         work = record["work_item"]
         lines = [heading]
@@ -3235,20 +3271,25 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             cause = record["unscored_cause"]
             lines.append(f"Unavailable upstream · {cause['stage']} · {cause['reason']}")
         else:
-            _, inspection = workspace.recipes._capture_saved(
-                arm["attachment"],
-                "poses",
-                {"work_key": work["work_key"]},
-                _COMPARISON_RUN_BYTES,
-                scalar_fallback=True,
-                expected_run=arm["run"],
-            )
+            if "path" in arm:
+                inspection = workspace.recipes._inspect_replayed_work(
+                    arm, work["work_key"], _COMPARISON_RUN_BYTES
+                )
+            else:
+                _, inspection = workspace.recipes._capture_saved(
+                    arm["attachment"],
+                    "poses",
+                    {"work_key": work["work_key"]},
+                    _COMPARISON_RUN_BYTES,
+                    scalar_fallback=True,
+                    expected_run=arm["run"],
+                )
             lines.extend(self._work_detail_lines(inspection["work"]))
             for pose, error in inspection["pose_errors"].items():
                 lines.append(f"{pose.capitalize()} pose unavailable · {error[:400]}")
             if inspection["original"] is not None:
                 handles = {}
-                self._compared_inspection = {
+                scope["inspection"] = {
                     "key": key,
                     "inspection": inspection,
                     "handles": handles,
@@ -4038,11 +4079,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         self._saved_inspection_key = None
         self._saved_recipe = None
 
-    def _release_compared_pose(self, view):
-        stored = getattr(self, "_compared_inspection", None)
-        if stored is not None:
+    def _release_compared_pose(self, view, scope):
+        if scope is not None and (stored := scope.pop("inspection", None)) is not None:
             self._close_unpresented(view, stored["handles"])
-        self._compared_inspection = None
 
     @staticmethod
     def _build_state(runtime: Any) -> dict:

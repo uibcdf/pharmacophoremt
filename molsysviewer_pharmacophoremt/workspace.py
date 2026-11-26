@@ -1792,7 +1792,7 @@ class Screening:
             )
 
     @staticmethod
-    def _inspect_poses(reader, job, work_key):
+    def _inspect_poses(reader, job, work_key, *, unavailable_prepared=None):
         work = reader.work_item(work_key)
         outcome = work["outcome"]
         report = None if outcome is None else outcome["native_result"]
@@ -1812,7 +1812,9 @@ class Screening:
         ):
             reason = "This evaluation does not identify one source structure and atom selection."
         elif job is None:
-            reason = "No result-bound prepared snapshots are attached for this run."
+            reason = unavailable_prepared or (
+                "No result-bound prepared snapshots are attached for this run."
+            )
         elif job.plan.context["execution"]["screening_method"] not in {
             "placed",
             "rigid",

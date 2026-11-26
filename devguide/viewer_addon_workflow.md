@@ -1,5 +1,47 @@
 # MolSysViewer addon workflow
 
+## Inspect a replayed comparison
+
+The same sample inspector is available below the metrics of a replayed
+comparison. It retains the two resolved file locations from the verified
+recipe replay and rechecks the selected run's exact receipt before reading
+its work. Live and replayed comparisons each keep their own sample selection
+and unpresented pose handles. The Python replay result remains detached
+under the existing public return contract.
+[User workflow](../docs/content/cookbook/viewer_addon.md#download-and-replay-a-saved-operation)
+
+For a captured prepared-run reference, pose recovery checks the prepared
+request next to the verified SQLite file against its native run identity,
+query, manifest and context. Native pose recovery then verifies the selected
+input snapshot. Moving the whole prepared folder preserves this route.
+A standalone SQLite file supplies scalar evidence. An invalid folder or
+input snapshot supplies a geometry-availability diagnostic.
+
+The source run passed 173 addon, saved-run comparison and public prepared-run
+tests in 47.62 seconds with Python 3.14.10 in `MolI_dev@3.14`, MolSysViewer
+`040156a1` and MolSysMT `be9aadc06`. It covers malformed prepared requests,
+changed molecular snapshots and the exact fitted coordinates recovered from
+a moved folder. Peak RSS was 507,656 KiB on one logical CPU with one numerical
+thread and a 3 GiB per-process address-space limit. Receptor run
+`5f3f7455d0054c3b88e884749e058072` has event digest
+`5da312e9dc652da685920f7508b6e408bd4d1ff436a321e7a03cf577cce6a617`.
+The tested Python patch against `bc2b650` has SHA-256
+`913efcb6cf8f34567d33d4efc03b4f0948b4edb1f726a0c9faf46523ac557d34`.
+
+Chromium `158.0.8127.36` passed both Jupyter probes with zero page errors.
+`saved_run_comparison` received a relocated SQLite file, resolved its saved
+score and rejected that file after a byte change. The other replayed arm
+and the live comparison remained accessible. `ranked_saved_pose` opened
+the saved fit of baseline input `49`, work `second`, occurrence
+`repeated:second`, structure `0` in an independent notebook view. Its
+three atom positions matched the saved fit. The source view and attachment
+count were preserved. The probes used one logical CPU, one numerical
+thread and a monitored 3 GiB process-family limit. Observed aggregate
+peak RSS was 2,122 MiB and 2,536 MiB, respectively. The live receipt
+SHA-256 values are
+`703786729bac1c358b7b8c2af69ce41006c237edd14ef46bef5c3a292d7f800b`
+and `e71ed0e16c35b8b27cc269b77a3e484dac7dd41a8230ff129c04650cb089051b`.
+
 ## Inspect either side of a saved-run comparison
 
 **Inspect original samples** displays the original cohort in pages of

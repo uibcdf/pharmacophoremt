@@ -15,6 +15,14 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Replayed comparison inspection — 2026-11-26
+
+The addon increment has 173 scoped source passes and two live Jupyter probes.
+Complete exact-head source and installed qualification remain pending for the
+approved Ixtlilton validation turn.
+[Scoped receipts](../viewer_addon_workflow.md#inspect-a-replayed-comparison) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Segmented source qualification — 2026-11-25
 
 The detached source `3da4e33218f73e36a483ba99708ce1b621621b42`

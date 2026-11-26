@@ -446,6 +446,12 @@ saved identity. MolSysViewer owns floating card layout and events.
 [Ranked score chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
 
+Attached and replayed comparisons open evidence for either arm by original
+input index. A replay verifies the selected SQLite file again before reading
+the mapped work. A moved prepared folder can also supply the saved pose to
+an independent Viewer presentation.
+[Sample inspection](viewer_addon_workflow.md#inspect-a-replayed-comparison)
+
 ## Saving and reopening work
 
 Use existing readers and writers for native models, feature inventories and

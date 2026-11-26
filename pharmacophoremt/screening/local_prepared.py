@@ -233,8 +233,13 @@ def _create_request(directory, plan, records, name):
 
 def _load_request(directory):
     request = json.loads(_bytes(directory / "request.json"))
-    if request.get("version") not in (1, 2):
+    if not isinstance(request, dict) or request.get("version") not in (1, 2):
         raise ValueError("Unsupported local prepared-run request.")
+    if (
+        not {"run_id", "name", "inputs", "query_sha256", "context_sha256"}
+        <= request.keys()
+    ):
+        raise ValueError("The local prepared-run request is incomplete.")
     if request["version"] == 2 and request.get("run_id") != _bound_run_id(request):
         raise ValueError(
             "The local request no longer matches its captured run identity."

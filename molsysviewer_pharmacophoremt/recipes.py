@@ -346,7 +346,7 @@ class Recipes:
         recipe = _admit_recipe(recipe)
         if panel:
             self._limit_saved_replay(recipe)
-        return self._replay_saved(recipe, base_dir, paths, max_run_bytes)
+        return self._replay_saved(recipe, base_dir, paths, max_run_bytes, panel=panel)
 
     @staticmethod
     def _limit_saved_replay(recipe):
@@ -362,7 +362,7 @@ class Recipes:
                 if not isinstance(options[key], list) or len(options[key]) > maximum:
                     raise ValueError("Use Python for this larger comparison recipe.")
 
-    def _replay_saved(self, recipe, base_dir, paths, max_run_bytes):
+    def _replay_saved(self, recipe, base_dir, paths, max_run_bytes, *, panel=False):
         operation = recipe["operation"]
         options, refs = recipe["options"], recipe["runs"]
         assets = []
@@ -387,6 +387,7 @@ class Recipes:
                 lambda: self._prepared_job(directory, prepared, refs["run"]),
             )
             assets.append(status)
+        sources = {}
         try:
             with ExitStack() as stack:
                 readers = {}
@@ -395,6 +396,9 @@ class Recipes:
                         directory if prepared else base / ref.get("directory", "")
                     ) / ref["file"]
                     path = Path(paths.get(role, default))
+                    if panel and operation == "compare":
+                        path = path.resolve()
+                        sources[role] = {"path": path, "run": ref}
                     status, reader = _verify_asset(
                         role,
                         path,
@@ -428,7 +432,26 @@ class Recipes:
         except (_AssetChanged, FileNotFoundError) as error:
             assets.append({"role": "run", "status": "changed", "detail": str(error)})
             return report
+        if sources:
+            report["comparison_sources"] = sources
         return {**report, "status": "replayed", "result": result}
+
+    def _inspect_replayed_work(self, source, work_key, max_run_bytes):
+        path, ref = source["path"], source["run"]
+        with self._receive_run(path, ref, max_run_bytes) as reader:
+            job, diagnostic = None, None
+            if "directory" in ref:
+                try:
+                    prepared = screening.LocalPreparedScreeningRun(path.parent)
+                    prepared._check_result_binding(reader.configuration)
+                    job = prepared
+                except (OSError, ValueError) as error:
+                    diagnostic = (
+                        f"The prepared run folder could not be verified. {error}"
+                    )
+            return self._workspace.screening._inspect_poses(
+                reader, job, work_key, unavailable_prepared=diagnostic
+            )
 
     @staticmethod
     @contextmanager

@@ -11,16 +11,18 @@ The active workspace is `MolI_dev@3.14`.
 ## Inspect paired saved evidence
 
 Browse the original cohort and select the work associated with either arm
-of a comparison between attached runs. Recover its saved score, status and
-available poses through the exact run receipt. Extend the same inspection
-to a detached comparison recipe next.
-[Comparison evidence](viewer_addon_workflow.md#inspect-either-side-of-a-saved-run-comparison)
+of a comparison between attached runs or reopened from a recipe. Recover
+its saved score, status and available poses through the exact run receipt.
+Receive moved prepared folders through their verified result file.
+[Replay evidence](viewer_addon_workflow.md#inspect-a-replayed-comparison) ·
+[Attached comparisons](viewer_addon_workflow.md#inspect-either-side-of-a-saved-run-comparison)
 
 ## Select saved screening results by score
 
 The PharmacophoreMT panel charts native ranked scores and selects the
 saved work item behind each bar. An exact run receipt guards inspection
 and the existing presentation service opens available saved poses.
+Recover this chart and work inspection when replaying a ranking recipe.
 Floating result selection remains with MolSysViewer.
 [Panel chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)

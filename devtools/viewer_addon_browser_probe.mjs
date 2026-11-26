@@ -369,12 +369,13 @@ async function compareSavedRuns(){
  await coverage.getByRole('row',{name:'Failed 1 1'}).waitFor();
  await coverage.getByRole('row',{name:'Unavailable upstream 17 17'}).waitFor();
  await metrics.getByRole('row',{name:'AUC 1 0 -1'}).waitFor();
- await page.getByText('Inspect original samples',{exact:true}).click();
+ const liveSamples = page.locator('#pharmt-compared-samples');
+ await liveSamples.getByText('Inspect original samples',{exact:true}).click();
  const detail = page.locator('#pharmt-compared-detail');
- const baseline = page.getByRole('button',{name:'Inspect baseline evidence for input 0',exact:true});
+ const baseline = liveSamples.getByRole('button',{name:'Inspect baseline evidence for input 0',exact:true});
  await baseline.click();
  await detail.filter({hasText:'Baseline · input 0'}).filter({hasText:'baseline:0'}).filter({hasText:'Score 1'}).waitFor();
- const comparison = page.getByRole('button',{name:'Inspect comparison evidence for input 0',exact:true});
+ const comparison = liveSamples.getByRole('button',{name:'Inspect comparison evidence for input 0',exact:true});
  await comparison.press('Enter');
  await detail.filter({hasText:'Comparison · input 0'}).filter({hasText:'comparison:0'}).filter({hasText:'Score 0'}).waitFor();
  await page.getByRole('button',{name:'Inspect baseline evidence for input 3',exact:true}).click();
@@ -402,6 +403,28 @@ async function compareSavedRuns(){
  assert.deepEqual(replayed,['replayed',-1]);
  results.push({control:'paired metrics keep full arm coverage and valid zero scores', coverage:await coverage.innerText(), metrics:await metrics.innerText()});
  results.push({control:'the downloaded paired recipe replays the same common-subset AUC delta in a separate workspace'});
+
+ const moved = base+'/notebooks/relocated-comparison.sqlite3';
+ fs.copyFileSync(base+'/notebooks/comparison.sqlite3', moved);
+ await page.getByText('Replay a recipe',{exact:true}).click();
+ await page.locator('#pharmt-replay-file').setInputFiles(base+'/notebooks/paired-recipe.json');
+ await page.getByText('Relocated files',{exact:true}).click();
+ await page.locator('[data-replay-role="comparison"] input').fill('relocated-comparison.sqlite3');
+ await page.getByRole('button',{name:'Replay recipe',exact:true}).click();
+ const replaySamples = page.locator('#pharmt-replayed-compared-samples');
+ await replaySamples.getByText('Inspect original samples',{exact:true}).click();
+ const replayDetail = replaySamples.locator('#pharmt-replayed-compared-detail');
+ const replaySide = replaySamples.getByRole('button',{name:'Inspect comparison evidence for input 0',exact:true});
+ await replaySide.press('Enter');
+ await replayDetail.filter({hasText:'comparison:0'}).filter({hasText:'Score 0'}).waitFor();
+ fs.appendFileSync(moved, Buffer.from([0]));
+ await replaySide.click();
+ await replayDetail.filter({hasText:'The byte size differs from the recipe'}).waitFor();
+ await replaySamples.getByRole('button',{name:'Inspect baseline evidence for input 0',exact:true}).click();
+ await replayDetail.filter({hasText:'baseline:0'}).filter({hasText:'Score 1'}).waitFor();
+ await comparison.click();
+ await detail.filter({hasText:'comparison:0'}).filter({hasText:'Score 0'}).waitFor();
+ results.push({control:'replayed rows use the verified relocated file, independently of the live comparison and the other replayed arm'});
  await page.screenshot({path:base+'/saved-run-comparison.png'});
 
  const incomplete = JSON.parse(fs.readFileSync(path,'utf8'));
@@ -409,7 +432,7 @@ async function compareSavedRuns(){
  await upload.setInputFiles({name:'incomplete.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(incomplete))});
  await compare.click();
  await page.getByText(/map every declared work item exactly once/).waitFor();
- assert.equal(await metrics.count(),0);
+ assert.equal(await page.locator('#pharmt-run-comparison').getByRole('table',{name:'Paired metrics'}).count(),0);
  assert.equal(await comparisonRecipe.isVisible(),false);
  assert.equal(await page.locator('#pharmt-compared-samples').isVisible(),false);
  results.push({control:'incomplete mapping reports the native error and clears stale metrics'});
@@ -1276,6 +1299,42 @@ async function inspectRankedSavedPose(){
  results.push({control:'pointer and keyboard selected distinct occurrences from tied chart scores and opened the second saved fit',opened});
  results.push({control:'the downloaded pose recipe includes the selected fitted occurrence and the prepared snapshot identity'});
  await page.screenshot({path:base+'/ranked-saved-pose.png'});
+
+ await cell([
+  'import json',
+  'from shutil import copy2, copytree',
+  'host.close(record["id"])',
+  'copytree("ranked-rigid", "moved-ranked-rigid")',
+  'copy2("ranked-rigid/results.sqlite3", "independent-results.sqlite3")',
+  'left = ph.screening.inspect_prepared(prepared_id)["attachment_id"]',
+  'right = ph.screening.inspect_saved("independent-results.sqlite3")["attachment_id"]',
+  'mapping = [{"input_index": 11, "work_key": "first"}, {"input_index": 49, "work_key": "second"}]',
+  'cohort = [{"input_index": 11, "label": 1}, {"input_index": 49, "label": 0}]',
+  'arms = [dict(attachment_id=key, score_method="seeded_hit", input_mapping=mapping) for key in (left, right)]',
+  'paired, _ = ph.recipes.capture_comparison(cohort, *arms)',
+  'Path("prepared-comparison.json").write_text(json.dumps(paired))',
+  'before_attachments = len(ph._saved_runs)',
+ ].join('\n'), 'len(host.records())');
+ await panel.getByText('Replay a recipe',{exact:true}).click();
+ await panel.locator('#pharmt-replay-file').setInputFiles(base+'/notebooks/prepared-comparison.json');
+ await panel.getByText('Relocated files',{exact:true}).click();
+ await panel.locator('[data-replay-role="baseline"] input').fill('moved-ranked-rigid/results.sqlite3');
+ await panel.getByRole('button',{name:'Replay recipe',exact:true}).click();
+ const replayedSamples = panel.locator('#pharmt-replayed-compared-samples');
+ await replayedSamples.getByText('Inspect original samples',{exact:true}).click();
+ await replayedSamples.getByRole('button',{name:'Inspect baseline evidence for input 49',exact:true}).click();
+ const replayedPose = replayedSamples.locator('#pharmt-replayed-compared-poses');
+ await replayedPose.getByLabel('Compared pose',{exact:true}).selectOption('fitted');
+ await replayedPose.getByRole('button',{name:'Prepare compared pose view',exact:true}).click();
+ await replayedPose.getByRole('button',{name:'Show below the notebook cell',exact:true}).click();
+ await page.waitForFunction(() => document.querySelectorAll('.jp-Notebook canvas').length >= 2);
+ const replayed = await cell([
+  'replayed, = host.records()',
+  'fitted = host.get(replayed["id"])',
+  'coords = puw.get_value(msm.get(fitted.molsys, coordinates=True), to_unit="nm")',
+ ].join('\n'), '[replayed["title"], replayed["destination"], coords.round(8).tolist(), len(ph._saved_runs) == before_attachments, view.shapes.tags()]');
+ assert.deepEqual(replayed,['Baseline · input 49 · second · repeated:second · structure 0 · fitted','notebook',[[[0,0,0],[1,0,0],[0,1,0]]],true,['unrelated-control']]);
+ results.push({control:'the replayed comparison opened the exact fit from a moved prepared folder in an independent notebook view',opened:replayed});
 }
 try{
  await page.goto(`http://127.0.0.1:${connection.port}/lab/workspaces/phmt-${Date.now()}/tree/${notebook}?token=${connection.token}`,{waitUntil:'domcontentloaded'});

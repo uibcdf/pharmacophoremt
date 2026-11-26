@@ -959,11 +959,28 @@ def test_addon_compares_attached_runs_through_the_native_api(paired):
             },
         )
         assert sent[-1]["replay_result"]["comparison"] == table
+        replayed_samples = sent[-1]["replay_result"]["comparison_samples"]
+        assert replayed_samples["rows"] == samples["rows"]
+        assert replayed_samples["token"] != samples["token"]
+        widget.handle_action(
+            view,
+            "inspect_compared_work",
+            {
+                "compared_token": replayed_samples["token"],
+                "arm": "comparison",
+                "input_index": "30",
+            },
+        )
+        detail = sent[-1]["compared_work_detail"]
+        assert "Comparison · input 30" in detail
+        assert " · v" in detail and "Score 0 · seeded_hit@1" in detail
+        assert " · alpha" in select("baseline", "30")
         with molsysviewer.MolSysView() as receiver:
             ph = receiver.addons.pharmacophoremt
             locations = {"baseline": paired.left.path, "comparison": paired.right.path}
             replayed = ph.recipes.replay(json.dumps(recipe), paths=locations)
             assert replayed["status"] == "replayed" and replayed["result"] == expected
+            assert "comparison_sources" not in replayed
             assert not ph._saved_runs
             swapped = ph.recipes.replay(
                 recipe, paths={**locations, "comparison": paired.left.path}
@@ -986,6 +1003,64 @@ def test_addon_compares_attached_runs_through_the_native_api(paired):
                 screening.compare_saved(paired.cohort, *descriptors)
         widget.on_unmount(view)
     assert tuple(run.path.read_bytes() for run in arms) == original
+
+
+def test_replayed_comparison_reads_only_the_verified_relocated_run(
+    paired, tmp_path, monkeypatch
+):
+    import sqlite3
+    from contextlib import closing
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as author, molsysviewer.MolSysView() as view:
+        ph = author.addons.pharmacophoremt
+        arms = [
+            {
+                "attachment_id": ph.screening.inspect_saved(run.path)["attachment_id"],
+                "score_method": "seeded_hit",
+                "input_mapping": run.input_mapping,
+                "unscored": run.unscored,
+            }
+            for run in (paired.left, paired.right)
+        ]
+        recipe, _ = ph.recipes.capture_comparison(paired.cohort, *arms)
+        relocated = tmp_path / "relocated.sqlite3"
+        original = paired.right.path.read_bytes()
+        relocated.write_bytes(original)
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        replies = []
+        widget.send = replies.append
+        payload = {
+            "text": json.dumps(recipe),
+            "base_dir": str(tmp_path),
+            "paths": {"baseline": str(paired.left.path), "comparison": relocated.name},
+        }
+        with monkeypatch.context() as patch:
+            patch.chdir(tmp_path)
+            widget.handle_action(view, "replay_recipe", payload)
+        payload["paths"]["comparison"] = str(relocated)
+        samples = replies[-1]["replay_result"]["comparison_samples"]
+        selection = {
+            "compared_token": samples["token"],
+            "input_index": "30",
+            "arm": "comparison",
+        }
+        widget.handle_action(view, "inspect_compared_work", selection)
+        assert "Score 0 · seeded_hit@1" in replies[-1]["compared_work_detail"]
+        assert not view.addons.pharmacophoremt._saved_runs
+        with closing(sqlite3.connect(relocated)) as connection:
+            connection.execute("VACUUM")
+        assert relocated.read_bytes() != original
+        widget.handle_action(view, "inspect_compared_work", selection)
+        assert "differs from the recipe" in replies[-1]["compared_work_detail"]
+        widget.handle_action(
+            view, "inspect_compared_work", {**selection, "arm": "baseline"}
+        )
+        assert "Score 1 · seeded_hit@1" in replies[-1]["compared_work_detail"]
+        widget.handle_action(view, "replay_recipe", payload)
+        assert "comparison_samples" not in replies[-1]["replay_result"]
+        widget.handle_action(view, "inspect_compared_work", selection)
+        assert "current comparison" in replies[-1]["compared_work_detail"]
 
 
 def test_compared_sample_read_requires_the_captured_run_bytes(paired, tmp_path):
@@ -3117,6 +3192,7 @@ def test_reopening_a_ranked_rigid_pose_uses_exact_snapshot_and_saved_fit(
                 ),
             },
         )
+        paired_recipe = messages[-1]["saved_comparison_recipe"]
         sample = {
             "compared_token": messages[-1]["saved_comparison_samples"]["token"],
             "input_index": "1",
@@ -3170,6 +3246,89 @@ def test_reopening_a_ranked_rigid_pose_uses_exact_snapshot_and_saved_fit(
             messages = []
             widget.send = messages.append
             widget.on_mount(receiver)
+            paired_paths = {
+                "baseline": str(relocated / "results.sqlite3"),
+                "comparison": str(job.result_path),
+            }
+            widget.handle_action(
+                receiver,
+                "replay_recipe",
+                {"text": paired_recipe, "paths": paired_paths},
+            )
+            selected = {
+                "compared_token": messages[-1]["replay_result"]["comparison_samples"][
+                    "token"
+                ],
+                "input_index": "1",
+                "arm": "baseline",
+            }
+            widget.handle_action(receiver, "inspect_compared_work", selected)
+            assert messages[-1]["compared_pose_views"]["poses"] == [
+                "original",
+                "fitted",
+            ]
+            widget.handle_action(
+                receiver, "prepare_compared_pose", {**selected, "pose": "fitted"}
+            )
+            host = receiver.addons.manager.presentations
+            handle = messages[-1]["compared_pose_views"]["handles"]["fitted"]
+            np.testing.assert_allclose(
+                puw.get_value(
+                    msm.get(host.get(handle).molsys, coordinates=True), to_unit="nm"
+                ),
+                puw.get_value(msm.get(reference, coordinates=True), to_unit="nm"),
+                atol=1e-12,
+            )
+            assert not receiver.addons.pharmacophoremt._saved_runs
+            assert receiver.molsys is None
+            bare_run = tmp_path / "relocated-results.sqlite3"
+            bare_run.write_bytes((relocated / "results.sqlite3").read_bytes())
+            widget.handle_action(
+                receiver,
+                "replay_recipe",
+                {
+                    "text": paired_recipe,
+                    "paths": {**paired_paths, "baseline": str(bare_run)},
+                },
+            )
+            assert host.records() == []
+            selected["compared_token"] = messages[-1]["replay_result"][
+                "comparison_samples"
+            ]["token"]
+            widget.handle_action(receiver, "inspect_compared_work", selected)
+            assert "Score 1 · seeded_hit@1" in messages[-1]["compared_work_detail"]
+            assert (
+                "prepared run folder could not be verified"
+                in messages[-1]["compared_work_detail"]
+            )
+            assert "compared_pose_views" not in messages[-1]
+            widget.handle_action(
+                receiver,
+                "replay_recipe",
+                {"text": paired_recipe, "paths": paired_paths},
+            )
+            selected["compared_token"] = messages[-1]["replay_result"][
+                "comparison_samples"
+            ]["token"]
+            request = relocated / "request.json"
+            original_request = request.read_bytes()
+            request.write_text("[]")
+            widget.handle_action(receiver, "inspect_compared_work", selected)
+            assert "Score 1 · seeded_hit@1" in messages[-1]["compared_work_detail"]
+            assert (
+                "Unsupported local prepared-run request"
+                in messages[-1]["compared_work_detail"]
+            )
+            assert "compared_pose_views" not in messages[-1]
+            request.write_bytes(original_request)
+            snapshot = relocated / "inputs" / "001.h5msm"
+            original_snapshot = snapshot.read_bytes()
+            snapshot.write_bytes(b"changed")
+            widget.handle_action(receiver, "inspect_compared_work", selected)
+            assert "Score 1 · seeded_hit@1" in messages[-1]["compared_work_detail"]
+            assert "snapshot changed" in messages[-1]["compared_work_detail"]
+            assert "compared_pose_views" not in messages[-1]
+            snapshot.write_bytes(original_snapshot)
             widget.handle_action(
                 receiver,
                 "replay_recipe",

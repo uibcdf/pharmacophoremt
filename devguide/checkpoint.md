@@ -37,12 +37,14 @@ An independent floating result card remains tracked in MolSysViewer.
 [Ranked score chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
 
-**Inspect original samples** links each row of a comparison between attached
-runs to the native evidence on either side. The panel verifies the saved file
-receipt before opening work and uses the host's independent presentation
-service for available poses. The next increment will extend sample
-inspection to comparisons opened from detached recipes.
-[Comparison evidence](viewer_addon_workflow.md#inspect-either-side-of-a-saved-run-comparison)
+**Inspect original samples** links each row of an attached or replayed
+comparison to its native evidence on either side. The replay retains the
+verified locations of both runs and checks the selected file before reading
+it again. A verified prepared folder can supply a saved pose to the host's
+independent presentation service. Next, apply the same receipt-based
+inspection to rankings reopened from work recipes.
+[Replay evidence](viewer_addon_workflow.md#inspect-a-replayed-comparison) ·
+[Attached comparisons](viewer_addon_workflow.md#inspect-either-side-of-a-saved-run-comparison)
 
 The panel and cookbook use MolSysMT's structure terminology for displayed
 coordinates and prepared conformers. The rule is in `AGENTS.md`.
