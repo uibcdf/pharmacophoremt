@@ -361,9 +361,10 @@ can show the original pose. Rigid runs can additionally show a retained
 fit. Changed or missing snapshots, standalone result files and older local
 requests retain their scalar evidence. The inspection explains geometry
 availability. Keep the complete local run directory for pose recovery.
-The current MolSysViewer molecular scene displays reference-state chemistry.
-If the evaluated state differs, the addon retains the coordinates and state
-in Python and explains why the independent molecular view is unavailable.
+With MolSysViewer's explicit chemical-state projection, an independent pose
+uses the evaluated state's bonds and charges. Earlier MolSysViewer builds
+require the reference state to open a pose. Its native evidence remains
+available from the saved reader and Python.
 
 ### Download and replay a saved operation
 
@@ -639,7 +640,7 @@ and captured structures. Clicking a point on its chart shows the corresponding
 structure. If some structures are unscored, browse them with the viewer's
 structure controls and read their diagnostics in the PharmacophoreMT panel.
 The independent view offers **Inspect selected structure** for scored poses.
-The Viewer molecular scene displays reference-state chemistry.
+This independent structure view uses the reference chemical state.
 
 Python can evaluate structures directly with `ph.screening.score_frames()` or
 recover the exact captured source with `ph.recipes.replay_file()`. Pass the

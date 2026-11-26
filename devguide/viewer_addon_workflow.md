@@ -1,5 +1,32 @@
 # MolSysViewer addon workflow
 
+## Display an evaluated chemical state
+
+Independent original and fitted poses open with the exact evaluated state
+when MolSysViewer exposes its explicit projection contract. For a
+structure-associated choice, the addon resolves the state of the saved
+structure in the detached pose. Live atom and query evidence checks the
+state actually displayed by the Viewer. The parent view retains its own
+chemical graph and structure. Reference poses use the legacy load route;
+earlier hosts require an upgrade for an alternate state.
+[MolSysViewer #367](https://git.uibcdf.org/MolI/molsysviewer/issues/367) ·
+[Provider contract](https://git.uibcdf.org/MolI/molsysviewer/src/commit/44893ded22ee6e81eccbadbc93dad411b38c9819/devguide/archive/explicit_chemical_state_projection.md)
+
+The receiving test retains a nonidentity atom subset. It checks both
+pose coordinates, the alternate bond and formal charge in the JSON and
+binary projections, the live-evidence state guard, and the unchanged
+parent scene. The addon, saved-run comparison and public prepared-run
+modules passed 174 source cases in 55.82 seconds on Python 3.14.10,
+Viewer `44893ded` and MolSysMT `be9aadc06`, with one existing legacy
+H5MSM warning. Receptor run `81af307af17a41108a40b0c6c1c22ac5` has
+event digest
+`acd97d2236e939492d4386f7ef371c8589e42578fe3cb508f535f99061cc0a2e`.
+Three focused controls also passed on Viewer `040156a1`, including
+legacy refusal of an alternate state. The runs used one allowed CPU,
+one numerical thread and a 3 GiB per-process address-space limit. Peak
+RSS was 511,624 KiB on the newer provider and 345,236 KiB on the older
+provider.
+
 ## Share and reopen validation evidence
 
 The validation panel exports and opens `pharmacophoremt.validation-evidence@1`
@@ -704,6 +731,20 @@ reports optional `beartype` checks as disabled. Peak process RSS was 407 MiB.
 The [full qualification report](pending_bugs/full_ci_routes_and_skipped_push_recovery.md)
 tracks candidate-level evidence.
 
+### ERα recheck on the state-projection provider
+
+On 2026-11-26, the full `eralpha_complex` browser scenario passed on
+Viewer `44893ded` and MolSysMT `be9aadc06`. The external overlay,
+EST-anchored site and native disk normal were preserved. A placed
+evaluation gave a fit of 1.0 with all 14 assignments matching the
+direct native call. The panel reopened the 1,902,346-byte variant twice
+with stable revision and glyph identities, and replayed the original
+recipe against its captured source. Chromium 158.0.8127.36 reported no
+page errors. Peak aggregate RSS was 2,780 MiB on one allowed CPU and one
+numerical thread with a monitored 3 GiB process-family stop threshold.
+The browser receipt SHA-256 is
+`8bc4acdf522400642dccb15b083ee9cbb887a57d564b038fab62b59351461bb4`.
+
 ## Empty canvas — 2026-11-25
 
 The `empty_canvas` browser scenario opens a native two-sphere model on a
@@ -720,6 +761,19 @@ its overlay from the shared scene and retained the imported geometry and
 the caller-owned sphere. Chromium 158.0.8127.36 reported zero page errors.
 Aggregate peak RSS was 2,521 MiB on one allowed CPU and one numerical thread
 with a monitored 3 GiB process-family limit.
+
+### Recheck on the state-projection provider
+
+On 2026-11-26, the full empty-canvas journey passed with Viewer
+`44893ded` and MolSysMT `be9aadc06`. An initial attempt observed an
+intermediate focus target. The probe now allows up to 16 seconds for the
+same 0.01 Å tolerance. The repeat returned exactly `[2, 4, 6]` and
+passed the hidden-site, remount and two-popup controls with zero page
+errors in Chromium 158.0.8127.36. The browser receipt SHA-256 is
+`ace24fb59f67f7447f00a1bf75ceca5d8808921034c8cc2a81bc153910cb7dc7`.
+Peak aggregate RSS was 2,474 MiB with one allowed CPU, one numerical
+thread, low CPU and I/O priority and a monitored 3 GiB process-family
+stop threshold.
 
 ## Portable trajectory scores — 2026-11-25
 
@@ -884,10 +938,10 @@ local requests still resume and rank. Scalar evidence remains readable
 for standalone databases and when an input snapshot is missing or changed.
 [User workflow](../docs/content/cookbook/viewer_addon.md#rank-observed-scores-and-open-a-saved-pose)
 
-The host currently projects reference-state chemistry. The addon keeps
-the detached pose and its evaluated state available in Python and rejects
-a presentation when its graph would display a different chemical state.
-[MolSysViewer #367](https://git.uibcdf.org/MolI/molsysviewer/issues/367)
+The host version used in this run projected reference-state chemistry.
+The addon kept the detached pose and its evaluated state available in
+Python and rejected a presentation when the displayed chemistry differed.
+[Current pose projection](#display-an-evaluated-chemical-state)
 
 The selected source suite passed 257 cases with MolSysViewer `2a58c31d`
 and MolSysMT `be9aadc06`. The controls covered placed and fitted poses,

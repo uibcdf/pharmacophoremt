@@ -15,6 +15,18 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Evaluated pose chemistry and addon acceptance — 2026-11-26
+
+The evaluated-pose increment passed 174 scoped source cases with Viewer
+`44893ded` and three legacy compatibility cases with `040156a1`.
+The empty-canvas and complete ERα browser journeys passed with the new
+Viewer and MolSysMT `be9aadc06`. Full exact-head source and installed
+qualification remain pending under the Ixtlilton route.
+[Pose chemistry](../viewer_addon_workflow.md#display-an-evaluated-chemical-state) ·
+[Empty canvas](../viewer_addon_workflow.md#recheck-on-the-state-projection-provider) ·
+[ERα](../viewer_addon_workflow.md#erα-recheck-on-the-state-projection-provider) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Portable validation evidence — 2026-11-26
 
 The evidence increment passed 322 scoped source cases, the Chromium

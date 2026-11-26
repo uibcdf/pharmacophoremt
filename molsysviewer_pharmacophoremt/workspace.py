@@ -185,6 +185,18 @@ def _ligand_selections(source, selections, frame, state):
     return resolved
 
 
+def _resolve_chemical_state(system, policy, structure_index):
+    if policy in (None, "reference"):
+        return msm.get(system, reference_chemical_state_index=True)
+    if policy == "structure":
+        return msm.get(
+            system,
+            structure_indices=[structure_index],
+            structure_chemical_state_index=True,
+        )[0]
+    return policy
+
+
 def _capture_poses(source, query, report):
     result = {
         "report": report,
@@ -449,7 +461,7 @@ class Scene:
     def prepare_pose(
         self, inspection, *, pose="original", title=None, skip_digestion=False
     ):
-        """Prepare an independent host view of a captured pose and its query."""
+        """Prepare an independent view of a captured pose, query and evaluated state."""
         from molsysviewer import new_view
 
         if pose not in {"original", "fitted"}:
@@ -457,23 +469,22 @@ class Scene:
         molecular_system = inspection[pose]
         if molecular_system is None:
             raise ValueError(f"This result has no {pose} pose to display.")
-        chemical_state = (inspection.get("report") or {}).get("chemical_state")
-        if chemical_state not in (None, "reference"):
-            reference = msm.get(molecular_system, reference_chemical_state_index=True)
-            evaluated = chemical_state
-            if chemical_state == "structure":
-                evaluated = msm.get(
-                    molecular_system, structure_chemical_state_index=True
-                )[0]
+        options = {}
+        policy = (inspection.get("report") or {}).get("chemical_state")
+        if policy not in (None, "reference"):
+            reference = _resolve_chemical_state(molecular_system, "reference", 0)
+            evaluated = _resolve_chemical_state(molecular_system, policy, 0)
             if evaluated != reference:
-                raise ValueError(
-                    f"This pose used chemical state {evaluated}. "
-                    "MolSysViewer currently displays reference-state chemistry."
-                )
+                if "chemical_state" not in signature(new_view).parameters:
+                    raise ValueError(
+                        f"This pose used chemical state {evaluated}. "
+                        "Use a MolSysViewer version with explicit chemical-state projection."
+                    )
+                options["chemical_state"] = evaluated
         host = self._workspace._view().addons.manager.presentations
 
         def initialize(child):
-            new_view(molecular_system, view=child)
+            new_view(molecular_system, view=child, **options)
             child.addons.pharmacophoremt.scene.show(inspection["query"])
 
         return host.prepare(
@@ -1594,21 +1605,20 @@ class Screening:
                 "Return to the evaluated molecular system and structure, or evaluate the current pose."
             )
         policy = report["chemical_state"]
-        if policy not in (None, "reference"):
+        displayed = getattr(view, "chemical_state_index", None)
+        if displayed is not None or policy not in (None, "reference"):
 
             def matches_view(source, _selection, index, policy):
-                state = policy
-                if policy == "structure":
-                    state = msm.get(
-                        source,
-                        structure_indices=[index],
-                        structure_chemical_state_index=True,
-                    )[0]
-                return state == msm.get(source, reference_chemical_state_index=True)
+                visual_state = (
+                    _resolve_chemical_state(source, "reference", index)
+                    if displayed is None
+                    else displayed
+                )
+                return _resolve_chemical_state(source, policy, index) == visual_state
 
             if not work._read(matches_view, None, "all", structure_index, policy):
                 raise ValueError(
-                    "The evaluation used a different chemical state from the displayed reference state."
+                    "The evaluation used a different chemical state from the displayed state."
                 )
         return view
 

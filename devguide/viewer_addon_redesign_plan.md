@@ -599,6 +599,26 @@ increment with exact-source checks for its scope, evidence links, tested limits
 and the next action in the developer checkpoint. Choose 0.x versions based
 on the delivered scope and the existing mature-series roadmap.
 
+## Acceptance review after 0.7.0
+
+The review started from PharmacophoreMT `2172012` on 2026-11-26. The
+stages have the following receiving evidence and remaining work for the
+next development candidate.
+
+| Stage | Received | Remaining scope |
+| --- | --- | --- |
+| Baseline and existing-view work | Linked `Pharmacophore.show()` has a local repair. The empty-canvas and complete prepared ERα browser journeys passed on Viewer `44893ded` and MolSysMT `be9aadc06`. | Track the linked route in [PharmacophoreMT #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193). [Empty canvas](viewer_addon_workflow.md#recheck-on-the-state-projection-provider) · [ERα](viewer_addon_workflow.md#erα-recheck-on-the-state-projection-provider) |
+| Authoring and modeling | Explicit coordinates, molecular anchors, oriented disks, and aligned, aligned-clique and rigid consensus are available. The BindingSite Case H Python and overlay handoff is accepted. | Direct panel import for Case H and the host's free placement, dragging and batch picking. [BindingMT #43](https://git.uibcdf.org/MolI/bindingmt/issues/43) · [MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366) |
+| Evaluation and comparison | Placed and fitted pose inspection, site-level comparison, saved ranking and comparison replay. The Viewer can now project the evaluated chemical state in an independent pose. | Receive the updated projection in exact-candidate installed and desktop checks. The floating card for independent result identities remains with Viewer. [Pose chemistry](viewer_addon_workflow.md#display-an-evaluated-chemical-state) · [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362) |
+| Screening and validation | Prepared screening has interrupt, recover and export evidence. The three-record PubChem3D pilot, paired-run metrics, retrospective thresholds and leave-one-out evidence are available. | Broader acquisition and collection handling remain provider work. [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646) · [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664) |
+| Reproducibility and delivery | Portable validation passed scoped source, browser, installed-wheel and Qt receiving on the recorded revisions. | Combine the exact candidate, provider and artifact receipts, and complete the scheduled source and installed checks. [Portable validation](viewer_addon_workflow.md#share-and-reopen-validation-evidence) · [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) |
+
+Forgejo lists Viewer #362 and #366 and MolSysMT #646 and #664 as open.
+Viewer #367 delivered explicit chemical-state projection in `44893ded`.
+Viewer #369 is closed and has a separate Qt startup receiving receipt.
+The next candidate check is to receive the projected pose and the ERα
+variant and recipe using the exact local wheels.
+
 ## Verification that applies across stages
 
 - Compare the effective Python and addon panel requests with direct native calls.

@@ -8,6 +8,16 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Addon acceptance after 0.7.0
+
+Independent poses preserve the evaluated chemical state on Viewer
+`44893ded`. The complete ERα and empty-canvas browser workflows passed
+on that Viewer with MolSysMT `be9aadc06`. Assemble the exact next
+candidate's source, desktop and installed evidence in the remaining
+acceptance review.
+[Acceptance review](viewer_addon_redesign_plan.md#acceptance-review-after-070) ·
+[Pose chemistry](viewer_addon_workflow.md#display-an-evaluated-chemical-state)
+
 ## Inspect paired saved evidence
 
 Browse the original cohort and select the work associated with either arm

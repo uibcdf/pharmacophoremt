@@ -56,10 +56,18 @@ held-out ligand.
 retrospective and leave-one-out reports, original cohort identities and
 prepared ligand snapshots in a verified JSON file. The exact local wheels
 reopened both browser artifacts, rendered the retained hypothesis in Qt
-and downloaded the original evidence bytes. Next, audit the remaining addon
-acceptance journeys and their exact-candidate coverage for the next tag.
+and downloaded the original evidence bytes.
 [Portable validation](viewer_addon_workflow.md#share-and-reopen-validation-evidence) ·
 [Installed and Qt receiving](viewer_addon_workflow.md#installed-wheel-and-native-qt-receiving)
+
+The [addon acceptance review](viewer_addon_redesign_plan.md#acceptance-review-after-070)
+records the remaining host and provider work. The addon now uses
+MolSysViewer's delivered state projection for independent poses. The
+empty-canvas and complete ERα browser journeys passed on Viewer
+`44893ded` with MolSysMT `be9aadc06`. Next, receive the exact candidate
+wheels and verify the projected pose and ERα artifacts from a fresh
+installed process.
+[Pose chemistry](viewer_addon_workflow.md#display-an-evaluated-chemical-state)
 
 **Inspect original samples** links each row of an attached or replayed
 comparison to its native evidence on either side. The replay retains the
@@ -238,8 +246,7 @@ Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking are tracked in
 [MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366).
-Presenting a pose evaluated with alternate chemistry requires the explicit
-state projection tracked in
+Independent poses use the explicit state projection delivered under
 [MolSysViewer #367](https://git.uibcdf.org/MolI/molsysviewer/issues/367).
 Receive the remaining canvas placement and picking contracts when
 MolSysViewer qualifies them.

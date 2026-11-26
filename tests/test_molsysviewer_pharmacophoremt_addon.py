@@ -9,6 +9,7 @@ import time
 from contextlib import ExitStack, contextmanager
 from functools import wraps
 from hashlib import sha256
+from inspect import signature
 from shutil import copytree
 
 import molsysviewer
@@ -3154,10 +3155,17 @@ def test_rigid_pose_views_capture_the_source_selection_and_own_their_lifetime(tm
             )
 
 
-def test_pose_presentation_rejects_chemistry_the_host_cannot_render():
+def test_pose_presentation_rejects_chemistry_the_host_cannot_render(monkeypatch):
     import molsysmt as msm
 
     from phmt_test_support.absence_inputs import system
+
+    new_view = molsysviewer.new_view
+
+    def legacy_new_view(molecular_system, *, view):
+        return new_view(molecular_system, view=view)
+
+    monkeypatch.setattr(molsysviewer, "new_view", legacy_new_view)
 
     source = system("CC", [[0, 0, 0], [0.15, 0, 0]])
     alternate = source.chemical_states.append_state()
@@ -3176,11 +3184,111 @@ def test_pose_presentation_rejects_chemistry_the_host_cannot_render():
         scene = view.addons.pharmacophoremt.scene
         host = view.addons.manager.presentations
         for state in (alternate, "structure"):
-            with pytest.raises(ValueError, match="currently displays reference-state"):
+            with pytest.raises(ValueError, match="explicit chemical-state projection"):
                 scene.prepare_pose(dict(original, report={"chemical_state": state}))
         assert host.records() == []
         handle = scene.prepare_pose(dict(original, report={"chemical_state": 0}))
         assert host.get(handle).molsys.get_n_atoms() == 2
+
+
+@pytest.mark.skipif(
+    "chemical_state" not in signature(molsysviewer.new_view).parameters,
+    reason="requires the Viewer explicit chemical-state projection contract",
+)
+def test_pose_presentation_uses_the_evaluated_projected_chemistry():
+    import molsysmt as msm
+
+    from molsysviewer_pharmacophoremt.workspace import _capture_poses
+    from phmt_test_support.absence_inputs import system
+
+    xyz = np.array([[0, 0, 0.4], [0, 0, 0], [0.13, 0, 0], [0, 0.13, 0]])
+    source = system("[He].CN.O", xyz)
+    source.structures.append(coordinates=puw.quantity([xyz + 0.2], "nm"))
+    states = source.chemical_states
+    alternate = states.append_state()
+    states.add_bonds([[1, 3]], chemical_state=alternate)
+    msm.set(
+        source, element="atom", chemical_state=alternate, formal_charge=[0, 0, 0, -1]
+    )
+    msm.set(source, structure_chemical_state_index=[0, alternate])
+    shifted = xyz[[1, 2, 3]] + 0.3
+    report = {
+        "structure_index": 1,
+        "selected_atom_indices": [1, 2, 3],
+        "alignment": {
+            "structure_index": 1,
+            "selected_atom_indices": [1, 2, 3],
+            "aligned_atom_coordinates": puw.QuantityRecord.from_quantity(
+                puw.quantity([shifted], "nm")
+            ).to_dict(),
+        },
+    }
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.new_view(source) as view:
+        view.shapes.add_sphere(center="[0, 0, 0] nm", radius="0.1 nm", tag="caller")
+        host = view.addons.manager.presentations
+        scene = view.addons.pharmacophoremt.scene
+        for policy, pose, coordinates in (
+            ("structure", "original", xyz[[1, 2, 3]] + 0.2),
+            (alternate, "fitted", shifted),
+        ):
+            inspection = _capture_poses(
+                source, _make_pharmacophore(), {**report, "chemical_state": policy}
+            )
+            assert inspection["pose_errors"] == {}
+            with host.get(scene.prepare_pose(inspection, pose=pose)) as child:
+                assert child.chemical_state_index == alternate
+                payload = child._current_molecular_projection.materialize()["payload"]
+                assert payload["atoms"]["formal_charge"] == [0, 0, -1]
+                assert list(
+                    zip(payload["bonds"]["indexA"], payload["bonds"]["indexB"])
+                ) == [(0, 2)]
+                sent = []
+                child.widget.send = lambda message, buffers=None: sent.append(message)
+                child._handle_frontend_event(
+                    {
+                        "event": "ready",
+                        "capabilities": {
+                            "binary_structure_data": [1],
+                            "max_buffer_bytes": 1024**2,
+                        },
+                    }
+                )
+                stream = next(
+                    message["metadata"]
+                    for message in sent
+                    if message["op"] == "structure_data_begin"
+                )
+                assert stream["atoms"]["formal_charge"] == [0, 0, -1]
+                assert list(
+                    zip(stream["bonds"]["indexA"], stream["bonds"]["indexB"])
+                ) == [(0, 2)]
+                np.testing.assert_allclose(
+                    puw.get_value(
+                        msm.get(child.molsys, coordinates=True), to_unit="nm"
+                    ),
+                    [coordinates],
+                )
+                work = child.addons.pharmacophoremt
+                displayed = {"structure_index": 0, "chemical_state": alternate}
+                assert (
+                    work.screening._pose_evidence_view(
+                        displayed, work._frame_source_identity()
+                    )
+                    is child
+                )
+                with pytest.raises(ValueError, match="different chemical state"):
+                    work.screening._pose_evidence_view(
+                        {**displayed, "chemical_state": "reference"},
+                        work._frame_source_identity(),
+                    )
+        assert view.chemical_state_index == 0
+        assert view.shapes.tags() == ["caller"]
+        assert list(msm.get(source, structure_chemical_state_index=True)) == [
+            0,
+            alternate,
+        ]
+        assert msm.get(source, reference_chemical_state_index=True) == 0
 
 
 def test_studio_conformer_fit_opens_the_original_frame_of_the_selected_result():

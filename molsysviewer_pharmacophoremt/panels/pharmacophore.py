@@ -3192,7 +3192,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         if scored != len(frames):
             lines.append("Use the structure controls to inspect unscored structures.")
         if report["chemical_state"] != "reference":
-            lines.append("The molecular scene displays reference-state chemistry.")
+            lines.append(
+                "The independent structure view uses the reference chemical state."
+            )
         return lines
 
     def _retain_trajectory(self, view, inspection, slot):

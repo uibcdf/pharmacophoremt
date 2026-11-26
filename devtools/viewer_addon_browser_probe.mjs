@@ -1039,7 +1039,7 @@ async function inspectEmptyCanvas(){
  const target = await cell([
   'import asyncio, math',
   'async def focused_target():',
-  '    for attempt in range(50):',
+  '    for attempt in range(160):',
   '        target = (view.camera.get_snapshot() or {}).get("target", [])',
   '        if len(target) == 3 and all(math.isclose(a, b, abs_tol=0.01) for a, b in zip(target, [2, 4, 6])):',
   '            return target',
