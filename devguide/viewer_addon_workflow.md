@@ -1,5 +1,48 @@
 # MolSysViewer addon workflow
 
+## Inspect ranked scores in the panel
+
+The ranked score chart renders the native top 20 observed scores with a
+common scale from 0 to 1. Native rank order and ties are retained. Pointer
+and keyboard selection open the saved work item by key within the current
+ranking. The same inspection route produces scalar evidence, an exact saved
+recipe and available original or fitted poses. Failed and pending entries
+remain visible through their counts and the manifest-order work browser.
+[Rank and inspect saved results](../docs/content/cookbook/viewer_addon.md#rank-observed-scores-and-open-a-saved-pose)
+
+The chart retains the attachment, ranked work keys and exact run receipt.
+Inspection verifies that receipt before reading any pose. A new ranking or
+manifest browse supersedes the previous chart. A selected result whose
+prepared geometry is unavailable retains its score and original identity.
+Opening a pose delegates to the independent Viewer presentation service.
+
+The public plot in MolSysViewer `2a58c31d` consumes one finite value per
+loaded structure and seeks by its position. Its original observation rows
+preserve producer metadata. A floating card that reports the opaque
+result key to an addon is still open. The ranked chart uses the
+PharmacophoreMT panel's existing action channel.
+[Viewer plot source](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/molsysviewer/trajectory_plot.py) ·
+[MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
+
+All 67 addon tests and 80 saved-run comparison tests passed in 39.89
+seconds with Python 3.14.10 in `MolI_dev@3.14`, MolSysViewer `040156a1`
+and MolSysMT `be9aadc06`. Controls cover an observed zero with unavailable
+geometry, a work key outside the ranking, a superseded chart and a valid
+SQLite rewrite with a changed byte digest. Pytest peaked at 495 MiB on one
+CPU and one numerical thread with a 3 GiB process address-space limit.
+Receptor run `96edb96c040247b488b172f9f5f51655` has event digest
+`311a7da6692d033e957b2392e07342064956a2c63ce2aac7233a5f4e116ee00d`.
+
+The `ranked_saved_pose` Jupyter probe passed in Chromium `158.0.8127.36`
+with zero page errors. It clicked the first of two tied results with
+distinct prepared geometries, then selected the second by keyboard.
+The panel selected `repeated:second`, showed the saved fit in an
+independent notebook view and downloaded its exact pose recipe. The
+source view kept its caller-owned marker. Peak browser-family RSS was
+2,479 MiB on one CPU with a monitored 3 GiB limit. The live receipt
+SHA-256 is
+`232c8c739b3b3acf82538d2033e1077592129a2e96fa62c6c0377e9493f845f3`.
+
 ## Inspect the structure selected in the score plot
 
 The PharmacophoreMT panel shares the placed-pose inspector with structure

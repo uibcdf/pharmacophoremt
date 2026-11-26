@@ -1111,10 +1111,18 @@ def test_addon_pages_saved_work_and_reads_original_item_evidence(saved):
         assert [
             (row["work_key"], row["ranking_score"]) for row in ranked["records"]
         ] == [("alpha", 1), ("beta", 0)]
+        from_chart = {**payload, "ranking_token": ranked["token"]}
         widget.handle_action(
-            view, "inspect_saved_work", {**payload, "work_key": "beta"}
+            view, "inspect_ranked_work", {**from_chart, "work_key": "gamma"}
+        )
+        assert "current score chart" in messages[-1]["saved_work_detail"]
+        widget.handle_action(
+            view, "inspect_ranked_work", {**from_chart, "work_key": "beta"}
         )
         assert "Score 0 · seeded_hit@1" in messages[-1]["saved_work_detail"]
+        assert "occurrence " in messages[-1]["saved_work_detail"]
+        assert "Original pose unavailable" in messages[-1]["saved_work_detail"]
+        assert "saved_pose_views" not in messages[-1]
         assert messages[-1]["saved_work_recipe"]["operation"] == "inspect"
         assert messages[-1]["saved_work_recipe"]["options"] == {"work_key": "beta"}
         widget.handle_action(
@@ -1129,6 +1137,49 @@ def test_addon_pages_saved_work_and_reads_original_item_evidence(saved):
         assert "Score" not in messages[-1]["saved_work_detail"]
         widget.on_unmount(view)
     assert saved.path.read_bytes() == original
+
+
+def test_ranked_chart_refuses_a_changed_saved_run_until_ranked_again(saved, tmp_path):
+    import sqlite3
+    from contextlib import closing
+
+    copied = tmp_path / "ranked.sqlite3"
+    original = saved.path.read_bytes()
+    copied.write_bytes(original)
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        screening = view.addons.pharmacophoremt.screening
+        handle = screening.inspect_saved(copied)["attachment_id"]
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        replies = []
+        widget.send = replies.append
+        common = {"run_id": handle, "score_method": "seeded_hit@1"}
+        widget.handle_action(view, "rank_saved_work", common)
+        previous = replies[-1]["saved_work_ranking"]["token"]
+
+        with closing(sqlite3.connect(copied)) as connection:
+            connection.execute("VACUUM")
+        assert copied.read_bytes() != original
+        assert screening.inspect_saved_work(handle, "alpha")["status"] == "matched"
+
+        selection = {**common, "work_key": "alpha", "ranking_token": previous}
+        widget.handle_action(view, "inspect_ranked_work", selection)
+        assert "saved run changed" in replies[-1]["saved_work_detail"]
+
+        widget.handle_action(view, "rank_saved_work", common)
+        current = replies[-1]["saved_work_ranking"]["token"]
+        assert current != previous
+        widget.handle_action(view, "inspect_ranked_work", selection)
+        assert "current score chart" in replies[-1]["saved_work_detail"]
+        widget.handle_action(
+            view, "inspect_ranked_work", {**selection, "ranking_token": current}
+        )
+        assert "Score 1 · seeded_hit@1" in replies[-1]["saved_work_detail"]
+        widget.handle_action(view, "page_saved_work", common)
+        widget.handle_action(
+            view, "inspect_ranked_work", {**selection, "ranking_token": current}
+        )
+        assert "current score chart" in replies[-1]["saved_work_detail"]
 
 
 def test_saved_recipe_replays_exact_bytes_and_resolves_relocated_assets(

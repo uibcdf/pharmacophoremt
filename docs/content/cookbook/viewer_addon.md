@@ -326,10 +326,17 @@ original manifest order for ties. The summary reports scored, failed and
 pending totals. **Browse work** returns to manifest order and applies the
 status and source filters.
 
+Open **Inspect scores in a chart** and click a bar or activate it with
+the keyboard. The chart lives in the PharmacophoreMT panel. Each bar
+opens the evidence for its saved work item and occurrence. Tied scores
+and zeros remain individually selectable. If pose geometry is unavailable,
+the panel displays the saved score and explains the missing geometry.
+If the attached file changes, rank its scores again before using the chart.
+
 For local prepared runs, reopen the run directory through
 `ph.screening.attach_prepared()` and attach its closed results through
-`ph.screening.inspect_prepared()`. Choose a work item by its original key
-and select **Inspect work item**. When geometry is available, choose
+`ph.screening.inspect_prepared()`. Select a chart bar or choose a work item
+by its original key and select **Inspect work item**. When geometry is available, choose
 **Original** or **Fitted**, select **Prepare saved pose view** and choose
 a destination supported by the host. A fitted view uses the coordinates
 stored by the original alignment. Both views include the saved query and

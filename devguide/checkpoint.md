@@ -27,9 +27,17 @@ resolve the evaluated query and require the matching scene.
 **Inspect selected structure** links the floating score plot to those same
 types of evidence for the currently displayed structure. It applies to
 live scores and independent views from captured or replayed recipes.
-Unscored structures retain their diagnostics. The next increment will check
-the host's keyed plot-selection contract for independent screening results.
+Unscored structures retain their diagnostics.
 [Workflow and evidence](viewer_addon_workflow.md#inspect-the-structure-selected-in-the-score-plot)
+
+**Inspect scores in a chart** selects a ranked screening result by its
+saved work identity. The panel uses the exact ranking receipt to reopen
+its evidence and can prepare its available poses via MolSysViewer.
+An independent floating result card remains tracked in MolSysViewer.
+Next, link the paired-run comparison rows to the corresponding evidence
+in each saved run.
+[Ranked score chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
+[MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
 
 The panel and cookbook use MolSysMT's structure terminology for displayed
 coordinates and prepared conformers. The rule is in `AGENTS.md`.

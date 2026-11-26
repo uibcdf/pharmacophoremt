@@ -1214,9 +1214,19 @@ async function inspectRankedSavedPose(){
  const items = panel.getByLabel('Work item',{exact:true});
  assert.match(await items.locator('option').nth(1).textContent(),/1\. Score 1 · first/);
  assert.match(await items.locator('option').nth(2).textContent(),/2\. Score 1 · second/);
- await items.selectOption('second');
- await panel.getByRole('button',{name:'Inspect work item',exact:true}).click();
- await panel.locator('#pharmt-work-detail').filter({hasText:'occurrence repeated:second'}).waitFor();
+ await panel.getByText('Inspect scores in a chart',{exact:true}).click();
+ const chart = panel.getByRole('list',{name:'Ranked saved scores'});
+ const first = chart.getByRole('button',{name:'Rank 1, score 1, work item first, occurrence repeated:first'});
+ const second = chart.getByRole('button',{name:'Rank 2, score 1, work item second, occurrence repeated:second'});
+ const detail = panel.locator('#pharmt-work-detail');
+ await first.click();
+ await detail.filter({hasText:'occurrence repeated:first'}).waitFor();
+ await second.focus();
+ await second.press('Enter');
+ await detail.filter({hasText:'occurrence repeated:second'}).waitFor();
+ assert.equal(await items.inputValue(),'second');
+ assert.equal(await second.getAttribute('aria-current'),'true');
+ assert.equal(await first.getAttribute('aria-current'),null);
  const poseGroup = panel.locator('#pharmt-saved-poses');
  await poseGroup.getByLabel('Saved pose',{exact:true}).selectOption('fitted');
  await poseGroup.getByRole('button',{name:'Prepare saved pose view',exact:true}).click();
@@ -1233,7 +1243,7 @@ async function inspectRankedSavedPose(){
  assert.equal(recipe.operation,'poses');
  assert.deepEqual(recipe.options,{pose:'fitted',work_key:'second'});
  assert.match(recipe.prepared.snapshot.sha256,/^[a-f0-9]{64}$/);
- results.push({control:'tied native ranking opens the exact selected occurrence and fitted coordinates in an independent view',opened});
+ results.push({control:'pointer and keyboard selected distinct occurrences from tied chart scores and opened the second saved fit',opened});
  results.push({control:'the downloaded pose recipe includes the selected fitted occurrence and the prepared snapshot identity'});
  await page.screenshot({path:base+'/ranked-saved-pose.png'});
 }

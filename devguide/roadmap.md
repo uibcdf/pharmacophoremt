@@ -8,13 +8,22 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Select saved screening results by score
+
+The PharmacophoreMT panel charts native ranked scores and selects the
+saved work item behind each bar. An exact run receipt guards inspection
+and the existing presentation service opens available saved poses.
+Use the same saved identity on both sides of a paired-run comparison next.
+Floating result selection remains with MolSysViewer.
+[Panel chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
+[MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
+
 ## Placed-pose and trajectory evidence
 
 Inspect native assignments, missing essential sites and exclusion clashes
 for the evaluated pose or the structure selected in the floating plot.
 Link the evaluated query site and original ligand atoms to the matching
-scene. Next, check the host contract for selecting independent screening
-results by their saved identities.
+scene.
 [Placed poses](viewer_addon_workflow.md#placed-pose-evidence) ·
 [Structure scores](viewer_addon_workflow.md#inspect-the-structure-selected-in-the-score-plot)
 

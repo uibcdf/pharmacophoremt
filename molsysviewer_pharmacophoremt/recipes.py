@@ -206,10 +206,21 @@ class Recipes:
         return self._capture_saved(attachment_id, operation, options, max_run_bytes)
 
     def _capture_saved(
-        self, attachment_id, operation, options, max_run_bytes, *, scalar_fallback=False
+        self,
+        attachment_id,
+        operation,
+        options,
+        max_run_bytes,
+        *,
+        scalar_fallback=False,
+        expected_run=None,
     ):
         options = _portable_options(operation, {} if options is None else options)
         with self._attached_run(attachment_id, max_run_bytes) as (reader, ref, job):
+            if expected_run is not None and ref != expected_run:
+                raise ValueError(
+                    "The saved run changed. Rank its observed scores again."
+                )
             result = self._read(operation, options, {"run": reader}, job)
             if operation != "poses":
                 recipe = _receipt(operation, options, {"run": ref})

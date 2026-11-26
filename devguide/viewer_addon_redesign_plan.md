@@ -438,9 +438,12 @@ For chemical-library results and leave-one-out rounds, use result and pose
 identities to open the corresponding independent molecular view. A ranked
 result, original sample, threshold and loaded structure have different identities.
 ROC or enrichment selections can inspect a set of outcomes at a threshold.
-Qualify a public host contract for these other chart interactions before
-promising them as floating cards. PharmacophoreMT supplies scores and saved
-identity; MolSysViewer owns card layout, events and visual presentations.
+The PharmacophoreMT panel offers a ranked score chart with exact saved work
+identities. It delegates available independent poses to the public Viewer
+presentation service. The floating result card needs a public host contract
+for selecting an opaque result key. PharmacophoreMT supplies scores and
+saved identity. MolSysViewer owns floating card layout and events.
+[Ranked score chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
 
 ## Saving and reopening work
