@@ -61,3 +61,18 @@ LOO_CONFIG = DigestConfig(
     function_source=__name__,
     contract_owner="definition",
 )
+
+
+CONTRACTS += [
+    FunctionContract(
+        caller=f"pharmacophoremt.validation.evidence.{name}", admits="signature"
+    )
+    for name in ("as_evidence_json", "from_evidence_json")
+]
+
+EVIDENCE_CONFIG = DigestConfig(
+    argument_digestion=False,
+    standardizer=None,
+    function_source=__name__,
+    contract_owner="definition",
+)

@@ -1,5 +1,57 @@
 # MolSysViewer addon workflow
 
+## Share and reopen validation evidence
+
+The validation panel exports and opens `pharmacophoremt.validation-evidence@1`
+for retrospective and aligned leave-one-out placed-pose cohorts. One JSON
+document carries the report, ordered original atom groups and prepared
+H5MSM ligand snapshots. A receiving panel reads the stored evidence and can
+prepare an independent pose for an evaluated leave-one-out round. The
+original atom indices describe the captured source. Source atom selection
+is available in the live cohort's source view.
+[User workflow](../docs/content/cookbook/viewer_addon.md#share-the-validation-evidence)
+
+The headless `pharmacophoremt.validation.as_evidence_json(record)` accepts
+the fields below. `from_evidence_json(text)` returns the corresponding
+native models and molecular systems, and the native retrospective arrays.
+The body and each snapshot have SHA-256 integrity checks. An invalid file
+leaves the prior successful panel result available.
+
+| Field | Meaning |
+| --- | --- |
+| `method` | `retrospective` or `loo` |
+| `structure_index`, `chemical_state` | Original structure index and `reference` state |
+| `ligand_atom_indices`, `active_count` | Disjoint source atom groups in input order, with actives before decoys |
+| `prepared` | One exact, single-structure ligand per atom group in the same order |
+| `query` | The native retrospective model, or `None` for leave-one-out |
+| `modeler_kwargs`, `report` | Native construction options and completed report, including each retained round hypothesis |
+
+The bounded profile admits up to eight ligands, 64 atoms and 256 KiB of
+H5MSM per ligand, and 4 MiB for the whole document. Undefined single-class
+AUC and BEDROC are JSON `null` and become native NaN values on reading.
+
+The selected addon, native persistence and validation modules passed 322
+tests in 59.47 seconds. The tests covered altered document and snapshot
+digests, a single evaluated class, absent hypotheses and recovery of the
+exact pose in an empty receiving viewer. A fresh Python process
+opened both browser documents without importing MolSysViewer. The checks
+used Python 3.14.10 in `MolI_dev@3.14`, MolSysViewer `040156a1` and
+MolSysMT `be9aadc06`. Pytest peaked at 598,936 KiB with one CPU, one
+numerical thread and a 3 GiB per-process address-space limit. Receptor
+run `a23571787464449bb251b0ca5a467657` has event digest
+`2c6bbf18270e71c07ba47abdbbfce0ad29f01ac86e5d6c4c4e0fee10c55e674a`.
+The tested Python patch against `196c433` has SHA-256
+`2201582a798d9a0e28583bd0ea4f4a039ef523d23cb98259c1c4ea1e41941c16`.
+
+The `cohort_validation` Jupyter probe passed seven controls in Chromium
+`158.0.8127.36` with zero page errors. The browser downloaded both documents,
+reopened the retrospective zero and failure, and restored the original
+atoms and independent pose for leave-one-out input 1. A changed report
+was refused. The files occupied 735,703 and 704,028 bytes. The process
+family peaked at 2,418 MiB on one logical CPU and one numerical thread
+with a monitored 3 GiB stop limit. The live receipt SHA-256 is
+`bdca6eafb96c3e4825ec0ee8a14c8534bb02134f28f0e72568b66a3cce286758`.
+
 ## Inspect a leave-one-out round
 
 After a successful leave-one-out validation, **Held-out ligand** opens a

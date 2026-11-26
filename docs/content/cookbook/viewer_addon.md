@@ -544,6 +544,21 @@ original held-out atoms in the evaluated structure.
 The native recipes explain [retrospective metrics](retrospective_validation.md)
 and [leave-one-out recall](ligand_based_modeler.md#leave-one-ligand-out).
 
+### Share the validation evidence
+
+Use **Download validation evidence** to save the latest report as JSON.
+The file contains the prepared ligand structures, original input mapping,
+scores, diagnostics and native models. Use **Open validation evidence** in
+another view to inspect the scores or open a retained leave-one-out pose.
+Original atom indices still refer to the captured source. The detached pose
+opens in its own view.
+
+In Python, `ph.validation.export_panel_evidence()` returns the JSON text
+and `ph.validation.open_panel_evidence(text)` opens it in the receiving
+addon. The headless `pharmacophoremt.validation.from_evidence_json(text)`
+returns the native models, report and prepared ligands. The profile
+accepts evidence files up to 4 MiB with at most eight ligands.
+
 (explore-frame-scores-in-a-floating-plot)=
 ## Explore structure scores in a floating plot
 

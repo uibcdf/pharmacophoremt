@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Portable validation evidence — 2026-11-26
+
+The evidence increment passed 322 scoped source cases, the Chromium
+Jupyter probe and a fresh Python read of both browser artifacts.
+Complete exact-head source and installed qualification remain pending
+for the approved Ixtlilton validation turn.
+[Scoped receipts](../viewer_addon_workflow.md#share-and-reopen-validation-evidence) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Leave-one-out round inspection — 2026-11-26
 
 The round increment passed 274 scoped source cases and the Chromium

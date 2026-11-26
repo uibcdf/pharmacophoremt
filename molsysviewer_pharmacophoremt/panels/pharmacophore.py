@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 from hashlib import sha256
-from math import isfinite
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -61,6 +60,7 @@ _LOO_ACTIONS = {
     "page_loo_evidence",
     "prepare_loo_pose",
 }
+_VALIDATION_FILE_ACTIONS = {"export_validation_evidence", "open_validation_evidence"}
 _RECIPE_ACTIONS = {
     "replay_recipe",
     "inspect_replayed_ranked_work",
@@ -528,6 +528,12 @@ function render({ model, el }) {
           <button data-action="run_validation" disabled>Run reviewed validation</button>
         </div>
         <pre id="pharmt-validation-plan" role="status"></pre>
+        <div class="pharmt-actions">
+          <button id="pharmt-export-validation-evidence" disabled>Download validation evidence</button>
+          <label for="pharmt-validation-file">Open validation evidence</label>
+          <input id="pharmt-validation-file" type="file" accept=".json,application/json">
+        </div>
+        <p id="pharmt-validation-file-status" role="status"></p>
         <pre id="pharmt-validation-report" aria-live="polite"></pre>
         <div id="pharmt-retrospective-evidence" hidden>
           <label for="pharmt-validation-threshold">Score threshold</label>
@@ -642,6 +648,7 @@ function render({ model, el }) {
   let trajectoryView = null;
   let validationRequest = 0;
   let validationToken = null;
+  let validationFileRequest = 0;
   const runValidation = el.querySelector('[data-action="run_validation"]');
   const actions = new AbortController();
   const listen = { signal: actions.signal };
@@ -735,8 +742,13 @@ function render({ model, el }) {
     }
     if (msg.validation_report !== undefined) {
       find("validation-report").textContent = msg.retrospective_evidence?.summary ?? msg.loo_evidence?.summary ?? msg.validation_report;
+      find("export-validation-evidence").disabled = false;
       showRetrospective(msg.retrospective_evidence);
       looRounds.show(msg.loo_evidence);
+    }
+    if (msg.validation_file_request === validationFileRequest) {
+      find("validation-file-status").textContent = msg.validation_file_status ?? "";
+      if (msg.validation_evidence_json) downloadJson(msg.validation_evidence_json, "pharmacophoremt-validation.json");
     }
     looRounds.update(msg);
     if (msg.retrospective_token === retrospective?.token && msg.retrospective_status !== undefined) {
@@ -1042,7 +1054,9 @@ function render({ model, el }) {
     const threshold = field.valueAsNumber;
     const valid = field.validity.valid && Number.isFinite(threshold);
     field.setAttribute("aria-invalid", String(!valid));
-    const table = evidenceTable(["Ligand", "Score", "Threshold", "Native outcome", "View"]);
+    const columns = ["Ligand", "Score", "Threshold", "Native outcome"];
+    if (retrospective.source_bound) columns.push("View");
+    const table = evidenceTable(columns);
     table.createCaption().textContent = "Last retrospective cohort";
     const body = table.createTBody();
     let active = 0;
@@ -1060,12 +1074,14 @@ function render({ model, el }) {
       row.insertCell().textContent = entry.score === null ? "Unscored" :
         !valid ? "—" : passes ? "At or above" : "Below";
       row.insertCell().textContent = entry.diagnostic ?? entry.status.replaceAll("_", " ");
-      const select = document.createElement("button");
-      select.type = "button";
-      select.dataset.inputIndex = entry.input_index;
-      select.textContent = "Select atoms";
-      select.setAttribute("aria-label", `Select atoms for ${entry.label}`);
-      row.insertCell().append(select);
+      if (retrospective.source_bound) {
+        const select = document.createElement("button");
+        select.type = "button";
+        select.dataset.inputIndex = entry.input_index;
+        select.textContent = "Select atoms";
+        select.setAttribute("aria-label", `Select atoms for ${entry.label}`);
+        row.insertCell().append(select);
+      }
     }
     const counts = retrospective.counts;
     find("threshold-summary").textContent = valid ?
@@ -1485,7 +1501,7 @@ function render({ model, el }) {
         if (msg.loo_run_token !== scope?.token || msg.loo_round_request !== request) return;
         if (msg.loo_round_detail !== undefined) {
           find("loo-detail").textContent = msg.loo_round_detail;
-          find("loo-select").hidden = false;
+          find("loo-select").hidden = !scope.source_bound;
         }
         if (msg.loo_page !== undefined) evidence.update({loo_page: msg.loo_page});
         if (msg.loo_pose_views !== undefined) pose.show(msg.loo_pose_views);
@@ -1604,19 +1620,47 @@ function render({ model, el }) {
   find("replay-base").addEventListener("input", resetReplay, listen);
   for (const field of replayFields) field.querySelector("input").addEventListener("input", resetReplay, listen);
 
+  function downloadJson(text, name) {
+    const url = URL.createObjectURL(new Blob([text], {type: "application/json"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  find("export-validation-evidence").addEventListener("click", () => {
+    find("validation-file-status").textContent = "Preparing validation evidence…";
+    send("export_validation_evidence", {validation_file_request: ++validationFileRequest});
+  }, listen);
+  find("validation-file").addEventListener("change", async () => {
+    const file = find("validation-file").files[0];
+    if (!file) return;
+    const request = ++validationFileRequest;
+    const status = find("validation-file-status");
+    find("validation-file").value = "";
+    if (file.size > nativeJsonBytes) {
+      status.textContent = `Choose validation evidence JSON up to ${nativeJsonMiB} MiB.`;
+      return;
+    }
+    status.textContent = "Verifying validation evidence…";
+    try {
+      const text = await file.text();
+      if (mounted && request === validationFileRequest) {
+        send("open_validation_evidence", {text, validation_file_request: request});
+      }
+    } catch (error) {
+      if (mounted && request === validationFileRequest) status.textContent = String(error);
+    }
+  }, listen);
+
   function bindJsonDownload(field, name) {
     const button = find(field);
     let receipt = null;
     button.addEventListener("click", () => {
       if (!receipt) return;
       const text = typeof receipt === "string" ? receipt : JSON.stringify(receipt, null, 2) + "\\n";
-      const file = new Blob([text], {type: "application/json"});
-      const url = URL.createObjectURL(file);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = name;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      downloadJson(text, name);
     }, listen);
     return next => {
       receipt = next;
@@ -2069,6 +2113,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         "inspect_replayed_ranked_work",
         "inspect_loo_round",
         "page_loo_evidence",
+        "export_validation_evidence",
+        "open_validation_evidence",
         "prepared_status",
     )
 
@@ -2196,6 +2242,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         if validation is not None:
             state.setdefault("validation_report", validation["presentation"])
             evidence = workspace._last_panel_validation_scope["evidence"]
+            selected = getattr(self, "_loo_selection", None)
+            if selected is not None and selected["run_token"] != evidence["token"]:
+                self._release_loo_selection(workspace._view())
             is_loo = validation["method"] == "loo"
             state["retrospective_evidence"] = None if is_loo else evidence
             state["loo_evidence"] = evidence if is_loo else None
@@ -2313,6 +2362,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     "loo_status" if action == "page_loo_evidence" else "loo_view_status"
                 )
                 self._refresh_workspace(workspace, **fields, **{key: str(exc)[:1000]})
+                return
+            if action in _VALIDATION_FILE_ACTIONS:
+                self._refresh_workspace(
+                    workspace,
+                    validation_file_request=values.get("validation_file_request"),
+                    validation_file_status=str(exc)[:1000],
+                )
                 return
             if action == "compare_saved":
                 self._refresh_workspace(
@@ -2464,6 +2520,18 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             }
         elif action in _LOO_ACTIONS:
             state = self._loo_action(view, workspace, action, values)
+        elif action == "export_validation_evidence":
+            state = {
+                "validation_file_request": values.get("validation_file_request"),
+                "validation_file_status": "Validation evidence ready.",
+                "validation_evidence_json": workspace.validation.export_panel_evidence(),
+            }
+        elif action == "open_validation_evidence":
+            workspace.validation.open_panel_evidence(values.get("text"))
+            state = {
+                "validation_file_request": values.get("validation_file_request"),
+                "validation_file_status": "Opened detached validation evidence.",
+            }
         elif action in {
             "open_prepared",
             "review_prepared",
@@ -3364,23 +3432,21 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 evaluator_factory=PoseEvaluator,
                 modeler_kwargs=modeler_options,
             )
-        presentation, evidence = self._validation_presentation(kind, frame, report)
-        workspace._last_panel_validation = {
-            "method": kind,
-            "model_id": model_id,
-            "structure_index": frame,
-            "chemical_state": "reference",
-            "ligand_atom_indices": groups,
-            "active_count": active_count,
-            "modeler_kwargs": modeler_options,
-            "report": report,
-            "presentation": presentation,
-        }
-        workspace._last_panel_validation_scope = {
-            "source_identity": identity,
-            "evidence": evidence,
-            "prepared": prepared if kind == "loo" else None,
-        }
+        workspace.validation._store_panel_validation(
+            {
+                "method": kind,
+                "structure_index": frame,
+                "chemical_state": "reference",
+                "ligand_atom_indices": groups,
+                "active_count": active_count,
+                "modeler_kwargs": modeler_options,
+                "report": report,
+                "prepared": prepared,
+                "query": None if model_id is None else workspace._model(model_id),
+            },
+            source_identity=identity,
+            model_id=model_id,
+        )
         self._release_loo_selection(workspace._view())
         self._refresh_workspace(
             workspace,
@@ -3512,89 +3578,6 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         if selected is not None:
             self._close_unpresented(view, selected["handles"])
         self._loo_selection = None
-
-    @staticmethod
-    def _validation_presentation(kind, frame, report):
-        def show(value):
-            return (
-                "Undefined" if value is None or not isfinite(value) else f"{value:.6g}"
-            )
-
-        if kind == "loo":
-            summary = [
-                f"Leave one out · structure {frame}",
-                f"{report['n_retrieved']} of {report['n_molecules']} retrieved · recall {show(report['loo_recall'])}",
-            ]
-            rounds = []
-            for row in report["rounds"]:
-                outcome = row.get("evaluation")
-                detail = "No hypothesis" if outcome is None else outcome["status"]
-                if row["fit_value"] is not None:
-                    detail += f" · fit {show(row['fit_value'])}"
-                index = row["held_out_idx"]
-                rounds.append(
-                    {
-                        "id": str(index),
-                        "label": f"Held-out ligand {index + 1} · {detail}",
-                    }
-                )
-            presentation = "\n".join(summary + [row["label"] for row in rounds])
-            return presentation, {
-                "token": uuid4().hex,
-                "summary": "\n".join(summary),
-                "rounds": rounds,
-            }
-
-        active_count, decoy_count = report["n_actives"], report["n_decoys"]
-        summary = [
-            f"Placed retrospective · structure {frame} · {report['score_method']}",
-            f"{report['n_evaluated']} of {active_count + decoy_count} evaluated · {report['n_failed']} failed",
-            f"Actives evaluated {report['n_actives_evaluated']} of {active_count} · decoys evaluated {report['n_decoys_evaluated']} of {decoy_count}",
-            " · ".join(
-                f"{key} {show(value)}"
-                for key, value in report.items()
-                if key in {"AUC", "BEDROC"} or key.startswith("EF@")
-            ),
-        ]
-        scores = dict(zip(report["evaluated_indices"], report["scores"], strict=True))
-        rows, details = [], []
-        for outcome in report["evaluations"]:
-            index = int(outcome["input_index"])
-            active = index < active_count
-            label = (
-                f"Active {index + 1}" if active else f"Decoy {index - active_count + 1}"
-            )
-            score = scores.get(index)
-            status = outcome["status"]
-            diagnostic = None
-            if score is not None:
-                details.append(f"{label} · {status} · score {show(score)}")
-            else:
-                error = outcome["error"]
-                message = error["message"][:200]
-                stage = error.get("stage") or "evaluation"
-                diagnostic = f"{status} · {stage} · {message}"
-                details.append(f"{label} · {status} · {message}")
-            rows.append(
-                {
-                    "input_index": index,
-                    "label": label,
-                    "active": active,
-                    "score": None if score is None else float(score),
-                    "status": status,
-                    "diagnostic": diagnostic,
-                }
-            )
-        return "\n".join(summary + details), {
-            "token": uuid4().hex,
-            "summary": "\n".join(summary),
-            "rows": rows,
-            "counts": {
-                "active": report["n_actives_evaluated"],
-                "decoy": report["n_decoys_evaluated"],
-                "unscored": report["n_failed"],
-            },
-        }
 
     @staticmethod
     def _compare_saved(workspace, values):

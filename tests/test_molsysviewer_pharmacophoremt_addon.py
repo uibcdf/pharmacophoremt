@@ -1139,9 +1139,11 @@ def test_compared_sample_read_requires_the_captured_run_bytes(paired, tmp_path):
 def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatch):
     import molsysmt as msm
 
+    from pharmacophoremt import io, validation
     from pharmacophoremt._private.smonitor.exceptions import PoseEvaluationError
     from pharmacophoremt.screening import PoseEvaluator
     from pharmacophoremt.validation import RetrospectiveValidator
+    from pharmacophoremt_results import canonical_json
     from phmt_test_support.absence_inputs import system
 
     placed = np.array([[0, 0, 0], [0.15, 0, 0], [0.30, 0, 0]])
@@ -1226,6 +1228,55 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatc
         assert [row["input_index"] for row in latest["rows"]] == [0, 1, 2, 3]
         assert [row["score"] for row in latest["rows"]] == [1.0, None, 1.0, 0.0]
         assert "fixture recognition failure" in latest["rows"][1]["diagnostic"]
+        widget.handle_action(
+            view, "export_validation_evidence", {"validation_file_request": 1}
+        )
+        retrospective_json = sent[-1]["validation_evidence_json"]
+        detached_report = validation.from_evidence_json(retrospective_json)
+        assert detached_report["ligand_atom_indices"] == [
+            [0, 1, 2],
+            [3, 4, 5],
+            [6, 7, 8],
+            [9, 10, 11],
+        ]
+        assert (
+            detached_report["report"]["failures"]
+            == ph.validation.last_panel_report()["report"]["failures"]
+        )
+        np.testing.assert_array_equal(detached_report["report"]["scores"], [1, 1, 0])
+        assert json.loads(io.as_json(detached_report["query"])) == json.loads(
+            io.as_json(ph.models.get(query_id))
+        )
+
+        tampered = json.loads(retrospective_json)
+        tampered["body"]["structure_index"] = 1
+        with pytest.raises(ValueError, match="recorded identity"):
+            validation.from_evidence_json(json.dumps(tampered))
+        tampered["body"]["prepared"][0]["sha256"] = "0" * 64
+        tampered["sha256"] = sha256(
+            canonical_json(tampered["body"]).encode()
+        ).hexdigest()
+        with pytest.raises(ValueError, match="Prepared ligand bytes"):
+            validation.from_evidence_json(json.dumps(tampered))
+
+        def fail_decoy(self, molecular_system, *, pose_id, **options):
+            if pose_id == 3:
+                raise PoseEvaluationError(
+                    pose_id=pose_id, stage="recognition", reason="fixture decoy failure"
+                )
+            return evaluate(self, molecular_system, pose_id=pose_id, **options)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(PoseEvaluator, "evaluate", fail_decoy)
+            single_class = RetrospectiveValidator(
+                query, evaluator=PoseEvaluator(query)
+            ).run(prepared[:3], prepared[3:], on_error="record")
+        wire = validation.as_evidence_json({**detached_report, "report": single_class})
+        assert json.loads(wire)["body"]["report"]["AUC"] is None
+        restored_metrics = validation.from_evidence_json(wire)["report"]
+        assert np.isnan(restored_metrics["AUC"]) and np.isnan(
+            restored_metrics["BEDROC"]
+        )
 
         def select(index, token=latest["token"]):
             widget.handle_action(
@@ -1292,6 +1343,57 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatc
         )
         assert native["inspection"]["query"].n_interaction_sites > 0
         assert native["inspection"]["fitted"] is None
+        loo_json = ph.validation.export_panel_evidence()
+        with molsysviewer.MolSysView() as receiver:
+            receiving = receiver.addons.pharmacophoremt
+            open_widget = receiver.addons.resolve_panel_widget(
+                "pharmacophoremt", "pharmacophore"
+            )
+            replies = []
+            open_widget.send = replies.append
+            open_widget.on_mount(receiver)
+            open_widget.handle_action(
+                receiver,
+                "open_validation_evidence",
+                {"text": retrospective_json, "validation_file_request": 2},
+            )
+            assert (
+                replies[-1]["validation_file_status"]
+                == "Opened detached validation evidence."
+            )
+            assert replies[-1]["retrospective_evidence"]["source_bound"] is False
+            assert replies[-1]["retrospective_evidence"]["rows"] == latest["rows"]
+            open_widget.handle_action(
+                receiver,
+                "open_validation_evidence",
+                {"text": loo_json, "validation_file_request": 3},
+            )
+            assert replies[-1]["loo_evidence"]["source_bound"] is False
+            assert receiving.validation.export_panel_evidence() == loo_json
+            portable = receiving.validation.inspect_last_leave_one_out_round(1)
+            assert portable["round"]["evaluation"] == native["round"]["evaluation"]
+            assert portable["held_out_atom_indices"] == [3, 4, 5]
+            assert json.loads(
+                io.as_json(portable["inspection"]["query"])
+            ) == json.loads(io.as_json(native["inspection"]["query"]))
+            np.testing.assert_allclose(
+                puw.get_value(
+                    msm.get(portable["inspection"]["original"], coordinates=True),
+                    to_unit="nm",
+                ),
+                [placed],
+            )
+            assert receiver.molsys is None and not receiving._models
+            with pytest.raises(ValueError, match="evaluated source view"):
+                receiving.validation.select_last_leave_one_out_ligand(1)
+            open_widget.handle_action(
+                receiver,
+                "open_validation_evidence",
+                {"text": json.dumps(tampered), "validation_file_request": 4},
+            )
+            assert "recorded identity" in replies[-1]["validation_file_status"]
+            assert receiving.validation.export_panel_evidence() == loo_json
+            open_widget.on_unmount(receiver)
         native["round"]["pharmacophore"].name = "independent round copy"
         assert (
             ph.validation.inspect_last_leave_one_out_round(1)["round"][
@@ -1378,6 +1480,10 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatc
             and no_hypothesis["loo_pose_views"] is None
         )
         assert ph.validation.select_last_leave_one_out_ligand(1) == [3, 4, 5]
+        empty_report = validation.from_evidence_json(
+            ph.validation.export_panel_evidence()
+        )["report"]
+        assert all(row["pharmacophore"] is None for row in empty_report["rounds"])
         widget.on_unmount(view)
 
 

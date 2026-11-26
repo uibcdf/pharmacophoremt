@@ -467,6 +467,10 @@ async function validateCohortAndPlot(){
  assert.deepEqual(await decoy.getByRole('cell').allTextContents(),['0','Below','not matched','Select atoms']);
  assert.match(await failed.innerText(),/Unscored.*fixture recognition failure/s);
  assert.ok((await report.innerText()).includes('AUC 1'));
+ const exportEvidence = page.getByRole('button',{name:'Download validation evidence',exact:true});
+ const retrospectiveEvidence = await downloadRecipe(exportEvidence,'retrospective-evidence.json');
+ assert.equal(retrospectiveEvidence.format,'pharmacophoremt.validation-evidence@1');
+ assert.deepEqual(retrospectiveEvidence.body.report.scores,[1,1,0]);
  results.push({control:'retrospective uses the selected prepared cohort', report:await report.innerText()});
  await threshold.fill('1');
  await thresholdSummary.filter({hasText:'2 of 2 scored actives and 0 of 1 scored decoys at or above · 1 unscored'}).waitFor();
@@ -527,6 +531,34 @@ async function validateCohortAndPlot(){
  assert.deepEqual(opened,['Held-out ligand 2 · source structure 0','notebook',[[[0,0,0],[0.15,0,0],[0.3,0,0]]],[3,4,5],true,['unrelated-control']]);
  results.push({control:'a selected leave-one-out round exposes native pose evidence and opens the exact held-out geometry and hypothesis independently',opened});
  await cell('host.close(presentation["id"])','len(host.records())');
+ const looEvidence = await downloadRecipe(exportEvidence,'loo-evidence.json');
+ assert.deepEqual(looEvidence.body.ligand_atom_indices,[[0,1,2],[3,4,5],[6,7,8]]);
+ const openEvidence = page.getByLabel('Open validation evidence',{exact:true});
+ const fileStatus = page.locator('#pharmt-validation-file-status');
+ await openEvidence.setInputFiles(base+'/notebooks/retrospective-evidence.json');
+ await fileStatus.filter({hasText:'Opened detached validation evidence.'}).waitFor();
+ await decoy.getByRole('cell',{name:'Below',exact:true}).waitFor();
+ assert.equal(await decoy.getByRole('button').count(),0);
+ assert.match(await failed.innerText(),/Unscored.*fixture recognition failure/s);
+ await openEvidence.setInputFiles(base+'/notebooks/loo-evidence.json');
+ await rounds.waitFor();
+ await heldOut.selectOption('1');
+ await round.filter({hasText:'Training ligands 1, 3'}).waitFor();
+ assert.equal(await rounds.getByRole('button',{name:'Select held-out atoms',exact:true}).isVisible(),false);
+ await poses.getByRole('button',{name:'Prepare round pose view',exact:true}).click();
+ await poses.getByRole('button',{name:'Show below the notebook cell',exact:true}).click();
+ await page.waitForFunction(() => document.querySelectorAll('.jp-Notebook canvas').length >= 2);
+ const reopened = await cell([
+  'restored, = host.records()',
+  'coords = puw.get_value(msm.get(host.get(restored["id"]).molsys, coordinates=True), to_unit="nm")',
+ ].join('\n'), '[restored["title"], restored["destination"], coords.round(8).tolist(), list(view.active_selection.atom_indices), view.shapes.tags()]');
+ assert.deepEqual(reopened,['Held-out ligand 2 · source structure 0','notebook',[[[0,0,0],[0.15,0,0],[0.3,0,0]]],[3,4,5],['unrelated-control']]);
+ await cell('host.close(restored["id"])','len(host.records())');
+ looEvidence.body.structure_index = 1;
+ await openEvidence.setInputFiles({name:'changed.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(looEvidence))});
+ await fileStatus.filter({hasText:'Validation evidence differs from its recorded identity.'}).waitFor();
+ assert.match(await round.innerText(),/source structure 0/);
+ results.push({control:'both validation documents reopen, preserve original input identities and recover the examined round pose from embedded snapshots',reopened});
  await page.getByLabel('Minimum consensus sites',{exact:true}).fill('8');
  await review.click();
  await run.click();

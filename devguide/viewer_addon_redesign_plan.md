@@ -465,6 +465,12 @@ an independent Viewer presentation.
 
 ## Saving and reopening work
 
+The validation panel downloads and opens evidence with the native report,
+ordered input mapping, native models and embedded prepared ligand snapshots.
+The portable document supplies independent pose views and original source
+identities.
+[Validation evidence](viewer_addon_workflow.md#share-and-reopen-validation-evidence)
+
 Use existing readers and writers for native models, feature inventories and
 screening runs. Validate each qualified import or export profile, including the
 native JSON, YAML and SDF paths and the admitted Pharmer or LigandScout

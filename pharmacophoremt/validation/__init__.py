@@ -1,3 +1,4 @@
+from .evidence import as_evidence_json, from_evidence_json
 from .loo import LeaveOneOutValidator
 from .metrics import bedroc, enrichment_factor, roc_auc
 from .retrospective import RetrospectiveValidator
@@ -11,6 +12,8 @@ __all__ = [
     "bedroc",
     "RetrospectiveValidator",
     "LeaveOneOutValidator",
+    "as_evidence_json",
+    "from_evidence_json",
     "summarize_rigid_consensus",
     "summarize_screening_results",
     "compare_screening_results",

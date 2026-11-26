@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from inspect import signature
 from itertools import islice
+from math import isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
@@ -104,6 +105,8 @@ _METHODS = {
         "select_last_retrospective_ligand",
         "inspect_last_leave_one_out_round",
         "select_last_leave_one_out_ligand",
+        "export_panel_evidence",
+        "open_panel_evidence",
     ),
 }
 _PLACED_EVIDENCE_FIELDS = {
@@ -1104,6 +1107,61 @@ class Validation:
         return deepcopy(work._last_panel_validation)
 
     @arg_digest(config=_CONFIG)
+    def export_panel_evidence(self, *, skip_digestion=False):
+        """Return the latest validation and its prepared inputs as portable JSON."""
+        work = self._workspace
+        work._view()
+        snapshot, scope = work._last_panel_validation, work._last_panel_validation_scope
+        if snapshot is None:
+            raise ValueError("Run or open validation evidence in the panel first.")
+        if scope["document"] is None:
+            record = {
+                key: value
+                for key, value in snapshot.items()
+                if key not in ("model_id", "presentation")
+            }
+            scope["document"] = validation.as_evidence_json(
+                {**record, "prepared": scope["prepared"], "query": scope["query"]}
+            )
+        return scope["document"]
+
+    @arg_digest(config=_CONFIG)
+    def open_panel_evidence(self, text, *, skip_digestion=False):
+        """Open detached validation JSON and return the latest panel report.
+
+        The captured source indices remain local to the evidence. Leave-one-out
+        poses are available through the retained prepared snapshots.
+        """
+        self._workspace._view()
+        self._store_panel_validation(validation.from_evidence_json(text), document=text)
+        self._workspace._notify()
+        return self.last_panel_report()
+
+    def _store_panel_validation(
+        self, record, *, source_identity=None, model_id=None, document=None
+    ):
+        work = self._workspace
+        presentation, evidence = self._validation_presentation(
+            record["method"], record["structure_index"], record["report"]
+        )
+        work._last_panel_validation = {
+            **{
+                key: value
+                for key, value in record.items()
+                if key not in ("prepared", "query")
+            },
+            "model_id": model_id,
+            "presentation": presentation,
+        }
+        work._last_panel_validation_scope = {
+            "source_identity": source_identity,
+            "evidence": {**evidence, "source_bound": source_identity is not None},
+            "prepared": record["prepared"],
+            "query": record["query"],
+            "document": document,
+        }
+
+    @arg_digest(config=_CONFIG)
     def select_last_retrospective_ligand(self, input_index, *, skip_digestion=False):
         """Select a ligand by its zero-based input index in the last panel retrospective.
 
@@ -1153,6 +1211,89 @@ class Validation:
         index = self._panel_input_index(snapshot, input_index)
         return self._select_panel_ligand(snapshot, scope, index)
 
+    @staticmethod
+    def _validation_presentation(kind, frame, report):
+        def show(value):
+            return (
+                "Undefined" if value is None or not isfinite(value) else f"{value:.6g}"
+            )
+
+        if kind == "loo":
+            summary = [
+                f"Leave one out · structure {frame}",
+                f"{report['n_retrieved']} of {report['n_molecules']} retrieved · recall {show(report['loo_recall'])}",
+            ]
+            rounds = []
+            for row in report["rounds"]:
+                outcome = row.get("evaluation")
+                detail = "No hypothesis" if outcome is None else outcome["status"]
+                if row["fit_value"] is not None:
+                    detail += f" · fit {show(row['fit_value'])}"
+                index = row["held_out_idx"]
+                rounds.append(
+                    {
+                        "id": str(index),
+                        "label": f"Held-out ligand {index + 1} · {detail}",
+                    }
+                )
+            presentation = "\n".join(summary + [row["label"] for row in rounds])
+            return presentation, {
+                "token": uuid4().hex,
+                "summary": "\n".join(summary),
+                "rounds": rounds,
+            }
+
+        active_count, decoy_count = report["n_actives"], report["n_decoys"]
+        summary = [
+            f"Placed retrospective · structure {frame} · {report['score_method']}",
+            f"{report['n_evaluated']} of {active_count + decoy_count} evaluated · {report['n_failed']} failed",
+            f"Actives evaluated {report['n_actives_evaluated']} of {active_count} · decoys evaluated {report['n_decoys_evaluated']} of {decoy_count}",
+            " · ".join(
+                f"{key} {show(value)}"
+                for key, value in report.items()
+                if key in {"AUC", "BEDROC"} or key.startswith("EF@")
+            ),
+        ]
+        scores = dict(zip(report["evaluated_indices"], report["scores"], strict=True))
+        rows, details = [], []
+        for outcome in report["evaluations"]:
+            index = int(outcome["input_index"])
+            active = index < active_count
+            label = (
+                f"Active {index + 1}" if active else f"Decoy {index - active_count + 1}"
+            )
+            score = scores.get(index)
+            status = outcome["status"]
+            diagnostic = None
+            if score is not None:
+                details.append(f"{label} · {status} · score {show(score)}")
+            else:
+                error = outcome["error"]
+                message = error["message"][:200]
+                stage = error.get("stage") or "evaluation"
+                diagnostic = f"{status} · {stage} · {message}"
+                details.append(f"{label} · {status} · {message}")
+            rows.append(
+                {
+                    "input_index": index,
+                    "label": label,
+                    "active": active,
+                    "score": None if score is None else float(score),
+                    "status": status,
+                    "diagnostic": diagnostic,
+                }
+            )
+        return "\n".join(summary + details), {
+            "token": uuid4().hex,
+            "summary": "\n".join(summary),
+            "rows": rows,
+            "counts": {
+                "active": report["n_actives_evaluated"],
+                "decoy": report["n_decoys_evaluated"],
+                "unscored": report["n_failed"],
+            },
+        }
+
     def _panel_cohort(self, kind):
         work = self._workspace
         work._view()
@@ -1176,6 +1317,10 @@ class Validation:
         work = self._workspace
         view = work._view()
         identity = scope["source_identity"]
+        if identity is None:
+            raise ValueError(
+                "Original atom selection requires the evaluated source view."
+            )
         if (
             identity != work._frame_source_identity()
             or identity[2] != "synchronized"

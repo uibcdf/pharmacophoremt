@@ -49,9 +49,15 @@ molecular system and structure.
 **Held-out ligand** opens the retained result of each leave-one-out round.
 The panel and Python recover its training and source indices, inspection
 and available pose. The independent view uses the hypothesis and the captured
-held-out ligand. Next, define how to share and reopen validation evidence
-including the cohort and its input identities.
+held-out ligand.
 [Round workflow](viewer_addon_workflow.md#inspect-a-leave-one-out-round)
+
+**Download validation evidence** and **Open validation evidence** preserve
+retrospective and leave-one-out reports, original cohort identities and
+prepared ligand snapshots in a verified JSON file. Reopening restores
+inspection and available independent poses. Next, qualify the installed
+addon and Qt receiving path for this workflow.
+[Portable validation](viewer_addon_workflow.md#share-and-reopen-validation-evidence)
 
 **Inspect original samples** links each row of an attached or replayed
 comparison to its native evidence on either side. The replay retains the
