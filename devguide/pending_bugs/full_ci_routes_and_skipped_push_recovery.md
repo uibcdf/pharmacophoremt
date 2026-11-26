@@ -20,11 +20,15 @@ supersedes: []
 The evaluated-pose increment passed 174 scoped source cases with Viewer
 `44893ded` and three legacy compatibility cases with `040156a1`.
 The empty-canvas and complete ERα browser journeys passed with the new
-Viewer and MolSysMT `be9aadc06`. Full exact-head source and installed
-qualification remain pending under the Ixtlilton route.
+Viewer and MolSysMT `be9aadc06`. The local `c39aa3f` and Viewer
+`44893ded` wheels received an independent evaluated pose, rendered its
+alternate graph in native Qt and replayed the browser's ERα artifacts.
+Full exact-head source and installed qualification remain pending under
+the Ixtlilton route.
 [Pose chemistry](../viewer_addon_workflow.md#display-an-evaluated-chemical-state) ·
 [Empty canvas](../viewer_addon_workflow.md#recheck-on-the-state-projection-provider) ·
 [ERα](../viewer_addon_workflow.md#erα-recheck-on-the-state-projection-provider) ·
+[Installed checks](../viewer_addon_workflow.md#installed-pose-and-erα-receiving) ·
 [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
 
 ## Portable validation evidence — 2026-11-26

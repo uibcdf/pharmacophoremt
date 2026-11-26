@@ -27,6 +27,50 @@ one numerical thread and a 3 GiB per-process address-space limit. Peak
 RSS was 511,624 KiB on the newer provider and 345,236 KiB on the older
 provider.
 
+### Installed pose and ERα receiving
+
+The two wheels were built offline from clean local checkouts and
+installed into a disposable target. The two addon import orders used
+the installed modules and entry point. Each used the public
+`screening.evaluate_poses()` and `scene.prepare_pose()` routes to evaluate
+structure 1 with its associated chemical state and present atoms
+`[1, 2, 3]` in an independent view. The child retained state 1 and the
+exact coordinates. The parent retained state 0, structure 0 and its
+caller-owned sphere. The fixture uses two complete chemical graphs
+converted from RDKit. Earlier setup attempts with an empty appended
+state were refused by native recognition because their graph metadata
+were incomplete.
+
+The installed addon also reopened the browser's 14-site ERα variant
+twice with stable revision and glyphs. It replayed the original
+44-atom pose from the browser's captured source and obtained a fit
+of 1.0 and 14 assignments. The wheel contained all 246 declared
+PharmacophoreMT resources, and the Viewer wheel contained its widget
+runtime. The serial checks peaked at 418,064 KiB on one allowed CPU
+and one numerical thread with a 3 GiB process address-space limit.
+[ERα browser receipt](#erα-recheck-on-the-state-projection-provider)
+
+| Wheel | Source | SHA-256 |
+| --- | --- | --- |
+| `pharmacophoremt-0.7.0+15.gc39aa3f-py3-none-any.whl` | `c39aa3fa467a0c301c80849a834f50c19e9d5f7d` | `bf9dc480db27793fbd440796aee2d92700f534f8e7b7af4d55004c80d482a916` |
+| `molsysviewer-0.24.0+517.g44893ded-py3-none-any.whl` | `44893ded22ee6e81eccbadbc93dad411b38c9819` | `02d82885b8dc22ce1c8b7b42a0505f3a0ecf3a244b726e0079b5eb862058f77a` |
+
+Qt 6.11.2 on these same wheels drew the independently prepared pose
+and its query overlay in a native window. The probe used the public
+addon Python API and the desktop host presentation service. For this
+three-atom fixture, the probe lowered the child view's array-reference
+threshold so the native Qt transport could be checked. The transmitted
+charge was `[0, 0, -1]` and the only projected bond was `[0, 2]`.
+The original view retained its reference state, structure and sphere
+after the child closed. The probe used authenticated Xvfb and
+Vulkan/SwiftShader on one allowed CPU and one numerical thread. Peak
+observed Qt process-family RSS was 1,639 MiB with a monitored 3 GiB
+stop threshold. The final assertion completed after 33.018 seconds.
+The receipt SHA-256 is
+`2172aebdd731d89effbe45744bc89da19178115c1b58afd3366a39f1c3f7c956`,
+and the rendered pose capture SHA-256 is
+`064b92550a14c7a4b6adcc0b3550fea91026e593b483e465cb71f79eb80c343d`.
+
 ## Share and reopen validation evidence
 
 The validation panel exports and opens `pharmacophoremt.validation-evidence@1`

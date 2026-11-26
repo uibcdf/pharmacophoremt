@@ -64,10 +64,13 @@ The [addon acceptance review](viewer_addon_redesign_plan.md#acceptance-review-af
 records the remaining host and provider work. The addon now uses
 MolSysViewer's delivered state projection for independent poses. The
 empty-canvas and complete ERα browser journeys passed on Viewer
-`44893ded` with MolSysMT `be9aadc06`. Next, receive the exact candidate
-wheels and verify the projected pose and ERα artifacts from a fresh
-installed process.
-[Pose chemistry](viewer_addon_workflow.md#display-an-evaluated-chemical-state)
+`44893ded` with MolSysMT `be9aadc06`. The offline wheels from
+`c39aa3f` and that Viewer passed the installed pose and ERα replay
+checks and rendered the alternate chemical state in native Qt. Next,
+assemble complete source and installed qualification for the selected
+candidate under [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+[Pose chemistry](viewer_addon_workflow.md#display-an-evaluated-chemical-state) ·
+[Installed checks](viewer_addon_workflow.md#installed-pose-and-erα-receiving)
 
 **Inspect original samples** links each row of an attached or replayed
 comparison to its native evidence on either side. The replay retains the

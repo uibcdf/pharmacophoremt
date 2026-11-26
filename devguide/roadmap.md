@@ -12,9 +12,11 @@ The active workspace is `MolI_dev@3.14`.
 
 Independent poses preserve the evaluated chemical state on Viewer
 `44893ded`. The complete ERα and empty-canvas browser workflows passed
-on that Viewer with MolSysMT `be9aadc06`. Assemble the exact next
-candidate's source, desktop and installed evidence in the remaining
-acceptance review.
+on that Viewer with MolSysMT `be9aadc06`. Offline wheels from that
+Viewer and PharmacophoreMT `c39aa3f` passed the independent pose and
+ERα replay checks, including the pose's rendered native Qt window.
+Complete the candidate's source and installed qualification in
+the remaining acceptance review.
 [Acceptance review](viewer_addon_redesign_plan.md#acceptance-review-after-070) ·
 [Pose chemistry](viewer_addon_workflow.md#display-an-evaluated-chemical-state)
 
