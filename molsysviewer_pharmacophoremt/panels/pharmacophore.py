@@ -96,6 +96,28 @@ function render({ model, el }) {
     error: null,
   };
 
+  function evidenceMarkup(prefix, summary, groupLabel) {
+    return `
+        <details id="pharmt-${prefix}-evidence" hidden>
+          <summary>${summary}</summary>
+          <p id="pharmt-${prefix}-outcome"></p>
+          <button id="pharmt-show-${prefix}-query">Show evaluated query</button>
+          <label for="pharmt-${prefix}-group">${groupLabel}</label>
+          <select id="pharmt-${prefix}-group">
+            <option value="assignments">Assignments</option>
+            <option value="missing">Missing essential sites</option>
+            <option value="clashes">Exclusion clashes</option>
+          </select>
+          <div id="pharmt-${prefix}-table" class="pharmt-comparison-table"></div>
+          <div class="pharmt-actions">
+            <button id="pharmt-${prefix}-previous">Previous evidence rows</button>
+            <span id="pharmt-${prefix}-range" aria-live="polite"></span>
+            <button id="pharmt-${prefix}-next">Next evidence rows</button>
+          </div>
+          <p id="pharmt-${prefix}-status" role="status"></p>
+        </details>`;
+  }
+
   el.innerHTML = `
     <div class="pharmt-panel">
       <div class="pharmt-summary" id="pharmt-summary">
@@ -235,26 +257,10 @@ function render({ model, el }) {
         </details>
         <pre id="pharmt-result" aria-live="polite"></pre>
         <pre id="pharmt-last-placed" aria-live="polite" hidden></pre>
-        <details id="pharmt-placed-evidence" hidden>
-          <summary>Inspect placed-pose evidence</summary>
-          <p id="pharmt-placed-outcome"></p>
-          <button id="pharmt-show-placed-query">Show evaluated query</button>
-          <label for="pharmt-placed-group">Pose evidence</label>
-          <select id="pharmt-placed-group">
-            <option value="assignments">Assignments</option>
-            <option value="missing">Missing essential sites</option>
-            <option value="clashes">Exclusion clashes</option>
-          </select>
-          <div id="pharmt-placed-table" class="pharmt-comparison-table"></div>
-          <div class="pharmt-actions">
-            <button id="pharmt-placed-previous">Previous evidence rows</button>
-            <span id="pharmt-placed-range" aria-live="polite"></span>
-            <button id="pharmt-placed-next">Next evidence rows</button>
-          </div>
-          <p id="pharmt-placed-status" role="status"></p>
-        </details>
+        ${evidenceMarkup("placed", "Inspect placed-pose evidence", "Pose evidence")}
         <div id="pharmt-frame-evidence" hidden>
           <pre id="pharmt-frame-report" aria-live="polite"></pre>
+          ${evidenceMarkup("score", "Inspect selected structure", "Structure evidence")}
           <button data-action="clear_frame_scores">Clear structure scores</button>
         </div>
         <div id="pharmt-poses" hidden>
@@ -550,8 +556,6 @@ function render({ model, el }) {
   let comparisonRequest = 0;
   let modelComparisonRequest = 0;
   let modelComparison = null;
-  let placedRequest = 0;
-  let placedEvidence = null;
   let workRequest = 0;
   let workPage = null;
   let cohortText = null;
@@ -582,6 +586,7 @@ function render({ model, el }) {
     if (msg?.type === "state") applyState(msg.state);
     if (msg?.type === "phmt-frame-score") {
       showFrameScore(msg.frame_score);
+      scoreInspector.update(msg);
       return;
     }
     if (msg?.type === "presentation_closed") {
@@ -592,16 +597,8 @@ function render({ model, el }) {
       if (trajectoryView?.handle === msg.id) showTrajectory({...trajectoryView, handle: null});
     }
     if (msg?.type !== "phmt-workspace") return;
-    const newPlaced = msg.placed_page && msg.placed_request == null &&
-      msg.placed_page.token !== placedEvidence?.token;
-    const requestedPlaced = placedEvidence && msg.placed_token === placedEvidence.token &&
-      msg.placed_request === placedRequest;
-    if (newPlaced || requestedPlaced) {
-      if (msg.placed_page) renderPlacedEvidence(msg.placed_page);
-      if (newPlaced || msg.placed_status !== undefined) {
-        find("placed-status").textContent = msg.placed_status ?? "";
-      }
-    }
+    placedInspector.update(msg);
+    scoreInspector.update(msg);
     if (msg.model_comparison_request === modelComparisonRequest ||
         (modelComparisonRequest === 0 && msg.model_comparison_page)) {
       if (msg.model_comparison_page) renderModelComparison(msg.model_comparison_page);
@@ -865,85 +862,115 @@ function render({ model, el }) {
     return `${first === last ? first : `${first}–${last}`} of ${total}`;
   }
 
-  function renderPlacedEvidence(page) {
-    placedEvidence = page;
-    find("placed-evidence").hidden = false;
-    const {group, rows, status, fit_value, counts} = page;
-    find("placed-outcome").textContent =
-      `${status} · fit ${Number(fit_value.toPrecision(6))} · ${counts.assignments} assigned · ` +
-      `${counts.missing} missing essential · ${counts.clashes} exclusion clashes`;
-    find("placed-group").value = group;
-    find("placed-range").textContent = evidenceRange(page);
-    find("placed-previous").disabled = page.previous_offset == null;
-    find("placed-next").disabled = page.next_offset == null;
-    const container = find("placed-table");
-    container.replaceChildren();
-    if (!rows.length) return;
-    const columns = ["Query site", "Feature"];
-    if (group !== "missing") columns.push("Ligand atoms");
-    if (group === "assignments") columns.push("Distance (nm)");
-    const table = evidenceTable(columns);
-    const body = table.createTBody();
-    for (const row of rows) {
-      const tr = body.insertRow();
-      const button = (action, text, label) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.dataset.placedAction = action;
-        button.dataset.evidenceIndex = String(row.evidence_index);
-        button.textContent = text;
-        button.setAttribute("aria-label", label);
-        return button;
-      };
-      tr.insertCell().append(
-        `${row.site_index} `,
-        button("focus_placed_site", "Focus", `Focus evaluated query site ${row.site_index}`),
-      );
-      tr.insertCell().textContent = row.features.join(", ");
-      if (group !== "missing") {
-        const atoms = tr.insertCell();
-        if (row.atom_indices.length) {
-          const label = group === "clashes"
-            ? `Select clash atom ${row.atom_indices[0]}`
-            : `Select atoms for query site ${row.site_index}`;
-          atoms.append(
-            `${row.atom_indices.join(", ")} `, button("select_placed_atoms", "Select", label),
-          );
+  function evidenceInspector(prefix) {
+    let page = null;
+    let request = 0;
+    const element = name => find(`${prefix}-${name}`);
+
+    function render(next) {
+      page = next;
+      element("evidence").hidden = false;
+      const {group, rows, status, fit_value, counts} = page;
+      element("outcome").textContent =
+        `${status} · fit ${Number(fit_value.toPrecision(6))} · ${counts.assignments} assigned · ` +
+        `${counts.missing} missing essential · ${counts.clashes} exclusion clashes`;
+      element("group").value = group;
+      element("range").textContent = evidenceRange(page);
+      element("previous").disabled = page.previous_offset == null;
+      element("next").disabled = page.next_offset == null;
+      const container = element("table");
+      container.replaceChildren();
+      if (!rows.length) return;
+      const columns = ["Query site", "Feature"];
+      if (group !== "missing") columns.push("Ligand atoms");
+      if (group === "assignments") columns.push("Distance (nm)");
+      const table = evidenceTable(columns);
+      const body = table.createTBody();
+      for (const row of rows) {
+        const tr = body.insertRow();
+        const button = (action, text, label) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.placedAction = action;
+          button.dataset.evidenceIndex = String(row.evidence_index);
+          button.textContent = text;
+          button.setAttribute("aria-label", label);
+          return button;
+        };
+        tr.insertCell().append(
+          `${row.site_index} `,
+          button("focus_placed_site", "Focus", `Focus evaluated query site ${row.site_index}`),
+        );
+        tr.insertCell().textContent = row.features.join(", ");
+        if (group !== "missing") {
+          const atoms = tr.insertCell();
+          if (row.atom_indices.length) {
+            const label = group === "clashes"
+              ? `Select clash atom ${row.atom_indices[0]}`
+              : `Select atoms for query site ${row.site_index}`;
+            atoms.append(
+              `${row.atom_indices.join(", ")} `, button("select_placed_atoms", "Select", label),
+            );
+          }
         }
+        if (group === "assignments") tr.insertCell().textContent = Number(row.distance_nm.toPrecision(6));
       }
-      if (group === "assignments") tr.insertCell().textContent = Number(row.distance_nm.toPrecision(6));
+      container.append(table);
     }
-    container.append(table);
-  }
 
-  function placedAction(action, values = {}) {
-    if (!placedEvidence) return;
-    send(action, {
-      placed_token: placedEvidence.token, placed_request: placedRequest,
-      group: placedEvidence.group, ...values,
-    });
-  }
+    function act(action, values = {}) {
+      if (!page) return;
+      send(action, {
+        evidence_source: prefix, placed_token: page.token, placed_request: request,
+        group: page.group, ...values,
+      });
+    }
 
-  function pagePlacedEvidence(group, offset) {
-    if (!placedEvidence || offset == null) return;
-    find("placed-status").textContent = "Reading pose evidence…";
-    ++placedRequest;
-    placedAction("page_placed_evidence", {group, offset});
-  }
+    function navigate(group, offset) {
+      if (!page || offset == null) return;
+      element("status").textContent = "Reading pose evidence…";
+      ++request;
+      act("page_placed_evidence", {group, offset});
+    }
 
-  find("placed-group").addEventListener("change", event => {
-    pagePlacedEvidence(event.target.value, 0);
-  }, listen);
-  for (const side of ["previous", "next"]) {
-    find(`placed-${side}`).addEventListener("click", () => {
-      pagePlacedEvidence(placedEvidence?.group, placedEvidence?.[side + "_offset"]);
+    element("group").addEventListener("change", event => {
+      navigate(event.target.value, 0);
     }, listen);
+    for (const side of ["previous", "next"]) {
+      element(side).addEventListener("click", () => {
+        navigate(page?.group, page?.[side + "_offset"]);
+      }, listen);
+    }
+    find(`show-${prefix}-query`).addEventListener("click", () => act("show_placed_query"), listen);
+    element("table").addEventListener("click", event => {
+      const button = event.target.closest("button[data-placed-action]");
+      if (button) act(button.dataset.placedAction, {evidence_index: Number(button.dataset.evidenceIndex)});
+    }, listen);
+
+    return {
+      update(msg) {
+        const next = msg[`${prefix}_page`];
+        if (next === null) {
+          page = null;
+          element("evidence").hidden = true;
+          element("status").textContent = "";
+          return;
+        }
+        const receivedRequest = msg[`${prefix}_request`];
+        const fresh = next && receivedRequest == null && next.token !== page?.token;
+        const requested = page && msg[`${prefix}_token`] === page.token &&
+          receivedRequest === request;
+        if (fresh || requested) {
+          if (next) render(next);
+          const status = msg[`${prefix}_status`];
+          if (fresh || status !== undefined) element("status").textContent = status ?? "";
+        }
+      },
+    };
   }
-  find("show-placed-query").addEventListener("click", () => placedAction("show_placed_query"), listen);
-  find("placed-table").addEventListener("click", event => {
-    const button = event.target.closest("button[data-placed-action]");
-    if (button) placedAction(button.dataset.placedAction, {evidence_index: Number(button.dataset.evidenceIndex)});
-  }, listen);
+
+  const placedInspector = evidenceInspector("placed");
+  const scoreInspector = evidenceInspector("score");
 
   function renderModelComparison(result) {
     modelComparison = result;
@@ -1631,9 +1658,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         self._inspection = workspace._last_studio_fit
         workspace._panels.add(self)
         if callable(getattr(view, "on_frame_change", None)):
-            self._frame_callback = lambda event: self._send_frame_score(
-                workspace, event["frame"]
-            )
+            self._frame_callback = lambda _event: self._send_frame_score(workspace)
             view.on_frame_change(self._frame_callback)
 
     def on_unmount(self, view: Any) -> None:
@@ -1750,13 +1775,15 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             report = workspace.project.last_report()
             if report is not None:
                 state["project_status"] = self._project_status(report)
-        state.setdefault("frame_score", self._frame_score_text(workspace))
         if (evaluation := workspace._last_panel_evaluation) is not None:
             report = evaluation["report"]
             state["last_placed"] = (
                 f"Last placed evaluation · {evaluation['model_name']} · {report['status']}"
                 f" · structure {report['structure_index']}\nQuery SHA-256 {evaluation['query_sha256']}"
             )
+        scores = self._structure_score_state(workspace)
+        if "score_request" in state and scores["score_page"] is not None:
+            del scores["score_page"]
         self.send(
             {
                 "type": "phmt-workspace",
@@ -1764,6 +1791,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "overlays": overlays,
                 "runs": runs,
                 "prepared_runs": prepared_runs,
+                **scores,
                 **state,
             }
         )
@@ -1774,11 +1802,16 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             self._perform(view, workspace, action, values)
         except Exception as exc:
             if action in _PLACED_EVIDENCE_ACTIONS:
+                prefix = (
+                    "score" if values.get("evidence_source") == "score" else "placed"
+                )
                 self._refresh_workspace(
                     workspace,
-                    placed_token=values.get("placed_token"),
-                    placed_request=values.get("placed_request"),
-                    placed_status=str(exc)[:1000],
+                    **{
+                        f"{prefix}_token": values.get("placed_token"),
+                        f"{prefix}_request": values.get("placed_request"),
+                        f"{prefix}_status": str(exc)[:1000],
+                    },
                 )
                 return
             if action in _MODEL_COMPARISON_ACTIONS:
@@ -1950,7 +1983,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         elif action in _MODEL_COMPARISON_ACTIONS:
             state = self._model_comparison_action(workspace, action, values)
         elif action in _PLACED_EVIDENCE_ACTIONS:
-            state = self._placed_evidence_action(workspace, action, values)
+            state = self._pose_evidence_action(workspace, action, values)
         elif action == "inspect_chemistry":
             report = workspace.modeler.inspect_source(
                 selection=values["selection"],
@@ -2128,13 +2161,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         }
 
     @staticmethod
-    def _placed_evidence_page(workspace, group="assignments", offset=0):
-        evaluation = workspace._last_panel_evaluation
-        report = evaluation["report"]
+    def _pose_evidence_page(report, query, token, group="assignments", offset=0):
         if group not in _PLACED_EVIDENCE_FIELDS:
             raise ValueError("Choose an evidence group from the placed-pose report.")
         records, page = _evidence_window(report[_PLACED_EVIDENCE_FIELDS[group]], offset)
-        query = workspace._model(evaluation["model_id"])
         rows = []
         for index, record in enumerate(records, offset):
             if group == "assignments":
@@ -2158,7 +2188,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             rows.append({"evidence_index": index, **row})
         return {
             **page,
-            "token": workspace._last_panel_evaluation_scope[0],
+            "token": token,
+            "structure_index": report["structure_index"],
             "group": group,
             "rows": rows,
             "counts": {
@@ -2169,42 +2200,71 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             "fit_value": report["fit_value"],
         }
 
-    def _placed_evidence_action(self, workspace, action, values):
-        scope = workspace._last_panel_evaluation_scope
-        if scope is None or values.get("placed_token") != scope[0]:
-            raise ValueError(
+    def _placed_evidence_page(self, workspace):
+        evaluation = workspace._last_panel_evaluation
+        return self._pose_evidence_page(
+            evaluation["report"],
+            workspace._model(evaluation["model_id"]),
+            workspace._last_panel_evaluation_scope[0],
+        )
+
+    def _pose_evidence_action(self, workspace, action, values):
+        prefix = "score" if values.get("evidence_source") == "score" else "placed"
+        if prefix == "score":
+            scores, row = workspace.screening._scored_structure()
+            token = scores.evidence_token(row["structure_index"])
+            identity, report = scores.source_identity, row["report"]
+            query, model_id = scores.query, scores.model_id
+            stale_message = (
+                "Inspect the currently displayed structure before choosing evidence."
+            )
+        else:
+            scope = workspace._last_panel_evaluation_scope
+            stale_message = (
                 "Inspect the latest placed evaluation before choosing evidence."
             )
+            if scope is None:
+                raise ValueError(stale_message)
+            token, identity = scope
+            evaluation = workspace._last_panel_evaluation
+            report, model_id = evaluation["report"], evaluation["model_id"]
+            query = workspace._model(model_id)
+        if values.get("placed_token") != token:
+            raise ValueError(stale_message)
+        status_key = f"{prefix}_status"
         state = {
-            "placed_token": scope[0],
-            "placed_request": values.get("placed_request"),
-            "placed_status": "",
+            f"{prefix}_token": token,
+            f"{prefix}_request": values.get("placed_request"),
+            status_key: "",
         }
         group, index = values.get("group"), values.get("evidence_index")
         if action == "page_placed_evidence":
-            state["placed_page"] = self._placed_evidence_page(
-                workspace, group, values.get("offset")
+            state[f"{prefix}_page"] = self._pose_evidence_page(
+                report, query, token, group, values.get("offset")
             )
         elif action == "select_placed_atoms":
-            atoms = workspace.screening.select_last_panel_evaluation_atoms(group, index)
-            state["placed_status"] = f"Selected {len(atoms)} ligand atoms."
+            atoms = workspace.screening._select_pose_evidence_atoms(
+                report, identity, group, index
+            )
+            noun = "atom" if len(atoms) == 1 else "atoms"
+            state[status_key] = f"Selected {len(atoms)} ligand {noun}."
         else:
-            _, evaluation = workspace.screening._placed_link()
-            model_id = evaluation["model_id"]
+            workspace.screening._pose_evidence_view(report, identity)
             if action == "show_placed_query":
+                if prefix == "score" and model_id is None:
+                    model_id = workspace.models.add(query)
+                    scores.model_id = model_id
                 workspace.scene._show_registered_model(model_id)
-                state["placed_status"] = "Showing the evaluated query."
+                state[status_key] = "Showing the evaluated query."
             else:
-                row = workspace.screening._placed_row(
-                    evaluation["report"], group, index
-                )
+                row = workspace.screening._placed_row(report, group, index)
                 site = row if group == "missing" else row["site_index"]
                 if model_id not in workspace._overlays:
                     raise ValueError(
                         "Show the evaluated query before focusing its sites."
                     )
                 workspace.scene.focus_site(model_id, site)
-                state["placed_status"] = f"Focused query site {site}."
+                state[status_key] = f"Focused query site {site}."
         return state
 
     def _saved_work_action(self, view, workspace, action, values):
@@ -3515,32 +3575,46 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             f"Exclusion clashes: {clashes[:20]}\n{assignments}"
         )
 
-    def _send_frame_score(self, workspace, frame):
+    def _send_frame_score(self, workspace):
         if workspace._frame_scores is not None:
             self.send(
                 {
                     "type": "phmt-frame-score",
-                    "frame_score": self._frame_score_text(workspace, frame),
+                    **self._structure_score_state(workspace),
                 }
             )
 
-    def _frame_score_text(self, workspace, frame=None):
-        data = workspace._frame_scores
-        if data is None:
-            return None
-        identity, analysis = data
-        if identity != workspace._frame_source_identity():
-            return "These structure scores are historical. Review the current molecular system to calculate its scores."
-        if frame is None:
-            frame = workspace._view().current_structure_index
-        if not 0 <= frame < len(analysis["frames"]):
-            return "This structure has no retained evidence."
-        row = analysis["frames"][frame]
-        label = f"Structure {frame} · {analysis['model_name']}"
+    def _structure_score_state(self, workspace):
+        state = {"frame_score": None, "score_page": None}
+        scores = workspace._frame_scores
+        if scores is None:
+            return state
+        if scores.source_identity != workspace._frame_source_identity():
+            state["frame_score"] = (
+                "These structure scores are historical. Review the current molecular system to calculate its scores."
+            )
+            return state
+        index = workspace._view().current_structure_index
+        analysis = scores.report
+        if not 0 <= index < len(analysis["frames"]):
+            state["frame_score"] = "This structure has no retained evidence."
+            return state
+        row = analysis["frames"][index]
+        label = f"Structure {index} · {analysis['model_name']}"
         if row["score"] is None:
             error = row["report"]["error"]
-            return f"{label}\nUnscored · {error['stage']} · {error['message'][:200]}"
-        return f"{label} · coverage {row['score']:.6g}\n{self._pose_report_text(row['report'])}"
+            state["frame_score"] = (
+                f"{label}\nUnscored · {error['stage']} · {error['message'][:200]}"
+            )
+            return state
+        native = row["report"]
+        state["frame_score"] = (
+            f"{label} · coverage {row['score']:.6g}\n{self._pose_report_text(native)}"
+        )
+        state["score_page"] = self._pose_evidence_page(
+            native, scores.query, scores.evidence_token(index)
+        )
+        return state
 
     def _pose_views(self, view):
         inspection = getattr(self, "_inspection", None)

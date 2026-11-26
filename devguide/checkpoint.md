@@ -21,10 +21,15 @@ remains attached to that commit.
 
 **Inspect placed-pose evidence** shows native assignments and distances,
 missing essential sites and exclusion clashes. Focus and atom selection
-resolve the evaluated query and require the matching scene. The next
-increment will link the same types of evidence to the structure selected
-in the floating plot using its retained report.
+resolve the evaluated query and require the matching scene.
 [Workflow and evidence](viewer_addon_workflow.md#placed-pose-evidence)
+
+**Inspect selected structure** links the floating score plot to those same
+types of evidence for the currently displayed structure. It applies to
+live scores and independent views from captured or replayed recipes.
+Unscored structures retain their diagnostics. The next increment will check
+the host's keyed plot-selection contract for independent screening results.
+[Workflow and evidence](viewer_addon_workflow.md#inspect-the-structure-selected-in-the-score-plot)
 
 The panel and cookbook use MolSysMT's structure terminology for displayed
 coordinates and prepared conformers. The rule is in `AGENTS.md`.

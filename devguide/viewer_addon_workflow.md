@@ -1,5 +1,46 @@
 # MolSysViewer addon workflow
 
+## Inspect the structure selected in the score plot
+
+The PharmacophoreMT panel shares the placed-pose inspector with structure
+scores. The public MolSysViewer structure-change callback supplies the
+selection context. **Inspect selected structure** reads the current
+structure's retained native assignments, distances, missing essential sites
+and clash atoms in bounded pages. Navigation and row actions reuse the
+native evaluation. Unscored structures show the failure stage and reason.
+[User workflow](../docs/content/cookbook/viewer_addon.md#explore-frame-scores-in-a-floating-plot)
+
+Actions are bound to the score run and structure index. Showing and focusing
+the query and selecting atoms require the original synchronized source and a
+matching chemical state. Registered inputs use the evaluated revision. The
+analysis takes a copy of a caller-owned query and registers that copy when
+the user explicitly shows it. A recipe's independent view registers its own
+copy of the exact query. The latest standalone placed evaluation keeps its
+own identity and evidence. Python uses
+`ph.screening.frame_score_report()` for the full series and
+`ph.screening.select_scored_structure_atoms()` for the displayed structure.
+
+All 66 addon tests, 14 native pose tests and 60 pose argument-control cases
+passed in 49.12 seconds with Python 3.14.10 in `MolI_dev@3.14`,
+MolSysViewer `040156a1` and MolSysMT `be9aadc06`. The controls forbid
+reevaluation during inspection and exercise stale row actions, an altered
+caller query, source replacement, chemical-state mismatch, an unscored
+structure and a replayed independent view. Pytest peaked at 579 MiB on one
+CPU and one numerical thread with a 3 GiB per-process address-space limit.
+Receptor run `171653baeae6406d9985890d7cab7e50` has event digest
+`467d2053e1a76dc0a6de5303a5e401a9631b7290b4038f32245870d438ae8b34`.
+
+The `linked_frame_scores` Jupyter probe passed in Chromium
+`158.0.8127.36` with zero page errors. Clicking structure 1 showed zero
+coverage and its missing essential site. Clicking structure 2 showed fit 1,
+a recorded distance of 0.02 nm and an exclusion clash. The inspector
+selected original atom 2 and moved the camera to the exclusion site at
+`[3.2, 0, 0] Å` after a different model was selected. Remounting restored the
+current structure evidence. Clearing removed the addon card and the caller's
+sphere survived the inspection. Peak aggregate RSS was 2,171 MiB on one CPU
+with a monitored 3 GiB limit. The live receipt SHA-256 is
+`6938b8fda92a38efc91e6a1bfeccf261e7373cbb7a76f1e4bc8fb281b1194810`.
+
 ## Structure terminology
 
 Panel labels, score charts, diagnostics and the cookbook follow MolSysMT's

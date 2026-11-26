@@ -459,16 +459,53 @@ async function inspectLinkedFrameScores(){
  await report.scrollIntoViewIfNeeded();
  const first = await report.innerText();
  assert.ok(first.includes('Missing essential sites: [') && first.includes('not_matched'));
- results.push({control:'clicking a frame updates mounted addon evidence', report:first});
+ const inspector = page.locator('#pharmt-score-evidence');
+ await inspector.getByText('Inspect selected structure',{exact:true}).click();
+ const group = inspector.getByLabel('Structure evidence',{exact:true});
+ await group.selectOption('missing');
+ await inspector.getByRole('button',{name:'Focus evaluated query site 0'}).waitFor();
+ assert.match(await inspector.locator('#pharmt-score-table').innerText(), /hydrophobicity/);
+ results.push({control:'the plot selected structure 1 and its retained missing essential site', report:first});
+
+ await clickPlotFrame(svg,2);
+ await report.filter({hasText:'Structure 2 · Validation query · coverage 1'}).waitFor();
+ await inspector.locator('#pharmt-score-outcome').filter({hasText:'not_matched · fit 1'}).waitFor();
+ const assignment = inspector.locator('#pharmt-score-table tbody tr');
+ assert.ok(Math.abs(Number(await assignment.locator('td').last().innerText()) - 0.02) < 1e-8);
+ await group.selectOption('clashes');
+ const status = inspector.locator('#pharmt-score-status');
+ const other = await cell('other = ph.models.add(model, name="Other revision")', 'other');
+ await page.locator('#pharmt-model').selectOption(other);
+ await inspector.getByRole('button',{name:'Show evaluated query',exact:true}).click();
+ await status.filter({hasText:'Showing the evaluated query.'}).waitFor();
+ await inspector.getByRole('button',{name:'Select clash atom 2',exact:true}).click();
+ await status.filter({hasText:'Selected 1 ligand atom.'}).waitFor();
+ await inspector.getByRole('button',{name:'Focus evaluated query site 1'}).click();
+ await status.filter({hasText:'Focused query site 1.'}).waitFor();
+ await page.locator('canvas').first().scrollIntoViewIfNeeded();
+ await page.waitForTimeout(800);
+ const evidence = await cell([
+  'import asyncio, math',
+  'scored = ph.screening.frame_score_report()',
+  'for _ in range(50):',
+  '    target = (view.camera.get_snapshot() or {}).get("target", [])',
+  '    if len(target) == 3 and all(math.isclose(a,b,abs_tol=0.05) for a,b in zip(target,[3.2,0,0])): break',
+  '    await asyncio.sleep(0.1)',
+ ].join('\n'), '[view.current_structure_index, view.active_selection.atom_indices, scored["frames"][2]["report"]["excluded_volume_clashes"][0]["atom_index"], list(ph._overlays), scored["model_id"], target, view.shapes.contains("unrelated-control")]');
+ assert.deepEqual(evidence.slice(0,3),[2,[2],2]);
+ assert.deepEqual(evidence[3],[evidence[4]]);
+ assert.ok(evidence[5]?.length === 3 && evidence[5].every((x,i)=>Math.abs(x-[3.2,0,0][i])<0.05), `Camera target: ${evidence[5]}`);
+ assert.equal(evidence[6],true);
+ results.push({control:'structure 2 retained full coverage with an exclusion clash, selected its original atom and focused the evaluated query', atom:evidence[2], target:evidence[5]});
  await page.screenshot({path:base+'/linked-frame-scores.png'});
 
  await remount();
  await page.getByText('Build and evaluate',{exact:true}).click();
- await page.waitForFunction(() => document.querySelector('#pharmt-frame-report')?.textContent?.includes('Structure 1 · Validation query · coverage 0'));
+ await page.waitForFunction(() => document.querySelector('#pharmt-frame-report')?.textContent?.includes('Structure 2 · Validation query · coverage 1'));
  await page.getByRole('button',{name:'Clear structure scores',exact:true}).click();
  await card.waitFor({state:'detached'});
  await report.waitFor({state:'hidden'});
- results.push({control:'remount retains the inspected frame and clear removes the addon card'});
+ results.push({control:'remount retains the inspected structure and clear removes the addon card'});
 }
 
 async function inspectPortableFrameScores(){

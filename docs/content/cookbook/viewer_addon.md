@@ -498,9 +498,18 @@ In **Add-ons → PharmacophoreMT → Build and evaluate**, select a model and
 enter the candidate atom selection. Choose **Review structure scores** and then
 **Run reviewed operation**. The analysis uses the same selected atoms in
 every loaded structure. Click a point in the floating chart to show that
-structure. The panel shows the assignments, missing essential sites and
-exclusion clashes for the displayed pose. Checked pose coverage measures the
-matched sites. An exclusion clash can still reject a pose with full coverage.
+structure. Open **Inspect selected structure** and choose **Assignments**,
+**Missing essential sites** or **Exclusion clashes**. The inspector uses the
+retained evaluation for the displayed structure. Its assignment distances
+are in nanometers. Choose **Show evaluated query**, then **Focus** to center
+the camera on a query site. **Select** replaces the view's active selection
+with the original atoms for an assignment or clash.
+
+Checked pose coverage measures the matched sites. An exclusion clash can
+still reject a pose with full coverage. The evaluated query stays associated
+with the scores even if you choose a different model revision elsewhere in
+the panel. Scene actions require the evaluated source, structure and
+displayed chemical state.
 If the panel covers the chart, use MolSysViewer's **Dock panel (Split)**
 control and drag the chart by its title to place it beside the evaluation.
 
@@ -515,6 +524,8 @@ opens the same card and returns the evaluation. Read the latest report with
 `ph.screening.frame_score_report()`. The report belongs to the current view
 session. After the molecular source changes, the panel marks the retained
 report as historical. Run a new review to analyze the new source.
+`ph.screening.select_scored_structure_atoms("assignments", 0)` selects the
+original atoms from the first assignment of the structure currently shown.
 
 For additional control over the figure, pass your own per-structure series to
 MolSysViewer's public trajectory plot. Replace `query_id` and `selection`
@@ -558,7 +569,8 @@ After capture or replay, choose **Prepare a view of scored structures** and one
 of the destinations offered by the host. The independent view shows the query
 and captured structures. Clicking a point on its chart shows the corresponding
 structure. If some structures are unscored, browse them with the viewer's
-structure controls and read their reports in the PharmacophoreMT panel.
+structure controls and read their diagnostics in the PharmacophoreMT panel.
+The independent view offers **Inspect selected structure** for scored poses.
 The Viewer molecular scene displays reference-state chemistry.
 
 Python can evaluate structures directly with `ph.screening.score_frames()` or

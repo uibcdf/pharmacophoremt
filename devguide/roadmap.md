@@ -11,11 +11,12 @@ The active workspace is `MolI_dev@3.14`.
 ## Placed-pose and trajectory evidence
 
 Inspect native assignments, missing essential sites and exclusion clashes
-for the evaluated pose in the PharmacophoreMT panel. Link the evaluated
-query site and original ligand atoms to the corresponding molecular scene.
-Next, browse the native report for the structure selected in the floating plot
-and apply the same scene checks before executing row actions.
-[Workflow and evidence](viewer_addon_workflow.md#placed-pose-evidence)
+for the evaluated pose or the structure selected in the floating plot.
+Link the evaluated query site and original ligand atoms to the matching
+scene. Next, check the host contract for selecting independent screening
+results by their saved identities.
+[Placed poses](viewer_addon_workflow.md#placed-pose-evidence) ·
+[Structure scores](viewer_addon_workflow.md#inspect-the-structure-selected-in-the-score-plot)
 
 ## Site-by-site model comparison — 2026-11-25
 

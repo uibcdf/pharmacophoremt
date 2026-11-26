@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from contextlib import ExitStack, closing, contextmanager
 from copy import deepcopy
+from dataclasses import dataclass
 from hashlib import sha256
 from inspect import signature
 from itertools import islice
@@ -74,6 +75,7 @@ _METHODS = {
         "last_studio_fit",
         "last_panel_evaluation",
         "select_last_panel_evaluation_atoms",
+        "select_scored_structure_atoms",
         "plot_frame_scores",
         "score_frames",
         "frame_score_report",
@@ -106,6 +108,20 @@ _PLACED_EVIDENCE_FIELDS = {
     "missing": "missing_essential_sites",
     "clashes": "excluded_volume_clashes",
 }
+
+
+@dataclass
+class _StructureScores:
+    source_identity: tuple
+    report: dict
+    query: Pharmacophore
+    model_id: str | None
+    run_id: str
+
+    def evidence_token(self, structure_index):
+        return f"{self.run_id}:{structure_index}"
+
+
 CONTRACTS = [
     FunctionContract(caller=f"{__name__}.{cls}.{name}", admits="signature")
     for cls, names in _METHODS.items()
@@ -483,9 +499,13 @@ class Scene:
             new_view(source, view=child)
             child.addons.enable("pharmacophoremt")
             child_workspace = child.addons.pharmacophoremt
-            child_workspace.scene.show(query)
+            model_id = child_workspace.models.add(query)
+            child_workspace.scene.show(model_id)
             child_workspace.screening._present_frame_scores(
-                report, child_workspace._frame_source_identity()
+                report,
+                child_workspace._frame_source_identity(),
+                child_workspace._model(model_id),
+                model_id,
             )
 
         return host.prepare(
@@ -1329,19 +1349,14 @@ class Screening:
         self._workspace._view()
         return deepcopy(self._workspace._last_panel_evaluation)
 
-    def _placed_link(self):
+    def _pose_evidence_view(self, report, identity):
         work = self._workspace
         view = work._view()
-        evaluation = work._last_panel_evaluation
-        if evaluation is None or work._last_panel_evaluation_scope is None:
-            raise ValueError("Evaluate a placed pose before inspecting it in the view.")
-        _, identity = work._last_panel_evaluation_scope
-        report = evaluation["report"]
-        frame = report["structure_index"]
+        structure_index = report["structure_index"]
         if (
             identity != work._frame_source_identity()
             or identity[2] != "synchronized"
-            or frame != view.current_structure_index
+            or structure_index != view.current_structure_index
         ):
             raise ValueError(
                 "Return to the evaluated molecular system and structure, or evaluate the current pose."
@@ -1349,21 +1364,21 @@ class Screening:
         policy = report["chemical_state"]
         if policy not in (None, "reference"):
 
-            def matches_view(source, _selection, frame, policy):
+            def matches_view(source, _selection, index, policy):
                 state = policy
                 if policy == "structure":
                     state = msm.get(
                         source,
-                        structure_indices=[frame],
+                        structure_indices=[index],
                         structure_chemical_state_index=True,
                     )[0]
                 return state == msm.get(source, reference_chemical_state_index=True)
 
-            if not work._read(matches_view, None, "all", frame, policy):
+            if not work._read(matches_view, None, "all", structure_index, policy):
                 raise ValueError(
                     "The evaluation used a different chemical state from the displayed reference state."
                 )
-        return view, evaluation
+        return view
 
     @staticmethod
     def _placed_row(report, group, evidence_index):
@@ -1373,6 +1388,17 @@ class Screening:
         if type(evidence_index) is not int or not 0 <= evidence_index < len(rows):
             raise ValueError("Choose an evidence row from the placed-pose report.")
         return rows[evidence_index]
+
+    def _select_pose_evidence_atoms(self, report, identity, group, evidence_index):
+        view = self._pose_evidence_view(report, identity)
+        if group not in ("assignments", "clashes"):
+            raise ValueError("Choose an assignment or exclusion clash from the report.")
+        row = self._placed_row(report, group, evidence_index)
+        atoms = (
+            list(row["atom_indices"]) if group == "assignments" else [row["atom_index"]]
+        )
+        view.active_selection.set(atoms)
+        return atoms
 
     @arg_digest(config=_CONFIG)
     def select_last_panel_evaluation_atoms(
@@ -1385,15 +1411,45 @@ class Screening:
         The current view must match the evaluated molecular system, structure and
         chemical state. Replaces the view's active selection.
         """
-        view, evaluation = self._placed_link()
-        if group not in ("assignments", "clashes"):
-            raise ValueError("Choose an assignment or exclusion clash from the report.")
-        row = self._placed_row(evaluation["report"], group, evidence_index)
-        atoms = (
-            list(row["atom_indices"]) if group == "assignments" else [row["atom_index"]]
+        work = self._workspace
+        evaluation = work._last_panel_evaluation
+        scope = work._last_panel_evaluation_scope
+        if scope is None:
+            raise ValueError("Evaluate a placed pose before inspecting it in the view.")
+        return self._select_pose_evidence_atoms(
+            evaluation["report"], scope[1], group, evidence_index
         )
-        view.active_selection.set(atoms)
-        return atoms
+
+    @arg_digest(config=_CONFIG)
+    def select_scored_structure_atoms(
+        self, group, evidence_index, *, skip_digestion=False
+    ):
+        """Select original atoms from the retained report for the displayed structure.
+
+        Use `group="assignments"` or `group="clashes"` and the zero-based
+        index in that native list. Returns the original indices and replaces
+        the view's active selection. Requires a current, scored structure
+        evaluated in the displayed chemical state.
+        """
+        scores, row = self._scored_structure()
+        return self._select_pose_evidence_atoms(
+            row["report"], scores.source_identity, group, evidence_index
+        )
+
+    def _scored_structure(self):
+        work = self._workspace
+        scores = work._frame_scores
+        index = work._view().current_structure_index
+        if scores is None or scores.source_identity != work._frame_source_identity():
+            raise ValueError(
+                "Calculate structure scores for the current molecular system."
+            )
+        if not 0 <= index < len(scores.report["frames"]):
+            raise ValueError("This structure has no retained evidence.")
+        row = scores.report["frames"][index]
+        if row["score"] is None:
+            raise ValueError("This structure has no scored pose evidence.")
+        return scores, row
 
     @arg_digest(config=_CONFIG)
     def last_studio_fit(self, *, skip_digestion=False):
@@ -1446,8 +1502,8 @@ class Screening:
         """Read native checked pose coverage for each structure of a prepared source.
 
         Resolve the atom selection once in ``structure_index``. When omitted,
-        use the visible frame or frame zero of an explicit molecular system.
-        Each frame retains its native evaluation, including any failures.
+        use the displayed structure or structure zero of an explicit molecular
+        system. Each structure retains its native evaluation and any failure.
         """
         if molecular_system is not None and selection is None:
             selection = "all"
@@ -1510,9 +1566,9 @@ class Screening:
     ):
         """Evaluate the loaded prepared structures and open the owning Viewer card.
 
-        The selection resolves once in the current frame. Each pose keeps its
-        native report and score. Unscored frames leave a report available for
-        inspection. A complete scored series opens the trajectory card.
+        The selection resolves once in the displayed structure. Each pose keeps
+        its native report and score. Unscored structures keep their diagnostics.
+        A complete scored series opens the floating plot.
         """
         work = self._workspace
         if not callable(getattr(work._view(), "on_frame_change", None)):
@@ -1520,16 +1576,26 @@ class Screening:
                 "Structure score plots require MolSysViewer's public on_frame_change callback."
             )
 
-        def evaluate(source, selected, frame, state):
+        model_id = pharmacophore if isinstance(pharmacophore, str) else None
+        query = work._model(pharmacophore)
+        if model_id is None:
+            query = modeler.copy_pharmacophore(query)
+
+        def evaluate(source, selected, index, state):
             return work._frame_source_identity(), self._score_frames(
-                pharmacophore, source, selected, frame, state, evaluator_options
+                model_id if model_id is not None else query,
+                source,
+                selected,
+                index,
+                state,
+                evaluator_options,
             )
 
         identity, report = work._read(evaluate, None, selection, None, chemical_state)
-        self._present_frame_scores(report, identity)
+        self._present_frame_scores(report, identity, query, model_id)
         return self.frame_score_report()
 
-    def _present_frame_scores(self, report, identity):
+    def _present_frame_scores(self, report, identity, query, model_id):
         work = self._workspace
         view = work._view()
         if identity != work._frame_source_identity():
@@ -1573,9 +1639,11 @@ class Screening:
                 tag=work._frame_score_tag,
                 **context,
             )
-        elif work._frame_scores is not None and work._frame_scores[1]["plotted"]:
+        elif work._frame_scores is not None and work._frame_scores.report["plotted"]:
             view.trajectory_plot.clear(tag=work._frame_score_tag)
-        work._frame_scores = (identity, report)
+        work._frame_scores = _StructureScores(
+            identity, report, query, model_id, uuid4().hex
+        )
         work._notify()
 
     @arg_digest(config=_CONFIG)
@@ -1583,12 +1651,12 @@ class Screening:
         """Return detached structure scores and whether they match the loaded source."""
         work = self._workspace
         work._view()
-        if work._frame_scores is None:
+        scores = work._frame_scores
+        if scores is None:
             return None
-        identity, report = work._frame_scores
         return {
-            **deepcopy(report),
-            "source_current": identity == work._frame_source_identity(),
+            **deepcopy(scores.report),
+            "source_current": scores.source_identity == work._frame_source_identity(),
         }
 
     @arg_digest(config=_CONFIG)
@@ -1597,7 +1665,7 @@ class Screening:
         work = self._workspace
         view = work._view()
         if work._frame_scores is not None:
-            if work._frame_scores[1]["plotted"]:
+            if work._frame_scores.report["plotted"]:
                 view.trajectory_plot.clear(tag=work._frame_score_tag)
             work._frame_scores = None
             work._notify()

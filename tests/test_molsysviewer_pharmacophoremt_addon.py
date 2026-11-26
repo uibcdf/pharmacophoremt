@@ -2075,6 +2075,7 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
         assert "all 3 loaded structures" in sent[-1]["result"]
         widget.handle_action(view, "confirm_source", dict(values, review=token))
         assert "3 of 3 structures scored" in sent[-1]["result"]
+        assert sent[-1]["score_page"]["structure_index"] == 0
         analysis = ph.screening.frame_score_report()
         assert [frame["score"] for frame in analysis["frames"]] == [1.0, 0.0, 1.0]
         assert analysis["frames"][2]["report"]["excluded_volume_clashes"]
@@ -2111,6 +2112,8 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
             and "coverage 0" in sent[-1]["frame_score"]
         )
         assert "Missing essential sites: [" in sent[-1]["frame_score"]
+        assert sent[-1]["score_page"]["structure_index"] == 1
+        assert sent[-1]["score_page"]["counts"]["missing"] == 1
         widget.on_unmount(view)
         previous = len(sent)
         view.set_structure(2)
@@ -2118,6 +2121,7 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
         widget.on_mount(view)
         widget.handle_action(view, "refresh_pharmacophore", {})
         assert "Structure 2" in sent[-1]["frame_score"]
+        assert sent[-1]["score_page"]["counts"]["clashes"] == 1
 
         monkeypatch.setattr(PoseEvaluator, "evaluate", fail_one)
         incomplete = ph.screening.plot_frame_scores(model_id, selection="all")
@@ -2126,6 +2130,9 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
         view.set_structure(1)
         assert "Unscored · source" in sent[-1]["frame_score"]
         assert "synthetic unavailable structure" in sent[-1]["frame_score"]
+        assert sent[-1]["score_page"] is None
+        with pytest.raises(ValueError, match="no scored pose evidence"):
+            ph.screening.select_scored_structure_atoms("assignments", 0)
         assert [card["tag"] for card in view.trajectory_plot.records()] == [
             "caller-owned"
         ]
@@ -2135,8 +2142,125 @@ def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypa
         assert not ph.screening.frame_score_report()["source_current"]
         widget.handle_action(view, "refresh_pharmacophore", {})
         assert "historical" in sent[-1]["frame_score"]
+        assert sent[-1]["score_page"] is None
         ph.screening.clear_frame_scores()
         assert ph.screening.frame_score_report() is None
+        widget.on_unmount(view)
+
+
+def test_score_evidence_keeps_the_evaluated_query_and_displayed_structure(monkeypatch):
+    import molsysmt as msm
+
+    from pharmacophoremt.screening import PoseEvaluator
+
+    with _placed_pose_control() as (source, view, ph, other_id, model_id, _):
+        marker = view.shapes.add_sphere(
+            center="[0,1,0] nm", radius="0.1 nm", tag="caller-marker"
+        )
+        focused, replies = [], []
+
+        def record_focus(shape):
+            focused.append(shape)
+
+        monkeypatch.setattr(type(marker), "focus", record_focus)
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        widget.send = replies.append
+        widget.on_mount(view)
+
+        def action(kind, **values):
+            widget.handle_action(view, kind, values)
+            return replies[-1]
+
+        def option(page, **values):
+            return {
+                "evidence_source": "score",
+                "placed_token": page["token"],
+                "model_id": other_id,
+                "evidence_index": 0,
+                **values,
+            }
+
+        review = action(
+            "review_evaluate",
+            model_id=other_id,
+            selection="all",
+            chemical_state="reference",
+        )["review"]
+        placed = action("confirm_source", review=review)["placed_page"]
+        query = ph.models.get(model_id)
+        report = ph.screening.plot_frame_scores(query, selection="all")
+        assert report["model_id"] is None
+        assert set(ph._models) == {other_id, model_id}
+        initial = replies[-1]["score_page"]
+        query.name = "Changed caller model"
+
+        def forbidden(*args, **kwargs):
+            pytest.fail("Inspecting structure scores must reuse the native evaluation.")
+
+        with monkeypatch.context() as patch:
+            patch.setattr(PoseEvaluator, "evaluate", forbidden)
+            view.set_structure(1)
+            stale = action(
+                "select_placed_atoms", **option(initial, group="assignments")
+            )
+            assert "currently displayed structure" in stale["score_status"]
+            assert view.active_selection.atom_indices == []
+            missing = action("refresh_pharmacophore")["score_page"]
+            missing_page = action(
+                "page_placed_evidence", **option(missing, group="missing", offset=0)
+            )["score_page"]
+            assert missing_page["rows"] == [
+                {"evidence_index": 0, "site_index": 0, "features": ["hydrophobicity"]}
+            ]
+
+            view.set_structure(2)
+            current = replies[-1]["score_page"]
+            assert current["fit_value"] == 1 and current["status"] == "not_matched"
+            assert current["rows"][0]["distance_nm"] == pytest.approx(0.02)
+            clash = option(current, group="clashes", offset=0)
+            assert action("page_placed_evidence", **clash)["score_page"]["rows"] == [
+                {
+                    "evidence_index": 0,
+                    "site_index": 1,
+                    "features": ["excluded volume"],
+                    "atom_indices": [2],
+                }
+            ]
+            assert action("show_placed_query", **clash)["score_status"] == (
+                "Showing the evaluated query."
+            )
+            (rendered_id,) = set(ph._overlays)
+            assert rendered_id not in (model_id, other_id)
+            assert (
+                sha256(ph.models.export_json(rendered_id).encode()).hexdigest()
+                == report["query_sha256"]
+            )
+            focus = action("focus_placed_site", **clash)
+            assert focus["score_status"] == "Focused query site 1."
+            assert "score_page" not in focus
+            assert focused == [ph._overlays[rendered_id]["records"][1]["layer"]]
+            assert "Selected" in action("select_placed_atoms", **clash)["score_status"]
+            assert ph.screening.select_scored_structure_atoms("clashes", 0) == [2]
+            assert view.active_selection.atom_indices == [2]
+            assert view.shapes.get(marker.tag) is marker
+            assert action("refresh_pharmacophore")["placed_page"] == placed
+            assert ph.screening.last_panel_evaluation()["model_id"] == other_id
+
+        states = source.chemical_states
+        alternate = states._append_state(states._states[0].copy())
+        msm.set(source, structure_chemical_state_index=[0, 0, alternate])
+        view.load(source, mode="replace")
+        view.set_structure(2)
+        ph.screening.plot_frame_scores(
+            model_id, selection="all", chemical_state="structure"
+        )
+        updated = replies[-1]["score_page"]
+        assert updated["structure_index"] == 2 and updated["token"] != current["token"]
+        with pytest.raises(ValueError, match="different chemical state"):
+            ph.screening.select_scored_structure_atoms("clashes", 0)
+        action("clear_frame_scores")
+        assert replies[-1]["score_page"] is None
+        assert action("refresh_pharmacophore")["placed_page"] == placed
         widget.on_unmount(view)
 
 
@@ -2244,7 +2368,16 @@ def test_portable_frame_scores_replay_independently_on_exact_trajectory(
             ]
             == child_report["source_sha256"]
         )
+        child_widget = child.addons.resolve_panel_widget(
+            "pharmacophoremt", "pharmacophore"
+        )
+        child_replies = []
+        child_widget.send = child_replies.append
+        child_widget.on_mount(child)
         child.set_structure(1)
+        assert child_replies[-1]["score_page"]["structure_index"] == 1
+        assert child_replies[-1]["score_page"]["counts"]["missing"] == 1
+        child_widget.on_unmount(child)
         assert (
             child.current_structure_index == 1 and receiver.current_structure_index == 0
         )
