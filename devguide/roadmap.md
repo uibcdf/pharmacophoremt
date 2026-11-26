@@ -21,9 +21,11 @@ Receive moved prepared folders through their verified result file.
 
 The PharmacophoreMT panel charts native ranked scores and selects the
 saved work item behind each bar. An exact run receipt guards inspection
-and the existing presentation service opens available saved poses.
-Recover this chart and work inspection when replaying a ranking recipe.
-Floating result selection remains with MolSysViewer.
+from attached results or a replayed ranking recipe. The existing
+presentation service opens available saved poses. Threshold-based
+inspection of native retrospective outcomes is the next result-analysis
+increment. Floating result selection remains with MolSysViewer.
+[Replayed rankings](viewer_addon_workflow.md#inspect-a-replayed-ranking) ·
 [Panel chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
 

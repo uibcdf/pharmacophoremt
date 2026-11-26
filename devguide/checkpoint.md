@@ -31,9 +31,13 @@ Unscored structures retain their diagnostics.
 [Workflow and evidence](viewer_addon_workflow.md#inspect-the-structure-selected-in-the-score-plot)
 
 **Inspect scores in a chart** selects a ranked screening result by its
-saved work identity. The panel uses the exact ranking receipt to reopen
-its evidence and can prepare its available poses via MolSysViewer.
-An independent floating result card remains tracked in MolSysViewer.
+saved work identity. **Replay a recipe** restores the chart for a saved
+ranking and verifies the selected run before reading each result. Both
+routes can open available poses via MolSysViewer and download the selected
+work recipe. The floating result card remains tracked in MolSysViewer.
+Next, expose the native retrospective outcomes behind a selected score
+threshold in the PharmacophoreMT panel.
+[Replayed rankings](viewer_addon_workflow.md#inspect-a-replayed-ranking) ·
 [Ranked score chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
 
@@ -41,8 +45,7 @@ An independent floating result card remains tracked in MolSysViewer.
 comparison to its native evidence on either side. The replay retains the
 verified locations of both runs and checks the selected file before reading
 it again. A verified prepared folder can supply a saved pose to the host's
-independent presentation service. Next, apply the same receipt-based
-inspection to rankings reopened from work recipes.
+independent presentation service.
 [Replay evidence](viewer_addon_workflow.md#inspect-a-replayed-comparison) ·
 [Attached comparisons](viewer_addon_workflow.md#inspect-either-side-of-a-saved-run-comparison)
 

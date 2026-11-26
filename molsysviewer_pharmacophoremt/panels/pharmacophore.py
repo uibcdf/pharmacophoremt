@@ -55,7 +55,12 @@ _SAVED_WORK_ACTIONS = {
     "prepare_saved_pose",
 }
 _COMPARED_WORK_ACTIONS = {"inspect_compared_work", "prepare_compared_pose"}
-_RECIPE_ACTIONS = {"replay_recipe", "prepare_replayed_pose", "show_replayed_model"}
+_RECIPE_ACTIONS = {
+    "replay_recipe",
+    "inspect_replayed_ranked_work",
+    "prepare_replayed_pose",
+    "show_replayed_model",
+}
 _LOO_OPTIONS = {
     "consensus_method": "aligned_cliques",
     "max_graph_nodes": 64,
@@ -407,7 +412,7 @@ function render({ model, el }) {
           <p id="pharmt-work-page" aria-live="polite"></p>
           <details id="pharmt-ranking-chart" hidden>
             <summary>Inspect scores in a chart</summary>
-            <ol id="pharmt-ranking-bars" aria-label="Ranked saved scores"></ol>
+            <ol id="pharmt-ranking-bars" class="pharmt-ranking-bars" aria-label="Ranked saved scores"></ol>
           </details>
           <label for="pharmt-work-item">Work item</label>
           <select id="pharmt-work-item"></select>
@@ -463,6 +468,11 @@ function render({ model, el }) {
         <p id="pharmt-replay-description"></p>
         <button data-action="replay_recipe" disabled>Replay recipe</button>
         <pre id="pharmt-replay-report" aria-live="polite"></pre>
+        <div id="pharmt-replayed-ranking-chart" hidden>
+          <ol id="pharmt-replayed-ranking-bars" class="pharmt-ranking-bars" aria-label="Replayed ranked scores"></ol>
+          <button id="pharmt-replayed-work-recipe" hidden>Download selected work recipe</button>
+          <pre id="pharmt-replayed-ranking-detail" aria-live="polite"></pre>
+        </div>
         <div id="pharmt-replay-comparison" class="pharmt-comparison-table"></div>
         ${comparedSamplesMarkup("replayed-compared")}
         <div id="pharmt-replay-models" hidden>
@@ -591,11 +601,12 @@ function render({ model, el }) {
   let modelComparison = null;
   let workRequest = 0;
   let workPage = null;
-  let rankingToken = null;
   let cohortText = null;
   let comparing = false;
   let replayRequest = 0;
   let replayToken = null;
+  let replayRankRequest = 0;
+  let replayRankedWorkKey = null;
   let replayText = null;
   let trajectoryView = null;
   let validationRequest = 0;
@@ -678,8 +689,13 @@ function render({ model, el }) {
     updateRunComparison();
     if (msg.replay_request === replayRequest) {
       if (msg.replay_result !== undefined) showReplay(msg.replay_result);
-      if (msg.replay_pose_views !== undefined) replayPoses.show(msg.replay_pose_views);
-      if (msg.replay_status !== undefined) find("replay-status").textContent = msg.replay_status;
+      if (msg.replay_rank_request === undefined ||
+          (msg.replay_token === replayToken && msg.replay_rank_request === replayRankRequest)) {
+        if (msg.replay_rank_detail !== undefined) find("replayed-ranking-detail").textContent = msg.replay_rank_detail;
+        if (msg.replay_rank_recipe) replayedWorkRecipe(msg.replay_rank_recipe);
+        if (msg.replay_pose_views !== undefined) replayPoses.show(msg.replay_pose_views);
+        if (msg.replay_status !== undefined) find("replay-status").textContent = msg.replay_status;
+      }
     }
     if (msg.trajectory_token && msg.trajectory_token === trajectoryView?.token) {
       if (msg.trajectory_view) showTrajectory(msg.trajectory_view);
@@ -812,41 +828,51 @@ function render({ model, el }) {
       !value("run") || !value("work-criterion");
   }
 
-  function renderRankingChart(ranking) {
-    const chart = find("ranking-chart");
-    const bars = find("ranking-bars");
-    rankingToken = ranking?.token ?? null;
-    bars.replaceChildren();
-    chart.hidden = !ranking?.records.length;
-    if (chart.hidden) return;
+  function bindRankingChart(prefix, onSelect) {
+    const chart = find(`${prefix}-chart`);
+    const bars = find(`${prefix}-bars`);
+    let current = null;
 
-    for (const [index, row] of ranking.records.entries()) {
-      const item = document.createElement("li");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.dataset.workKey = row.work_key;
-      const name = document.createElement("span");
-      name.textContent = `${index + 1}. ${row.work_key}`;
-      const bar = document.createElement("meter");
-      bar.value = row.ranking_score;
-      bar.setAttribute("aria-hidden", "true");
-      const score = document.createElement("span");
-      score.textContent = String(row.ranking_score);
-      button.setAttribute(
-        "aria-label",
-        `Rank ${index + 1}, score ${row.ranking_score}, work item ${row.work_key}, occurrence ${row.occurrence_key}`,
-      );
-      button.append(name, bar, score);
-      item.append(button);
-      bars.append(item);
+    function show(ranking) {
+      current = ranking;
+      bars.replaceChildren();
+      chart.hidden = !ranking?.records.length;
+      if (chart.hidden) return;
+      for (const [index, row] of ranking.records.entries()) {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.workKey = row.work_key;
+        const name = document.createElement("span");
+        name.textContent = `${index + 1}. ${row.work_key}`;
+        const bar = document.createElement("meter");
+        bar.value = row.ranking_score;
+        bar.setAttribute("aria-hidden", "true");
+        const score = document.createElement("span");
+        score.textContent = String(row.ranking_score);
+        button.setAttribute(
+          "aria-label",
+          `Rank ${index + 1}, score ${row.ranking_score}, work item ${row.work_key}, occurrence ${row.occurrence_key}`,
+        );
+        button.append(name, bar, score);
+        item.append(button);
+        bars.append(item);
+      }
     }
-  }
-
-  function markRankedWork(workKey) {
-    for (const button of find("ranking-bars").querySelectorAll("button")) {
-      if (button.dataset.workKey === workKey) button.setAttribute("aria-current", "true");
-      else button.removeAttribute("aria-current");
+    function mark(workKey) {
+      for (const button of bars.querySelectorAll("button")) {
+        if (button.dataset.workKey === workKey) button.setAttribute("aria-current", "true");
+        else button.removeAttribute("aria-current");
+      }
     }
+    bars.addEventListener("click", event => {
+      const button = event.target.closest("button[data-work-key]");
+      if (!button || !current) return;
+      const workKey = button.dataset.workKey;
+      mark(workKey);
+      onSelect(workKey, current);
+    }, listen);
+    return { show, mark };
   }
 
   function beginSavedWork(preparing = false) {
@@ -859,19 +885,15 @@ function render({ model, el }) {
     return ++workRequest;
   }
 
-  find("ranking-bars").addEventListener("click", event => {
-    const button = event.target.closest("button[data-work-key]");
-    if (!button || !rankingToken) return;
-    const workKey = button.dataset.workKey;
+  const attachedRanking = bindRankingChart("ranking", (workKey, ranking) => {
     find("work-item").value = workKey;
-    markRankedWork(workKey);
     send("inspect_ranked_work", {
       run_id: value("run"),
       work_key: workKey,
-      ranking_token: rankingToken,
+      ranking_token: ranking.token,
       saved_work_request: beginSavedWork(),
     });
-  }, listen);
+  });
 
   function renderSavedWork(page, ranked = false) {
     workPage = ranked ? null : page;
@@ -884,7 +906,7 @@ function render({ model, el }) {
       const counts = page.summary.counts;
       label = `Showing ${rows.length} of ${counts.scored_work} scored · ${page.summary.score_method} · ${counts.failed_work} failed · ${counts.pending_work} pending`;
     }
-    renderRankingChart(ranked ? page : null);
+    attachedRanking.show(ranked ? page : null);
     find("work-page").textContent = label;
     fill("work-item", rows.map((row, index) => ({
       id: row.work_key,
@@ -911,7 +933,7 @@ function render({ model, el }) {
   }
   find("work-item").addEventListener("input", () => {
     ++workRequest;
-    markRankedWork(value("work-item"));
+    attachedRanking.mark(value("work-item"));
     workRecipe(null);
     savedPoses.show(null);
     find("work-detail").textContent = "";
@@ -1343,8 +1365,24 @@ function render({ model, el }) {
 
   const replayButton = el.querySelector('[data-action="replay_recipe"]');
   const replayFields = [...el.querySelectorAll("[data-replay-role]")];
+  const replayedRanking = bindRankingChart("replayed-ranking", workKey => {
+    replayRankedWorkKey = workKey;
+    replayedWorkRecipe(null);
+    replayPoses.show(null);
+    find("replay-status").textContent = "";
+    find("replayed-ranking-detail").textContent = "Reading saved work…";
+    send("inspect_replayed_ranked_work", {
+      work_key: workKey, replay_token: replayToken, replay_request: replayRequest,
+      replay_rank_request: ++replayRankRequest,
+    });
+  });
   function showReplay(receipt) {
     replayToken = receipt?.token ?? null;
+    replayRankedWorkKey = null;
+    ++replayRankRequest;
+    replayedRanking.show(receipt?.ranking);
+    replayedWorkRecipe(null);
+    find("replayed-ranking-detail").textContent = "";
     find("replay-report").textContent = receipt?.text ?? "";
     const comparison = find("replay-comparison");
     comparison.replaceChildren();
@@ -1424,6 +1462,7 @@ function render({ model, el }) {
     };
   }
   const workRecipe = bindJsonDownload("work-recipe", "pharmacophoremt-work.json");
+  const replayedWorkRecipe = bindJsonDownload("replayed-work-recipe", "pharmacophoremt-work.json");
   const comparisonRecipe = bindJsonDownload("comparison-recipe", "pharmacophoremt-comparison.json");
   const sourceRecipe = bindJsonDownload("source-recipe", "pharmacophoremt-source.json");
   const preparedExportReceipt = bindJsonDownload("prepared-export-receipt", "pharmacophoremt-export.json");
@@ -1582,6 +1621,9 @@ function render({ model, el }) {
         payload.replay_token = replayToken;
         payload.pose = value("replay-pose");
         payload.result_index = optional("replay-model");
+        if (id === "prepare_replayed_pose" && replayRankedWorkKey !== null) Object.assign(payload, {
+          work_key: replayRankedWorkKey, replay_rank_request: ++replayRankRequest,
+        });
       }
       if (id === "save_project" || id === "open_project") {
         Object.assign(payload, {
@@ -1635,17 +1677,17 @@ function render({ model, el }) {
       if (["page_saved_work", "rank_saved_work", "inspect_saved_work", "prepare_saved_pose"].includes(id)) {
         payload.saved_work_request = beginSavedWork(id === "prepare_saved_pose");
         if (id === "page_saved_work") {
-          renderRankingChart(null);
+          attachedRanking.show(null);
           const step = Number(button.dataset.pageStep);
           payload.offset = step > 0 ? workPage.next_offset : step < 0 ? Math.max(0, workPage.offset - workPage.limit) : 0;
           payload.status = value("work-filter") || null;
           payload.source_key = value("work-source") || null;
         } else if (id === "rank_saved_work") {
-          renderRankingChart(null);
+          attachedRanking.show(null);
           payload.score_method = value("work-criterion");
         } else {
           payload.work_key = value("work-item");
-          markRankedWork(payload.work_key);
+          attachedRanking.mark(payload.work_key);
           if (id === "prepare_saved_pose") payload.pose = value("saved-pose");
         }
       }
@@ -1828,14 +1870,14 @@ _CSS = """
 .pharmt-panel .pharmt-task :focus-visible { outline: 2px solid #498deb; outline-offset: 2px; }
 .pharmt-panel textarea { width: 100%; }
 .pharmt-panel pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
-.pharmt-panel #pharmt-ranking-bars { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 4px; }
-.pharmt-panel #pharmt-ranking-bars button {
+.pharmt-panel .pharmt-ranking-bars { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 4px; }
+.pharmt-panel .pharmt-ranking-bars button {
   width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(2.5rem, 1.5fr) max-content;
   align-items: center; gap: 6px; text-align: left;
 }
-.pharmt-panel #pharmt-ranking-bars button[aria-current] { border-color: #498deb; }
-.pharmt-panel #pharmt-ranking-bars span:first-child { overflow-wrap: anywhere; }
-.pharmt-panel #pharmt-ranking-bars meter { width: 100%; }
+.pharmt-panel .pharmt-ranking-bars button[aria-current] { border-color: #498deb; }
+.pharmt-panel .pharmt-ranking-bars span:first-child { overflow-wrap: anywhere; }
+.pharmt-panel .pharmt-ranking-bars meter { width: 100%; }
 .pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table) table { border-collapse: collapse; width: 100%; margin: 0.6rem 0; }
 .pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table) caption { text-align: left; font-weight: 600; }
 .pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table) :is(th, td) { text-align: left; padding: 0.25rem; border-bottom: 1px solid currentColor; }
@@ -1859,6 +1901,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         "compare_saved",
         "inspect_compared_work",
         "replay_recipe",
+        "inspect_replayed_ranked_work",
         "prepared_status",
     )
 
@@ -2057,10 +2100,15 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 )
                 return
             if action in _RECIPE_ACTIONS:
+                detail = (
+                    "replay_rank_detail"
+                    if action == "inspect_replayed_ranked_work"
+                    else "replay_status"
+                )
                 self._refresh_workspace(
                     workspace,
-                    replay_request=values.get("replay_request"),
-                    replay_status=str(exc)[:1000],
+                    **self._replay_action_state(values),
+                    **{detail: str(exc)[:1000]},
                     **(
                         {"replay_result": {"text": "Recipe could not be replayed."}}
                         if action == "replay_recipe"
@@ -2583,22 +2631,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 },
             )
             token = uuid4().hex
-            page = {
-                "summary": ranking["summary"],
-                "token": token,
-                "records": [
-                    {
-                        key: row["outcome"][key]
-                        for key in (
-                            "work_key",
-                            "source_key",
-                            "occurrence_key",
-                            "ranking_score",
-                        )
-                    }
-                    for row in ranking["records"]
-                ],
-            }
+            page = {**self._ranking_presentation(ranking), "token": token}
             self._saved_ranking = {
                 "attachment_id": attachment,
                 "token": token,
@@ -2618,10 +2651,6 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         )
         self._release_saved_poses(view)
         state["saved_work_recipe"] = recipe
-        report = inspection["work"]
-        lines = self._work_detail_lines(report)
-        for pose, error in inspection["pose_errors"].items():
-            lines.append(f"{pose.capitalize()} pose unavailable · {error[:400]}")
         if inspection["original"] is not None:
             self._saved_inspection = inspection
             self._saved_inspection_key = key
@@ -2632,8 +2661,19 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 self._saved_pose_handles,
                 self._saved_pose_label(inspection),
             )
-        state["saved_work_detail"] = "\n".join(lines)
+        state["saved_work_detail"] = "\n".join(self._saved_inspection_lines(inspection))
         return state
+
+    @staticmethod
+    def _ranking_presentation(ranking):
+        fields = ("work_key", "source_key", "occurrence_key", "ranking_score")
+        return {
+            "summary": ranking["summary"],
+            "records": [
+                {key: row["outcome"][key] for key in fields}
+                for row in ranking["records"]
+            ],
+        }
 
     @staticmethod
     def _work_detail_lines(report):
@@ -2656,8 +2696,24 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 lines.append(str(error)[:400])
         return lines
 
-    def _recipe_action(self, view, workspace, action, values):
+    def _saved_inspection_lines(self, inspection):
+        return self._work_detail_lines(inspection["work"]) + [
+            f"{pose.capitalize()} pose unavailable · {error[:400]}"
+            for pose, error in inspection["pose_errors"].items()
+        ]
+
+    @staticmethod
+    def _replay_action_state(values):
         state = {"replay_request": values.get("replay_request")}
+        if "replay_rank_request" in values:
+            state.update(
+                replay_token=values.get("replay_token"),
+                replay_rank_request=values["replay_rank_request"],
+            )
+        return state
+
+    def _recipe_action(self, view, workspace, action, values):
+        state = self._replay_action_state(values)
         if action == "replay_recipe":
             self._release_replay(view)
             self._discard_trajectory(view, slot="replay")
@@ -2682,19 +2738,42 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         stored = getattr(self, "_replayed", None)
         if stored is None or stored["token"] != values.get("replay_token"):
             raise ValueError("Replay the current recipe before showing its results.")
+        ranking = stored["ranking"]
+        if action == "inspect_replayed_ranked_work":
+            self._inspect_replayed_ranked_work(view, workspace, stored, values, state)
+            return state
         if action == "prepare_replayed_pose":
             inspection = stored["inspection"]
+            if ranking is not None and (
+                inspection is None
+                or values.get("work_key")
+                != stored["work_recipe"]["options"]["work_key"]
+            ):
+                raise ValueError(
+                    "Inspect this replayed work item before opening its views."
+                )
             if inspection is None:
                 raise ValueError("This recipe has no pose to show.")
+            label = (
+                self._saved_pose_label(inspection)
+                if ranking is not None
+                else "Replayed pharmacophore pose"
+            )
             self._prepare_pose_handle(
                 view,
                 workspace,
                 inspection,
                 stored["handles"],
                 values.get("pose"),
-                title=f"Replayed pharmacophore pose · {values.get('pose')}",
+                title=f"{label} · {values.get('pose')}",
             )
             state["replay_pose_views"] = self._replayed_pose_views(view, stored)
+            if ranking is not None:
+                recipe = stored["work_recipe"]
+                state["replay_rank_recipe"] = {
+                    **recipe,
+                    "options": {**recipe["options"], "pose": values["pose"]},
+                }
             return state
         index = values.get("result_index")
         if type(index) is not int or not 0 <= index < len(stored["models"]):
@@ -2709,6 +2788,27 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             "replay_status": "Replayed model added to this view.",
         }
 
+    def _inspect_replayed_ranked_work(self, view, workspace, stored, values, state):
+        ranking, work_key = stored["ranking"], values.get("work_key")
+        if (
+            ranking is None
+            or not isinstance(work_key, str)
+            or work_key not in ranking["work_keys"]
+        ):
+            raise ValueError("Choose a result from the current replayed score chart.")
+        self._close_unpresented(view, stored["handles"])
+        stored.update(inspection=None, work_recipe=None, handles={})
+        recipe, inspection = workspace.recipes._capture_replayed_work(
+            ranking["source"], work_key, _COMPARISON_RUN_BYTES
+        )
+        state["replay_rank_recipe"] = recipe
+        state["replay_rank_detail"] = "\n".join(
+            self._saved_inspection_lines(inspection)
+        )
+        if inspection["original"] is not None:
+            stored.update(inspection=inspection, work_recipe=recipe)
+            state["replay_pose_views"] = self._replayed_pose_views(view, stored)
+
     def _receive_replay(self, view, replay):
         lines = [
             f"{asset['role'].capitalize()} · {asset.get('file', 'retained snapshot')} · {asset['status']}"
@@ -2721,7 +2821,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         operation, result = replay["operation"], replay["result"]
         receipt = {}
         inspection, models = None, []
-        compared_run = None
+        compared_run, ranking = None, None
         if operation == "page":
             offset = result["offset"]
             lines.extend(
@@ -2733,16 +2833,18 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             lines.append(
                 f"{result['summary']['score_method']} · {counts['scored_work']} scored · {counts['failed_work']} failed · {counts['pending_work']} pending"
             )
-            lines.extend(
-                f"{index}. {row['outcome']['work_key']} · Score {row['outcome']['ranking_score']:g}"
-                for index, row in enumerate(result["records"], 1)
-            )
+            page = self._ranking_presentation(result)
+            ranking = {
+                "source": replay["saved_sources"]["run"],
+                "work_keys": {row["work_key"] for row in page["records"]},
+            }
+            receipt["ranking"] = page
         elif operation == "inspect":
             lines.extend(self._work_detail_lines(result))
         elif operation == "compare":
             receipt["comparison"] = self._comparison_presentation(result)
             compared_run, receipt["comparison_samples"] = self._compared_samples(
-                result, replay["comparison_sources"]
+                result, replay["saved_sources"]
             )
         elif operation in {"poses", "evaluate_poses"}:
             inspection = result
@@ -2767,6 +2869,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             "handles": {},
             "inspection": inspection,
             "compared_run": compared_run,
+            "ranking": ranking,
         }
         self._replayed = stored
         if inspection is not None:
@@ -3272,7 +3375,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             lines.append(f"Unavailable upstream · {cause['stage']} · {cause['reason']}")
         else:
             if "path" in arm:
-                inspection = workspace.recipes._inspect_replayed_work(
+                _, inspection = workspace.recipes._capture_replayed_work(
                     arm, work["work_key"], _COMPARISON_RUN_BYTES
                 )
             else:
@@ -3284,9 +3387,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     scalar_fallback=True,
                     expected_run=arm["run"],
                 )
-            lines.extend(self._work_detail_lines(inspection["work"]))
-            for pose, error in inspection["pose_errors"].items():
-                lines.append(f"{pose.capitalize()} pose unavailable · {error[:400]}")
+            lines.extend(self._saved_inspection_lines(inspection))
             if inspection["original"] is not None:
                 handles = {}
                 scope["inspection"] = {

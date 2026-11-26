@@ -408,6 +408,13 @@ with the original bytes. For a replayed pose, pass `result` and its
 `selected_pose` to `ph.scene.prepare_pose()` when you want a presentation.
 If the recipe recorded both poses for inspection, choose a pose explicitly.
 
+For a replayed ranking, select a bar in **Replayed ranked scores** to see
+that work item's score and attempt details. Use **Download selected work
+recipe** to save that exact selection. If you moved a prepared run, point
+**Run file** at the verified SQLite file inside the relocated prepared
+folder. The panel can then open any saved original or fitted pose in an
+independent view. Preparing a pose also selects it for the downloaded recipe.
+
 For a replayed comparison, open **Inspect original samples** below its
 metrics to select either side of the original cohort. The panel uses the
 two file locations verified during replay. If you relocate a prepared

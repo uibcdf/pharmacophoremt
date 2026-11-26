@@ -224,23 +224,26 @@ class Recipes:
             result = self._read(operation, options, {"run": reader}, job)
             if operation != "poses":
                 recipe = _receipt(operation, options, {"run": ref})
-            elif result["original"] is None and scalar_fallback:
-                recipe = _receipt(
-                    "inspect", {"work_key": options["work_key"]}, {"run": ref}
-                )
             else:
-                self._require_pose(result, options["pose"])
-                recipe = _receipt(
-                    "poses",
-                    options,
-                    {"run": ref},
-                    prepared={
-                        "file": job.directory.name,
-                        "request_sha256": job.request_hash,
-                        "snapshot": result["snapshot"],
-                    },
+                recipe = self._pose_recipe(
+                    ref, options, job, result, scalar_fallback=scalar_fallback
                 )
         return recipe, result
+
+    def _pose_recipe(self, ref, options, job, result, *, scalar_fallback):
+        if result["original"] is None and scalar_fallback:
+            return _receipt("inspect", {"work_key": options["work_key"]}, {"run": ref})
+        self._require_pose(result, options["pose"])
+        return _receipt(
+            "poses",
+            options,
+            {"run": ref},
+            prepared={
+                "file": ref["directory"],
+                "request_sha256": job.request_hash,
+                "snapshot": result["snapshot"],
+            },
+        )
 
     @arg_digest(config=_CONFIG)
     def capture_comparison(
@@ -396,7 +399,7 @@ class Recipes:
                         directory if prepared else base / ref.get("directory", "")
                     ) / ref["file"]
                     path = Path(paths.get(role, default))
-                    if panel and operation == "compare":
+                    if panel and operation in {"compare", "rank"}:
                         path = path.resolve()
                         sources[role] = {"path": path, "run": ref}
                     status, reader = _verify_asset(
@@ -433,10 +436,10 @@ class Recipes:
             assets.append({"role": "run", "status": "changed", "detail": str(error)})
             return report
         if sources:
-            report["comparison_sources"] = sources
+            report["saved_sources"] = sources
         return {**report, "status": "replayed", "result": result}
 
-    def _inspect_replayed_work(self, source, work_key, max_run_bytes):
+    def _capture_replayed_work(self, source, work_key, max_run_bytes):
         path, ref = source["path"], source["run"]
         with self._receive_run(path, ref, max_run_bytes) as reader:
             job, diagnostic = None, None
@@ -449,9 +452,20 @@ class Recipes:
                     diagnostic = (
                         f"The prepared run folder could not be verified. {error}"
                     )
-            return self._workspace.screening._inspect_poses(
+            result = self._workspace.screening._inspect_poses(
                 reader, job, work_key, unavailable_prepared=diagnostic
             )
+        ref = dict(ref)
+        if _is_file_name(path.name):
+            ref["file"] = path.name
+        if job is None:
+            ref.pop("directory", None)
+        elif _is_file_name(job.directory.name):
+            ref["directory"] = job.directory.name
+        recipe = self._pose_recipe(
+            ref, {"work_key": work_key, "pose": None}, job, result, scalar_fallback=True
+        )
+        return recipe, result
 
     @staticmethod
     @contextmanager

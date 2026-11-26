@@ -439,11 +439,13 @@ identities to open the corresponding independent molecular view. A ranked
 result, original sample, threshold and loaded structure have different identities.
 ROC or enrichment selections can inspect a set of outcomes at a threshold.
 The PharmacophoreMT panel offers a ranked score chart with exact saved work
-identities. It delegates available independent poses to the public Viewer
-presentation service. The floating result card needs a public host contract
+identities for attached runs and replayed ranking recipes. It delegates
+available independent poses to the public Viewer presentation service.
+The floating result card needs a public host contract
 for selecting an opaque result key. PharmacophoreMT supplies scores and
 saved identity. MolSysViewer owns floating card layout and events.
 [Ranked score chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
+[Replayed ranking](viewer_addon_workflow.md#inspect-a-replayed-ranking) ·
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
 
 Attached and replayed comparisons open evidence for either arm by original

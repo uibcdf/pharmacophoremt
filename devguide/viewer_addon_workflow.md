@@ -1,5 +1,46 @@
 # MolSysViewer addon workflow
 
+## Inspect a replayed ranking
+
+The PharmacophoreMT panel restores the score chart when it replays a
+ranking recipe. Native order, tied work keys, zero scores and the failed
+and pending counts are retained. Pointer and keyboard selection read the
+chosen work from the original or explicitly relocated SQLite file. The
+panel rechecks the saved file receipt before each read. The live ranking
+and the replay keep independent selections.
+[User workflow](../docs/content/cookbook/viewer_addon.md#download-and-replay-a-saved-operation)
+
+A result-bound prepared folder supplies its verified original and fitted
+poses for independent Viewer presentations. A standalone SQLite file
+supplies native score and attempt evidence. The selected work recipe uses
+the exact run receipt and, for poses, the exact prepared request and
+molecular snapshot. Preparing a pose records the requested pose in that
+recipe. Replay keeps the run detached, and pose presentation uses its own
+view.
+
+The addon, saved-run comparison and public prepared-run modules passed
+173 cases in 52.06 seconds. Tests recovered a zero score, rejected edited
+SQLite bytes and out-of-chart work keys, released an unpresented pose on
+selection change and replayed the exported fitted-pose recipe. The run
+used Python 3.14.10 in `MolI_dev@3.14`, MolSysViewer `040156a1` and
+MolSysMT `be9aadc06`, with one logical CPU, one numerical thread and a 3 GiB
+per-process address-space limit. Peak process RSS was 507,712 KiB.
+Receptor run `fe72f68b7c9246faa24deb7367e26983` has event digest
+`8198c87acebe9f19bb5807d92d7a4c9a2bc0748acf48a520eb19e9ae43065bbc`.
+The tested Python patch against `51a150c` has SHA-256
+`6ed615ec371c3407e02c3cda60610e31f574ed9b22af0e08feebf0bd66bfd941`.
+
+The `ranked_saved_pose` Jupyter probe passed in Chromium `158.0.8127.36`
+with zero page errors. A downloaded ranking recipe reopened the relocated
+prepared run. Pointer and keyboard selected different occurrences with
+the same score of 1 in the replay chart. The live chart retained its
+selection. The selected fit opened in an independent notebook view and
+its three atom positions matched the retained fit. The downloaded pose
+recipe identified the relocated folder and the exact work key. Aggregate
+RSS peaked at 2,473 MiB on one logical CPU and one numerical thread with
+a monitored 3 GiB process-family limit. The live receipt SHA-256 is
+`0684f652d39ebf6480f5db5cabe3e1ce691d7141c9bc25b683023a782051d6fa`.
+
 ## Inspect a replayed comparison
 
 The same sample inspector is available below the metrics of a replayed

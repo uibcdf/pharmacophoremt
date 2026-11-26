@@ -980,7 +980,7 @@ def test_addon_compares_attached_runs_through_the_native_api(paired):
             locations = {"baseline": paired.left.path, "comparison": paired.right.path}
             replayed = ph.recipes.replay(json.dumps(recipe), paths=locations)
             assert replayed["status"] == "replayed" and replayed["result"] == expected
-            assert "comparison_sources" not in replayed
+            assert "saved_sources" not in replayed
             assert not ph._saved_runs
             swapped = ph.recipes.replay(
                 recipe, paths={**locations, "comparison": paired.left.path}
@@ -1399,6 +1399,7 @@ def test_saved_recipe_replays_exact_bytes_and_resolves_relocated_assets(
         paths = {"run": moved}
         exact = target.recipes.replay_file(manifest, paths=paths)
         assert exact["status"] == "replayed" and exact["result"] == result
+        assert "saved_sources" not in exact
         assert not target._saved_runs
         widget = receiver.addons.resolve_panel_widget(
             "pharmacophoremt", "pharmacophore"
@@ -1415,8 +1416,34 @@ def test_saved_recipe_replays_exact_bytes_and_resolves_relocated_assets(
             },
         )
         assert messages[-1]["replay_request"] == 3
-        assert "2. beta · Score 0" in messages[-1]["replay_result"]["text"]
+        receipt = messages[-1]["replay_result"]
+        assert "2 scored · 1 failed · 2 pending" in receipt["text"]
+        assert [
+            (row["work_key"], row["ranking_score"])
+            for row in receipt["ranking"]["records"]
+        ] == [("alpha", 1.0), ("beta", 0.0)]
+        selection = {
+            "replay_token": receipt["token"],
+            "work_key": "beta",
+            "replay_request": 3,
+            "replay_rank_request": 2,
+        }
+        widget.handle_action(receiver, "inspect_replayed_ranked_work", selection)
+        assert messages[-1]["replay_rank_request"] == 2
+        assert "Score 0 · seeded_hit@1" in messages[-1]["replay_rank_detail"]
+        selected_recipe = messages[-1]["replay_rank_recipe"]
+        assert selected_recipe["operation"] == "inspect"
+        evidence = target.recipes.replay(selected_recipe, base_dir=new_dir)["result"]
+        assert evidence["outcome"]["work_key"] == "beta"
+        assert not target._saved_runs
+        widget.handle_action(
+            receiver, "inspect_replayed_ranked_work", {**selection, "work_key": "gamma"}
+        )
+        assert "current replayed score chart" in messages[-1]["replay_rank_detail"]
         moved.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
+        widget.handle_action(receiver, "inspect_replayed_ranked_work", selection)
+        assert "SHA-256 differs from the recipe" in messages[-1]["replay_rank_detail"]
+        assert "replay_rank_recipe" not in messages[-1]
         updated = target.recipes.replay_file(manifest, paths=paths)
         assert updated["assets"][0]["status"] == "changed" and updated["result"] is None
         assert saved.path.read_bytes() == original
@@ -3352,6 +3379,59 @@ def test_reopening_a_ranked_rigid_pose_uses_exact_snapshot_and_saved_fit(
             handles = messages[-1]["replay_pose_views"]["handles"]
             host = receiver.addons.manager.presentations
             assert host.get(handles["fitted"]).molsys.get_n_atoms() == 3
+            rank_recipe, _ = addon.recipes.capture_saved(
+                attachment, "rank", options={"score_method": "seeded_hit@1"}
+            )
+            widget.handle_action(
+                receiver,
+                "replay_recipe",
+                {
+                    "text": json.dumps(rank_recipe),
+                    "paths": {"run": paired_paths["baseline"]},
+                },
+            )
+            assert host.records() == []
+            receipt = messages[-1]["replay_result"]
+            assert [row["work_key"] for row in receipt["ranking"]["records"]] == [
+                mapping["work_key"],
+                second["work_key"],
+            ]
+            selection = {
+                "replay_token": receipt["token"],
+                "work_key": second["work_key"],
+            }
+            widget.handle_action(receiver, "inspect_replayed_ranked_work", selection)
+            assert messages[-1]["replay_pose_views"]["poses"] == ["original", "fitted"]
+            widget.handle_action(
+                receiver, "prepare_replayed_pose", {**selection, "pose": "fitted"}
+            )
+            handle = messages[-1]["replay_pose_views"]["handles"]["fitted"]
+            np.testing.assert_allclose(
+                puw.get_value(
+                    msm.get(host.get(handle).molsys, coordinates=True), to_unit="nm"
+                ),
+                puw.get_value(msm.get(reference, coordinates=True), to_unit="nm"),
+                atol=1e-12,
+            )
+            downloaded = messages[-1]["replay_rank_recipe"]
+            assert downloaded["options"] == {
+                "pose": "fitted",
+                "work_key": second["work_key"],
+            }
+            assert downloaded["prepared"]["file"] == relocated.name
+            restored = recipes.replay(downloaded, base_dir=relocated.parent)
+            assert restored["result"]["work"] == inspection["work"]
+            widget.handle_action(
+                receiver,
+                "inspect_replayed_ranked_work",
+                {**selection, "work_key": mapping["work_key"]},
+            )
+            assert host.records() == []
+            widget.handle_action(
+                receiver, "prepare_replayed_pose", {**selection, "pose": "fitted"}
+            )
+            assert "Inspect this replayed work item" in messages[-1]["replay_status"]
+            assert not receiver.addons.pharmacophoremt._saved_runs
             widget.on_unmount(receiver)
             assert host.records() == []
             (relocated / "inputs" / "001.h5msm").write_bytes(b"changed")

@@ -1264,6 +1264,8 @@ async function inspectRankedSavedPose(){
  await panel.getByLabel('Ranking criterion',{exact:true}).selectOption('seeded_hit@1');
  await panel.getByRole('button',{name:'Rank observed scores',exact:true}).click();
  await panel.locator('#pharmt-work-page').filter({hasText:'Showing 2 of 2 scored · seeded_hit@1'}).waitFor();
+ const rankingRecipe = await downloadRecipe(panel.getByRole('button',{name:'Download work recipe',exact:true}),'ranking-recipe.json');
+ assert.equal(rankingRecipe.operation,'rank');
  const items = panel.getByLabel('Work item',{exact:true});
  assert.match(await items.locator('option').nth(1).textContent(),/1\. Score 1 · first/);
  assert.match(await items.locator('option').nth(2).textContent(),/2\. Score 1 · second/);
@@ -1316,8 +1318,43 @@ async function inspectRankedSavedPose(){
   'before_attachments = len(ph._saved_runs)',
  ].join('\n'), 'len(host.records())');
  await panel.getByText('Replay a recipe',{exact:true}).click();
- await panel.locator('#pharmt-replay-file').setInputFiles(base+'/notebooks/prepared-comparison.json');
+ await panel.locator('#pharmt-replay-file').setInputFiles(base+'/notebooks/ranking-recipe.json');
  await panel.getByText('Relocated files',{exact:true}).click();
+ await panel.locator('[data-replay-role="run"] input').fill('moved-ranked-rigid/results.sqlite3');
+ await panel.getByRole('button',{name:'Replay recipe',exact:true}).click();
+ const replayedChart = panel.getByRole('list',{name:'Replayed ranked scores'});
+ const replayedRankDetail = panel.locator('#pharmt-replayed-ranking-detail');
+ const replayedFirst = replayedChart.getByRole('button',{name:'Rank 1, score 1, work item first, occurrence repeated:first'});
+ const replayedSecond = replayedChart.getByRole('button',{name:'Rank 2, score 1, work item second, occurrence repeated:second'});
+ await replayedSecond.click();
+ await replayedRankDetail.filter({hasText:'occurrence repeated:second'}).waitFor();
+ await replayedFirst.focus();
+ await replayedFirst.press('Enter');
+ await replayedRankDetail.filter({hasText:'occurrence repeated:first'}).waitFor();
+ assert.equal(await replayedFirst.getAttribute('aria-current'),'true');
+ assert.equal(await replayedSecond.getAttribute('aria-current'),null);
+ assert.equal(await second.getAttribute('aria-current'),'true');
+ const replayedRankPose = panel.locator('#pharmt-replay-poses');
+ await replayedRankPose.getByLabel('Replayed pose',{exact:true}).selectOption('fitted');
+ await replayedRankPose.getByRole('button',{name:'Prepare replayed pose view',exact:true}).click();
+ await replayedRankPose.getByRole('button',{name:'Show below the notebook cell',exact:true}).click();
+ await page.waitForFunction(() => document.querySelectorAll('.jp-Notebook canvas').length >= 2);
+ const rankOpened = await cell([
+  'rank_child, = host.records()',
+  'coords = puw.get_value(msm.get(host.get(rank_child["id"]).molsys, coordinates=True), to_unit="nm")',
+ ].join('\n'), '[rank_child["title"], rank_child["destination"], coords.round(8).tolist(), len(ph._saved_runs) == before_attachments, view.shapes.tags()]');
+ assert.deepEqual(rankOpened,['first · repeated:first · structure 0 · fitted','notebook',[[[0,0,0],[1,0,0],[0,1,0]]],true,['unrelated-control']]);
+ const selectedRecipe = await downloadRecipe(panel.getByRole('button',{name:'Download selected work recipe',exact:true}),'selected-rank-pose.json');
+ assert.deepEqual(selectedRecipe.options,{pose:'fitted',work_key:'first'});
+ assert.equal(selectedRecipe.prepared.file,'moved-ranked-rigid');
+ results.push({control:'a relocated ranking replay restored tied chart rows, selected an exact occurrence by keyboard and exported its fitted pose recipe',opened:rankOpened});
+ await page.screenshot({path:base+'/replayed-ranked-pose.png'});
+ await cell('host.close(rank_child["id"])','len(host.records())');
+
+ await panel.locator('#pharmt-replay-file').setInputFiles(base+'/notebooks/prepared-comparison.json');
+ if (await panel.locator('#pharmt-replay-paths').getAttribute('open') === null) {
+  await panel.getByText('Relocated files',{exact:true}).click();
+ }
  await panel.locator('[data-replay-role="baseline"] input').fill('moved-ranked-rigid/results.sqlite3');
  await panel.getByRole('button',{name:'Replay recipe',exact:true}).click();
  const replayedSamples = panel.locator('#pharmt-replayed-compared-samples');
