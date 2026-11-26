@@ -1,5 +1,45 @@
 # MolSysViewer addon workflow
 
+## Inspect a leave-one-out round
+
+After a successful leave-one-out validation, **Held-out ligand** opens a
+round by its original input index. The panel shows the training cohort,
+original atom indices, source structure and the selected native hypothesis.
+The evidence tables use the placed evaluator's assignments, missing
+essential sites and exclusion clashes. Their atom indices refer to the
+extracted held-out ligand. **Select held-out atoms** resolves the original
+indices in the evaluated source system, revision and structure.
+[User workflow](../docs/content/cookbook/viewer_addon.md#validate-a-prepared-cohort)
+
+`ph.validation.inspect_last_leave_one_out_round()` returns a detached native
+round, its original input mapping and an inspection usable with
+`ph.scene.prepare_pose()`. For rounds with an evaluated model, the original
+placement comes from the captured ligand and the query from the native round.
+MolSysViewer hosts the independent view. A round without a hypothesis still
+reports the training and held-out inputs and offers original atom selection.
+
+The addon, native screening, retrospective, saved-run comparison and
+validation metrics tests passed 274 cases in 55.80 seconds. The tests
+checked detached round inspection, exact atom and geometry identity,
+old round tokens and release of an unpresented view on round change.
+The run used Python 3.14.10 in `MolI_dev@3.14`, MolSysViewer `040156a1`
+and MolSysMT `be9aadc06`. Peak RSS was 595,112 KiB on one logical CPU
+and one numerical thread with a 3 GiB per-process address-space limit.
+Receptor run `6a4d999fd7bb4361ad2dd079ac1d259b` has event digest
+`9f92810534636da9dd624d00df94340330284c0d09e883f17683d071dd087149`.
+The tested Python patch against `46333c5` has SHA-256
+`e585b25cda245067d0783f4d108306836458ed66c4e3d4f0443e386c2c77c2ff`.
+
+The `cohort_validation` Jupyter probe passed in Chromium `158.0.8127.36`
+with six controls and zero page errors after the scenario adopted the
+public Viewer route to open Add-ons. The first attempt stopped at panel
+navigation. The completed run opened held-out ligand 2 with source atoms
+`[3, 4, 5]`, verified the retained model and exact coordinates in the child
+view, and exercised the empty-hypothesis outcome. Process-family RSS peaked
+at 2,333 MiB on one logical CPU and one numerical thread with a monitored
+3 GiB stop limit. The live receipt SHA-256 is
+`d48696b627d13602db55c9638f1a76732fa61be223270cb22f673815a1388285`.
+
 ## Inspect retrospective outcomes at a score threshold
 
 The PharmacophoreMT panel classifies the retained native scores at a user

@@ -24,9 +24,12 @@ saved work item behind each bar. An exact run receipt guards inspection
 from attached results or a replayed ranking recipe. The existing
 presentation service opens available saved poses. Threshold-based
 inspection of native retrospective outcomes includes exact ligand
-selection in the evaluated view. Extend the same evidence navigation to
-leave-one-out rounds next. Floating result selection remains with MolSysViewer.
+selection in the evaluated view. Leave-one-out rounds show native evidence
+and open evaluated poses in independent views. Portability of validation
+evidence is the next validation increment. Floating result selection remains
+with MolSysViewer.
 [Retrospective thresholds](viewer_addon_workflow.md#inspect-retrospective-outcomes-at-a-score-threshold) ·
+[Leave-one-out rounds](viewer_addon_workflow.md#inspect-a-leave-one-out-round) ·
 [Replayed rankings](viewer_addon_workflow.md#inspect-a-replayed-ranking) ·
 [Panel chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)

@@ -519,6 +519,12 @@ displayed structure and reference chemical state and must be disjoint.
   sites. The native tool builds aligned clique consensus on each training
   set and evaluates its first hypothesis on the held-out ligand. The report
   shows every round, including rounds with no hypothesis.
+  Choose a **Held-out ligand** to see the training inputs and original atom
+  indices. Expand **Inspect round pose evidence** for assignments, missing
+  essential sites and exclusion clashes. **Select held-out atoms** locates
+  the ligand in the evaluated structure. **Prepare round pose view** opens
+  the evaluated placement and its hypothesis in an independent view through
+  the host's notebook or window controls.
 
 Select **Review validation** and check the structure and cohort before running.
 The panel profile accepts sources of up to 256 atoms and 64 structures, and
@@ -530,6 +536,11 @@ successful panel result in Python with `ph.validation.last_panel_report()`.
 When the latest panel result is retrospective, use
 `ph.validation.select_last_retrospective_ligand(input_index)` to select the
 original atoms by zero-based input index, with actives followed by decoys.
+For leave-one-out, `ph.validation.inspect_last_leave_one_out_round(input_index)`
+returns the native round, its original input mapping and, for an evaluated
+hypothesis, a detached inspection for `ph.scene.prepare_pose()`. Use
+`ph.validation.select_last_leave_one_out_ligand(input_index)` to select the
+original held-out atoms in the evaluated structure.
 The native recipes explain [retrospective metrics](retrospective_validation.md)
 and [leave-one-out recall](ligand_based_modeler.md#leave-one-ligand-out).
 

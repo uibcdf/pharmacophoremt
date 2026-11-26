@@ -15,6 +15,14 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Leave-one-out round inspection — 2026-11-26
+
+The round increment passed 274 scoped source cases and the Chromium
+Jupyter probe. Complete exact-head source and installed qualification
+remain pending for the approved Ixtlilton validation turn.
+[Scoped receipts](../viewer_addon_workflow.md#inspect-a-leave-one-out-round) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Retrospective threshold inspection — 2026-11-26
 
 The threshold increment passed 241 scoped source cases and the Chromium

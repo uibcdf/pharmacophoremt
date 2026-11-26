@@ -43,9 +43,15 @@ work recipe. The floating result card remains tracked in MolSysViewer.
 PharmacophoreMT panel. The table shows scored actives and decoys above,
 at and below the cut, and keeps failed inputs visible with their reasons.
 The atom-selection command binds the original input to the evaluated
-molecular system and structure. Next, expose per-round evidence for
-leave-one-out validation.
+molecular system and structure.
 [Threshold workflow](viewer_addon_workflow.md#inspect-retrospective-outcomes-at-a-score-threshold)
+
+**Held-out ligand** opens the retained result of each leave-one-out round.
+The panel and Python recover its training and source indices, inspection
+and available pose. The independent view uses the hypothesis and the captured
+held-out ligand. Next, define how to share and reopen validation evidence
+including the cohort and its input identities.
+[Round workflow](viewer_addon_workflow.md#inspect-a-leave-one-out-round)
 
 **Inspect original samples** links each row of an attached or replayed
 comparison to its native evidence on either side. The replay retains the

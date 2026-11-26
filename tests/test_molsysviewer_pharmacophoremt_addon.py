@@ -1270,6 +1270,8 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatc
         )
         assert "3 of 3 retrieved · recall 1" in sent[-1]["validation_report"]
         assert sent[-1]["retrospective_evidence"] is None
+        cohort = sent[-1]["loo_evidence"]
+        assert [row["id"] for row in cohort["rounds"]] == ["0", "1", "2"]
         with pytest.raises(ValueError, match="Run retrospective validation"):
             ph.validation.select_last_retrospective_ligand(1)
         record = ph.validation.last_panel_report()
@@ -1281,6 +1283,101 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatc
             ].name
             != "changed copy"
         )
+        models_before = set(ph._models)
+        native = ph.validation.inspect_last_leave_one_out_round(np.int64(1))
+        assert native["training_indices"] == [0, 2]
+        assert native["held_out_atom_indices"] == [3, 4, 5]
+        assert (
+            native["round"]["evaluation"] == record["report"]["rounds"][1]["evaluation"]
+        )
+        assert native["inspection"]["query"].n_interaction_sites > 0
+        assert native["inspection"]["fitted"] is None
+        native["round"]["pharmacophore"].name = "independent round copy"
+        assert (
+            ph.validation.inspect_last_leave_one_out_round(1)["round"][
+                "pharmacophore"
+            ].name
+            != "independent round copy"
+        )
+
+        target = {
+            "loo_run_token": cohort["token"],
+            "input_index": 1,
+            "loo_round_request": 4,
+        }
+
+        def round_action(action, **overrides):
+            widget.handle_action(view, action, {**target, **overrides})
+            return sent[-1]
+
+        first = round_action("inspect_loo_round")
+        assert "Training ligands 1, 3" in first["loo_round_detail"]
+        assert first["loo_page"]["counts"]["assignments"] > 0
+        assert first["loo_pose_views"]["poses"] == ["original"]
+        assert (
+            round_action("select_loo_ligand")["loo_view_status"]
+            == "Selected 3 held-out atoms."
+        )
+        view.set_structure(1)
+        assert (
+            "Return to the evaluated"
+            in round_action("select_loo_ligand")["loo_view_status"]
+        )
+        assert view.active_selection.atom_indices == [3, 4, 5]
+        assert ph.validation.inspect_last_leave_one_out_round(1)["structure_index"] == 0
+        page = {
+            "placed_token": first["loo_page"]["token"],
+            "placed_request": 1,
+            "group": "clashes",
+            "offset": 0,
+        }
+        assert round_action("page_loo_evidence", **page)["loo_page"]["rows"] == []
+        handle = round_action("prepare_loo_pose", pose="original")["loo_pose_views"][
+            "handles"
+        ]["original"]
+        host = view.addons.manager.presentations
+        child = host.get(handle)
+        assert (
+            len(child.shapes.tags())
+            == native["inspection"]["query"].n_interaction_sites
+        )
+        np.testing.assert_allclose(
+            puw.get_value(msm.get(child.molsys, coordinates=True), to_unit="nm"),
+            [placed],
+        )
+        assert set(ph._models) == models_before
+        round_action("inspect_loo_round", input_index=2)
+        assert host.records() == []
+        assert (
+            "latest leave-one-out"
+            in round_action("page_loo_evidence", **page)["loo_status"]
+        )
+        assert (
+            "Inspect the selected"
+            in round_action("prepare_loo_pose", pose="original")["loo_view_status"]
+        )
+        view.set_structure(0)
+
+        empty = dict(loo, min_sites=8, validation_request=3)
+        widget.handle_action(view, "review_validation", empty)
+        widget.handle_action(
+            view,
+            "run_validation",
+            dict(empty, validation_review=sent[-1]["validation_review"]),
+        )
+        assert "0 of 3 retrieved" in sent[-1]["validation_report"]
+        empty_token = sent[-1]["loo_evidence"]["token"]
+        assert (
+            "latest leave-one-out"
+            in round_action("inspect_loo_round")["loo_view_status"]
+        )
+        no_hypothesis = round_action("inspect_loo_round", loo_run_token=empty_token)
+        assert "No hypothesis" in no_hypothesis["loo_round_detail"]
+        assert (
+            no_hypothesis["loo_page"] is None
+            and no_hypothesis["loo_pose_views"] is None
+        )
+        assert ph.validation.select_last_leave_one_out_ligand(1) == [3, 4, 5]
         widget.on_unmount(view)
 
 

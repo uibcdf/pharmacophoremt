@@ -55,6 +55,12 @@ _SAVED_WORK_ACTIONS = {
     "prepare_saved_pose",
 }
 _COMPARED_WORK_ACTIONS = {"inspect_compared_work", "prepare_compared_pose"}
+_LOO_ACTIONS = {
+    "inspect_loo_round",
+    "select_loo_ligand",
+    "page_loo_evidence",
+    "prepare_loo_pose",
+}
 _RECIPE_ACTIONS = {
     "replay_recipe",
     "inspect_replayed_ranked_work",
@@ -103,12 +109,12 @@ function render({ model, el }) {
     error: null,
   };
 
-  function evidenceMarkup(prefix, summary, groupLabel) {
+  function evidenceMarkup(prefix, summary, groupLabel, interactive = true) {
     return `
         <details id="pharmt-${prefix}-evidence" hidden>
           <summary>${summary}</summary>
           <p id="pharmt-${prefix}-outcome"></p>
-          <button id="pharmt-show-${prefix}-query">Show evaluated query</button>
+          ${interactive ? `<button id="pharmt-show-${prefix}-query">Show evaluated query</button>` : ""}
           <label for="pharmt-${prefix}-group">${groupLabel}</label>
           <select id="pharmt-${prefix}-group">
             <option value="assignments">Assignments</option>
@@ -530,6 +536,24 @@ function render({ model, el }) {
           <div id="pharmt-threshold-table" class="pharmt-evidence-table"></div>
           <p id="pharmt-retrospective-status" role="status"></p>
         </div>
+        <div id="pharmt-loo-rounds" hidden>
+          <label for="pharmt-loo-round">Held-out ligand</label>
+          <select id="pharmt-loo-round"></select>
+          <pre id="pharmt-loo-detail" aria-live="polite"></pre>
+          <button id="pharmt-loo-select" hidden>Select held-out atoms</button>
+          ${evidenceMarkup("loo", "Inspect round pose evidence", "Round evidence group", false)}
+          <div id="pharmt-loo-poses" hidden>
+            <p id="pharmt-loo-pose-label"></p>
+            <label for="pharmt-loo-pose">Held-out pose</label>
+            <select id="pharmt-loo-pose"></select>
+            <div class="pharmt-actions">
+              <button data-action="prepare_loo_pose">Prepare round pose view</button>
+              <button data-destination="notebook">Show below the notebook cell</button>
+              <button data-destination="window">Open in a window</button>
+            </div>
+          </div>
+          <p id="pharmt-loo-view-status" role="status"></p>
+        </div>
       </details>
       <p id="pharmt-work-status" role="status"></p>
     </div>
@@ -648,6 +672,7 @@ function render({ model, el }) {
       attachedComparison.closed(msg.id);
       replayedComparison.closed(msg.id);
       replayPoses.closed(msg.id);
+      looRounds.closed(msg.id);
       if (trajectoryView?.handle === msg.id) showTrajectory({...trajectoryView, handle: null});
     }
     if (msg?.type !== "phmt-workspace") return;
@@ -709,9 +734,11 @@ function render({ model, el }) {
       if (msg.trajectory_error) find("trajectory-status").textContent = msg.trajectory_error;
     }
     if (msg.validation_report !== undefined) {
-      find("validation-report").textContent = msg.retrospective_evidence?.summary ?? msg.validation_report;
+      find("validation-report").textContent = msg.retrospective_evidence?.summary ?? msg.loo_evidence?.summary ?? msg.validation_report;
       showRetrospective(msg.retrospective_evidence);
+      looRounds.show(msg.loo_evidence);
     }
+    looRounds.update(msg);
     if (msg.retrospective_token === retrospective?.token && msg.retrospective_status !== undefined) {
       find("retrospective-status").textContent = msg.retrospective_status;
     }
@@ -1157,7 +1184,7 @@ function render({ model, el }) {
     return `${first === last ? first : `${first}–${last}`} of ${total}`;
   }
 
-  function evidenceInspector(prefix) {
+  function evidenceInspector(prefix, interactive = true) {
     let page = null;
     let request = 0;
     const element = name => find(`${prefix}-${name}`);
@@ -1166,8 +1193,9 @@ function render({ model, el }) {
       page = next;
       element("evidence").hidden = false;
       const {group, rows, status, fit_value, counts} = page;
+      const fit = fit_value == null ? "unavailable" : Number(fit_value.toPrecision(6));
       element("outcome").textContent =
-        `${status} · fit ${Number(fit_value.toPrecision(6))} · ${counts.assignments} assigned · ` +
+        `${status} · fit ${fit} · ${counts.assignments} assigned · ` +
         `${counts.missing} missing essential · ${counts.clashes} exclusion clashes`;
       element("group").value = group;
       element("range").textContent = evidenceRange(page);
@@ -1177,7 +1205,7 @@ function render({ model, el }) {
       container.replaceChildren();
       if (!rows.length) return;
       const columns = ["Query site", "Feature"];
-      if (group !== "missing") columns.push("Ligand atoms");
+      if (group !== "missing") columns.push(interactive ? "Ligand atoms" : "Local ligand atoms");
       if (group === "assignments") columns.push("Distance (nm)");
       const table = evidenceTable(columns);
       const body = table.createTBody();
@@ -1192,10 +1220,9 @@ function render({ model, el }) {
           button.setAttribute("aria-label", label);
           return button;
         };
-        tr.insertCell().append(
-          `${row.site_index} `,
-          button("focus_placed_site", "Focus", `Focus evaluated query site ${row.site_index}`),
-        );
+        const site = tr.insertCell();
+        site.textContent = row.site_index;
+        if (interactive) site.append(" ", button("focus_placed_site", "Focus", `Focus evaluated query site ${row.site_index}`));
         tr.insertCell().textContent = row.features.join(", ");
         if (group !== "missing") {
           const atoms = tr.insertCell();
@@ -1203,9 +1230,8 @@ function render({ model, el }) {
             const label = group === "clashes"
               ? `Select clash atom ${row.atom_indices[0]}`
               : `Select atoms for query site ${row.site_index}`;
-            atoms.append(
-              `${row.atom_indices.join(", ")} `, button("select_placed_atoms", "Select", label),
-            );
+            atoms.textContent = row.atom_indices.join(", ");
+            if (interactive) atoms.append(" ", button("select_placed_atoms", "Select", label));
           }
         }
         if (group === "assignments") tr.insertCell().textContent = Number(row.distance_nm.toPrecision(6));
@@ -1225,7 +1251,7 @@ function render({ model, el }) {
       if (!page || offset == null) return;
       element("status").textContent = "Reading pose evidence…";
       ++request;
-      act("page_placed_evidence", {group, offset});
+      act(interactive ? "page_placed_evidence" : "page_loo_evidence", {group, offset});
     }
 
     element("group").addEventListener("change", event => {
@@ -1236,11 +1262,13 @@ function render({ model, el }) {
         navigate(page?.group, page?.[side + "_offset"]);
       }, listen);
     }
-    find(`show-${prefix}-query`).addEventListener("click", () => act("show_placed_query"), listen);
-    element("table").addEventListener("click", event => {
-      const button = event.target.closest("button[data-placed-action]");
-      if (button) act(button.dataset.placedAction, {evidence_index: Number(button.dataset.evidenceIndex)});
-    }, listen);
+    if (interactive) {
+      find(`show-${prefix}-query`).addEventListener("click", () => act("show_placed_query"), listen);
+      element("table").addEventListener("click", event => {
+        const button = event.target.closest("button[data-placed-action]");
+        if (button) act(button.dataset.placedAction, {evidence_index: Number(button.dataset.evidenceIndex)});
+      }, listen);
+    }
 
     return {
       update(msg) {
@@ -1405,6 +1433,66 @@ function render({ model, el }) {
   const attachedComparison = bindComparedSamples("compared");
   const replayedComparison = bindComparedSamples("replayed-compared");
   const replayPoses = bindPoseControls("replay-pose", "prepare_replayed_pose", "replay-status");
+  const looRounds = bindLooRounds();
+
+  function bindLooRounds() {
+    const pose = bindPoseControls("loo-pose", "prepare_loo_pose", "loo-view-status");
+    const evidence = evidenceInspector("loo", false);
+    let scope = null;
+    let request = 0;
+
+    function clearRound() {
+      find("loo-select").hidden = true;
+      find("loo-detail").textContent = "";
+      find("loo-view-status").textContent = "";
+      evidence.update({loo_page: null});
+      pose.show(null);
+    }
+
+    function act(action) {
+      if (!scope || value("loo-round") === "") return;
+      find("loo-view-status").textContent = "";
+      send(action, {
+        input_index: Number(value("loo-round")),
+        loo_run_token: scope.token, loo_round_request: ++request,
+        pose: value("loo-pose"),
+      });
+    }
+
+    find("loo-round").addEventListener("change", () => {
+      clearRound();
+      if (value("loo-round") === "") ++request;
+      else act("inspect_loo_round");
+    }, listen);
+    find("loo-select").addEventListener("click", () => act("select_loo_ligand"), listen);
+    find("loo-poses").querySelector('[data-action="prepare_loo_pose"]').addEventListener("click", () => act("prepare_loo_pose"), listen);
+
+    return {
+      show(next) {
+        if (scope?.token === next?.token) return;
+        scope = next;
+        ++request;
+        find("loo-rounds").hidden = !scope;
+        fill("loo-round", scope?.rounds ?? [], "", "Choose a held-out ligand");
+        clearRound();
+      },
+      closed: pose.closed,
+      update(msg) {
+        if (msg.loo_round_request === undefined) {
+          evidence.update(msg);
+          return;
+        }
+        if (msg.loo_run_token !== scope?.token || msg.loo_round_request !== request) return;
+        if (msg.loo_round_detail !== undefined) {
+          find("loo-detail").textContent = msg.loo_round_detail;
+          find("loo-select").hidden = false;
+        }
+        if (msg.loo_page !== undefined) evidence.update({loo_page: msg.loo_page});
+        if (msg.loo_pose_views !== undefined) pose.show(msg.loo_pose_views);
+        if (msg.loo_view_status !== undefined) find("loo-view-status").textContent = msg.loo_view_status;
+      },
+    };
+  }
 
   const trajectoryGroup = find("trajectory-view");
   const prepareTrajectory = trajectoryGroup.querySelector('[data-action="prepare_trajectory_view"]');
@@ -1671,7 +1759,7 @@ function render({ model, el }) {
     }
     if (mounted) find("file").value = "";
   }, listen);
-  for (const button of el.querySelectorAll('[data-action]:not([data-action="prepare_compared_pose"])')) {
+  for (const button of el.querySelectorAll('[data-action]:not([data-action="prepare_compared_pose"], [data-action="prepare_loo_pose"])')) {
     button.addEventListener("click", () => {
       const id = button.dataset.action;
       const payload = {
@@ -1979,6 +2067,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         "inspect_compared_work",
         "replay_recipe",
         "inspect_replayed_ranked_work",
+        "inspect_loo_round",
+        "page_loo_evidence",
         "prepared_status",
     )
 
@@ -2004,6 +2094,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         self._release_compared_pose(view, getattr(self, "_compared_run", None))
         self._compared_run = None
         self._release_replay(view)
+        self._release_loo_selection(view)
         self._discard_trajectory(view)
         self._discard_project_view(view)
         self._inspection = None
@@ -2101,14 +2192,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         ]
         if getattr(self, "_inspection", None) and "pose_views" not in state:
             state["pose_views"] = self._pose_views(workspace._view())
-        if workspace._last_panel_validation is not None:
-            state.setdefault(
-                "validation_report", workspace._last_panel_validation["presentation"]
-            )
-            retrospective = workspace._last_panel_retrospective
-            state["retrospective_evidence"] = (
-                retrospective["evidence"] if retrospective is not None else None
-            )
+        validation = workspace._last_panel_validation
+        if validation is not None:
+            state.setdefault("validation_report", validation["presentation"])
+            evidence = workspace._last_panel_validation_scope["evidence"]
+            is_loo = validation["method"] == "loo"
+            state["retrospective_evidence"] = None if is_loo else evidence
+            state["loo_evidence"] = evidence if is_loo else None
         if "project_status" not in state:
             report = workspace.project.last_report()
             if report is not None:
@@ -2216,6 +2306,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     retrospective_token=values.get("retrospective_token"),
                     retrospective_status=str(exc)[:1000],
                 )
+                return
+            if action in _LOO_ACTIONS:
+                fields = self._loo_action_state(action, values)
+                key = (
+                    "loo_status" if action == "page_loo_evidence" else "loo_view_status"
+                )
+                self._refresh_workspace(workspace, **fields, **{key: str(exc)[:1000]})
                 return
             if action == "compare_saved":
                 self._refresh_workspace(
@@ -2347,9 +2444,14 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         elif action == "run_validation":
             return self._run_validation(workspace, values)
         elif action == "select_retrospective_ligand":
-            retained = workspace._last_panel_retrospective
+            validation = workspace._last_panel_validation
+            retained = workspace._last_panel_validation_scope
             token = values.get("retrospective_token")
-            if retained is None or token != retained["evidence"]["token"]:
+            if (
+                validation is None
+                or validation["method"] != "retrospective"
+                or token != retained["evidence"]["token"]
+            ):
                 raise ValueError(
                     "Choose a ligand from the latest retrospective cohort."
                 )
@@ -2360,6 +2462,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "retrospective_token": token,
                 "retrospective_status": f"Selected {len(atoms)} ligand atoms.",
             }
+        elif action in _LOO_ACTIONS:
+            state = self._loo_action(view, workspace, action, values)
         elif action in {
             "open_prepared",
             "review_prepared",
@@ -3272,16 +3376,142 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             "report": report,
             "presentation": presentation,
         }
-        workspace._last_panel_retrospective = (
-            {"source_identity": identity, "evidence": evidence}
-            if evidence is not None
-            else None
-        )
+        workspace._last_panel_validation_scope = {
+            "source_identity": identity,
+            "evidence": evidence,
+            "prepared": prepared if kind == "loo" else None,
+        }
+        self._release_loo_selection(workspace._view())
         self._refresh_workspace(
             workspace,
             validation_request=values.get("validation_request"),
             validation_plan="Validation complete.",
         )
+
+    @staticmethod
+    def _loo_action_state(action, values):
+        if action == "page_loo_evidence":
+            return {
+                "loo_token": values.get("placed_token"),
+                "loo_request": values.get("placed_request"),
+            }
+        return {
+            "loo_run_token": values.get("loo_run_token"),
+            "loo_round_request": values.get("loo_round_request"),
+        }
+
+    def _loo_action(self, view, workspace, action, values):
+        _, scope = workspace.validation._panel_cohort("loo")
+        run_token = scope["evidence"]["token"]
+        state = self._loo_action_state(action, values)
+        selected = getattr(self, "_loo_selection", None)
+        if action == "page_loo_evidence":
+            if (
+                selected is None
+                or selected["run_token"] != run_token
+                or selected["token"] != state["loo_token"]
+            ):
+                raise ValueError(
+                    "Inspect a round from the latest leave-one-out report."
+                )
+            inspection = selected["inspection"]
+            if inspection is None:
+                raise ValueError("This round has no evaluated pose evidence.")
+            return {
+                **state,
+                "loo_status": "",
+                "loo_page": self._pose_evidence_page(
+                    inspection["report"],
+                    inspection["query"],
+                    selected["token"],
+                    values.get("group"),
+                    values.get("offset"),
+                ),
+            }
+        if values.get("loo_run_token") != run_token:
+            raise ValueError("Inspect a round from the latest leave-one-out report.")
+        index = values.get("input_index")
+        if action == "inspect_loo_round":
+            self._release_loo_selection(view)
+            return {
+                **state,
+                **self._inspect_loo_round(view, workspace, run_token, index),
+            }
+        if (
+            selected is None
+            or selected["run_token"] != run_token
+            or type(index) is not int
+            or selected["input_index"] != index
+        ):
+            raise ValueError("Inspect the selected held-out ligand first.")
+        if action == "select_loo_ligand":
+            atoms = workspace.validation.select_last_leave_one_out_ligand(index)
+            return {
+                **state,
+                "loo_view_status": f"Selected {len(atoms)} held-out atoms.",
+            }
+        inspection, handles = selected["inspection"], selected["handles"]
+        if inspection is None:
+            raise ValueError("This round has no evaluated pose to show.")
+        self._prepare_pose_handle(
+            view,
+            workspace,
+            inspection,
+            handles,
+            values.get("pose"),
+            title=selected["label"],
+        )
+        return {
+            **state,
+            "loo_pose_views": self._pose_view_state(
+                view, inspection, handles, selected["label"]
+            ),
+        }
+
+    def _inspect_loo_round(self, view, workspace, run_token, index):
+        result = workspace.validation.inspect_last_leave_one_out_round(index)
+        inspection = result["inspection"]
+        label = f"Held-out ligand {index + 1} · source structure {result['structure_index']}"
+        token = uuid4().hex
+        handles = {}
+        self._loo_selection = {
+            "run_token": run_token,
+            "token": token,
+            "input_index": index,
+            "inspection": inspection,
+            "handles": handles,
+            "label": label,
+        }
+        training = ", ".join(str(index + 1) for index in result["training_indices"])
+        atoms = ", ".join(map(str, result["held_out_atom_indices"]))
+        lines = [
+            label,
+            f"Training ligands {training}",
+            f"Held-out source atoms {atoms}",
+        ]
+        state = {"loo_page": None, "loo_pose_views": None}
+        if inspection is None:
+            lines.append("No hypothesis was returned for this training set.")
+        else:
+            query = inspection["query"]
+            lines.append(f"First native hypothesis · {query.n_interaction_sites} sites")
+            lines.extend(
+                f"{pose.capitalize()} pose unavailable · {reason[:400]}"
+                for pose, reason in inspection["pose_errors"].items()
+            )
+            state["loo_page"] = self._pose_evidence_page(
+                inspection["report"], query, token
+            )
+            state["loo_pose_views"] = self._pose_view_state(
+                view, inspection, handles, label
+            )
+        return {**state, "loo_round_detail": "\n".join(lines)}
+
+    def _release_loo_selection(self, view):
+        selected = getattr(self, "_loo_selection", None)
+        if selected is not None:
+            self._close_unpresented(view, selected["handles"])
+        self._loo_selection = None
 
     @staticmethod
     def _validation_presentation(kind, frame, report):
@@ -3291,17 +3521,29 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             )
 
         if kind == "loo":
-            rows = [
+            summary = [
                 f"Leave one out · structure {frame}",
                 f"{report['n_retrieved']} of {report['n_molecules']} retrieved · recall {show(report['loo_recall'])}",
             ]
+            rounds = []
             for row in report["rounds"]:
                 outcome = row.get("evaluation")
                 detail = "No hypothesis" if outcome is None else outcome["status"]
                 if row["fit_value"] is not None:
                     detail += f" · fit {show(row['fit_value'])}"
-                rows.append(f"Held-out ligand {row['held_out_idx'] + 1} · {detail}")
-            return "\n".join(rows), None
+                index = row["held_out_idx"]
+                rounds.append(
+                    {
+                        "id": str(index),
+                        "label": f"Held-out ligand {index + 1} · {detail}",
+                    }
+                )
+            presentation = "\n".join(summary + [row["label"] for row in rounds])
+            return presentation, {
+                "token": uuid4().hex,
+                "summary": "\n".join(summary),
+                "rounds": rounds,
+            }
 
         active_count, decoy_count = report["n_actives"], report["n_decoys"]
         summary = [

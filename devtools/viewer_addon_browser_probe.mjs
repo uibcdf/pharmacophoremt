@@ -499,6 +499,44 @@ async function validateCohortAndPlot(){
  const retained = await cell('', 'ph.validation.last_panel_report()["report"]["n_retrieved"]');
  assert.equal(retained,3);
  results.push({control:'native leave-one-out retains three rounds', report:await report.innerText()});
+ const rounds = page.locator('#pharmt-loo-rounds');
+ const heldOut = rounds.getByLabel('Held-out ligand',{exact:true});
+ await heldOut.selectOption('1');
+ const round = rounds.locator('#pharmt-loo-detail');
+ await round.filter({hasText:'Training ligands 1, 3'}).filter({hasText:'Held-out source atoms 3, 4, 5'}).waitFor();
+ await rounds.getByText('Inspect round pose evidence',{exact:true}).click();
+ await rounds.getByRole('columnheader',{name:'Local ligand atoms',exact:true}).waitFor();
+ const group = rounds.getByLabel('Round evidence group',{exact:true});
+ await group.selectOption('clashes');
+ await rounds.getByText('No sites in this group',{exact:true}).waitFor();
+ await group.selectOption('assignments');
+ await rounds.getByRole('columnheader',{name:'Distance (nm)',exact:true}).waitFor();
+ await rounds.getByRole('button',{name:'Select held-out atoms',exact:true}).press('Enter');
+ await rounds.getByText('Selected 3 held-out atoms.',{exact:true}).waitFor();
+ const poses = rounds.locator('#pharmt-loo-poses');
+ await poses.getByRole('button',{name:'Prepare round pose view',exact:true}).click();
+ await poses.getByRole('button',{name:'Show below the notebook cell',exact:true}).click();
+ await page.waitForFunction(() => document.querySelectorAll('.jp-Notebook canvas').length >= 2);
+ const opened = await cell([
+  'host = view.addons.manager.presentations',
+  'presentation, = host.records()',
+  'child = host.get(presentation["id"])',
+  'local = ph.validation.inspect_last_leave_one_out_round(1)',
+  'coords = puw.get_value(msm.get(child.molsys, coordinates=True), to_unit="nm")',
+ ].join('\n'), '[presentation["title"], presentation["destination"], coords.round(8).tolist(), list(view.active_selection.atom_indices), len(child.shapes.tags()) == local["round"]["pharmacophore"].n_interaction_sites, view.shapes.tags()]');
+ assert.deepEqual(opened,['Held-out ligand 2 · source structure 0','notebook',[[[0,0,0],[0.15,0,0],[0.3,0,0]]],[3,4,5],true,['unrelated-control']]);
+ results.push({control:'a selected leave-one-out round exposes native pose evidence and opens the exact held-out geometry and hypothesis independently',opened});
+ await cell('host.close(presentation["id"])','len(host.records())');
+ await page.getByLabel('Minimum consensus sites',{exact:true}).fill('8');
+ await review.click();
+ await run.click();
+ await report.filter({hasText:'0 of 3 retrieved'}).waitFor();
+ await heldOut.selectOption('0');
+ await round.filter({hasText:'No hypothesis was returned for this training set.'}).waitFor();
+ assert.equal(await rounds.getByRole('button',{name:'Select held-out atoms',exact:true}).isVisible(),true);
+ assert.equal(await poses.isVisible(),false);
+ assert.equal(await rounds.locator('#pharmt-loo-evidence').isVisible(),false);
+ results.push({control:'a round without a hypothesis retains its inputs and offers the held-out atom selection'});
 
  await toggle();
  const scores = await cell([
@@ -1422,6 +1460,9 @@ try{
  await page.locator('canvas').first().waitFor({timeout:60000});
  if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','empty_canvas','model_comparison'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
+  if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation' && !await addonTab.isVisible()) {
+   await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+  }
   if (!await addonTab.isVisible()) {
    const hotspot = page.getByRole('button',{name:'Show canvas controls',exact:true});
    if (await hotspot.isVisible()) await hotspot.press('Enter');

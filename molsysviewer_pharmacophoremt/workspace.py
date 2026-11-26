@@ -102,6 +102,8 @@ _METHODS = {
         "leave_one_out",
         "last_panel_report",
         "select_last_retrospective_ligand",
+        "inspect_last_leave_one_out_round",
+        "select_last_leave_one_out_ligand",
     ),
 }
 _PLACED_EVIDENCE_FIELDS = {
@@ -249,7 +251,7 @@ class PharmacophoreWorkspace:
         self._last_panel_evaluation = None
         self._last_panel_evaluation_scope = None
         self._last_panel_validation = None
-        self._last_panel_retrospective = None
+        self._last_panel_validation_scope = None
         self._last_panel_model_comparison = None
         self._frame_scores = None
         self._frame_score_tag = f"pharmacophoremt:frame-scores:{uuid4().hex}"
@@ -1109,29 +1111,78 @@ class Validation:
         the original atom indices and replaces the active selection in the view.
         Requires the same molecular system, revision and displayed structure.
         """
+        snapshot, scope = self._panel_cohort("retrospective")
+        index = self._panel_input_index(snapshot, input_index)
+        return self._select_panel_ligand(snapshot, scope, index)
+
+    @arg_digest(config=_CONFIG)
+    def inspect_last_leave_one_out_round(self, input_index, *, skip_digestion=False):
+        """Return the native round and retained pose for a zero-based held-out input.
+
+        The detached result includes the training indices, original source
+        atoms and structure, and a pose inspection suitable for ``scene.prepare_pose``.
+        A round with no hypothesis retains its native outcome and has no pose inspection.
+        """
+        snapshot, scope = self._panel_cohort("loo")
+        index = self._panel_input_index(snapshot, input_index)
+        native = next(
+            row for row in snapshot["report"]["rounds"] if row["held_out_idx"] == index
+        )
+        result = deepcopy(native)
+        evaluation = result.get("evaluation")
+        return {
+            "round": result,
+            "training_indices": [
+                candidate
+                for candidate in range(snapshot["active_count"])
+                if candidate != index
+            ],
+            "held_out_atom_indices": list(snapshot["ligand_atom_indices"][index]),
+            "structure_index": snapshot["structure_index"],
+            "inspection": None
+            if evaluation is None
+            else _capture_poses(
+                scope["prepared"][index], result["pharmacophore"], evaluation
+            ),
+        }
+
+    @arg_digest(config=_CONFIG)
+    def select_last_leave_one_out_ligand(self, input_index, *, skip_digestion=False):
+        """Select the original atoms of a zero-based held-out ligand in the evaluated view."""
+        snapshot, scope = self._panel_cohort("loo")
+        index = self._panel_input_index(snapshot, input_index)
+        return self._select_panel_ligand(snapshot, scope, index)
+
+    def _panel_cohort(self, kind):
+        work = self._workspace
+        work._view()
+        snapshot = work._last_panel_validation
+        if snapshot is None or snapshot["method"] != kind:
+            label = "retrospective" if kind == "retrospective" else "leave-one-out"
+            raise ValueError(f"Run {label} validation in the panel first.")
+        return snapshot, work._last_panel_validation_scope
+
+    @staticmethod
+    def _panel_input_index(snapshot, input_index):
+        if (
+            isinstance(input_index, bool)
+            or not isinstance(input_index, (int, np.integer))
+            or not 0 <= int(input_index) < len(snapshot["ligand_atom_indices"])
+        ):
+            raise ValueError("Choose an input index from the latest validation cohort.")
+        return int(input_index)
+
+    def _select_panel_ligand(self, snapshot, scope, index):
         work = self._workspace
         view = work._view()
-        retained = work._last_panel_retrospective
-        if retained is None:
-            raise ValueError("Run retrospective validation in the panel first.")
-        snapshot = work._last_panel_validation
-        identity = retained["source_identity"]
+        identity = scope["source_identity"]
         if (
             identity != work._frame_source_identity()
             or identity[2] != "synchronized"
             or snapshot["structure_index"] != view.current_structure_index
         ):
             raise ValueError("Return to the evaluated molecular system and structure.")
-        groups = snapshot["ligand_atom_indices"]
-        if (
-            isinstance(input_index, bool)
-            or not isinstance(input_index, (int, np.integer))
-            or not 0 <= int(input_index) < len(groups)
-        ):
-            raise ValueError(
-                "Choose an input index from the latest retrospective cohort."
-            )
-        atoms = list(groups[int(input_index)])
+        atoms = list(snapshot["ligand_atom_indices"][index])
         view.active_selection.set(atoms)
         return atoms
 
