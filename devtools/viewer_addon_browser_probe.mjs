@@ -658,6 +658,39 @@ async function inspectEmptyCanvas(){
  assert.deepEqual(drawn[2][0].normals,[[0,1,0]]);
  assert.notDeepEqual(await captureCanvas('empty-authored.png'),before);
 
+ if (process.env.PHMT_BROWSER_FILLED_DISKS === '1') {
+  const model = JSON.stringify(loose);
+  const native = await cell([
+   'snapshot = view.camera.get_snapshot() or {}',
+   'snapshot.update(position=[2, 24, 6], target=[2, 4, 6], up=[0, 0, 1])',
+   'view.camera.set_snapshot(snapshot)',
+  ].join('\n'), `ph.models.export_json(${model})`);
+  await revision.selectOption(loose);
+  await page.getByLabel('Site body opacity',{exact:true}).fill('0.3');
+  const show = page.getByRole('button',{name:'Show',exact:true});
+  await show.click();
+  await page.locator('#pharmt-work-status').filter({hasText:'Display: disk outline'}).waitFor();
+  const outline = await captureCanvas('aromatic-disk-outline.png');
+
+  await revision.selectOption(loose);
+  await page.getByLabel('Site body opacity',{exact:true}).fill('0.3');
+  await page.getByRole('checkbox',{name:'Fill aromatic disks'}).check();
+  await show.click();
+  await page.locator('#pharmt-work-status').filter({hasText:'Display: filled aromatic disk'}).waitFor();
+  const boundary = await cell(
+   `filled_tag = ph._overlays[${model}]["records"][0]["tag"]`,
+   `[next(s["options"] for s in view.export_state()["shapes"] if s["tag"] == filled_tag), ph.models.export_json(${model}), view.shapes.contains("unrelated-control")]`,
+  );
+  assert.deepEqual(boundary[0].centers,[[2,4,6]]);
+  assert.deepEqual(boundary[0].directions,[[0,1,0]]);
+  assert.deepEqual(boundary[0].alphas,[0.3]);
+  assert.equal(boundary[1],native);
+  assert.equal(boundary[2],true);
+  assert.notDeepEqual(await captureCanvas('aromatic-disk-filled.png'),outline);
+  results.push({control:'the panel replaced a ring with the oriented native aromatic glyph at the requested opacity', alpha:0.3});
+  return;
+ }
+
  await overlay.selectOption(loose);
  await page.locator('#pharmt-overlay-site').fill('0');
  const focusSite = page.getByRole('button',{name:'Focus site',exact:true});

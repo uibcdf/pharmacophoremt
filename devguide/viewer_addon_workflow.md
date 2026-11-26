@@ -1,5 +1,47 @@
 # MolSysViewer addon workflow
 
+## Filled aromatic disks — 2026-11-25
+
+The **Fill aromatic disks** choice passes the native center, radius and
+normal of each aromatic Disk to MolSysViewer's interaction-site renderer.
+**Site body opacity** supplies the alpha for the selected overlay. Python
+uses `ph.scene.show(model_id, fill_aromatic_disks=True, alpha=0.3)`.
+The default outline keeps the original display available on older hosts.
+An aromatic Sphere remains spherical. A Disk without an aromatic feature
+uses its oriented outline. [User workflow](../docs/content/cookbook/viewer_addon.md)
+
+The linked project records the actual outline or filled profile and digest
+of the Viewer shape. Reopening verifies the shape operation for the
+recorded profile and then adopts the exact saved handle. Native model JSON
+retains the original scientific geometry and features.
+[Viewer renderer correction](https://git.uibcdf.org/MolI/molsysviewer/issues/361)
+
+All 63 addon tests passed in `MolI_dev@3.14` with MolSysViewer
+`040156a1dfc6bbf20a76fa5d304d71b478db4a1b` and MolSysMT `be9aadc06` in
+37.56 seconds on one CPU and one numerical thread. The checks cover
+exact orientations and physical units, panel/Python parity, refusal of an
+invalid style before replacing the overlay, and session reopen for both
+styles. A manifest that claims the other disk profile is refused.
+Receptor run `2caa3909b46e4301befc7f730e4ee219` has event digest
+`869b76ce2a940fd34bba49806128efd1f7649c31ab295576e88daad32cc98b91`.
+The three focused wire and session controls also passed with the earlier
+local Viewer checkout `2a58c31d`.
+
+The `empty_canvas` Jupyter probe with `PHMT_BROWSER_FILLED_DISKS=1`
+passed in Chromium `158.0.8127.36` with MolSysViewer `040156a1`. It drew an
+outline and a filled disk with the same face-on camera and opacity of 0.3.
+The center patch changed from background RGB `(252, 251, 249)` to disk
+RGB `(243, 230, 179)`. The model bytes and a caller-owned shape were
+verified in the same browser session. The run reported zero page errors
+and peaked at 2,177 MiB across the monitored process tree on one CPU.
+The live receipt SHA-256 is
+`224b740375447a15dd516559ab228b03b1292160d711042995c79c17e9e8da04`.
+
+The host focuses a filled disk on its center. A 15 Å radius disk received a
+6 Å framing radius in the native camera message. Use the outline for a
+full-extent focus while the provider corrects the filled glyph bound.
+[MolSysViewer #371](https://git.uibcdf.org/MolI/molsysviewer/issues/371)
+
 ## Focus a site — 2026-11-25
 
 Select an overlay and enter a zero-based site index in **Models and overlays**.

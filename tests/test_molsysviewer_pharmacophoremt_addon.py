@@ -1539,8 +1539,9 @@ def test_linked_session_verifies_exact_bytes_before_opening(tmp_path, prepared_r
         assert not host.records()
 
 
+@pytest.mark.parametrize("fill_aromatic_disks", [False, True])
 def test_project_rebinds_exact_query_shapes_including_renamed_glyphs(
-    tmp_path, prepared_run
+    tmp_path, prepared_run, fill_aromatic_disks
 ):
     from pharmacophoremt_results import ScreeningRunStore
 
@@ -1583,7 +1584,7 @@ def test_project_rebinds_exact_query_shapes_including_renamed_glyphs(
             pass
         ph.scene.show(primary)
         independent = set(capture.shapes.tags())
-        ph.scene.show(key)
+        ph.scene.show(key, alpha=0.25, fill_aromatic_disks=fill_aromatic_disks)
         owned = set(capture.shapes.tags()) - independent
         assert len(owned) == 3
         original_tag = next(tag for tag in owned if tag.endswith(":direction"))
@@ -1620,7 +1621,7 @@ def test_project_rebinds_exact_query_shapes_including_renamed_glyphs(
         assert {(row["site_index"], row["profile"]) for row in rows} == {
             (0, "sphere"),
             (0, "direction marker"),
-            (1, "disk outline"),
+            (1, "filled aromatic disk" if fill_aromatic_disks else "disk outline"),
         }
 
     with molsysviewer.MolSysView() as source:
@@ -1632,12 +1633,25 @@ def test_project_rebinds_exact_query_shapes_including_renamed_glyphs(
         view, report = ph.project.open_session(altered)
         assert view is None and report["assets"][-1]["status"] == "unavailable"
 
+        disk = next(row for row in rows if row["site_index"] == 1)
+        wrong_profile = json.loads(json.dumps(manifest))
+        for row in wrong_profile["session"]["overlay"]["shapes"]:
+            if row["tag"] == disk["tag"]:
+                row["profile"] = (
+                    "disk outline" if fill_aromatic_disks else "filled aromatic disk"
+                )
+        altered.write_text(json.dumps(wrong_profile), encoding="utf-8")
+        view, report = ph.project.open_session(altered)
+        assert view is None and report["assets"][-1]["status"] == "unavailable"
+        assert "different display profile" in report["assets"][-1]["detail"]
+
         view, report = ph.project.open_session(project)
         with view:
             receiver = view.addons.pharmacophoremt
             overlay = report["overlay_id"]
             assert overlay == report["model_id"]
             assert set(view.shapes.tags()) == independent | owned
+            assert view.shapes.info(disk["tag"])["alpha"] == pytest.approx(0.25)
             hidden = {
                 row["tag"] for row in view.export_state()["shapes"] if row["hidden"]
             }
@@ -1668,6 +1682,80 @@ def test_project_rebinds_exact_query_shapes_including_renamed_glyphs(
             assert receiver.models.describe(overlay)["n_sites"] == 2
             widget.on_unmount(view)
         assert not source.shapes.tags()
+
+
+def test_show_model_routes_aromatic_disk_appearance_through_native_glyphs():
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        ph = view.addons.pharmacophoremt
+        model = ph.models.add_site(
+            "disk",
+            "aromatic ring",
+            center="[2,4,6] angstrom",
+            radius="1.5 angstrom",
+            normal=[0, 2, 0],
+        )
+        model = ph.models.add_site(
+            "sphere",
+            "aromatic ring",
+            center="[0,0,1] nm",
+            radius="0.2 nm",
+            model_id=model,
+        )
+        model = ph.models.add_site(
+            "disk",
+            "hb acceptor",
+            center="[3,4,5] nm",
+            radius="0.2 nm",
+            normal=[0, 0, 1],
+            model_id=model,
+        )
+        native = ph.models.export_json(model)
+        marker = view.shapes.add_sphere(
+            center="[0,0,0] nm", radius="0.1 nm", tag="caller-marker"
+        )
+        assert ph.scene.show(model) == model
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        replies = []
+        widget.send = replies.append
+
+        with puw.context(standard_units=["pm", "fs", "radians"]):
+            widget.handle_action(
+                view,
+                "show_model",
+                {
+                    "model_id": model,
+                    "fill_aromatic_disks": True,
+                    "overlay_opacity": 0.3,
+                },
+            )
+        assert "filled aromatic disk" in replies[-1]["message"]
+        owned = [
+            row
+            for row in view.export_state()["shapes"]
+            if row.get("owner") == "pharmacophoremt"
+        ]
+        assert [row["op"] for row in owned] == [
+            "add_pharmacophore_features",
+            "add_sphere",
+            "add_rings",
+        ]
+        options = owned[0]["options"]
+        np.testing.assert_allclose(options["centers"], [[2, 4, 6]])
+        np.testing.assert_allclose(options["radii"], [1.5])
+        assert options["kinds"] == ["aromatic"]
+        assert options["directions"] == [[0, 1, 0]]
+        assert options["alphas"] == [0.3]
+        assert owned[1]["options"]["alpha"] == owned[2]["options"]["alpha"] == 0.3
+        assert view.shapes.get(marker.tag) is marker
+        assert ph.models.export_json(model) == native
+
+        tags = view.shapes.tags()
+        with pytest.raises(TypeError, match="Fill aromatic disks"):
+            ph.scene.show(model, fill_aromatic_disks="yes")
+        with pytest.raises(ValueError, match="Alpha"):
+            ph.scene.show(model, alpha=-0.1, fill_aromatic_disks=True)
+        assert view.shapes.tags() == tags
 
 
 def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypatch):

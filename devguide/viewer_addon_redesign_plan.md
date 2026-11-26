@@ -252,13 +252,11 @@ coordinates through the host under its declared display anchor rule. [Native cur
 
 Render with public MolSysViewer shapes and layers, batching compatible
 geometries. Dispatch by the native geometry, with its own direction, normal
-or dimensions. The current `add_interaction_sites()` mesh draws a sphere and
-an optional directed marker for each glyph. Treat that as a legacy display
-profile until the host settles its documented disk and per-site opacity
-contract. Qualify native sphere and vector projections through public shapes.
-An oriented ring can show a Disk's outline if the panel identifies that
-representation and preserves the native Disk for matching and persistence.
-Qualify a filled disk and site opacity in a real render before promising them.
+or dimensions. MolSysViewer's corrected `add_interaction_sites()` mesh
+draws a disk for an aromatic glyph with an explicit normal. The addon offers
+that display by request and uses an oriented ring by default. The native Disk
+defines matching and persistence. The panel identifies the chosen projection
+and uses the host's opacity fields.
 [MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361) ·
 [Ring geometry](https://git.uibcdf.org/MolI/molsysviewer/src/commit/2a58c31d1eb6a190401d6b77f86d6e738992526e/molsysviewer/shapes/rings.py#L57)
 

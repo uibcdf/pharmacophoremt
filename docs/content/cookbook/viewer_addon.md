@@ -17,11 +17,22 @@ first if its glyph is hidden. From Python, call
 framing requires a MolSysViewer build that includes the
 [shape focus correction](https://git.uibcdf.org/MolI/molsysviewer/commit/d738842d08dc5371e969032454535eac3495658a).
 
+To display filled aromatic disks, select a model, check **Fill aromatic
+disks**, and choose **Show**. Set **Site body opacity** to a value from 0
+to 1, or leave it blank for the default. From Python, call
+`ph.scene.show(model_id, fill_aromatic_disks=True, alpha=0.3)`.
+The default display uses an oriented outline. Filled display requires
+MolSysViewer's oriented aromatic glyph support.
+[MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361)
+
+Use the outline when you need the camera to frame the full radius of a
+large disk. [MolSysViewer #371](https://git.uibcdf.org/MolI/molsysviewer/issues/371)
+
 Use **Add a site** to choose a chemical feature and geometry separately.
 Enter coordinates with units, or anchor the center to a molecular selection.
 Use **Curate a variant** to change a site's radius, weight or essential flag
-and optionally name the new revision. The original remains available. A Disk
-appears as an oriented outline. A Point uses a small marker whose size does
+and optionally name the new revision. The original remains available.
+A Point uses a small marker whose size does
 not affect matching.
 
 On a prepared molecular system, enter a MolSysMT ligand selection or use

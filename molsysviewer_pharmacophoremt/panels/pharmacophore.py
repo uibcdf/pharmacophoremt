@@ -17,6 +17,7 @@ from pharmacophoremt.modeler import LigandBasedModeler
 from pharmacophoremt.screening import PoseEvaluator
 
 from .. import source_recipes
+from ..render import DEFAULT_SITE_ALPHA
 from ..runtime import ensure_runtime, record_event
 from ..workspace import _ligand_selections
 
@@ -75,6 +76,10 @@ function render({ model, el }) {
         <summary>Models and overlays</summary>
         <label>Open native JSON <input id="pharmt-file" type="file" accept=".json,application/json"></label>
         <label>Model revision <select id="pharmt-model"></select></label>
+        <label>Site body opacity <input id="pharmt-overlay-opacity" type="number" min="0" max="1" step="any"></label>
+        <label title="Requires MolSysViewer support for oriented aromatic glyphs">
+          <input type="checkbox" id="pharmt-fill-disks"> Fill aromatic disks
+        </label>
         <div class="pharmt-actions">
           <button data-action="show_model">Show</button>
           <button data-action="inspect_model">Inspect sites</button>
@@ -1084,6 +1089,10 @@ function render({ model, el }) {
         showProjectView(null);
         find("project-status").textContent = "Verifying project files…";
       }
+      if (id === "show_model") {
+        payload.overlay_opacity = optional("overlay-opacity");
+        payload.fill_aromatic_disks = find("fill-disks").checked;
+      }
       if (["hide_overlay_site", "show_overlay_site", "focus_overlay_site"].includes(id)) {
         payload.site_index = optional("overlay-site");
         find("overlay-status").textContent = "";
@@ -1563,7 +1572,12 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         elif action in {"save_project", "open_project"}:
             state = self._project_action(workspace, action, values)
         elif action == "show_model":
-            workspace.scene.show(self._selected(model_id))
+            opacity = values.get("overlay_opacity")
+            workspace.scene.show(
+                self._selected(model_id),
+                alpha=DEFAULT_SITE_ALPHA if opacity is None else opacity,
+                fill_aromatic_disks=values.get("fill_aromatic_disks", False),
+            )
             state = self._shown(workspace, model_id)
         elif action == "inspect_model":
             summary = workspace.models.describe(self._selected(model_id))

@@ -19,6 +19,12 @@ remains attached to that commit.
 
 ## MolSysViewer addon redesign
 
+**Fill aromatic disks** and **Site body opacity** in the PharmacophoreMT
+panel delegate to the Python scene facade. The addon projects native aromatic
+Disk sites through MolSysViewer's oriented glyph renderer when requested.
+Linked projects restore the exact rendered profile and opacity.
+[Workflow and evidence](viewer_addon_workflow.md#filled-aromatic-disks--2026-11-25)
+
 The **Focus site** action in the PharmacophoreMT panel delegates to the
 same Python scene facade and MolSysViewer's repaired shape focus. Select an
 overlay and a zero-based site index. A live renamed glyph can still receive
@@ -172,8 +178,6 @@ Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
 Free placement, dragging and stable batch picking are tracked in
 [MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366).
-Filled disk and per-site opacity remain tracked in
-[MolSysViewer #361](https://git.uibcdf.org/MolI/molsysviewer/issues/361).
 Presenting a pose evaluated with alternate chemistry requires the explicit
 state projection tracked in
 [MolSysViewer #367](https://git.uibcdf.org/MolI/molsysviewer/issues/367).

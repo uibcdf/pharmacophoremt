@@ -18,6 +18,7 @@ from .runtime import ensure_runtime
 
 DEFAULT_SITE_ALPHA = 0.45
 POINT_MARKER_RADIUS = "0.05 nm"
+_FILLED_AROMATIC_DISK = "filled aromatic disk"
 
 CONTRACTS = [
     FunctionContract(caller=f"{__name__}.{name}", admits="signature")
@@ -31,11 +32,20 @@ _CONFIG = DigestConfig(
 )
 
 
-def _projection(view, pharmacophore, alpha, color_palette="pharmacophoremt"):
+def _projection(
+    view,
+    pharmacophore,
+    alpha,
+    color_palette="pharmacophoremt",
+    *,
+    fill_aromatic_disks=False,
+):
     if isinstance(alpha, bool) or not isinstance(alpha, (int, float)):
         raise TypeError("Alpha must be a number between 0 and 1.")
     if not isfinite(alpha) or not 0 <= alpha <= 1:
         raise ValueError("Alpha must be a number between 0 and 1.")
+    if not isinstance(fill_aromatic_disks, bool):
+        raise TypeError("Fill aromatic disks must be True or False.")
     commands = []
     omitted = []
     for index, site in enumerate(pharmacophore.interaction_sites):
@@ -80,25 +90,24 @@ def _projection(view, pharmacophore, alpha, color_palette="pharmacophoremt"):
         if kind == "disk":
             normal = _contracts.digest_normal(shape.normal)
             radius = _contracts.digest_radius(shape.radius)
-            commands.append(
-                (
-                    index,
-                    features,
-                    "disk outline",
-                    view.shapes.add_rings,
-                    {
-                        "centers": puw.quantity(
-                            [puw.get_value(center, to_unit="nm")], "nm"
-                        ),
-                        "normals": [normal.tolist()],
-                        "radii": puw.quantity(
-                            [puw.get_value(radius, to_unit="nm")], "nm"
-                        ),
-                        "colors": [color],
-                        "alpha": alpha,
-                    },
+            geometry = {
+                "centers": puw.quantity([puw.get_value(center, to_unit="nm")], "nm"),
+                "radii": puw.quantity([puw.get_value(radius, to_unit="nm")], "nm"),
+            }
+            if fill_aromatic_disks and "aromatic ring" in features:
+                profile = _FILLED_AROMATIC_DISK
+                operation = view.shapes.add_interaction_sites
+                geometry.update(
+                    kinds=["aromatic"],
+                    directions=[normal.tolist()],
+                    colors=[view.colors.normalize_color(color)],
+                    alphas=[alpha],
                 )
-            )
+            else:
+                profile = "disk outline"
+                operation = view.shapes.add_rings
+                geometry.update(normals=[normal.tolist()], colors=[color], alpha=alpha)
+            commands.append((index, features, profile, operation, geometry))
             continue
 
         if kind == "point":
@@ -163,16 +172,16 @@ def _json_digest(record):
     return sha256(encoded.encode("utf-8")).hexdigest()
 
 
-def _owned_shape_digests(view):
+def _owned_shapes(view):
     return {
-        record["tag"]: _json_digest(record)
+        record["tag"]: record
         for record in view.export_state()["shapes"]
         if record.get("owner") == "pharmacophoremt"
     }
 
 
 def _overlay_receipt(view, overlay, query_sha256):
-    actual = _owned_shape_digests(view)
+    actual = _owned_shapes(view)
     shapes = []
     for row in overlay["records"]:
         tag = _live_tag(view, row)
@@ -183,7 +192,7 @@ def _overlay_receipt(view, overlay, query_sha256):
                 "tag": tag,
                 "site_index": row["index"],
                 "profile": row["profile"],
-                "sha256": actual[tag],
+                "sha256": _json_digest(actual[tag]),
             }
         )
     if not shapes:
@@ -192,24 +201,41 @@ def _overlay_receipt(view, overlay, query_sha256):
 
 
 def _receive_overlay(view, model, receipt):
-    commands, omitted = _projection(view, model, DEFAULT_SITE_ALPHA)
+    claimed = {(row["site_index"], row["profile"]) for row in receipt["shapes"]}
+    commands, omitted = _projection(
+        view,
+        model,
+        DEFAULT_SITE_ALPHA,
+        fill_aromatic_disks=any(
+            profile == _FILLED_AROMATIC_DISK for _, profile in claimed
+        ),
+    )
     expected = {
         (index, profile): features for index, features, profile, _, _ in commands
     }
-    actual = _owned_shape_digests(view)
-    claimed = {(row["site_index"], row["profile"]) for row in receipt["shapes"]}
+    actual = _owned_shapes(view)
     if claimed != set(expected):
         raise ValueError(
             "The archived projection does not describe every drawable query site."
         )
+    disk_operations = {
+        "disk outline": "add_rings",
+        _FILLED_AROMATIC_DISK: "add_pharmacophore_features",
+    }
     records = []
     for row in receipt["shapes"]:
         tag = row["tag"]
-        if actual.get(tag) != row["sha256"]:
+        archived_shape = actual.get(tag)
+        if archived_shape is None or _json_digest(archived_shape) != row["sha256"]:
             raise ValueError(
                 f"The saved scene is missing the exact query shape {tag!r}."
             )
         site = row["site_index"], row["profile"]
+        expected_op = disk_operations.get(site[1])
+        if expected_op is not None and archived_shape["op"] != expected_op:
+            raise ValueError(
+                f"The saved query shape {tag!r} has a different display profile."
+            )
         records.append(
             {
                 "index": site[0],
@@ -261,8 +287,18 @@ def _draw(view, commands, records, *, prefix, layer_tag=None):
             )
 
 
-def _draw_overlay(view, model, alpha, layer_tag, color_palette="pharmacophoremt"):
-    commands, omitted = _projection(view, model, alpha, color_palette)
+def _draw_overlay(
+    view,
+    model,
+    alpha,
+    layer_tag,
+    color_palette="pharmacophoremt",
+    *,
+    fill_aromatic_disks=False,
+):
+    commands, omitted = _projection(
+        view, model, alpha, color_palette, fill_aromatic_disks=fill_aromatic_disks
+    )
     runtime = ensure_runtime(view)
     records = []
     try:

@@ -327,9 +327,14 @@ class Scene:
         name=None,
         alpha=DEFAULT_SITE_ALPHA,
         color_palette="pharmacophoremt",
+        fill_aromatic_disks=False,
         skip_digestion=False,
     ):
-        """Show a model in its given coordinates and return an overlay ID."""
+        """Show a model in its given coordinates and return an overlay ID.
+
+        Fill aromatic Disk sites with the MolSysViewer interaction-site
+        renderer when the host supports oriented aromatic glyphs.
+        """
         work = self._workspace
         view = work._view()
         model = work._model(pharmacophore)
@@ -342,7 +347,12 @@ class Scene:
         label = name or model.name or "Pharmacophore"
         # Keep a unique host group even when models share their display names.
         records, omitted = _draw_overlay(
-            view, model, alpha, f"{label} ({key[:8]})", color_palette
+            view,
+            model,
+            alpha,
+            f"{label} ({key[:8]})",
+            color_palette,
+            fill_aromatic_disks=fill_aromatic_disks,
         )
         if previous is not None:
             try:

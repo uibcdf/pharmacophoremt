@@ -17,6 +17,14 @@ camera focus for a visible site through the same scene facade as Python.
 [Tag decision](checkpoint.md#070-development-tag--2026-11-25) ·
 [Overlay focus](viewer_addon_workflow.md#focus-a-site--2026-11-25)
 
+## Filled aromatic disks — 2026-11-25
+
+Expose the corrected native Viewer glyph through the PharmacophoreMT panel
+and Python. Keep the outline as the default display and retain the chosen
+shape representation when reopening linked projects. Individual style editing
+and placement on the canvas use separate host contracts.
+[Workflow and evidence](viewer_addon_workflow.md#filled-aromatic-disks--2026-11-25)
+
 ## Qt rendered trajectory receiving — 2026-11-25
 
 Exercise the addon recipe, independent chart and visible frame seek in a
