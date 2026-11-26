@@ -57,6 +57,7 @@ _METHODS = {
         "add_site",
         "edit",
         "compare",
+        "last_panel_comparison",
     ),
     "Modeler": (
         "from_ligand",
@@ -224,6 +225,7 @@ class PharmacophoreWorkspace:
         self._last_studio_fit = None
         self._last_panel_evaluation = None
         self._last_panel_validation = None
+        self._last_panel_model_comparison = None
         self._frame_scores = None
         self._frame_score_tag = f"pharmacophoremt:frame-scores:{uuid4().hex}"
         self._panels = set()
@@ -367,6 +369,17 @@ class Scene:
         work._overlays[key] = {"name": label, "records": records, "omitted": omitted}
         work._notify()
         return key
+
+    def _show_registered_model(self, model_id):
+        work = self._workspace
+        view = work._view()
+        previous = work._overlays.get(model_id)
+        if previous is not None and all(
+            _live_tag(view, record) is not None for record in previous["records"]
+        ):
+            self.set_visible(model_id, True)
+        else:
+            self.show(model_id)
 
     @arg_digest(config=_CONFIG)
     def add_sites(
@@ -571,13 +584,7 @@ class Models:
             key = self.add(io.from_json(text))
             work._opened[fingerprint] = key
         if show:
-            previous = work._overlays.get(key)
-            if previous is not None and all(
-                _live_tag(work._view(), row) is not None for row in previous["records"]
-            ):
-                work.scene.set_visible(key, True)
-            else:
-                work.scene.show(key)
+            work.scene._show_registered_model(key)
         return key
 
     @arg_digest(config=_CONFIG)
@@ -695,6 +702,26 @@ class Models:
         work = self._workspace
         return compare_pharmacophores(
             work._model(reference), work._model(candidate), **options
+        )
+
+    @arg_digest(config=_CONFIG)
+    def last_panel_comparison(self, *, skip_digestion=False):
+        """Return a detached copy of the latest successful panel comparison.
+
+        The result contains `reference_model_id`, `candidate_model_id` and
+        the complete native `report`. A view without a comparison returns None.
+        """
+        work = self._workspace
+        work._view()
+        result = work._last_panel_model_comparison
+        if result is None:
+            return None
+        return deepcopy(
+            {
+                "reference_model_id": result["reference_model_id"],
+                "candidate_model_id": result["candidate_model_id"],
+                "report": result["report"],
+            }
         )
 
 

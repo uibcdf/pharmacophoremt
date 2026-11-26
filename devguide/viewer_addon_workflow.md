@@ -1,5 +1,43 @@
 # MolSysViewer addon workflow
 
+## Site-by-site model comparison — 2026-11-25
+
+The PharmacophoreMT panel uses the existing `Models.compare()` facade with
+two explicit revisions, a confirmed shared Cartesian frame and the chosen
+center distance tolerance. It presents 20 rows at a time for matched pairs,
+unpaired reference sites or unpaired candidate sites. Pair distances are
+decoded from the native quantity records for display in nanometers. The
+complete native report is retained by the view and is available through
+`ph.models.last_panel_comparison()` with both original revision IDs.
+[User workflow](../docs/content/cookbook/viewer_addon.md#compare-two-models-site-by-site)
+
+The display and focus actions resolve the original revision and site index
+recorded in the comparison. The panel displays the model through the existing
+scene facade and delegates the focus of a visible glyph to MolSysViewer.
+Displaying a model recovers its projection after a glyph is removed. A later
+comparison supersedes the earlier panel controls. Reopening the panel on the
+same view restores the latest successful comparison.
+
+The 64 addon, 52 native comparison and four comparison attribution cases
+passed with Python 3.14.10 in `MolI_dev@3.14`, MolSysViewer `040156a1` and
+MolSysMT `be9aadc06`. The small comparison has 21 pairs, a zero distance,
+nonzero distances and an unpaired site on each side. Checks cover page
+boundaries, exact revision focus, report custody, stale controls and a caller's
+unrelated shape. Execution took 47.46 seconds on one CPU and one numerical
+thread with a 3 GiB per-process address-space limit. Receptor run
+`2ce0f2eb94f5404db8f65b5499d9bdb1` has event digest
+`0753ecf56844f27f62189690fc235028f65a7f270243053e5f4ae0e2e16663e2`.
+
+The `model_comparison` Jupyter scenario passed in Chromium `158.0.8127.36`
+with zero page errors. It compared 21 pairs, paged to the last pair,
+switched the current model selection, and focused the original candidate's
+site at `[100.4, 0, 0] Å`. Both the Viewer message and the rendered camera
+reported that target. The panel kept keyboard focus when switching between
+the two unpaired groups and retained the caller's unrelated shape. The
+browser process tree peaked at 2,242 MiB on one CPU with a monitored 3 GiB
+limit. The live receipt SHA-256 is
+`806da00743e95fd8c36fa5b406ee3948daafda68e2db82d906bfd74ee87358c3`.
+
 ## Filled aromatic disks — 2026-11-25
 
 The **Fill aromatic disks** choice passes the native center, radius and

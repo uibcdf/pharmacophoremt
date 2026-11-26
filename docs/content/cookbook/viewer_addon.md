@@ -71,6 +71,22 @@ prepare the view, then open it in a destination offered by the host. A fitted
 view is available when the selected result contains an alignment. The latest
 fit stays available when reopening the PharmacophoreMT panel on the same view.
 
+## Compare two models site by site
+
+Choose the reference under **Models and overlays → Model revision** and the
+other model under **Compare models → Candidate**. Confirm that their coordinates
+share a frame. You can enter a center distance tolerance with units, such as
+`0.1 nm`. The default is `0.15 nm`. The native comparison uses positive
+Point and Sphere sites in their supplied positions. [Comparison method](symmetric_model_comparison.md)
+
+Browse **Matched pairs**, **Unpaired reference sites** or **Unpaired candidate
+sites**. Matched rows show the two original site indices and their distance
+in nanometers. Use **Show reference** or **Show candidate** to display its
+overlay in the view. Then use **Focus** in the row to move the camera to
+that site. The comparison remains available when reopening the panel
+on the same view. Use `ph.models.last_panel_comparison()` for the two exact
+revision IDs and the complete native report.
+
 ## Use the same view from Python
 
 After a reviewed operation, **Copy Python recipe** copies its resolved

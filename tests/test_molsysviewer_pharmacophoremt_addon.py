@@ -1758,6 +1758,146 @@ def test_show_model_routes_aromatic_disk_appearance_through_native_glyphs():
         assert view.shapes.tags() == tags
 
 
+def test_panel_model_comparison_pages_and_focus_keeps_compared_revisions(monkeypatch):
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        ph = view.addons.pharmacophoremt
+        marker = view.shapes.add_sphere(
+            center="[0,1,0] nm", radius="0.1 nm", tag="caller-marker"
+        )
+        ids = []
+        for name, shift, last in [("Reference", 0, 30), ("Candidate", 0.04, 31)]:
+            model = Pharmacophore(name=name)
+            for x in [0, *(index + shift for index in range(1, 21)), last]:
+                model.add_interaction_site(
+                    HydrophobicSphere(
+                        center=puw.quantity([x, 0, 0], "nm"), radius="0.2 nm"
+                    )
+                )
+            ids.append(ph.models.add(model))
+        reference, candidate = ids
+        different_model = ph.models.add(_make_pharmacophore(), name="Another revision")
+        assert ph.models.last_panel_comparison() is None
+        native_compare = ph.models.compare
+        direct = native_compare(reference, candidate, distance_tolerance="0.1 nm")
+        calls, focused, replies = [], [], []
+
+        def compare(*args, **kwargs):
+            calls.append((args, kwargs))
+            return native_compare(*args, **kwargs)
+
+        def record_focus(shape):
+            focused.append(shape)
+
+        monkeypatch.setattr(ph.models, "compare", compare)
+        monkeypatch.setattr(type(marker), "focus", record_focus)
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        widget.send = replies.append
+
+        def action(action_id, **payload):
+            widget.handle_action(view, action_id, payload)
+            return replies[-1]
+
+        settings = dict(
+            model_id=reference, candidate=candidate, distance_tolerance="0.1 nm"
+        )
+        refused = action("compare_models", **settings)
+        assert "same coordinate frame" in refused["model_comparison_status"]
+        first = action("compare_models", shared_frame=True, **settings)[
+            "model_comparison_page"
+        ]
+        token = first["token"]
+        assert first["similarity"] == direct["similarity"]
+        assert first["names"] == {"reference": "Reference", "candidate": "Candidate"}
+        assert first["counts"] == {"pairs": 21, "reference": 1, "candidate": 1}
+        assert first["tolerance_nm"] == pytest.approx(0.1)
+        assert len(first["rows"]) == 20 and first["next_offset"] == 20
+        assert first["rows"][0]["distance_nm"] == 0
+        second = action(
+            "page_model_comparison", comparison_token=token, scope="pairs", offset=20
+        )["model_comparison_page"]
+        (pair,) = second["rows"]
+        assert pair["reference"]["index"] == pair["candidate"]["index"] == 20
+        assert pair["distance_nm"] == pytest.approx(0.04)
+        assert second["previous_offset"] == 0 and second["next_offset"] is None
+        for role in ("reference", "candidate"):
+            page = action(
+                "page_model_comparison", comparison_token=token, scope=role, offset=0
+            )["model_comparison_page"]
+            assert page["rows"] == [
+                {role: {"index": 21, "features": ["hydrophobicity"]}}
+            ]
+        assert calls == [((reference, candidate), {"distance_tolerance": "0.1 nm"})]
+        assert view.shapes.tags() == [marker.tag]
+
+        saved = ph.models.last_panel_comparison(skip_digestion=True)
+        assert (saved["reference_model_id"], saved["candidate_model_id"]) == (
+            reference,
+            candidate,
+        )
+        assert saved["report"]["n_matches"] == direct["n_matches"]
+        saved["report"]["matches"].clear()
+        assert len(ph.models.last_panel_comparison()["report"]["matches"]) == 21
+
+        invalid = action(
+            "focus_comparison_site",
+            comparison_token=token,
+            role="reference",
+            site_index=True,
+        )
+        assert "Choose a site" in invalid["model_comparison_status"]
+        missing_overlay = action(
+            "focus_comparison_site",
+            comparison_token=token,
+            role="reference",
+            site_index=20,
+        )
+        assert "Show the reference model" in missing_overlay["model_comparison_status"]
+        assert view.shapes.tags() == [marker.tag]
+        shown = action(
+            "show_comparison_model",
+            comparison_token=token,
+            role="reference",
+            model_id=different_model,
+        )
+        assert shown["model_comparison_status"] == "Showing reference model."
+        focus = action(
+            "focus_comparison_site",
+            comparison_token=token,
+            role="reference",
+            site_index=20,
+            model_id=different_model,
+        )
+        assert focus["model_comparison_status"] == "Focused reference site 20."
+        (shape,) = focused
+        np.testing.assert_allclose(
+            puw.get_value(shape.get_center(), to_unit="nm"), [20, 0, 0]
+        )
+        assert set(ph._overlays) == {reference}
+        view.shapes.delete(shape.tag)
+        action("show_comparison_model", comparison_token=token, role="reference")
+        assert len(view.shapes.tags()) == 23
+        assert shape.tag not in view.shapes.tags()
+        tags = view.shapes.tags()
+        restored = action("refresh_pharmacophore")["model_comparison_page"]
+        assert restored["token"] == token and restored["offset"] == 0
+        action(
+            "compare_models",
+            model_id=reference,
+            candidate=different_model,
+            shared_frame=True,
+        )
+        stale = action(
+            "focus_comparison_site",
+            comparison_token=token,
+            role="candidate",
+            site_index=0,
+        )
+        assert "no longer current" in stale["model_comparison_status"]
+        assert focused == [shape] and view.shapes.tags() == tags
+        assert view.shapes.get(marker.tag) is marker
+
+
 def test_viewer_frame_plot_reads_native_evidence_and_owns_only_its_card(monkeypatch):
     import molsysmt as msm
 

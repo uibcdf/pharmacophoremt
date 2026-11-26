@@ -34,6 +34,13 @@ _NATIVE_JSON_BYTES = _NATIVE_JSON_MIB * 1024**2
 _PROJECT_RUN_BYTES = 8 * 1024**2
 _PROJECT_SESSION_BYTES = 32 * 1024**2
 _SAVED_WORK_PAGE_SIZE = 20
+_MODEL_COMPARISON_PAGE_SIZE = 20
+_MODEL_COMPARISON_ACTIONS = {
+    "compare_models",
+    "page_model_comparison",
+    "show_comparison_model",
+    "focus_comparison_site",
+}
 _SAVED_WORK_ACTIONS = {
     "page_saved_work",
     "rank_saved_work",
@@ -221,10 +228,32 @@ function render({ model, el }) {
       </details>
       <details class="pharmt-task">
         <summary>Compare models</summary>
-        <label>Candidate <select id="pharmt-candidate"></select></label>
+        <p>Supports positive point and sphere sites.</p>
+        <label for="pharmt-candidate">Candidate</label>
+        <select id="pharmt-candidate"></select>
+        <label>Center distance tolerance <input id="pharmt-model-tolerance" placeholder="0.15 nm"></label>
         <label><input type="checkbox" id="pharmt-shared-frame"> Both models use the same frame</label>
         <button data-action="compare_models">Compare with selected model</button>
-        <pre id="pharmt-comparison" aria-live="polite"></pre>
+        <p id="pharmt-comparison" aria-live="polite"></p>
+        <p id="pharmt-model-comparison-status" role="status"></p>
+        <div id="pharmt-model-comparison-results" hidden>
+          <div class="pharmt-actions">
+            <button data-show-comparison-model="reference">Show reference</button>
+            <button data-show-comparison-model="candidate">Show candidate</button>
+          </div>
+          <label for="pharmt-model-comparison-scope">Comparison sites</label>
+          <select id="pharmt-model-comparison-scope">
+            <option value="pairs">Matched pairs</option>
+            <option value="reference">Unpaired reference sites</option>
+            <option value="candidate">Unpaired candidate sites</option>
+          </select>
+          <div id="pharmt-model-comparison-table" class="pharmt-comparison-table"></div>
+          <div class="pharmt-actions">
+            <button id="pharmt-model-comparison-previous">Previous sites</button>
+            <span id="pharmt-model-comparison-range" aria-live="polite"></span>
+            <button id="pharmt-model-comparison-next">Next sites</button>
+          </div>
+        </div>
       </details>
       <details class="pharmt-task">
         <summary>Curate a variant</summary>
@@ -474,6 +503,8 @@ function render({ model, el }) {
   let preparedReview = null;
   let preparedState = null;
   let comparisonRequest = 0;
+  let modelComparisonRequest = 0;
+  let modelComparison = null;
   let workRequest = 0;
   let workPage = null;
   let cohortText = null;
@@ -514,6 +545,13 @@ function render({ model, el }) {
       if (trajectoryView?.handle === msg.id) showTrajectory({...trajectoryView, handle: null});
     }
     if (msg?.type !== "phmt-workspace") return;
+    if (msg.model_comparison_request === modelComparisonRequest ||
+        (modelComparisonRequest === 0 && msg.model_comparison_page)) {
+      if (msg.model_comparison_page) renderModelComparison(msg.model_comparison_page);
+      if (msg.model_comparison_status !== undefined) {
+        find("model-comparison-status").textContent = msg.model_comparison_status;
+      }
+    }
     if (msg.frame_score !== undefined) showFrameScore(msg.frame_score);
     fill("model", msg.models, msg.selected);
     fill("candidate", msg.models);
@@ -597,7 +635,6 @@ function render({ model, el }) {
     }
     if (msg.sites !== undefined) find("sites").textContent = msg.sites;
     if (msg.progress !== undefined) find("progress").textContent = msg.progress;
-    if (msg.comparison !== undefined) find("comparison").textContent = msg.comparison;
     if (msg.recipe !== undefined) {
       find("recipe").value = msg.recipe;
       find("recipe").hidden = !msg.recipe;
@@ -751,6 +788,100 @@ function render({ model, el }) {
       makeTable("Paired metrics", ["Metric", "Baseline", "Comparison", "Comparison − baseline"], result.metrics),
     );
   }
+
+  function renderModelComparison(result) {
+    modelComparison = result;
+    find("model-comparison-results").hidden = !result;
+    const container = find("model-comparison-table");
+    container.replaceChildren();
+    if (!result) {
+      find("comparison").textContent = "";
+      return;
+    }
+    const {scope, offset, rows, total, names, counts, similarity, tolerance_nm} = result;
+    find("comparison").textContent =
+      `Reference: ${names.reference} · Candidate: ${names.candidate}\n` +
+      `Center overlap ${similarity.toFixed(3)} · ${counts.pairs} matched pairs · ` +
+      `${counts.reference} unpaired reference · ${counts.candidate} unpaired candidate · ` +
+      `Tolerance ${Number(tolerance_nm.toPrecision(6))} nm`;
+    find("model-comparison-scope").value = scope;
+    find("model-comparison-previous").disabled = result.previous_offset == null;
+    find("model-comparison-next").disabled = result.next_offset == null;
+    const first = offset + 1;
+    const last = offset + rows.length;
+    find("model-comparison-range").textContent = rows.length
+      ? `${first === last ? first : `${first}–${last}`} of ${total}`
+      : "No sites in this group";
+    if (!rows.length) return;
+
+    const roles = scope === "pairs" ? ["reference", "candidate"] : [scope];
+    const titles = {reference: "Reference site", candidate: "Candidate site"};
+    const table = document.createElement("table");
+    const head = table.createTHead().insertRow();
+    const columns = roles.map(role => titles[role]);
+    if (scope === "pairs") columns.push("Distance (nm)");
+    for (const title of columns) {
+      const heading = document.createElement("th");
+      heading.scope = "col";
+      heading.textContent = title;
+      head.append(heading);
+    }
+    const body = table.createTBody();
+    for (const row of rows) {
+      const tr = body.insertRow();
+      for (const role of roles) {
+        const site = row[role];
+        const cell = tr.insertCell();
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.comparisonRole = role;
+        button.dataset.siteIndex = String(site.index);
+        button.textContent = "Focus";
+        button.setAttribute("aria-label", `Focus ${role} site ${site.index}`);
+        cell.append(`${site.index} · ${site.features.join(", ")} `, button);
+      }
+      if (scope === "pairs") tr.insertCell().textContent = Number(row.distance_nm.toPrecision(6));
+    }
+    container.append(table);
+  }
+
+  function pageModelComparison(scope, offset) {
+    if (!modelComparison || offset == null) return;
+    find("model-comparison-status").textContent = "Reading comparison sites…";
+    send("page_model_comparison", {
+      model_comparison_request: ++modelComparisonRequest,
+      comparison_token: modelComparison.token, scope, offset,
+    });
+  }
+
+  find("model-comparison-scope").addEventListener("change", event => {
+    pageModelComparison(event.target.value, 0);
+  }, listen);
+  for (const direction of ["previous", "next"]) {
+    find(`model-comparison-${direction}`).addEventListener("click", () => {
+      pageModelComparison(modelComparison?.scope, modelComparison?.[direction + "_offset"]);
+    }, listen);
+  }
+  for (const button of el.querySelectorAll("[data-show-comparison-model]")) {
+    button.addEventListener("click", () => {
+      if (!modelComparison) return;
+      send("show_comparison_model", {
+        model_comparison_request: modelComparisonRequest,
+        comparison_token: modelComparison.token,
+        role: button.dataset.showComparisonModel,
+      });
+    }, listen);
+  }
+  find("model-comparison-table").addEventListener("click", event => {
+    const button = event.target.closest("button[data-comparison-role]");
+    if (!modelComparison || !button) return;
+    send("focus_comparison_site", {
+      model_comparison_request: modelComparisonRequest,
+      comparison_token: modelComparison.token,
+      role: button.dataset.comparisonRole,
+      site_index: Number(button.dataset.siteIndex),
+    });
+  }, listen);
 
   function bindPoseControls(field, action, status) {
     const group = find(`${field}s`);
@@ -1190,9 +1321,15 @@ function render({ model, el }) {
         max_trials: optional("pose-trials"), conformer_frames: value("conformer-frames").trim(),
       });
       if (id === "prepare_pose") payload.pose = value("pose");
-      if (id === "compare_models") Object.assign(payload, {
-        candidate: value("candidate"), shared_frame: find("shared-frame").checked,
-      });
+      if (id === "compare_models") {
+        renderModelComparison(null);
+        find("model-comparison-status").textContent = "Comparing models…";
+        Object.assign(payload, {
+          model_comparison_request: ++modelComparisonRequest,
+          candidate: value("candidate"), shared_frame: find("shared-frame").checked,
+          distance_tolerance: value("model-tolerance").trim(),
+        });
+      }
       if (id === "confirm_source") {
         payload.review = reviewToken;
         payload.review_request = reviewRequest;
@@ -1330,6 +1467,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
     read_only_actions = (
         "refresh_pharmacophore",
         "inspect_model",
+        "compare_models",
+        "page_model_comparison",
         "inspect_saved",
         "page_saved_work",
         "rank_saved_work",
@@ -1381,6 +1520,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     selected=report["model_id"],
                     overlay=overlay,
                     selected_run=report["attachment_id"],
+                )
+            if workspace._last_panel_model_comparison is not None:
+                selection["model_comparison_page"] = self._model_comparison_page(
+                    workspace._last_panel_model_comparison
                 )
             self._refresh_workspace(workspace, **selection)
 
@@ -1482,6 +1625,13 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
+            if action in _MODEL_COMPARISON_ACTIONS:
+                self._refresh_workspace(
+                    workspace,
+                    model_comparison_request=values.get("model_comparison_request"),
+                    model_comparison_status=str(exc)[:1000],
+                )
+                return
             if action == "focus_overlay_site":
                 self._refresh_workspace(workspace, overlay_status=str(exc)[:1000])
                 return
@@ -1641,20 +1791,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             "export_prepared",
         }:
             return self._prepared_action(workspace, action, values)
-        elif action == "compare_models":
-            if values["shared_frame"] is not True:
-                raise ValueError(
-                    "Confirm the two models use the same coordinate frame."
-                )
-            report = workspace.models.compare(
-                self._selected(model_id),
-                self._selected(values["candidate"]),
-            )
-            state = {
-                "comparison": f"Center overlap {report['similarity']:.3f} · {report['n_matches']} paired sites\n"
-                f"Unpaired reference sites: {report['unmatched_site_indices'][:20]}\n"
-                f"Unpaired candidate sites: {report['unmatched_other_site_indices'][:20]}"
-            }
+        elif action in _MODEL_COMPARISON_ACTIONS:
+            state = self._model_comparison_action(workspace, action, values)
         elif action == "inspect_chemistry":
             report = workspace.modeler.inspect_source(
                 selection=values["selection"],
@@ -1728,6 +1866,122 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         else:
             return
         self._refresh_workspace(workspace, **{"message": "", **state})
+
+    def _model_comparison_action(self, workspace, action, values):
+        reply = {
+            "model_comparison_request": values.get("model_comparison_request"),
+            "model_comparison_status": "",
+        }
+        if action == "compare_models":
+            if values.get("shared_frame") is not True:
+                raise ValueError(
+                    "Confirm that both models use the same coordinate frame."
+                )
+            reference = self._selected(values.get("model_id"))
+            candidate = self._selected(values.get("candidate"))
+            tolerance = values.get("distance_tolerance", "").strip()
+            options = {"distance_tolerance": tolerance} if tolerance else {}
+            comparison = {
+                "token": uuid4().hex,
+                "reference_model_id": reference,
+                "candidate_model_id": candidate,
+                "report": workspace.models.compare(reference, candidate, **options),
+            }
+            reply["model_comparison_page"] = self._model_comparison_page(comparison)
+            workspace._last_panel_model_comparison = comparison
+            return reply
+
+        comparison = workspace._last_panel_model_comparison
+        if comparison is None or values.get("comparison_token") != comparison["token"]:
+            raise ValueError(
+                "This comparison is no longer current. Compare the models again."
+            )
+        if action == "page_model_comparison":
+            reply["model_comparison_page"] = self._model_comparison_page(
+                comparison, values.get("scope"), values.get("offset")
+            )
+            return reply
+
+        role = values.get("role")
+        report = comparison["report"]
+        sizes = {"reference": report["n_sites"], "candidate": report["n_other_sites"]}
+        if role not in sizes:
+            raise ValueError("Choose the reference or candidate model.")
+        overlay = comparison[f"{role}_model_id"]
+        if action == "show_comparison_model":
+            workspace.scene._show_registered_model(overlay)
+            reply["model_comparison_status"] = f"Showing {role} model."
+            return reply
+
+        index = values.get("site_index")
+        if type(index) is not int or not 0 <= index < sizes[role]:
+            raise ValueError("Choose a site from the comparison.")
+        if overlay not in workspace._overlays:
+            raise ValueError(f"Show the {role} model before focusing its sites.")
+        workspace.scene.focus_site(overlay, index)
+        reply["model_comparison_status"] = f"Focused {role} site {index}."
+        return reply
+
+    @staticmethod
+    def _model_comparison_page(comparison, scope="pairs", offset=0):
+        report = comparison["report"]
+        groups = {
+            "pairs": report["matches"],
+            "reference": report["unmatched_site_indices"],
+            "candidate": report["unmatched_other_site_indices"],
+        }
+        if scope not in groups:
+            raise ValueError("Choose matched pairs or unpaired sites.")
+        group = groups[scope]
+        if type(offset) is not int or not 0 <= offset < max(1, len(group)):
+            raise ValueError("Choose an available comparison page.")
+        inputs = {
+            "reference": report["inputs"]["pharmacophore"],
+            "candidate": report["inputs"]["other"],
+        }
+
+        def site(role, index):
+            return {
+                "index": index,
+                "features": inputs[role]["sites"][index]["features"],
+            }
+
+        def length_nm(record):
+            quantity = puw.QuantityRecord.from_dict(record).to_quantity(
+                unit="nm", dimensionality={"[L]": 1}
+            )
+            return float(puw.get_value(quantity, to_unit="nm"))
+
+        selected = group[offset : offset + _MODEL_COMPARISON_PAGE_SIZE]
+        if scope == "pairs":
+            rows = [
+                {
+                    "reference": site("reference", pair["site_index"]),
+                    "candidate": site("candidate", pair["other_site_index"]),
+                    "distance_nm": length_nm(pair["distance"]),
+                }
+                for pair in selected
+            ]
+        else:
+            rows = [{scope: site(scope, index)} for index in selected]
+        end = offset + len(rows)
+        return {
+            "token": comparison["token"],
+            "scope": scope,
+            "offset": offset,
+            "total": len(group),
+            "previous_offset": max(0, offset - _MODEL_COMPARISON_PAGE_SIZE)
+            if offset
+            else None,
+            "next_offset": end if end < len(group) else None,
+            "rows": rows,
+            "names": {
+                role: item["name"] or "Untitled" for role, item in inputs.items()
+            },
+            "counts": {role: len(items) for role, items in groups.items()},
+            "similarity": report["similarity"],
+            "tolerance_nm": length_nm(report["criteria"]["distance_tolerance"]),
+        }
 
     def _saved_work_action(self, view, workspace, action, values):
         screen = workspace.screening

@@ -19,6 +19,12 @@ remains attached to that commit.
 
 ## MolSysViewer addon redesign
 
+The **Compare models** task now shows bounded pages of matched pairs and
+unpaired sites from the complete native report. Each focus action uses the
+original compared revision. Python can read the retained report and both
+revision IDs after the panel closes.
+[Workflow and evidence](viewer_addon_workflow.md#site-by-site-model-comparison--2026-11-25)
+
 **Fill aromatic disks** and **Site body opacity** in the PharmacophoreMT
 panel delegate to the Python scene facade. The addon projects native aromatic
 Disk sites through MolSysViewer's oriented glyph renderer when requested.

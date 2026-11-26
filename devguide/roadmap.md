@@ -8,6 +8,13 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Site-by-site model comparison — 2026-11-25
+
+Expose matched and unpaired positive centers, distances and exact revision
+identity in the PharmacophoreMT panel. Use the native model comparison and
+the existing Viewer overlay and focus operations for inspection.
+[Workflow and evidence](viewer_addon_workflow.md#site-by-site-model-comparison--2026-11-25)
+
 ## Source checkpoint and overlay focus — 2026-11-25
 
 Forgejo records `0.7.0` as an internal development tag at `04af3dd` under

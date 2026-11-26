@@ -276,6 +276,70 @@ async function inspectRecoverableScreening(){
  await page.screenshot({path:base+'/recoverable-screening.png'});
 }
 
+async function compareModels(){
+ assert.equal(await cell('view.set_panel_mode("addons", expanded=True)', 'view.molsys is not None'),true);
+ await selectAddonOn(page);
+ const [reference,candidate,other] = await cell([
+  'ph = view.addons.pharmacophoremt',
+  'from pharmacophoremt import pyunitwizard as puw',
+  'ids = []',
+  'for name, shift, last in [("Reference", 0, 11), ("Candidate", 0.04, 12), ("Other revision", 0.2, 13)]:',
+  '    comparison_model = Pharmacophore(name=name)',
+  '    for x in [0, *(0.5 * index + shift for index in range(1, 21)), last]:',
+  '        comparison_model.add_interaction_site(HydrophobicSphere(puw.quantity([x, 0, 0], "nm"), "0.2 nm"))',
+  '    ids.append(ph.models.add(comparison_model))',
+  'focus_requests = []',
+  'send_to_view = view._send',
+  'def capture_focus(message):',
+  '    if message.get("op") == "zoom_to_position":',
+  '        focus_requests.append(message["center"])',
+  '    send_to_view(message)',
+  'view._send = capture_focus',
+ ].join('\n'), 'ids');
+ await page.getByText('Compare models',{exact:true}).click();
+ const revisions = page.locator('#pharmt-model');
+ await revisions.selectOption(reference);
+ await page.getByLabel('Candidate',{exact:true}).selectOption(candidate);
+ await page.getByLabel('Center distance tolerance',{exact:true}).fill('0.1 nm');
+ await page.getByLabel('Both models use the same frame',{exact:true}).check();
+ await page.getByRole('button',{name:'Compare with selected model',exact:true}).click();
+ const summary = page.locator('#pharmt-comparison');
+ const range = page.locator('#pharmt-model-comparison-range');
+ await summary.filter({hasText:'21 matched pairs'}).waitFor();
+ await range.filter({hasText:'1–20 of 21'}).waitFor();
+ await page.getByRole('button',{name:'Show candidate',exact:true}).click();
+ await page.locator('#pharmt-model-comparison-status').filter({hasText:'Showing candidate model.'}).waitFor();
+ await page.getByRole('button',{name:'Next sites',exact:true}).click();
+ await range.filter({hasText:'21 of 21'}).waitFor();
+ await revisions.selectOption(other);
+ await page.getByRole('button',{name:'Focus candidate site 20',exact:true}).click();
+ await page.locator('#pharmt-model-comparison-status').filter({hasText:'Focused candidate site 20.'}).waitFor();
+ const evidence = await cell([
+  'import asyncio, math',
+  'async def focused_target():',
+  '    for attempt in range(80):',
+  '        target = (view.camera.get_snapshot() or {}).get("target", [])',
+  '        if len(target) == 3 and all(math.isclose(a, b, abs_tol=0.05) for a, b in zip(target, [100.4, 0, 0])):',
+  '            return target',
+  '        await asyncio.sleep(0.1)',
+  '    return target',
+  'target = await focused_target()',
+  'report = ph.models.last_panel_comparison()',
+ ].join('\n'), '[target, focus_requests, report["reference_model_id"], report["candidate_model_id"], list(ph._overlays), view.shapes.contains("unrelated-control")]');
+ const atSite = coordinates => coordinates?.length === 3 && coordinates.every((x,i)=>Math.abs(x-[100.4,0,0][i])<0.05);
+ assert.ok(atSite(evidence[1].at(-1)), `Unexpected focus request: ${JSON.stringify(evidence[1])}`);
+ assert.ok(atSite(evidence[0]), `Unexpected rendered camera target: ${evidence[0]}`);
+ assert.deepEqual(evidence.slice(2),[reference,candidate,[candidate],true]);
+ const groups = page.getByLabel('Comparison sites',{exact:true});
+ await groups.focus();
+ await groups.selectOption('reference');
+ await page.getByRole('button',{name:'Focus reference site 21',exact:true}).waitFor();
+ assert.equal(await groups.evaluate(element=>document.activeElement===element),true);
+ await groups.selectOption('candidate');
+ await page.getByRole('button',{name:'Focus candidate site 21',exact:true}).waitFor();
+ results.push({control:'matched and unpaired site pages keep their native revisions after a different model is selected', target:evidence[0]});
+}
+
 async function compareSavedRuns(){
  await page.getByText('Saved screening runs',{exact:true}).click();
  await page.getByText('Compare two saved runs',{exact:true}).click();
@@ -1068,7 +1132,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','empty_canvas'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','empty_canvas','model_comparison'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (!await addonTab.isVisible()) {
    const hotspot = page.getByRole('button',{name:'Show canvas controls',exact:true});
@@ -1090,6 +1154,8 @@ try{
   await inspectRecoverableScreening();
  } else if (Object.hasOwn(preparedCases, process.env.PHMT_BROWSER_SCENARIO)) {
   await inspectPreparedRun(preparedCases[process.env.PHMT_BROWSER_SCENARIO]);
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'model_comparison') {
+  await compareModels();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'saved_run_comparison') {
   await compareSavedRuns();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation') {
