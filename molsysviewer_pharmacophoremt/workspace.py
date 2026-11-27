@@ -8,6 +8,7 @@ from hashlib import sha256
 from inspect import signature
 from itertools import islice
 from math import isfinite
+from numbers import Real
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
@@ -111,7 +112,9 @@ _METHODS = {
         "retrospective",
         "leave_one_out",
         "last_panel_report",
+        "inspect_last_retrospective_ligand",
         "select_last_retrospective_ligand",
+        "plot_last_retrospective_scores",
         "inspect_last_leave_one_out_round",
         "select_last_leave_one_out_ligand",
         "export_panel_evidence",
@@ -1090,7 +1093,7 @@ class Validation:
 
     def __init__(self, workspace):
         self._workspace = workspace
-        self._loo_plot_id = None
+        self._validation_plot_id = None
 
     @arg_digest(config=_CONFIG)
     def capture_ligands(
@@ -1220,9 +1223,9 @@ class Validation:
         presentation, evidence = self._validation_presentation(
             record["method"], record["structure_index"], record["report"]
         )
-        if self._loo_plot_id is not None:
-            _result_plot_service(work._view()).close(self._loo_plot_id)
-            self._loo_plot_id = None
+        if self._validation_plot_id is not None:
+            _result_plot_service(work._view()).close(self._validation_plot_id)
+            self._validation_plot_id = None
         work._last_panel_validation = {
             **{
                 key: value
@@ -1239,6 +1242,83 @@ class Validation:
             "query": record["query"],
             "document": document,
         }
+
+    @arg_digest(config=_CONFIG)
+    def inspect_last_retrospective_ligand(self, input_index, *, skip_digestion=False):
+        """Return the native evaluation of a zero-based active or decoy input.
+
+        Includes the captured source structure and atom indices, recorded
+        score and a detached inspection for ``scene.prepare_pose``. Failed
+        evaluations retain their diagnostic and have no pose inspection.
+        """
+        snapshot, scope = self._panel_cohort("retrospective")
+        index = self._panel_input_index(snapshot, input_index)
+        return self._inspect_retrospective_ligand(snapshot, scope, index)
+
+    @staticmethod
+    def _inspect_retrospective_ligand(snapshot, scope, index):
+        evaluation = deepcopy(snapshot["report"]["evaluations"][index])
+        entry = scope["evidence"]["rows"][index]
+        inspection = None
+        if evaluation["status"] != "failed":
+            inspection = _capture_poses(
+                scope["prepared"][index],
+                modeler.copy_pharmacophore(scope["query"]),
+                evaluation,
+            )
+        return {
+            "input_index": index,
+            "label": entry["label"],
+            "score": entry["score"],
+            "evaluation": evaluation,
+            "ligand_atom_indices": list(snapshot["ligand_atom_indices"][index]),
+            "structure_index": snapshot["structure_index"],
+            "inspection": inspection,
+        }
+
+    @arg_digest(config=_CONFIG)
+    def plot_last_retrospective_scores(self, *, threshold=0.5, skip_digestion=False):
+        """Show saved scores at or above a threshold in [0, 1].
+
+        Each point opens the exact evaluated ligand and query. The card fixes
+        the threshold at creation and includes observed zeros at threshold 0.
+        Reopened validation evidence also supplies the geometry. Returns a
+        Viewer card ID that is retired when a new validation report is stored.
+        """
+        if (
+            isinstance(threshold, bool)
+            or not isinstance(threshold, Real)
+            or not 0 <= threshold <= 1
+        ):
+            raise ValueError("Enter a score threshold from 0 to 1.")
+        threshold = float(threshold)
+        snapshot, scope = self._panel_cohort("retrospective")
+        plots = _result_plot_service(self._workspace._view())
+        points = [
+            {
+                "key": str(row["input_index"]),
+                "label": row["label"],
+                "value": row["score"],
+            }
+            for row in scope["evidence"]["rows"]
+            if row["score"] is not None and row["score"] >= threshold
+        ]
+        if not points:
+            raise ValueError("No scored ligands meet the threshold.")
+
+        def inspect(index):
+            result = self._inspect_retrospective_ligand(snapshot, scope, index)
+            label = f"{result['label']} · source structure {result['structure_index']}"
+            return label, result["inspection"]
+
+        return self._show_validation_poses(
+            plots,
+            scope,
+            points,
+            inspect,
+            title=f"Retrospective scores ≥ {threshold}",
+            y_label=snapshot["report"]["score_method"],
+        )
 
     @arg_digest(config=_CONFIG)
     def select_last_retrospective_ligand(self, input_index, *, skip_digestion=False):
@@ -1262,6 +1342,10 @@ class Validation:
         """
         snapshot, scope = self._panel_cohort("loo")
         index = self._panel_input_index(snapshot, input_index)
+        return self._inspect_leave_one_out_round(snapshot, scope, index)
+
+    @staticmethod
+    def _inspect_leave_one_out_round(snapshot, scope, index):
         native = next(
             row for row in snapshot["report"]["rounds"] if row["held_out_idx"] == index
         )
@@ -1299,11 +1383,9 @@ class Validation:
         in an independent view. Rounds without a fit remain in the report.
         Returns a Viewer card ID. A new validation report retires the card.
         """
-        _, scope = self._panel_cohort("loo")
-        work = self._workspace
-        plots = _result_plot_service(work._view())
+        snapshot, scope = self._panel_cohort("loo")
+        plots = _result_plot_service(self._workspace._view())
         evidence = scope["evidence"]
-        token = evidence["token"]
         points = [
             {
                 "key": row["id"],
@@ -1316,33 +1398,51 @@ class Validation:
         if not points:
             raise ValueError("No leave-one-out round has a recorded fit.")
 
+        def inspect(index):
+            result = self._inspect_leave_one_out_round(snapshot, scope, index)
+            return _loo_round_label(index, result["structure_index"]), result[
+                "inspection"
+            ]
+
+        return self._show_validation_poses(
+            plots,
+            scope,
+            points,
+            inspect,
+            title="Leave-one-out round fits",
+            y_label="Fit",
+        )
+
+    def _show_validation_poses(self, plots, scope, points, inspect, *, title, y_label):
+        work = self._workspace
+        scores = {point["key"]: point["value"] for point in points}
+
         def select(event):
-            if work._last_panel_validation_scope["evidence"]["token"] != token:
+            if work._last_panel_validation_scope is not scope:
                 return {"message": "Open a chart for the latest validation report."}
-            index = int(event["key"])
-            round_result = self.inspect_last_leave_one_out_round(index)
-            label = _loo_round_label(index, round_result["structure_index"])
-            inspection = round_result["inspection"]
-            if inspection["original"] is None:
-                reason = inspection["pose_errors"].get(
+            key = event["key"]
+            label, inspection = inspect(int(key))
+            if inspection is None or inspection["original"] is None:
+                errors = {} if inspection is None else inspection["pose_errors"]
+                reason = errors.get(
                     "original", "The evaluation retained no original coordinates."
                 )
                 message = (
-                    f"{label} · Fit {round_result['round']['fit_value']:g} · "
+                    f"{label} · {y_label} {scores[key]:g} · "
                     f"Original pose unavailable · {reason}"
                 )
                 return {"message": message[:1000]}
             return {"presentation_id": work.scene.prepare_pose(inspection, title=label)}
 
-        self._loo_plot_id = plots.show(
+        self._validation_plot_id = plots.show(
             "pharmacophoremt",
             points,
             select,
-            tag="leave-one-out",
-            title="Leave-one-out round fits",
-            y_label="Fit",
+            tag="validation",
+            title=title,
+            y_label=y_label,
         )
-        return self._loo_plot_id
+        return self._validation_plot_id
 
     @staticmethod
     def _validation_presentation(kind, frame, report):

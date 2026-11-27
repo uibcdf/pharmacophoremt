@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Retrospective threshold poses — 2026-11-27
+
+The retrospective threshold chart passed the live Chromium journey and
+239 scoped source cases with MolSysViewer `cdc5ee55` and MolSysMT
+`be9aadc06`. The validation compatibility case passed on Viewer
+`44893ded`. Complete source and installed candidate qualification
+still follow the confirmed Ixtlilton turn.
+[Retrospective receipts](../viewer_addon_workflow.md#open-retrospective-poses-at-a-score-threshold) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Floating leave-one-out round fits — 2026-11-27
 
 The leave-one-out chart passed live Chromium and 239 scoped source cases

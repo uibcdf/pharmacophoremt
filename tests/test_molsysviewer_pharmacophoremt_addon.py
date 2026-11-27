@@ -1378,6 +1378,57 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatc
         assert [row["input_index"] for row in latest["rows"]] == [0, 1, 2, 3]
         assert [row["score"] for row in latest["rows"]] == [1.0, None, 1.0, 0.0]
         assert "fixture recognition failure" in latest["rows"][1]["diagnostic"]
+        assert ph.validation.inspect_last_retrospective_ligand(1)["inspection"] is None
+        decoy = ph.validation.inspect_last_retrospective_ligand(np.int64(3))
+        assert decoy["label"] == "Decoy 1" and decoy["score"] == 0
+        assert decoy["ligand_atom_indices"] == [9, 10, 11]
+        assert decoy["evaluation"]["input_index"] == 3
+        assert decoy["inspection"]["report"]["structure_index"] == 0
+        assert decoy["inspection"]["fitted"] is None
+        coords = msm.get(decoy["inspection"]["original"], coordinates=True)
+        np.testing.assert_allclose(
+            puw.get_value(coords, to_unit="nm"), [placed + [2, 0, 0]]
+        )
+        decoy["inspection"]["query"].name = "changed copy"
+        assert (
+            ph.validation.inspect_last_retrospective_ligand(3)["inspection"][
+                "query"
+            ].name
+            != "changed copy"
+        )
+        plots = getattr(view.addons.manager, "result_plots", None)
+        if plots is None:
+            with pytest.raises(RuntimeError, match="no floating result plots"):
+                ph.validation.plot_last_retrospective_scores()
+        else:
+            view.addons.enable("pharmacophoremt")
+            state = {"retrospective_plot_request": 1, "threshold": 1.0}
+            widget.handle_action(
+                view,
+                "plot_retrospective_scores",
+                {**state, "retrospective_token": first_result["token"]},
+            )
+            assert (
+                "latest retrospective cohort" in sent[-1]["retrospective_plot_status"]
+            )
+            widget.handle_action(
+                view,
+                "plot_retrospective_scores",
+                {**state, "retrospective_token": latest["token"]},
+            )
+            assert "Scores opened" in sent[-1]["retrospective_plot_status"]
+            (strict_chart,) = plots._message()["cards"]
+            assert [point["key"] for point in strict_chart["points"]] == ["0", "2"]
+            for invalid in (True, np.nan, -0.1, 1.1, "0.5"):
+                with pytest.raises(ValueError, match="threshold from 0 to 1"):
+                    ph.validation.plot_last_retrospective_scores(threshold=invalid)
+            assert plots._message()["cards"] == [strict_chart]
+            card_id = ph.validation.plot_last_retrospective_scores(threshold=0)
+            (all_scores,) = plots._message()["cards"]
+            assert card_id != strict_chart["id"]
+            assert [
+                (point["key"], point["value"]) for point in all_scores["points"]
+            ] == [("0", 1.0), ("2", 1.0), ("3", 0.0)]
         widget.handle_action(
             view, "export_validation_evidence", {"validation_file_request": 1}
         )
@@ -1474,12 +1525,11 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatc
         cohort = sent[-1]["loo_evidence"]
         assert [row["id"] for row in cohort["rounds"]] == ["0", "1", "2"]
         assert [row["fit"] for row in cohort["rounds"]] == [1.0, 1.0, 1.0]
-        plots = getattr(view.addons.manager, "result_plots", None)
         if plots is None:
             with pytest.raises(RuntimeError, match="no floating result plots"):
                 ph.validation.plot_last_leave_one_out_rounds()
         else:
-            view.addons.enable("pharmacophoremt")
+            assert plots._message()["cards"] == []
             widget.handle_action(
                 view,
                 "plot_loo_rounds",

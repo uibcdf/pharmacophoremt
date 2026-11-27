@@ -10,11 +10,11 @@ The active workspace is `MolI_dev@3.14`.
 
 ## Addon acceptance after 0.7.0
 
-Attached and recipe-reopened rankings and leave-one-out fits use the floating
-card for independent results from MolSysViewer `cdc5ee55`. Retrospective
-outcomes at an explicit score threshold are the next validation series to
-review. The provider sequence continues with logical shape identity across
-Undo and Redo, then canvas picks for individual glyphs and free placement.
+Attached and recipe-reopened rankings, leave-one-out fits and retrospective
+scores at a chosen threshold use the floating card for independent results
+from MolSysViewer `cdc5ee55`. MolSysViewer `65233aa3` supplies the experimental
+contracts for logical identity across Undo and Redo and individual glyph
+picks. Consumer qualification starts with scene history, then picks.
 [Integration sequence and checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
 
 The existing-view journey now verifies that replacing a source or changing

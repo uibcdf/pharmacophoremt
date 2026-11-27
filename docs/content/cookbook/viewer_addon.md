@@ -631,6 +631,25 @@ original held-out atoms in the evaluated structure.
 The native recipes explain [retrospective metrics](retrospective_validation.md)
 and [leave-one-out recall](ligand_based_modeler.md#leave-one-ligand-out).
 
+### Open retrospective poses at a score threshold
+
+With floating result plots available, set **Score threshold** and select
+**Plot scores at or above threshold**. Choose a point to open the original
+evaluated ligand and query in an independent view. The chart keeps its chosen
+threshold in the title. Open a new chart to use a different cutoff. At
+threshold zero the chart includes measured zeros. Failed evaluations remain
+in the table with their diagnostics. This also works after opening detached
+validation evidence.
+
+```python
+card = ph.validation.plot_last_retrospective_scores(threshold=0.5)
+result = ph.validation.inspect_last_retrospective_ligand(input_index=0)
+```
+
+The Python inspection uses the original input order, with actives followed
+by decoys. It returns the native evaluation and, for a scored ligand, an
+inspection for `ph.scene.prepare_pose()`.
+
 ### Open leave-one-out round fits
 
 After running leave-one-out or opening its validation evidence, select

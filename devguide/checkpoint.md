@@ -29,12 +29,18 @@ Attached and recipe-reopened rankings can open a floating card from the
 addon panel or Python using the experimental MolSysViewer contract in
 `cdc5ee55`. Each selection verifies the saved run identity before recovering
 the chosen pose. Leave-one-out fits also use the floating card with the
-native held-out input identity and captured placement.
-Logical shape references across Undo and Redo and per-glyph picking follow
-in the provider sequence, with free placement after picking.
+native held-out input identity and captured placement. Retrospective scores
+at or above the chosen threshold now open the exact evaluated placements
+from live or imported evidence.
+MolSysViewer `65233aa3` provides experimental logical shape references
+and per-glyph picking. Next, receive the logical reference through the
+existing two-overlay Studio history case. Then receive picking for batched
+sites. Free placement follows the picking contract.
 [Floating chart from a recipe](viewer_addon_workflow.md#open-a-floating-chart-from-a-ranking-recipe) ·
 [Floating leave-one-out chart](viewer_addon_workflow.md#open-leave-one-out-round-fits-in-a-floating-chart) ·
-[Provider sequence and receiving checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
+[Floating retrospective chart](viewer_addon_workflow.md#open-retrospective-poses-at-a-score-threshold) ·
+[Provider sequence and receiving checks](viewer_addon_redesign_plan.md#acceptance-review-after-070) ·
+[MolSysViewer handoff](https://git.uibcdf.org/MolI/molsysviewer/src/commit/65233aa3515f57fa6cebcc07036ab70ab8d9d2cd/devguide/checkpoints.md#shape-identity-across-undo-and-redo)
 
 The live two-window control verified simultaneous and independent
 model inspection, shared rendering, removal of closed widgets and

@@ -142,6 +142,51 @@ legacy H5MSM deprecation warning. Receptor run
 The compatibility run `a669a66e67ad4828978f96be5070ec02` has event digest
 `3786dd86c5f91adb0626c11787c4879f6618c368012ce18705df6e350d8c2515`.
 
+## Open retrospective poses at a score threshold
+
+The **Plot scores at or above threshold** action and
+`ph.validation.plot_last_retrospective_scores()` use the retained
+retrospective report and its exact ligand and query snapshots. All points
+with a native score greater than or equal to the cutoff are included in
+original input order. The card title records the active cutoff. A new chart
+replaces that validation card. A new report retires it and keeps any
+presented poses available.
+
+The table provides diagnostics for failed inputs, including at a threshold
+of zero. `ph.validation.inspect_last_retrospective_ligand(input_index)`
+can read the native evaluation for any input. Scored inputs have a
+detached pose inspection. The independent view uses the captured structure
+and evaluated query. The source view keeps its displayed structure and
+atom selection when opening poses from live or imported evidence.
+[Cookbook](../docs/content/cookbook/viewer_addon.md#open-retrospective-poses-at-a-score-threshold)
+
+The `floating_retrospective` Jupyter probe showed two tied active inputs at
+threshold 1 and selected the third original input by keyboard. Editing the
+panel threshold kept the already opened card's cutoff.
+The probe then reopened detached evidence while the source displayed
+structure 1. At threshold 0 it opened the zero-scoring decoy with its saved
+structure 0 coordinates. It kept the failed input out of the chart, retained
+the caller's glyph and blocked any new evaluation during inspection.
+
+Chromium `158.0.8127.36` passed with zero page errors on PharmacophoreMT
+`3f8436c` plus the scoped patch, Viewer `cdc5ee55` and MolSysMT `be9aadc06`.
+Peak sampled process-family RSS was 2,347 MiB using one logical CPU, one
+numerical thread and a monitored 3 GiB threshold. The receipt SHA-256 is
+`e40827d516fae97cd586a381d6442eb23faced924f12ab2df9dfe8fa35986046`.
+[Browser probe](../devtools/viewer_addon_browser_probe.mjs)
+
+The scoped source suite passed 239 cases on Viewer `cdc5ee55`. Controls
+cover the native zero score, detached query copying, cutoff endpoints,
+invalid thresholds and rejection of a superseded report token. The existing
+validation control passed on Viewer `44893ded`. Both runs used Python
+3.14.10 in `MolI_dev@3.14`, one logical CPU, one numerical thread and a
+3 GiB process address-space limit. Peak pytest RSS was 512,192 KiB and
+362,156 KiB respectively. The current run retained one legacy H5MSM
+deprecation warning. Receptor run `ffc286c96bac47b3b0f8265410fdcb45` has digest
+`40a62aa71871936f8ac277c1e845c32ab7eb601f20c1b6fd95f96fb19262738d`.
+The compatibility run `6ed8a67fd5434eca9d643af7fec4be97` has digest
+`335993cc5e0d70d202511a38694c10af3685b3a4bb69ac1317e1c3188a8934a9`.
+
 ## Review again after the molecular source changes
 
 When confirmation is rejected, **Build and evaluate** shows the diagnostic in

@@ -571,6 +571,10 @@ function render({ model, el }) {
           <label for="pharmt-validation-threshold">Score threshold</label>
           <input type="number" id="pharmt-validation-threshold" min="0" max="1" step="any" value="0.5" aria-describedby="pharmt-threshold-summary">
           <p id="pharmt-threshold-summary" aria-live="polite"></p>
+          <div id="pharmt-retrospective-plot-controls" hidden>
+            <button id="pharmt-retrospective-plot">Plot scores at or above threshold</button>
+            <p id="pharmt-retrospective-plot-status" role="status"></p>
+          </div>
           <div id="pharmt-threshold-table" class="pharmt-evidence-table"></div>
           <p id="pharmt-retrospective-status" role="status"></p>
         </div>
@@ -783,7 +787,7 @@ function render({ model, el }) {
     if (msg.validation_report !== undefined) {
       find("validation-report").textContent = msg.retrospective_evidence?.summary ?? msg.loo_evidence?.summary ?? msg.validation_report;
       find("export-validation-evidence").disabled = false;
-      showRetrospective(msg.retrospective_evidence);
+      showRetrospective(msg.retrospective_evidence, msg.result_plots_available);
       looRounds.show(msg.loo_evidence, msg.result_plots_available);
     }
     if (msg.validation_file_request === validationFileRequest) {
@@ -791,8 +795,10 @@ function render({ model, el }) {
       if (msg.validation_evidence_json) downloadJson(msg.validation_evidence_json, "pharmacophoremt-validation.json");
     }
     looRounds.update(msg);
-    if (msg.retrospective_token === retrospective?.token && msg.retrospective_status !== undefined) {
-      find("retrospective-status").textContent = msg.retrospective_status;
+    if (msg.retrospective_token === retrospective?.token) {
+      if (msg.retrospective_status !== undefined) find("retrospective-status").textContent = msg.retrospective_status;
+      if (msg.retrospective_plot_request === retrospectivePlotRequest && msg.retrospective_plot_status !== undefined)
+        find("retrospective-plot-status").textContent = msg.retrospective_plot_status;
     }
     if (msg.project_status !== undefined) find("project-status").textContent = msg.project_status;
     if (msg.project_view !== undefined) showProjectView(msg.project_view);
@@ -1079,12 +1085,16 @@ function render({ model, el }) {
   }
 
   let retrospective = null;
+  let retrospectivePlotRequest = 0;
 
-  function showRetrospective(receipt) {
+  function showRetrospective(receipt, canPlot) {
     if (receipt?.token === retrospective?.token) return;
     retrospective = receipt;
     find("retrospective-evidence").hidden = !receipt;
+    find("retrospective-plot-controls").hidden = !canPlot;
+    ++retrospectivePlotRequest;
     find("retrospective-status").textContent = "";
+    find("retrospective-plot-status").textContent = "";
     find("validation-threshold").value = "0.5";
     renderThreshold();
   }
@@ -1127,13 +1137,26 @@ function render({ model, el }) {
       }
     }
     const counts = retrospective.counts;
+    find("retrospective-plot").disabled = !valid || active + decoy === 0;
     find("threshold-summary").textContent = valid ?
       `${active} of ${counts.active} scored actives and ${decoy} of ${counts.decoy} scored decoys at or above · ${counts.unscored} unscored` :
       "Enter a score threshold from 0 to 1.";
     container.append(table);
   }
 
-  find("validation-threshold").addEventListener("input", renderThreshold, listen);
+  find("validation-threshold").addEventListener("input", () => {
+    ++retrospectivePlotRequest;
+    find("retrospective-plot-status").textContent = "";
+    renderThreshold();
+  }, listen);
+  find("retrospective-plot").addEventListener("click", () => {
+    if (!retrospective) return;
+    send("plot_retrospective_scores", {
+      retrospective_token: retrospective.token,
+      retrospective_plot_request: ++retrospectivePlotRequest,
+      threshold: find("validation-threshold").valueAsNumber,
+    });
+  }, listen);
   find("threshold-table").addEventListener("click", event => {
     const button = event.target.closest("button[data-input-index]");
     if (!button || !retrospective) return;
@@ -2451,11 +2474,16 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     validation_plan=str(exc)[:1000],
                 )
                 return
-            if action == "select_retrospective_ligand":
+            if action in {"plot_retrospective_scores", "select_retrospective_ligand"}:
+                field = (
+                    "retrospective_plot_status"
+                    if action == "plot_retrospective_scores"
+                    else "retrospective_status"
+                )
                 self._refresh_workspace(
                     workspace,
-                    retrospective_token=values.get("retrospective_token"),
-                    retrospective_status=str(exc)[:1000],
+                    **self._retrospective_action_state(values),
+                    **{field: str(exc)[:1000]},
                 )
                 return
             if action in _LOO_ACTIONS:
@@ -2616,25 +2644,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             return self._review_validation(workspace, values)
         elif action == "run_validation":
             return self._run_validation(workspace, values)
-        elif action == "select_retrospective_ligand":
-            validation = workspace._last_panel_validation
-            retained = workspace._last_panel_validation_scope
-            token = values.get("retrospective_token")
-            if (
-                validation is None
-                or validation["method"] != "retrospective"
-                or token != retained["evidence"]["token"]
-            ):
-                raise ValueError(
-                    "Choose a ligand from the latest retrospective cohort."
-                )
-            atoms = workspace.validation.select_last_retrospective_ligand(
-                values.get("input_index")
-            )
-            state = {
-                "retrospective_token": token,
-                "retrospective_status": f"Selected {len(atoms)} ligand atoms.",
-            }
+        elif action in {"plot_retrospective_scores", "select_retrospective_ligand"}:
+            state = self._retrospective_action(workspace, action, values)
         elif action in _LOO_ACTIONS:
             state = self._loo_action(view, workspace, action, values)
         elif action == "export_validation_evidence":
@@ -3587,6 +3598,36 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             validation_request=values.get("validation_request"),
             validation_plan="Validation complete.",
         )
+
+    @staticmethod
+    def _retrospective_action_state(values):
+        return {
+            "retrospective_token": values.get("retrospective_token"),
+            "retrospective_plot_request": values.get("retrospective_plot_request"),
+        }
+
+    def _retrospective_action(self, workspace, action, values):
+        state = self._retrospective_action_state(values)
+        validation = workspace._last_panel_validation
+        retained = workspace._last_panel_validation_scope
+        if (
+            validation is None
+            or validation["method"] != "retrospective"
+            or state["retrospective_token"] != retained["evidence"]["token"]
+        ):
+            raise ValueError("Choose a ligand from the latest retrospective cohort.")
+        if action == "plot_retrospective_scores":
+            workspace.validation.plot_last_retrospective_scores(
+                threshold=values.get("threshold")
+            )
+            return {
+                **state,
+                "retrospective_plot_status": "Scores opened on the source canvas.",
+            }
+        atoms = workspace.validation.select_last_retrospective_ligand(
+            values.get("input_index")
+        )
+        return {**state, "retrospective_status": f"Selected {len(atoms)} ligand atoms."}
 
     @staticmethod
     def _loo_action_state(action, values):

@@ -510,6 +510,86 @@ async function inspectFloatingLeaveOneOut(){
  results.push({control:'A measured zero is plotted at its original input index, and rounds without hypotheses are counted separately.'});
 }
 
+async function inspectFloatingRetrospective(){
+ await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await selectAddonOn(page);
+ const panel = page.locator('.pharmt-panel');
+ await panel.getByText('Validate prepared ligands',{exact:true}).click();
+ await panel.locator('#pharmt-model').selectOption({index:1});
+ const selections = [0,3,6,9].map(index => `atom_index >= ${index} and atom_index < ${index + 3}`);
+ await panel.getByLabel('Active ligand selections, one per line',{exact:true}).fill(selections.slice(0,3).join('\n'));
+ await panel.getByLabel('Decoy ligand selections, one per line',{exact:true}).fill(selections[3]);
+ await cell([
+  'from pharmacophoremt.screening import PoseEvaluator',
+  'from pharmacophoremt._private.smonitor.exceptions import PoseEvaluationError',
+  'evaluate = PoseEvaluator.evaluate',
+  'def fail_one(self, molecular_system, *, pose_id, **options):',
+  '    if pose_id == 1:',
+  '        raise PoseEvaluationError(pose_id=pose_id, stage="recognition", reason="fixture recognition failure")',
+  '    return evaluate(self, molecular_system, pose_id=pose_id, **options)',
+  'PoseEvaluator.evaluate = fail_one',
+ ].join('\n'), 'True');
+ await panel.getByRole('button',{name:'Review validation',exact:true}).click();
+ await panel.getByRole('button',{name:'Run reviewed validation',exact:true}).click();
+ await panel.locator('#pharmt-validation-report').filter({hasText:'3 of 4 evaluated · 1 failed'}).waitFor();
+ const threshold = panel.getByLabel('Score threshold',{exact:true});
+ const plot = panel.getByRole('button',{name:'Plot scores at or above threshold',exact:true});
+ await threshold.fill('');
+ assert.equal(await plot.isDisabled(),true);
+ await threshold.fill('1');
+ await plot.click();
+ await panel.locator('#pharmt-retrospective-plot-status').filter({hasText:'Scores opened'}).waitFor();
+ const chart = page.getByRole('region',{name:'Retrospective scores ≥ 1.0',exact:true});
+ await threshold.fill('0');
+ await chart.waitFor();
+ assert.equal(await chart.getByRole('button',{name:/checked_pose_coverage@1/}).count(),2);
+ await cell([
+  'saved = ph.validation.export_panel_evidence()',
+  'def no_recalculation(*args, **kwargs):',
+  '    raise AssertionError("Opening retained evidence must not rerun evaluation.")',
+  'PoseEvaluator.evaluate = no_recalculation',
+  'view.set_panel_mode("addons", expanded=False)',
+ ].join('\n'), 'True');
+ const first = chart.getByRole('button',{name:'Active 1 · checked_pose_coverage@1 1',exact:true});
+ const third = chart.getByRole('button',{name:'Active 3 · checked_pose_coverage@1 1',exact:true});
+ await first.focus();
+ await first.press('ArrowRight');
+ assert.equal(await third.evaluate(button => document.activeElement === button),true);
+ await third.press('Enter');
+ const activeTitle = 'Active 3 · source structure 0';
+ await page.locator('[data-molsysviewer-result]').filter({hasText:activeTitle}).locator('canvas').waitFor();
+ const opened = await cell([
+  'host = view.addons.manager.presentations',
+  'record, = host.records()',
+  'child = host.get(record["id"])',
+  'retained = ph.validation.inspect_last_retrospective_ligand(2)',
+  'coords = puw.get_value(msm.get(child.molsys, coordinates=True), to_unit="nm").round(8).tolist()',
+ ].join('\n'), '[record["title"], coords, retained["ligand_atom_indices"], len(child.shapes.tags()) == retained["inspection"]["query"].n_interaction_sites]');
+ assert.deepEqual(opened,[activeTitle,[[[0,0,0],[0.15,0,0],[0.3,0,0]]],[6,7,8],true]);
+ results.push({control:'The inclusive threshold held two equal scores and opened Active 3 by original input identity.',opened});
+
+ const detached = await cell([
+  'view.set_structure(1)',
+  'ph.validation.open_panel_evidence(saved)',
+  'failed = ph.validation.inspect_last_retrospective_ligand(1)',
+ ].join('\n'), '[host.records()[0]["id"] == record["id"], failed["inspection"], failed["evaluation"]["status"]]');
+ assert.deepEqual(detached,[true,null,'failed']);
+ await chart.waitFor({state:'detached'});
+ await cell('host.close(record["id"])\ncard = ph.validation.plot_last_retrospective_scores(threshold=0)', 'True');
+ const restoredChart = page.getByRole('region',{name:'Retrospective scores ≥ 0.0',exact:true});
+ const zero = restoredChart.getByRole('button',{name:'Decoy 1 · checked_pose_coverage@1 0',exact:true});
+ await zero.click();
+ assert.equal(await restoredChart.getByRole('button',{name:/checked_pose_coverage@1/}).count(),3);
+ const negativeTitle = 'Decoy 1 · source structure 0';
+ await page.locator('[data-molsysviewer-result]').filter({hasText:negativeTitle}).locator('canvas').waitFor();
+ const restored = await cell([
+  'record, = host.records()',
+  'coords = puw.get_value(msm.get(host.get(record["id"]).molsys, coordinates=True), to_unit="nm").round(8).tolist()',
+ ].join('\n'), '[record["title"], coords, view.current_structure_index, view.shapes.tags()]');
+ assert.deepEqual(restored,[negativeTitle,[[[2,0,0],[2.15,0,0],[2.3,0,0]]],1,['unrelated-control']]);
+ results.push({control:'The imported cohort plotted a measured zero and reopened its exact decoy without rerunning evaluation.',restored});
+}
+
 async function validateCohortAndPlot(){
  await page.getByText('Validate prepared ligands',{exact:true}).click();
  await page.locator('#pharmt-model').selectOption({index:1});
@@ -1979,7 +2059,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','floating_saved_ranking','floating_replayed_ranking','floating_loo_rounds','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','floating_saved_ranking','floating_replayed_ranking','floating_loo_rounds','floating_retrospective','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation' && !await addonTab.isVisible()) {
    await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -2012,6 +2092,8 @@ try{
   await validateCohortAndPlot();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'floating_loo_rounds') {
   await inspectFloatingLeaveOneOut();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'floating_retrospective') {
+  await inspectFloatingRetrospective();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'linked_frame_scores') {
   await inspectLinkedFrameScores();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace_project') {

@@ -449,8 +449,12 @@ includes every input, including rounds without a fitted value.
 The retrospective panel accepts a score threshold and exposes the native
 outcomes behind the cut. It projects the original ligand atoms only in
 the evaluated view and displays unsuccessful inputs with their diagnostics.
+The floating chart opens a captured placement and evaluated query for any
+scored input meeting the cutoff, including a measured zero when the cutoff
+is zero. Imported reports use their embedded ligand snapshots.
 ROC or enrichment selections can inspect a set of outcomes at a threshold.
-[Retrospective thresholds](viewer_addon_workflow.md#inspect-retrospective-outcomes-at-a-score-threshold)
+[Retrospective thresholds](viewer_addon_workflow.md#inspect-retrospective-outcomes-at-a-score-threshold) ·
+[Floating retrospective chart](viewer_addon_workflow.md#open-retrospective-poses-at-a-score-threshold)
 The PharmacophoreMT panel offers a ranked score chart with exact saved work
 identities for attached runs and replayed ranking recipes. It delegates
 available independent poses to the public Viewer presentation service.
@@ -469,8 +473,8 @@ availability reason.
 The attached-run journey exercises tied scores, unavailable geometry,
 superseded activation and card closure. The replay route resolves relocated
 files against the original recipe and opens an independent saved pose.
-The leave-one-out route opens an independent pose from both live and imported
-validation evidence. Evaluate the retrospective threshold route next.
+Both leave-one-out and retrospective threshold charts open independent
+poses from live and imported validation evidence.
 [Attached ranking workflow](viewer_addon_workflow.md#open-saved-results-in-a-floating-chart) ·
 [Recipe ranking workflow](viewer_addon_workflow.md#open-a-floating-chart-from-a-ranking-recipe)
 
@@ -628,23 +632,30 @@ next development candidate.
 | Molecular source review | The panel rejects confirmation after a structure change or system replacement, retains the earlier evaluation and accepts a fresh review of the current source. | Carry the tested workflow into the selected candidate's validation. [Source review](viewer_addon_workflow.md#review-again-after-the-molecular-source-changes) |
 | Studio shape history | Rename, deletion, Undo and explicit redraw preserve separate models and caller graphics in the live browser. The addon refuses ambiguous restored figures. | Automatic recovery of the previously registered shape needs a public Viewer reference. [Studio workflow](viewer_addon_workflow.md#edit-addon-shapes-in-studio) · [MolSysViewer #375](https://git.uibcdf.org/MolI/molsysviewer/issues/375) |
 | Window lifecycle | A live panel-only window and a canvas popup keep independent inspections. Closing either releases its widgets, a delayed response from the closed panel is discarded, and the remaining window can act. | Carry the tested lifecycle into the selected candidate's validation. [Popup lifecycle](viewer_addon_workflow.md#use-the-addon-from-two-windows) |
-| Floating result chart | The panel and Python open the public Viewer card for attached and recipe-reopened rankings and for scored leave-one-out rounds. | Review the retrospective threshold route for independent placement inspection. [Floating ranking](viewer_addon_workflow.md#open-saved-results-in-a-floating-chart) · [Floating round fits](viewer_addon_workflow.md#open-leave-one-out-round-fits-in-a-floating-chart) |
+| Floating result chart | The panel and Python open independent Viewer cards from attached and recipe-reopened rankings, leave-one-out rounds and retrospective threshold outcomes. | Carry the verified journeys into full source and installed candidate qualification. [Floating ranking](viewer_addon_workflow.md#open-saved-results-in-a-floating-chart) · [Floating round fits](viewer_addon_workflow.md#open-leave-one-out-round-fits-in-a-floating-chart) · [Floating retrospective chart](viewer_addon_workflow.md#open-retrospective-poses-at-a-score-threshold) |
 | Authoring and modeling | Explicit coordinates, molecular anchors, oriented disks, and aligned, aligned-clique and rigid consensus are available. The Case H Python and panel paths verify the association and preserve the region, context and retained projection. | Free placement, dragging and batch picking depend on host delivery. [Case H panel](viewer_addon_workflow.md#open-the-saved-bindingsite-case-h) · [MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366) |
 | Evaluation and comparison | Placed and fitted pose inspection, site-level comparison, saved ranking and comparison replay. The exact local wheels pass the public Python route and native Qt rendering of the evaluated state in an independent pose. | The floating card for independent result identities remains with Viewer. [Pose chemistry](viewer_addon_workflow.md#display-an-evaluated-chemical-state) · [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362) |
 | Screening and validation | Prepared screening has interrupt, recover and export evidence. The three-record PubChem3D pilot, paired-run metrics, retrospective thresholds and leave-one-out evidence are available. | Broader acquisition and collection handling remain provider work. [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646) · [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664) |
 | Reproducibility and delivery | Portable validation passed scoped source, browser, installed-wheel and Qt receiving on the recorded revisions. | Combine the exact candidate, provider and artifact receipts, and complete the scheduled source and installed checks. [Portable validation](viewer_addon_workflow.md#share-and-reopen-validation-evidence) · [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) |
 
 The experimental result card from #362 is integrated for both saved-run
-ranking routes and leave-one-out rounds. The next contract in #375 resolves
-a logical shape reference across Undo
+ranking routes, leave-one-out rounds and retrospective threshold outcomes.
+Viewer `65233aa3` includes #375's experimental `Shape.reference` and
+`view.shapes.resolve()` for logical shape identity across Undo
 and Redo. Its tests distinguish a restored shape from a new shape with the
 same label and check a second shape reconstructed by Undo. For #366, the
-first delivery enables stable picks of individual glyphs within a batch.
+first delivery enables stable picks of individual glyphs within a batch
+and is present in the same revision.
 Free placement follows with an explicit plane or depth rule and a preview
 with physical units. PharmacophoreMT commits the model change on confirmation.
 [Independent result card](https://git.uibcdf.org/MolI/molsysviewer/issues/362) ·
 [Logical shape reference](https://git.uibcdf.org/MolI/molsysviewer/issues/375) ·
 [Canvas selection and placement](https://git.uibcdf.org/MolI/molsysviewer/issues/366)
+
+Receive the logical-reference contract on the two-model Studio history case.
+Check the restored shape, its untouched witness and a new shape with the same
+tag. Then receive per-glyph keys on the same provider revision.
+[Viewer handoff](https://git.uibcdf.org/MolI/molsysviewer/src/commit/65233aa3515f57fa6cebcc07036ab70ab8d9d2cd/devguide/checkpoints.md#shape-identity-across-undo-and-redo)
 
 Viewer #367 delivered explicit chemical-state projection in `44893ded`.
 Viewer #369 is closed and has a separate Qt startup receiving receipt.
