@@ -15,6 +15,23 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Ixtlilton admission recheck — 2026-11-26
+
+The site queue still shows the `04af3dd` request waiting for an
+operator-confirmed start and stop time. The candidate review also
+identified the later addon work for exact-source receiving once a turn
+is agreed. The preflight found about 39 GiB available RAM and no active
+swap or memory pressure. A short transient user service confirmed
+`cpu.max=400000 100000`, `memory.high=10737418240`,
+`memory.max=12884901888` and `pids.max=128`. Full source and installed
+qualification still need a confirmed, disk-backed turn. The new Case H
+import passed 147 scoped source cases and the linked-view Jupyter
+journey. Earlier scoped receipts retain their original commit and
+provider identities.
+[Site coordination](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1) ·
+[Case H](../viewer_addon_workflow.md#open-the-saved-bindingsite-case-h) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Evaluated pose chemistry and addon acceptance — 2026-11-26
 
 The evaluated-pose increment passed 174 scoped source cases with Viewer

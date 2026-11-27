@@ -1,5 +1,48 @@
 # MolSysViewer addon workflow
 
+## Open the saved BindingSite Case H
+
+The panel's **Open a BindingSite association** task accepts the saved Site
+and its exact native hypothesis as two explicitly selected JSON files.
+`ph.models.import_binding_site()` uses BindingMT's public Site reader
+and `load_pharmacophore()` to check the association. BindingMT is an
+optional dependency and imports on this route. The addon registers the
+native hypothesis as a model revision. **Show** draws its saved coordinates
+on request. **Inspect sites** and `ph.models.describe()` recover the
+detached historical provenance. A current molecular assessment has its own
+workflow. [User workflow](../docs/content/cookbook/viewer_addon.md#open-a-saved-bindingsite-association) ·
+[Case H handoff](archive/binding_site_regional_case.md)
+
+The live `binding_site` scenario on 2026-11-26 started with a linked
+`Pharmacophore.show("pharmacophoremt")` call and the three-atom water
+source. It prepared S1 through BindingMT and blocked feature recognition
+before opening it in the panel. The controls refused a valid JSON
+hypothesis whose bytes differed by one newline, verified membership
+`[1]`, recognition context `[0, 1, 2]` and retained donor `[1, 0]`, then
+displayed the complementary acceptor at `[0.28, 0, 0] nm` with radius
+`0.02 nm`. Remounting retained the association and the exact native
+geometry. The parent molecular identity, pre-existing linked overlay
+and caller-owned sphere stayed in the scene.
+
+Chromium 158.0.8127.36 in Jupyter reported no page errors on Viewer
+`44893ded`, MolSysMT `be9aadc06` and BindingMT `c25e01e`. The initial
+test confused the linked overlay handle with a registered model revision.
+The corrected test checks both independently. Peak sampled process-family
+RSS was 2,177 MiB on one allowed CPU and one numerical thread within a
+monitored 3 GiB stop threshold. The browser receipt SHA-256 is
+`6ca8f50ef123dce5a3452ccb4fb957790732621f8150a3d9bb5789d4aa6e0d1e`,
+and the rendered capture SHA-256 is
+`661a856063c3bf6fa8ad837d560a1c5693da69b58f4d9daf68bb0306ed22950e`.
+[Linked `show()` tracking](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
+
+The addon, Case H, reference-ligand and receptor-projection modules
+passed 147 source cases in 48.76 seconds on Python 3.14.10 in
+`MolI_dev@3.14`, with one existing legacy H5MSM warning. Peak process
+RSS was 511,924 KiB under the same CPU/thread limits and a 3 GiB
+per-process address-space limit. Pytest Receptor run
+`367ed65398fb47a9a0261dfe5884be98` has event digest
+`0e17934c1b8eaf79aeb711f911ac18ac39431c5c8b7307778f5035964c3e3513`.
+
 ## Display an evaluated chemical state
 
 Independent original and fitted poses open with the exact evaluated state

@@ -953,6 +953,55 @@ async function inspectEralphaComplex(){
  await page.screenshot({path:base+'/eralpha-complex-journey.png'});
 }
 
+async function inspectBindingSiteAssociation(){
+ const initial = await cell('view.set_panel_mode("addons", expanded=True)',
+  '[view.molsys.get_n_atoms(), len(view.shapes.tags()), len(ph._overlays), ph._frame_source_identity()]');
+ assert.deepEqual(initial.slice(0,3),[3,3,1]);
+ await selectAddonOn(page);
+ await page.getByText('Open a BindingSite association',{exact:true}).click();
+ const site = page.getByLabel('Saved BindingSite JSON',{exact:true});
+ const hypothesis = page.getByLabel('Exact hypothesis JSON',{exact:true});
+ const open = page.getByRole('button',{name:'Open association',exact:true});
+ const status = page.locator('#pharmt-binding-site-status');
+ await open.click();
+ await status.filter({hasText:'Choose both JSON documents'}).waitFor();
+ await site.setInputFiles(base+'/notebooks/site-S1.json');
+ const original = fs.readFileSync(base+'/notebooks/hypothesis-H.json');
+ await hypothesis.setInputFiles({
+  name:'changed.json',mimeType:'application/json',buffer:Buffer.concat([original,Buffer.from('\n')]),
+ });
+ await open.click();
+ await status.filter({hasText:'exact saved hypothesis bytes'}).waitFor();
+ assert.deepEqual(await cell('', '[len(ph._models),len(view.shapes.tags())]'),[0,3]);
+ await hypothesis.setInputFiles(base+'/notebooks/hypothesis-H.json');
+ await open.click();
+ await status.filter({hasText:'Retained projection source atoms [[1, 0]]'}).waitFor();
+ assert.match(await status.textContent(),/Original region atoms \[1\]/);
+ assert.match(await status.textContent(),/Recognition context atoms \[0, 1, 2\]/);
+ assert.match(await status.textContent(),/Current molecular applicability has not been assessed/);
+ const revision = await page.locator('#pharmt-model').inputValue();
+ assert.deepEqual(await cell('', '[len(ph._models),len(view.shapes.tags())]'),[1,3]);
+ await page.getByRole('button',{name:'Show',exact:true}).click();
+ await page.locator('#pharmt-work-status').filter({hasText:'Display: sphere'}).waitFor();
+ const shown = await cell([
+  `model_id = ${JSON.stringify(revision)}`,
+  'site, = ph.models.get(model_id).interaction_sites',
+  'shape = ph._overlays[model_id]["records"][0]["layer"]',
+ ].join('\n'),
+ '[len(view.shapes.tags()), shape.tag in view.shapes.tags(), puw.get_value(site.center, to_unit="nm").tolist(), float(puw.get_value(site.radius, to_unit="nm")), view.shapes.contains("unrelated-control"), ph._frame_source_identity()]');
+ assert.deepEqual(shown.slice(0,5),[4,true,[0.28,0,0],0.02,true]);
+ assert.deepEqual(shown[5],initial[3]);
+ await page.locator('canvas').first().screenshot({path:base+'/binding-site-case-h.png'});
+ await remount();
+ await page.locator('#pharmt-model').selectOption(revision);
+ await page.getByRole('button',{name:'Inspect sites',exact:true}).click();
+ await page.locator('#pharmt-sites').filter({hasText:'Retained projection source atoms [[1, 0]]'}).waitFor();
+ assert.deepEqual(await cell('', '[len(ph._models),len(view.shapes.tags())]'),[1,4]);
+ results.push({control:'Pharmacophore.show opened the original system and its linked overlay',atoms:initial[0]});
+ results.push({control:'the panel refused changed hypothesis bytes, kept the saved provenance, and only rendered the registered hypothesis on request',sourceUnchanged:true});
+ results.push({control:'the native hypothesis retained its geometry and original region, context and retained projection across remount',center:shown[2],radius:shown[3]});
+}
+
 async function inspectEmptyCanvas(){
  page.setDefaultTimeout(20000);
  const openAddon = async () => {
@@ -1490,7 +1539,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','empty_canvas','model_comparison'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation' && !await addonTab.isVisible()) {
    await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -1544,6 +1593,8 @@ try{
   await inspectHostPopups();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'eralpha_complex') {
   await inspectEralphaComplex();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'binding_site') {
+  await inspectBindingSiteAssociation();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'empty_canvas') {
   await inspectEmptyCanvas();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {

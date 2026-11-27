@@ -20,6 +20,7 @@ LIBRARIES = {
     "yaml": {"type": "hard", "pypi": "PyYAML"},
     "nglview": {"type": "hard", "pypi": "nglview"},
     "molsysviewer": {"type": "soft", "pypi": "molsysviewer"},
+    "bindingmt": {"type": "soft", "pypi": "bindingmt"},
     "ackredit": {"type": "soft", "pypi": "ackredit"},
 }
 

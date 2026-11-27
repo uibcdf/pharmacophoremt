@@ -521,17 +521,78 @@ def test_linked_show_and_native_ligand_workflow():
     source = benzene()
     direct = _make_pharmacophore()
     direct.molecular_system = source
-    view = direct.show()
-    assert view.molsys is not None
-    workspace = view.addons.pharmacophoremt
-    model = workspace.modeler.from_ligand(selection="all", features=["aromatic ring"])
-    assert model.interaction_sites[0].shape_name == "disk"
-    key = workspace.models.add(model)
-    assert workspace.scene.show(key) == key
-    assert workspace._overlays[key]["records"][0]["profile"] == "disk outline"
-    report = workspace.screening.evaluate(key, selection="all")
-    assert report["status"] == "matched"
-    assert report["assignments"][0]["atom_indices"] == list(range(6))
+    with direct.show("pharmacophoremt") as view:
+        assert view.molsys.get_n_atoms() == 6
+        workspace = view.addons.pharmacophoremt
+        (linked_overlay,) = workspace._overlays.values()
+        assert len(linked_overlay["records"]) == direct.n_interaction_sites
+        model = workspace.modeler.from_ligand(
+            selection="all", features=["aromatic ring"]
+        )
+        assert model.interaction_sites[0].shape_name == "disk"
+        key = workspace.models.add(model)
+        assert workspace.scene.show(key) == key
+        assert workspace._overlays[key]["records"][0]["profile"] == "disk outline"
+        report = workspace.screening.evaluate(key, selection="all")
+        assert report["status"] == "matched"
+        assert report["assignments"][0]["atom_indices"] == list(range(6))
+
+
+def test_binding_site_import_retains_detached_evidence_without_display(monkeypatch):
+    from molsysviewer_pharmacophoremt import workspace as workspace_module
+
+    def reader(site_json, hypothesis_json):
+        if hypothesis_json != "exact":
+            raise ValueError("Supply the exact saved hypothesis bytes.")
+        return _make_pharmacophore(), {
+            "site": {"content_sha256": site_json},
+            "association": {
+                "region": {"projection": {"entries": [{"source_atom_indices": [1]}]}},
+                "recognition": {
+                    "evaluation": {"selected_atom_indices": [0, 1, 2]},
+                    "retained": [{"source_atom_indices": [1, 0]}],
+                },
+            },
+            "current_assessment": "not_performed",
+        }
+
+    monkeypatch.setattr(workspace_module, "_read_binding_site", reader)
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        workspace = view.addons.pharmacophoremt
+        view.shapes.add_sphere(tag="caller")
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        replies = []
+        widget.send = replies.append
+        files = {"site_json": "site", "hypothesis_json": "altered"}
+        widget.handle_action(view, "import_binding_site", files)
+        assert "exact saved hypothesis" in replies[-1]["binding_site_status"]
+        assert replies[-1]["models"] == []
+        files["hypothesis_json"] = "exact"
+        widget.handle_action(view, "import_binding_site", files)
+        key = replies[-1]["selected"]
+        assert "Original region atoms [1]" in replies[-1]["binding_site_status"]
+        assert (
+            "Recognition context atoms [0, 1, 2]" in replies[-1]["binding_site_status"]
+        )
+        assert (
+            "Retained projection source atoms [[1, 0]]"
+            in replies[-1]["binding_site_status"]
+        )
+        assert view.shapes.tags() == ["caller"]
+        report = workspace.models.describe(key)["binding_site"]
+        assert report["current_assessment"] == "not_performed"
+        report["association"].clear()
+        assert workspace.models.describe(key)["binding_site"]["association"]
+        widget.handle_action(view, "import_binding_site", files)
+        assert replies[-1]["selected"] == key
+        assert len(replies[-1]["models"]) == 1
+        files["hypothesis_json"] = "altered"
+        widget.handle_action(view, "import_binding_site", files)
+        assert "exact saved hypothesis" in replies[-1]["binding_site_status"]
+        assert len(replies[-1]["models"]) == 1
+        widget.handle_action(view, "show_model", {"model_id": key})
+        assert len(view.shapes.tags()) == 3
 
 
 @pytest.mark.parametrize("export_route", ["download", "save"])

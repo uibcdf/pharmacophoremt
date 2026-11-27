@@ -19,6 +19,7 @@ from argdigest import DigestConfig, FunctionContract, arg_digest
 
 from pharmacophoremt import Pharmacophore, io, modeler, screening, validation
 from pharmacophoremt import pyunitwizard as puw
+from pharmacophoremt._private.binding_site import _read_binding_site
 from pharmacophoremt.comparison import compare_pharmacophores
 from pharmacophoremt.interaction_site import InteractionSite
 from pharmacophoremt.interaction_site.shape import (
@@ -52,6 +53,7 @@ _METHODS = {
         "add",
         "get",
         "describe",
+        "import_binding_site",
         "open",
         "save",
         "import_json",
@@ -259,6 +261,7 @@ class PharmacophoreWorkspace:
         self._view_ref = ref(view)
         self._models = {}
         self._opened = {}
+        self._binding_site_reports = {}
         self._overlays = {}
         self._saved_runs = {}
         self._prepared_runs = {}
@@ -599,6 +602,10 @@ class Models:
         """Return an inspection record for the registered revision."""
         model = self._workspace._models[model_id]
         summary = pharmacophore_payload(model)
+        if model_id in self._workspace._binding_site_reports:
+            summary["binding_site"] = deepcopy(
+                self._workspace._binding_site_reports[model_id]
+            )
         for site, row in zip(model.interaction_sites, summary["sites"]):
             metadata = site.metadata
             if (
@@ -615,6 +622,27 @@ class Models:
                     and isinstance(member.get("ligand_id"), str)
                 ]
         return summary
+
+    @arg_digest(config=_CONFIG)
+    def import_binding_site(self, site_json, hypothesis_json, *, skip_digestion=False):
+        """Register an exact saved hypothesis and its detached BindingSite evidence.
+
+        BindingMT verifies the association and the supplied hypothesis bytes.
+        The saved geometry is available for explicit display. Use a separate
+        molecular assessment to establish applicability to a current view.
+        """
+        work = self._workspace
+        work._view()
+        model, report = _read_binding_site(site_json, hypothesis_json)
+        identity = ("binding-site", report["site"]["content_sha256"])
+        key = work._opened.get(identity)
+        if key is None:
+            key = uuid4().hex
+            work._models[key] = modeler.copy_pharmacophore(model)
+            work._binding_site_reports[key] = report
+            work._opened[identity] = key
+            work._notify()
+        return key
 
     @arg_digest(config=_CONFIG)
     def import_json(self, text, *, show=True, skip_digestion=False):

@@ -195,6 +195,13 @@ function render({ model, el }) {
         <p id="pharmt-overlay-status" role="status"></p>
       </details>
       <details class="pharmt-task">
+        <summary>Open a BindingSite association</summary>
+        <label>Saved BindingSite JSON <input id="pharmt-binding-site-file" type="file" accept=".json,application/json"></label>
+        <label>Exact hypothesis JSON <input id="pharmt-binding-hypothesis-file" type="file" accept=".json,application/json"></label>
+        <button id="pharmt-import-binding-site">Open association</button>
+        <pre id="pharmt-binding-site-status" aria-live="polite"></pre>
+      </details>
+      <details class="pharmt-task">
         <summary>Save and reopen a project</summary>
         <p>Use paths on the Python host. When reopening, files default to the manifest folder.</p>
         <label>Project manifest path <input id="pharmt-project-path" placeholder="project.json"></label>
@@ -788,6 +795,7 @@ function render({ model, el }) {
     if (msg.pose_views) fitPoses.show(msg.pose_views);
     if (msg.review_request != null && msg.review_request !== reviewRequest) return;
     if (msg.message !== undefined) find("work-status").textContent = msg.message;
+    if (msg.binding_site_status !== undefined) find("binding-site-status").textContent = msg.binding_site_status;
     if (msg.overlay_status !== undefined) find("overlay-status").textContent = msg.overlay_status;
     if (msg.result !== undefined) find("result").textContent = msg.result;
     if (msg.last_placed !== undefined) {
@@ -1803,6 +1811,28 @@ function render({ model, el }) {
     }
     if (mounted) find("file").value = "";
   }, listen);
+  const bindingImport = find("import-binding-site");
+  bindingImport.addEventListener("click", async () => {
+    const status = find("binding-site-status");
+    const files = [find("binding-site-file").files[0], find("binding-hypothesis-file").files[0]];
+    if (files.some(file => !file || !file.size || file.size > 2 * 1024**2)) {
+      status.textContent = "Choose both JSON documents, each up to 2 MiB.";
+      return;
+    }
+    bindingImport.disabled = true;
+    status.textContent = "Checking the saved association…";
+    try {
+      const decoder = new TextDecoder("utf-8", {fatal: true, ignoreBOM: true});
+      const [site_json, hypothesis_json] = await Promise.all(files.map(async file =>
+        decoder.decode(await file.arrayBuffer())
+      ));
+      if (mounted) send("import_binding_site", {site_json, hypothesis_json});
+    } catch (error) {
+      if (mounted) status.textContent = String(error);
+    } finally {
+      if (mounted) bindingImport.disabled = false;
+    }
+  }, listen);
   for (const button of el.querySelectorAll('[data-action]:not([data-action="prepare_compared_pose"], [data-action="prepare_loo_pose"])')) {
     button.addEventListener("click", () => {
       const id = button.dataset.action;
@@ -2278,6 +2308,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
+            if action == "import_binding_site":
+                self._refresh_workspace(workspace, binding_site_status=str(exc)[:1000])
+                return
             if action in _PLACED_EVIDENCE_ACTIONS:
                 prefix = (
                     "score" if values.get("evidence_source") == "score" else "placed"
@@ -2424,6 +2457,16 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 )
             model_id = workspace.models.import_json(text)
             state = self._shown(workspace, model_id)
+        elif action == "import_binding_site":
+            model_id = workspace.models.import_binding_site(
+                values["site_json"], values["hypothesis_json"]
+            )
+            report = workspace.models.describe(model_id)["binding_site"]
+            state = {
+                "selected": model_id,
+                "sites": "",
+                "binding_site_status": self._binding_site_summary(report),
+            }
         elif action in {"save_project", "open_project"}:
             state = self._project_action(workspace, action, values)
         elif action == "show_model":
@@ -2450,6 +2493,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 sites.append(
                     f"Showing {len(sites)} of {summary['n_sites']} sites. Use Python for the full model."
                 )
+            if "binding_site" in summary:
+                sites.append(self._binding_site_summary(summary["binding_site"]))
             state = {"sites": "\n".join(sites) if sites else "No interaction sites."}
         elif action == "inspect_saved":
             run = workspace._saved_runs[self._selected(values.get("run_id"))]
@@ -3970,6 +4015,28 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             name=values["name"],
             model_id=model_id,
             **parameters,
+        )
+
+    @staticmethod
+    def _binding_site_summary(report):
+        association = report["association"]
+        projection = association["region"]["projection"]
+        source_atoms = list(
+            dict.fromkeys(
+                index
+                for entry in projection["entries"]
+                for index in entry["source_atom_indices"]
+            )
+        )
+        recognition = association["recognition"]
+        pairs = [entry["source_atom_indices"] for entry in recognition["retained"]]
+        return "\n".join(
+            [
+                "Saved association verified. Current molecular applicability has not been assessed.",
+                f"Original region atoms {source_atoms}",
+                f"Recognition context atoms {recognition['evaluation']['selected_atom_indices']} on the target",
+                f"Retained projection source atoms {pairs}",
+            ]
         )
 
     @staticmethod

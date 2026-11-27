@@ -19,6 +19,15 @@ remains attached to that commit.
 
 ## MolSysViewer addon redesign
 
+**Open a BindingSite association** registers the exact Case H hypothesis
+and its saved provenance from the panel or Python. Chromium verified the
+three distinct atom sets, rejection of modified bytes, explicit display,
+remount and preservation of the existing linked view. The Ixtlilton
+preflight verified cgroup enforcement. Full candidate qualification
+still needs an operator-confirmed turn.
+[Case H and linked `show()` receiving](viewer_addon_workflow.md#open-the-saved-bindingsite-case-h) ·
+[Site admission](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#ixtlilton-admission-recheck--2026-11-26)
+
 **Inspect placed-pose evidence** shows native assignments and distances,
 missing essential sites and exclusion clashes. Focus and atom selection
 resolve the evaluated query and require the matching scene.
@@ -269,7 +278,8 @@ PharmacophoreMT's Python check.
 S1 retains the original region `[1]`, the recognition context `[0, 1, 2]`
 and the donor projection `[1, 0]`. The evidence includes native reloading
 from nm/ps into pm/fs and superposition through the PharmacophoreMT addon.
-Direct import from the PharmacophoreMT panel remains a separate follow-up.
+Direct import of S1 and the exact hypothesis was subsequently verified in
+the [PharmacophoreMT panel](viewer_addon_workflow.md#open-the-saved-bindingsite-case-h).
 [Joint acceptance](https://git.uibcdf.org/MolI/bindingmt/issues/43#issuecomment-11437) ·
 [PharmacophoreMT check](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/a3869d48132f9f5832abfe753372455133b897be/devguide/archive/binding_site_regional_case.md)
 

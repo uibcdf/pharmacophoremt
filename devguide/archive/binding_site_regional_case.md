@@ -163,3 +163,10 @@ The run used `MolI_dev@3.14` with BindingMT `678a0e9`, PharmacophoreMT
 `2113254`, MolSysMT `be9aadc06` and MolSysViewer `2a58c31d`. One logical CPU
 and one numerical thread were allowed, with a 3 GiB address-space limit and
 a 40-second deadline. Maximum process RSS was 306 MiB.
+
+## Addon panel follow-up — 2026-11-26
+
+The PharmacophoreMT panel now opens S1 and its explicitly supplied exact
+hypothesis. The live case checks all three atom sets and visualizes the
+original complementary acceptor in the existing linked scene.
+[Implementation and receipt](../viewer_addon_workflow.md#open-the-saved-bindingsite-case-h)

@@ -52,6 +52,37 @@ gets its own revision. For a complex, select the ligand atoms and name the
 MolSysMT interaction analyses already stored on the system. The complex
 builder uses the analyses' recorded coverage and chemistry.
 
+## Open a saved BindingSite association
+
+With BindingMT available in the Python environment, open **Open a
+BindingSite association** in the PharmacophoreMT panel. Supply the saved
+BindingSite JSON and the exact native hypothesis JSON used to create the
+association. Each file can be up to 2 MiB. Choose **Open association** to
+register the verified hypothesis as a model revision and read its original
+region, expanded recognition context and retained projection.
+
+Use **Show** under **Models and overlays** to draw the saved coordinates.
+Superpose them on a system in the same coordinate system. Reopening the
+association in the same view selects its original revision. **Inspect
+sites** recovers the historical context for that revision. A fresh
+molecular assessment is needed to establish applicability to a changed
+structure or chemical state.
+
+The Python addon accepts the same two documents and keeps the historical
+record accessible through `describe()`.
+
+```python
+from pathlib import Path
+
+ph = view.addons.pharmacophoremt
+revision = ph.models.import_binding_site(
+    Path("site-S1.json").read_bytes().decode("utf-8"),
+    Path("hypothesis-H.json").read_bytes().decode("utf-8"),
+)
+history = ph.models.describe(revision)["binding_site"]
+ph.scene.show(revision)
+```
+
 ## Build consensus and inspect poses
 
 In **Build and evaluate → Ligand consensus**, enter one MolSysMT selection
