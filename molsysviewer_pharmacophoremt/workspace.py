@@ -92,6 +92,7 @@ _METHODS = {
         "inspect_saved",
         "page_saved_work",
         "rank_saved_work",
+        "plot_saved_work",
         "inspect_saved_work",
         "inspect_saved_poses",
         "compare_saved",
@@ -165,6 +166,14 @@ _EVALUATORS = {
     "rigid": screening.RigidPoseSearch,
     "conformers": screening.ConformerScreening,
 }
+
+
+def _saved_pose_label(inspection):
+    work = inspection["work"]["work_item"]
+    structure_index = inspection["report"]["structure_index"]
+    return (
+        f"{work['work_key']} · {work['occurrence_key']} · structure {structure_index}"
+    )
 
 
 def _ligand_selections(source, selections, frame, state):
@@ -2062,6 +2071,105 @@ class Screening:
         """Return the native top scored work under one explicit versioned criterion."""
         with self._open_saved(attachment_id) as reader:
             return reader.top_results(score_method=score_method, limit=limit)
+
+    @arg_digest(config=_CONFIG)
+    def plot_saved_work(
+        self,
+        attachment_id,
+        *,
+        score_method,
+        pose="original",
+        limit=20,
+        max_run_bytes=None,
+        skip_digestion=False,
+    ):
+        """Show a live Viewer card for the top scored work in a saved run.
+
+        Selection verifies the original result file before preparing the
+        requested original or fitted pose. Unavailable poses retain their
+        score and diagnostic. The returned card ID belongs to the Viewer
+        result-plot service. A new saved-work card replaces the previous one
+        on this view. Displayed poses have their own lifetime.
+        """
+        work = self._workspace
+        view = work._view()
+        plots = getattr(view.addons.manager, "result_plots", None)
+        if plots is None:
+            raise RuntimeError(
+                "This MolSysViewer version has no floating result plots."
+            )
+        if not isinstance(pose, str) or pose not in ("original", "fitted"):
+            raise ValueError("Choose the original or fitted pose.")
+        if type(limit) is not int or not 1 <= limit <= 128:
+            raise ValueError("Choose between 1 and 128 ranked work items.")
+        recipe, ranking = work.recipes.capture_saved(
+            attachment_id,
+            "rank",
+            options={"score_method": score_method, "limit": limit},
+            max_run_bytes=max_run_bytes,
+        )
+        points, keys = [], {}
+        for record in ranking["records"]:
+            row = record["outcome"]
+            work_key = row["work_key"]
+            key = sha256(work_key.encode("utf-8")).hexdigest()
+            keys[key] = work_key
+            points.append(
+                {
+                    "key": key,
+                    "value": row["ranking_score"],
+                    "label": f"{work_key} · {row['occurrence_key']}"[:200],
+                }
+            )
+        if not points:
+            raise ValueError(
+                "This saved run has no observed scores for the chosen criterion."
+            )
+        expected_run = recipe["runs"]["run"]
+
+        def select(event):
+            work_key = keys[event["key"]]
+            try:
+                _, inspection = work.recipes._capture_saved(
+                    attachment_id,
+                    "poses",
+                    {"work_key": work_key},
+                    max_run_bytes,
+                    scalar_fallback=True,
+                    expected_run=expected_run,
+                )
+                if inspection[pose] is None:
+                    saved = inspection["work"]
+                    outcome = saved["outcome"]
+                    errors = inspection["pose_errors"]
+                    reason = (
+                        errors.get(pose)
+                        or errors.get("original")
+                        or "The evaluation retained no fitted coordinates."
+                    )
+                    message = (
+                        f"{work_key} · {saved['status']} · "
+                        f"Score {outcome['ranking_score']:g} · {outcome['score_method']} · "
+                        f"{pose.capitalize()} pose unavailable · {reason}"
+                    )
+                    return {"message": message[:1000]}
+                title = f"{_saved_pose_label(inspection)} · {pose}"
+                return {
+                    "presentation_id": work.scene.prepare_pose(
+                        inspection, pose=pose, title=title
+                    )
+                }
+            except (OSError, ValueError) as error:
+                return {"message": str(error)[:1000]}
+
+        return plots.show(
+            "pharmacophoremt",
+            points,
+            select,
+            tag="saved-work",
+            title="Saved result scores",
+            y_label=ranking["summary"]["score_method"],
+        )
 
     @arg_digest(config=_CONFIG)
     def inspect_saved_poses(self, attachment_id, work_key, *, skip_digestion=False):

@@ -1780,6 +1780,73 @@ def test_ranked_chart_refuses_a_changed_saved_run_until_ranked_again(saved, tmp_
         assert "current score chart" in replies[-1]["saved_work_detail"]
 
 
+def test_floating_saved_ranking_keeps_scalar_evidence_and_verifies_run(
+    saved, tmp_path, monkeypatch
+):
+    import sqlite3
+    from contextlib import closing
+    from hashlib import sha256
+
+    path = tmp_path / "ranking.sqlite3"
+    path.write_bytes(saved.path.read_bytes())
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        view.addons.enable("pharmacophoremt")
+        plot = view.addons.pharmacophoremt.screening.plot_saved_work
+        options = {"score_method": "seeded_hit@1", "pose": "fitted"}
+        screen = view.addons.pharmacophoremt.screening
+        attachment = screen.inspect_saved(path)["attachment_id"]
+        if not hasattr(view.addons.manager, "result_plots"):
+            with pytest.raises(RuntimeError, match="no floating result plots"):
+                plot(attachment, **options)
+            return
+
+        feedback = []
+
+        def record_feedback(message):
+            if message["op"] == "result_plot_feedback":
+                feedback.append(message["message"])
+
+        monkeypatch.setattr(view, "_send_runtime_only", record_feedback)
+
+        def select(card):
+            view._handle_frontend_event(
+                {
+                    "event": "result_plot_selected",
+                    "card_id": card,
+                    "key": sha256(b"beta").hexdigest(),
+                    "request_id": "result-activation",
+                }
+            )
+
+        with pytest.raises(ValueError, match="between 1 and 128"):
+            plot(attachment, limit=129, **options)
+        with pytest.raises(ValueError, match="original or fitted"):
+            plot(attachment, score_method="seeded_hit@1", pose="other")
+        previous = plot(attachment, **options)
+        select(previous)
+        assert (
+            "Score 0 · seeded_hit@1 · Fitted pose unavailable · "
+            "This evaluation does not identify one source structure and atom selection."
+        ) in feedback[-1]
+        assert not view.addons.manager.presentations.records()
+        with closing(sqlite3.connect(path)) as connection:
+            connection.execute("VACUUM")
+        select(previous)
+        assert "saved run changed" in feedback[-1]
+
+        current = plot(attachment, **options)
+        assert current != previous
+        assert len(feedback) == 2
+        select(previous)
+        assert len(feedback) == 2
+        select(current)
+        assert len(feedback) == 3
+        view.addons.manager.result_plots.close(current)
+        select(current)
+        assert len(feedback) == 3
+
+
 def test_saved_recipe_replays_exact_bytes_and_resolves_relocated_assets(
     saved, tmp_path
 ):

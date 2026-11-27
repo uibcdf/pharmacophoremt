@@ -418,6 +418,24 @@ uses the evaluated state's bonds and charges. Earlier MolSysViewer builds
 require the reference state to open a pose. Its native evidence remains
 available from the saved reader and Python.
 
+### Open saved poses from a floating chart
+
+With a MolSysViewer build that supports floating result plots, choose the
+saved run, ranking criterion and **Original** or **Fitted** under
+**Browse saved work items**. Select **Open floating score chart**. Click a
+point or use the arrow keys and Enter. The point opens its exact pose in an
+independent view. A result with unavailable geometry shows its saved score
+and the reason. Opening a new saved-work chart replaces the existing one.
+Closing the chart leaves already opened pose views available.
+
+```python
+card = ph.screening.plot_saved_work(
+    attachment, score_method="seeded_hit@1", pose="fitted", limit=20
+)
+# When finished:
+view.addons.manager.result_plots.close(card)
+```
+
 ### Download and replay a saved operation
 
 After browsing, ranking, or inspecting saved work, select **Download work

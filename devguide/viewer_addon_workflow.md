@@ -1,5 +1,55 @@
 # MolSysViewer addon workflow
 
+## Open saved results in a floating chart
+
+For an attached run, choose the criterion and pose type under **Browse saved
+work items**, then select **Open floating score chart**. The Python entry point
+is `ph.screening.plot_saved_work(attachment_id, score_method=..., pose=...)`.
+It returns a MolSysViewer card ID. The panel uses the first 20 observed scores
+and admits saved results up to 8 MiB. Python accepts a limit from 1 to 128 and
+an optional file-size limit. The existing in-panel chart remains available
+with older providers and for ranking recipes opened without attachment.
+[Cookbook](../docs/content/cookbook/viewer_addon.md#open-saved-poses-from-a-floating-chart)
+
+MolSysViewer owns presentation, keyboard navigation and card lifetime.
+PharmacophoreMT associates each point with its native work key in the saved
+ranking. Selecting a point verifies the same result file before reading the
+requested pose or the availability reason. A new card on the source view
+replaces the previous saved-work card. Closing the card retires its callback,
+and a pose that has already opened retains its own lifetime.
+[Viewer contract](https://git.uibcdf.org/MolI/molsysviewer/src/commit/cdc5ee558e928137f1d15a759482626a277225fd/docs/content/developer/addons.md#floating-plots-for-independent-results)
+
+The `floating_saved_ranking` Jupyter probe opened a card from the panel
+and collapsed the panel. Pointer and keyboard opened the separate original
+poses for two tied occurrences. Their saved coordinates differ, and both
+rendered as independent views. Python then replaced the card with the ranking
+from a standalone copy of the result database. A point retained score 1 and
+explained that result-bound prepared snapshots were unavailable. The retired
+point had no effect. Closing the replacement removed its card and kept the
+already presented pose, current structure, source coordinates and caller glyph.
+
+Chromium `158.0.8127.36` passed with zero page errors on
+PharmacophoreMT `aaec71a` plus the scoped patch, MolSysViewer `cdc5ee55` and
+MolSysMT `be9aadc06`. Peak sampled browser-family RSS was 2,563 MiB, using
+one logical CPU and one numerical thread with a monitored 3 GiB threshold.
+The live receipt SHA-256 is
+`a2a632b5d45c93d8c11285a87afbcd80dff05a143ff0410f40d0610ae4121c8f`.
+[Browser probe](../devtools/viewer_addon_browser_probe.mjs)
+
+The source suite passed 155 addon and saved-run comparison cases on
+`cdc5ee55`. It checks an unavailable fitted pose with a confirmed zero
+score, rejects a byte-changed SQLite file, and ignores backend activations
+for replaced or closed cards. Two controls passed on the earlier Viewer
+`44893ded` for capability detection and the existing in-panel ranking.
+Both used Python 3.14.10 in `MolI_dev@3.14`, one CPU, one numerical thread
+and a 3 GiB process address-space limit. Peak pytest RSS was 511,552 KiB
+and 307,208 KiB respectively. The current run retained one legacy H5MSM
+deprecation warning. Receptor run `5843cb597a884189a0d285617097378a`
+has event digest
+`48000dc4f4012d7067f48e406880f0d837d30a0c0996c027bb041d66dc7c8232`.
+The earlier provider run `20da30f84381412eb08a028c3de55a04` has event digest
+`4c35fdfc742a49b648826080eae6102fdbc8497a08c8d8d21573cfb5d6cd067c`.
+
 ## Review again after the molecular source changes
 
 When confirmation is rejected, **Build and evaluate** shows the diagnostic in

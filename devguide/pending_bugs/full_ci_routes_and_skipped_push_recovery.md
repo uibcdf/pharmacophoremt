@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Floating ranking — 2026-11-27
+
+The attached-run card passed live Chromium and 155 scoped source cases with
+MolSysViewer `cdc5ee55` and MolSysMT `be9aadc06`. Two compatibility cases
+passed with Viewer `44893ded`. Exact-candidate source and installed validation
+remain on the confirmed-turn route.
+[Floating chart receipts](../viewer_addon_workflow.md#open-saved-results-in-a-floating-chart) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Molecular source review — 2026-11-26
 
 The browser exercised stale confirmation after a changed structure and a

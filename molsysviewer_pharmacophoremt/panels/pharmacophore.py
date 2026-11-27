@@ -18,7 +18,7 @@ from pharmacophoremt.screening import PoseEvaluator
 from .. import source_recipes
 from ..render import DEFAULT_SITE_ALPHA
 from ..runtime import ensure_runtime, record_event
-from ..workspace import _PLACED_EVIDENCE_FIELDS, _ligand_selections
+from ..workspace import _PLACED_EVIDENCE_FIELDS, _ligand_selections, _saved_pose_label
 
 _CONSENSUS_LABELS = {
     "aligned": "Aligned to the first ligand",
@@ -49,6 +49,7 @@ _MODEL_COMPARISON_ACTIONS = {
 _SAVED_WORK_ACTIONS = {
     "page_saved_work",
     "rank_saved_work",
+    "plot_saved_work",
     "inspect_saved_work",
     "inspect_ranked_work",
     "prepare_saved_pose",
@@ -411,6 +412,13 @@ function render({ model, el }) {
             <option value="seeded_hit@1">Seeded hit</option>
           </select>
           <button data-action="rank_saved_work" disabled>Rank observed scores</button>
+          <div id="pharmt-rank-plot" hidden>
+            <label>Pose opened from the chart <select id="pharmt-rank-plot-pose">
+              <option value="original">Original</option><option value="fitted">Fitted</option>
+            </select></label>
+            <button data-action="plot_saved_work" disabled>Open floating score chart</button>
+            <p id="pharmt-rank-plot-status" role="status"></p>
+          </div>
           <label>Work status <select id="pharmt-work-filter">
             <option value="">All work</option><option value="matched">Matched</option>
             <option value="not_matched">Not matched</option><option value="failed">Failed</option>
@@ -708,6 +716,7 @@ function render({ model, el }) {
     const priorRun = value("run");
     fill("run", msg.runs, msg.selected_run);
     find("run-help").hidden = msg.runs.length > 0;
+    find("rank-plot").hidden = !msg.result_plots_available;
     if (priorRun !== value("run")) resetSavedWork();
     updateRankControls();
     if (msg.saved_work_request === workRequest) {
@@ -716,6 +725,7 @@ function render({ model, el }) {
       if (msg.saved_work_detail !== undefined) find("work-detail").textContent = msg.saved_work_detail;
       if (msg.saved_pose_views !== undefined) savedPoses.show(msg.saved_pose_views);
       if (msg.saved_pose_error !== undefined) find("saved-pose-status").textContent = msg.saved_pose_error;
+      if (msg.rank_plot_status !== undefined) find("rank-plot-status").textContent = msg.rank_plot_status;
       if (msg.saved_work_recipe) workRecipe(msg.saved_work_recipe);
     }
     fill("baseline-run", msg.runs, undefined, "Choose the baseline run");
@@ -884,8 +894,9 @@ function render({ model, el }) {
   }
 
   function updateRankControls() {
-    el.querySelector('[data-action="rank_saved_work"]').disabled =
-      !value("run") || !value("work-criterion");
+    const disabled = !value("run") || !value("work-criterion");
+    el.querySelector('[data-action="rank_saved_work"]').disabled = disabled;
+    el.querySelector('[data-action="plot_saved_work"]').disabled = disabled;
   }
 
   function bindRankingChart(prefix, onSelect) {
@@ -984,6 +995,7 @@ function render({ model, el }) {
     renderSavedWork(null);
     find("work-detail").textContent = "";
     find("saved-pose-status").textContent = "";
+    find("rank-plot-status").textContent = "";
     savedPoses.show(null);
     updateRankControls();
   }
@@ -1927,6 +1939,10 @@ function render({ model, el }) {
           if (id === "prepare_saved_pose") payload.pose = value("saved-pose");
         }
       }
+      if (id === "plot_saved_work") Object.assign(payload, {
+        score_method: value("work-criterion"), pose: value("rank-plot-pose"),
+        saved_work_request: workRequest,
+      });
       if (id === "review_validation") {
         const lines = field => value(field).split("\\n").map(line => line.trim()).filter(Boolean);
         Object.assign(payload, {
@@ -2298,6 +2314,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "overlays": overlays,
                 "runs": runs,
                 "prepared_runs": prepared_runs,
+                "result_plots_available": getattr(
+                    workspace._view().addons.manager, "result_plots", None
+                )
+                is not None,
                 **scores,
                 **state,
             }
@@ -2424,11 +2444,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 )
                 return
             if action in _SAVED_WORK_ACTIONS:
-                field = (
-                    "saved_pose_error"
-                    if action == "prepare_saved_pose"
-                    else "saved_work_detail"
-                )
+                field = {
+                    "prepare_saved_pose": "saved_pose_error",
+                    "plot_saved_work": "rank_plot_status",
+                }.get(action, "saved_work_detail")
                 self._refresh_workspace(
                     workspace,
                     saved_work_request=values.get("saved_work_request"),
@@ -2880,6 +2899,17 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
     def _saved_work_action(self, view, workspace, action, values):
         screen = workspace.screening
         attachment = values.get("run_id")
+        if action == "plot_saved_work":
+            screen.plot_saved_work(
+                attachment,
+                score_method=values.get("score_method"),
+                pose=values.get("pose"),
+                max_run_bytes=_COMPARISON_RUN_BYTES,
+            )
+            return {
+                "saved_work_request": values.get("saved_work_request"),
+                "rank_plot_status": "Score chart opened on the source canvas.",
+            }
         if action in {"page_saved_work", "rank_saved_work"}:
             self._saved_ranking = None
         expected_run = None
@@ -2906,7 +2936,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 raise ValueError(
                     "Inspect this saved work item before opening its views."
                 )
-            label = self._saved_pose_label(inspection)
+            label = _saved_pose_label(inspection)
             self._prepare_pose_handle(
                 view,
                 workspace,
@@ -2981,7 +3011,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 view,
                 inspection,
                 self._saved_pose_handles,
-                self._saved_pose_label(inspection),
+                _saved_pose_label(inspection),
             )
         state["saved_work_detail"] = "\n".join(self._saved_inspection_lines(inspection))
         return state
@@ -3077,7 +3107,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             if inspection is None:
                 raise ValueError("This recipe has no pose to show.")
             label = (
-                self._saved_pose_label(inspection)
+                _saved_pose_label(inspection)
                 if ranking is not None
                 else "Replayed pharmacophore pose"
             )
@@ -3209,9 +3239,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
     def _replayed_pose_views(self, view, stored):
         inspection = stored["inspection"]
         label = (
-            self._saved_pose_label(inspection)
-            if "work" in inspection
-            else "Replayed fit"
+            _saved_pose_label(inspection) if "work" in inspection else "Replayed fit"
         )
         return {
             **self._pose_view_state(view, inspection, stored["handles"], label),
@@ -3289,12 +3317,6 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         if record is not None and (slot is None or record["slot"] == slot):
             self._close_unpresented(view, record["handles"])
             self._retained_trajectory = None
-
-    @staticmethod
-    def _saved_pose_label(inspection):
-        work = inspection["work"]["work_item"]
-        frame = inspection["report"]["structure_index"]
-        return f"{work['work_key']} · {work['occurrence_key']} · structure {frame}"
 
     def _project_action(self, workspace, action, values):
         view = workspace._view()
@@ -3765,7 +3787,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 inspection,
                 handles,
                 pose,
-                title=f"{heading} · {self._saved_pose_label(inspection)} · {pose}",
+                title=f"{heading} · {_saved_pose_label(inspection)} · {pose}",
             )
             state["compared_pose_views"] = self._pose_view_state(
                 view, inspection, handles, heading

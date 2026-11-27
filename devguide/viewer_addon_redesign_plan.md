@@ -450,22 +450,23 @@ ROC or enrichment selections can inspect a set of outcomes at a threshold.
 The PharmacophoreMT panel offers a ranked score chart with exact saved work
 identities for attached runs and replayed ranking recipes. It delegates
 available independent poses to the public Viewer presentation service.
-MolSysViewer proposes extending its floating card with a public API for
-independent result series. Pointer and keyboard activation deliver the
-card identity and an opaque result key. PharmacophoreMT resolves the key
-against the saved analysis and delegates available poses to the public
-Viewer presentation service. A result with unavailable geometry keeps its
-score, work identity and original diagnostic.
+MolSysViewer `cdc5ee55` exposes an experimental floating card for independent
+result series. The PharmacophoreMT panel and `ph.screening.plot_saved_work()`
+use it for ranked work from an attached run. Pointer and keyboard events carry
+an opaque key scoped to the card. PharmacophoreMT resolves the key against the
+same saved run and prepares the requested pose for the Viewer presentation
+service. Unavailable geometry keeps the native score, work identity and
+availability reason.
 [Ranked score chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
 [Replayed ranking](viewer_addon_workflow.md#inspect-a-replayed-ranking) ·
-[MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)
+[MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362) ·
+[Provider API](https://git.uibcdf.org/MolI/molsysviewer/src/commit/cdc5ee558e928137f1d15a759482626a277225fd/docs/content/developer/addons.md#floating-plots-for-independent-results)
 
-Receive the first Viewer revision with its Python example. Extend the
-existing Chromium ranking case to select distinct saved results at tied
-scores with the pointer and keyboard, inspect a result with unavailable
-geometry, discard activation from a superseded card, and close the card.
-Verify that closure releases its subscriptions and preserves the source
-scene. [Existing browser case](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel)
+The attached-run card passed the Chromium journey for tied scores,
+unavailable geometry, superseded activation and card closure. Extend the
+provider integration to ranking recipes opened without attaching their run,
+then to other result types such as leave-one-out rounds.
+[Attached ranking workflow](viewer_addon_workflow.md#open-saved-results-in-a-floating-chart)
 
 Attached and replayed comparisons open evidence for either arm by original
 input index. A replay verifies the selected SQLite file again before reading
@@ -621,13 +622,14 @@ next development candidate.
 | Molecular source review | The panel rejects confirmation after a structure change or system replacement, retains the earlier evaluation and accepts a fresh review of the current source. | Carry the tested workflow into the selected candidate's validation. [Source review](viewer_addon_workflow.md#review-again-after-the-molecular-source-changes) |
 | Studio shape history | Rename, deletion, Undo and explicit redraw preserve separate models and caller graphics in the live browser. The addon refuses ambiguous restored figures. | Automatic recovery of the previously registered shape needs a public Viewer reference. [Studio workflow](viewer_addon_workflow.md#edit-addon-shapes-in-studio) · [MolSysViewer #375](https://git.uibcdf.org/MolI/molsysviewer/issues/375) |
 | Window lifecycle | A live panel-only window and a canvas popup keep independent inspections. Closing either releases its widgets, a delayed response from the closed panel is discarded, and the remaining window can act. | Carry the tested lifecycle into the selected candidate's validation. [Popup lifecycle](viewer_addon_workflow.md#use-the-addon-from-two-windows) |
+| Floating result chart | The panel and Python open the public Viewer card for an attached run. The browser qualifies tied scores, availability feedback, replacement and closure. | Extend the integration to recipe-reopened rankings and other saved results. [Floating chart](viewer_addon_workflow.md#open-saved-results-in-a-floating-chart) |
 | Authoring and modeling | Explicit coordinates, molecular anchors, oriented disks, and aligned, aligned-clique and rigid consensus are available. The Case H Python and panel paths verify the association and preserve the region, context and retained projection. | Free placement, dragging and batch picking depend on host delivery. [Case H panel](viewer_addon_workflow.md#open-the-saved-bindingsite-case-h) · [MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366) |
 | Evaluation and comparison | Placed and fitted pose inspection, site-level comparison, saved ranking and comparison replay. The exact local wheels pass the public Python route and native Qt rendering of the evaluated state in an independent pose. | The floating card for independent result identities remains with Viewer. [Pose chemistry](viewer_addon_workflow.md#display-an-evaluated-chemical-state) · [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362) |
 | Screening and validation | Prepared screening has interrupt, recover and export evidence. The three-record PubChem3D pilot, paired-run metrics, retrospective thresholds and leave-one-out evidence are available. | Broader acquisition and collection handling remain provider work. [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646) · [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664) |
 | Reproducibility and delivery | Portable validation passed scoped source, browser, installed-wheel and Qt receiving on the recorded revisions. | Combine the exact candidate, provider and artifact receipts, and complete the scheduled source and installed checks. [Portable validation](viewer_addon_workflow.md#share-and-reopen-validation-evidence) · [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) |
 
-The Viewer team proposes starting with the independent result card in #362.
-The next contract in #375 resolves a logical shape reference across Undo
+The experimental result card from #362 is integrated for attached screening
+runs. The next contract in #375 resolves a logical shape reference across Undo
 and Redo. Its tests distinguish a restored shape from a new shape with the
 same label and check a second shape reconstructed by Undo. For #366, the
 first delivery enables stable picks of individual glyphs within a batch.

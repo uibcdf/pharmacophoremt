@@ -10,12 +10,11 @@ The active workspace is `MolI_dev@3.14`.
 
 ## Addon acceptance after 0.7.0
 
-MolSysViewer proposes to deliver the floating card for independent results
-first, followed by logical shape identity across Undo and Redo and by
-canvas picks for individual glyphs. Free placement follows the picking
-contract. The joint receiving case starts from tied scores in Chromium
-and exercises an unavailable pose, superseded events and subscription
-cleanup. [Integration sequence and checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
+Attached screening runs use the floating card for independent results from
+MolSysViewer `cdc5ee55`. Recipe-reopened rankings remain a separate path for
+adoption. The provider sequence continues with logical shape identity across
+Undo and Redo, then canvas picks for individual glyphs and free placement.
+[Integration sequence and checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
 
 The existing-view journey now verifies that replacing a source or changing
 its structure requires a new review. The earlier evaluation remains readable,

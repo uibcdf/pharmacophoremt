@@ -1630,6 +1630,78 @@ async function captureAndReplayMolecularSource(){
  await page.screenshot({path:base+'/source-recipe.png'});
 }
 
+async function inspectFloatingSavedRanking(){
+ await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await selectAddonOn(page);
+ const panel = page.locator('.pharmt-panel');
+ await panel.getByText('Prepared library screening',{exact:true}).click();
+ await panel.getByRole('button',{name:'Review plan',exact:true}).click();
+ await panel.getByRole('button',{name:'Start or resume screening',exact:true}).click();
+ await panel.locator('#pharmt-prepared-progress').filter({hasText:'2 matched · 0 not matched'}).waitFor();
+ await panel.locator('[data-action="inspect_prepared"]').click();
+ await panel.getByText('Saved screening runs',{exact:true}).click();
+ await panel.getByText('Browse saved work items',{exact:true}).click();
+ await panel.getByLabel('Ranking criterion',{exact:true}).selectOption('seeded_hit@1');
+ const run = panel.locator('#pharmt-run');
+ if (!await run.inputValue()) await run.selectOption({index:1});
+ const openChart = panel.getByRole('button',{name:'Open floating score chart',exact:true});
+ await openChart.click();
+ await panel.locator('#pharmt-rank-plot-status').filter({hasText:'Score chart opened'}).waitFor();
+ await cell('view.set_panel_mode("addons", expanded=False)', 'True');
+ const chart = page.getByRole('region',{name:'Saved result scores',exact:true});
+ const first = chart.getByRole('button',{name:'first · repeated:first · seeded_hit@1 1',exact:true});
+ const second = chart.getByRole('button',{name:'second · repeated:second · seeded_hit@1 1',exact:true});
+ const coords = 'puw.get_value(msm.get(host.get(record["id"]).molsys, coordinates=True), to_unit="nm").round(8).tolist()';
+ const firstTitle = 'first · repeated:first · structure 0 · original';
+ const secondTitle = 'second · repeated:second · structure 0 · original';
+ await first.click();
+ await page.locator('[data-molsysviewer-result]').filter({hasText:firstTitle}).locator('canvas').waitFor();
+ const firstPose = await cell([
+  'host = view.addons.manager.presentations',
+  'record, = host.records()',
+  'source_coords = puw.get_value(msm.get(view.molsys, coordinates=True), to_unit="nm").tolist()',
+  'source_index = view.current_structure_index',
+ ].join('\n'), coords);
+ assert.deepEqual(firstPose,[[[1,0,0],[2,0,0],[1,1,0]]]);
+ await cell('host.close(record["id"])', 'len(host.records())');
+ await first.focus();
+ await first.press('ArrowRight');
+ assert.equal(await second.evaluate(button => document.activeElement === button),true);
+ await second.press('Enter');
+ await page.locator('[data-molsysviewer-result]').filter({hasText:secondTitle}).locator('canvas').waitFor();
+ const secondPose = await cell('record, = host.records()', coords);
+ assert.deepEqual(secondPose,[[[2,1,3],[3,1,3],[2,2,3]]]);
+ results.push({control:'The floating card opened each exact original pose from tied scores by pointer and keyboard.',firstPose,secondPose});
+
+ const retired = await first.elementHandle();
+ const replaced = await cell([
+  'from shutil import copy2',
+  'copy2("ranked-rigid/results.sqlite3", "standalone.sqlite3")',
+  'standalone = ph.screening.inspect_saved("standalone.sqlite3")["attachment_id"]',
+  'old_card, = view._result_plots._message()["cards"]',
+  'new_card = ph.screening.plot_saved_work(standalone, score_method="seeded_hit@1")',
+ ].join('\n'), 'old_card["id"] != new_card');
+ assert.equal(replaced,true);
+ await retired.waitForElementState('hidden');
+ await retired.evaluate(button => button.click());
+ await retired.dispose();
+ await first.click();
+ const status = chart.getByRole('status');
+ await status.filter({hasText:'Score 1 · seeded_hit@1 · Original pose unavailable · No result-bound prepared snapshots'}).waitFor();
+ assert.equal(await page.locator('[data-molsysviewer-result]').count(),1);
+ await chart.getByRole('button',{name:'Close',exact:true}).click();
+ await chart.waitFor({state:'detached'});
+ const closed = await cell('', '[' + [
+  'view._result_plots._message()["cards"]',
+  '[row["title"] for row in host.records()]',
+  'view.shapes.tags()',
+  'view.current_structure_index == source_index',
+  'puw.get_value(msm.get(view.molsys, coordinates=True), to_unit="nm").tolist() == source_coords',
+ ].join(', ') + ']');
+ assert.deepEqual(closed,[[],[secondTitle],['unrelated-control'],true,true]);
+ results.push({control:'Replacing and closing the floating card retired its old interaction while preserving the source and the already presented pose. The standalone result retained its score and availability reason.'});
+}
+
 async function inspectRankedSavedPose(){
  const addons = page.getByRole('button',{name:'Add-ons',exact:true});
  if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -1765,7 +1837,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','floating_saved_ranking','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation' && !await addonTab.isVisible()) {
    await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -1810,6 +1882,8 @@ try{
   await inspectSavedWorkPages();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'ranked_saved_pose') {
   await inspectRankedSavedPose();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'floating_saved_ranking') {
+  await inspectFloatingSavedRanking();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'source_recipe') {
   await captureAndReplayMolecularSource();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'source_replacement') {

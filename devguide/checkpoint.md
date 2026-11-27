@@ -25,11 +25,13 @@ shows the refusal in **Build and evaluate**, retains the earlier report,
 and accepts a fresh review of the replacement.
 [Source review evidence](viewer_addon_workflow.md#review-again-after-the-molecular-source-changes)
 
-The next coordinated integration is the floating result card. When
-MolSysViewer supplies the first revision and Python example, extend the
-existing tied-score browser journey with missing geometry, superseded events
-and cleanup. Logical shape references across Undo and Redo and per-glyph
-picking follow in that order, with free placement after picking.
+The attached-run ranking can open a floating card from the addon panel or
+Python using the experimental MolSysViewer contract in `cdc5ee55`. Selection
+verifies the saved run identity before recovering the chosen pose. Replayed
+rankings and other independent result series are the next consumer routes.
+Logical shape references across Undo and Redo and per-glyph picking follow
+in the provider sequence, with free placement after picking.
+[Floating chart workflow](viewer_addon_workflow.md#open-saved-results-in-a-floating-chart) ·
 [Provider sequence and receiving checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
 
 The live two-window control verified simultaneous and independent
