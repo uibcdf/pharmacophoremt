@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Floating ranking recipe replay — 2026-11-27
+
+The relocated recipe workflow passed Chromium and 155 scoped source cases
+with MolSysViewer `cdc5ee55` and MolSysMT `be9aadc06`. Two compatibility cases
+passed with Viewer `44893ded`. Complete candidate source and installed
+qualification still follow the confirmed Ixtlilton turn.
+[Replay receipts](../viewer_addon_workflow.md#open-a-floating-chart-from-a-ranking-recipe) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Floating ranking — 2026-11-27
 
 The attached-run card passed live Chromium and 155 scoped source cases with

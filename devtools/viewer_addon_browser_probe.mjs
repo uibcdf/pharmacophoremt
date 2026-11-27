@@ -1630,7 +1630,7 @@ async function captureAndReplayMolecularSource(){
  await page.screenshot({path:base+'/source-recipe.png'});
 }
 
-async function inspectFloatingSavedRanking(){
+async function finishRankedPreparedRun(){
  await cell('view.set_panel_mode("addons", expanded=True)', 'True');
  await selectAddonOn(page);
  const panel = page.locator('.pharmt-panel');
@@ -1638,6 +1638,11 @@ async function inspectFloatingSavedRanking(){
  await panel.getByRole('button',{name:'Review plan',exact:true}).click();
  await panel.getByRole('button',{name:'Start or resume screening',exact:true}).click();
  await panel.locator('#pharmt-prepared-progress').filter({hasText:'2 matched · 0 not matched'}).waitFor();
+ return panel;
+}
+
+async function inspectFloatingSavedRanking(){
+ const panel = await finishRankedPreparedRun();
  await panel.locator('[data-action="inspect_prepared"]').click();
  await panel.getByText('Saved screening runs',{exact:true}).click();
  await panel.getByText('Browse saved work items',{exact:true}).click();
@@ -1700,6 +1705,70 @@ async function inspectFloatingSavedRanking(){
  ].join(', ') + ']');
  assert.deepEqual(closed,[[],[secondTitle],['unrelated-control'],true,true]);
  results.push({control:'Replacing and closing the floating card retired its old interaction while preserving the source and the already presented pose. The standalone result retained its score and availability reason.'});
+}
+
+async function inspectFloatingReplayedRanking(){
+ const panel = await finishRankedPreparedRun();
+ const ready = await cell([
+  'import json, sqlite3',
+  'from contextlib import closing',
+  'with mv.MolSysView() as producer:',
+  '    producer_ph = producer.addons.pharmacophoremt',
+  '    job = producer_ph.screening.attach_prepared("ranked-rigid")',
+  '    attachment = producer_ph.screening.inspect_prepared(job)["attachment_id"]',
+  '    rank_recipe, _ = producer_ph.recipes.capture_saved(attachment, "rank", options={"score_method": "seeded_hit@1"})',
+  'Path("replay-ranking.json").write_text(json.dumps(rank_recipe))',
+  'moved_run = Path("ranked-rigid").rename("moved-ranked-rigid") / "results.sqlite3"',
+  'host = view.addons.manager.presentations',
+  'source_structure = view.current_structure_index',
+ ].join('\n'), '[moved_run.is_file(), len(ph._saved_runs)]');
+ assert.deepEqual(ready,[true,0]);
+ await panel.getByText('Replay a recipe',{exact:true}).click();
+ await panel.locator('#pharmt-replay-file').setInputFiles(base+'/notebooks/replay-ranking.json');
+ await panel.getByText('Relocated files',{exact:true}).click();
+ await panel.locator('[data-replay-role="run"] input').fill('moved-ranked-rigid/results.sqlite3');
+ const replay = panel.getByRole('button',{name:'Replay recipe',exact:true});
+ await replay.click();
+ const report = panel.locator('#pharmt-replay-report');
+ await report.filter({hasText:'results.sqlite3 · verified'}).waitFor();
+ await panel.getByLabel('Pose opened from the replayed chart',{exact:true}).selectOption('fitted');
+ const open = panel.getByRole('button',{name:'Open replayed floating score chart',exact:true});
+ await open.click();
+ await panel.locator('#pharmt-replayed-rank-plot-status').filter({hasText:'Score chart opened'}).waitFor();
+ await cell('view.set_panel_mode("addons", expanded=False)', 'True');
+ const chart = page.getByRole('region',{name:'Replayed result scores',exact:true});
+ const first = chart.getByRole('button',{name:'first · repeated:first · seeded_hit@1 1',exact:true});
+ const second = chart.getByRole('button',{name:'second · repeated:second · seeded_hit@1 1',exact:true});
+ await first.focus();
+ await first.press('ArrowRight');
+ assert.equal(await second.evaluate(button => document.activeElement === button),true);
+ await second.press('Enter');
+ const title = 'second · repeated:second · structure 0 · fitted';
+ await page.locator('[data-molsysviewer-result]').filter({hasText:title}).locator('canvas').waitFor();
+ const opened = await cell([
+  'record, = host.records()',
+  'fitted_coords = puw.get_value(msm.get(host.get(record["id"]).molsys, coordinates=True), to_unit="nm").round(8).tolist()',
+ ].join('\n'), '[record["title"], fitted_coords, len(ph._saved_runs)]');
+ assert.deepEqual(opened,[title,[[[0,0,0],[1,0,0],[0,1,0]]],0]);
+ results.push({control:'A ranking replay opened the exact saved fit from the moved prepared folder without attaching a run.',opened});
+
+ assert.equal(await cell([
+  'before = moved_run.read_bytes()',
+  'with closing(sqlite3.connect(moved_run)) as connection:',
+  '    connection.execute("VACUUM")',
+ ].join('\n'), 'moved_run.read_bytes() != before'),true);
+ await first.click();
+ await chart.getByRole('status').filter({hasText:/differs from the recipe/}).waitFor();
+ await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await selectAddonOn(page);
+ if (!await replay.isVisible()) await panel.getByText('Replay a recipe',{exact:true}).click();
+ await replay.click();
+ await report.filter({hasText:'results.sqlite3 · changed'}).waitFor();
+ await chart.waitFor({state:'detached'});
+ assert.equal(await open.isVisible(),false);
+ const preserved = await cell('', '[len(ph._saved_runs), [item["title"] for item in host.records()], view.current_structure_index == source_structure, view.shapes.tags()]');
+ assert.deepEqual(preserved,[0,[title],true,['unrelated-control']]);
+ results.push({control:'Selection refused changed result bytes. A failed replay retired the old card and preserved the already opened pose and source scene.'});
 }
 
 async function inspectRankedSavedPose(){
@@ -1837,7 +1906,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','floating_saved_ranking','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','floating_saved_ranking','floating_replayed_ranking','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation' && !await addonTab.isVisible()) {
    await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -1884,6 +1953,8 @@ try{
   await inspectRankedSavedPose();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'floating_saved_ranking') {
   await inspectFloatingSavedRanking();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'floating_replayed_ranking') {
+  await inspectFloatingReplayedRanking();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'source_recipe') {
   await captureAndReplayMolecularSource();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'source_replacement') {

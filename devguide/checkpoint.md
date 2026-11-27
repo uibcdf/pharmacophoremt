@@ -25,13 +25,14 @@ shows the refusal in **Build and evaluate**, retains the earlier report,
 and accepts a fresh review of the replacement.
 [Source review evidence](viewer_addon_workflow.md#review-again-after-the-molecular-source-changes)
 
-The attached-run ranking can open a floating card from the addon panel or
-Python using the experimental MolSysViewer contract in `cdc5ee55`. Selection
-verifies the saved run identity before recovering the chosen pose. Replayed
-rankings and other independent result series are the next consumer routes.
+Attached and recipe-reopened rankings can open a floating card from the
+addon panel or Python using the experimental MolSysViewer contract in
+`cdc5ee55`. Each selection verifies the saved run identity before recovering
+the chosen pose. Other independent result series, starting with leave-one-out
+rounds, are the next consumer routes.
 Logical shape references across Undo and Redo and per-glyph picking follow
 in the provider sequence, with free placement after picking.
-[Floating chart workflow](viewer_addon_workflow.md#open-saved-results-in-a-floating-chart) ·
+[Floating chart from a recipe](viewer_addon_workflow.md#open-a-floating-chart-from-a-ranking-recipe) ·
 [Provider sequence and receiving checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
 
 The live two-window control verified simultaneous and independent
@@ -79,7 +80,7 @@ Unscored structures retain their diagnostics.
 saved work identity. **Replay a recipe** restores the chart for a saved
 ranking and verifies the selected run before reading each result. Both
 routes can open available poses via MolSysViewer and download the selected
-work recipe. The floating result card remains tracked in MolSysViewer.
+work recipe. A replayed ranking can also open the floating result card.
 [Replayed rankings](viewer_addon_workflow.md#inspect-a-replayed-ranking) ·
 [Ranked score chart](viewer_addon_workflow.md#inspect-ranked-scores-in-the-panel) ·
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362)

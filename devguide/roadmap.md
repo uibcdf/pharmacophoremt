@@ -10,10 +10,11 @@ The active workspace is `MolI_dev@3.14`.
 
 ## Addon acceptance after 0.7.0
 
-Attached screening runs use the floating card for independent results from
-MolSysViewer `cdc5ee55`. Recipe-reopened rankings remain a separate path for
-adoption. The provider sequence continues with logical shape identity across
-Undo and Redo, then canvas picks for individual glyphs and free placement.
+Attached and recipe-reopened rankings use the floating card for independent
+results from MolSysViewer `cdc5ee55`. Leave-one-out rounds are the next
+result series for adoption. The provider sequence continues with logical shape
+identity across Undo and Redo, then canvas picks for individual glyphs and free
+placement.
 [Integration sequence and checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
 
 The existing-view journey now verifies that replacing a source or changing

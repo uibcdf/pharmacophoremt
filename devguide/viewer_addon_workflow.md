@@ -7,8 +7,8 @@ work items**, then select **Open floating score chart**. The Python entry point
 is `ph.screening.plot_saved_work(attachment_id, score_method=..., pose=...)`.
 It returns a MolSysViewer card ID. The panel uses the first 20 observed scores
 and admits saved results up to 8 MiB. Python accepts a limit from 1 to 128 and
-an optional file-size limit. The existing in-panel chart remains available
-with older providers and for ranking recipes opened without attachment.
+an optional file-size limit. The in-panel chart serves older providers and
+offers per-result recipes.
 [Cookbook](../docs/content/cookbook/viewer_addon.md#open-saved-poses-from-a-floating-chart)
 
 MolSysViewer owns presentation, keyboard navigation and card lifetime.
@@ -49,6 +49,52 @@ has event digest
 `48000dc4f4012d7067f48e406880f0d837d30a0c0996c027bb041d66dc7c8232`.
 The earlier provider run `20da30f84381412eb08a028c3de55a04` has event digest
 `4c35fdfc742a49b648826080eae6102fdbc8497a08c8d8d21573cfb5d6cd067c`.
+
+## Open a floating chart from a ranking recipe
+
+Replay a saved ranking in the PharmacophoreMT panel, choose the desired
+pose type and open the replayed floating chart. From Python, use
+`ph.recipes.plot_saved_ranking(recipe, paths={"run": …}, pose="fitted")`.
+Both paths recover the ranking from the verified recipe location. Each
+activation verifies the result file again and recovers the requested pose
+from its bound prepared snapshot. The receiving workspace needs only the
+recipe and its exact assets. The point can also report the saved score when
+the run has no supported pose.
+
+The attached and replayed ranking paths share one saved-work card on the
+source view. Opening a new card replaces the previous one. Submitting a
+new recipe or unmounting the panel closes the card owned by that replay.
+Already presented poses retain their independent lifetimes.
+[Cookbook](../docs/content/cookbook/viewer_addon.md#download-and-replay-a-saved-operation)
+
+The `floating_replayed_ranking` Jupyter probe moved the complete prepared
+run and loaded its recipe into a source view with zero saved-run
+attachments. Keyboard selection among tied scores opened the exact fit for
+the second occurrence. The probe verified the rendered independent view,
+its coordinates and the empty attachment list. After changing the SQLite
+bytes in the temporary test input, selection showed the recipe identity
+diagnostic. Repeating the replay retired the old card and kept the
+presented pose, source structure and caller glyph.
+
+Chromium `158.0.8127.36` passed with zero page errors on PharmacophoreMT
+`7630500` plus the scoped patch, Viewer `cdc5ee55` and MolSysMT `be9aadc06`.
+Peak sampled process-family RSS was 2,557 MiB using one logical CPU, one
+numerical thread and a monitored 3 GiB stop threshold. The receipt SHA-256 is
+`5dd2421158235b2d12faaf7d232912137fc974f737fcb98436a1cbc4666de83e`.
+[Browser probe](../devtools/viewer_addon_browser_probe.mjs)
+
+All 155 scoped addon and saved-run comparison cases passed with Viewer
+`cdc5ee55`. The recipe control exercises the Python entry point, panel
+replacement, scalar feedback, identity rejection and retirement of the
+failed replay's card. Two compatibility cases passed with Viewer `44893ded`.
+Both runs used Python 3.14.10 in `MolI_dev@3.14`, one logical CPU, one
+numerical thread and a 3 GiB process address-space limit. Peak pytest RSS
+was 511,220 KiB and 307,548 KiB respectively. The current run retained one
+legacy H5MSM deprecation warning. Receptor run
+`3dd1df075c604fbc93ac202098110188` has event digest
+`de964848d95b64b3adaa696d69799ae5defcf93642e53392a01461170581ba31`.
+The compatibility run `b0276f5dd5bd4ddb9d2530d4871eefad` has event digest
+`fe29e3c58728a82e2a1b5c1b2d2134954caed1c9eb26ec5f158d2527c5f76fe7`.
 
 ## Review again after the molecular source changes
 

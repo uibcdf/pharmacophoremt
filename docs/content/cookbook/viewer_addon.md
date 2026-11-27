@@ -486,6 +486,22 @@ recipe** to save that exact selection. If you moved a prepared run, point
 folder. The panel can then open any saved original or fitted pose in an
 independent view. Preparing a pose also selects it for the downloaded recipe.
 
+With floating result plots available, choose **Original** or **Fitted** for
+the replayed chart and select **Open replayed floating score chart**. The
+chart reads the verified run directly from the recipe. Selecting a point
+checks the file again before opening the pose. Starting another replay in
+the panel closes its previous chart and keeps any poses already opened.
+
+```python
+from pathlib import Path
+
+card = ph.recipes.plot_saved_ranking(
+    Path("ranking.json").read_text(encoding="utf-8"),
+    paths={"run": "moved-screening-run/results.sqlite3"},
+    pose="fitted",
+)
+```
+
 For a replayed comparison, open **Inspect original samples** below its
 metrics to select either side of the original cohort. The panel uses the
 two file locations verified during replay. If you relocate a prepared

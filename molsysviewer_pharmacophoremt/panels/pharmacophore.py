@@ -16,6 +16,7 @@ from pharmacophoremt.modeler import LigandBasedModeler
 from pharmacophoremt.screening import PoseEvaluator
 
 from .. import source_recipes
+from ..recipes import _ranking_presentation
 from ..render import DEFAULT_SITE_ALPHA
 from ..runtime import ensure_runtime, record_event
 from ..workspace import _PLACED_EVIDENCE_FIELDS, _ligand_selections, _saved_pose_label
@@ -65,6 +66,7 @@ _VALIDATION_FILE_ACTIONS = {"export_validation_evidence", "open_validation_evide
 _RECIPE_ACTIONS = {
     "replay_recipe",
     "inspect_replayed_ranked_work",
+    "plot_replayed_ranking",
     "prepare_replayed_pose",
     "show_replayed_model",
 }
@@ -413,9 +415,10 @@ function render({ model, el }) {
           </select>
           <button data-action="rank_saved_work" disabled>Rank observed scores</button>
           <div id="pharmt-rank-plot" hidden>
-            <label>Pose opened from the chart <select id="pharmt-rank-plot-pose">
+            <label for="pharmt-rank-plot-pose">Pose opened from the chart</label>
+            <select id="pharmt-rank-plot-pose">
               <option value="original">Original</option><option value="fitted">Fitted</option>
-            </select></label>
+            </select>
             <button data-action="plot_saved_work" disabled>Open floating score chart</button>
             <p id="pharmt-rank-plot-status" role="status"></p>
           </div>
@@ -490,6 +493,14 @@ function render({ model, el }) {
         <button data-action="replay_recipe" disabled>Replay recipe</button>
         <pre id="pharmt-replay-report" aria-live="polite"></pre>
         <div id="pharmt-replayed-ranking-chart" hidden>
+          <div id="pharmt-replayed-rank-plot" hidden>
+            <label for="pharmt-replayed-rank-plot-pose">Pose opened from the replayed chart</label>
+            <select id="pharmt-replayed-rank-plot-pose">
+              <option value="original">Original</option><option value="fitted">Fitted</option>
+            </select>
+            <button data-action="plot_replayed_ranking">Open replayed floating score chart</button>
+            <p id="pharmt-replayed-rank-plot-status" role="status"></p>
+          </div>
           <ol id="pharmt-replayed-ranking-bars" class="pharmt-ranking-bars" aria-label="Replayed ranked scores"></ol>
           <button id="pharmt-replayed-work-recipe" hidden>Download selected work recipe</button>
           <pre id="pharmt-replayed-ranking-detail" aria-live="polite"></pre>
@@ -748,6 +759,7 @@ function render({ model, el }) {
       if (msg.replay_rank_request === undefined ||
           (msg.replay_token === replayToken && msg.replay_rank_request === replayRankRequest)) {
         if (msg.replay_rank_detail !== undefined) find("replayed-ranking-detail").textContent = msg.replay_rank_detail;
+        if (msg.replay_rank_plot_status !== undefined) find("replayed-rank-plot-status").textContent = msg.replay_rank_plot_status;
         if (msg.replay_rank_recipe) replayedWorkRecipe(msg.replay_rank_recipe);
         if (msg.replay_pose_views !== undefined) replayPoses.show(msg.replay_pose_views);
         if (msg.replay_status !== undefined) find("replay-status").textContent = msg.replay_status;
@@ -1579,6 +1591,8 @@ function render({ model, el }) {
     replayRankedWorkKey = null;
     ++replayRankRequest;
     replayedRanking.show(receipt?.ranking);
+    find("replayed-rank-plot").hidden = !receipt?.can_plot_ranking;
+    find("replayed-rank-plot-status").textContent = "";
     replayedWorkRecipe(null);
     find("replayed-ranking-detail").textContent = "";
     find("replay-report").textContent = receipt?.text ?? "";
@@ -1864,6 +1878,10 @@ function render({ model, el }) {
         find("replay-report").textContent = "Verifying recipe assets…";
       }
       if (id === "prepare_trajectory_view") payload.trajectory_token = trajectoryView?.token;
+      if (id === "plot_replayed_ranking") Object.assign(payload, {
+        replay_request: replayRequest, replay_token: replayToken,
+        replay_rank_request: ++replayRankRequest, pose: value("replayed-rank-plot-pose"),
+      });
       if (id === "prepare_replayed_pose" || id === "show_replayed_model") {
         payload.replay_request = replayRequest;
         payload.replay_token = replayToken;
@@ -2373,11 +2391,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 )
                 return
             if action in _RECIPE_ACTIONS:
-                detail = (
-                    "replay_rank_detail"
-                    if action == "inspect_replayed_ranked_work"
-                    else "replay_status"
-                )
+                detail = {
+                    "inspect_replayed_ranked_work": "replay_rank_detail",
+                    "plot_replayed_ranking": "replay_rank_plot_status",
+                }.get(action, "replay_status")
                 self._refresh_workspace(
                     workspace,
                     **self._replay_action_state(values),
@@ -2983,7 +3000,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 },
             )
             token = uuid4().hex
-            page = {**self._ranking_presentation(ranking), "token": token}
+            page = {**_ranking_presentation(ranking), "token": token}
             self._saved_ranking = {
                 "attachment_id": attachment,
                 "token": token,
@@ -3015,17 +3032,6 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             )
         state["saved_work_detail"] = "\n".join(self._saved_inspection_lines(inspection))
         return state
-
-    @staticmethod
-    def _ranking_presentation(ranking):
-        fields = ("work_key", "source_key", "occurrence_key", "ranking_score")
-        return {
-            "summary": ranking["summary"],
-            "records": [
-                {key: row["outcome"][key] for key in fields}
-                for row in ranking["records"]
-            ],
-        }
 
     @staticmethod
     def _work_detail_lines(report):
@@ -3093,6 +3099,23 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         ranking = stored["ranking"]
         if action == "inspect_replayed_ranked_work":
             self._inspect_replayed_ranked_work(view, workspace, stored, values, state)
+            return state
+        if action == "plot_replayed_ranking":
+            if ranking is None:
+                raise ValueError(
+                    "Replay a saved ranking before opening its score chart."
+                )
+            pose = values.get("pose")
+            stored["ranking_plot_id"] = workspace.recipes._plot_replayed_ranking(
+                ranking["page"],
+                ranking["source"],
+                pose=pose,
+                max_run_bytes=_COMPARISON_RUN_BYTES,
+                plots=workspace.screening._result_plot_service(pose),
+            )
+            state["replay_rank_plot_status"] = (
+                "Score chart opened on the source canvas."
+            )
             return state
         if action == "prepare_replayed_pose":
             inspection = stored["inspection"]
@@ -3185,12 +3208,16 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             lines.append(
                 f"{result['summary']['score_method']} · {counts['scored_work']} scored · {counts['failed_work']} failed · {counts['pending_work']} pending"
             )
-            page = self._ranking_presentation(result)
+            page = _ranking_presentation(result)
             ranking = {
                 "source": replay["saved_sources"]["run"],
                 "work_keys": {row["work_key"] for row in page["records"]},
+                "page": page,
             }
             receipt["ranking"] = page
+            receipt["can_plot_ranking"] = bool(page["records"]) and (
+                getattr(view.addons.manager, "result_plots", None) is not None
+            )
         elif operation == "inspect":
             lines.extend(self._work_detail_lines(result))
         elif operation == "compare":
@@ -3251,6 +3278,8 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         if stored is not None:
             self._close_unpresented(view, stored["handles"])
             self._release_compared_pose(view, stored.get("compared_run"))
+            if card_id := stored.get("ranking_plot_id"):
+                view.addons.manager.result_plots.close(card_id)
         self._replayed = None
 
     @staticmethod

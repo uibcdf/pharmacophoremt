@@ -34,7 +34,7 @@ from pharmacophoremt_results import ScreeningRunView
 
 from .payloads import pharmacophore_payload
 from .project import Project, _exact_run
-from .recipes import Recipes
+from .recipes import Recipes, _check_rank_plot_limit, _ranking_presentation
 from .render import (
     DEFAULT_SITE_ALPHA,
     _draw_overlay,
@@ -2092,25 +2092,48 @@ class Screening:
         on this view. Displayed poses have their own lifetime.
         """
         work = self._workspace
-        view = work._view()
-        plots = getattr(view.addons.manager, "result_plots", None)
-        if plots is None:
-            raise RuntimeError(
-                "This MolSysViewer version has no floating result plots."
-            )
-        if not isinstance(pose, str) or pose not in ("original", "fitted"):
-            raise ValueError("Choose the original or fitted pose.")
-        if type(limit) is not int or not 1 <= limit <= 128:
-            raise ValueError("Choose between 1 and 128 ranked work items.")
+        _check_rank_plot_limit(limit)
+        plots = self._result_plot_service(pose)
         recipe, ranking = work.recipes.capture_saved(
             attachment_id,
             "rank",
             options={"score_method": score_method, "limit": limit},
             max_run_bytes=max_run_bytes,
         )
+        expected_run = recipe["runs"]["run"]
+
+        def inspect(work_key):
+            return work.recipes._capture_saved(
+                attachment_id,
+                "poses",
+                {"work_key": work_key},
+                max_run_bytes,
+                scalar_fallback=True,
+                expected_run=expected_run,
+            )[1]
+
+        return self._plot_saved_ranking(
+            plots,
+            _ranking_presentation(ranking),
+            inspect,
+            pose=pose,
+            title="Saved result scores",
+        )
+
+    def _result_plot_service(self, pose):
+        if not isinstance(pose, str) or pose not in ("original", "fitted"):
+            raise ValueError("Choose the original or fitted pose.")
+        view = self._workspace._view()
+        plots = getattr(view.addons.manager, "result_plots", None)
+        if plots is None:
+            raise RuntimeError(
+                "This MolSysViewer version has no floating result plots."
+            )
+        return plots
+
+    def _plot_saved_ranking(self, plots, ranking, inspect, *, pose, title):
         points, keys = [], {}
-        for record in ranking["records"]:
-            row = record["outcome"]
+        for row in ranking["records"]:
             work_key = row["work_key"]
             key = sha256(work_key.encode("utf-8")).hexdigest()
             keys[key] = work_key
@@ -2125,19 +2148,11 @@ class Screening:
             raise ValueError(
                 "This saved run has no observed scores for the chosen criterion."
             )
-        expected_run = recipe["runs"]["run"]
 
         def select(event):
             work_key = keys[event["key"]]
             try:
-                _, inspection = work.recipes._capture_saved(
-                    attachment_id,
-                    "poses",
-                    {"work_key": work_key},
-                    max_run_bytes,
-                    scalar_fallback=True,
-                    expected_run=expected_run,
-                )
+                inspection = inspect(work_key)
                 if inspection[pose] is None:
                     saved = inspection["work"]
                     outcome = saved["outcome"]
@@ -2153,10 +2168,10 @@ class Screening:
                         f"{pose.capitalize()} pose unavailable · {reason}"
                     )
                     return {"message": message[:1000]}
-                title = f"{_saved_pose_label(inspection)} · {pose}"
+                pose_title = f"{_saved_pose_label(inspection)} · {pose}"
                 return {
-                    "presentation_id": work.scene.prepare_pose(
-                        inspection, pose=pose, title=title
+                    "presentation_id": self._workspace.scene.prepare_pose(
+                        inspection, pose=pose, title=pose_title
                     )
                 }
             except (OSError, ValueError) as error:
@@ -2167,7 +2182,7 @@ class Screening:
             points,
             select,
             tag="saved-work",
-            title="Saved result scores",
+            title=title,
             y_label=ranking["summary"]["score_method"],
         )
 

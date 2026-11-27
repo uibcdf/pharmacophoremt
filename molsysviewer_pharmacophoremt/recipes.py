@@ -48,6 +48,7 @@ CONTRACTS = [
         "capture_source",
         "replay",
         "replay_file",
+        "plot_saved_ranking",
     )
 ]
 
@@ -127,6 +128,21 @@ def _receipt(operation, options, runs, **assets):
     return _admit_recipe(
         dict(format=_FORMAT, operation=operation, options=options, runs=runs, **assets)
     )
+
+
+def _ranking_presentation(ranking):
+    fields = ("work_key", "source_key", "occurrence_key", "ranking_score")
+    return {
+        "summary": ranking["summary"],
+        "records": [
+            {key: row["outcome"][key] for key in fields} for row in ranking["records"]
+        ],
+    }
+
+
+def _check_rank_plot_limit(limit):
+    if type(limit) is not int or not 1 <= limit <= 128:
+        raise ValueError("Choose between 1 and 128 ranked work items.")
 
 
 class Recipes:
@@ -335,6 +351,58 @@ class Recipes:
         """
         return self._replay(recipe, base_dir, paths, max_run_bytes, max_source_bytes)
 
+    @arg_digest(config=_CONFIG)
+    def plot_saved_ranking(
+        self,
+        recipe,
+        *,
+        base_dir=".",
+        paths=None,
+        pose="original",
+        max_run_bytes=None,
+        skip_digestion=False,
+    ):
+        """Verify a saved ranking recipe and open its live Viewer score card.
+
+        Supply a recipe mapping or JSON text. Use `paths={"run": ...}` when
+        the results file has moved. Each selection verifies the saved run
+        again and recovers the requested original or fitted pose when
+        available. Returns a card ID and adds no saved-run attachment.
+        """
+        recipe = _admit_recipe(recipe)
+        if recipe["operation"] != "rank":
+            raise ValueError("Choose a saved ranking recipe.")
+        _check_rank_plot_limit(recipe["options"]["limit"])
+        plots = self._workspace.screening._result_plot_service(pose)
+        replay = self._replay_saved(
+            recipe,
+            base_dir,
+            {} if paths is None else paths,
+            max_run_bytes,
+            retain_sources=True,
+        )
+        if replay["status"] != "replayed":
+            asset = replay["assets"][-1]
+            detail = asset.get("detail") or asset["status"]
+            raise ValueError(f"Could not replay the saved ranking. {detail}")
+        return self._plot_replayed_ranking(
+            _ranking_presentation(replay["result"]),
+            replay["saved_sources"]["run"],
+            pose=pose,
+            max_run_bytes=max_run_bytes,
+            plots=plots,
+        )
+
+    def _plot_replayed_ranking(self, ranking, source, *, pose, max_run_bytes, plots):
+        screen = self._workspace.screening
+
+        def inspect(work_key):
+            return self._capture_replayed_work(source, work_key, max_run_bytes)[1]
+
+        return screen._plot_saved_ranking(
+            plots, ranking, inspect, pose=pose, title="Replayed result scores"
+        )
+
     def _replay(
         self, recipe, base_dir, paths, max_run_bytes, max_source_bytes, *, panel=False
     ):
@@ -349,7 +417,9 @@ class Recipes:
         recipe = _admit_recipe(recipe)
         if panel:
             self._limit_saved_replay(recipe)
-        return self._replay_saved(recipe, base_dir, paths, max_run_bytes, panel=panel)
+        return self._replay_saved(
+            recipe, base_dir, paths, max_run_bytes, retain_sources=panel
+        )
 
     @staticmethod
     def _limit_saved_replay(recipe):
@@ -365,7 +435,9 @@ class Recipes:
                 if not isinstance(options[key], list) or len(options[key]) > maximum:
                     raise ValueError("Use Python for this larger comparison recipe.")
 
-    def _replay_saved(self, recipe, base_dir, paths, max_run_bytes, *, panel=False):
+    def _replay_saved(
+        self, recipe, base_dir, paths, max_run_bytes, *, retain_sources=False
+    ):
         operation = recipe["operation"]
         options, refs = recipe["options"], recipe["runs"]
         assets = []
@@ -399,7 +471,7 @@ class Recipes:
                         directory if prepared else base / ref.get("directory", "")
                     ) / ref["file"]
                     path = Path(paths.get(role, default))
-                    if panel and operation in {"compare", "rank"}:
+                    if retain_sources and operation in {"compare", "rank"}:
                         path = path.resolve()
                         sources[role] = {"path": path, "run": ref}
                     status, reader = _verify_asset(

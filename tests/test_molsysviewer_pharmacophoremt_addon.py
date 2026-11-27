@@ -1848,7 +1848,7 @@ def test_floating_saved_ranking_keeps_scalar_evidence_and_verifies_run(
 
 
 def test_saved_recipe_replays_exact_bytes_and_resolves_relocated_assets(
-    saved, tmp_path
+    saved, tmp_path, monkeypatch
 ):
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
     with molsysviewer.MolSysView() as source, molsysviewer.MolSysView() as receiver:
@@ -1920,12 +1920,63 @@ def test_saved_recipe_replays_exact_bytes_and_resolves_relocated_assets(
             receiver, "inspect_replayed_ranked_work", {**selection, "work_key": "gamma"}
         )
         assert "current replayed score chart" in messages[-1]["replay_rank_detail"]
+        plots = getattr(receiver.addons.manager, "result_plots", None)
+        assert receipt["can_plot_ranking"] is (plots is not None)
+        if plots is not None:
+            receiver.addons.enable("pharmacophoremt")
+            feedback = []
+
+            def record_feedback(message):
+                if message["op"] == "result_plot_feedback":
+                    feedback.append(message["message"])
+
+            monkeypatch.setattr(receiver, "_send_runtime_only", record_feedback)
+            with pytest.raises(ValueError, match="saved ranking recipe"):
+                target.recipes.plot_saved_ranking(selected_recipe)
+            too_many = {**recipe, "options": {**recipe["options"], "limit": 129}}
+            with pytest.raises(ValueError, match="between 1 and 128"):
+                target.recipes.plot_saved_ranking(too_many)
+            python_card = target.recipes.plot_saved_ranking(
+                manifest.read_text(), base_dir=new_dir, paths=paths
+            )
+            assert not target._saved_runs
+            widget.handle_action(
+                receiver, "plot_replayed_ranking", {**selection, "pose": "original"}
+            )
+            assert "Score chart opened" in messages[-1]["replay_rank_plot_status"]
+            (card,) = plots._message()["cards"]
+            assert card["id"] != python_card
+            assert [point["value"] for point in card["points"]] == [1.0, 0.0]
+            event = {
+                "event": "result_plot_selected",
+                "card_id": card["id"],
+                "key": card["points"][1]["key"],
+                "request_id": "replayed-result",
+            }
+            receiver._handle_frontend_event(event)
+            assert "Score 0 · seeded_hit@1" in feedback[-1]
+            assert "Original pose unavailable" in feedback[-1]
+
         moved.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
         widget.handle_action(receiver, "inspect_replayed_ranked_work", selection)
         assert "SHA-256 differs from the recipe" in messages[-1]["replay_rank_detail"]
         assert "replay_rank_recipe" not in messages[-1]
         updated = target.recipes.replay_file(manifest, paths=paths)
         assert updated["assets"][0]["status"] == "changed" and updated["result"] is None
+        if plots is not None:
+            receiver._handle_frontend_event(event)
+            assert "SHA-256 differs from the recipe" in feedback[-1]
+            with pytest.raises(ValueError, match="SHA-256 differs from the recipe"):
+                target.recipes.plot_saved_ranking(recipe, base_dir=new_dir, paths=paths)
+            widget.handle_action(
+                receiver,
+                "replay_recipe",
+                {"text": json.dumps(recipe), "paths": {"run": str(moved)}},
+            )
+            assert "changed" in messages[-1]["replay_result"]["text"]
+            assert plots._message()["cards"] == []
+            receiver._handle_frontend_event(event)
+            assert len(feedback) == 2
         assert saved.path.read_bytes() == original
         recipe["runs"]["run"]["file"] = "../outside.sqlite3"
         with pytest.raises(ValueError, match="file identity"):
