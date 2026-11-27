@@ -1,5 +1,48 @@
 # MolSysViewer addon workflow
 
+## Edit addon shapes in Studio
+
+Studio renaming preserves the live shape handle so addon actions still
+address the selected site. Scene **Undo** restores an entire Viewer
+snapshot and retires the old handles, including handles for a second
+overlay whose geometry was unchanged. The Viewer owner, original and
+last known tags, and associated layer groups can identify a possible
+conflict. They are insufficient to validate the identity of a replacement.
+The addon refuses to focus, change visibility, remove or redraw the
+affected registered graphics while that conflict exists. Remove the
+affected graphics in Studio and use **Show** to draw the saved revision
+again. The request for a public restoration identity is
+[MolSysViewer #375](https://git.uibcdf.org/MolI/molsysviewer/issues/375).
+
+Before the guard, the native Python probe restored a shape with **Undo**
+and calling `scene.show()` created a second visible graphic for the same
+registered model. The regression confirms both replaced handles, checks
+that a rejected action leaves the exported scene and redo history intact,
+and verifies that a redraw after manual removal preserves the other
+model and caller-owned figure.
+
+The live `studio_shape_history` Jupyter scenario on 2026-11-26 opened
+two native models on a loaded view. It used **Studio → Shapes** to rename
+and delete the first graphic and the canvas menu's **Undo** to restore
+it. **Focus site** followed the rename. After Undo, the addon reported
+the conflicting graphic and prevented a duplicate. Removing the
+restored first graphic in Studio and showing its model drew a new figure
+with the second model and caller control still present. Chromium
+158.0.8127.36 recorded no page errors on MolSysViewer `44893ded` and
+MolSysMT `be9aadc06`. Peak sampled process-family RSS was 2,312 MiB on
+one allowed CPU and one numerical thread with a monitored 3 GiB stop
+threshold. The browser receipt SHA-256 is
+`fd0dcd6180163c1571a7af91e5d2d12c6f194a722f34b0d81f4d70be77c86d5f`.
+
+The addon, saved-run comparison and contract modules passed 172 cases
+in 54.33 seconds with Python 3.14.10 in `MolI_dev@3.14` and one
+existing legacy H5MSM warning. Peak process RSS was 511,452 KiB on one
+allowed CPU and one numerical thread with a 3 GiB address-space limit.
+Receptor run `aa3b57febfe740ad974549e59a51e05b` has event digest
+`e1490634e7735d6b5cc59b0472c9be1884e01bf10eb965e61d725c1578c32248`.
+The code, browser and source test patch against `9a1367c` has SHA-256
+`0124a4856788aad03e22be1c6d18986a76cd0ee91c2628b43ce1e9bd4163eee8`.
+
 ## Open the saved BindingSite Case H
 
 The panel's **Open a BindingSite association** task accepts the saved Site

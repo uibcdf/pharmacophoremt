@@ -10,6 +10,12 @@ The active workspace is `MolI_dev@3.14`.
 
 ## Addon acceptance after 0.7.0
 
+The Studio browser workflow qualified rename, delete and safe recovery
+after Undo. Automatic recovery of addon shape bindings awaits the
+public logical reference in
+[MolSysViewer #375](https://git.uibcdf.org/MolI/molsysviewer/issues/375).
+[Studio workflow](viewer_addon_workflow.md#edit-addon-shapes-in-studio)
+
 The Case H panel and Python addon now accept the saved Site together
 with its exact native hypothesis. The browser receipt also covers the
 linked `Pharmacophore.show()` route. Its separate source controls verify

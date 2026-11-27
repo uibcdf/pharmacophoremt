@@ -163,6 +163,34 @@ def _live_tag(view, record):
     return None
 
 
+def _require_unambiguous_overlay(view, records, *, site_index=None):
+    live_tags = set()
+    retired_tags = set()
+    retired_groups = set()
+    for record in records:
+        tag = _live_tag(view, record)
+        if tag is not None:
+            live_tags.add(tag)
+        elif site_index is None or record["index"] == site_index:
+            layer = record["layer"]
+            retired_tags.update((record["tag"], layer.tag))
+            retired_groups.update((record.get("layer_tag"), layer.layer_tag))
+    if not retired_tags:
+        return
+    # Tags, groups and attribution can flag a conflict. They do not establish
+    # that a new object is the previously registered glyph.
+    for tag, shape in view.shapes.items():
+        if (
+            tag not in live_tags
+            and shape.owner == "pharmacophoremt"
+            and (tag in retired_tags or shape.layer_tag in retired_groups)
+        ):
+            raise ValueError(
+                f"Studio restored or replaced graphics for this overlay ({tag!r}). "
+                "Remove the affected graphics in Studio before showing this model again."
+            )
+
+
 def _native_model_digest(model):
     return _json_digest(json.loads(io.as_json(model)))
 
@@ -240,6 +268,7 @@ def _receive_overlay(view, model, receipt):
             {
                 "index": site[0],
                 "tag": tag,
+                "layer_tag": archived_shape["layer_tag"],
                 "layer": view.shapes.get(tag),
                 "features": expected[site],
                 "profile": site[1],
@@ -280,6 +309,7 @@ def _draw(view, commands, records, *, prefix, layer_tag=None):
                 {
                     "index": index,
                     "tag": tag,
+                    "layer_tag": layer_tag,
                     "layer": layer,
                     "features": features,
                     "profile": profile,

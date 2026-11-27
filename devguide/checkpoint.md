@@ -19,6 +19,14 @@ remains attached to that commit.
 
 ## MolSysViewer addon redesign
 
+The live Studio control now verifies rename, deletion, Undo and manual
+redraw with two independent models and a caller-owned shape. The addon
+refuses ambiguous restored graphics before they can be duplicated or
+edited through a retired handle. Receiving a stable restoration identity
+depends on the public Viewer contract under
+[MolSysViewer #375](https://git.uibcdf.org/MolI/molsysviewer/issues/375).
+[Studio workflow and evidence](viewer_addon_workflow.md#edit-addon-shapes-in-studio)
+
 **Open a BindingSite association** registers the exact Case H hypothesis
 and its saved provenance from the panel or Python. Chromium verified the
 three distinct atom sets, rejection of modified bytes, explicit display,

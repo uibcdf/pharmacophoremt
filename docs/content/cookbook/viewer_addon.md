@@ -17,6 +17,13 @@ first if its glyph is hidden. From Python, call
 framing requires a MolSysViewer build that includes the
 [shape focus correction](https://git.uibcdf.org/MolI/molsysviewer/commit/d738842d08dc5371e969032454535eac3495658a).
 
+Studio can rename an addon figure, and **Focus site** follows the renamed
+figure. **Undo** can restore figures with new Viewer handles. If the addon
+reports restored or replaced graphics, remove the indicated figure or
+its affected overlay graphics in **Studio → Shapes**, then choose
+**Show** for the saved model in PharmacophoreMT. The model revision
+remains available throughout. [Shape identity after Undo](https://git.uibcdf.org/MolI/molsysviewer/issues/375)
+
 To display filled aromatic disks, select a model, check **Fill aromatic
 disks**, and choose **Show**. Set **Site body opacity** to a value from 0
 to 1, or leave it blank for the default. From Python, call

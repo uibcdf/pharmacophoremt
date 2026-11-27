@@ -921,6 +921,52 @@ def test_focus_site_uses_the_current_visible_primary_shape(monkeypatch):
         assert ph.models.describe(key)["n_sites"] == 2
 
 
+def test_overlay_actions_refuse_restored_graphics_until_removed_in_studio():
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        ph = view.addons.pharmacophoremt
+        first, second = (
+            ph.models.add_site(
+                "sphere", "hb acceptor", name=name, center=center, radius="0.2 nm"
+            )
+            for name, center in (
+                ("Primary", "[0, 0, 0] nm"),
+                ("Secondary", "[0.8, 0, 0] nm"),
+            )
+        )
+        view.shapes.add_sphere(tag="caller")
+        ph.scene.show(first)
+        ph.scene.show(second)
+        primary = ph._overlays[first]["records"][0]["layer"]
+        secondary = ph._overlays[second]["records"][0]["layer"]
+        renamed = view.shapes.set_tag(primary.tag, "renamed-primary")
+        assert renamed is primary
+        view.shapes.delete(renamed.tag)
+        assert view.history.undo()
+        restored = view.shapes.get(renamed.tag)
+        assert restored is not None and restored is not primary
+        assert view.shapes.get(secondary.tag) is not secondary
+        scene_snapshot = view.export_state()
+        for action in (
+            lambda: ph.scene.focus_site(first, 0),
+            lambda: ph.scene.set_visible(first, False, site_index=0),
+            lambda: ph.scene.remove(first),
+            lambda: ph.scene.show(first),
+        ):
+            with pytest.raises(
+                ValueError, match="Studio restored or replaced graphics"
+            ):
+                action()
+            assert view.export_state() == scene_snapshot
+            assert view.history.can_redo()
+        view.shapes.delete(restored.tag)
+        ph.scene.show(first)
+        new = ph._overlays[first]["records"][0]["layer"]
+        assert new.tag not in {primary.tag, secondary.tag, "caller"}
+        assert set(view.shapes.tags()) == {"caller", secondary.tag, new.tag}
+        assert len(ph._models) == 2
+
+
 def test_studio_reads_confirmed_snapshot_and_writer_can_resume(prepared_run):
     from tests.test_public_prepared_runs import create, reopen
 

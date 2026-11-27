@@ -953,6 +953,83 @@ async function inspectEralphaComplex(){
  await page.screenshot({path:base+'/eralpha-complex-journey.png'});
 }
 
+async function inspectStudioShapeHistory(){
+ const openAddon = async () => {
+  await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+  await selectAddonOn(page);
+ };
+ const openShapes = async () => {
+  await cell('view.set_workspace("core")\nview.set_panel_mode("navigate", expanded=True)', 'True');
+  await page.locator('[data-molsysviewer-group-panel-tab="shapes"]').click();
+ };
+ await cell([
+  'from pharmacophoremt import io',
+  'ph = view.addons.pharmacophoremt',
+  'for label, center in [("Primary", "[0, 0, 0] nm"), ("Secondary", "[0.8, 0, 0] nm")]:',
+  '    query = Pharmacophore(name=label)',
+  '    query.add_interaction_site(HBAcceptorSphere(center=center, radius="0.2 nm"))',
+  '    io.to_json(query, label.lower() + ".json")',
+ ].join('\n'), 'view.molsys.get_n_atoms()');
+ await openAddon();
+ const upload = page.locator('#pharmt-file');
+ const model = page.locator('#pharmt-model');
+ await upload.setInputFiles(base+'/notebooks/primary.json');
+ await model.locator('option:checked').filter({hasText:'Primary · 1 sites'}).waitFor({state:'attached'});
+ const primary = await model.inputValue();
+ await upload.setInputFiles(base+'/notebooks/secondary.json');
+ await model.locator('option:checked').filter({hasText:'Secondary · 1 sites'}).waitFor({state:'attached'});
+ const secondary = await model.inputValue();
+ const [old, other] = await cell([
+  `primary, secondary = ${JSON.stringify([primary,secondary])}`,
+  'original_handles = [ph._overlays[key]["records"][0]["layer"] for key in (primary, secondary)]',
+ ].join('\n'), '[layer.tag for layer in original_handles]');
+ const rename = 'studio-renamed-primary';
+ const shapeRow = tag => page.locator(`[data-molsysviewer-shape-tag="${tag}"]`);
+ await openShapes();
+ await page.locator(`[data-molsysviewer-shape-more="${old}"]`).click();
+ await page.locator(`[data-molsysviewer-shape-rename="${old}"]`).fill(rename);
+ await page.locator(`[data-molsysviewer-shape-rename-confirm="${old}"]`).click();
+ await shapeRow(rename).waitFor();
+ await openAddon();
+ const overlay = page.locator('#pharmt-overlay');
+ const status = page.locator('#pharmt-overlay-status');
+ const focus = page.getByRole('button',{name:'Focus site',exact:true});
+ await overlay.selectOption(primary);
+ await page.locator('#pharmt-overlay-site').fill('0');
+ await focus.click();
+ await status.filter({hasText:'Focused site 0.'}).waitFor();
+ await openShapes();
+ await page.locator(`[data-molsysviewer-shape-delete="${rename}"]`).click();
+ await shapeRow(rename).waitFor({state:'detached'});
+ assert.deepEqual(await cell('', 'sorted(view.shapes.tags())'),[other,'unrelated-control'].sort());
+ await page.locator('canvas').first().click({button:'right', position:{x:10,y:10}});
+ await page.locator('[data-molsysviewer-context-action="undo_scene"]').click();
+ await shapeRow(rename).waitFor();
+ const restored = await cell('', `[sorted(view.shapes.tags()), view.shapes.get(${JSON.stringify(rename)}) is original_handles[0], view.shapes.get(${JSON.stringify(other)}) is original_handles[1]]`);
+ assert.deepEqual(restored,[[rename,other,'unrelated-control'].sort(),false,false]);
+ results.push({control:'Studio rename preserved the addon site binding. Delete spared the other model; Undo restored both graphics with new handles.',restored});
+
+ await openAddon();
+ await overlay.selectOption(primary);
+ await page.locator('#pharmt-overlay-site').fill('0');
+ await focus.click();
+ await status.filter({hasText:'Studio restored or replaced graphics'}).waitFor({timeout:7000});
+ await model.selectOption(primary);
+ await page.getByRole('button',{name:'Show',exact:true}).click();
+ await page.locator('#pharmt-work-status').filter({hasText:'Studio restored or replaced graphics'}).waitFor({timeout:7000});
+ assert.deepEqual(await cell('', 'sorted(view.shapes.tags())'),restored[0]);
+ await openShapes();
+ await page.locator(`[data-molsysviewer-shape-delete="${rename}"]`).click();
+ await shapeRow(rename).waitFor({state:'detached'});
+ await openAddon();
+ await model.selectOption(primary);
+ await page.getByRole('button',{name:'Show',exact:true}).click();
+ await page.locator('#pharmt-work-status').filter({hasText:'Display: sphere'}).waitFor();
+ const recovered = await cell('', `[len(ph._models), len(view.shapes.tags()), view.shapes.contains(${JSON.stringify(other)}), view.shapes.contains("unrelated-control"), view.shapes.contains(${JSON.stringify(rename)})]`);
+ assert.deepEqual(recovered,[2,3,true,true,false]);
+ results.push({control:'The addon refused an unverified handle, then redrew the selected model after Studio removed its restored graphics.',recovered});
+}
+
 async function inspectBindingSiteAssociation(){
  const initial = await cell('view.set_panel_mode("addons", expanded=True)',
   '[view.molsys.get_n_atoms(), len(view.shapes.tags()), len(ph._overlays), ph._frame_source_identity()]');
@@ -1539,7 +1616,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation' && !await addonTab.isVisible()) {
    await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -1595,6 +1672,8 @@ try{
   await inspectEralphaComplex();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'binding_site') {
   await inspectBindingSiteAssociation();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'studio_shape_history') {
+  await inspectStudioShapeHistory();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'empty_canvas') {
   await inspectEmptyCanvas();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {

@@ -35,7 +35,13 @@ from pharmacophoremt_results import ScreeningRunView
 from .payloads import pharmacophore_payload
 from .project import Project, _exact_run
 from .recipes import Recipes
-from .render import DEFAULT_SITE_ALPHA, _draw_overlay, _live_tag, _remove_records
+from .render import (
+    DEFAULT_SITE_ALPHA,
+    _draw_overlay,
+    _live_tag,
+    _remove_records,
+    _require_unambiguous_overlay,
+)
 from .runtime import ensure_runtime
 
 _METHODS = {
@@ -355,9 +361,11 @@ class PharmacophoreWorkspace:
             self._frame_scores = None
             return
         self.screening.clear_frame_scores()
-        for key in list(self._overlays):
-            self.scene.remove(key)
+        for overlay in self._overlays.values():
+            _remove_records(view, overlay["records"])
+        self._overlays.clear()
         _remove_records(view, ensure_runtime(view).pending_cleanup)
+        self._notify()
 
 
 class Scene:
@@ -387,8 +395,10 @@ class Scene:
         model = work._model(pharmacophore)
         key = pharmacophore if isinstance(pharmacophore, str) else uuid4().hex
         previous = work._overlays.get(key)
-        if previous is not None and name is None:
-            name = previous["name"]
+        if previous is not None:
+            _require_unambiguous_overlay(view, previous["records"])
+            if name is None:
+                name = previous["name"]
         if name is not None and (not isinstance(name, str) or not name.strip()):
             raise ValueError("An overlay name must be a nonempty string.")
         label = name or model.name or "Pharmacophore"
@@ -451,7 +461,9 @@ class Scene:
             raise ValueError("Enter a nonnegative overlay site index.")
         work = self._workspace
         view = work._view()
-        for record in work._overlays[overlay_id]["records"]:
+        records = work._overlays[overlay_id]["records"]
+        _require_unambiguous_overlay(view, records, site_index=site_index)
+        for record in records:
             if record["index"] != site_index or record["profile"] == "direction marker":
                 continue
             shape = record["layer"]
@@ -541,6 +553,7 @@ class Scene:
         view = work._view()
         overlay = work._overlays.get(overlay_id)
         if overlay is not None:
+            _require_unambiguous_overlay(view, overlay["records"])
             _remove_records(view, overlay["records"])
             del work._overlays[overlay_id]
             work._notify()
@@ -557,9 +570,11 @@ class Scene:
         operation = view.shapes.show if visible else view.shapes.hide
         if site_index is not None and (type(site_index) is not int or site_index < 0):
             raise ValueError("Enter a nonnegative overlay site index.")
+        records = work._overlays[overlay_id]["records"]
+        _require_unambiguous_overlay(view, records, site_index=site_index)
         tags = [
             tag
-            for record in work._overlays[overlay_id]["records"]
+            for record in records
             if (site_index is None or record["index"] == site_index)
             and (tag := _live_tag(view, record)) is not None
         ]

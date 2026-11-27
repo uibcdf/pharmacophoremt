@@ -15,6 +15,17 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Studio shape-history receiving — 2026-11-26
+
+The addon guard passed 172 scoped source cases and the live Studio
+rename, delete, Undo and redraw journey on Viewer `44893ded` and
+MolSysMT `be9aadc06`. Automatic recovery of logical shape references
+has its own provider issue. Complete exact-candidate source and installed
+checks still need the confirmed Ixtlilton turn.
+[Scoped receipts](../viewer_addon_workflow.md#edit-addon-shapes-in-studio) ·
+[MolSysViewer #375](https://git.uibcdf.org/MolI/molsysviewer/issues/375) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Viewer dispatch and candidate inventory — 2026-11-26
 
 The linked and detached `Pharmacophore.show()` routes passed 98 scoped
