@@ -116,6 +116,7 @@ _METHODS = {
         "select_last_leave_one_out_ligand",
         "export_panel_evidence",
         "open_panel_evidence",
+        "plot_last_leave_one_out_rounds",
     ),
 }
 _PLACED_EVIDENCE_FIELDS = {
@@ -174,6 +175,17 @@ def _saved_pose_label(inspection):
     return (
         f"{work['work_key']} · {work['occurrence_key']} · structure {structure_index}"
     )
+
+
+def _result_plot_service(view):
+    plots = getattr(view.addons.manager, "result_plots", None)
+    if plots is None:
+        raise RuntimeError("This MolSysViewer version has no floating result plots.")
+    return plots
+
+
+def _loo_round_label(input_index, structure_index):
+    return f"Held-out ligand {input_index + 1} · source structure {structure_index}"
 
 
 def _ligand_selections(source, selections, frame, state):
@@ -1078,6 +1090,7 @@ class Validation:
 
     def __init__(self, workspace):
         self._workspace = workspace
+        self._loo_plot_id = None
 
     @arg_digest(config=_CONFIG)
     def capture_ligands(
@@ -1207,6 +1220,9 @@ class Validation:
         presentation, evidence = self._validation_presentation(
             record["method"], record["structure_index"], record["report"]
         )
+        if self._loo_plot_id is not None:
+            _result_plot_service(work._view()).close(self._loo_plot_id)
+            self._loo_plot_id = None
         work._last_panel_validation = {
             **{
                 key: value
@@ -1274,6 +1290,60 @@ class Validation:
         index = self._panel_input_index(snapshot, input_index)
         return self._select_panel_ligand(snapshot, scope, index)
 
+    @arg_digest(config=_CONFIG)
+    def plot_last_leave_one_out_rounds(self, *, skip_digestion=False):
+        """Show a live score card for the latest panel or reopened LOO report.
+
+        Each finite native fit is plotted by its original held-out input.
+        Selecting a point displays the retained placement and hypothesis
+        in an independent view. Rounds without a fit remain in the report.
+        Returns a Viewer card ID. A new validation report retires the card.
+        """
+        _, scope = self._panel_cohort("loo")
+        work = self._workspace
+        plots = _result_plot_service(work._view())
+        evidence = scope["evidence"]
+        token = evidence["token"]
+        points = [
+            {
+                "key": row["id"],
+                "label": f"Held-out ligand {int(row['id']) + 1}",
+                "value": row["fit"],
+            }
+            for row in evidence["rounds"]
+            if row["fit"] is not None
+        ]
+        if not points:
+            raise ValueError("No leave-one-out round has a recorded fit.")
+
+        def select(event):
+            if work._last_panel_validation_scope["evidence"]["token"] != token:
+                return {"message": "Open a chart for the latest validation report."}
+            index = int(event["key"])
+            round_result = self.inspect_last_leave_one_out_round(index)
+            label = _loo_round_label(index, round_result["structure_index"])
+            inspection = round_result["inspection"]
+            if inspection["original"] is None:
+                reason = inspection["pose_errors"].get(
+                    "original", "The evaluation retained no original coordinates."
+                )
+                message = (
+                    f"{label} · Fit {round_result['round']['fit_value']:g} · "
+                    f"Original pose unavailable · {reason}"
+                )
+                return {"message": message[:1000]}
+            return {"presentation_id": work.scene.prepare_pose(inspection, title=label)}
+
+        self._loo_plot_id = plots.show(
+            "pharmacophoremt",
+            points,
+            select,
+            tag="leave-one-out",
+            title="Leave-one-out round fits",
+            y_label="Fit",
+        )
+        return self._loo_plot_id
+
     @staticmethod
     def _validation_presentation(kind, frame, report):
         def show(value):
@@ -1290,13 +1360,17 @@ class Validation:
             for row in report["rounds"]:
                 outcome = row.get("evaluation")
                 detail = "No hypothesis" if outcome is None else outcome["status"]
-                if row["fit_value"] is not None:
-                    detail += f" · fit {show(row['fit_value'])}"
+                fit = row["fit_value"]
+                if fit is not None:
+                    detail += f" · fit {show(fit)}"
                 index = row["held_out_idx"]
                 rounds.append(
                     {
                         "id": str(index),
                         "label": f"Held-out ligand {index + 1} · {detail}",
+                        "fit": float(fit)
+                        if fit is not None and isfinite(fit)
+                        else None,
                     }
                 )
             presentation = "\n".join(summary + [row["label"] for row in rounds])
@@ -2123,13 +2197,7 @@ class Screening:
     def _result_plot_service(self, pose):
         if not isinstance(pose, str) or pose not in ("original", "fitted"):
             raise ValueError("Choose the original or fitted pose.")
-        view = self._workspace._view()
-        plots = getattr(view.addons.manager, "result_plots", None)
-        if plots is None:
-            raise RuntimeError(
-                "This MolSysViewer version has no floating result plots."
-            )
-        return plots
+        return _result_plot_service(self._workspace._view())
 
     def _plot_saved_ranking(self, plots, ranking, inspect, *, pose, title):
         points, keys = [], {}

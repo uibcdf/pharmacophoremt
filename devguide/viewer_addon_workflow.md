@@ -96,6 +96,52 @@ legacy H5MSM deprecation warning. Receptor run
 The compatibility run `b0276f5dd5bd4ddb9d2530d4871eefad` has event digest
 `fe29e3c58728a82e2a1b5c1b2d2134954caed1c9eb26ec5f158d2527c5f76fe7`.
 
+## Open leave-one-out round fits in a floating chart
+
+The panel's **Open floating round fits** and
+`ph.validation.plot_last_leave_one_out_rounds()` share the latest panel or
+reopened leave-one-out evidence. The independent Viewer card plots finite
+native fits in input order. Its key identifies the held-out input. It
+opens the captured placement with the first hypothesis evaluated in that
+round. Rounds without a fit remain inspectable under **Held-out ligand**.
+The panel reports how many entries the graph omits and disables the graph
+when all rounds have no fit.
+
+Storing a new validation report closes the previous leave-one-out card.
+Already presented poses retain their independent lifetimes. The chart
+reads captured geometry and can be used after changing the source view's
+displayed structure or reopening detached evidence.
+[Cookbook](../docs/content/cookbook/viewer_addon.md#open-leave-one-out-round-fits)
+
+The `floating_loo_rounds` Jupyter probe selected the second of three tied
+fits by keyboard and verified the retained hypothesis, original input
+indices and rendered coordinates. The Python route reopened an imported
+round from structure 0 while the source displayed structure 1. Reopening
+the evidence retired the old card and preserved the pose it had opened.
+A new mixed cohort plotted one measured zero at zero-based held-out input 2
+and kept the two rounds without hypotheses in the selector.
+
+Chromium `158.0.8127.36` passed with zero page errors on PharmacophoreMT
+`e19ff6b` plus the scoped patch, Viewer `cdc5ee55` and MolSysMT `be9aadc06`.
+Peak sampled process-family RSS was 2,328 MiB on one logical CPU and one
+numerical thread with a monitored 3 GiB threshold. The receipt SHA-256 is
+`34c5c63d608e11225cc0396d6de742069395b2c15e5044d38216b2a2cb603510`.
+[Browser probe](../devtools/viewer_addon_browser_probe.mjs)
+
+The addon, validation metrics, retrospective contracts and saved-run
+comparison suites passed 239 cases with Viewer `cdc5ee55`. The source
+control opened the placement at the zero fit, rejected a retired card,
+released an unpresented pose on close and refused to plot an all-unscored
+cohort. The existing validation control passed on Viewer `44893ded`.
+Both runs used Python 3.14.10 in `MolI_dev@3.14`, one logical CPU, one
+numerical thread and a 3 GiB process address-space limit. Peak pytest RSS
+was 512,424 KiB and 361,256 KiB respectively. The current run retained one
+legacy H5MSM deprecation warning. Receptor run
+`b9cc81e12f3d42f29731c2a306b1ce3c` has event digest
+`438361a9683351ca55045223c4074d236086c9006db8276a4dc4f693ec03ea6a`.
+The compatibility run `a669a66e67ad4828978f96be5070ec02` has event digest
+`3786dd86c5f91adb0626c11787c4879f6618c368012ce18705df6e350d8c2515`.
+
 ## Review again after the molecular source changes
 
 When confirmation is rejected, **Build and evaluate** shows the diagnostic in

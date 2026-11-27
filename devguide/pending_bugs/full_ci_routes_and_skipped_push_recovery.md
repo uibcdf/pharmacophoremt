@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Floating leave-one-out round fits — 2026-11-27
+
+The leave-one-out chart passed live Chromium and 239 scoped source cases
+with MolSysViewer `cdc5ee55` and MolSysMT `be9aadc06`. The validation
+compatibility case passed with Viewer `44893ded`. Complete source and
+installed candidate qualification still follow the confirmed Ixtlilton turn.
+[Round fit receipts](../viewer_addon_workflow.md#open-leave-one-out-round-fits-in-a-floating-chart) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Floating ranking recipe replay — 2026-11-27
 
 The relocated recipe workflow passed Chromium and 155 scoped source cases

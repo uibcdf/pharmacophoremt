@@ -631,6 +631,21 @@ original held-out atoms in the evaluated structure.
 The native recipes explain [retrospective metrics](retrospective_validation.md)
 and [leave-one-out recall](ligand_based_modeler.md#leave-one-ligand-out).
 
+### Open leave-one-out round fits
+
+After running leave-one-out or opening its validation evidence, select
+**Open floating round fits** on a Viewer build that supports result plots.
+Choose a point with the mouse or keyboard to open the captured placement
+and its first native hypothesis in an independent view. The chart uses
+the recorded fit values, including zero. Use **Held-out ligand** for rounds
+without a fit. Loading a new validation report closes the previous chart.
+
+```python
+card = ph.validation.plot_last_leave_one_out_rounds()
+# When finished:
+view.addons.manager.result_plots.close(card)
+```
+
 ### Share the validation evidence
 
 Use **Download validation evidence** to save the latest report as JSON.

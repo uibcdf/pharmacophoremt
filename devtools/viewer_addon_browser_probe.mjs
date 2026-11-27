@@ -437,6 +437,79 @@ async function compareSavedRuns(){
  assert.equal(await page.locator('#pharmt-compared-samples').isVisible(),false);
  results.push({control:'incomplete mapping reports the native error and clears stale metrics'});
 }
+async function inspectFloatingLeaveOneOut(){
+ await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ await selectAddonOn(page);
+ const panel = page.locator('.pharmt-panel');
+ await panel.getByText('Validate prepared ligands',{exact:true}).click();
+ await panel.getByLabel('Validation method',{exact:true}).selectOption('loo');
+ await panel.locator('#pharmt-validation-aligned').check();
+ const active = panel.getByLabel('Active ligand selections, one per line',{exact:true});
+ const review = panel.getByRole('button',{name:'Review validation',exact:true});
+ const run = panel.getByRole('button',{name:'Run reviewed validation',exact:true});
+ const report = panel.locator('#pharmt-validation-report');
+ const open = panel.getByRole('button',{name:'Open floating round fits',exact:true});
+ const runCohort = async starts => {
+  await active.fill(starts.map(index => `atom_index >= ${index} and atom_index < ${index + 3}`).join('\n'));
+  await review.click();
+  await run.click();
+ };
+ await runCohort([0,3,6]);
+ await report.filter({hasText:'3 of 3 retrieved · recall 1'}).waitFor();
+ await open.click();
+ await panel.locator('#pharmt-loo-plot-status').filter({hasText:'Round fits opened'}).waitFor();
+ await cell('view.set_panel_mode("addons", expanded=False)', 'True');
+ const chart = page.getByRole('region',{name:'Leave-one-out round fits',exact:true});
+ const first = chart.getByRole('button',{name:'Held-out ligand 1 · Fit 1',exact:true});
+ const second = chart.getByRole('button',{name:'Held-out ligand 2 · Fit 1',exact:true});
+ await first.focus();
+ await first.press('ArrowRight');
+ assert.equal(await second.evaluate(button => document.activeElement === button),true);
+ await second.press('Enter');
+ const secondTitle = 'Held-out ligand 2 · source structure 0';
+ await page.locator('[data-molsysviewer-result]').filter({hasText:secondTitle}).locator('canvas').waitFor();
+ const opened = await cell([
+  'host = view.addons.manager.presentations',
+  'presented, = host.records()',
+  'child = host.get(presented["id"])',
+  'expected = ph.validation.inspect_last_leave_one_out_round(1)',
+  'saved = ph.validation.export_panel_evidence()',
+  'coords = puw.get_value(msm.get(child.molsys, coordinates=True), to_unit="nm")',
+ ].join('\n'), '[presented["title"], coords.round(8).tolist(), len(child.shapes.tags()) == expected["round"]["pharmacophore"].n_interaction_sites, expected["held_out_atom_indices"]]');
+ assert.deepEqual(opened,[secondTitle,[[[0,0,0],[0.15,0,0],[0.3,0,0]]],true,[3,4,5]]);
+ results.push({control:'Keyboard selection opened the exact second held-out placement and hypothesis among tied fits.',opened});
+
+ const preserved = await cell([
+  'view.set_structure(1)',
+  'ph.validation.open_panel_evidence(saved)',
+ ].join('\n'), '[host.records()[0]["id"] == presented["id"], view.current_structure_index]');
+ assert.deepEqual(preserved,[true,1]);
+ await chart.waitFor({state:'detached'});
+ await cell('host.close(presented["id"])\ncard = ph.validation.plot_last_leave_one_out_rounds()', 'len(host.records())');
+ await first.click();
+ const firstTitle = 'Held-out ligand 1 · source structure 0';
+ await page.locator('[data-molsysviewer-result]').filter({hasText:firstTitle}).locator('canvas').waitFor();
+ const restored = await cell([
+  'restored, = host.records()',
+  'coords = puw.get_value(msm.get(host.get(restored["id"]).molsys, coordinates=True), to_unit="nm")',
+ ].join('\n'), '[coords.round(8).tolist(), view.current_structure_index, view.shapes.tags()]');
+ assert.deepEqual(restored,[[[[0,0,0],[0.15,0,0],[0.3,0,0]]],1,['unrelated-control']]);
+ results.push({control:'The Python chart recovered the captured round from detached evidence after a source structure change.',restored});
+
+ await cell('host.close(restored["id"])\nview.set_structure(0)\nview.set_panel_mode("addons", expanded=True)', 'True');
+ await selectAddonOn(page);
+ if (!await active.isVisible()) await panel.getByText('Validate prepared ligands',{exact:true}).click();
+ await runCohort([0,3,9]);
+ await report.filter({hasText:'0 of 3 retrieved'}).waitFor();
+ await chart.waitFor({state:'detached'});
+ await panel.locator('#pharmt-loo-plot-note').filter({hasText:'2 of 3 rounds have no recorded fit'}).waitFor();
+ await open.click();
+ await cell('view.set_panel_mode("addons", expanded=False)', 'True');
+ await chart.getByRole('button',{name:'Held-out ligand 3 · Fit 0',exact:true}).waitFor();
+ assert.equal(await chart.getByRole('button',{name:/Held-out ligand/}).count(),1);
+ results.push({control:'A measured zero is plotted at its original input index, and rounds without hypotheses are counted separately.'});
+}
+
 async function validateCohortAndPlot(){
  await page.getByText('Validate prepared ligands',{exact:true}).click();
  await page.locator('#pharmt-model').selectOption({index:1});
@@ -1906,7 +1979,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','floating_saved_ranking','floating_replayed_ranking','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','floating_saved_ranking','floating_replayed_ranking','floating_loo_rounds','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation' && !await addonTab.isVisible()) {
    await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -1937,6 +2010,8 @@ try{
   await compareSavedRuns();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation') {
   await validateCohortAndPlot();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'floating_loo_rounds') {
+  await inspectFloatingLeaveOneOut();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'linked_frame_scores') {
   await inspectLinkedFrameScores();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace_project') {

@@ -1473,6 +1473,23 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatc
         assert sent[-1]["retrospective_evidence"] is None
         cohort = sent[-1]["loo_evidence"]
         assert [row["id"] for row in cohort["rounds"]] == ["0", "1", "2"]
+        assert [row["fit"] for row in cohort["rounds"]] == [1.0, 1.0, 1.0]
+        plots = getattr(view.addons.manager, "result_plots", None)
+        if plots is None:
+            with pytest.raises(RuntimeError, match="no floating result plots"):
+                ph.validation.plot_last_leave_one_out_rounds()
+        else:
+            view.addons.enable("pharmacophoremt")
+            widget.handle_action(
+                view,
+                "plot_loo_rounds",
+                {"loo_run_token": cohort["token"], "loo_plot_request": 1},
+            )
+            assert "Round fits opened" in sent[-1]["loo_plot_status"]
+            (first_card,) = plots._message()["cards"]
+            assert [
+                (point["key"], point["value"]) for point in first_card["points"]
+            ] == [("0", 1.0), ("1", 1.0), ("2", 1.0)]
         with pytest.raises(ValueError, match="Run retrospective validation"):
             ph.validation.select_last_retrospective_ligand(1)
         record = ph.validation.last_panel_report()
@@ -1634,6 +1651,53 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatc
             ph.validation.export_panel_evidence()
         )["report"]
         assert all(row["pharmacophore"] is None for row in empty_report["rounds"])
+        assert all(row["fit"] is None for row in sent[-1]["loo_evidence"]["rounds"])
+        if plots is not None:
+            assert plots._message()["cards"] == []
+            with pytest.raises(ValueError, match="No leave-one-out round"):
+                ph.validation.plot_last_leave_one_out_rounds()
+
+            mixed = dict(
+                loo,
+                actives=[selections[0], selections[1], selections[3]],
+                validation_request=4,
+            )
+            widget.handle_action(view, "review_validation", mixed)
+            widget.handle_action(
+                view,
+                "run_validation",
+                dict(mixed, validation_review=sent[-1]["validation_review"]),
+            )
+            assert [row["fit"] for row in sent[-1]["loo_evidence"]["rounds"]] == [
+                None,
+                None,
+                0.0,
+            ]
+            card_id = ph.validation.plot_last_leave_one_out_rounds()
+            (card,) = plots._message()["cards"]
+            assert card["points"] == [
+                {"key": "2", "label": "Held-out ligand 3", "value": 0.0}
+            ]
+            event = {
+                "event": "result_plot_selected",
+                "card_id": card_id,
+                "key": "2",
+                "request_id": "held-out-fit-zero",
+            }
+            view._handle_frontend_event(
+                {**event, "card_id": first_card["id"], "key": "0"}
+            )
+            host = view.addons.manager.presentations
+            assert not host.records()
+            view._handle_frontend_event(event)
+            (pose_record,) = host.records()
+            assert pose_record["title"] == "Held-out ligand 3 · source structure 0"
+            coords = msm.get(host.get(pose_record["id"]).molsys, coordinates=True)
+            np.testing.assert_allclose(
+                puw.get_value(coords, to_unit="nm"), [placed + [2, 0, 0]]
+            )
+            plots.close(card_id)
+            assert not host.records()
         widget.on_unmount(view)
 
 

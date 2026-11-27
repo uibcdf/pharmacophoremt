@@ -19,7 +19,12 @@ from .. import source_recipes
 from ..recipes import _ranking_presentation
 from ..render import DEFAULT_SITE_ALPHA
 from ..runtime import ensure_runtime, record_event
-from ..workspace import _PLACED_EVIDENCE_FIELDS, _ligand_selections, _saved_pose_label
+from ..workspace import (
+    _PLACED_EVIDENCE_FIELDS,
+    _ligand_selections,
+    _loo_round_label,
+    _saved_pose_label,
+)
 
 _CONSENSUS_LABELS = {
     "aligned": "Aligned to the first ligand",
@@ -57,6 +62,7 @@ _SAVED_WORK_ACTIONS = {
 }
 _COMPARED_WORK_ACTIONS = {"inspect_compared_work", "prepare_compared_pose"}
 _LOO_ACTIONS = {
+    "plot_loo_rounds",
     "inspect_loo_round",
     "select_loo_ligand",
     "page_loo_evidence",
@@ -569,6 +575,11 @@ function render({ model, el }) {
           <p id="pharmt-retrospective-status" role="status"></p>
         </div>
         <div id="pharmt-loo-rounds" hidden>
+          <div id="pharmt-loo-plot-controls" hidden>
+            <button id="pharmt-loo-plot">Open floating round fits</button>
+            <p id="pharmt-loo-plot-note"></p>
+            <p id="pharmt-loo-plot-status" role="status"></p>
+          </div>
           <label for="pharmt-loo-round">Held-out ligand</label>
           <select id="pharmt-loo-round"></select>
           <pre id="pharmt-loo-detail" aria-live="polite"></pre>
@@ -773,7 +784,7 @@ function render({ model, el }) {
       find("validation-report").textContent = msg.retrospective_evidence?.summary ?? msg.loo_evidence?.summary ?? msg.validation_report;
       find("export-validation-evidence").disabled = false;
       showRetrospective(msg.retrospective_evidence);
-      looRounds.show(msg.loo_evidence);
+      looRounds.show(msg.loo_evidence, msg.result_plots_available);
     }
     if (msg.validation_file_request === validationFileRequest) {
       find("validation-file-status").textContent = msg.validation_file_status ?? "";
@@ -1488,6 +1499,8 @@ function render({ model, el }) {
     const evidence = evidenceInspector("loo", false);
     let scope = null;
     let request = 0;
+    let plotRequest = 0;
+    const plot = find("loo-plot");
 
     function clearRound() {
       find("loo-select").hidden = true;
@@ -1512,20 +1525,39 @@ function render({ model, el }) {
       if (value("loo-round") === "") ++request;
       else act("inspect_loo_round");
     }, listen);
+    plot.addEventListener("click", () => {
+      if (!scope) return;
+      find("loo-plot-status").textContent = "";
+      send("plot_loo_rounds", {loo_run_token: scope.token, loo_plot_request: ++plotRequest});
+    }, listen);
     find("loo-select").addEventListener("click", () => act("select_loo_ligand"), listen);
     find("loo-poses").querySelector('[data-action="prepare_loo_pose"]').addEventListener("click", () => act("prepare_loo_pose"), listen);
 
     return {
-      show(next) {
+      show(next, canPlot) {
         if (scope?.token === next?.token) return;
         scope = next;
         ++request;
+        ++plotRequest;
         find("loo-rounds").hidden = !scope;
-        fill("loo-round", scope?.rounds ?? [], "", "Choose a held-out ligand");
+        const rounds = scope?.rounds ?? [];
+        const unscored = rounds.filter(row => row.fit == null).length;
+        find("loo-plot-controls").hidden = !canPlot;
+        plot.disabled = unscored === rounds.length;
+        find("loo-plot-note").textContent = unscored
+          ? `${unscored} of ${rounds.length} rounds have no recorded fit. Use Held-out ligand to inspect them.`
+          : "";
+        find("loo-plot-status").textContent = "";
+        fill("loo-round", rounds, "", "Choose a held-out ligand");
         clearRound();
       },
       closed: pose.closed,
       update(msg) {
+        if (msg.loo_plot_request !== undefined) {
+          if (msg.loo_run_token === scope?.token && msg.loo_plot_request === plotRequest)
+            find("loo-plot-status").textContent = msg.loo_plot_status;
+          return;
+        }
         if (msg.loo_round_request === undefined) {
           evidence.update(msg);
           return;
@@ -2428,9 +2460,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 return
             if action in _LOO_ACTIONS:
                 fields = self._loo_action_state(action, values)
-                key = (
-                    "loo_status" if action == "page_loo_evidence" else "loo_view_status"
-                )
+                key = {
+                    "page_loo_evidence": "loo_status",
+                    "plot_loo_rounds": "loo_plot_status",
+                }.get(action, "loo_view_status")
                 self._refresh_workspace(workspace, **fields, **{key: str(exc)[:1000]})
                 return
             if action in _VALIDATION_FILE_ACTIONS:
@@ -3562,6 +3595,11 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "loo_token": values.get("placed_token"),
                 "loo_request": values.get("placed_request"),
             }
+        if action == "plot_loo_rounds":
+            return {
+                "loo_run_token": values.get("loo_run_token"),
+                "loo_plot_request": values.get("loo_plot_request"),
+            }
         return {
             "loo_run_token": values.get("loo_run_token"),
             "loo_round_request": values.get("loo_round_request"),
@@ -3597,6 +3635,12 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             }
         if values.get("loo_run_token") != run_token:
             raise ValueError("Inspect a round from the latest leave-one-out report.")
+        if action == "plot_loo_rounds":
+            workspace.validation.plot_last_leave_one_out_rounds()
+            return {
+                **state,
+                "loo_plot_status": "Round fits opened on the source canvas.",
+            }
         index = values.get("input_index")
         if action == "inspect_loo_round":
             self._release_loo_selection(view)
@@ -3638,7 +3682,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
     def _inspect_loo_round(self, view, workspace, run_token, index):
         result = workspace.validation.inspect_last_leave_one_out_round(index)
         inspection = result["inspection"]
-        label = f"Held-out ligand {index + 1} · source structure {result['structure_index']}"
+        label = _loo_round_label(index, result["structure_index"])
         token = uuid4().hex
         handles = {}
         self._loo_selection = {

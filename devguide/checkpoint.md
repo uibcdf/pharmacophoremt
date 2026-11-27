@@ -28,11 +28,12 @@ and accepts a fresh review of the replacement.
 Attached and recipe-reopened rankings can open a floating card from the
 addon panel or Python using the experimental MolSysViewer contract in
 `cdc5ee55`. Each selection verifies the saved run identity before recovering
-the chosen pose. Other independent result series, starting with leave-one-out
-rounds, are the next consumer routes.
+the chosen pose. Leave-one-out fits also use the floating card with the
+native held-out input identity and captured placement.
 Logical shape references across Undo and Redo and per-glyph picking follow
 in the provider sequence, with free placement after picking.
 [Floating chart from a recipe](viewer_addon_workflow.md#open-a-floating-chart-from-a-ranking-recipe) ·
+[Floating leave-one-out chart](viewer_addon_workflow.md#open-leave-one-out-round-fits-in-a-floating-chart) ·
 [Provider sequence and receiving checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
 
 The live two-window control verified simultaneous and independent
