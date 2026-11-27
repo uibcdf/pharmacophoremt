@@ -1,5 +1,47 @@
 # MolSysViewer addon workflow
 
+## Review again after the molecular source changes
+
+When confirmation is rejected, **Build and evaluate** shows the diagnostic in
+its result area and disables **Run reviewed operation**. Ask for a new review
+to use the current source. **Inspect placed-pose evidence** can still read the
+previous evaluation. Scene actions check that the evaluated source is active.
+[Cookbook](../docs/content/cookbook/viewer_addon.md#inspect-a-placed-pose)
+
+The `source_replacement` Jupyter scenario reviews and evaluates a three-atom
+source through the panel. It then changes its displayed structure through the
+Viewer Python API and attempts to confirm an earlier review. After returning
+to structure 0 and reviewing again, it replaces the molecular system through
+the same public API. The replacement also displays structure 0. Both stale
+confirmations show the diagnostic in the result area and leave the first
+native report intact. The old assignment remains readable and its **Select**
+action refuses to change the atom selection on the replacement. A new review
+evaluates its four atoms and selects atom 1 from the new assignment. The two
+native evaluations use the same query hash.
+[Executable browser probe](../devtools/viewer_addon_browser_probe.mjs)
+
+Chromium `158.0.8127.36` passed with zero page errors on PharmacophoreMT
+`59f2f74` plus the scoped patch, MolSysViewer `44893ded` and MolSysMT
+`be9aadc06`. Peak sampled browser-family RSS was 2,300 MiB on one logical CPU
+with one numerical thread and a monitored 3 GiB stop threshold. The receipt
+SHA-256 is
+`ec55be71e9ea23498e250fdf83ea87d656cff4efc329620909225cf1dc47afa7`.
+The existing source test extended to require a local diagnostic reproduced
+the missing `result` field on `59f2f74`. Receptor run
+`fe56a83384204edb94d86b67c95ae59e` has event digest
+`eb602b78c4dcf700d4672ab810da2a1a4f0d55b3a693c715a10cf0a6fe17aa7e`.
+
+The corrected checkout passed 228 source cases covering the addon, native
+pose evaluation, pose argument controls and saved-run comparison. Python
+3.14.10 in `MolI_dev@3.14` ran the tests in 56.85 seconds with one logical
+CPU, one numerical thread and a 3 GiB process address-space limit. Peak
+pytest RSS was 598,152 KiB. A legacy H5MSM deprecation warning was retained.
+Receptor run `a80ea017736343048c551b9ea1647729` has event digest
+`0e304280ec9aa9f810794582b65cb650f992e5f5db1752dd3ea3524209915a0f`.
+The strict Sphinx HTML build passed and rendered the updated cookbook with
+notebook execution disabled. It loaded missing documentation extensions
+from cached Conda packages through a temporary `PYTHONPATH`.
+
 ## Use the addon from two windows
 
 The `host_popups` Jupyter scenario opens a panel-only window and an

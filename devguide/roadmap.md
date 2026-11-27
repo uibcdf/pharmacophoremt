@@ -10,6 +10,18 @@ The active workspace is `MolI_dev@3.14`.
 
 ## Addon acceptance after 0.7.0
 
+MolSysViewer proposes to deliver the floating card for independent results
+first, followed by logical shape identity across Undo and Redo and by
+canvas picks for individual glyphs. Free placement follows the picking
+contract. The joint receiving case starts from tied scores in Chromium
+and exercises an unavailable pose, superseded events and subscription
+cleanup. [Integration sequence and checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
+
+The existing-view journey now verifies that replacing a source or changing
+its structure requires a new review. The earlier evaluation remains readable,
+and a fresh evaluation enables selection on the replacement.
+[Source review](viewer_addon_workflow.md#review-again-after-the-molecular-source-changes)
+
 The simultaneous panel-only and external canvas journey passed in
 Jupyter, including closure, replacement and delayed reply isolation.
 [Popup lifecycle](viewer_addon_workflow.md#use-the-addon-from-two-windows)

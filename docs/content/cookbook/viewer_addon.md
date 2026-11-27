@@ -118,10 +118,12 @@ fit stays available when reopening the PharmacophoreMT panel on the same view.
 
 Choose the query revision and ligand selection under **Build and evaluate**.
 Review and confirm **Review placed pose** to evaluate the ligand at its
-current position. Open **Inspect placed-pose evidence** and choose
-**Assignments**, **Missing essential sites** or **Exclusion clashes**. An
-assignment shows the original ligand atom indices and its recorded distance in
-nanometers. A clash can make a pose unmatched even when its fit is 1.
+current position. If you change the system, structure or selection after
+reviewing, the panel asks you to review again before running the operation.
+The previous evaluation remains available. Open **Inspect placed-pose evidence**
+and choose **Assignments**, **Missing essential sites** or **Exclusion clashes**.
+An assignment shows the original ligand atom indices and its recorded distance
+in nanometers. A clash can make a pose unmatched even when its fit is 1.
 
 Choose **Show evaluated query**, then **Focus** in a row to move the camera to
 that query site. **Select** replaces the view's active atom selection with the

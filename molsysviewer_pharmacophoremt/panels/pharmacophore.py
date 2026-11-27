@@ -2435,11 +2435,14 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                     **{field: str(exc)[:1000]},
                 )
                 return
+            message = str(exc)[:1000]
+            result = {"result": message} if action == "confirm_source" else {}
             self._refresh_workspace(
                 workspace,
-                message=str(exc)[:1000],
+                message=message,
                 review=None,
                 review_request=values.get("review_request"),
+                **result,
             )
 
     def _perform(self, view, workspace, action, values):

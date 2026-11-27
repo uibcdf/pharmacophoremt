@@ -19,6 +19,19 @@ remains attached to that commit.
 
 ## MolSysViewer addon redesign
 
+The live source-review control confirms that a changed structure and a
+replacement molecular system invalidate a pending review. The panel
+shows the refusal in **Build and evaluate**, retains the earlier report,
+and accepts a fresh review of the replacement.
+[Source review evidence](viewer_addon_workflow.md#review-again-after-the-molecular-source-changes)
+
+The next coordinated integration is the floating result card. When
+MolSysViewer supplies the first revision and Python example, extend the
+existing tied-score browser journey with missing geometry, superseded events
+and cleanup. Logical shape references across Undo and Redo and per-glyph
+picking follow in that order, with free placement after picking.
+[Provider sequence and receiving checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
+
 The live two-window control verified simultaneous and independent
 model inspection, shared rendering, removal of closed widgets and
 listeners, and disposal of a delayed reply from a closed panel. The

@@ -1026,6 +1026,82 @@ async function inspectEralphaComplex(){
  await page.screenshot({path:base+'/eralpha-complex-journey.png'});
 }
 
+async function inspectSourceReplacement(){
+ const [modelId, firstSource] = await cell([
+  'from unittest.mock import patch',
+  'from pharmacophoremt import pyunitwizard as puw',
+  'from pharmacophoremt.screening import PoseEvaluator',
+  'from phmt_test_support.absence_inputs import system',
+  'source = system("CCC", [[0, 0, 0], [0.15, 0, 0], [0.30, 0, 0]])',
+  'source.structures.append(coordinates=puw.quantity([[[1, 0, 0], [1.15, 0, 0], [1.30, 0, 0]]], "nm"))',
+  'replacement = system("CCCC", [[0, 0, 0], [0.15, 0, 0], [0.30, 0, 0], [0.45, 0, 0]])',
+  'view.load(source, mode="replace")',
+  'view.set_panel_mode("addons", expanded=True)',
+  'ph = view.addons.pharmacophoremt',
+  'query = ph.models.add_site("sphere", "hydrophobicity", center="[0.15, 0, 0] nm", radius="0.06 nm", name="Source check")',
+  'calls = []',
+  'evaluate = PoseEvaluator.evaluate',
+  'def count_evaluation(self, molecular_system, *args, **kwargs):',
+  '    calls.append(id(molecular_system))',
+  '    return evaluate(self, molecular_system, *args, **kwargs)',
+  'evaluation_guard = patch.object(PoseEvaluator, "evaluate", count_evaluation)',
+  'evaluation_guard.start()',
+ ].join('\n'), '[query, id(view.molsys)]');
+ await selectAddonOn(page);
+ await page.locator('#pharmt-model').selectOption(modelId);
+ await page.getByText('Build and evaluate',{exact:true}).click();
+ await page.locator('#pharmt-selection').fill('all');
+ const review = page.getByRole('button',{name:'Review placed pose',exact:true});
+ const confirm = page.getByRole('button',{name:'Run reviewed operation',exact:true});
+ const result = page.locator('#pharmt-result');
+ const history = page.locator('#pharmt-last-placed');
+ const reviewSource = async (atoms) => {
+  await review.click();
+  await result.filter({hasText:`Structure 0 · chemical state reference · ${atoms} atoms`}).waitFor();
+  await page.waitForFunction(() => !document.querySelector('[data-action="confirm_source"]').disabled);
+ };
+ await reviewSource(3);
+ await confirm.click();
+ await result.filter({hasText:'matched · fit 1.0'}).waitFor();
+ assert.deepEqual(await cell('original_receipt = ph.screening.last_panel_evaluation()',
+  '[calls, original_receipt["report"]["selected_atom_indices"]]'),[[firstSource],[0,1,2]]);
+ const historicalLabel = await history.textContent();
+ const rejectOldReview = async () => {
+  await confirm.click();
+  await result.filter({hasText:'Review the current system, structure and selection before running.'}).waitFor({timeout:8000});
+  assert.equal(await confirm.isDisabled(),true);
+  assert.equal(await history.textContent(),historicalLabel);
+  assert.deepEqual(await cell('', '[calls, ph.screening.last_panel_evaluation() == original_receipt]'),[[firstSource],true]);
+ };
+ await reviewSource(3);
+ assert.equal(await cell('view.set_structure(1)', 'view.current_structure_index'),1);
+ await rejectOldReview();
+
+ assert.equal(await cell('view.set_structure(0)', 'view.current_structure_index'),0);
+ await reviewSource(3);
+ const secondSource = await cell('view.load(replacement, mode="replace")', 'id(view.molsys)');
+ assert.notEqual(secondSource,firstSource);
+ await rejectOldReview();
+ await page.getByText('Inspect placed-pose evidence',{exact:true}).click();
+ const select = page.getByRole('button',{name:'Select atoms for query site 0',exact:true});
+ await select.click();
+ await page.locator('#pharmt-placed-status').filter({hasText:'Return to the evaluated molecular system and structure'}).waitFor();
+ assert.deepEqual(await cell('', 'view.active_selection.atom_indices'),[]);
+ results.push({control:'Changing structure and replacing the system both invalidate the reviewed operation. The earlier evidence remains readable and cannot select atoms in the replacement.'});
+
+ await reviewSource(4);
+ await confirm.click();
+ await result.filter({hasText:'matched · fit 1.0'}).waitFor();
+ await select.click();
+ await page.locator('#pharmt-placed-status').filter({hasText:'Selected 1 ligand atom.'}).waitFor();
+ const recovered = await cell([
+  'new_receipt = ph.screening.last_panel_evaluation()',
+  'evaluation_guard.stop()',
+ ].join('\n'), '[calls, new_receipt["report"]["selected_atom_indices"], view.active_selection.atom_indices, original_receipt["query_sha256"] == new_receipt["query_sha256"]]');
+ assert.deepEqual(recovered,[[firstSource,secondSource],[0,1,2,3],[1],true]);
+ results.push({control:'A new review evaluated the four-atom replacement and selected the correct atom, while using the original query revision.',atoms:recovered[1],selected:recovered[2]});
+}
+
 async function inspectStudioShapeHistory(){
  const openAddon = async () => {
   await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -1689,7 +1765,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation' && !await addonTab.isVisible()) {
    await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -1736,6 +1812,8 @@ try{
   await inspectRankedSavedPose();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'source_recipe') {
   await captureAndReplayMolecularSource();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'source_replacement') {
+  await inspectSourceReplacement();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'portable_frame_scores') {
   await inspectPortableFrameScores();
   await inspectHostPopups();

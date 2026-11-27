@@ -753,6 +753,9 @@ def test_studio_placement_then_review_and_evaluate(tmp_path, monkeypatch):
     assert (
         "Review the current system, structure and selection" in replies[-1]["message"]
     )
+    assert replies[-1]["result"] == replies[-1]["message"]
+    assert replies[-1]["review"] is None
+    assert screening.last_panel_evaluation()["source_recipe"] == portable
     view.set_structure(0)
     tags = view.shapes.tags()
 

@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Molecular source review — 2026-11-26
+
+The browser exercised stale confirmation after a changed structure and a
+replacement system, then accepted a new review. All 228 scoped source
+cases passed on Viewer `44893ded` and MolSysMT `be9aadc06`. The complete
+source and installed candidate checks await the Ixtlilton turn.
+[Browser and source receipts](../viewer_addon_workflow.md#review-again-after-the-molecular-source-changes) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Concurrent popup lifecycle — 2026-11-26
 
 The updated Jupyter probe verified simultaneous panel and canvas
