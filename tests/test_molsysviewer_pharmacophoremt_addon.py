@@ -1016,6 +1016,102 @@ def test_overlay_actions_follow_scene_history_with_provider_references(monkeypat
         assert len(ph._models) == 2
 
 
+def test_site_center_picks_keep_the_registered_revision_and_reject_stale_glyphs():
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with molsysviewer.MolSysView() as view:
+        view.addons.enable("pharmacophoremt")
+        ph = view.addons.pharmacophoremt
+        key = ph.models.add_site(
+            "sphere", "hb donor", center="[-2, 0, 0] nm", radius="0.2 nm"
+        )
+        key = ph.models.add_site(
+            "sphere", "hb donor", center="[2, 0, 0] nm", radius="0.2 nm", model_id=key
+        )
+        key = ph.models.edit(key, site_indices=[1], weight=2.0)
+        if not ph.scene._supports_site_picking(view):
+            with pytest.raises(RuntimeError, match="no keyed site picking"):
+                ph.scene.show_site_centers(key)
+            assert not view.shapes.tags()
+            return
+
+        view.shapes.add_sphere(tag="caller")
+        ph.scene.show(key)
+        existing = set(view.shapes.tags())
+        widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
+        messages = []
+        widget.send = messages.append
+        widget.on_mount(view)
+        widget.handle_action(view, "show_site_centers", {"model_id": key})
+        assert messages[-1]["site_centers_active"]
+        assert messages[-1]["picked_site"] is None
+
+        def projection():
+            (options,) = [
+                row["options"]
+                for row in view.build_popup_scene_snapshot("canvas")
+                if row.get("options", {}).get("site_keys") == ["0", "1"]
+            ]
+            return options
+
+        def click(options, index):
+            view._handle_frontend_event(
+                {
+                    "event": "interaction_click",
+                    "kind": "shape",
+                    "atom_indices": [],
+                    "entity_ref": options["site_keys"][index],
+                    "site_pick": {**options["site_pick"], "index": index},
+                }
+            )
+
+        original = projection()
+        reference = original["site_pick"]["shape_reference"]
+        click(original, 1)
+        picked = ph.scene.last_picked_site()
+        assert picked["model_id"] == key and picked["site_index"] == 1
+        assert picked["weight"] == 2.0
+        assert picked == messages[-1]["picked_site"]
+        picked["weight"] = 99
+        assert ph.scene.last_picked_site()["weight"] == 2.0
+        view.shapes.delete(original["tag"])
+        assert view.history.undo()
+        restored = projection()
+        assert restored["site_pick"]["shape_reference"] == reference
+        click(original, 0)
+        assert ph.scene.last_picked_site()["site_index"] == 1
+        click(restored, 0)
+        assert ph.scene.last_picked_site()["site_index"] == 0
+        ph.scene.show_site_centers(key)
+        click(restored, 1)
+        assert ph.scene.last_picked_site() is None
+        widget.handle_action(view, "clear_site_centers", {})
+        assert not messages[-1]["site_centers_active"]
+        assert ph.scene._pick_site_center not in view._click_callbacks
+        assert set(view.shapes.tags()) == existing
+        widget.on_unmount(view)
+        cylinder = ph.models.add_site(
+            "cylinder",
+            "included volume",
+            start="[0, 0, 0] nm",
+            end="[0, 0, 1] nm",
+            radius="0.2 nm",
+        )
+        reference = ph.scene.show_site_centers(cylinder)
+        marker = view.shapes.resolve(reference)
+        (options,) = [
+            row["options"]
+            for row in view.build_popup_scene_snapshot("canvas")
+            if row.get("options", {}).get("tag") == marker.tag
+        ]
+        np.testing.assert_allclose(options["centers"], [[0.0, 0.0, 5.0]])
+        click(options, 0)
+        assert ph.scene.last_picked_site()["model_id"] == cylinder
+        view.addons.disable("pharmacophoremt")
+        assert ph.scene._pick_site_center not in view._click_callbacks
+        assert ph.scene.last_picked_site() is None
+        assert view.shapes.tags() == ["caller"]
+
+
 def test_studio_reads_confirmed_snapshot_and_writer_can_resume(prepared_run):
     from tests.test_public_prepared_runs import create, reopen
 

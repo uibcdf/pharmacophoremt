@@ -35,11 +35,16 @@ from live or imported evidence.
 MolSysViewer `65233aa3` provides experimental logical shape references
 and per-glyph picking. The addon uses the shape reference across Studio
 history, with new references for verified figures in reopened sessions.
-Next, receive picking for batched sites. Free placement follows the
-picking contract.
+The panel and Python can now inspect individual sites from the keyed
+center-marker batch. Next, receive the work-plane service delivered by
+MolSysViewer `8fbb17e` and use it to pass a confirmed position to native
+site authoring.
+Chromium picked two sites of the same type in the notebook and repeated
+one pick from the external canvas. The scoped Python run passed 174 cases.
 [Floating chart from a recipe](viewer_addon_workflow.md#open-a-floating-chart-from-a-ranking-recipe) ·
 [Floating leave-one-out chart](viewer_addon_workflow.md#open-leave-one-out-round-fits-in-a-floating-chart) ·
 [Floating retrospective chart](viewer_addon_workflow.md#open-retrospective-poses-at-a-score-threshold) ·
+[Pick site centers](viewer_addon_workflow.md#pick-site-centers-in-the-canvas) ·
 [Provider sequence and receiving checks](viewer_addon_redesign_plan.md#acceptance-review-after-070) ·
 [MolSysViewer handoff](https://git.uibcdf.org/MolI/molsysviewer/src/commit/65233aa3515f57fa6cebcc07036ab70ab8d9d2cd/devguide/checkpoints.md#shape-identity-across-undo-and-redo)
 
@@ -299,12 +304,12 @@ when their public contracts are available. Notebook result, canvas and panel
 popups passed their selected receiving checks.
 Floating charts for independent result identities are tracked in
 [MolSysViewer #362](https://git.uibcdf.org/MolI/molsysviewer/issues/362).
-Free placement, dragging and stable batch picking are tracked in
+Free placement and dragging are tracked in
 [MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366).
 Independent poses use the explicit state projection delivered under
 [MolSysViewer #367](https://git.uibcdf.org/MolI/molsysviewer/issues/367).
-Receive the remaining canvas placement and picking contracts when
-MolSysViewer qualifies them.
+Qualify the work-plane integration on an empty canvas, on a loaded
+structure and in the external canvas.
 
 ## BindingMT regional recognition handoff — 2026-11-24
 

@@ -1255,6 +1255,162 @@ async function inspectSourceReplacement(){
  results.push({control:'A new review evaluated the four-atom replacement and selected the correct atom, while using the original query revision.',atoms:recovered[1],selected:recovered[2]});
 }
 
+function observeSiteCanvases(){
+ function observe(module){
+  const controller = module.MolSysViewerController;
+  const create = controller.create;
+  controller.create = async function (...args){
+   const result = await create.apply(this,args);
+   result.plugin.canvas3dContext.canvas.ownerDocument.defaultView.phmtSiteCanvas = result;
+   return result;
+  };
+ }
+ let runtime;
+ Object.defineProperty(window,'__molsysviewer_anywidget_runtime__',{
+  configurable:true,
+  get:() => runtime,
+  set(value){
+   runtime = value;
+   if (value?.module?.MolSysViewerController) observe(value.module);
+  },
+ });
+ const open = window.open.bind(window);
+ window.open = (...args) => {
+  const popup = open(...args);
+  if (!popup) return popup;
+  const append = popup.Node.prototype.appendChild;
+  popup.Node.prototype.appendChild = function (node){
+   if (node.tagName === 'SCRIPT' && node.type === 'module' && node.textContent.includes('await boot(module)'))
+    node.textContent = node.textContent.replace('await boot(module)', `(${observe})(module);await boot(module)`);
+   return append.call(this,node);
+  };
+  return popup;
+ };
+}
+
+async function pickSiteCenter(surface, centerX, siteKey){
+ const projected = await surface.waitForFunction(x => {
+  const controller = window.phmtSiteCanvas;
+  const scene = controller?.plugin.canvas3d;
+  const loading = document.getElementById('molsysviewer-loading');
+  if (!scene || scene.camera.transition.inTransition || loading?.getClientRects().length) {
+   window.phmtPickProjection = null;
+   return null;
+  }
+  const canvas = controller.plugin.canvas3dContext.canvas;
+  const rect = canvas.getBoundingClientRect();
+  const {projectionView:m,viewport} = scene.camera;
+  const w = m[3] * x + m[15];
+  const horizontal = viewport.x + ((m[0] * x + m[12]) / w + 1) * viewport.width / 2;
+  const vertical = viewport.y + ((m[1] * x + m[13]) / w + 1) * viewport.height / 2;
+  const point = {
+   x: Math.round(rect.left + horizontal * rect.width / canvas.width),
+   y: Math.round(rect.top + (canvas.height - vertical) * rect.height / canvas.height),
+  };
+  const now = performance.now();
+  const previous = window.phmtPickProjection;
+  if (previous?.centerX !== x || previous.x !== point.x || previous.y !== point.y) {
+   window.phmtPickProjection = {...point,centerX:x,time:now};
+   return null;
+  }
+  if (now - previous.time < 350 || document.elementFromPoint(point.x,point.y) !== canvas) return null;
+  const hit = scene.getLoci(scene.identify([point.x - rect.left,point.y - rect.top])?.id);
+  return hit.loci?.kind === 'group-loci' && hit.loci.shape.sourceData?.kind === 'pharmacophore' ? point : null;
+ },centerX).catch(async error => {
+  const observed = await surface.evaluate(() => {
+   const controller = window.phmtSiteCanvas;
+   const point = window.phmtPickProjection;
+   return {
+    canvas: document.querySelectorAll('canvas').length,
+    controller: Boolean(controller),
+    loading: Boolean(document.getElementById('molsysviewer-loading')?.getClientRects().length),
+    point,
+    hitElement: point && document.elementFromPoint(point.x,point.y)?.tagName,
+    camera: controller?.plugin.canvas3d.camera.getSnapshot(),
+   };
+  });
+  throw new Error(`Native site at ${centerX} Å was not pickable. ${JSON.stringify(observed)}`,{cause:error});
+ });
+ const point = await projected.jsonValue();
+ await projected.dispose();
+ await surface.mouse.move(point.x,point.y);
+ await surface.mouse.click(point.x,point.y);
+ await surface.waitForFunction(key => window.phmtSiteCanvas?.currentActiveSelection?.items
+  .some(item => item.entity_ref === key),siteKey);
+}
+
+async function inspectPickedSiteCenters(){
+ const show = page.getByRole('button',{name:'Show pickable site centers',exact:true});
+ const centerStatus = page.locator('#pharmt-site-center-status');
+ const selected = page.locator('#pharmt-picked-site');
+ const openPanel = async () => {
+  await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+  await selectAddonOn(page);
+ };
+ const modelId = await cell([
+  'ph = view.addons.pharmacophoremt',
+  'query = Pharmacophore(name="Acceptor centers")',
+  'for x, weight in [(-2, 1.0), (2, 2.0)]:',
+  '    site = HBAcceptorSphere(center=f"[{x},0,0] nm", radius="0.2 nm")',
+  '    site.weight = weight',
+  '    query.add_interaction_site(site)',
+  'revision = ph.models.add(query)',
+  'events = []',
+  'view.on_click(events.append)',
+ ].join('\n'), 'revision');
+ await openPanel();
+ await page.locator('#pharmt-model').selectOption(modelId);
+ await show.click();
+ await centerStatus.filter({hasText:'Click a site center'}).waitFor();
+ await cell([
+  'def options():',
+  '    return next(row["options"] for row in view.build_popup_scene_snapshot("canvas") if row.get("options", {}).get("site_keys") == ["0", "1"])',
+  'first_render = options()',
+  'view.shapes.resolve(first_render["site_pick"]["shape_reference"]).focus(duration="0 ms", extra_radius="1.2 nm")',
+  'view.set_panel_mode("addons", expanded=False)',
+ ].join('\n'), 'True');
+ const source = page.locator('[data-molsysviewer-canvas-output]').first();
+ await source.locator('canvas').first().scrollIntoViewIfNeeded();
+ await pickSiteCenter(page,-20,'0');
+ const first = await cell('', '[ph.scene.last_picked_site()["model_id"], ph.scene.last_picked_site()["site_index"], ph.scene.last_picked_site()["weight"]]');
+ assert.deepEqual(first,[modelId,0,1]);
+ await source.locator('canvas').first().scrollIntoViewIfNeeded();
+ await pickSiteCenter(page,20,'1');
+ await openPanel();
+ await selected.filter({hasText:'Site 1'}).filter({hasText:'weight 2'}).waitFor();
+ results.push({control:'The notebook selected both exact site indices from one same-feature batch.'});
+ await cell('view.set_panel_mode("addons", expanded=False)', 'True');
+ await source.getByRole('button',{name:'Show canvas controls'}).press('Enter');
+ const opened = page.waitForEvent('popup');
+ await source.getByTitle('Open popup',{exact:true}).click();
+ const popup = await opened;
+ popup.on('pageerror',error => errors.push(String(error)));
+ await popup.locator('canvas').first().waitFor();
+ await page.bringToFront();
+ await cell('view.shapes.resolve(first_render["site_pick"]["shape_reference"]).focus(duration="0 ms", extra_radius="1.2 nm")', 'True');
+ await popup.bringToFront();
+ await popup.locator('#pharmt-model').waitFor();
+ await popup.getByTitle('Close (Esc)',{exact:true}).click();
+ await popup.locator('#pharmt-model').waitFor({state:'hidden'});
+ await pickSiteCenter(popup,-20,'0');
+ await page.bringToFront();
+ await openPanel();
+ await selected.filter({hasText:'Site 0'}).filter({hasText:'weight 1'}).waitFor();
+ await popup.close();
+ results.push({control:'Picking the first center in the external canvas updated the inspected site in the notebook.'});
+
+ await show.click();
+ await selected.filter({hasText:/^$/}).waitFor({state:'attached'});
+ const ignored = await cell([
+  'saved_event = {"event": "interaction_click", "kind": "shape", "atom_indices": [], "entity_ref": "0", "site_pick": {**first_render["site_pick"], "index": 0}}',
+  'view._handle_frontend_event(saved_event)',
+ ].join('\n'), '[ph.scene.last_picked_site(), events[-1]["pick_status"], view.shapes.resolve(first_render["site_pick"]["shape_reference"]) is None]');
+ assert.deepEqual(ignored,[null,'stale_shape',true]);
+ await page.getByRole('button',{name:'Clear site centers',exact:true}).click();
+ assert.deepEqual(await cell('', '[ph.scene.last_picked_site(), view.shapes.tags()]'),[null,['unrelated-control']]);
+ results.push({control:'A retired rendering could not set the inspected site. Clearing the center batch preserved the caller shape.'});
+}
+
 async function inspectStudioShapeHistory(){
  const openAddon = async () => {
   await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -2104,6 +2260,7 @@ async function inspectRankedSavedPose(){
  results.push({control:'the replayed comparison opened the exact fit from a moved prepared folder in an independent notebook view',opened:replayed});
 }
 try{
+ if (process.env.PHMT_BROWSER_SCENARIO === 'site_center_picking') await page.addInitScript(observeSiteCanvases);
  await page.goto(`http://127.0.0.1:${connection.port}/lab/workspaces/phmt-${Date.now()}/tree/${notebook}?token=${connection.token}`,{waitUntil:'domcontentloaded'});
  await page.locator('.jp-Notebook .jp-CodeCell').first().waitFor({timeout:60000});
  const newsNo=page.getByRole('button',{name:'No',exact:true});
@@ -2111,7 +2268,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','floating_saved_ranking','floating_replayed_ranking','floating_loo_rounds','floating_retrospective','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','floating_saved_ranking','floating_replayed_ranking','floating_loo_rounds','floating_retrospective','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history','site_center_picking'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation' && !await addonTab.isVisible()) {
    await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -2179,6 +2336,8 @@ try{
   await inspectBindingSiteAssociation();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'studio_shape_history') {
   await inspectStudioShapeHistory();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'site_center_picking') {
+  await inspectPickedSiteCenters();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'empty_canvas') {
   await inspectEmptyCanvas();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {

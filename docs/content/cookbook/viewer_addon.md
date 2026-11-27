@@ -65,6 +65,20 @@ gets its own revision. For a complex, select the ligand atoms and name the
 MolSysMT interaction analyses already stored on the system. The complex
 builder uses the analyses' recorded coverage and chemistry.
 
+## Inspect a site from the canvas
+
+On a MolSysViewer build with keyed glyph picking, select a **Model revision**
+and choose **Show pickable site centers**. Click a center marker to see its
+site index, feature, geometry, requirement and weight. Use **Hide** on any
+overlay that covers the centers. If the Add-ons panel covers a marker,
+collapse the panel, click the marker, then reopen it to read the result.
+**Clear site centers** removes the markers.
+
+The markers show saved centers and cylinder midpoints. Sites without a
+center are omitted and each marker keeps its original site index. From
+Python, `ph.scene.show_site_centers(model_id)` draws the same batch and
+`ph.scene.last_picked_site()` returns the selected site's data.
+
 ## Open a saved BindingSite association
 
 With BindingMT available in the Python environment, open **Open a

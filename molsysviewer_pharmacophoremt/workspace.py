@@ -33,7 +33,7 @@ from pharmacophoremt.interaction_site.shape import (
 )
 from pharmacophoremt_results import ScreeningRunView
 
-from .payloads import pharmacophore_payload
+from .payloads import interaction_site_record, pharmacophore_payload
 from .project import Project, _exact_run
 from .recipes import Recipes, _check_rank_plot_limit, _ranking_presentation
 from .render import (
@@ -52,6 +52,9 @@ _METHODS = {
         "add_sites",
         "show_features",
         "focus_site",
+        "show_site_centers",
+        "clear_site_centers",
+        "last_picked_site",
         "prepare_pose",
         "prepare_frame_scores",
         "remove",
@@ -380,6 +383,7 @@ class PharmacophoreWorkspace:
 
     def _clear(self):
         view = self._view_ref()
+        self.scene._release_site_centers(view)
         if view is None or view.closed:
             self._overlays.clear()
             self._last_studio_fit = None
@@ -398,6 +402,118 @@ class Scene:
 
     def __init__(self, workspace):
         self._workspace = workspace
+        self._site_centers = None
+
+    @staticmethod
+    def _supports_site_picking(view):
+        return (
+            callable(getattr(view.shapes, "resolve", None))
+            and callable(getattr(view, "on_click", None))
+            and callable(getattr(view, "off_click", None))
+            and "site_keys" in signature(view.shapes.add_interaction_sites).parameters
+        )
+
+    @arg_digest(config=_CONFIG)
+    def show_site_centers(self, model_id, *, skip_digestion=False):
+        """Show one batch of clickable center markers for a registered model.
+
+        Markers use the native site centers in the view's coordinate system,
+        with the midpoint for a cylinder. Sites without a center are omitted.
+        Displayed marker sizes are visual only. Returns the batch's logical
+        shape reference. The last selected site is available through
+        ``last_picked_site()``.
+        """
+        work = self._workspace
+        view = work._view()
+        if not self._supports_site_picking(view):
+            raise RuntimeError("This MolSysViewer version has no keyed site picking.")
+        model = work._models[model_id]
+        centers = []
+        keys = {}
+        for index, site in enumerate(model.interaction_sites):
+            if site.shape_name == "cylinder":
+                start = puw.get_value(site.shape.start, to_unit="nm")
+                end = puw.get_value(site.shape.end, to_unit="nm")
+                center = (np.asarray(start) + np.asarray(end)) / 2
+            else:
+                center = site.center
+                if center is None:
+                    continue
+                center = puw.get_value(center, to_unit="nm")
+            centers.append(center)
+            keys[str(index)] = index
+        if not centers:
+            raise ValueError("Choose a model with at least one site center.")
+        tag = f"phmt-site-centers-{uuid4().hex}"
+        with view.attributed_to("pharmacophoremt"):
+            shape = view.shapes.add_interaction_sites(
+                centers=puw.quantity(centers, "nm"),
+                kinds=["site center"] * len(centers),
+                radii="0.2 nm",
+                alphas=1.0,
+                site_keys=list(keys),
+                name=f"{model.name or 'Pharmacophore'} site centers",
+                tag=tag,
+            )
+        record = {"layer": shape, "tag": shape.tag, "shape_reference": shape.reference}
+        try:
+            self._release_site_centers(view)
+        except Exception:
+            _remove_records(view, [record])
+            raise
+        self._site_centers = {
+            "record": record,
+            "model_id": model_id,
+            "keys": keys,
+            "picked": None,
+        }
+        view.on_click(self._pick_site_center)
+        work._notify()
+        return shape.reference
+
+    @arg_digest(config=_CONFIG)
+    def clear_site_centers(self, *, skip_digestion=False):
+        """Remove the center batch and its click subscription."""
+        self._release_site_centers(self._workspace._view())
+        self._workspace._notify()
+
+    def _release_site_centers(self, view):
+        if self._site_centers is not None:
+            if view is not None and not view.closed:
+                _remove_records(view, [self._site_centers["record"]])
+                view.off_click(self._pick_site_center)
+            self._site_centers = None
+
+    def _pick_site_center(self, event):
+        state = self._site_centers
+        if (
+            state is None
+            or event.get("pick_status") != "current"
+            or event.get("shape_reference") != state["record"]["shape_reference"]
+        ):
+            return
+        work = self._workspace
+        key = event.get("entity_ref")
+        if not isinstance(key, str) or key not in state["keys"]:
+            return
+        index = state["keys"][key]
+        model = work._models[state["model_id"]]
+        state["picked"] = {
+            "model_id": state["model_id"],
+            "model_name": model.name,
+            "site_index": index,
+            **interaction_site_record(model.interaction_sites[index]),
+        }
+        work._notify()
+
+    @arg_digest(config=_CONFIG)
+    def last_picked_site(self, *, skip_digestion=False):
+        """Return the exact model revision and zero-based site selected by a glyph."""
+        return (
+            None
+            if self._site_centers is None
+            else deepcopy(self._site_centers["picked"])
+        )
 
     @arg_digest(config=_CONFIG)
     def show(

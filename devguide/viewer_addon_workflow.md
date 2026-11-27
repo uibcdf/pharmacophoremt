@@ -349,6 +349,53 @@ Receptor run `aa3b57febfe740ad974549e59a51e05b` has event digest
 The code, browser and source test patch against `9a1367c` has SHA-256
 `0124a4856788aad03e22be1c6d18986a76cd0ee91c2628b43ce1e9bd4163eee8`.
 
+## Pick site centers in the canvas
+
+Choose **Show pickable site centers** for a registered revision. The addon
+draws a separate marker batch with a logical shape reference. Each glyph
+key identifies the original zero-based site index, even when a site with
+no displayable center is omitted. A cylinder uses its midpoint. Use
+**Hide** when the model overlay covers a center marker or collapse the
+panel if it covers the marker.
+
+The panel and Python receive the same selection.
+`ph.scene.show_site_centers(model_id)` returns the batch reference.
+`ph.scene.last_picked_site()` returns detached data from the exact model
+revision. `ph.scene.clear_site_centers()` removes the batch and detaches
+its click listener. Replacing the batch or disabling the addon also
+retires that binding. A new shape with a different reference cannot
+change the inspected site. In a restored live history figure, the Viewer
+validates the fresh renderer before the addon hears the click.
+[Cookbook](../docs/content/cookbook/viewer_addon.md#inspect-a-site-from-the-canvas) ·
+[Viewer picking contract](https://git.uibcdf.org/MolI/molsysviewer/src/commit/65233aa3515f57fa6cebcc07036ab70ab8d9d2cd/docs/content/developer/addons.md#picking-individual-interaction-sites)
+
+Live `site_center_picking` in Jupyter and Chromium `158.0.8127.36`
+clicked both same-feature centers in the notebook and selected the first
+center again in the external canvas. The panel recovered the original
+index and weight. The old renderer's delayed event was rejected after
+replacing the batch. Clearing the batch preserved the caller's figure.
+The run used PharmacophoreMT `8d97611` plus the scoped changes, Viewer
+`65233aa3` and MolSysMT `be9aadc06`. There were zero page errors. With one
+logical CPU, one numerical thread and a monitored 3 GiB aggregate limit,
+peak sampled RSS was 2,515 MiB. Receipt SHA-256
+`6a650560cb08ef0ab71e3f34804f781048bdb0e0458fbfaa09dc797aca19bc45`.
+[Browser probe](../devtools/viewer_addon_browser_probe.mjs)
+
+The scoped Python 3.14.10 run passed 174 addon, contract and comparison
+cases with MolSysViewer `65233aa3` and MolSysMT `be9aadc06`. The picking
+control checks two sites of the same feature, Undo with a fresh renderer,
+a cylinder midpoint, delayed clicks, clearing and addon disable. The run
+took 48.72 seconds with one logical CPU, one numerical thread, low CPU and
+I/O priority and a 3 GiB process address-space limit. Peak pytest RSS was
+511,980 KiB. It retained one legacy H5MSM deprecation warning. Receptor run
+`5fad2463cc054e149764c4d0a9ebc24d` has event digest
+`01b3745a93b57ac5ab2b307b95ba0a518c88566e96599fb5c92efcd5adc7ad8e`.
+Two compatibility cases passed on Viewer `44893ded`. Receptor run
+`695fa27705ab4967ac5b6cc04e104338` has event digest
+`b0e3325d5e9344f1b27f3ae35037fb5cd05725e5b70a5774d614083da5433d67`.
+The strict Sphinx HTML build rendered the cookbook section with notebook
+execution disabled.
+
 ## Open the saved BindingSite Case H
 
 The panel's **Open a BindingSite association** task accepts the saved Site

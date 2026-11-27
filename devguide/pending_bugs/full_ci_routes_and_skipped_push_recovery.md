@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Viewer site-center picking — 2026-11-27
+
+The addon picking increment passed 174 scoped source cases and live
+Chromium clicks in the notebook and external canvas with MolSysViewer
+`65233aa3` and MolSysMT `be9aadc06`. Two compatibility cases passed with
+Viewer `44893ded`. Complete source and installed candidate qualification
+remain pending for the confirmed Ixtlilton turn.
+[Picking receipts](../viewer_addon_workflow.md#pick-site-centers-in-the-canvas) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Viewer logical shape references — 2026-11-27
 
 The Studio Undo and Redo journey passed Chromium and 173 scoped source

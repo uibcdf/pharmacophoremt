@@ -189,6 +189,14 @@ function render({ model, el }) {
           <button data-action="save_model">Download JSON</button>
         </div>
         <pre id="pharmt-sites" aria-live="polite"></pre>
+        <div id="pharmt-site-centers" hidden>
+          <div class="pharmt-actions">
+            <button data-action="show_site_centers">Show pickable site centers</button>
+            <button data-action="clear_site_centers">Clear site centers</button>
+          </div>
+          <pre id="pharmt-picked-site" aria-live="polite"></pre>
+          <p id="pharmt-site-center-status" role="status"></p>
+        </div>
         <label>Overlay <select id="pharmt-overlay"></select></label>
         <div class="pharmt-actions">
           <button data-action="hide_overlay">Hide</button>
@@ -735,6 +743,16 @@ function render({ model, el }) {
     }
     if (msg.frame_score !== undefined) showFrameScore(msg.frame_score);
     fill("model", msg.models, msg.selected);
+    find("site-centers").hidden = !msg.site_picking_available;
+    el.querySelector('[data-action="show_site_centers"]').disabled = !msg.models.length;
+    el.querySelector('[data-action="clear_site_centers"]').disabled = !msg.site_centers_active;
+    const picked = msg.picked_site;
+    find("picked-site").textContent = picked
+      ? `${picked.model_name || "Untitled"} · Site ${picked.site_index}\n${picked.features.join(", ")} · ${picked.shape} · ${picked.essential ? "essential" : "optional"} · weight ${picked.weight}`
+      : "";
+    find("site-center-status").textContent = msg.site_center_status ?? (
+      msg.site_centers_active && !picked ? "Click a site center to inspect it." : ""
+    );
     fill("candidate", msg.models);
     fill("overlay", msg.overlays, msg.overlay);
     const modelIds = new Set(msg.models.map(row => row.id));
@@ -2387,6 +2405,11 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "overlays": overlays,
                 "runs": runs,
                 "prepared_runs": prepared_runs,
+                "site_picking_available": workspace.scene._supports_site_picking(
+                    workspace._view()
+                ),
+                "site_centers_active": workspace.scene._site_centers is not None,
+                "picked_site": workspace.scene.last_picked_site(),
                 "result_plots_available": getattr(
                     workspace._view().addons.manager, "result_plots", None
                 )
@@ -2401,6 +2424,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
+            if action in {"show_site_centers", "clear_site_centers"}:
+                self._refresh_workspace(workspace, site_center_status=str(exc)[:1000])
+                return
             if action == "import_binding_site":
                 self._refresh_workspace(workspace, binding_site_status=str(exc)[:1000])
                 return
@@ -2577,6 +2603,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 fill_aromatic_disks=values.get("fill_aromatic_disks", False),
             )
             state = self._shown(workspace, model_id)
+        elif action == "show_site_centers":
+            workspace.scene.show_site_centers(self._selected(model_id))
+        elif action == "clear_site_centers":
+            workspace.scene.clear_site_centers()
         elif action == "inspect_model":
             summary = workspace.models.describe(self._selected(model_id))
             sites = [
