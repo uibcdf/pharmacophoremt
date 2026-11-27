@@ -10,6 +10,10 @@ The active workspace is `MolI_dev@3.14`.
 
 ## Addon acceptance after 0.7.0
 
+The simultaneous panel-only and external canvas journey passed in
+Jupyter, including closure, replacement and delayed reply isolation.
+[Popup lifecycle](viewer_addon_workflow.md#use-the-addon-from-two-windows)
+
 The Studio browser workflow qualified rename, delete and safe recovery
 after Undo. Automatic recovery of addon shape bindings awaits the
 public logical reference in

@@ -19,6 +19,12 @@ remains attached to that commit.
 
 ## MolSysViewer addon redesign
 
+The live two-window control verified simultaneous and independent
+model inspection, shared rendering, removal of closed widgets and
+listeners, and disposal of a delayed reply from a closed panel. The
+remaining canvas and replacement panel both continued to work.
+[Popup lifecycle evidence](viewer_addon_workflow.md#use-the-addon-from-two-windows)
+
 The live Studio control now verifies rename, deletion, Undo and manual
 redraw with two independent models and a caller-owned shape. The addon
 refuses ambiguous restored graphics before they can be duplicated or

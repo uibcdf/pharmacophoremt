@@ -1,5 +1,40 @@
 # MolSysViewer addon workflow
 
+## Use the addon from two windows
+
+The `host_popups` Jupyter scenario opens a panel-only window and an
+external canvas together. Each selects and inspects a different native
+model on the same owning view. Rendering from the panel-only window
+adds two glyphs. Closing that window unregisters its widget and frame
+listener. The still-open canvas clears the addon glyphs while keeping
+the caller's sphere.
+
+The test saves an actual **Inspect sites** reply from the first
+panel-only widget and delays delivery until after closing its window
+and opening a replacement. It calls the original routed sender. The
+retired widget sends no update to either live window. The canvas keeps
+its chosen model's inspection, and the replacement panel can inspect
+another model after the canvas closes. The closing checks verify that
+both popup widget registrations are gone and the caller's sphere remains.
+
+Live Jupyter with Chromium 158.0.8127.36 passed on 2026-11-26 with
+PharmacophoreMT `3abc370` and the browser probe patch, MolSysViewer
+`44893ded` and MolSysMT `be9aadc06`. There were zero page errors. Peak
+sampled process-family RSS was 2,505 MiB on one logical CPU and one
+numerical thread with a monitored 3 GiB stop threshold. The browser
+receipt SHA-256 is
+`f65215f9d3db6a37a7607f5090e9e1fbfae21d2db7c993cba0256191df985b49`,
+and the browser probe patch SHA-256 is
+`76b10d131da3032dbe4e9f7dc9c36fdee025517ec04b744f67d24fdc296dd2be`.
+
+Six focused addon source controls passed in 8.71 seconds, covering
+mounting, linked display, independent presentations and addon disable.
+The run used `MolI_dev@3.14`, one logical CPU, one numerical thread and
+a 3 GiB per-process address-space limit. Peak RSS was 491,864 KiB.
+One existing legacy H5MSM warning was retained. Receptor run
+`eece038780384ca988b9aabad25acca3` has event digest
+`ff7289fff5ac36e794509a1759b15a6e6074ba35b9a7d5a6d79e0ef6cb16dc9d`.
+
 ## Edit addon shapes in Studio
 
 Studio renaming preserves the live shape handle so addon actions still

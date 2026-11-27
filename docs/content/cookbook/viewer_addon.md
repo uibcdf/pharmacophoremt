@@ -10,6 +10,11 @@ when superposing them. The panel opens native model JSON files up to 4 MiB.
 Reopening the same downloaded file in the same view selects its original
 revision and reuses its overlay.
 
+The panel-only window and the external canvas can stay open together. Each
+window keeps its own model selection and site inspection. Rendering and
+clearing addon figures affect the shared molecular view. You can close
+either window and continue from the other one.
+
 To center the camera on a site, select its overlay, enter the zero-based site
 index shown by **Inspect sites**, and choose **Focus site**. Use **Show site**
 first if its glyph is hidden. From Python, call

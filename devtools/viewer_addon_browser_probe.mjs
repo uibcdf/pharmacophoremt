@@ -764,26 +764,99 @@ async function openAddonCanvasPopup(){
 }
 
 async function inspectHostPopups(){
- await cell('view.set_panel_mode("addons", expanded=True)', 'True');
+ const [first, second] = await cell([
+  'view.set_panel_mode("addons", expanded=True)',
+  'ph = view.addons.pharmacophoremt',
+  'first = ph.models.add_site("sphere", "hb acceptor", center="[0, 0, 0] nm", radius="0.2 nm", name="Panel query")',
+  'second = ph.models.add_site("sphere", "hydrophobicity", center="[0.4, 0, 0] nm", radius="0.2 nm", name="Canvas query")',
+ ].join('\n'), '[first, second]');
  await selectAddonOn(page);
+ const canvas = await openAddonCanvasPopup();
  const panel = await openAddonPanelPopup();
+ const endpoints = await cell([
+  'import asyncio',
+  'def endpoint_for(mode):',
+  '    return next(key for key, kind in view._endpoint_transfers.modes.items() if kind == mode)',
+  'old_endpoint, canvas_endpoint = (endpoint_for(mode) for mode in ("panel", "canvas"))',
+  'old_panel = view._active_panel_widgets[old_endpoint][2]',
+  'canvas_panel = view._active_panel_widgets[canvas_endpoint][2]',
+  'retired_callback = old_panel._frame_callback',
+  'deliver_reply = old_panel.send',
+  'held_replies = []',
+  'def postpone_inspection(message, buffers=None):',
+  '    if message.get("sites"):',
+  '        held_replies.append((message, buffers))',
+  '    else:',
+  '        deliver_reply(message, buffers)',
+  'old_panel.send = postpone_inspection',
+ ].join('\n'), '[old_panel in ph._panels, canvas_panel in ph._panels, retired_callback in view._frame_change_callbacks]');
+ assert.deepEqual(endpoints,[true,true,true]);
+ const inspect = async (target, model) => {
+  await target.locator('#pharmt-model').selectOption(model);
+  await target.getByRole('button',{name:'Inspect sites',exact:true}).click();
+ };
+ await inspect(panel,first);
+ const buffered = await cell([
+  'for _ in range(40):',
+  '    if held_replies: break',
+  '    await asyncio.sleep(0.1)',
+ ].join('\n'), '[len(held_replies), held_replies[0][0]["sites"] if held_replies else ""]');
+ assert.equal(buffered[0],1);
+ assert.match(buffered[1],/hb acceptor/);
+ await inspect(canvas,second);
+ await canvas.locator('#pharmt-sites').filter({hasText:'hydrophobicity'}).waitFor();
+ assert.equal(await panel.locator('#pharmt-sites').textContent(),'');
+
  await panel.locator('#pharmt-render').click();
  await panel.locator('#pharmt-status').filter({hasText:'Rendered.'}).waitFor();
  assert.deepEqual((await cell('', 'view.shapes.tags()')).sort(),['pharmt-site:0','pharmt-site:1','unrelated-control']);
- results.push({control:'the panel-only popup renders two glyphs on the owning source'});
  await panel.close();
-
- const canvas = await openAddonCanvasPopup();
+ const retired = await cell([
+  'for _ in range(100):',
+  '    if old_endpoint not in view._active_panel_widgets: break',
+  '    await asyncio.sleep(0.1)',
+ ].join('\n'), '[old_endpoint in view._active_panel_widgets, old_panel in ph._panels, retired_callback in view._frame_change_callbacks, view._active_panel_widgets[canvas_endpoint][2] is canvas_panel]');
+ assert.deepEqual(retired,[false,false,false,true]);
  await canvas.locator('#pharmt-clear').click();
  const cleared = await cell([
-   'import asyncio',
    'for _ in range(30):',
    '    if view.shapes.tags() == ["unrelated-control"]: break',
    '    await asyncio.sleep(0.1)',
  ].join('\n'),'[view.shapes.tags(), sum(event["event"] == "panel_clear_pharmacophore" for event in runtime.event_log)]');
  assert.deepEqual(cleared,[['unrelated-control'],1]);
+ results.push({control:'Both popups served separate model inspections. Closing the panel retired its widget and listener while the canvas could still clear only addon figures.'});
+
+ await selectAddonOn(page);
+ const replacement = await openAddonPanelPopup();
+ const late = await cell([
+  'new_endpoint = endpoint_for("panel")',
+  'new_panel = view._active_panel_widgets[new_endpoint][2]',
+  'routed = []',
+  'send_runtime = view._send_runtime_only',
+  'def count_inspection_messages(message, *args, **kwargs):',
+  '    if message.get("op") == "addon_panel_message" and message.get("content", {}).get("sites"):',
+  '        routed.append(message["content"]["sites"])',
+  '    return send_runtime(message, *args, **kwargs)',
+  'view._send_runtime_only = count_inspection_messages',
+  'try:',
+  '    deliver_reply(*held_replies.pop())',
+  'finally:',
+  '    view._send_runtime_only = send_runtime',
+ ].join('\n'), '[new_endpoint != old_endpoint, new_panel is not old_panel, routed]');
+ assert.deepEqual(late,[true,true,[]]);
+ assert.equal(await replacement.locator('#pharmt-sites').textContent(),'');
+ assert.match(await canvas.locator('#pharmt-sites').textContent(),/hydrophobicity/);
  await canvas.close();
- results.push({control:'the canvas popup clears addon glyphs and retains the unrelated source shape'});
+ await inspect(replacement,first);
+ await replacement.locator('#pharmt-sites').filter({hasText:'hb acceptor'}).waitFor();
+ await replacement.close();
+ const released = await cell([
+  'for _ in range(100):',
+  '    if not ({canvas_endpoint, new_endpoint} & view._active_panel_widgets.keys()): break',
+  '    await asyncio.sleep(0.1)',
+ ].join('\n'), '[canvas_panel in ph._panels, new_panel in ph._panels, view.shapes.tags()]');
+ assert.deepEqual(released,[false,false,['unrelated-control']]);
+ results.push({control:'A delayed inspection reply from the old widget went to neither live popup. The replacement panel still handled a fresh inspection after closing the canvas.'});
 }
 
 async function inspectPlacedPoseEvidence(revision, sourceIdentity, initial) {

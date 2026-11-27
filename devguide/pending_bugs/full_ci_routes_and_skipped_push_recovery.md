@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Concurrent popup lifecycle — 2026-11-26
+
+The updated Jupyter probe verified simultaneous panel and canvas
+popups, endpoint cleanup, replacement and delayed reply isolation.
+Six focused source controls passed on Viewer `44893ded` and
+MolSysMT `be9aadc06`. Full source and installed qualification still
+need the confirmed Ixtlilton turn.
+[Popup receipts](../viewer_addon_workflow.md#use-the-addon-from-two-windows) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Studio shape-history receiving — 2026-11-26
 
 The addon guard passed 172 scoped source cases and the live Studio
