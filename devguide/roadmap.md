@@ -12,9 +12,11 @@ The active workspace is `MolI_dev@3.14`.
 
 The Case H panel and Python addon now accept the saved Site together
 with its exact native hypothesis. The browser receipt also covers the
-linked `Pharmacophore.show()` route. Full-candidate coverage awaits the
-confirmed Ixtlilton turn.
+linked `Pharmacophore.show()` route. Its separate source controls verify
+the detached canvas, palette, geometry and shared missing-provider error.
+Full-candidate coverage awaits the confirmed Ixtlilton turn.
 [BindingSite panel](viewer_addon_workflow.md#open-the-saved-bindingsite-case-h) ·
+[Show verification](archive/pharmacophore_show_viewer_dispatch.md) ·
 [Turn status](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#ixtlilton-admission-recheck--2026-11-26)
 
 Independent poses preserve the evaluated chemical state on Viewer

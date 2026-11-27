@@ -1,4 +1,3 @@
-import molsysmt as msm
 import numpy as np
 from argdigest import arg_digest
 from smonitor import signal
@@ -552,13 +551,10 @@ class Pharmacophore:
     @signal(tags=["core", "pharmacophore", "view"])
     @arg_digest(type_check=True)
     def show(self, color_palette="pharmacophoremt", skip_digestion=False):
-        """Open a MolSysViewer view and draw this model in its stored frame."""
-        if self.molecular_system is not None:
-            view = msm.view(self.molecular_system, viewer="MolSysViewer")
-        else:
-            from pharmacophoremt._private.viewer import new_view
+        """Open a MolSysViewer view and draw the model in its stored coordinates."""
+        from pharmacophoremt._private.viewer import new_view
 
-            view = new_view()
+        view = new_view(self.molecular_system)
         workspace = getattr(view.addons, "pharmacophoremt", None)
         if workspace is None:
             from molsysviewer_pharmacophoremt.render import (

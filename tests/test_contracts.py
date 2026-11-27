@@ -218,14 +218,18 @@ class NoViewer(importlib.abc.MetaPathFinder):
 sys.meta_path.insert(0, NoViewer())
 import pharmacophoremt as phmt
 from pharmacophoremt._private.smonitor.exceptions import LibraryNotFoundError
+from phmt_test_support.absence_inputs import system
+
 assert 'molsysviewer' not in sys.modules
-try:
-    phmt.Pharmacophore().show()
-except LibraryNotFoundError as error:
-    assert error.code == 'PHMT-E001'
-    assert 'pip install molsysviewer' in str(error)
-else:
-    raise AssertionError('Requested unavailable viewer must raise its host diagnostic')
+source = system('CCC', [[0, 0, 0], [0.15, 0, 0], [0.30, 0, 0]])
+for molecular_system in (None, source):
+    try:
+        phmt.Pharmacophore(molecular_system=molecular_system).show()
+    except LibraryNotFoundError as error:
+        assert error.code == 'PHMT-E001'
+        assert 'pip install molsysviewer' in str(error)
+    else:
+        raise AssertionError('Requested unavailable viewer must raise its host diagnostic')
 assert 'molsysviewer' not in sys.modules
 """
     result = subprocess.run(

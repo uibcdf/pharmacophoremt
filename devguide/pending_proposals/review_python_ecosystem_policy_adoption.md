@@ -19,8 +19,10 @@ supersedes: []
 [Forgejo #192](https://git.uibcdf.org/MolI/pharmacophoremt/issues/192) establishes
 closed wrapper admission and preserves the viewer's tag and unit contracts.
 The [report](../archive/molsysviewer_cached_overlay_contract.md) records the
-Python transport checks. Continue with [#193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
-for the reproduced linked-system failure in `Pharmacophore.show()`.
+Python transport checks. The subsequent
+[viewer dispatch report](../archive/pharmacophore_show_viewer_dispatch.md)
+records the verified linked and detached `Pharmacophore.show()` routes
+under [Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193).
 
 ## Cached site selection and properties — 2026-11-24
 

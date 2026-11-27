@@ -514,6 +514,45 @@ def test_native_revision_reopens_once_and_keeps_caller_owned_shapes(tmp_path):
     assert view.shapes.tags() == ["unrelated"]
 
 
+@pytest.mark.parametrize("linked", [False, True], ids=["detached", "linked"])
+def test_show_draws_cached_sites_with_the_requested_palette(linked):
+    import molsysmt as msm
+
+    from phmt_test_support.absence_inputs import system
+
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    model = _make_pharmacophore()
+    coordinates = [[[0, 0, 0], [0.15, 0, 0], [0.30, 0, 0]]]
+    source = system("CCC", coordinates[0]) if linked else None
+    model.molecular_system = source
+    palette = {"hb acceptor": "#112233", "hydrophobicity": "#abcdef"}
+
+    with model.show(palette) as view:
+        records = view.shapes.info()
+        assert [record["color"] for record in records] == ["#112233", "#abcdef"]
+        np.testing.assert_allclose(
+            [puw.get_value(record["center"], to_unit="nm") for record in records],
+            [[0.1, 0.2, 0.3], [1.0, 1.1, 1.2]],
+        )
+        np.testing.assert_allclose(
+            [puw.get_value(record["radius"], to_unit="nm") for record in records],
+            [0.5, 0.4],
+        )
+        if linked:
+            np.testing.assert_allclose(
+                puw.get_value(msm.get(view.molsys, coordinates=True), to_unit="nm"),
+                coordinates,
+            )
+        else:
+            assert view.molsys is None
+    assert model.molecular_system is source
+    if linked:
+        np.testing.assert_allclose(
+            puw.get_value(msm.get(source, coordinates=True), to_unit="nm"),
+            coordinates,
+        )
+
+
 def test_linked_show_and_native_ligand_workflow():
     from tests.test_reference_ligand import benzene
 

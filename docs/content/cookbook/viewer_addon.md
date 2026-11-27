@@ -143,6 +143,13 @@ revision IDs and the complete native report.
 
 ## Use the same view from Python
 
+For a model you already have, `model.show()` opens a MolSysViewer view
+with the model's sites. The view includes the linked molecular system
+when the model has one. A detached model opens on an empty canvas. You
+can pass a mapping from feature names to colors, for example
+`model.show({"hb acceptor": "#112233"})`. Close the returned view when you
+finish with it.
+
 After a reviewed operation, **Copy Python recipe** copies its resolved
 selection, structure index and operation settings. Evaluation and fit recipes also
 include their original native query revision. Run the snippet in a notebook

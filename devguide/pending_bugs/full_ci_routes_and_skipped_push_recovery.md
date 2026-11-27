@@ -15,6 +15,23 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Viewer dispatch and candidate inventory — 2026-11-26
+
+The linked and detached `Pharmacophore.show()` routes passed 98 scoped
+source cases and the linked Case H Jupyter journey with Viewer
+`44893ded` and MolSysMT `be9aadc06`. A serial `pytest --collect-only -q
+-p no:cacheprovider tests` on the tested checkout collected 5,935 cases
+in 8.31 seconds. Peak process RSS was 311,816 KiB with the same limits as
+the source run. The ordered node IDs with a trailing LF on each line
+have SHA-256
+`4857e6233d34c9b26619be72dbe8938ae527a0ef8614632371ce85df5b6d7634`.
+That inventory identifies collection only. The site request still names
+the `0.7.0` commit `04af3dd` and awaits an agreed window. Confirm the
+selected revision and turn before complete source and installed checks.
+[Show verification](../archive/pharmacophore_show_viewer_dispatch.md) ·
+[Site coordination](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Ixtlilton admission recheck — 2026-11-26
 
 The site queue still shows the `04af3dd` request waiting for an

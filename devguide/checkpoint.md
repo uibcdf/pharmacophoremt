@@ -28,6 +28,13 @@ still needs an operator-confirmed turn.
 [Case H and linked `show()` receiving](viewer_addon_workflow.md#open-the-saved-bindingsite-case-h) ·
 [Site admission](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#ixtlilton-admission-recheck--2026-11-26)
 
+The linked and detached `Pharmacophore.show()` controls passed with the
+explicit palette and the shared missing-viewer diagnostic. Collection
+found 5,935 source cases on the updated checkout. The next exact-candidate
+run needs a confirmed revision and Ixtlilton turn.
+[Show verification](archive/pharmacophore_show_viewer_dispatch.md) ·
+[Collection and scope](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#viewer-dispatch-and-candidate-inventory--2026-11-26)
+
 **Inspect placed-pose evidence** shows native assignments and distances,
 missing essential sites and exclusion clashes. Focus and atom selection
 resolve the evaluated query and require the matching scene.
@@ -294,9 +301,11 @@ See
 [Forgejo #192](https://git.uibcdf.org/MolI/pharmacophoremt/issues/192) and the
 [verification report](archive/molsysviewer_cached_overlay_contract.md).
 
-The addon redesign repaired the linked-system `Pharmacophore.show()` path by
-using the current MolSysMT view factory.
-[Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193)
+`Pharmacophore.show()` opens linked systems through the current MolSysMT
+view factory and opens a separate canvas for a detached model. Both paths
+retain the supplied palette and give `PHMT-E001` when MolSysViewer is
+unavailable. [Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193) ·
+[Verification](archive/pharmacophore_show_viewer_dispatch.md)
 
 ## Cached site selection and properties — 2026-11-24
 

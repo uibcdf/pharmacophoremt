@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (188)
+### Resolved (189)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -115,6 +115,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`persistent_search_asset_contract.md`](persistent_search_asset_contract.md) — [#185](https://github.com/uibcdf/pharmacophoremt/issues/185) — Define persistent search-asset identity, evaluation coverage and lifetime requirements. *(resolved, measured)*
 - [`pharmacophore_get_site_queries.md`](pharmacophore_get_site_queries.md) — [Forgejo #191](https://git.uibcdf.org/MolI/pharmacophoremt/issues/191) — Fix cached site selection and directional queries in Pharmacophore.get. *(resolved, measured)*
 - [`pharmacophore_sdf_semantic_loss.md`](pharmacophore_sdf_semantic_loss.md) — [#47](https://github.com/uibcdf/pharmacophoremt/issues/47) — Annotated pharmacophore SDF silently loses directional geometry, weight and essential status. *(resolved, measured)*
+- [`pharmacophore_show_viewer_dispatch.md`](pharmacophore_show_viewer_dispatch.md) — [Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193) — Open linked and detached pharmacophores with MolSysViewer and preserve palette and dependency diagnostics. *(resolved, measured)*
 - [`pharmer_conda_payload_inventory.md`](pharmer_conda_payload_inventory.md) — [#168](https://github.com/uibcdf/pharmacophoremt/issues/168) — Require all new Pharmer helper modules in the Conda payload inventory. *(resolved, measured)*
 - [`pharmer_disabled_points.md`](pharmer_disabled_points.md) — [#162](https://github.com/uibcdf/pharmacophoremt/issues/162) — Preserve or explicitly refuse disabled-point meaning during Pharmer JSON import. *(resolved, measured)*
 - [`pharmer_import_profile.md`](pharmer_import_profile.md) — [#163](https://github.com/uibcdf/pharmacophoremt/issues/163) — Define and enforce an explicit supported Pharmer query import profile. *(resolved, measured)*
