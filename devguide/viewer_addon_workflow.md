@@ -266,6 +266,48 @@ One existing legacy H5MSM warning was retained. Receptor run
 
 ## Edit addon shapes in Studio
 
+Viewer `65233aa3` lets the addon follow registered figures across rename,
+deletion, **Undo** and **Redo**. Focus, visibility, redraw and removal resolve
+the live reference before using a figure. A different figure with the
+same label stays outside the existing overlay. A missing recorded figure
+can be redrawn from its registered model. Linked sessions verify the
+saved query and archived figures, then record the references assigned
+to their new handles.
+[Viewer contract](https://git.uibcdf.org/MolI/molsysviewer/src/commit/65233aa3515f57fa6cebcc07036ab70ab8d9d2cd/docs/content/developer/addons.md#tracking-shapes-through-scene-history)
+
+The `studio_shape_history` Jupyter control exercised Studio rename and
+deletion and the actual canvas Undo and Redo actions. Undo restored the
+renamed figure and rebuilt the second model's handle. Addon focus and
+visibility followed the restored handles. A different figure with the
+same tag, owner and group stayed in the scene when the addon redrew and
+removed its own overlay. The caller-owned marker also stayed present.
+
+Chromium `158.0.8127.36` passed with zero page errors on PharmacophoreMT
+`e18b93d` plus the scoped patch, Viewer `65233aa3` and MolSysMT `be9aadc06`.
+Peak sampled process-family RSS was 2,247 MiB on one logical CPU and one
+numerical thread with a monitored 3 GiB threshold. The receipt SHA-256 is
+`7be655dd8c9e0c8bb5767002316be8c1552a974e5112ec2b10500e8620837f7e`.
+[Browser probe](../devtools/viewer_addon_browser_probe.mjs)
+
+The scoped source suite passed 173 cases with Viewer `65233aa3`. The
+controls verify focus on both restored handles, the same-tag replacement,
+and new references for verified linked-session shapes. Three compatibility
+cases passed with Viewer `44893ded`. The first source run passed 171 cases
+and failed two compatibility-render controls because the lightweight
+test view lacked the `closed` property used by the Viewer resolver. The
+fixture fix passed both controls before the full scoped rerun.
+
+Both final runs used Python 3.14.10 in `MolI_dev@3.14`, one logical CPU,
+one numerical thread and a 3 GiB process address-space limit. Peak pytest
+RSS was 512,180 KiB and 373,140 KiB respectively. The current run retained
+one legacy H5MSM deprecation warning. Receptor run
+`72c0f2a094a445fda7cb8e690290e89f` has event digest
+`e936c437d677368946d58d53c3ee43cb8d6cde1ed244b439238a07640c58b69f`.
+The compatibility run `2a3458c018cb4b04a55ce26bbe6ae1f1` has event digest
+`5079c3ccb04099837bf74c9bbf754edd2e59b2354ed04c597fe9a7b07310f69e`.
+
+### Earlier Viewer workflow
+
 Studio renaming preserves the live shape handle so addon actions still
 address the selected site. Scene **Undo** restores an entire Viewer
 snapshot and retires the old handles, including handles for a second

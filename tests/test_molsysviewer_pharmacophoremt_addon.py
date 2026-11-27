@@ -62,6 +62,7 @@ def _make_pharmacophore():
 class DummyView:
     def __init__(self):
         self.messages = []
+        self.closed = False
         from molsysviewer.shapes import ShapesManager
 
         self.shapes = ShapesManager(self)
@@ -924,7 +925,7 @@ def test_focus_site_uses_the_current_visible_primary_shape(monkeypatch):
         assert ph.models.describe(key)["n_sites"] == 2
 
 
-def test_overlay_actions_refuse_restored_graphics_until_removed_in_studio():
+def test_overlay_actions_follow_scene_history_with_provider_references(monkeypatch):
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
     with molsysviewer.MolSysView() as view:
         ph = view.addons.pharmacophoremt
@@ -949,6 +950,51 @@ def test_overlay_actions_refuse_restored_graphics_until_removed_in_studio():
         restored = view.shapes.get(renamed.tag)
         assert restored is not None and restored is not primary
         assert view.shapes.get(secondary.tag) is not secondary
+        if hasattr(view.shapes, "resolve"):
+            witness = view.shapes.get(secondary.tag)
+            assert view.shapes.resolve(primary.reference) is restored
+            assert view.shapes.resolve(secondary.reference) is witness
+            focused = []
+
+            def record_focus(shape):
+                focused.append(shape)
+
+            monkeypatch.setattr(type(restored), "focus", record_focus)
+            ph.scene.focus_site(first, 0)
+            ph.scene.focus_site(second, 0)
+            assert focused == [restored, witness]
+            assert view.history.redo()
+            assert view.shapes.resolve(primary.reference) is None
+            redo_witness = view.shapes.resolve(secondary.reference)
+            assert redo_witness is not None and redo_witness is not witness
+            assert view.history.undo()
+            ph.scene.set_visible(first, False, site_index=0)
+            assert not view.shapes.resolve(primary.reference).info()["visible"]
+            assert view.shapes.resolve(secondary.reference).info()["visible"]
+            ph.scene.set_visible(first, True, site_index=0)
+            assert view.shapes.resolve(primary.reference).info()["visible"]
+            view.shapes.delete(renamed.tag)
+            with view.attributed_to("pharmacophoremt"):
+                replacement = view.shapes.add_sphere(
+                    tag=renamed.tag,
+                    center="[0, 0, 0] nm",
+                    radius="0.2 nm",
+                    layer_tag=primary.layer_tag,
+                )
+            assert replacement.reference != primary.reference
+            with pytest.raises(ValueError, match="Show this site"):
+                ph.scene.focus_site(first, 0)
+            with pytest.raises(ValueError, match="no graphics"):
+                ph.scene.set_visible(first, False, site_index=0)
+            ph.scene.show(first)
+            new = ph._overlays[first]["records"][0]["layer"]
+            assert new.reference != replacement.reference
+            ph.scene.remove(first)
+            assert view.shapes.resolve(new.reference) is None
+            assert view.shapes.get(renamed.tag) is replacement
+            assert set(view.shapes.tags()) == {"caller", secondary.tag, renamed.tag}
+            return
+
         scene_snapshot = view.export_state()
         for action in (
             lambda: ph.scene.focus_site(first, 0),
@@ -2502,6 +2548,9 @@ def test_project_rebinds_exact_query_shapes_including_renamed_glyphs(
         capture.shapes.set_tag(original_tag, "renamed-direction")
         capture.shapes.hide("renamed-direction")
         owned = owned - {original_tag} | {"renamed-direction"}
+        live_references = {
+            tag: getattr(capture.shapes.get(tag), "reference", None) for tag in owned
+        }
         capture.save_session(session)
         with pytest.raises(ValueError, match="different query revision"):
             ph.project.save(
@@ -2528,6 +2577,9 @@ def test_project_rebinds_exact_query_shapes_including_renamed_glyphs(
         )
         assert manifest["format"] == "pharmacophoremt.viewer-project@3"
         rows = manifest["session"]["overlay"]["shapes"]
+        assert all(
+            set(row) == {"tag", "site_index", "profile", "sha256"} for row in rows
+        )
         assert {row["tag"] for row in rows} == owned
         assert {(row["site_index"], row["profile"]) for row in rows} == {
             (0, "sphere"),
@@ -2567,6 +2619,18 @@ def test_project_rebinds_exact_query_shapes_including_renamed_glyphs(
                 row["tag"] for row in view.export_state()["shapes"] if row["hidden"]
             }
             assert hidden == {"renamed-direction"}
+            if hasattr(view.shapes, "resolve"):
+                for tag, original_reference in live_references.items():
+                    assert view.shapes.resolve(original_reference) is None
+                    assert view.shapes.get(tag).reference != original_reference
+                restored_disk = view.shapes.get(disk["tag"])
+                view.shapes.delete(restored_disk.tag)
+                assert view.history.undo()
+                current = view.shapes.resolve(restored_disk.reference)
+                assert current is not None and current is not restored_disk
+                receiver.scene.set_visible(overlay, False, site_index=1)
+                assert not current.info()["visible"]
+                receiver.scene.set_visible(overlay, True, site_index=1)
             widget = view.addons.resolve_panel_widget(
                 "pharmacophoremt", "pharmacophore"
             )

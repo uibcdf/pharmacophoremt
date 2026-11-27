@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Viewer logical shape references — 2026-11-27
+
+The Studio Undo and Redo journey passed Chromium and 173 scoped source
+cases with MolSysViewer `65233aa3` and MolSysMT `be9aadc06`. Three compatibility
+cases passed with Viewer `44893ded`. Complete source and installed candidate
+qualification still follow the confirmed Ixtlilton turn.
+[Shape history receipts](../viewer_addon_workflow.md#edit-addon-shapes-in-studio) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Retrospective threshold poses — 2026-11-27
 
 The retrospective threshold chart passed the live Chromium journey and

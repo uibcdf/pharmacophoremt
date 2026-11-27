@@ -152,18 +152,26 @@ def _projection(
     return commands, omitted
 
 
-def _live_tag(view, record):
+def _live_shape(view, record):
+    reference = record.get("shape_reference")
+    if reference is not None:
+        return view.shapes.resolve(reference)
     layer = record["layer"]
-    tag = layer.tag if layer is not None else record["tag"]
     if layer is None or not hasattr(view, "attributed_to"):
-        return tag
-    current = view.shapes.get(tag)
-    if current is layer:
-        return tag
-    return None
+        return layer
+    return layer if view.shapes.get(layer.tag) is layer else None
+
+
+def _live_tag(view, record):
+    if record["layer"] is None:
+        return record["tag"]
+    layer = _live_shape(view, record)
+    return None if layer is None else layer.tag
 
 
 def _require_unambiguous_overlay(view, records, *, site_index=None):
+    if all(record.get("shape_reference") is not None for record in records):
+        return
     live_tags = set()
     retired_tags = set()
     retired_groups = set()
@@ -171,7 +179,9 @@ def _require_unambiguous_overlay(view, records, *, site_index=None):
         tag = _live_tag(view, record)
         if tag is not None:
             live_tags.add(tag)
-        elif site_index is None or record["index"] == site_index:
+        elif record.get("shape_reference") is None and (
+            site_index is None or record["index"] == site_index
+        ):
             layer = record["layer"]
             retired_tags.update((record["tag"], layer.tag))
             retired_groups.update((record.get("layer_tag"), layer.layer_tag))
@@ -264,12 +274,14 @@ def _receive_overlay(view, model, receipt):
             raise ValueError(
                 f"The saved query shape {tag!r} has a different display profile."
             )
+        layer = view.shapes.get(tag)
         records.append(
             {
                 "index": site[0],
                 "tag": tag,
                 "layer_tag": archived_shape["layer_tag"],
-                "layer": view.shapes.get(tag),
+                "layer": layer,
+                "shape_reference": getattr(layer, "reference", None),
                 "features": expected[site],
                 "profile": site[1],
             }
@@ -311,6 +323,7 @@ def _draw(view, commands, records, *, prefix, layer_tag=None):
                     "tag": tag,
                     "layer_tag": layer_tag,
                     "layer": layer,
+                    "shape_reference": getattr(layer, "reference", None),
                     "features": features,
                     "profile": profile,
                 }

@@ -1281,12 +1281,17 @@ async function inspectStudioShapeHistory(){
  await upload.setInputFiles(base+'/notebooks/secondary.json');
  await model.locator('option:checked').filter({hasText:'Secondary · 1 sites'}).waitFor({state:'attached'});
  const secondary = await model.inputValue();
- const [old, other] = await cell([
+ const [old, other, references] = await cell([
   `primary, secondary = ${JSON.stringify([primary,secondary])}`,
   'original_handles = [ph._overlays[key]["records"][0]["layer"] for key in (primary, secondary)]',
- ].join('\n'), '[layer.tag for layer in original_handles]');
+  'references = [getattr(layer, "reference", None) for layer in original_handles]',
+ ].join('\n'), '[original_handles[0].tag, original_handles[1].tag, references]');
  const rename = 'studio-renamed-primary';
  const shapeRow = tag => page.locator(`[data-molsysviewer-shape-tag="${tag}"]`);
+ const sceneAction = async action => {
+  await page.locator('canvas').first().click({button:'right', position:{x:10,y:10}});
+  await page.locator(`[data-molsysviewer-context-action="${action}_scene"]`).click();
+ };
  await openShapes();
  await page.locator(`[data-molsysviewer-shape-more="${old}"]`).click();
  await page.locator(`[data-molsysviewer-shape-rename="${old}"]`).fill(rename);
@@ -1304,12 +1309,59 @@ async function inspectStudioShapeHistory(){
  await page.locator(`[data-molsysviewer-shape-delete="${rename}"]`).click();
  await shapeRow(rename).waitFor({state:'detached'});
  assert.deepEqual(await cell('', 'sorted(view.shapes.tags())'),[other,'unrelated-control'].sort());
- await page.locator('canvas').first().click({button:'right', position:{x:10,y:10}});
- await page.locator('[data-molsysviewer-context-action="undo_scene"]').click();
+ await sceneAction('undo');
  await shapeRow(rename).waitFor();
  const restored = await cell('', `[sorted(view.shapes.tags()), view.shapes.get(${JSON.stringify(rename)}) is original_handles[0], view.shapes.get(${JSON.stringify(other)}) is original_handles[1]]`);
  assert.deepEqual(restored,[[rename,other,'unrelated-control'].sort(),false,false]);
  results.push({control:'Studio rename preserved the addon site binding. Delete spared the other model; Undo restored both graphics with new handles.',restored});
+
+ if (references.every(Boolean)) {
+  await openAddon();
+  for (const key of [primary,secondary]) {
+   await overlay.selectOption(key);
+   await page.locator('#pharmt-overlay-site').fill('0');
+   await focus.click();
+   await status.filter({hasText:'Focused site 0.'}).waitFor();
+  }
+  assert.deepEqual(await cell('', '[view.history.can_redo(), [view.shapes.resolve(ref).tag for ref in references]]'),[true,[rename,other]]);
+  await openShapes();
+  await sceneAction('redo');
+  await shapeRow(rename).waitFor({state:'detached'});
+  assert.deepEqual(await cell('', '[view.shapes.resolve(references[0]) is None, view.shapes.resolve(references[1]).tag]'),[true,other]);
+  await sceneAction('undo');
+  await shapeRow(rename).waitFor();
+  await openAddon();
+  await overlay.selectOption(primary);
+  await page.locator('#pharmt-overlay-site').fill('0');
+  await page.getByRole('button',{name:'Hide site',exact:true}).click();
+  assert.deepEqual(await cell('', '[view.shapes.resolve(ref).info()["visible"] for ref in references]'),[false,true]);
+  await page.getByRole('button',{name:'Show site',exact:true}).click();
+  assert.deepEqual(await cell('', '[view.shapes.resolve(ref).info()["visible"] for ref in references]'),[true,true]);
+  results.push({control:'After Undo and Redo, original references followed both restored handles. Addon focus and visibility acted on the restored graphics.'});
+
+  await openShapes();
+  await page.locator(`[data-molsysviewer-shape-delete="${rename}"]`).click();
+  await shapeRow(rename).waitFor({state:'detached'});
+  assert.equal(await cell([
+   'with view.attributed_to("pharmacophoremt"):',
+   `    replacement = view.shapes.add_sphere(center="[0, 0, 0] nm", radius="0.2 nm", tag=${JSON.stringify(rename)}, layer_tag=original_handles[0].layer_tag)`,
+  ].join('\n'), 'replacement.reference != references[0]'),true);
+  await openAddon();
+  await overlay.selectOption(primary);
+  await page.locator('#pharmt-overlay-site').fill('0');
+  await focus.click();
+  await status.filter({hasText:'Show this site before focusing it.'}).waitFor();
+  await model.selectOption(primary);
+  await page.getByRole('button',{name:'Show',exact:true}).click();
+  await page.locator('#pharmt-work-status').filter({hasText:'Display: sphere'}).waitFor();
+  const safe = await cell([
+   'redrawn = ph._overlays[primary]["records"][0]["layer"]',
+   'ph.scene.remove(primary)',
+  ].join('\n'), `[view.shapes.get(${JSON.stringify(rename)}) is replacement, view.shapes.resolve(redrawn.reference) is None, sorted(view.shapes.tags())]`);
+  assert.deepEqual(safe,[true,true,[rename,other,'unrelated-control'].sort()]);
+  results.push({control:'A new shape with the same tag, owner and group was left untouched by addon focus, redraw and removal.'});
+  return;
+ }
 
  await openAddon();
  await overlay.selectOption(primary);

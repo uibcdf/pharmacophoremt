@@ -630,7 +630,7 @@ next development candidate.
 | --- | --- | --- |
 | Baseline and existing-view work | Linked `Pharmacophore.show()`, empty-canvas and complete prepared ERα browser journeys passed on Viewer `44893ded` and MolSysMT `be9aadc06`. The linked and detached source controls verify palette, geometry and a consistent missing-viewer diagnostic. | Carry the checked routes into the selected candidate's complete validation. [PharmacophoreMT #193](archive/pharmacophore_show_viewer_dispatch.md) · [Empty canvas](viewer_addon_workflow.md#recheck-on-the-state-projection-provider) · [ERα](viewer_addon_workflow.md#erα-recheck-on-the-state-projection-provider) |
 | Molecular source review | The panel rejects confirmation after a structure change or system replacement, retains the earlier evaluation and accepts a fresh review of the current source. | Carry the tested workflow into the selected candidate's validation. [Source review](viewer_addon_workflow.md#review-again-after-the-molecular-source-changes) |
-| Studio shape history | Rename, deletion, Undo and explicit redraw preserve separate models and caller graphics in the live browser. The addon refuses ambiguous restored figures. | Automatic recovery of the previously registered shape needs a public Viewer reference. [Studio workflow](viewer_addon_workflow.md#edit-addon-shapes-in-studio) · [MolSysViewer #375](https://git.uibcdf.org/MolI/molsysviewer/issues/375) |
+| Studio shape history | Registered overlays use the public live reference for Undo and Redo. The same tag can identify a different figure with its own reference. Linked sessions verify their archived figures and acquire new references. | Carry the history journey into exact-candidate qualification. [Studio workflow](viewer_addon_workflow.md#edit-addon-shapes-in-studio) · [MolSysViewer #375](https://git.uibcdf.org/MolI/molsysviewer/issues/375) |
 | Window lifecycle | A live panel-only window and a canvas popup keep independent inspections. Closing either releases its widgets, a delayed response from the closed panel is discarded, and the remaining window can act. | Carry the tested lifecycle into the selected candidate's validation. [Popup lifecycle](viewer_addon_workflow.md#use-the-addon-from-two-windows) |
 | Floating result chart | The panel and Python open independent Viewer cards from attached and recipe-reopened rankings, leave-one-out rounds and retrospective threshold outcomes. | Carry the verified journeys into full source and installed candidate qualification. [Floating ranking](viewer_addon_workflow.md#open-saved-results-in-a-floating-chart) · [Floating round fits](viewer_addon_workflow.md#open-leave-one-out-round-fits-in-a-floating-chart) · [Floating retrospective chart](viewer_addon_workflow.md#open-retrospective-poses-at-a-score-threshold) |
 | Authoring and modeling | Explicit coordinates, molecular anchors, oriented disks, and aligned, aligned-clique and rigid consensus are available. The Case H Python and panel paths verify the association and preserve the region, context and retained projection. | Free placement, dragging and batch picking depend on host delivery. [Case H panel](viewer_addon_workflow.md#open-the-saved-bindingsite-case-h) · [MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366) |
@@ -652,9 +652,10 @@ with physical units. PharmacophoreMT commits the model change on confirmation.
 [Logical shape reference](https://git.uibcdf.org/MolI/molsysviewer/issues/375) ·
 [Canvas selection and placement](https://git.uibcdf.org/MolI/molsysviewer/issues/366)
 
-Receive the logical-reference contract on the two-model Studio history case.
-Check the restored shape, its untouched witness and a new shape with the same
-tag. Then receive per-glyph keys on the same provider revision.
+The addon receives the logical reference on the two-model Studio history
+case. The restored figure, its untouched witness and the new same-tag
+figure each exercise a distinct ownership check. Receive per-glyph keys
+on the same provider revision next.
 [Viewer handoff](https://git.uibcdf.org/MolI/molsysviewer/src/commit/65233aa3515f57fa6cebcc07036ab70ab8d9d2cd/devguide/checkpoints.md#shape-identity-across-undo-and-redo)
 
 Viewer #367 delivered explicit chemical-state projection in `44893ded`.

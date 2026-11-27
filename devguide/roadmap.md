@@ -14,7 +14,8 @@ Attached and recipe-reopened rankings, leave-one-out fits and retrospective
 scores at a chosen threshold use the floating card for independent results
 from MolSysViewer `cdc5ee55`. MolSysViewer `65233aa3` supplies the experimental
 contracts for logical identity across Undo and Redo and individual glyph
-picks. Consumer qualification starts with scene history, then picks.
+picks. The addon resolves the restored handles for registered overlays.
+Next, receive per-glyph picks in the addon.
 [Integration sequence and checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
 
 The existing-view journey now verifies that replacing a source or changing

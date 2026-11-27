@@ -39,6 +39,7 @@ from .recipes import Recipes, _check_rank_plot_limit, _ranking_presentation
 from .render import (
     DEFAULT_SITE_ALPHA,
     _draw_overlay,
+    _live_shape,
     _live_tag,
     _remove_records,
     _require_unambiguous_overlay,
@@ -490,8 +491,8 @@ class Scene:
         for record in records:
             if record["index"] != site_index or record["profile"] == "direction marker":
                 continue
-            shape = record["layer"]
-            if _live_tag(view, record) is not None and shape.info()["visible"]:
+            shape = _live_shape(view, record)
+            if shape is not None and shape.info()["visible"]:
                 shape.focus()
                 return
         raise ValueError("Show this site before focusing it.")

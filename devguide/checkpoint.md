@@ -33,9 +33,10 @@ native held-out input identity and captured placement. Retrospective scores
 at or above the chosen threshold now open the exact evaluated placements
 from live or imported evidence.
 MolSysViewer `65233aa3` provides experimental logical shape references
-and per-glyph picking. Next, receive the logical reference through the
-existing two-overlay Studio history case. Then receive picking for batched
-sites. Free placement follows the picking contract.
+and per-glyph picking. The addon uses the shape reference across Studio
+history, with new references for verified figures in reopened sessions.
+Next, receive picking for batched sites. Free placement follows the
+picking contract.
 [Floating chart from a recipe](viewer_addon_workflow.md#open-a-floating-chart-from-a-ranking-recipe) ·
 [Floating leave-one-out chart](viewer_addon_workflow.md#open-leave-one-out-round-fits-in-a-floating-chart) ·
 [Floating retrospective chart](viewer_addon_workflow.md#open-retrospective-poses-at-a-score-threshold) ·
@@ -48,12 +49,10 @@ listeners, and disposal of a delayed reply from a closed panel. The
 remaining canvas and replacement panel both continued to work.
 [Popup lifecycle evidence](viewer_addon_workflow.md#use-the-addon-from-two-windows)
 
-The live Studio control now verifies rename, deletion, Undo and manual
-redraw with two independent models and a caller-owned shape. The addon
-refuses ambiguous restored graphics before they can be duplicated or
-edited through a retired handle. Receiving a stable restoration identity
-depends on the public Viewer contract under
-[MolSysViewer #375](https://git.uibcdf.org/MolI/molsysviewer/issues/375).
+The Studio history case covers two registered overlays and a caller
+figure. Viewer references recover the restored figures, including the
+untouched overlay whose handle was rebuilt. The addon leaves a new
+same-tag figure outside the registered overlay.
 [Studio workflow and evidence](viewer_addon_workflow.md#edit-addon-shapes-in-studio)
 
 **Open a BindingSite association** registers the exact Case H hypothesis
