@@ -18,6 +18,53 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Live recoverable screening — 2026-11-28
+
+The `recoverable_screening` probe passed through real JupyterLab widget comms
+and Chrome's WebGL2 renderer with zero page errors. It used the four analytical
+propane occurrences in the [notebook fixture](../../devtools/viewer_addon_browser_fixture.ipynb)
+with `structure_index=1`. The run ID was
+`local:8a9e31aa2eb5815951046607511224406eda1c956ff4eceab45a2c388e460a48`.
+
+- A limit of 33 caused an inline launch refusal. A fresh review cleared the
+  status and enabled a valid retry. Stop preserved two confirmed results
+  (one match and one source failure) and two pending entries. The partial
+  JSONL contained 32,363 bytes.
+- A fresh view reopened the same run, query and manifest identities. It resumed
+  the two pending entries and finished with two matches, one valid zero-score
+  negative and the retained failure. The native reader recorded four starts,
+  four staged attempts and four commits. The panel's 95,436-byte final JSONL
+  retained the first two records and matched the direct native export byte for
+  byte, with SHA-256
+  `8a1fe00d856e979f791a3580963b7762debef2e14d5290c7c1f38fccd0c8c03d`.
+- The recovered ranking selected `checked_pose_coverage@1` from the saved
+  declaration and showed three scored entries, including the zero. Selecting
+  the second tied hit opened the original pose for `work:repeat-match`,
+  `occurrence:repeat-match`, structure 1 in an independent notebook view. Its
+  coordinates were `[[0, 0, 0], [0.15, 0, 0], [0.30, 0, 0]]` nm. The source view
+  still had an empty molecular scene.
+
+The run used PharmacophoreMT `68e4c6954208b7cb193ed62d92f92af688e7a093`
+with the extended [probe](../../devtools/viewer_addon_browser_probe.mjs)
+(SHA-256 `0916d7d549e7edac624eba838261c770ac3011abcc5dee378ea1b6eb9e71af0d`),
+MolSysViewer `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
+`be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It used Python 3.14.10 from
+`MolI_dev@3.14`, JupyterLab 4.6.6, anywidget 0.11.0, Node 24.22.1,
+Playwright 1.57.0 and Chrome 158.0.8127.36 with SwiftShader. The
+[opt-in launch procedure](../viewer_addon_workflow.md#repeat-the-opt-in-scenario)
+used an authenticated loopback server and a task-owned Chrome profile.
+The run finished in 179 seconds at `nice 10` and idle I/O priority, bound to
+one logical CPU and one numerical thread. The 3 GiB cgroup peaked at
+1,372,348,416 bytes with zero swap and 123 of 128 tasks. The worker peaked
+at 417,980 KiB RSS under its 2 GiB address-space limit.
+
+The first two setup attempts stopped before the notebook ran. The first used
+an unsupported Jupyter log-level spelling. The second needed an explicit
+loopback exception in Chrome's host resolver rules. The local archive
+`build/phmt-jupyter-recovery-20261128/` preserves the sanitized receipts,
+exported bytes, screenshot and startup diagnostics. The original PubChem3D
+replay and participant exercise below remain pending.
+
 ## First-time user exercise preparation — 2026-11-28
 
 Use the conserved caffeine query and the original three prepared PubChem3D
@@ -81,8 +128,8 @@ probe with simulated widget messages checked inline status, retry, persistence
 through progress updates and isolation after switching runs. Ruff and the
 browser probe's JavaScript syntax check passed. The strict Sphinx HTML build
 rendered the updated cookbook. The opt-in Jupyter scenario now includes the
-rejection and retry. Its live execution, replay with the original capsule
-and the participant exercise remain pending.
+rejection and retry. See the [live run above](#live-recoverable-screening--2026-11-28).
+Replay with the original capsule and the participant exercise remain pending.
 
 ## Saved run ranking criterion — 2026-11-28
 
@@ -108,11 +155,10 @@ and MolSysMT `be9aadc06` provider roots from the manual CI. The two
 exercise declared checked coverage and seeded hit. A Chrome 158.0.8127.36
 DOM probe with simulated widget messages checked exact criterion submission,
 manual selection on refresh, switching runs, and missing and unsupported
-declarations. Ruff and the strict Sphinx build passed. The opt-in Jupyter
-recovery scenario checks the criterion
-after reopening and inspecting saved progress. Live execution of that
-scenario and the participant exercise with the original capsule remain
-pending.
+declarations. Ruff and the strict Sphinx build passed. The
+[live Jupyter run above](#live-recoverable-screening--2026-11-28) verifies the
+criterion after reopening and inspecting saved progress. The participant
+exercise with the original capsule remains pending.
 
 ## Provider receiving — 2026-11-24
 

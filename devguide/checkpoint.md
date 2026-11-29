@@ -6,15 +6,12 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Resume here — 2026-11-28
 
-Resume on Forgejo `main` in `MolI_dev@3.14`. Selecting a saved screening
-run fills the ranking criterion from its saved execution declaration when
-the panel supports it. This applies when a prepared run hands off to the
-saved results. [Workflow and evidence](pending_proposals/qualify_public_library_workflow.md#saved-run-ranking-criterion--2026-11-28)
-
-Prepared screening also displays launch refusals beside the run controls
-and guides a retry through
-a fresh plan review. Five focused source controls and a Chrome DOM probe
-passed. [Workflow and evidence](pending_proposals/qualify_public_library_workflow.md#prepared-worker-launch-feedback--2026-11-28)
+Resume on Forgejo `main` in `MolI_dev@3.14`. The live analytical screening
+journey passed in Jupyter and Chrome. It exercised the inline launch refusal
+and retry, Stop and recovery in a fresh view, ranking with the saved criterion,
+and the original pose for the selected occurrence. All four confirmations
+appeared in the JSONL export, which matched the native reader byte for byte.
+[Live workflow and evidence](pending_proposals/qualify_public_library_workflow.md#live-recoverable-screening--2026-11-28)
 
 The internal `0.8.0` tag at `60d1e01` passed the complete manual Linux
 source run in Ixtlilton with 5,940 cases and 190 subtests. Five controls passed
@@ -52,10 +49,10 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Continue the prepared-library workflow under Forgejo #38. Use the
-analytical inputs for focused controls and resume the first-time user
-exercise when an authorized readable copy of the original PubChem3D
-capsule and a participant are available.
+Continue the prepared-library workflow under Forgejo #38. Verify an
+authorized readable copy of the original PubChem3D capsule, then run the
+panel and Python exercise with a first-time participant. Record where the
+participant needs help and compare the saved output from both routes.
 [Exercise and evidence](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28) ·
 [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
 

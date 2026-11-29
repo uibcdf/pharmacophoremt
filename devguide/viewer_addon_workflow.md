@@ -1207,6 +1207,10 @@ outcomes. Peak aggregate browser-family RSS was 2,257 MiB with a monitored
 3 GiB family limit. The worker peaked at 405 MiB RSS with one CPU, one numerical
 thread, 2 GiB address space, 60 CPU seconds, 180 wall seconds and 128 MiB per file.
 
+The [November 28 probe](pending_proposals/qualify_public_library_workflow.md#live-recoverable-screening--2026-11-28)
+also exercised the inline launch refusal, ranking with the saved criterion and
+opening the selected original pose in an independent view after recovery.
+
 An offline wheel verified both addon import orders and all 246 declared
 resources. A fresh installed process opened the completed directory after
 relocation with local execution disabled, paged the original failure and

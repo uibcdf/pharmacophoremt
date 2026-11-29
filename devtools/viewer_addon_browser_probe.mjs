@@ -208,6 +208,7 @@ async function inspectRecoverableScreening(){
  assert.match(await startStatus.innerText(), /Review the plan again to retry/);
  await review();
  assert.equal(await startStatus.innerText(), '');
+ results.push({control:'a refused start explains the limit in the task and a fresh review enables retry'});
  await limit.fill('2');
  await start.click();
  await progress.filter({hasText:'1 failed · 2 pending'}).waitFor();
@@ -281,7 +282,33 @@ async function inspectRecoverableScreening(){
  assert.deepEqual(native[0].attempts,{started:4,staged:4,committed:4});
  assert.equal(native[1],final.receipt.sha256);
  assert.deepEqual(fs.readFileSync(base+'/notebooks/direct-native.jsonl'),fs.readFileSync(base+'/notebooks/all-confirmed.jsonl'));
- results.push({control:'a fresh view resumed only pending work and exported the same native evidence and bytes', counts:native[0].counts, attempts:native[0].attempts});
+ results.push({control:'a fresh view resumed only pending work and exported the same native evidence and bytes', counts:native[0].counts, attempts:native[0].attempts, sha256:native[1]});
+
+ await inspect.click();
+ await page.locator('#pharmt-prepared-plan').filter({hasText:'work:repeat-match · matched · score 1'}).waitFor();
+ assert.equal(await page.locator('#pharmt-work-criterion').inputValue(),'checked_pose_coverage@1');
+ await page.getByRole('button',{name:'Rank observed scores',exact:true}).click();
+ await page.locator('#pharmt-work-page').filter({hasText:'Showing 3 of 3 scored · checked_pose_coverage@1'}).waitFor();
+ await page.getByText('Inspect scores in a chart',{exact:true}).click();
+ const chart = page.getByRole('list',{name:'Ranked saved scores'});
+ await chart.getByRole('button',{name:'Rank 3, score 0, work item work:displaced, occurrence occurrence:displaced'}).waitFor();
+ const hit = chart.getByRole('button',{name:'Rank 2, score 1, work item work:repeat-match, occurrence occurrence:repeat-match'});
+ await hit.click();
+ await page.locator('#pharmt-work-detail').filter({hasText:'occurrence occurrence:repeat-match'}).waitFor();
+ assert.equal(await hit.getAttribute('aria-current'),'true');
+ const pose = page.locator('#pharmt-saved-poses');
+ await pose.getByLabel('Saved pose',{exact:true}).selectOption('original');
+ await pose.getByRole('button',{name:'Prepare saved pose view',exact:true}).click();
+ await pose.getByRole('button',{name:'Show below the notebook cell',exact:true}).click();
+ await page.waitForFunction(() => document.querySelectorAll('.jp-Notebook canvas').length >= 2);
+ const opened = await cell([
+  'host = view.addons.manager.presentations',
+  'record, = host.records()',
+  'child = host.get(record["id"])',
+  'coords = puw.get_value(msm.get(child.molsys, coordinates=True), to_unit="nm")',
+ ].join('\n'), '[record["title"], record["destination"], coords.round(8).tolist(), view.molsys is None]');
+ assert.deepEqual(opened,['work:repeat-match · occurrence:repeat-match · structure 1 · original','notebook',[[[0,0,0],[0.15,0,0],[0.3,0,0]]],true]);
+ results.push({control:'the recovered ranking kept the saved criterion and opened the exact selected pose',opened});
  await page.screenshot({path:base+'/recoverable-screening.png'});
 }
 
