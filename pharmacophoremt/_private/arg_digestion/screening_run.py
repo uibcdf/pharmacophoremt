@@ -1,4 +1,4 @@
-"""Facade-owned control; native admission stays after the entered-run reset."""
+"""Shared screening boolean control and the virtual screening run contract."""
 
 from argdigest import DigestConfig, FunctionContract, register_pipeline
 

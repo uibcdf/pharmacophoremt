@@ -34,8 +34,11 @@ first-time participant.
 
 The native prepared-run API now exposes explicit argument controls for
 planning, recovery and result inspection. Binding checks and independent
-evaluator admission apply in both modes. The wider API audit continues at
-the bounded local-worker facade. [Native contract and evidence](public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28)
+evaluator admission apply in both modes. The local worker validates its
+boolean control while retaining its bounded execution and recovery contract.
+The wider API audit continues at the prepared-input iterator.
+[Native contract and evidence](public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28) ·
+[Local worker evidence](public_prepared_runs.md#local-prepared-worker-boolean-admission--2026-11-28)
 
 The existing-view journey now verifies that replacing a source or changing
 its structure requires a new review. The earlier evaluation remains readable,

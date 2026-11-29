@@ -4158,7 +4158,10 @@ def test_reopening_a_ranked_rigid_pose_uses_exact_snapshot_and_saved_fit(
     )
     captured = source.read_bytes()
     source.unlink()
-    job.start()
+    with pytest.raises(ValueError, match="Confirm between 1 and 32"):
+        job.start(max_confirmations=33, skip_digestion=True)
+    assert not job.result_path.exists()
+    job.start(skip_digestion=True)
     deadline = time.monotonic() + 25
     while (progress := job.progress())["active"]:
         if time.monotonic() >= deadline:

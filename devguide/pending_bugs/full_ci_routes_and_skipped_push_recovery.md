@@ -55,6 +55,14 @@ installed delivery retain their own validation scope.
 [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) ·
 [Ixtlilton coordination](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
 
+## Prepared API and local worker after 0.8.0 — 2026-11-28
+
+Focused local qualification covers prepared-run argument admission at
+`8a165bb` and the subsequent local worker boolean validation. The
+[native API and worker receipts](../public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28)
+give their separate source scopes. Full source and installed checks for a
+later candidate await the next authorized Ixtlilton checkpoint.
+
 ## Viewer work-plane placement — 2026-11-28
 
 The placement increment passed 176 scoped source cases and the live

@@ -16,6 +16,9 @@ appeared in the JSONL export, which matched the native reader byte for byte.
 Native prepared-run operations now expose the explicit argument control.
 The 157 selected tests cover plan parity, resumption and saved binding
 refusals in both modes. [Contract and evidence](public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28)
+The local worker now rejects invalid controls before method entry, and its
+start, recovery and export checks pass in a 187-case source selection.
+[Local worker evidence](public_prepared_runs.md#local-prepared-worker-boolean-admission--2026-11-28)
 
 The internal `0.8.0` tag at `60d1e01` passed the complete manual Linux
 source run in Ixtlilton with 5,940 cases and 190 subtests. Five controls passed
@@ -64,8 +67,9 @@ analytical rehearsal.
 [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
 
 With the capsule and participant pending, continue the
-[API audit](pending_proposals/review_python_ecosystem_policy_adoption.md#native-prepared-run-argument-controls--2026-11-28)
-at `LocalPreparedScreeningRun` boolean and option admission.
+[API audit](pending_proposals/review_python_ecosystem_policy_adoption.md#local-prepared-worker-boolean-admission--2026-11-28)
+at `screen_prepared()` and verify that argument admission keeps the borrowed
+input iterable untouched until consumption.
 
 ## 0.7.0 development tag — 2026-11-25
 

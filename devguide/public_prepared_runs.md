@@ -115,6 +115,29 @@ service peaked at 586.5 MiB with zero swap. The selected log and JUnit XML are
 in `build/phmt-prepared-argument-controls-20261128/`. The wider [API audit](pending_proposals/review_python_ecosystem_policy_adoption.md)
 and exact-head installed and full qualification remain open.
 
+## Local prepared-worker boolean admission — 2026-11-28
+
+The eight `LocalPreparedScreeningRun` entry points validate `skip_digestion`
+through the shared screening boolean pipeline. Invalid controls such as
+`1`, `"yes"` and `None` raise an argument error before capture, reopening,
+worker management or result inspection. Literal `True` bypasses the local
+pipeline. Request identity, execution opt-in, worker budgets and result
+binding stay enforced by the local worker's existing operations. The
+PharmacophoreMT panel still requires plan review before launch.
+
+The baseline at `8a165bb` failed all 24 admission guards. The 187 selected
+source cases passed after the change, including those guards and the headless
+capture/reopen control with default and explicit digestion modes. The worker
+regression refuses 33 confirmations even with `skip_digestion=True`, then
+completes a valid rigid screening pass and opens the exact saved pose. The panel regression
+also covers a refused launch, fresh review, a bounded pass, stop, reopen,
+resume and export through the saved reader. [API audit](pending_proposals/review_python_ecosystem_policy_adoption.md#local-prepared-worker-boolean-admission--2026-11-28)
+
+The source selection reused the development provider roots listed above and
+took 39.54 seconds on one CPU and one numerical thread with `nice 10` and idle
+I/O priority. The 2 GiB unit peaked at 644.6 MiB with zero swap. The baseline
+log, final log and JUnit XML are in `build/phmt-local-worker-arguments-20261128/`.
+
 ## Version and compatibility contracts
 
 New public stores write `pharmacophoremt.screening-run@1`. The legacy

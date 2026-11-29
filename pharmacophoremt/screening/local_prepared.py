@@ -21,6 +21,7 @@ from uuid import uuid4
 
 from argdigest import DigestConfig, FunctionContract, arg_digest
 
+from pharmacophoremt._private.arg_digestion.screening_run import SKIP_CONTROL
 from pharmacophoremt_results import ScreeningRunView, canonical_json
 
 from .prepared_runs import (
@@ -336,7 +337,7 @@ class LocalPreparedScreeningRun:
     The caller owns the run directory and opts in to local execution.
     """
 
-    @arg_digest(config=_CONFIG)
+    @arg_digest.map(config=_CONFIG, skip_digestion=SKIP_CONTROL)
     def __init__(
         self,
         directory,
@@ -371,7 +372,7 @@ class LocalPreparedScreeningRun:
         self.local_execution = local_execution
 
     @classmethod
-    @arg_digest(config=_CONFIG)
+    @arg_digest.map(config=_CONFIG, skip_digestion=SKIP_CONTROL)
     def from_pubchem3d_pilot(
         cls,
         directory,
@@ -417,7 +418,7 @@ class LocalPreparedScreeningRun:
         """Path reserved for the native SQLite result database."""
         return self.directory / "results.sqlite3"
 
-    @arg_digest(config=_CONFIG)
+    @arg_digest.map(config=_CONFIG, skip_digestion=SKIP_CONTROL)
     def review(self, *, skip_digestion=False):
         """Describe the frozen plan, manifest, input identities and worker limits."""
         description = self.plan.describe()
@@ -440,7 +441,7 @@ class LocalPreparedScreeningRun:
             and _bounded_method(self.plan)
         )
 
-    @arg_digest(config=_CONFIG)
+    @arg_digest.map(config=_CONFIG, skip_digestion=SKIP_CONTROL)
     def progress(self, *, skip_digestion=False):
         """Read published confirmation counts and worker state without SQLite."""
         if _WORKER is not None:
@@ -462,7 +463,7 @@ class LocalPreparedScreeningRun:
             "saved": self.result_path.is_file(),
         }
 
-    @arg_digest(config=_CONFIG)
+    @arg_digest.map(config=_CONFIG, skip_digestion=SKIP_CONTROL)
     def start(self, *, max_confirmations=None, skip_digestion=False):
         """Start or resume the reviewable work in a separate bounded process."""
         global _WORKER
@@ -546,7 +547,7 @@ class LocalPreparedScreeningRun:
                     raise
         return self.progress()
 
-    @arg_digest(config=_CONFIG)
+    @arg_digest.map(config=_CONFIG, skip_digestion=SKIP_CONTROL)
     def stop(self, *, skip_digestion=False):
         """Request that the current worker stop at a confirmation boundary."""
         state = self.progress()
@@ -554,7 +555,7 @@ class LocalPreparedScreeningRun:
             _write_json(self.directory / "stop.json", state["launch"])
         return self.progress()
 
-    @arg_digest(config=_CONFIG)
+    @arg_digest.map(config=_CONFIG, skip_digestion=SKIP_CONTROL)
     def open_results(self, *, skip_digestion=False):
         """Return a context manager for the verified native reader after worker exit."""
         return self._open_results()
@@ -587,7 +588,7 @@ class LocalPreparedScreeningRun:
         ):
             raise ValueError("The saved database does not belong to this reviewed run.")
 
-    @arg_digest(config=_CONFIG)
+    @arg_digest.map(config=_CONFIG, skip_digestion=SKIP_CONTROL)
     def read_pose_input(self, work_key, *, skip_digestion=False):
         """Read one molecular snapshot and its originating work receipt.
 

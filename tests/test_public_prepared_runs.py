@@ -13,6 +13,7 @@ import pharmacophoremt as phmt
 from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 from pharmacophoremt.screening import (
+    LocalPreparedScreeningRun,
     PreparedRunPlan,
     PreparedScreeningRun,
     build_prepared_run_plan,
@@ -69,6 +70,31 @@ def test_public_plan_exports_share_one_definition_and_legacy_aliases():
     assert plan.enable_argument_digestion and plan.standardizer is None
 
 
+@pytest.mark.parametrize("flag", [1, "yes", None])
+@pytest.mark.parametrize(
+    ("method", "args"),
+    [
+        ("__init__", ("absent",)),
+        ("from_pubchem3d_pilot", ("absent", "absent-manifest", "absent-query")),
+        ("review", ()),
+        ("progress", ()),
+        ("start", ()),
+        ("stop", ()),
+        ("open_results", ()),
+        ("read_pose_input", ("work:0",)),
+    ],
+)
+def test_local_prepared_run_rejects_invalid_digestion_controls(
+    method, args, flag, tmp_path, monkeypatch
+):
+    monkeypatch.chdir(tmp_path)
+    # Admission runs before the method needs a captured job or filesystem path.
+    job = object.__new__(LocalPreparedScreeningRun)
+    with pytest.raises(ArgumentError, match="skip_digestion"):
+        getattr(job, method)(*args, skip_digestion=flag)
+    assert not list(tmp_path.iterdir())
+
+
 def test_local_prepared_capture_does_not_import_a_viewer(prepared_run, tmp_path):
     plan = tmp_path / "recipe.json"
     plan.write_text(prepared_run["plan"].context_json, encoding="utf-8")
@@ -93,9 +119,11 @@ directory = root / 'run'
 job = LocalPreparedScreeningRun(directory, plan=plan, records=[{
     'path': snapshot, 'work_key': 'work', 'source_key': 'source', 'occurrence_key': 'occurrence',
 }])
-reopened = LocalPreparedScreeningRun(directory)
+reopened = LocalPreparedScreeningRun(directory, skip_digestion=True)
 assert reopened.id == job.id
+assert reopened.review(skip_digestion=True) == job.review()
 assert reopened.review()['work_items'][0]['source_key'] == 'source'
+assert reopened.progress(skip_digestion=True) == job.progress()
 assert reopened.progress()['phase'] == 'ready'
 assert not reopened.result_path.exists()
 """

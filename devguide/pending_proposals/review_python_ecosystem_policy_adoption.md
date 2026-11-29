@@ -14,15 +14,23 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Local prepared-worker boolean admission — 2026-11-28
+
+`LocalPreparedScreeningRun` now validates the existing `skip_digestion`
+parameter at its eight decorated entry points. The
+[local worker evidence](../public_prepared_runs.md#local-prepared-worker-boolean-admission--2026-11-28)
+records early refusal, native execution limits and the panel recovery case.
+Continue at `screen_prepared()`, including closed keyword admission, lazy
+source access and evaluator-owned options. Broader adoption remains partial.
+
 ## Native prepared-run argument controls — 2026-11-28
 
 The [native prepared-run increment](../public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28)
 adds the explicit keyword-only control to plan building and inspection,
 run creation and reopen, guided and expert resumption, and result inspection.
 All 157 selected source cases passed, including refusal of binding changes
-with ordinary digestion and with bypass. The next audit boundary is the
-bounded `LocalPreparedScreeningRun` facade's boolean and option admission.
-Broader adoption remains partial.
+with ordinary digestion and with bypass. See the subsequent
+[local worker increment](#local-prepared-worker-boolean-admission--2026-11-28).
 
 ## Cached MolSysViewer overlay contract — 2026-11-24
 
