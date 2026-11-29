@@ -12,7 +12,8 @@ retain separate gates.
 `pharmacophoremt.screening.PreparedInput` declares `work_key`, `source_key`,
 `occurrence_key` and an already prepared `molecular_system` handle.
 `screen_prepared(inputs, evaluator, *, score_method, on_error='raise',
-evaluation_options=None)` returns an iterator. The implementation lives in
+evaluation_options=None, skip_digestion=False)` returns an iterator. The
+implementation lives in
 [`screening/prepared_screening.py`](../pharmacophoremt/screening/prepared_screening.py).
 The old support module contains exact compatibility aliases, not another algorithm.
 
@@ -65,6 +66,33 @@ iterator earns no completed calculation credit. Applications enable attribution
 and own the Ackredit session while consuming. Native evaluations capture actual
 operations; partial consumption and reader interruption retain completed evidence
 and preserve the application session. No whole-stream completeness is inferred.
+
+## Explicit argument control — 2026-11-28
+
+`screen_prepared()` uses the shared boolean digester for its keyword-only
+`skip_digestion=False`. Invalid controls raise an argument error before native
+preflight. A literal `True` bypasses only the factory's digestion. The factory
+still checks the evaluator, score choice and reserved options. The evaluator
+validates its own options through an empty batch and applies ordinary admission
+to each evaluation. Both modes leave the borrowed input untouched until the
+first pull and release the iterator's reference on close.
+[Cookbook](../docs/content/cookbook/prepared_incremental_screening.md)
+
+The ten focused baseline cases failed at `f3b9b76` because the public
+signature lacked the keyword. All 175 selected source cases passed after
+the change. These cover copied evaluator options, rejection before source
+access, native failure accounting, prepared-run recovery and the bounded
+worker flow from the panel. Python 3.14.10 used Pytest Receptor 1.2.0,
+ArgDigest `81f1c55`, SMonitor `39b93d4` with existing local edits, and the
+isolated MolSysMT `be9aadc06` and MolSysViewer `8fbb17e` roots.
+
+The selection took 48.94 seconds with one numerical thread and one logical
+CPU, `nice 10`, idle I/O priority and a 2 GiB service limit. Peak unit memory
+was 597 MiB with zero swap. The first baseline attempt reached its time limit
+on a busy CPU. The rerun and final checks used CPU 7. Logs and the final JUnit
+XML are in `build/phmt-prepared-iterator-arguments-20261128/`.
+Ruff, developer report checks and the strict Sphinx build passed. The rendered
+cookbook came from this checkout with the existing editable version metadata.
 
 ## Public task and source evidence
 

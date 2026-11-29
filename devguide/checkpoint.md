@@ -19,6 +19,9 @@ refusals in both modes. [Contract and evidence](public_prepared_runs.md#native-p
 The local worker now rejects invalid controls before method entry, and its
 start, recovery and export checks pass in a 187-case source selection.
 [Local worker evidence](public_prepared_runs.md#local-prepared-worker-boolean-admission--2026-11-28)
+`screen_prepared()` now admits the explicit control. Its evaluator checks
+options before the first pull, and the caller's input stays lazy in both modes.
+[Iterator contract and evidence](public_prepared_screening.md#explicit-argument-control--2026-11-28)
 
 The internal `0.8.0` tag at `60d1e01` passed the complete manual Linux
 source run in Ixtlilton with 5,940 cases and 190 subtests. Five controls passed
@@ -67,9 +70,9 @@ analytical rehearsal.
 [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
 
 With the capsule and participant pending, continue the
-[API audit](pending_proposals/review_python_ecosystem_policy_adoption.md#local-prepared-worker-boolean-admission--2026-11-28)
-at `screen_prepared()` and verify that argument admission keeps the borrowed
-input iterable untouched until consumption.
+[API audit](pending_proposals/review_python_ecosystem_policy_adoption.md#prepared-input-iterator-argument-control--2026-11-28)
+at the independent `ScreeningRunView` reader's argument admission and its
+existing keyword refusal tests.
 
 ## 0.7.0 development tag — 2026-11-25
 

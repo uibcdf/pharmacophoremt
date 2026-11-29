@@ -3,6 +3,7 @@
 import json
 import subprocess
 import sys
+from inspect import Parameter, signature
 
 import pytest
 from argdigest import describe_contract
@@ -62,8 +63,13 @@ def test_public_exports_and_compatibility_helper_are_the_same_objects():
     assert screen_prepared.__module__ == "pharmacophoremt.screening.prepared_screening"
 
 
-def test_definition_contract_is_closed_and_preserves_source_identity(prepared):
+@pytest.mark.parametrize(
+    "control", [{}, {"skip_digestion": False}, {"skip_digestion": True}]
+)
+def test_definition_contract_is_closed_and_preserves_source_identity(prepared, control):
     _, evaluator = prepared
+    flag = signature(screen_prepared).parameters["skip_digestion"]
+    assert flag.kind is Parameter.KEYWORD_ONLY and flag.default is False
     plan = screen_prepared.digestion_plan
     owner = "pharmacophoremt.screening.prepared_screening.screen_prepared"
     assert plan.contract_caller == owner
@@ -73,7 +79,9 @@ def test_definition_contract_is_closed_and_preserves_source_identity(prepared):
     assert plan.enable_argument_digestion
     assert plan.standardizer is None
     source = ObservedInputs()
-    outputs = screen_prepared(source, evaluator, score_method="checked_pose_coverage")
+    outputs = screen_prepared(
+        source, evaluator, score_method="checked_pose_coverage", **control
+    )
     assert source.events == []
     outputs.close()
     assert source.events == []
@@ -83,8 +91,8 @@ def test_definition_contract_is_closed_and_preserves_source_identity(prepared):
     "options",
     [
         {"typo": True},
-        {"skip_digestion": False},
-        {"skip_digestion": True},
+        {"typo": True, "skip_digestion": False},
+        {"typo": True, "skip_digestion": True},
         {"kwargs": {"inputs": "literal payload"}},
     ],
 )
@@ -94,6 +102,24 @@ def test_unknown_public_options_fail_before_borrowing_source(prepared, options):
     with pytest.raises(TypeError):
         screen_prepared(
             source, evaluator, score_method="checked_pose_coverage", **options
+        )
+    assert source.events == []
+
+
+@pytest.mark.parametrize("flag", [1, "yes", None])
+def test_invalid_digestion_control_precedes_native_preflight(
+    prepared, flag, monkeypatch
+):
+    _, evaluator = prepared
+    source = ObservedInputs()
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("An invalid flag reached native preflight")
+
+    monkeypatch.setattr(evaluator, "run", forbidden)
+    with pytest.raises(ArgumentError, match="skip_digestion"):
+        screen_prepared(
+            source, evaluator, score_method="checked_pose_coverage", skip_digestion=flag
         )
     assert source.events == []
 

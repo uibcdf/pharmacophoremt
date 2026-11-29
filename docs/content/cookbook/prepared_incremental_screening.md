@@ -10,6 +10,9 @@ platform qualification.
 unscored native failures. `VirtualScreening.run` continues to provide its existing
 globally ranked hit list and complete facade caches. The iterator retains no
 molecular handles in its outcomes and does not accumulate a result collection.
+Use the default `skip_digestion=False` for ordinary calls. The evaluator
+checks its own options before the iterator requests the first input, including
+when a caller supplies `skip_digestion=True` to `screen_prepared`.
 
 ## Provide prepared files and a saved query
 

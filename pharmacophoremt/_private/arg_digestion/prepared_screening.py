@@ -13,6 +13,7 @@ from pharmacophoremt._private.arg_digestion.argument._contracts import (
     digest_evaluator,
     digest_on_error,
     digest_score_method,
+    digest_skip_digestion,
 )
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 
@@ -35,6 +36,7 @@ ARGUMENT_DIGESTERS = {
     "score_method": digest_score_method,
     "on_error": digest_on_error,
     "evaluation_options": _evaluation_options,
+    "skip_digestion": digest_skip_digestion,
 }
 
 CONTRACTS = [

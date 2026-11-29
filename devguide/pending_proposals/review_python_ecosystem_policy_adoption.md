@@ -14,14 +14,22 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Prepared-input iterator argument control — 2026-11-28
+
+The [prepared-input iterator](../public_prepared_screening.md#explicit-argument-control--2026-11-28)
+admits keyword-only `skip_digestion=False`. Controls cover early refusal,
+independent evaluator admission, one-entry pulls and native failure records.
+Review the independent `ScreeningRunView` public contract next, including its
+existing keyword refusal tests and its provider-free reading boundary.
+Broader adoption remains partial.
+
 ## Local prepared-worker boolean admission — 2026-11-28
 
 `LocalPreparedScreeningRun` now validates the existing `skip_digestion`
 parameter at its eight decorated entry points. The
 [local worker evidence](../public_prepared_runs.md#local-prepared-worker-boolean-admission--2026-11-28)
 records early refusal, native execution limits and the panel recovery case.
-Continue at `screen_prepared()`, including closed keyword admission, lazy
-source access and evaluator-owned options. Broader adoption remains partial.
+See the subsequent [iterator increment](#prepared-input-iterator-argument-control--2026-11-28).
 
 ## Native prepared-run argument controls — 2026-11-28
 

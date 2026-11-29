@@ -63,6 +63,7 @@ def screen_prepared(
     score_method,
     on_error="raise",
     evaluation_options=None,
+    skip_digestion=False,
 ):
     """Preflight now, then yield source-linked native outcomes on demand.
 
@@ -87,6 +88,9 @@ def screen_prepared(
         evaluator owns option admission through its public empty-batch run.
         Pose IDs come from work_key; embedded on_error and digestion bypasses
         are refused. Source-dependent selections still need provider access.
+    skip_digestion : bool, default=False
+        Controls argument digestion for this call. The evaluator retains its
+        own admission checks, including the empty-batch preflight.
 
     Returns
     -------

@@ -60,7 +60,8 @@ def prepared(source, key="work:0", *, occurrence="row:0"):
     return PreparedInput(key, "fixture:shared-record", occurrence, source)
 
 
-def test_lazy_close_stops_pulling_and_releases_borrowed_source(placed):
+@pytest.mark.parametrize("skip", [False, True])
+def test_lazy_close_stops_pulling_and_releases_borrowed_source(placed, skip):
     source, evaluator = placed
     events = []
     reader = TrackedSource([prepared(source), prepared(source, "work:1")], events)
@@ -70,6 +71,7 @@ def test_lazy_close_stops_pulling_and_releases_borrowed_source(placed):
         evaluator,
         score_method="checked_pose_coverage",
         evaluation_options={"selection": [0, 1, 2]},
+        skip_digestion=skip,
     )
     assert events == []
     first = next(outputs)
@@ -100,8 +102,9 @@ def test_lazy_close_stops_pulling_and_releases_borrowed_source(placed):
         ({"evaluation_options": ["selection"]}, ArgumentError),
     ],
 )
+@pytest.mark.parametrize("skip", [False, True])
 def test_invalid_plan_is_rejected_before_iterating_even_empty_source(
-    placed, overrides, error
+    placed, overrides, error, skip
 ):
     _, evaluator = placed
     events = []
@@ -109,18 +112,33 @@ def test_invalid_plan_is_rejected_before_iterating_even_empty_source(
     options = {"evaluator": evaluator, "score_method": "checked_pose_coverage"}
     options.update(overrides)
     with pytest.raises(error):
-        screen_prepared(reader, **options)
+        screen_prepared(reader, **options, skip_digestion=skip)
     assert events == []
 
 
-def test_evaluation_options_mapping_is_copied_before_iteration(placed):
+@pytest.mark.parametrize("skip", [False, True])
+def test_evaluation_options_stay_native_and_are_copied_before_iteration(
+    placed, monkeypatch, skip
+):
     source, evaluator = placed
     options = {"selection": [0, 1, 2]}
+    run, evaluate = evaluator.run, evaluator.evaluate
+
+    def preflight(inputs, *, on_error, selection):
+        assert inputs == () and selection == [0, 1, 2]
+        return run(inputs, on_error=on_error, selection=selection)
+
+    def compute(system, *, pose_id, selection):
+        return evaluate(system, pose_id=pose_id, selection=selection)
+
+    monkeypatch.setattr(evaluator, "run", preflight)
+    monkeypatch.setattr(evaluator, "evaluate", compute)
     outputs = screen_prepared(
         [prepared(source)],
         evaluator,
         score_method="checked_pose_coverage",
         evaluation_options=options,
+        skip_digestion=skip,
     )
     options["selection"][:] = [3, 4, 5]
     assert next(outputs)["native_result"]["selected_atom_indices"] == [0, 1, 2]
@@ -193,7 +211,8 @@ def test_placed_native_batch_parity_preserves_order_and_repeated_source(placed):
     json.dumps(outputs, allow_nan=False)
 
 
-def test_recorded_input_failure_is_unscored_and_next_occurrence_continues(placed):
+@pytest.mark.parametrize("skip", [False, True])
+def test_recorded_input_failure_is_unscored_and_next_occurrence_continues(placed, skip):
     source, evaluator = placed
     outputs = list(
         screen_prepared(
@@ -206,6 +225,7 @@ def test_recorded_input_failure_is_unscored_and_next_occurrence_continues(placed
             score_method="checked_pose_coverage",
             on_error="record",
             evaluation_options={"selection": [0, 1, 2]},
+            skip_digestion=skip,
         )
     )
     assert [row["native_result"]["status"] for row in outputs] == [

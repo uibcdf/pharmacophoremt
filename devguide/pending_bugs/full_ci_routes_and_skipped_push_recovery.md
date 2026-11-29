@@ -58,8 +58,10 @@ installed delivery retain their own validation scope.
 ## Prepared API and local worker after 0.8.0 — 2026-11-28
 
 Focused local qualification covers prepared-run argument admission at
-`8a165bb` and the subsequent local worker boolean validation. The
+`8a165bb`, local worker boolean validation at `f3b9b76`, and the prepared-input
+iterator's explicit argument control. The
 [native API and worker receipts](../public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28)
+and [iterator receipt](../public_prepared_screening.md#explicit-argument-control--2026-11-28)
 give their separate source scopes. Full source and installed checks for a
 later candidate await the next authorized Ixtlilton checkpoint.
 
