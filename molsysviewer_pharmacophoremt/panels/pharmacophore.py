@@ -412,6 +412,7 @@ function render({ model, el }) {
           <label>Confirmations this pass <input id="pharmt-prepared-limit" type="number" min="1" max="32" step="1" placeholder="All pending work"></label>
           <button data-action="start_prepared" disabled>Start or resume screening</button>
         </div>
+        <p id="pharmt-prepared-start-status" role="status"></p>
         <pre id="pharmt-prepared-progress" aria-live="polite"></pre>
         <details class="pharmt-task" id="pharmt-prepared-export" hidden>
           <summary>Export confirmed results</summary>
@@ -848,6 +849,9 @@ function render({ model, el }) {
     }
     find("prepared-help").hidden = msg.prepared_runs.length > 0;
     if (msg.prepared_open_status !== undefined) find("prepared-open-status").textContent = msg.prepared_open_status;
+    if (msg.prepared_start_id === selectedPrepared) {
+      find("prepared-start-status").textContent = msg.prepared_start_status;
+    }
     if (msg.prepared_export_id === selectedPrepared) {
       find("prepared-export-status").textContent = msg.prepared_export_status;
       preparedExportReceipt(msg.prepared_export ?? null);
@@ -1896,6 +1900,7 @@ function render({ model, el }) {
     preparedState = null;
     find("prepared-plan").textContent = "";
     find("prepared-progress").textContent = "";
+    find("prepared-start-status").textContent = "";
     find("prepared-export-status").textContent = "";
     preparedExportReceipt(null);
   }
@@ -2004,6 +2009,9 @@ function render({ model, el }) {
         payload.max_confirmations = optional("prepared-limit");
         preparedReview = null;
         updatePreparedControls();
+      }
+      if (id === "review_prepared" || id === "start_prepared") {
+        find("prepared-start-status").textContent = "";
       }
       if (id === "open_prepared") {
         payload.path = value("prepared-folder").trim();
@@ -2481,6 +2489,16 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 return
             if action == "open_prepared":
                 self._refresh_workspace(workspace, prepared_open_status=str(exc)[:1000])
+                return
+            if action == "start_prepared":
+                status = str(exc)[:1000]
+                if values.get("prepared_review"):
+                    status += " Review the plan again to retry."
+                self._refresh_workspace(
+                    workspace,
+                    prepared_start_id=values.get("prepared_id"),
+                    prepared_start_status=status,
+                )
                 return
             if action == "export_prepared":
                 self._refresh_workspace(

@@ -59,6 +59,31 @@ confirmed work and exports. Execution used one CPU, one numerical thread
 and a 3 GiB per-process address-space limit. Live PubChem3D replay, participant
 observations and full candidate qualification remain pending.
 
+## Prepared worker launch feedback — 2026-11-28
+
+The panel control reproduced a launch refusal before any native results were
+created. A confirmation limit of 33 spent the one-use review token and hid
+the launch controls. The native validation message appeared in the panel
+footer, away from the controls needed for recovery.
+
+The prepared-library task now displays the refusal beside the start controls
+for the selected run. A new plan review clears the status and enables a
+valid retry. The
+[panel regression](../../tests/test_molsysviewer_pharmacophoremt_addon.py)
+checks the refusal and fresh review before the existing interruption, reopen,
+pose inspection and export journey. The native worker still validates the
+limit and the panel consumes its review token at launch.
+
+The baseline panel test failed as expected and five focused source controls
+passed after the change in 18.24 seconds, with repository fixtures and the
+editable provider context reported above. A local Chrome 158.0.8127.36 DOM
+probe with simulated widget messages checked inline status, retry, persistence
+through progress updates and isolation after switching runs. Ruff and the
+browser probe's JavaScript syntax check passed. The strict Sphinx HTML build
+rendered the updated cookbook. The opt-in Jupyter scenario now includes the
+rejection and retry. Its live execution, replay with the original capsule
+and the participant exercise remain pending.
+
 ## Provider receiving — 2026-11-24
 
 [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664) requests

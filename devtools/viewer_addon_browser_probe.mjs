@@ -201,6 +201,13 @@ async function inspectRecoverableScreening(){
  await prepared.locator('option:checked').filter({hasText:'Recoverable propane'}).waitFor({state:'attached'});
  const runId = await prepared.inputValue();
  const originalPlan = await review();
+ await limit.fill('33');
+ await start.click();
+ const startStatus = page.locator('#pharmt-prepared-start-status');
+ await startStatus.filter({hasText:'Confirm between 1 and 32'}).waitFor();
+ assert.match(await startStatus.innerText(), /Review the plan again to retry/);
+ await review();
+ assert.equal(await startStatus.innerText(), '');
  await limit.fill('2');
  await start.click();
  await progress.filter({hasText:'1 failed · 2 pending'}).waitFor();

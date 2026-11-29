@@ -334,6 +334,8 @@ options. Set **Confirmations this pass** to pause after a fixed number of
 new confirmations, or leave it empty to process all pending work. Select
 **Start or resume screening**. **Stop after current work** requests a stop
 at the next confirmation boundary.
+If a start attempt is refused, the message appears beside the run controls.
+Select **Review plan** again before retrying.
 
 The run directory retains the query, plan, ordered manifest, prepared input
 copies and native SQLite database. After the worker closes, use **Inspect

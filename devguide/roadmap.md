@@ -18,10 +18,11 @@ picks. The addon resolves the restored handles for registered overlays
 and inspects the exact site selected in a batched center-marker display.
 The addon uses the work-plane gesture from MolSysViewer `8fbb17e` to send
 the confirmed position to native authoring. The internal `0.8.0` tag fixes
-this source snapshot at `60d1e01`. The next addon step is complete source
-and installed qualification on the exact revision after the Ixtlilton
-operator confirms the target and window. The prepared-library workstream
-has an explicit first-time user task ready for the retained PubChem3D input.
+this source snapshot at `60d1e01`. Full source and installed qualification
+resume when the maintainer requests validation and the Ixtlilton operator
+confirms the target and window. Product work continues with prepared
+libraries. Launch refusals now appear beside the controls for the affected
+run. The first-time user task is ready for the retained PubChem3D input.
 [Resume here](checkpoint.md#resume-here--2026-11-28) ·
 [Candidate handoff](viewer_addon_redesign_plan.md#candidate-qualification-handoff) ·
 [Library exercise](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28)

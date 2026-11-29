@@ -4024,10 +4024,25 @@ def test_prepared_studio_worker_resumes_the_same_saved_job(prepared_run, tmp_pat
         widget.on_mount(view)
         payload = {"prepared_id": run_id}
         widget.handle_action(view, "start_prepared", payload)
-        assert "Review the prepared run" in sent[-1]["message"]
+        assert sent[-1]["prepared_start_id"] == run_id
+        assert "Review the prepared run" in sent[-1]["prepared_start_status"]
         widget.handle_action(view, "review_prepared", payload)
         assert plan.describe()["query"]["sha256"] in sent[-1]["prepared_plan"]
         assert not (directory / "results.sqlite3").exists()
+        widget.handle_action(
+            view,
+            "start_prepared",
+            {
+                **payload,
+                "max_confirmations": 33,
+                "prepared_review": sent[-1]["prepared_review"],
+            },
+        )
+        assert sent[-1]["prepared_start_id"] == run_id
+        assert "Confirm between 1 and 32" in sent[-1]["prepared_start_status"]
+        assert "Review the plan again" in sent[-1]["prepared_start_status"]
+        assert not (directory / "results.sqlite3").exists()
+        widget.handle_action(view, "review_prepared", payload)
         widget.handle_action(
             view,
             "start_prepared",
