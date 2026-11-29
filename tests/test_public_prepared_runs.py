@@ -117,26 +117,29 @@ assert not reopened.result_path.exists()
     assert result.returncode == 0, result.stdout + result.stderr
 
 
+@pytest.mark.parametrize(
+    "control", [{}, {"skip_digestion": False}, {"skip_digestion": True}]
+)
 def test_friendly_reopen_delivers_only_new_confirmations_but_saved_view_is_complete(
-    prepared_run, monkeypatch
+    prepared_run, monkeypatch, control
 ):
     case = prepared_run
     calls = observe_evaluations(monkeypatch)
     events = []
     reader = TrackedSource(case["entries"], events)
-    with create(case) as run:
+    with create(case, **control) as run:
         assert run.run_id == "public:original" and run.parent_run_id is None
         assert run.query_bytes == case["query_path"].read_bytes()
         assert run.context == case["plan"].context
-        outcomes = run.resume(reader)
+        outcomes = run.resume(reader, **control)
         assert events == [] and calls == []
         first = next(outcomes)
         outcomes.close()
         assert events == ["iter", "next"] and calls == ["work:0"]
-        assert list(run.results()) == [first]
-        assert len(list(run.attempts("work:0"))) == 1
-        assert run.summary()["counts"]["committed_work"] == 1
-        assert run.top_results(limit=1)["records"][0]["outcome"] == first
+        assert list(run.results(**control)) == [first]
+        assert len(list(run.attempts("work:0", **control))) == 1
+        assert run.summary(**control)["counts"]["committed_work"] == 1
+        assert run.top_results(limit=1, **control)["records"][0]["outcome"] == first
         assert calls == ["work:0"] and events == ["iter", "next"]
         assert next(reader).work_key == "work:1"
     with ScreeningRunView.open(case["path"]) as view:
@@ -151,8 +154,8 @@ def test_friendly_reopen_delivers_only_new_confirmations_but_saved_view_is_compl
             "pending_work": 1,
         }
         assert list(view.results()) == [first]
-    with reopen(case) as run:
-        delivered = list(run.resume(iter(case["entries"])))
+    with reopen(case, **control) as run:
+        delivered = list(run.resume(iter(case["entries"]), **control))
         assert [row["work_key"] for row in delivered] == ["work:1"]
         assert calls == ["work:0", "work:1"]
         assert list(run.results()) == [first, *delivered]
@@ -164,30 +167,30 @@ def test_friendly_reopen_delivers_only_new_confirmations_but_saved_view_is_compl
         assert [row["work_key"] for row in view.results()] == ["work:0", "work:1"]
 
 
-@pytest.mark.parametrize(
-    "options", [{"typo": True}, {"skip_digestion": False}, {"skip_digestion": True}]
-)
+@pytest.mark.parametrize("skip", [False, True])
 def test_run_factory_rejects_unknown_keywords_without_creating_a_file(
-    prepared_run, options
+    prepared_run, skip
 ):
     case = prepared_run
     with pytest.raises(TypeError):
-        create(case, **options)
+        create(case, typo=True, skip_digestion=skip)
+    with pytest.raises(ArgumentError, match="skip_digestion"):
+        create(case, skip_digestion=1)
     assert not case["path"].exists()
 
 
-@pytest.mark.parametrize(
-    "options", [{"typo": True}, {"skip_digestion": False}, {"skip_digestion": True}]
-)
+@pytest.mark.parametrize("skip", [False, True])
 def test_resume_rejects_unknown_keywords_before_borrowing_the_source(
-    prepared_run, options
+    prepared_run, skip
 ):
     case = prepared_run
     events = []
     reader = TrackedSource(case["entries"], events)
     with create(case) as run:
         with pytest.raises(TypeError):
-            run.resume(reader, **options)
+            run.resume(reader, typo=True, skip_digestion=skip)
+        with pytest.raises(ArgumentError, match="skip_digestion"):
+            run.resume(reader, skip_digestion=1)
         assert events == [] and list(run.results()) == []
 
 
@@ -198,7 +201,14 @@ def test_invalid_plan_is_refused_before_creating_a_run(prepared_run):
     assert not case["path"].exists()
 
 
-@pytest.mark.parametrize("route", ["guided", "expert"])
+@pytest.mark.parametrize(
+    ("route", "control"),
+    [
+        ("guided", {"skip_digestion": False}),
+        ("guided", {"skip_digestion": True}),
+        ("expert", {}),
+    ],
+)
 @pytest.mark.parametrize(
     ("change", "binding"),
     [
@@ -209,7 +219,7 @@ def test_invalid_plan_is_refused_before_creating_a_run(prepared_run):
     ],
 )
 def test_reopen_reports_the_incompatible_saved_binding(
-    prepared_run, monkeypatch, route, change, binding
+    prepared_run, monkeypatch, route, control, change, binding
 ):
     case = prepared_run
     with create(case) as run:
@@ -235,7 +245,7 @@ def test_reopen_reports_the_incompatible_saved_binding(
     calls = observe_evaluations(monkeypatch)
     with pytest.raises(ScreeningRunError) as refused:
         if route == "guided":
-            reopen(case, plan=plan, manifest_path=manifest)
+            reopen(case, plan=plan, manifest_path=manifest, **control)
         else:
             ScreeningRunStore.open(
                 case["path"],
@@ -271,8 +281,9 @@ def test_reopen_keeps_a_missing_manifest_as_a_filesystem_error(prepared_run):
     assert case["path"].read_bytes() == original
 
 
+@pytest.mark.parametrize("skip", [False, True])
 def test_changed_companion_execution_identity_is_refused_before_source_iteration(
-    prepared_run, monkeypatch
+    prepared_run, monkeypatch, skip
 ):
     case = prepared_run
     original_identity = deepcopy(case["plan"].context["runtime"])
@@ -285,11 +296,17 @@ def test_changed_companion_execution_identity_is_refused_before_source_iteration
         changed[name] = {"changed_companion_source": True}
     events = []
     reader = TrackedSource(case["entries"], events)
-    with create(case) as run:
+    with ScreeningRunStore.create(
+        case["path"],
+        run_id="public:original",
+        query_bytes=case["plan"].query_bytes,
+        context=case["plan"].context,
+        manifest_path=case["manifest"],
+    ) as store:
         monkeypatch.setattr(runtime, "_runtime_identity", lambda: changed)
         with pytest.raises(ArgumentError):
-            run.resume(reader)
-        assert events == [] and list(run.results()) == []
+            resume_prepared_run(store, reader, plan=case["plan"], skip_digestion=skip)
+        assert events == [] and list(store.results()) == []
 
 
 def test_friendly_run_context_is_detached_and_closed_runs_cannot_resume(prepared_run):

@@ -13,6 +13,10 @@ and the original pose for the selected occurrence. All four confirmations
 appeared in the JSONL export, which matched the native reader byte for byte.
 [Live workflow and evidence](pending_proposals/qualify_public_library_workflow.md#live-recoverable-screening--2026-11-28)
 
+Native prepared-run operations now expose the explicit argument control.
+The 157 selected tests cover plan parity, resumption and saved binding
+refusals in both modes. [Contract and evidence](public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28)
+
 The internal `0.8.0` tag at `60d1e01` passed the complete manual Linux
 source run in Ixtlilton with 5,940 cases and 190 subtests. Five controls passed
 on its exact local wheel. The turn is released. The post-tag panel change
@@ -58,6 +62,10 @@ analytical rehearsal.
 [Exercise and evidence](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28) ·
 [Verification procedure](pending_proposals/qualify_public_library_workflow.md#verify-the-capsule-and-compare-the-two-runs) ·
 [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
+
+With the capsule and participant pending, continue the
+[API audit](pending_proposals/review_python_ecosystem_policy_adoption.md#native-prepared-run-argument-controls--2026-11-28)
+at `LocalPreparedScreeningRun` boolean and option admission.
 
 ## 0.7.0 development tag — 2026-11-25
 

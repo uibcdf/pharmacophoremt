@@ -218,7 +218,7 @@ class PreparedRunPlan:
 
     @signal(tags=["screening", "prepared", "inspect"])
     @arg_digest(config=CONFIG)
-    def describe(self):
+    def describe(self, *, skip_digestion=False):
         """Return detached query byte identity and the original complete context.
 
         The query record contains bytes and sha256 for the exact captured
@@ -237,7 +237,7 @@ class PreparedRunPlan:
 
     @signal(tags=["screening", "prepared", "reconstruct"])
     @arg_digest(config=CONFIG)
-    def new_evaluator(self):
+    def new_evaluator(self, *, skip_digestion=False):
         """Reconstruct a private native tool from captured bytes and saved options."""
         execution = self.context["execution"]
         return _TOOLS[execution["screening_method"]](
@@ -282,6 +282,7 @@ def build_prepared_run_plan(
     constructor_options=None,
     evaluation_options=None,
     on_error="record",
+    skip_digestion=False,
 ):
     """Capture query bytes, native effective settings and explicit declarations.
 
@@ -347,7 +348,7 @@ def build_prepared_run_plan(
 
 @signal(tags=["screening", "prepared", "resume"])
 @arg_digest(config=CONFIG)
-def resume_prepared_run(ledger, inputs, *, plan):
+def resume_prepared_run(ledger, inputs, *, plan, skip_digestion=False):
     """Return newly confirmed outcomes; saved ``results()`` is the complete view.
 
     Binding checks happen now, before ``iter(inputs)``. Reopen caller-owned
@@ -425,7 +426,7 @@ class PreparedScreeningRun:
 
     @signal(tags=["screening", "prepared", "run"])
     @arg_digest(config=CONFIG)
-    def __init__(self, store, *, plan):
+    def __init__(self, store, *, plan, skip_digestion=False):
         _bound_plan(store, plan)
         self._store = store
         self._plan = plan
@@ -433,7 +434,16 @@ class PreparedScreeningRun:
     @classmethod
     @signal(tags=["screening", "prepared", "create"])
     @arg_digest(config=CONFIG)
-    def create(cls, path, *, plan, manifest_path, run_id, parent_run_id=None):
+    def create(
+        cls,
+        path,
+        *,
+        plan,
+        manifest_path,
+        run_id,
+        parent_run_id=None,
+        skip_digestion=False,
+    ):
         """Create one new public-format run without replacing existing files."""
         _current_plan(plan)
         store = ScreeningRunStore.create(
@@ -453,7 +463,7 @@ class PreparedScreeningRun:
     @classmethod
     @signal(tags=["screening", "prepared", "open"])
     @arg_digest(config=CONFIG)
-    def open(cls, path, *, plan, manifest_path):
+    def open(cls, path, *, plan, manifest_path, skip_digestion=False):
         """Open matching query/recipe/manifest/software; never create a missing run."""
         _current_plan(plan)
         store = ScreeningRunStore.open(
@@ -486,23 +496,24 @@ class PreparedScreeningRun:
 
     @signal(tags=["screening", "prepared", "resume"])
     @arg_digest(config=CONFIG)
-    def resume(self, inputs):
+    def resume(self, inputs, *, skip_digestion=False):
         """Preflight now and confirm/yield new work lazily from the original order."""
         return resume_prepared_run(self._store, inputs, plan=self._plan)
 
-    def results(self):
+    @arg_digest(config=CONFIG)
+    def results(self, *, skip_digestion=False):
         """Read every saved terminal outcome in manifest order, including failures."""
         return self._store.results()
 
     @signal(tags=["screening", "prepared", "attempts"])
     @arg_digest(config=CONFIG)
-    def attempts(self, work_key):
+    def attempts(self, work_key, *, skip_digestion=False):
         """Inspect retained attempts without evaluating or retrying work."""
         return self._store.attempts(work_key)
 
     @signal(tags=["screening", "prepared", "progress"])
     @arg_digest(config=CONFIG)
-    def summary(self):
+    def summary(self, *, skip_digestion=False):
         """Inspect work/attempt coverage using this plan's saved score criterion.
 
         Counts refer to work items, not independent compounds. Complete declared
@@ -514,7 +525,7 @@ class PreparedScreeningRun:
 
     @signal(tags=["screening", "prepared", "ranking"])
     @arg_digest(config=CONFIG)
-    def top_results(self, *, limit=10):
+    def top_results(self, *, limit=10, skip_digestion=False):
         """Select observed scored work under the saved criterion and stable ties.
 
         Pending/failed work remains outside this observed ranking; valid zero

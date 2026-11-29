@@ -71,6 +71,13 @@ Use the [plan inspection recipe](prepared_run_plan_inspection.md) to review exac
 query identity and captured settings before creating the run. `plan.describe()`
 returns detached data; interactive plan display omits query/context payloads.
 
+The native plan builder, plan inspection and reconstruction, and the
+`PreparedScreeningRun` create, open, resume and result operations accept
+keyword-only `skip_digestion=False`. Use the default for ordinary calls.
+The control applies to the call that receives it. Saved plan and run binding
+checks still apply when it is `True`, and the evaluator validates its own
+options independently.
+
 ```python
 import json
 from contextlib import closing

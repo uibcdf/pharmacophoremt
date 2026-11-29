@@ -44,11 +44,13 @@ def plan_options(tmp_path, method):
 
 
 @pytest.mark.parametrize("method", METHODS)
+@pytest.mark.parametrize("control", [False, True])
 def test_expanded_plan_excludes_local_controls_and_reconstructs_with_default_admission(
-    method, tmp_path, monkeypatch
+    method, control, tmp_path, monkeypatch
 ):
     options = plan_options(tmp_path, method)
-    plan = build_prepared_run_plan(**options)
+    plan = build_prepared_run_plan(**options, skip_digestion=control)
+    assert plan == build_prepared_run_plan(**options)
     execution = plan.context["execution"]
     for name in ("constructor_options", "evaluation_options"):
         assert not {"skip_digestion", "pose_id", "on_error"} & execution[name].keys()
@@ -69,17 +71,18 @@ def test_expanded_plan_excludes_local_controls_and_reconstructs_with_default_adm
         return original(instance, *args, **kwargs)
 
     monkeypatch.setattr(native_class, "__init__", constructor)
-    evaluator = plan.new_evaluator()
+    evaluator = plan.new_evaluator(skip_digestion=control)
     assert isinstance(evaluator, runtime._TOOLS[method])
     assert seen == ["native default admission"]
-    assert plan.describe()["context"] == plan.context
+    assert plan.describe(skip_digestion=control) == plan.describe()
 
 
 @pytest.mark.parametrize("method", METHODS)
 @pytest.mark.parametrize("where", ["constructor_options", "evaluation_options"])
 @pytest.mark.parametrize("control", [False, True])
+@pytest.mark.parametrize("skip", [False, True])
 def test_explicit_reserved_controls_refuse_before_reconstruction(
-    method, where, control, tmp_path, monkeypatch
+    method, where, control, skip, tmp_path, monkeypatch
 ):
     options = plan_options(tmp_path, method)
     options[where] = dict(options.get(where, {}), skip_digestion=control)
@@ -89,7 +92,7 @@ def test_explicit_reserved_controls_refuse_before_reconstruction(
 
     monkeypatch.setattr(runtime, "_load_query", forbidden)
     with pytest.raises(ArgumentError, match="reserved execution options"):
-        build_prepared_run_plan(**options)
+        build_prepared_run_plan(**options, skip_digestion=skip)
 
 
 @pytest.mark.parametrize("method", METHODS)

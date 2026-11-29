@@ -84,6 +84,37 @@ verified. This includes the inspection/alias bodies and preserves the original
 source/owned-wheel producers. It does not replace supported exact-file installed,
 public-provider, biological, usability or molecular-performance qualification.
 
+## Native prepared-run argument controls — 2026-11-28
+
+The plan builder, `PreparedRunPlan.describe()` and `.new_evaluator()`, the
+expert `resume_prepared_run()` function and the `PreparedScreeningRun`
+constructor and operations for create, open, resume, results, attempts,
+summary and ranking expose keyword-only `skip_digestion=False`. The existing
+closed contracts use the shared boolean digester. A literal `True` bypasses
+only the outer call's argument digestion. Native evaluator, writer, manifest
+and runtime binding checks still apply. Child operations retain their usual
+admission. Execution options in saved plans still refuse `skip_digestion`.
+[Cookbook](../docs/content/cookbook/recoverable_prepared_screening.md#start-and-resume-a-run)
+
+The focused baseline at `74c8e2d` recorded 14 failures caused by the missing
+keyword and one pass. After the change, 157 selected source cases passed.
+They cover all three plan methods, default and explicit modes, lazy input
+borrowing, fresh and resumed work, original query and context bytes, and
+rejection of incompatible query, context, manifest and software bindings.
+The selection also includes the bounded Viewer worker and independent
+saved-reader and export controls. Ruff lint and format checks passed.
+The strict Sphinx build rendered the updated cookbook from the checkout.
+It reported the existing editable metadata version `0.6.0`.
+
+The run used Python 3.14.10 from `MolI_dev@3.14`, published Pytest Receptor
+1.2.0, the ArgDigest checkout at `74b15e3`, the SMonitor checkout at `39b93d4`
+with existing local changes, and the isolated MolSysMT `be9aadc06` and
+MolSysViewer `8fbb17e` roots. It used one CPU, one numerical thread, `nice 10`
+and idle I/O priority. The selected tests took 38.93 seconds and the 2 GiB
+service peaked at 586.5 MiB with zero swap. The selected log and JUnit XML are
+in `build/phmt-prepared-argument-controls-20261128/`. The wider [API audit](pending_proposals/review_python_ecosystem_policy_adoption.md)
+and exact-head installed and full qualification remain open.
+
 ## Version and compatibility contracts
 
 New public stores write `pharmacophoremt.screening-run@1`. The legacy

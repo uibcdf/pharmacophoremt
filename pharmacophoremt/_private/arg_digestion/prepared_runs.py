@@ -13,6 +13,7 @@ from pharmacophoremt._private.arg_digestion.argument._contracts import (
     digest_on_error,
     digest_score_method,
     digest_screening_method,
+    digest_skip_digestion,
 )
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 
@@ -96,6 +97,7 @@ ARGUMENT_DIGESTERS = {
     "parent_run_id": _parent,
     "work_key": _key,
     "limit": _limit,
+    "skip_digestion": digest_skip_digestion,
 }
 
 CONTRACTS = [
@@ -112,6 +114,7 @@ CONTRACTS = [
         "create",
         "open",
         "resume",
+        "results",
         "attempts",
         "summary",
         "top_results",

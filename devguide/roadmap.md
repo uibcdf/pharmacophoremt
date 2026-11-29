@@ -32,6 +32,11 @@ first-time participant.
 [Live screening evidence](pending_proposals/qualify_public_library_workflow.md#live-recoverable-screening--2026-11-28) ·
 [Library exercise](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28)
 
+The native prepared-run API now exposes explicit argument controls for
+planning, recovery and result inspection. Binding checks and independent
+evaluator admission apply in both modes. The wider API audit continues at
+the bounded local-worker facade. [Native contract and evidence](public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28)
+
 The existing-view journey now verifies that replacing a source or changing
 its structure requires a new review. The earlier evaluation remains readable,
 and a fresh evaluation enables selection on the replacement.

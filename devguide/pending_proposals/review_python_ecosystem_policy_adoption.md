@@ -14,6 +14,16 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Native prepared-run argument controls — 2026-11-28
+
+The [native prepared-run increment](../public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28)
+adds the explicit keyword-only control to plan building and inspection,
+run creation and reopen, guided and expert resumption, and result inspection.
+All 157 selected source cases passed, including refusal of binding changes
+with ordinary digestion and with bypass. The next audit boundary is the
+bounded `LocalPreparedScreeningRun` facade's boolean and option admission.
+Broader adoption remains partial.
+
 ## Cached MolSysViewer overlay contract — 2026-11-24
 
 [Forgejo #192](https://git.uibcdf.org/MolI/pharmacophoremt/issues/192) establishes
