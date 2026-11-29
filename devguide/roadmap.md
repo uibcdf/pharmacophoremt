@@ -43,10 +43,9 @@ source access and independent evaluator admission. The independent reader
 admits it while verifying stored evidence and preserving export semantics.
 The independent writer preserves exact bindings and attempt transactions in
 both modes. The canonical JSON codec admits the control with the same output
-bytes and validation. The first complete post-tag suite passed on
-`c9c282b`, with a provider change detected at the end of the run. Fixed
-provider snapshots passed scoped source and local-wheel checks. The
-complete run with the fixed snapshots remains pending under Forgejo #41.
+bytes and validation. The complete Linux/Python 3.14.10 suite on
+`c9c282b` and the installed checks on its local development wheel passed
+with fixed provider snapshots under Forgejo #41.
 [Native contract and evidence](public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28) ·
 [Local worker evidence](public_prepared_runs.md#local-prepared-worker-boolean-admission--2026-11-28) ·
 [Iterator evidence](public_prepared_screening.md#explicit-argument-control--2026-11-28) ·

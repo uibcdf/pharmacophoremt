@@ -142,8 +142,10 @@ with analytical H5MSM inputs, and exact saved pose inspection. The
 [Python reopening](../../tests/test_public_prepared_runs.py) and
 [saved export](../../tests/test_public_run_exports.py) controls checked
 confirmed work and exports. Execution used one CPU, one numerical thread
-and a 3 GiB per-process address-space limit. Live PubChem3D replay, participant
-observations and full candidate qualification remain pending.
+and a 3 GiB per-process address-space limit. The live replay with the original
+PubChem3D files and participant observations remain pending. The later
+[`c9c282b` validation](../pending_bugs/full_ci_routes_and_skipped_push_recovery.md#complete-rerun-with-fixed-providers)
+passed the complete Linux source suite and local-wheel controls.
 
 ### Verify the capsule and compare the two runs
 

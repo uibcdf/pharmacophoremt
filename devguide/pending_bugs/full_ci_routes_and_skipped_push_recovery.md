@@ -100,17 +100,38 @@ provider-only import paths and fixed support checkouts, including SMonitor
 `39b93d4`. The pinned run passed 146 diagnostic and prepared-run source
 tests and repeated the five installed controls and independent checks
 against the same wheel bytes. All provider fingerprints matched before
-and after that run. Repeat the complete suite with these pinned providers
-and verify the same local wheel in the next authorized Ixtlilton window.
-The prepared checkout and bounded-run driver are in
-`build/phmt-ci-c9c282b/rerun`.
+and after that run.
 
 The two units used one CPU and one numerical thread under the site
 ceilings. The first unit ran for 20 minutes 41 seconds, peaked at 1.46 GiB
 of memory and 21 tasks, and used zero swap. The scoped unit completed in
 59 seconds, peaked at 466 MiB and used zero swap. The turn was released at
-00:44:02 CST after both cgroups had exited. The receipt preserves the source
-and installed results and wheel SHA-256. Raw files remain on local disk.
+00:44:02 CST after both cgroups had exited.
+
+### Complete rerun with fixed providers
+
+The second Ixtlilton turn exercised the same exact source on Linux
+x86_64/Python 3.14.10 with all support checkouts fixed, including SMonitor
+`39b93d4`, MolSysViewer `8fbb17e` and MolSysMT `be9aadc06`. Receptor run
+`def0406fe037428eb301728fc9cd5c84` records 6,012 passed cases and 244
+subtests, with zero failures, errors or skips and 42 warnings. Native JUnit
+contains 6,256 entries. Coverage remained at 90.80% of lines and 84.75% of
+branches across 131 files. The dependency, lint, format and report checks passed.
+
+The installed run verified the original wheel by SHA-256 and reinstalled
+it offline into a fresh target. Its five controls passed for addon discovery
+in both fresh import orders, recipe replay and prepared-run recovery.
+The independent probe verified package roots, distribution metadata,
+packaged data and canonical JSON in both argument modes. The provider
+fingerprints matched before and after the full run.
+
+The full unit exited 0 at 12:49:06 CST after 20 minutes and 8 seconds.
+It used one CPU and one numerical thread and peaked at 1.45 GiB of RAM and
+21 tasks with zero swap. The turn was released at 12:49:41 CST after
+verifying that the cgroup had been removed. The receipt preserves the
+earlier attempts, exact wheel SHA-256 and raw evidence identities. The
+checkout, wheel and raw outputs are retained under
+`build/phmt-ci-c9c282b/`.
 [Receipts and digests](../evidence/manual_ci_c9c282b_20261129.json) ·
 [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) ·
 [Ixtlilton coordination](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
