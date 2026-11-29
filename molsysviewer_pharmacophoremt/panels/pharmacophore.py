@@ -698,6 +698,7 @@ function render({ model, el }) {
   let comparisonRequest = 0;
   let modelComparisonRequest = 0;
   let modelComparison = null;
+  let savedRuns = [];
   let workRequest = 0;
   let workPage = null;
   let cohortText = null;
@@ -773,11 +774,15 @@ function render({ model, el }) {
     const modelIds = new Set(msg.models.map(row => row.id));
     fill("project-overlay", msg.overlays.filter(row => modelIds.has(row.id)), undefined, "Choose an overlay (optional)");
     const priorRun = value("run");
-    fill("run", msg.runs, msg.selected_run);
+    const priorCriterion = declaredRankingCriterion(priorRun);
+    savedRuns = msg.runs;
+    fill("run", savedRuns, msg.selected_run);
+    const selectedRun = value("run");
     find("run-help").hidden = msg.runs.length > 0;
     find("rank-plot").hidden = !msg.result_plots_available;
-    if (priorRun !== value("run")) resetSavedWork();
-    updateRankControls();
+    if (priorRun !== selectedRun || priorCriterion !== declaredRankingCriterion(selectedRun)) {
+      selectSavedRun();
+    }
     if (msg.saved_work_request === workRequest) {
       if (msg.saved_work_page) renderSavedWork(msg.saved_work_page);
       if (msg.saved_work_ranking) renderSavedWork(msg.saved_work_ranking, true);
@@ -1065,7 +1070,20 @@ function render({ model, el }) {
     updateRankControls();
   }
 
-  for (const id of ["run", "work-filter", "work-source", "work-criterion"]) {
+  function declaredRankingCriterion(runId) {
+    return savedRuns.find(run => run.id === runId)?.score_method ?? "";
+  }
+
+  function selectSavedRun() {
+    const criterion = find("work-criterion");
+    const declared = declaredRankingCriterion(value("run"));
+    criterion.value = Array.from(criterion.options).some(option => option.value === declared)
+      ? declared : "";
+    resetSavedWork();
+  }
+
+  find("run").addEventListener("change", selectSavedRun, listen);
+  for (const id of ["work-filter", "work-source", "work-criterion"]) {
     find(id).addEventListener("input", resetSavedWork, listen);
   }
   find("work-item").addEventListener("input", () => {
@@ -2392,10 +2410,19 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             {"id": key, "label": overlay["name"]}
             for key, overlay in workspace._overlays.items()
         ]
-        runs = [
-            {"id": key, "label": run["label"]}
-            for key, run in workspace._saved_runs.items()
-        ]
+        runs = []
+        for key, run in workspace._saved_runs.items():
+            execution = run["configuration"]["context"].get("execution")
+            method = (
+                execution.get("score_method") if isinstance(execution, dict) else None
+            )
+            runs.append(
+                {
+                    "id": key,
+                    "label": run["label"],
+                    "score_method": f"{method}@1" if isinstance(method, str) else None,
+                }
+            )
         prepared_runs = [
             {"id": key, "label": run.name}
             for key, run in workspace._prepared_runs.items()

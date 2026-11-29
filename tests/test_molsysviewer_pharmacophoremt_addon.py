@@ -1221,6 +1221,7 @@ def test_studio_reads_confirmed_snapshot_and_writer_can_resume(prepared_run):
         results.close()
     snapshot = view.addons.pharmacophoremt.screening.inspect_saved(prepared_run["path"])
     assert snapshot["progress"]["counts"]["pending_work"] == 1
+    assert sent[-1]["runs"][0]["score_method"] == "checked_pose_coverage@1"
     widget.handle_action(view, "inspect_saved", {"run_id": sent[-1]["runs"][0]["id"]})
     assert "1 of 2 confirmed" in sent[-1]["progress"]
     assert "1 pending" in sent[-1]["progress"]
@@ -2042,6 +2043,7 @@ def test_addon_pages_saved_work_and_reads_original_item_evidence(saved):
         widget.on_mount(view)
         payload = {"run_id": handle, "saved_work_request": 7}
         widget.handle_action(view, "page_saved_work", {**payload, "status": "pending"})
+        assert messages[-1]["runs"][0]["score_method"] == "seeded_hit@1"
         assert messages[-1]["saved_work_request"] == 7
         assert [
             row["work_key"] for row in messages[-1]["saved_work_page"]["records"]

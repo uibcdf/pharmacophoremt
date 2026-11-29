@@ -20,9 +20,9 @@ The addon uses the work-plane gesture from MolSysViewer `8fbb17e` to send
 the confirmed position to native authoring. The internal `0.8.0` tag fixes
 this source snapshot at `60d1e01`. Full source and local-wheel receiving
 passed in the manual Linux/Python 3.14 turn. Product work continues with
-prepared libraries. Launch refusals now appear beside the controls for the
-affected run. The first-time user task is ready for the retained PubChem3D
-input.
+prepared libraries. Launch refusals appear beside the controls for the
+affected run, and ranking starts with the selected run's supported saved
+criterion. The first-time user task is ready for the retained PubChem3D input.
 [Resume here](checkpoint.md#resume-here--2026-11-28) ·
 [Manual qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-receiving-for-080--2026-11-28) ·
 [Candidate handoff](viewer_addon_redesign_plan.md#candidate-qualification-handoff) ·

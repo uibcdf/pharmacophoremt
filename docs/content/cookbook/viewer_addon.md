@@ -425,10 +425,12 @@ native reader verifies the complete saved run on each open.
 
 ### Rank observed scores and open a saved pose
 
-In **Browse saved work items**, choose a **Ranking criterion** that matches
-the run and select **Rank observed scores**. The panel shows the top 20
-observed scores. The ranking includes confirmed zeros and follows the
-original manifest order for ties. The summary reports scored, failed and
+In **Browse saved work items**, **Ranking criterion** starts with the
+supported criterion declared by the selected saved run. Choose the
+appropriate criterion if the run lacks that declaration. Select
+**Rank observed scores** to see the top 20 observed scores. The ranking
+includes confirmed zeros and follows the original manifest order for ties.
+The summary reports scored, failed and
 pending totals. **Browse work** returns to manifest order and applies the
 status and source filters.
 

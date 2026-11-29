@@ -84,6 +84,36 @@ rendered the updated cookbook. The opt-in Jupyter scenario now includes the
 rejection and retry. Its live execution, replay with the original capsule
 and the participant exercise remain pending.
 
+## Saved run ranking criterion — 2026-11-28
+
+The prepared-run fixture declared `checked_pose_coverage` in its saved
+execution context. The baseline attachment message supplied the run's ID
+and label, leaving the ranking control blank or carrying a choice from
+the previous run. The focused test failed on the missing method.
+
+The panel now takes the versioned ranking choice from the saved execution
+declaration when it selects a run. This includes the handoff from
+**Inspect saved progress**. A refresh retains an explicit selection for the
+same run and declaration. Switching to a run without a supported declaration
+clears the previous choice. Each action supplies its criterion explicitly
+to the existing native ranking method. No additional read of the run file
+is needed to populate the selector.
+[Cookbook](../../docs/content/cookbook/viewer_addon.md#rank-observed-scores-and-open-a-saved-pose) ·
+[Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38)
+
+Twenty-seven focused source cases passed in 19.47 seconds on `4a49faa`
+with the change, Python 3.14.10 and the isolated MolSysViewer `8fbb17e`
+and MolSysMT `be9aadc06` provider roots from the manual CI. The two
+[panel controls](../../tests/test_molsysviewer_pharmacophoremt_addon.py)
+exercise declared checked coverage and seeded hit. A Chrome 158.0.8127.36
+DOM probe with simulated widget messages checked exact criterion submission,
+manual selection on refresh, switching runs, and missing and unsupported
+declarations. Ruff and the strict Sphinx build passed. The opt-in Jupyter
+recovery scenario checks the criterion
+after reopening and inspecting saved progress. Live execution of that
+scenario and the participant exercise with the original capsule remain
+pending.
+
 ## Provider receiving — 2026-11-24
 
 [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664) requests

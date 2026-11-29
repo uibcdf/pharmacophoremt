@@ -250,6 +250,8 @@ async function inspectRecoverableScreening(){
  await inspect.click();
  await page.getByText('Saved screening runs',{exact:true}).click();
  await page.getByText('Browse saved work items',{exact:true}).click();
+ await page.waitForFunction(() => document.querySelector('#pharmt-work-criterion')?.value === 'checked_pose_coverage@1');
+ assert.equal(await page.getByRole('button',{name:'Rank observed scores',exact:true}).isEnabled(),true);
  await page.locator('#pharmt-work-filter').selectOption('pending');
  await page.getByRole('button',{name:'Browse work',exact:true}).click();
  await page.locator('#pharmt-work-item option').filter({hasText:'work:displaced'}).waitFor({state:'attached'});

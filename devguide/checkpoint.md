@@ -6,8 +6,13 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Resume here — 2026-11-28
 
-Resume on Forgejo `main` in `MolI_dev@3.14`. Prepared screening now
-displays launch refusals beside the run controls and guides a retry through
+Resume on Forgejo `main` in `MolI_dev@3.14`. Selecting a saved screening
+run fills the ranking criterion from its saved execution declaration when
+the panel supports it. This applies when a prepared run hands off to the
+saved results. [Workflow and evidence](pending_proposals/qualify_public_library_workflow.md#saved-run-ranking-criterion--2026-11-28)
+
+Prepared screening also displays launch refusals beside the run controls
+and guides a retry through
 a fresh plan review. Five focused source controls and a Chrome DOM probe
 passed. [Workflow and evidence](pending_proposals/qualify_public_library_workflow.md#prepared-worker-launch-feedback--2026-11-28)
 
