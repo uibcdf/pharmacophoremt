@@ -127,6 +127,11 @@ retain their existing codes. Use the code and context instead of matching a
 whole rendered message. Parser, filesystem and molecular-provider exceptions
 keep their original contracts; molecular inputs continue through MolSysMT.
 
+`io.load(file_name, *, skip_digestion=False, **kwargs)` exposes a control for
+the dispatcher. Keep the default for ordinary use. Both modes require a string
+path and leave the selected reader or MolSysMT responsible for validating its
+own options.
+
 ## Inspect the complete qualification
 
 Native JSON/YAML call admission uses ArgDigest >=0.17.1. Unknown keywords raise

@@ -54,6 +54,10 @@ with fixed provider snapshots under Forgejo #41.
 [Codec evidence](public_prepared_runs.md#canonical-json-argument-control--2026-11-28) ·
 [Post-tag validation](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-validation-for-c9c282b--2026-11-29)
 
+The I/O dispatcher now exposes an explicit control at its own boundary.
+The reader and MolSysMT paths preserve format options and diagnostics in
+both modes. [Dispatcher evidence](native_io_argdigest_receiving.md#dispatcher-argument-control--2026-11-29)
+
 The existing-view journey now verifies that replacing a source or changing
 its structure requires a new review. The earlier evaluation remains readable,
 and a fresh evaluation enables selection on the replacement.

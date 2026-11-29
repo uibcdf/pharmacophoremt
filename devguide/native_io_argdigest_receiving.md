@@ -3,6 +3,42 @@
 Declared 2026-11-05 under #82/#6, owner LMMV/dprada. This is the bounded
 activation contract, separate from the preserved failing 0.17.0 readiness study.
 
+## Dispatcher argument control — 2026-11-29
+
+`io.load(file_name, *, skip_digestion=False, **kwargs)` admits the boolean
+through ArgDigest. A string path is required in both modes and nonstring paths
+raise `PHMT-E109`. The delegating function contract accepts format options
+because the file selects the reader at runtime. The selected reader or
+MolSysMT admits the original option names and values, including an option
+literally named `kwargs`. Parser, reader and provider exceptions retain their
+original types and context.
+
+The boolean belongs to the dispatcher. Previously it was passed as a reader
+option, including through the molecular fallback. Calls that need MolSysMT's
+own bypass can call `molsysmt.convert()` with canonical MolSysMT arguments.
+The direct native JSON/YAML codecs continue to enforce their closed signatures.
+
+On baseline `751cca7`, the new guards produced 17 failures for the missing
+control, late invalid-value refusal and forwarding of both explicit booleans.
+The new implementation passed all 157 dispatcher, native admission and
+diagnostics cases. The broader selection passed 312 cases covering native and
+molecular I/O, Pharmer interoperability, the prepared workflow and contracts.
+It checked five pharmacophore routes and a real molecular conversion in both
+modes. Ruff and the strict Sphinx HTML build passed.
+The 157-case selection also passed with the archived public ArgDigest 0.17.1
+Conda artifact verified against its published SHA-256 below. The test
+interpreter imported that provider from the extracted package.
+
+The checks used Linux/Python 3.14.10 in `MolI_dev@3.14`, with the worktree
+confirmed as the source import, and the fixed ArgDigest `81f1c55`,
+MolSysMT `be9aadc06` and SMonitor `39b93d4` checkouts. Tests used one
+CPU, one numerical thread and a 3 GiB per-process address-space limit.
+Receptor run `aa4c31997de3438ab7127470fd4648e5` and JUnit both record
+312 passes. The public-provider run is `65a1c669a8e64197ab5ba403224eec14`.
+Logs and import evidence are retained under
+`build/phmt-io-dispatch.KR9TfM/`. Full source and installed validation
+of the later candidate remain under [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+
 ## Provider and compatibility target
 
 Receive the original public `argdigest-0.17.1-py_0.tar.bz2`, SHA-256

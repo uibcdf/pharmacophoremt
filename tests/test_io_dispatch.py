@@ -41,9 +41,10 @@ def native_input(request, tmp_path):
     return str(path), reader, 1
 
 
-def test_native_facade_preserves_reader_results(native_input):
+@pytest.mark.parametrize("skip", [False, True])
+def test_native_facade_preserves_reader_results(native_input, skip):
     path, reader, count = native_input
-    direct, dispatched = reader(path), io.load(path)
+    direct, dispatched = reader(path), io.load(path, skip_digestion=skip)
     assert dispatched.n_interaction_sites == direct.n_interaction_sites == count
     for expected, observed in zip(
         direct.interaction_sites, dispatched.interaction_sites
@@ -56,11 +57,12 @@ def test_native_facade_preserves_reader_results(native_input):
         )
 
 
-def test_native_facade_refuses_unknown_options_like_direct_reader(native_input):
+@pytest.mark.parametrize("skip", [False, True])
+def test_native_facade_refuses_unknown_options_like_direct_reader(native_input, skip):
     path, reader, _ = native_input
-    for tool in (reader, io.load):
+    for tool, control in ((reader, {}), (io.load, {"skip_digestion": skip})):
         with pytest.raises(TypeError) as caught:
-            tool(path, typo_probe_option=True)
+            tool(path, typo_probe_option=True, **control)
         if reader in (io.load_json, io.load_yaml, io.from_pharmer):
             assert isinstance(caught.value, UnknownArgumentError)
             assert caught.value.code == "ARG-ERR-CONTRACT-001"
@@ -83,7 +85,8 @@ def test_molecular_options_and_result_are_forwarded_unchanged(monkeypatch):
     ]
 
 
-def test_molecular_provider_failure_preserves_original_exception(monkeypatch):
+@pytest.mark.parametrize("skip", [False, True])
+def test_molecular_provider_failure_preserves_original_exception(monkeypatch, skip):
     error = RuntimeError("provider failure with original context")
 
     def convert(*args, **kwargs):
@@ -91,11 +94,12 @@ def test_molecular_provider_failure_preserves_original_exception(monkeypatch):
 
     monkeypatch.setattr(msm, "convert", convert)
     with pytest.raises(RuntimeError) as caught:
-        io.load("source.sdf", selection="all")
+        io.load("source.sdf", selection="all", skip_digestion=skip)
     assert caught.value is error
 
 
-def test_real_molecular_reader_preserves_coordinates_and_atom_count(tmp_path):
+@pytest.mark.parametrize("skip", [False, True])
+def test_real_molecular_reader_preserves_coordinates_and_atom_count(tmp_path, skip):
     source = tmp_path / "water.sdf"
     source.write_text(
         "water\n  dispatch fixture\n\n"
@@ -105,7 +109,7 @@ def test_real_molecular_reader_preserves_coordinates_and_atom_count(tmp_path):
     )
     path = str(source)
     direct = msm.convert(path, to_form="molsysmt.MolSys", selection="all")
-    dispatched = io.load(path, selection="all")
+    dispatched = io.load(path, selection="all", skip_digestion=skip)
     assert msm.get(dispatched, n_atoms=True) == msm.get(direct, n_atoms=True) == 1
     np.testing.assert_allclose(
         puw.get_value(msm.get(dispatched, coordinates=True), to_unit="nm"),
@@ -113,8 +117,9 @@ def test_real_molecular_reader_preserves_coordinates_and_atom_count(tmp_path):
     )
 
 
-def test_native_parse_failure_is_not_reclassified(tmp_path):
+@pytest.mark.parametrize("skip", [False, True])
+def test_native_parse_failure_is_not_reclassified(tmp_path, skip):
     path = tmp_path / "broken.json"
     path.write_text("{invalid json")
     with pytest.raises(json.JSONDecodeError):
-        io.load(str(path))
+        io.load(str(path), skip_digestion=skip)

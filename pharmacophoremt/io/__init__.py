@@ -1,7 +1,9 @@
 import os
 
 import molsysmt as msm
+from argdigest import arg_digest
 
+from pharmacophoremt._private.arg_digestion.native_io import DISPATCH_CONFIG
 from pharmacophoremt._private.smonitor.exceptions import ArgumentTypeError
 
 from .ligandscout import (
@@ -32,14 +34,16 @@ from .sdf import load_sdf as load_sdf
 from .sdf import to_sdf as to_sdf
 
 
-def load(file_name, **kwargs):
+@arg_digest(config=DISPATCH_CONFIG)
+def load(file_name, *, skip_digestion=False, **kwargs):
     """
     Load a pharmacophore or delegate molecular loading to MolSysMT.
 
-    Pharmacophore readers own option admission: their currently closed
-    signatures reject extra keywords with TypeError. Molecular options are
-    forwarded to ``molsysmt.convert`` with ``to_form="molsysmt.MolSys"``.
-    Reader and provider exceptions propagate unchanged.
+    The dispatcher requires a string path in both modes. ``skip_digestion``
+    applies only to this call. Each selected reader validates its own options,
+    and molecular options reach ``molsysmt.convert`` with
+    ``to_form="molsysmt.MolSys"``. Reader and provider exceptions propagate
+    unchanged.
     """
     if not isinstance(file_name, str):
         raise ArgumentTypeError(

@@ -14,14 +14,24 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Native I/O dispatcher argument control — 2026-11-29
+
+The [dispatcher increment](../native_io_argdigest_receiving.md#dispatcher-argument-control--2026-11-29)
+gives `io.load()` a keyword-only control and a definition-owned delegating
+contract. The facade admits its boolean and string path. The chosen reader
+admits the remaining options. The 312-case source selection covers the
+dispatcher, direct readers, diagnostics and the prepared workflow.
+Broader public API adoption remains partial.
+
 ## Canonical JSON argument control — 2026-11-28
 
 The [codec increment](../public_prepared_runs.md#canonical-json-argument-control--2026-11-28)
 extends the companion's existing boolean control to `canonical_json()`.
 All 23 decorated companion operations expose the control. The codec guards
-verify exact UTF-8 bytes and reject invalid data in both modes. Close the
-post-tag receiving scope at the next authorized exact-candidate checkpoint
-under [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+verify exact UTF-8 bytes and reject invalid data in both modes. The
+[complete pinned run](../pending_bugs/full_ci_routes_and_skipped_push_recovery.md#complete-rerun-with-fixed-providers)
+qualified this post-tag scope at `c9c282b` under
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
 Broader component adoption remains partial.
 
 ## Independent saved-writer argument control — 2026-11-28

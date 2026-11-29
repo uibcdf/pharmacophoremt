@@ -47,6 +47,11 @@ subtests passed. The same local `0.8.0+13.gc9c282b` wheel passed five
 installed controls. Provider fingerprints matched and the turn is released.
 [Post-tag validation](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-validation-for-c9c282b--2026-11-29)
 
+`io.load()` now exposes its own keyword-only argument control. The selected
+reader or MolSysMT still admits the format options and raises its own
+diagnostics. The 312-case source selection and strict cookbook build passed.
+[Dispatcher contract and evidence](native_io_argdigest_receiving.md#dispatcher-argument-control--2026-11-29)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four

@@ -5,6 +5,7 @@ The failing candidate/provider reproductions remain separate readiness evidence.
 """
 
 import os
+from inspect import Parameter, signature
 from pathlib import Path
 
 import molsysmt as msm
@@ -14,6 +15,7 @@ from argdigest import UnknownArgumentError, describe_contract
 import pharmacophoremt as phmt
 from pharmacophoremt import io
 from pharmacophoremt import pyunitwizard as puw
+from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 from tests.test_io_sdf import model
 
 
@@ -197,12 +199,13 @@ def test_direct_native_open_file_descriptors_keep_existing_behavior(codec, tmp_p
         "source_name",
         "empty",
         "collision",
-        "skip_false",
-        "skip_true",
     ],
 )
+@pytest.mark.parametrize(
+    "skip", [None, False, True], ids=["default", "ordinary", "skip"]
+)
 def test_molecular_facade_keeps_literal_kwargs_and_option_value_identity(
-    case, monkeypatch
+    case, skip, monkeypatch
 ):
     marker, other, result = object(), object(), object()
     supplied = {
@@ -211,9 +214,8 @@ def test_molecular_facade_keeps_literal_kwargs_and_option_value_identity(
         "source_name": {"kwargs": {"file_name": "replacement.sdf"}},
         "empty": {"kwargs": {}},
         "collision": {"selection": marker, "kwargs": {"selection": other}},
-        "skip_false": {"skip_digestion": False, "kwargs": marker},
-        "skip_true": {"skip_digestion": True, "kwargs": marker},
     }[case]
+    control = {} if skip is None else {"skip_digestion": skip}
     calls = []
 
     def convert(*args, **options):
@@ -221,7 +223,7 @@ def test_molecular_facade_keeps_literal_kwargs_and_option_value_identity(
         return result
 
     monkeypatch.setattr(msm, "convert", convert)
-    assert io.load("original.sdf", **supplied) is result
+    assert io.load("original.sdf", **supplied, **control) is result
     assert len(calls) == 1 and calls[0][0] == ("original.sdf",)
     assert calls[0][1]["to_form"] == "molsysmt.MolSys"
     assert set(calls[0][1]) == {"to_form", *supplied}
@@ -229,14 +231,36 @@ def test_molecular_facade_keeps_literal_kwargs_and_option_value_identity(
         assert calls[0][1][name] is value
 
 
+def test_dispatcher_declares_the_explicit_argument_control():
+    control = signature(io.load).parameters["skip_digestion"]
+    assert control.kind is Parameter.KEYWORD_ONLY and control.default is False
+    plan = io.load.digestion_plan
+    assert plan.contract_caller == "pharmacophoremt.io.load"
+    assert plan.contracts.resolve(plan.contract_caller).admits == "any"
+
+
+@pytest.mark.parametrize("path", ["absent.json", "source.sdf"])
+@pytest.mark.parametrize("skip", [None, 1, "true"])
+def test_dispatcher_refuses_invalid_control_before_work(path, skip, monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Invalid control must fail before opening or converting")
+
+    monkeypatch.setattr(io, "open", forbidden, raising=False)
+    monkeypatch.setattr(msm, "convert", forbidden)
+    with pytest.raises(ArgumentError) as caught:
+        io.load(path, skip_digestion=skip)
+    assert caught.value.extra["argument"] == "skip_digestion"
+
+
 @pytest.mark.parametrize("path", [Path("original.sdf"), b"original.sdf", None, 1])
+@pytest.mark.parametrize("skip", [False, True])
 def test_dispatcher_string_only_refusal_stays_coded_and_does_not_enter_provider(
-    path, monkeypatch
+    path, skip, monkeypatch
 ):
     def forbidden(*args, **kwargs):
         raise AssertionError("Invalid dispatcher path must not enter MolSysMT")
 
     monkeypatch.setattr(msm, "convert", forbidden)
     with pytest.raises(TypeError) as caught:
-        io.load(path)
+        io.load(path, skip_digestion=skip)
     assert caught.value.code == "PHMT-E109"

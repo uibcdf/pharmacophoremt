@@ -136,6 +136,13 @@ checkout, wheel and raw outputs are retained under
 [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) ·
 [Ixtlilton coordination](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
 
+## Native I/O dispatcher after c9c282b — 2026-11-29
+
+The `io.load()` argument control passed 312 scoped source cases and the
+strict cookbook build. Include the new dispatcher in the next deliberate
+exact-source and installed validation checkpoint under Forgejo #41.
+[Dispatcher contract and evidence](../native_io_argdigest_receiving.md#dispatcher-argument-control--2026-11-29)
+
 ## Viewer work-plane placement — 2026-11-28
 
 The placement increment passed 176 scoped source cases and the live
