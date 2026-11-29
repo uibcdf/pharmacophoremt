@@ -16,10 +16,14 @@ from MolSysViewer `cdc5ee55`. MolSysViewer `65233aa3` supplies the experimental
 contracts for logical identity across Undo and Redo and individual glyph
 picks. The addon resolves the restored handles for registered overlays
 and inspects the exact site selected in a batched center-marker display.
-The addon receives the work-plane gesture from MolSysViewer `8fbb17e` and
-uses its confirmed position through native authoring. The next addon step
-is to consolidate the acceptance evidence for the selected candidate.
-[Integration sequence and checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
+The addon uses the work-plane gesture from MolSysViewer `8fbb17e` to send
+the confirmed position to native authoring. The next addon step is to select
+the exact candidate, consolidate its evidence and agree the scope and
+Ixtlilton window for source and installed checks before reviewing the next
+tag. The independent public-library and validation milestones continue
+toward the mature 0.x goal.
+[Resume here](checkpoint.md#resume-here--2026-11-28) ·
+[Candidate handoff](viewer_addon_redesign_plan.md#candidate-qualification-handoff)
 
 The existing-view journey now verifies that replacing a source or changing
 its structure requires a new review. The earlier evaluation remains readable,
@@ -74,7 +78,7 @@ selection in the evaluated view. Leave-one-out rounds show native evidence
 and open evaluated poses in independent views. Portable validation evidence
 retains native models, input mappings and prepared snapshots. The selected
 workflow passed with installed wheels and a native Qt software display.
-Floating result selection remains with MolSysViewer.
+Independent floating result selection uses MolSysViewer's plot service.
 [Portable validation](viewer_addon_workflow.md#share-and-reopen-validation-evidence) ·
 [Installed and Qt receiving](viewer_addon_workflow.md#installed-wheel-and-native-qt-receiving) ·
 [Retrospective thresholds](viewer_addon_workflow.md#inspect-retrospective-outcomes-at-a-score-threshold) ·

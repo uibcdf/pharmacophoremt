@@ -646,7 +646,7 @@ and Redo. Its tests distinguish a restored shape from a new shape with the
 same label and check a second shape reconstructed by Undo. For #366, the
 first delivery enables stable picks of individual glyphs within a batch
 and is present in the same revision.
-The next provider increment supplies an explicit plane and a preview with
+The second #366 delivery supplies an explicit plane and a preview with
 physical units. PharmacophoreMT commits the model change on confirmation.
 [Independent result card](https://git.uibcdf.org/MolI/molsysviewer/issues/362) ·
 [Logical shape reference](https://git.uibcdf.org/MolI/molsysviewer/issues/375) ·
@@ -675,6 +675,33 @@ pose in native Qt and replayed the ERα variant and recipe. Complete the
 selected candidate's full source and installed qualification before
 the next tag decision, once the operator confirms the Ixtlilton turn.
 [Installed checks](viewer_addon_workflow.md#installed-pose-and-erα-receiving)
+
+### Candidate qualification handoff
+
+The post-0.7.0 review starts from the work-plane implementation `61a08ad`.
+Record the chosen PharmacophoreMT commit and the exact Viewer and MolSysMT
+source and installed inputs under Forgejo #41. The scoped placement receipt
+uses Viewer `8fbb17e` and MolSysMT `be9aadc06`. Keep each earlier receipt tied
+to the revision and execution surface that produced it.
+[Placement receipts](viewer_addon_workflow.md#place-a-site-on-a-work-plane) ·
+[Qualification tracker](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
+Use the acceptance table above to prepare the candidate runs:
+
+- Cover model import, source review, exact glyph selection, shape history
+  and placement in the primary and external canvas. Include cancellation
+  and preservation of the original model and molecular source. The work-plane
+  scope previews position, with orientation and size configured in the form
+  or Python. Keep any further canvas editing in the usability review.
+- Cover saved and replayed results, independent pose rendering, portable
+  validation and recovery of prepared screening. Exercise the corresponding
+  installed workflows in Jupyter and native Qt where the table calls for them.
+- Check the queued Ixtlilton request before scheduling full execution. It
+  names `04af3dd`, the source behind `0.7.0`. Agree the exact target and
+  window with the operator. Record source suite, installed artifact and
+  dependency evidence against that target before the next tag decision.
+  [Site request](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1) ·
+  [Recovery and qualification record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#ixtlilton-admission-recheck--2026-11-26)
 
 ## Verification that applies across stages
 

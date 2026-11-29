@@ -4,6 +4,20 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
 [current checkpoint](checkpoint.md) records the next action. The earlier workspace
 transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
+## MolSysViewer addon after 0.7.0 — 2026-11-28
+
+The PharmacophoreMT panel and Python addon support saved model display,
+site selection by glyph, and confirmed work-plane authoring. Screening and
+validation evidence can select exact results in floating cards and open
+available poses in independent views. The addon reopens saved runs,
+portable validation and verified BindingSite associations. The workflow
+receipts record source, browser and selected installed cases on their exact
+provider revisions. The next qualification covers a single selected
+post-0.7.0 candidate across its declared workflows.
+[Addon workflows](viewer_addon_workflow.md) ·
+[Acceptance scope](viewer_addon_redesign_plan.md#acceptance-review-after-070) ·
+[Resume here](checkpoint.md#resume-here--2026-11-28)
+
 ## Rigid ligand model argument controls — 2026-11-23
 
 [Forgejo #37](https://git.uibcdf.org/MolI/pharmacophoremt/issues/37) adds explicit `skip_digestion=False` to

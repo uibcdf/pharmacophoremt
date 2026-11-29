@@ -4,6 +4,58 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Resume here — 2026-11-28
+
+Resume on Forgejo `main` in `MolI_dev@3.14`. The latest implementation is
+`61a08ad80c9d6817c8bb01335a066b11e434071e`, which integrates work-plane
+placement. Verify the interpreter and editable import origins before testing.
+The latest scoped placement run used Python 3.14.10, MolSysViewer
+`8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
+`be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
+older-Viewer compatibility cases, Chromium and the strict cookbook build.
+[Development environment](#development-context-and-retained-evidence) ·
+[Placement receipts](viewer_addon_workflow.md#place-a-site-on-a-work-plane)
+
+### Delivered since the 0.7.0 tag
+
+- **Author and inspect from a view.** Select individual sites in a keyed
+  center batch, recover overlay figures after Viewer Undo and Redo, and
+  place a new site by confirming a point on a work plane. The addon uses
+  native site authoring and keeps the original model revision. The form or
+  Python supplies orientation and size before placement.
+  [Site picking](viewer_addon_workflow.md#pick-site-centers-in-the-canvas) ·
+  [Placement](viewer_addon_workflow.md#place-a-site-on-a-work-plane)
+- **Inspect results and reopen evidence.** Floating cards link saved and
+  replayed rankings, leave-one-out fits and retrospective scores to the
+  exact saved results and available poses. Independent poses preserve their
+  evaluated chemical state. Validation evidence can be exported and reopened.
+  [Result cards](viewer_addon_workflow.md#open-saved-results-in-a-floating-chart) ·
+  [Portable validation](viewer_addon_workflow.md#share-and-reopen-validation-evidence)
+- **Receive molecular context.** Source reviews expire after a structure or
+  molecular-system change. The Case H panel and Python path reopen the
+  verified BindingSite association with its saved region and recognition
+  context. [Source review](viewer_addon_workflow.md#review-again-after-the-molecular-source-changes) ·
+  [Case H](viewer_addon_workflow.md#open-the-saved-bindingsite-case-h)
+
+### Next work
+
+1. Select the exact post-0.7.0 addon candidate and assemble its acceptance
+   checklist from the scoped receipts. Start with authoring and picking,
+   independent result cards, session and recipe replay, and dependency pins.
+   [Candidate handoff](viewer_addon_redesign_plan.md#candidate-qualification-handoff)
+2. Reconcile the selected revision with the queued `0.7.0` request under
+   the Ixtlilton procedure. The recorded request still names `04af3dd` and
+   awaits an operator-confirmed window. Record source and installed checks
+   for the agreed candidate before reviewing the next tag.
+   [Qualification #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) ·
+   [Site coordination](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+3. Continue toward a mature 0.x with guided and expert workflows for
+   public libraries, traceable prepared screening and reproducible
+   retrospective validation. Keep reusable molecular collection and
+   acquisition contracts with MolSysMT.
+   [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x) ·
+   [Library registry](public_library_registry.md)
+
 ## 0.7.0 development tag — 2026-11-25
 
 Liliana selected an internal source checkpoint at
@@ -36,13 +88,14 @@ MolSysViewer `65233aa3` provides experimental logical shape references
 and per-glyph picking. The addon uses the shape reference across Studio
 history, with new references for verified figures in reopened sessions.
 The panel and Python can now inspect individual sites from the keyed
-center-marker batch. **Place on a work plane** in the addon and
+center-marker batch. Chromium picked two sites of the same type in the
+notebook and repeated one pick from the external canvas. The scoped Python
+run for picking passed 174 cases. **Place on a work plane** in the addon and
 `ph.models.place_site()` in Python use MolSysViewer `8fbb17e` to pass a
 confirmed position to native site authoring. Chromium verified drag and
 confirmation on the empty primary canvas and a loaded external canvas.
 Cancel, closure and structure navigation kept existing revisions intact.
-Chromium picked two sites of the same type in the notebook and repeated
-one pick from the external canvas. The scoped Python run passed 174 cases.
+The newer placement increment passed 176 scoped source cases.
 [Floating chart from a recipe](viewer_addon_workflow.md#open-a-floating-chart-from-a-ranking-recipe) ·
 [Floating leave-one-out chart](viewer_addon_workflow.md#open-leave-one-out-round-fits-in-a-floating-chart) ·
 [Floating retrospective chart](viewer_addon_workflow.md#open-retrospective-poses-at-a-score-threshold) ·
@@ -526,8 +579,8 @@ its connectivity/import checks passed. Final retirement above supersedes that
 old-root location; the earlier receipt keeps its original observations.
 A private version-probe tag and 270 generated metadata files were preserved first.
 [Forgejo #34](https://git.uibcdf.org/MolI/pharmacophoremt/issues/34) owns the exact
-allowlist/recovery receipt. The scientific next action and qualification limits
-below remain unchanged.
+allowlist/recovery receipt. The original scientific scope and qualification
+limits are recorded below.
 
 ## Development context and retained evidence
 
@@ -542,13 +595,14 @@ historical private wheel or an exact-head installed artifact.
 The historical controlled receiving context and ignored development assets have
 a separate relocation route in the transition record. Preserve original provider
 pins/native origins and original receipts. Do not change providers to make a
-migration check pass or mutate the legacy shared prefix. The new receipt qualifies
-only the 561 selected source cases in this current provider context; full shared-
-environment closure and wider scientific compatibility remain separate gates.
+migration check pass or mutate the legacy shared prefix. The migration receipt
+qualifies 561 selected source cases in its recorded provider context. Full
+shared-environment closure and wider scientific compatibility remain open.
 
-## Scientific position and next action
+## Historical hypothesis controls — 2026-11-15
 
-The preceding implementation was [GitHub #238's hypothesis controls](hypothesis_argument_controls.md),
+The latest implementation at the November 15 pause was
+[GitHub #238's hypothesis controls](hypothesis_argument_controls.md),
 producer 38a3ce23331e2436987f94d87832f93fe8402fd6, previously received at f1f283e.
 It adds explicit keyword-only `skip_digestion=False` and definition-owned
 ArgDigest admission to `get_aligned_consensus_hypotheses`. Nine native validators
