@@ -36,15 +36,18 @@ MolSysViewer `65233aa3` provides experimental logical shape references
 and per-glyph picking. The addon uses the shape reference across Studio
 history, with new references for verified figures in reopened sessions.
 The panel and Python can now inspect individual sites from the keyed
-center-marker batch. Next, receive the work-plane service delivered by
-MolSysViewer `8fbb17e` and use it to pass a confirmed position to native
-site authoring.
+center-marker batch. **Place on a work plane** in the addon and
+`ph.models.place_site()` in Python use MolSysViewer `8fbb17e` to pass a
+confirmed position to native site authoring. Chromium verified drag and
+confirmation on the empty primary canvas and a loaded external canvas.
+Cancel, closure and structure navigation kept existing revisions intact.
 Chromium picked two sites of the same type in the notebook and repeated
 one pick from the external canvas. The scoped Python run passed 174 cases.
 [Floating chart from a recipe](viewer_addon_workflow.md#open-a-floating-chart-from-a-ranking-recipe) ·
 [Floating leave-one-out chart](viewer_addon_workflow.md#open-leave-one-out-round-fits-in-a-floating-chart) ·
 [Floating retrospective chart](viewer_addon_workflow.md#open-retrospective-poses-at-a-score-threshold) ·
 [Pick site centers](viewer_addon_workflow.md#pick-site-centers-in-the-canvas) ·
+[Place a site on a work plane](viewer_addon_workflow.md#place-a-site-on-a-work-plane) ·
 [Provider sequence and receiving checks](viewer_addon_redesign_plan.md#acceptance-review-after-070) ·
 [MolSysViewer handoff](https://git.uibcdf.org/MolI/molsysviewer/src/commit/65233aa3515f57fa6cebcc07036ab70ab8d9d2cd/devguide/checkpoints.md#shape-identity-across-undo-and-redo)
 
@@ -308,8 +311,8 @@ Free placement and dragging are tracked in
 [MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366).
 Independent poses use the explicit state projection delivered under
 [MolSysViewer #367](https://git.uibcdf.org/MolI/molsysviewer/issues/367).
-Qualify the work-plane integration on an empty canvas, on a loaded
-structure and in the external canvas.
+Next, consolidate the addon acceptance evidence and review the exact
+source and installed candidate under [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
 
 ## BindingMT regional recognition handoff — 2026-11-24
 

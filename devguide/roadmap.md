@@ -16,8 +16,9 @@ from MolSysViewer `cdc5ee55`. MolSysViewer `65233aa3` supplies the experimental
 contracts for logical identity across Undo and Redo and individual glyph
 picks. The addon resolves the restored handles for registered overlays
 and inspects the exact site selected in a batched center-marker display.
-MolSysViewer `8fbb17e` delivers the work-plane gesture. Next, receive it
-through the addon and confirm placements through native authoring.
+The addon receives the work-plane gesture from MolSysViewer `8fbb17e` and
+uses its confirmed position through native authoring. The next addon step
+is to consolidate the acceptance evidence for the selected candidate.
 [Integration sequence and checks](viewer_addon_redesign_plan.md#acceptance-review-after-070)
 
 The existing-view journey now verifies that replacing a source or changing
@@ -30,9 +31,8 @@ Jupyter, including closure, replacement and delayed reply isolation.
 [Popup lifecycle](viewer_addon_workflow.md#use-the-addon-from-two-windows)
 
 The Studio browser workflow qualified rename, delete and safe recovery
-after Undo. Automatic recovery of addon shape bindings awaits the
-public logical reference in
-[MolSysViewer #375](https://git.uibcdf.org/MolI/molsysviewer/issues/375).
+after Undo. The addon recovers bindings through the logical reference
+delivered in [MolSysViewer #375](https://git.uibcdf.org/MolI/molsysviewer/issues/375).
 [Studio workflow](viewer_addon_workflow.md#edit-addon-shapes-in-studio)
 
 The Case H panel and Python addon now accept the saved Site together

@@ -1411,6 +1411,121 @@ async function inspectPickedSiteCenters(){
  results.push({control:'A retired rendering could not set the inspected site. Clearing the center batch preserved the caller shape.'});
 }
 
+async function placeSitesOnWorkPlane(){
+ const source = page.locator('[data-molsysviewer-canvas-output]').first();
+ const region = surface => surface.getByRole('region',{name:'Place a point on the work plane'});
+ async function dragAndConfirm(area,surface){
+  const target = region(area);
+  const confirm = target.getByRole('button',{name:'Confirm point',exact:true});
+  const ghost = target.locator('[data-molsysviewer-placement-ghost]');
+  await target.scrollIntoViewIfNeeded();
+  const start = await target.evaluate(element => {
+   const bounds = element.getBoundingClientRect();
+   for (const fraction of [0.36,0.18,0.7]) {
+    const x = bounds.left + bounds.width * fraction;
+    const y = bounds.top + bounds.height * 0.46;
+    if (document.elementFromPoint(x,y) === element && document.elementFromPoint(x+45,y+15) === element) return {x,y};
+   }
+   return null;
+  });
+  assert.ok(start,'The placement surface must receive the drag.');
+  await surface.mouse.move(start.x,start.y);
+  await ghost.waitFor().catch(async error => {
+   const status = await target.locator('[data-molsysviewer-placement-position]').innerText();
+   throw new Error(`The placement preview is unavailable: ${status}`,{cause:error});
+  });
+  const before = await ghost.boundingBox();
+  await surface.mouse.down();
+  await surface.mouse.move(start.x+45,start.y+15,{steps:5});
+  assert.equal(await confirm.isEnabled(),false);
+  await surface.mouse.up();
+  const after = await ghost.boundingBox();
+  assert.ok(before && after && Math.abs(after.x-before.x)>35);
+  await confirm.click();
+  await target.waitFor({state:'detached'});
+ }
+ await cell('ph = view.addons.pharmacophoremt\nview.set_panel_mode("addons", expanded=True)', 'view.molsys is None');
+ await selectAddonOn(page);
+ await page.getByText('Add a site',{exact:true}).click();
+ await page.getByText('Place on a work plane',{exact:true}).click();
+ await page.locator('#pharmt-name').fill('Placed acceptor');
+ await page.locator('#pharmt-geometry').selectOption('sphere');
+ await page.locator('#pharmt-unit').selectOption('nm');
+ await page.locator('#pharmt-radius').fill('0.15');
+ await page.locator('#pharmt-plane-point').fill('0, 0, 0');
+ await page.getByRole('button',{name:'Place on canvas',exact:true}).click();
+ await region(source).waitFor();
+ assert.equal(await cell('', 'len(ph._models)'),0);
+ await page.getByTitle('Minimize',{exact:true}).click();
+ await dragAndConfirm(source,page);
+ await page.getByTitle('Restore',{exact:true}).click();
+ await page.locator('#pharmt-placement-status').filter({hasText:'Site added.'}).waitFor();
+ const empty = await cell([
+  'from pharmacophoremt import pyunitwizard as puw',
+  'revision, = ph._models',
+  'placed = ph.models.describe(revision)["sites"][0]',
+ ].join('\n'), '[ph.models.get(revision).name, placed["features"], placed["center"], placed["radius"], "unrelated-control" in view.shapes.tags()]');
+ assert.equal(empty[0],'Placed acceptor');
+ assert.deepEqual(empty[1],['hb acceptor']);
+ assert.ok(Math.abs(empty[2][2])<1e-8 && Math.abs(empty[3]-0.15)<1e-8);
+ assert.equal(empty[4],true);
+ results.push({control:'The Add-ons panel placed a sphere on the empty canvas with the requested plane and radius.',center_nm:empty[2]});
+
+ await page.getByRole('button',{name:'Place on canvas',exact:true}).click();
+ await page.getByTitle('Minimize',{exact:true}).click();
+ await region(source).getByRole('button',{name:'Cancel',exact:true}).click();
+ await page.getByTitle('Restore',{exact:true}).click();
+ assert.deepEqual(await cell('', 'list(ph._models)'),[await page.locator('#pharmt-model').inputValue()]);
+ await cell([
+  'import molsysmt as msm',
+  'import numpy as np',
+  'with mv.demo["pentalanine"] as loaded:',
+  '    view.load(loaded.molsys, mode="replace")',
+  'view.player.go_to_structure(2)',
+  'coordinates = puw.get_value(msm.get(view.molsys, coordinates=True), to_unit="angstrom").copy()',
+  'plane = np.asarray(coordinates[2]).mean(axis=0)',
+  'commits = []',
+  'def place_cylinder(canvas):',
+  '    return ph.models.place_site("cylinder", "included volume", plane_point=puw.quantity(plane, "angstrom"), plane_normal=[0, 0, 1], radius="1.5 angstrom", end=puw.quantity(plane + [0, 0, 3], "angstrom"), model_id=revision, canvas=canvas, on_commit=commits.append)',
+  'view.set_panel_mode("addons", expanded=False)',
+ ].join('\n'), 'view.current_structure_index');
+ await source.getByRole('button',{name:'Show canvas controls'}).press('Enter');
+ const opened = page.waitForEvent('popup');
+ await source.getByTitle('Open popup',{exact:true}).click();
+ const popup = await opened;
+ popup.on('pageerror',error => errors.push(String(error)));
+ await popup.locator('canvas').first().waitFor();
+ await popup.locator('#molsysviewer-loading').waitFor({state:'detached'});
+ await page.bringToFront();
+ await cell('identifier = place_cylinder("popup")', 'len(ph._models)');
+ await popup.bringToFront();
+ await region(popup).waitFor();
+ const popupPanel = popup.getByTitle('Minimize',{exact:true});
+ if (await popupPanel.isVisible()) await popupPanel.click();
+ await dragAndConfirm(popup,popup);
+ await page.bringToFront();
+ const loaded = await cell([
+  'created, = commits',
+  'site = ph.models.get(created).interaction_sites[1]',
+  'start = puw.get_value(site.shape.start, to_unit="angstrom")',
+ ].join('\n'), '[site.shape_name, bool(abs(start[2] - plane[2]) < 1e-7), ph.models.get(revision).n_interaction_sites, len(ph._models)]');
+ assert.deepEqual(loaded,['cylinder',true,1,2]);
+ results.push({control:'Python placed the cylinder start through the external canvas and extended the exact registered revision.'});
+
+ await cell('identifier = place_cylinder("popup")', 'True');
+ await region(popup).waitFor();
+ await popup.close();
+ await source.getByRole('button',{name:'Show canvas controls'}).press('Enter');
+ await source.getByTitle('Open popup',{exact:true}).waitFor();
+ await cell('identifier = place_cylinder("primary")', 'True');
+ await region(source).waitFor();
+ await cell('view.player.go_to_structure(1)', 'view.current_structure_index');
+ await region(source).waitFor({state:'detached'});
+ const limits = await cell('', '[len(commits), len(ph._models), bool(np.array_equal(puw.get_value(msm.get(view.molsys, coordinates=True), to_unit="angstrom"), coordinates))]');
+ assert.deepEqual(limits,[1,2,true]);
+ results.push({control:'Cancellation, closing the owning canvas and changing structure create no revision. The molecular coordinates remain exact.'});
+}
+
 async function inspectStudioShapeHistory(){
  const openAddon = async () => {
   await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -2268,7 +2383,7 @@ try{
  await page.locator('.jp-Notebook .jp-CodeCell .cm-content').first().click();
  await page.keyboard.press('Shift+Enter');
  await page.locator('canvas').first().waitFor({timeout:60000});
- if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','floating_saved_ranking','floating_replayed_ranking','floating_loo_rounds','floating_retrospective','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history','site_center_picking'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
+ if (!['workspace_session','workspace_linked_session','workspace_bound_overlay','saved_work_pages','ranked_saved_pose','floating_saved_ranking','floating_replayed_ranking','floating_loo_rounds','floating_retrospective','source_recipe','source_replacement','linked_frame_scores','portable_frame_scores','host_popups','eralpha_complex','binding_site','empty_canvas','model_comparison','studio_shape_history','site_center_picking','site_placement'].includes(process.env.PHMT_BROWSER_SCENARIO)) {
   const addonTab = page.getByRole('button',{name:'Add-ons',exact:true});
   if (process.env.PHMT_BROWSER_SCENARIO === 'cohort_validation' && !await addonTab.isVisible()) {
    await cell('view.set_panel_mode("addons", expanded=True)', 'True');
@@ -2338,6 +2453,8 @@ try{
   await inspectStudioShapeHistory();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'site_center_picking') {
   await inspectPickedSiteCenters();
+ } else if (process.env.PHMT_BROWSER_SCENARIO === 'site_placement') {
+  await placeSitesOnWorkPlane();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'empty_canvas') {
   await inspectEmptyCanvas();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {

@@ -396,6 +396,55 @@ Two compatibility cases passed on Viewer `44893ded`. Receptor run
 The strict Sphinx HTML build rendered the cookbook section with notebook
 execution disabled.
 
+## Place a site on a work plane
+
+**Add a site** in the PharmacophoreMT panel and `ph.models.place_site()` in
+Python use the same live service from Viewer `8fbb17e`. The addon validates
+the selected feature and geometry options before arming. The canvas
+controls the temporary marker and returns a length quantity on confirmation.
+The addon passes it to `ph.models.add_site()` as the point position, the
+cylinder start or the center. The remaining options and the chosen model
+revision are retained when the gesture is armed. The original revision
+stays available and the panel displays the new one on confirmation.
+
+The host retires the draft on confirmation, cancellation, replacement,
+structure change or canvas closure. Programmatic callers receive the live
+ID for cancellation and can receive the confirmed revision through
+`on_commit`. Geometry parameters other than position are set before arming.
+[Cookbook](../docs/content/cookbook/viewer_addon.md#place-a-site-on-a-work-plane) ·
+[Provider contract](https://git.uibcdf.org/MolI/molsysviewer/src/commit/8fbb17ebf67e2bb714e8d75b2f965af0cd999f15/docs/content/developer/addons.md#placing-a-point-on-a-work-plane)
+
+Live `site_placement` in Jupyter and Chromium `158.0.8127.36` placed a
+sphere through the addon panel on a canvas without a molecular system.
+It dragged the preview, confirmed the sphere and checked its plane and
+radius in nanometers. The Python route then placed a cylinder start in
+the external canvas on a loaded structure and extended the exact original
+revision. Cancel, canvas closure and structure navigation each left the
+revision count and source coordinates unchanged.
+
+PharmacophoreMT `6a3b238` plus the scoped changes passed with Viewer
+`8fbb17e` and MolSysMT `be9aadc06`. There were zero page errors. The probe
+used one logical CPU, one numerical thread and a monitored 3 GiB aggregate
+limit, with peak sampled RSS of 2,529 MiB. Receipt SHA-256
+`d0282417dce836dba990e7a09b909d123953cf1dffbcb7bf826a4b047c31cc0a`.
+[Browser probe](../devtools/viewer_addon_browser_probe.mjs)
+
+Python 3.14.10 in `MolI_dev@3.14` passed 176 scoped addon, contract and
+saved-run comparison cases on the same provider revisions. The placement
+control matches manual authoring across explicit angstrom, nm and pm
+units, changes the active policy at confirmation, preserves the original
+revision and rejects delayed or repeated confirmation. The full scoped
+run took 55.94 seconds with one logical CPU, one numerical thread and a
+3 GiB address-space limit. Peak pytest RSS was 537,268 KiB and the two
+warnings were legacy H5MSM notices. Receptor run
+`889df14104a64091b047133eb58cb05a` has event digest
+`f3806bff631c051e4828fe9c3c6381cb93e20c6368f9c7879191c8898326e1f2`.
+Four compatibility cases passed on Viewer `44893ded`. Receptor run
+`ebc5ffb2ede34d25b170d7ce31e6c038` has event digest
+`0a2fbc7f01afaf73e3f6d9df387da8cf9f850f75a652d4646e49d2fec70f106e`.
+The strict Sphinx HTML build rendered the placement cookbook with
+notebook execution disabled.
+
 ## Open the saved BindingSite Case H
 
 The panel's **Open a BindingSite association** task accepts the saved Site

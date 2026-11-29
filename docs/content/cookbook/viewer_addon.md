@@ -79,6 +79,43 @@ center are omitted and each marker keeps its original site index. From
 Python, `ph.scene.show_site_centers(model_id)` draws the same batch and
 `ph.scene.last_picked_site()` returns the selected site's data.
 
+## Place a site on a work plane
+
+In **Add-ons → PharmacophoreMT → Add a site**, choose the feature, geometry
+and its parameters. Open **Place on a work plane**, enter a point using the
+chosen length unit and give the plane a nonzero normal. The default is the
+XY plane through the origin. Choose the primary or an already open external
+canvas, then select **Place on canvas**.
+
+Minimize the Add-ons card if it covers the canvas. Restore it after
+confirming to see the new revision.
+
+Click or drag on the work plane and choose **Confirm point** in the canvas.
+The position becomes the point, cylinder start or center of the chosen
+geometry. Set the cylinder end, direction, normal and size in the form as
+applicable. Select **Add to a new revision of selected model** to keep the
+original model and add the site to a copy. **Cancel** or Escape discards the
+preview. Changing the displayed structure or closing the canvas also ends
+the gesture.
+
+From Python, start after the chosen canvas is ready. `place_site()` returns
+the live draft ID and `on_commit` receives the new model revision ID when
+the user confirms.
+
+```python
+ph = view.addons.pharmacophoremt
+revisions = []
+draft = ph.models.place_site(
+    "sphere", "hb acceptor", radius="0.15 nm",
+    plane_point="[0, 0, 0.2] nm", plane_normal=[0, 0, 1],
+    on_commit=revisions.append,
+)
+```
+
+Use `view.addons.manager.point_placement.cancel(draft)` for programmatic
+cancellation. The work-plane controls require a MolSysViewer build with
+the placement service. [MolSysViewer work-plane contract](https://git.uibcdf.org/MolI/molsysviewer/src/commit/8fbb17ebf67e2bb714e8d75b2f965af0cd999f15/docs/content/developer/addons.md#placing-a-point-on-a-work-plane)
+
 ## Open a saved BindingSite association
 
 With BindingMT available in the Python environment, open **Open a

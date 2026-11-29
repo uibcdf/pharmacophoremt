@@ -1112,6 +1112,100 @@ def test_site_center_picks_keep_the_registered_revision_and_reject_stale_glyphs(
         assert view.shapes.tags() == ["caller"]
 
 
+@pytest.mark.parametrize("loaded", [False, True], ids=["empty", "loaded"])
+def test_canvas_placement_commits_one_native_revision(loaded):
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with (
+        molsysviewer.demo["pentalanine"] if loaded else molsysviewer.MolSysView()
+    ) as view:
+        view.addons.enable("pharmacophoremt")
+        ph = view.addons.pharmacophoremt
+        placement = getattr(view.addons.manager, "point_placement", None)
+        original = ph.models.add_site("point", "hb donor", position="[0, 0, 0] nm")
+        plane = {"plane_point": "[0, 0, 200] pm", "plane_normal": [0, 0, 1]}
+        if placement is None:
+            with pytest.raises(RuntimeError, match="no work-plane placement"):
+                ph.models.place_site("point", "hb donor", **plane)
+            assert list(ph._models) == [original]
+            return
+        view._handle_frontend_event(
+            {"event": "ready", "capabilities": {"point_placement": [1]}}
+        )
+        commits = []
+
+        def confirm(identifier, **overrides):
+            view._handle_frontend_event(
+                {
+                    "event": "point_placement_confirmed",
+                    "placement_id": identifier,
+                    "structure_index": view.current_structure_index if loaded else None,
+                    "position": [3.0, -4.0, 2.0],
+                    "unit": "angstrom",
+                    **overrides,
+                }
+            )
+
+        def start(direction):
+            return ph.models.place_site(
+                "sphere and vector",
+                "hb donor",
+                model_id=original,
+                radius="150 pm",
+                direction=direction,
+                on_commit=commits.append,
+                **plane,
+            )
+
+        before = view.export_state()
+        direction = [1, 0, 0]
+        cancelled = start(direction)
+        replacement = start(direction)
+        placement.cancel(cancelled)
+        confirm(cancelled)
+        assert not commits and list(ph._models) == [original]
+        assert view.export_state() == before
+        with pytest.raises(ArgumentError, match="positive length"):
+            ph.models.place_site("sphere", "hb donor", radius="0 nm", **plane)
+        direction[:] = [0, 1, 0]
+        units = ["pm", "fs", "K", "mole", "dalton", "e", "kJ/mol", "radians"]
+        with puw.context(default_form="pint", standard_units=units):
+            confirm(replacement)
+        confirm(replacement)
+        (created,) = commits
+        assert ph.models.get(original).n_interaction_sites == 1
+        expected = ph.models.add_site(
+            "sphere and vector",
+            "hb donor",
+            model_id=original,
+            center="[0.3, -0.4, 0.2] nm",
+            radius="0.15 nm",
+            direction=[1, 0, 0],
+        )
+        actual_site = ph.models.get(created).interaction_sites[1]
+        expected_site = ph.models.get(expected).interaction_sites[1]
+        np.testing.assert_allclose(
+            puw.get_value(actual_site.direction, to_unit="dimensionless"),
+            puw.get_value(expected_site.direction, to_unit="dimensionless"),
+        )
+        for attr in ("center", "radius"):
+            np.testing.assert_allclose(
+                puw.get_value(getattr(actual_site, attr), to_unit="pm"),
+                puw.get_value(getattr(expected_site, attr), to_unit="pm"),
+            )
+        assert actual_site.features == expected_site.features
+        assert actual_site.metadata == expected_site.metadata
+
+        identifier = start(direction)
+        if loaded:
+            view.player.go_to_structure(1)
+            confirm(identifier, structure_index=0)
+        else:
+            placement.cancel(identifier)
+            confirm(identifier)
+        assert commits == [created]
+        assert list(ph._models) == [original, created, expected]
+
+
 def test_studio_reads_confirmed_snapshot_and_writer_can_resume(prepared_run):
     from tests.test_public_prepared_runs import create, reopen
 

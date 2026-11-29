@@ -268,6 +268,18 @@ function render({ model, el }) {
         <label data-geometry="direction">Direction or normal (x, y, z) <input id="pharmt-direction" value="0, 0, 1"></label>
         <label><input type="checkbox" id="pharmt-extend"> Add to a new revision of selected model</label>
         <button data-action="add_site">Add site</button>
+        <details id="pharmt-site-placement" hidden>
+          <summary>Place on a work plane</summary>
+          <label>Point on plane (x, y, z) <input id="pharmt-plane-point" value="0, 0, 0"></label>
+          <label>Plane normal (x, y, z) <input id="pharmt-plane-normal" value="0, 0, 1"></label>
+          <label>Placement canvas
+            <select id="pharmt-placement-canvas">
+              <option value="primary">Primary canvas</option><option value="popup">External canvas</option>
+            </select>
+          </label>
+          <button id="pharmt-place-site" data-action="place_site">Place on canvas</button>
+          <p id="pharmt-placement-status" role="status"></p>
+        </details>
       </details>
       <details class="pharmt-task">
         <summary>Build and evaluate</summary>
@@ -742,6 +754,8 @@ function render({ model, el }) {
       }
     }
     if (msg.frame_score !== undefined) showFrameScore(msg.frame_score);
+    find("site-placement").hidden = !msg.site_placement_available;
+    if (msg.placement_status !== undefined) find("placement-status").textContent = msg.placement_status;
     fill("model", msg.models, msg.selected);
     find("site-centers").hidden = !msg.site_picking_available;
     el.querySelector('[data-action="show_site_centers"]').disabled = !msg.models.length;
@@ -1806,6 +1820,7 @@ function render({ model, el }) {
     }
     find("anchor").disabled = geo === "cylinder";
     find("center").disabled = find("anchor").checked && geo !== "cylinder";
+    find("place-site").disabled = find("center").disabled;
   }
   find("geometry").addEventListener("change", showGeometry, listen);
   find("anchor").addEventListener("change", showGeometry, listen);
@@ -2094,12 +2109,16 @@ function render({ model, el }) {
         confirm.disabled = true;
         reviewToken = null;
       }
-      if (id === "add_site") Object.assign(payload, sourceFields(), {
+      if (id === "add_site" || id === "place_site") Object.assign(payload, sourceFields(), {
         name: value("name").trim() || null, geometry: value("geometry"), feature: value("feature"),
         anchor: find("anchor").checked && !find("anchor").disabled,
         extend: find("extend").checked, center: value("center"), end: value("end"),
         direction: value("direction"), unit: value("unit"),
         radius: optional("radius"), sigma: optional("sigma"),
+      });
+      if (id === "place_site") Object.assign(payload, {
+        plane_point: value("plane-point"), plane_normal: value("plane-normal"),
+        canvas: value("placement-canvas"),
       });
       if (id === "edit_model") Object.assign(payload, {
         name: value("variant-name").trim() || null,
@@ -2405,6 +2424,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 "overlays": overlays,
                 "runs": runs,
                 "prepared_runs": prepared_runs,
+                "site_placement_available": getattr(
+                    workspace._view().addons.manager, "point_placement", None
+                )
+                is not None,
                 "site_picking_available": workspace.scene._supports_site_picking(
                     workspace._view()
                 ),
@@ -2424,6 +2447,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         try:
             self._perform(view, workspace, action, values)
         except Exception as exc:
+            if action == "place_site":
+                self._refresh_workspace(workspace, placement_status=str(exc)[:1000])
+                return
             if action in {"show_site_centers", "clear_site_centers"}:
                 self._refresh_workspace(workspace, site_center_status=str(exc)[:1000])
                 return
@@ -2745,6 +2771,11 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             model_id = self._add_site(workspace, values)
             workspace.scene.show(model_id)
             state = self._shown(workspace, model_id)
+        elif action == "place_site":
+            self._place_site(workspace, values)
+            state = {
+                "placement_status": "Minimize the Add-ons card if it covers the canvas."
+            }
         elif action == "edit_model":
             edit = {
                 "name": values.get("name"),
@@ -4149,7 +4180,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         return components
 
     @classmethod
-    def _add_site(cls, workspace, values):
+    def _site_inputs(cls, workspace, values, *, placing=False):
         geometry = values["geometry"]
         unit = values["unit"]
         parameters = {}
@@ -4160,7 +4191,14 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         if geometry in {"sphere and vector", "disk"}:
             direction_field = "normal" if geometry == "disk" else "direction"
             parameters[direction_field] = cls._vector(values["direction"])
-        if values["anchor"]:
+        if placing:
+            if values["anchor"]:
+                raise ValueError(
+                    "Clear the molecular selection anchor to place on canvas."
+                )
+            if geometry == "cylinder":
+                parameters["end"] = puw.quantity(cls._vector(values["end"]), unit)
+        elif values["anchor"]:
             selection = values["selection"]
             if selection is None:
                 active = workspace._view().active_selection
@@ -4178,12 +4216,37 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             location = "position" if geometry == "point" else "center"
             parameters[location] = puw.quantity(cls._vector(values["center"]), unit)
         model_id = cls._selected(values["model_id"]) if values["extend"] else None
+        return {"name": values["name"], "model_id": model_id, **parameters}
+
+    @classmethod
+    def _add_site(cls, workspace, values):
         return workspace.models.add_site(
-            geometry,
+            values["geometry"],
             values["feature"],
-            name=values["name"],
-            model_id=model_id,
-            **parameters,
+            **cls._site_inputs(workspace, values),
+        )
+
+    def _place_site(self, workspace, values):
+        def show_revision(revision):
+            state = {"selected": revision, "placement_status": "Site added."}
+            try:
+                workspace.scene.show(revision)
+                state.update(self._shown(workspace, revision))
+            except Exception as exc:
+                state["placement_status"] = f"Site added. Display failed: {exc}"[:1000]
+            if self in workspace._panels:
+                self._refresh_workspace(workspace, **state)
+
+        workspace.models.place_site(
+            values["geometry"],
+            values["feature"],
+            plane_point=puw.quantity(
+                self._vector(values["plane_point"]), values["unit"]
+            ),
+            plane_normal=self._vector(values["plane_normal"]),
+            canvas=values["canvas"],
+            on_commit=show_revision,
+            **self._site_inputs(workspace, values, placing=True),
         )
 
     @staticmethod

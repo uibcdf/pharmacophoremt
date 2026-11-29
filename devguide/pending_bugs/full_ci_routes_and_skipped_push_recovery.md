@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Viewer work-plane placement — 2026-11-28
+
+The placement increment passed 176 scoped source cases and the live
+Chromium journey on MolSysViewer `8fbb17e` with MolSysMT `be9aadc06`.
+Four compatibility cases passed with Viewer `44893ded`. Complete source
+and installed candidate qualification remain pending for the confirmed
+Ixtlilton turn.
+[Placement receipts](../viewer_addon_workflow.md#place-a-site-on-a-work-plane) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Viewer site-center picking — 2026-11-27
 
 The addon picking increment passed 174 scoped source cases and live

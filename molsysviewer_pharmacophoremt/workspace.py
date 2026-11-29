@@ -20,6 +20,7 @@ from argdigest import DigestConfig, FunctionContract, arg_digest
 
 from pharmacophoremt import Pharmacophore, io, modeler, screening, validation
 from pharmacophoremt import pyunitwizard as puw
+from pharmacophoremt._private.arg_digestion.argument import _contracts
 from pharmacophoremt._private.binding_site import _read_binding_site
 from pharmacophoremt.comparison import compare_pharmacophores
 from pharmacophoremt.interaction_site import InteractionSite
@@ -70,6 +71,7 @@ _METHODS = {
         "import_json",
         "export_json",
         "add_site",
+        "place_site",
         "edit",
         "compare",
         "last_panel_comparison",
@@ -174,6 +176,16 @@ _EVALUATORS = {
     "rigid": screening.RigidPoseSearch,
     "conformers": screening.ConformerScreening,
 }
+
+
+def _manual_site(geometry, features, parameters, anchor=None):
+    if geometry not in _SHAPES:
+        raise ValueError(f"Unsupported site geometry {geometry!r}.")
+    return InteractionSite(
+        _SHAPES[geometry](**parameters),
+        features,
+        metadata={"origin": "manual", "anchor": anchor},
+    )
 
 
 def _saved_pose_label(inspection):
@@ -887,11 +899,7 @@ class Models:
             }
         else:
             anchor = None
-        if geometry not in _SHAPES:
-            raise ValueError(f"Unsupported site geometry {geometry!r}.")
-        shape = _SHAPES[geometry](**parameters)
-        metadata = {"origin": "manual", "anchor": anchor}
-        site = InteractionSite(shape, features, metadata=metadata)
+        site = _manual_site(geometry, features, parameters, anchor)
         model = (
             Pharmacophore(name=name or "Manual sites")
             if model_id is None
@@ -899,6 +907,76 @@ class Models:
         )
         model.add_interaction_site(site)
         return self.add(model, name=name)
+
+    @arg_digest(config=_CONFIG)
+    def place_site(
+        self,
+        geometry,
+        features,
+        *,
+        plane_point,
+        plane_normal,
+        canvas="primary",
+        name=None,
+        model_id=None,
+        on_commit=None,
+        skip_digestion=False,
+        **parameters,
+    ):
+        """Arm a live Viewer gesture that adds a site on confirmation.
+
+        ``plane_point`` requires explicit length units and ``plane_normal`` is
+        a nonzero dimensionless vector. ``canvas`` is ``"primary"`` or an open
+        ``"popup"``. The picked position supplies the point position, cylinder
+        start or site center. Supply the other geometry arguments as for
+        ``add_site()``. ``model_id`` identifies the original revision to extend.
+
+        Return the Viewer's draft ID. On confirmation, ``on_commit``, if given,
+        receives the new model revision ID. Use the canvas controls or
+        ``view.addons.manager.point_placement.cancel(draft_id)`` to cancel.
+        """
+        work = self._workspace
+        placement = getattr(work._view().addons.manager, "point_placement", None)
+        if placement is None:
+            raise RuntimeError("This MolSysViewer version has no work-plane placement.")
+        if model_id is not None:
+            if not isinstance(model_id, str):
+                raise TypeError("Supply a registered model revision ID.")
+            if model_id not in work._models:
+                raise KeyError(model_id)
+        if name is not None and not isinstance(name, str):
+            raise TypeError("Model name must be a string.")
+        if on_commit is not None and not callable(on_commit):
+            raise TypeError("on_commit must be callable.")
+        location = {"point": "position", "cylinder": "start"}.get(geometry, "center")
+        if location in parameters:
+            raise ValueError(f"The canvas supplies the site {location}.")
+        origin = _contracts.digest_center(plane_point)
+        parameters = deepcopy(parameters)
+        # Check the native feature and geometry options before the user places a point.
+        features = _manual_site(
+            geometry, features, {**parameters, location: origin}
+        ).features
+
+        def commit(event):
+            placed = {**parameters, location: event["position"]}
+            revision = self.add_site(
+                geometry,
+                features,
+                name=name,
+                model_id=model_id,
+                **placed,
+            )
+            if on_commit is not None:
+                on_commit(revision)
+
+        return placement.arm(
+            "pharmacophoremt",
+            plane_point=origin,
+            normal=plane_normal,
+            callback=commit,
+            canvas=canvas,
+        )
 
     @arg_digest(config=_CONFIG)
     def edit(

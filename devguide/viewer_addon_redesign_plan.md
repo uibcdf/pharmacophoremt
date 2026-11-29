@@ -633,7 +633,7 @@ next development candidate.
 | Studio shape history | Registered overlays use the public live reference for Undo and Redo. The same tag can identify a different figure with its own reference. Linked sessions verify their archived figures and acquire new references. | Carry the history journey into exact-candidate qualification. [Studio workflow](viewer_addon_workflow.md#edit-addon-shapes-in-studio) · [MolSysViewer #375](https://git.uibcdf.org/MolI/molsysviewer/issues/375) |
 | Window lifecycle | A live panel-only window and a canvas popup keep independent inspections. Closing either releases its widgets, a delayed response from the closed panel is discarded, and the remaining window can act. | Carry the tested lifecycle into the selected candidate's validation. [Popup lifecycle](viewer_addon_workflow.md#use-the-addon-from-two-windows) |
 | Floating result chart | The panel and Python open independent Viewer cards from attached and recipe-reopened rankings, leave-one-out rounds and retrospective threshold outcomes. | Carry the verified journeys into full source and installed candidate qualification. [Floating ranking](viewer_addon_workflow.md#open-saved-results-in-a-floating-chart) · [Floating round fits](viewer_addon_workflow.md#open-leave-one-out-round-fits-in-a-floating-chart) · [Floating retrospective chart](viewer_addon_workflow.md#open-retrospective-poses-at-a-score-threshold) |
-| Authoring and modeling | Explicit coordinates, molecular anchors, oriented disks, and aligned, aligned-clique and rigid consensus are available. The Case H Python and panel paths verify the association and preserve the region, context and retained projection. Keyed center markers open the exact site from its registered revision. | Receive the experimental work-plane placement service delivered in Viewer `8fbb17e`. [Case H panel](viewer_addon_workflow.md#open-the-saved-bindingsite-case-h) · [Site picking](viewer_addon_workflow.md#pick-site-centers-in-the-canvas) · [MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366) |
+| Authoring and modeling | Explicit coordinates, molecular anchors, oriented disks, aligned, aligned-clique and rigid consensus, per-site picking and confirmed placement on a work plane are available. The Case H Python and panel paths preserve the region, context and retained projection. | Carry work-plane authoring into exact-candidate qualification. The canvas previews position; assess in-canvas orientation and sizing in a separate usability review. [Case H panel](viewer_addon_workflow.md#open-the-saved-bindingsite-case-h) · [Site picking](viewer_addon_workflow.md#pick-site-centers-in-the-canvas) · [Placement](viewer_addon_workflow.md#place-a-site-on-a-work-plane) |
 | Evaluation and comparison | Placed and fitted pose inspection, site-level comparison, saved ranking and comparison replay. The exact local wheels pass the public Python route and native Qt rendering of the evaluated state in an independent pose. | Carry pose and evidence inspection into installed qualification for the selected candidate. [Pose chemistry](viewer_addon_workflow.md#display-an-evaluated-chemical-state) |
 | Screening and validation | Prepared screening has interrupt, recover and export evidence. The three-record PubChem3D pilot, paired-run metrics, retrospective thresholds and leave-one-out evidence are available. | Broader acquisition and collection handling remain provider work. [MolSysMT #646](https://git.uibcdf.org/MolI/molsysmt/issues/646) · [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664) |
 | Reproducibility and delivery | Portable validation passed scoped source, browser, installed-wheel and Qt receiving on the recorded revisions. | Combine the exact candidate, provider and artifact receipts, and complete the scheduled source and installed checks. [Portable validation](viewer_addon_workflow.md#share-and-reopen-validation-evidence) · [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) |
@@ -646,8 +646,8 @@ and Redo. Its tests distinguish a restored shape from a new shape with the
 same label and check a second shape reconstructed by Undo. For #366, the
 first delivery enables stable picks of individual glyphs within a batch
 and is present in the same revision.
-Free placement follows with an explicit plane or depth rule and a preview
-with physical units. PharmacophoreMT commits the model change on confirmation.
+The next provider increment supplies an explicit plane and a preview with
+physical units. PharmacophoreMT commits the model change on confirmation.
 [Independent result card](https://git.uibcdf.org/MolI/molsysviewer/issues/362) ·
 [Logical shape reference](https://git.uibcdf.org/MolI/molsysviewer/issues/375) ·
 [Canvas selection and placement](https://git.uibcdf.org/MolI/molsysviewer/issues/366)
@@ -656,16 +656,16 @@ The addon receives the logical reference on the two-model Studio history
 case. The restored figure, its untouched witness and the new same-tag
 figure each exercise a distinct ownership check. The site-center batch
 receives the exact glyph key and opens the site from the registered model
-revision. Free placement follows under #366.
+revision.
 [Site-center picking](viewer_addon_workflow.md#pick-site-centers-in-the-canvas)
 [Viewer handoff](https://git.uibcdf.org/MolI/molsysviewer/src/commit/65233aa3515f57fa6cebcc07036ab70ab8d9d2cd/devguide/checkpoints.md#shape-identity-across-undo-and-redo)
 
 Viewer `8fbb17e` supplies `view.addons.manager.point_placement`. The addon
-will declare the plane in molecular coordinates with length units, retain
-the chosen model revision while the preview moves and pass a confirmed
-position to native site authoring. Check the primary and external canvas,
-empty and loaded views, single confirmation, cancellation and a change of
-structure before confirmation.
+declares a plane in molecular coordinates with length units, retains the
+chosen model revision while the preview moves and passes the confirmed
+position to native site authoring. This first workflow defines direction
+and size in the form or Python before arming the canvas.
+[Placement evidence](viewer_addon_workflow.md#place-a-site-on-a-work-plane) ·
 [Work-plane placement contract](https://git.uibcdf.org/MolI/molsysviewer/src/commit/8fbb17ebf67e2bb714e8d75b2f965af0cd999f15/docs/content/developer/addons.md#placing-a-point-on-a-work-plane)
 
 Viewer #367 delivered explicit chemical-state projection in `44893ded`.
