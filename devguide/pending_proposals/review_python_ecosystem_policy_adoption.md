@@ -14,14 +14,22 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Independent saved-reader argument control — 2026-11-28
+
+The ten decorated `ScreeningRunView` read and export operations expose the
+explicit keyword-only control. The
+[reader evidence](../public_prepared_runs.md#independent-reader-argument-control--2026-11-28)
+covers whole-file verification, explicit legacy admission, ranking and
+exclusive export in both modes, with scientific imports blocked in the fresh
+reader probes. Next audit the companion's writer, `ScreeningRunStore`, with
+its exact binding and retained attempt checks. Broader adoption remains partial.
+
 ## Prepared-input iterator argument control — 2026-11-28
 
 The [prepared-input iterator](../public_prepared_screening.md#explicit-argument-control--2026-11-28)
 admits keyword-only `skip_digestion=False`. Controls cover early refusal,
 independent evaluator admission, one-entry pulls and native failure records.
-Review the independent `ScreeningRunView` public contract next, including its
-existing keyword refusal tests and its provider-free reading boundary.
-Broader adoption remains partial.
+See the subsequent [saved reader increment](#independent-saved-reader-argument-control--2026-11-28).
 
 ## Local prepared-worker boolean admission — 2026-11-28
 

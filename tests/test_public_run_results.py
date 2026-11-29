@@ -303,13 +303,19 @@ class TestPublicRunResults(unittest.TestCase):
     def test_legacy_read_requires_explicit_opt_in_and_never_migrates_bytes(self):
         self.create_legacy()
         before = self.directory_bytes()
-        with self.assertRaises(ValueError):
-            ScreeningRunView.open(self.path)
-        with ScreeningRunView.open(self.path, allow_legacy=True) as view:
-            self.assertEqual(
-                view.configuration["format"], "pharmacophoremt.reference-ledger@1"
-            )
-            self.assertEqual(list(view.results()), [self.outcome("alpha")])
+        for skip in (False, True):
+            with self.subTest(skip=skip):
+                with self.assertRaises(ScreeningRunError) as refused:
+                    ScreeningRunView.open(self.path, skip_digestion=skip)
+                self.assertEqual(refused.exception.code, "PHMT-E201")
+                with ScreeningRunView.open(
+                    self.path, allow_legacy=True, skip_digestion=skip
+                ) as view:
+                    self.assertEqual(
+                        view.configuration["format"],
+                        "pharmacophoremt.reference-ledger@1",
+                    )
+                    self.assertEqual(list(view.results()), [self.outcome("alpha")])
         self.assertEqual(self.directory_bytes(), before)
 
     def test_new_writer_cannot_resume_legacy_even_with_identical_query_and_manifest(
@@ -363,8 +369,9 @@ class TestPublicRunResults(unittest.TestCase):
                         (key,),
                     )
                 before = self.directory_bytes()
-                with self.assertRaises(ValueError):
-                    ScreeningRunView.open(self.path)
+                for skip in (False, True):
+                    with self.subTest(skip=skip), self.assertRaises(ScreeningRunError):
+                        ScreeningRunView.open(self.path, skip_digestion=skip)
                 self.assertEqual(self.directory_bytes(), before)
 
     def test_empty_manifest_is_work_complete_without_scored_or_failed_work(self):
@@ -401,19 +408,36 @@ class TestPublicRunResults(unittest.TestCase):
         self.create_partial()
         before = self.directory_bytes()
         with ScreeningRunView.open(self.path) as view:
-            for limit in [-1, True, 0.5]:
-                with self.subTest(limit=limit), self.assertRaises(ValueError):
-                    view.top_results(score_method=CRITERION, limit=limit)
-            with self.assertRaises(ValueError):
-                view.summary(score_method="seeded_hit@1")
-            for extra in [
-                {"skip_digestion": True},
-                {"skip_digestion": False},
-                {"typo": True},
-            ]:
-                with self.subTest(extra=extra), self.assertRaises(TypeError):
-                    view.summary(score_method=CRITERION, **extra)
+            for skip in (False, True):
+                with self.subTest(skip=skip):
+                    for limit in [-1, True, 0.5]:
+                        with (
+                            self.subTest(limit=limit),
+                            self.assertRaises(ScreeningRunError),
+                        ):
+                            view.top_results(
+                                score_method=CRITERION, limit=limit, skip_digestion=skip
+                            )
+                    with self.assertRaisesRegex(
+                        ScreeningRunError, "differs from saved execution"
+                    ):
+                        view.summary(score_method="seeded_hit@1", skip_digestion=skip)
+                    with self.assertRaises(TypeError):
+                        view.summary(
+                            score_method=CRITERION, typo=True, skip_digestion=skip
+                        )
         self.assertEqual(self.directory_bytes(), before)
+
+    def test_invalid_digestion_control_precedes_database_open(self):
+        for flag in (1, "yes", None):
+            with self.subTest(flag=flag):
+                with self.assertRaisesRegex(
+                    ScreeningRunError, "skip_digestion"
+                ) as refused:
+                    ScreeningRunView.open(self.path, skip_digestion=flag)
+                self.assertEqual(refused.exception.code, "PHMT-E201")
+                self.assertIsNone(refused.exception.__cause__)
+        self.assertFalse(self.path.exists())
 
     def test_storage_refusal_has_a_catalog_code_and_retains_the_sqlite_cause(self):
         with self.assertRaises(ScreeningRunError) as refused:
@@ -424,13 +448,19 @@ class TestPublicRunResults(unittest.TestCase):
 
     def test_invalid_legacy_admission_is_refused_before_opening_a_missing_file(self):
         for flag in ["yes", 1, None]:
-            with (
-                self.subTest(flag=flag),
-                self.assertRaises(ScreeningRunError) as refused,
-            ):
-                ScreeningRunView.open(self.path, allow_legacy=flag)
-            self.assertEqual(refused.exception.code, "PHMT-E201")
-            self.assertIsNone(refused.exception.__cause__)
+            for skip in (False, True):
+                with self.subTest(flag=flag, skip=skip):
+                    with self.assertRaisesRegex(
+                        ScreeningRunError, "allow_legacy"
+                    ) as refused:
+                        ScreeningRunView.open(
+                            self.path, allow_legacy=flag, skip_digestion=skip
+                        )
+                    self.assertEqual(refused.exception.code, "PHMT-E201")
+                    if skip:
+                        self.assertIsInstance(refused.exception.__cause__, ValueError)
+                    else:
+                        self.assertIsNone(refused.exception.__cause__)
         self.assertFalse(self.path.exists())
 
     def test_closed_view_cannot_read_and_writer_ownership_is_released(self):
@@ -456,13 +486,21 @@ class TestPublicRunResults(unittest.TestCase):
         result = self.fresh(
             """
 from pharmacophoremt_results import ScreeningRunView
-with ScreeningRunView.open(sys.argv[1]) as view:
-    assert view.configuration['context']['producer']['version'] == 'original-producer-0.1'
-    assert view.query_bytes == b'{"original":"private saved query geometry"}\\n'
-    assert view.summary(score_method='checked_pose_coverage@1')['counts']['scored_work'] == 3
-    saved = list(view.results())
-    assert saved[0]['native_result']['producer']['version'] == 'original-native-0.1'
-    assert len(saved) == 4
+def read(skip):
+    options = {'skip_digestion': skip}
+    with ScreeningRunView.open(sys.argv[1], **options) as view:
+        assert view.configuration['context']['producer']['version'] == 'original-producer-0.1'
+        assert view.query_bytes == b'{"original":"private saved query geometry"}\\n'
+        summary = view.summary(score_method='checked_pose_coverage@1', **options)
+        assert summary['counts']['scored_work'] == 3
+        saved = list(view.results(**options))
+        assert saved[0]['native_result']['producer']['version'] == 'original-native-0.1'
+        assert len(saved) == 4
+        return (summary, saved, view.progress(**options),
+                view.top_results(score_method='checked_pose_coverage@1', limit=2, **options),
+                list(view.work_items(status='pending', **options)),
+                view.work_item('alpha', **options), list(view.source_items(**options)))
+assert read(False) == read(True)
 assert not any(name.split('.')[0] in blocked for name in sys.modules)
 """,
             self.path,

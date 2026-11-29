@@ -4,6 +4,11 @@ Use `ScreeningRunView.work_items()` to inspect every declared work item, includi
 pending work. Use `summarize_screening_run` to analyze a labelled original cohort
 without molecular access, another search or changes to saved evidence.
 
+The reader's opening, inspection and export operations accept keyword-only
+`skip_digestion=False`. Use the default for ordinary calls. With a literal
+`True`, use canonical arguments. Saved-file verification and exclusive
+export publication still apply.
+
 For a terminal preview of those mappings, use the
 [paged work inspection command](recoverable_prepared_screening.md#inspect-declared-work-in-pages).
 It includes unconfirmed work; the command does not infer labels or cohort indices.

@@ -175,12 +175,13 @@ class TestPublicRunExports(unittest.TestCase):
         ):
             for path in (existing, directory, symlink, broken, self.path):
                 for method in (view.to_jsonl, view.to_csv):
-                    with self.subTest(path=path, method=method.__name__):
-                        with self.assertRaises(ScreeningRunError) as caught:
-                            method(path)
-                        self.assertIsInstance(
-                            caught.exception.__cause__, FileExistsError
-                        )
+                    for skip in (False, True):
+                        with self.subTest(path=path, method=method.__name__, skip=skip):
+                            with self.assertRaises(ScreeningRunError) as caught:
+                                method(path, skip_digestion=skip)
+                            self.assertIsInstance(
+                                caught.exception.__cause__, FileExistsError
+                            )
             read.assert_not_called()
         self.assertEqual(existing.read_bytes(), b"caller-owned")
         self.assertTrue(symlink.is_symlink() and broken.is_symlink())
@@ -212,8 +213,8 @@ class TestPublicRunExports(unittest.TestCase):
             for method in (view.to_jsonl, view.to_csv):
                 for extra in (
                     {"typo": True},
-                    {"skip_digestion": True},
-                    {"skip_digestion": False},
+                    {"typo": True, "skip_digestion": True},
+                    {"typo": True, "skip_digestion": False},
                 ):
                     with self.assertRaises(TypeError):
                         method(self.root / "new", **extra)
@@ -221,8 +222,10 @@ class TestPublicRunExports(unittest.TestCase):
                     with self.assertRaises(ScreeningRunError):
                         method(bad_path)
         for method in (view.to_jsonl, view.to_csv):
-            with self.assertRaises(ScreeningRunError):
-                method(self.root / "new")
+            for skip in (False, True):
+                with self.subTest(method=method.__name__, skip=skip):
+                    with self.assertRaises(ScreeningRunError):
+                        method(self.root / "new", skip_digestion=skip)
         self.assertEqual(self.fixture.directory_bytes(), before)
 
     def test_missing_parent_is_refused_without_creating_directories(self):
@@ -376,9 +379,16 @@ class TestPublicRunExports(unittest.TestCase):
 import json
 from pathlib import Path
 from pharmacophoremt_results import ScreeningRunView
-with ScreeningRunView.open(sys.argv[1]) as view:
+root = Path(sys.argv[2])
+with ScreeningRunView.open(sys.argv[1], skip_digestion=True) as view:
     for file_format in ['csv', 'jsonl']:
-        receipt = getattr(view, 'to_' + file_format)(Path(sys.argv[2]) / ('fresh.' + file_format))
+        export = getattr(view, 'to_' + file_format)
+        ordinary = root / ('ordinary.' + file_format)
+        expert = root / ('expert.' + file_format)
+        receipt = export(ordinary)
+        explicit = export(expert, skip_digestion=True)
+        assert ordinary.read_bytes() == expert.read_bytes()
+        assert dict(explicit, path=receipt['path']) == receipt
         assert receipt['exported_records'] == 4 and receipt['pending_work'] == 1
         assert receipt['configuration']['context']['producer']['version'] == 'original-producer-0.1'
 assert not any(name.split('.')[0] in blocked for name in sys.modules)

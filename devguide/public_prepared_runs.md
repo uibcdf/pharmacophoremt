@@ -138,6 +138,40 @@ took 39.54 seconds on one CPU and one numerical thread with `nice 10` and idle
 I/O priority. The 2 GiB unit peaked at 644.6 MiB with zero swap. The baseline
 log, final log and JUnit XML are in `build/phmt-local-worker-arguments-20261128/`.
 
+## Independent reader argument control — 2026-11-28
+
+The ten decorated `ScreeningRunView` operations expose keyword-only
+`skip_digestion=False` for opening, work and source inspection, progress,
+summary, ranking, iteration and JSONL/CSV export. The independent companion's
+registry checks that the flag is a Python boolean and reports invalid values
+with `PHMT-E201`. A literal `True` skips the selected method's argument
+digestion. Callers using it supply canonical paths, filters and criteria.
+
+Both modes verify the complete saved database at open, including unpublished
+attempts and outcomes outside the requested ranking. Legacy files still
+require `allow_legacy=True`. Ranked inspection enforces the saved criterion
+and valid limits. JSONL and CSV exports retain exclusive publication and their
+original receipt format. The reader and exporter keep their independent
+standard-library storage layer and require no scientific imports.
+[User recipe](../docs/content/cookbook/saved_run_analysis.md)
+
+Five focused baseline cases failed at `bc17257` when the control was absent.
+After the change, 260 selected source cases passed. The guarded subprocesses
+obtained identical read projections and byte-identical CSV/JSONL files in
+both modes, with matching receipts apart from their output paths. The
+selection also exercised the saved-run CLI, cohort analysis and comparison,
+and a prepared run reopened and exported through the panel.
+
+The source selection used Python 3.14.10 in `MolI_dev@3.14`, Pytest Receptor
+1.2.0, ArgDigest `81f1c55`, SMonitor `39b93d4` with existing local changes, and
+the isolated MolSysMT `be9aadc06` and MolSysViewer `8fbb17e` roots. It took
+32.78 seconds on one CPU and one numerical thread with `nice 10` and idle I/O.
+The 2 GiB unit peaked at 431.9 MiB with zero swap. Logs and JUnit XML are in
+`build/phmt-saved-reader-arguments-20261128/`. Full exact-candidate validation
+is tracked in [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+Ruff, the developer report checks and strict Sphinx HTML passed. The build
+used current source with the existing editable version metadata.
+
 ## Version and compatibility contracts
 
 New public stores write `pharmacophoremt.screening-run@1`. The legacy

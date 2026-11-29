@@ -76,6 +76,12 @@ def _boolean(value):
     return value
 
 
+def _skip_control(value):
+    if type(value) is not bool:
+        _error("skip_digestion", "expected a boolean")
+    return value
+
+
 def _status(value):
     try:
         return _validate_work_status(value)
@@ -107,6 +113,7 @@ ARGUMENT_DIGESTERS = {
     "score_method": _criterion,
     "limit": _nonnegative,
     "allow_legacy": _boolean,
+    "skip_digestion": _skip_control,
     "status": _status,
     "source_key": _source_key,
 }

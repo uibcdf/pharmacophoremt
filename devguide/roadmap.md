@@ -37,11 +37,13 @@ planning, recovery and result inspection. Binding checks and independent
 evaluator admission apply in both modes. The local worker validates its
 boolean control while retaining its bounded execution and recovery contract.
 The prepared-input iterator now exposes the control while preserving lazy
-source access and independent evaluator admission. The API audit continues
-with the independent saved-results reader.
+source access and independent evaluator admission. The independent reader
+admits it while verifying stored evidence and preserving export semantics.
+The API audit continues with the saved-results writer.
 [Native contract and evidence](public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28) ·
 [Local worker evidence](public_prepared_runs.md#local-prepared-worker-boolean-admission--2026-11-28) ·
-[Iterator evidence](public_prepared_screening.md#explicit-argument-control--2026-11-28)
+[Iterator evidence](public_prepared_screening.md#explicit-argument-control--2026-11-28) ·
+[Reader evidence](public_prepared_runs.md#independent-reader-argument-control--2026-11-28)
 
 The existing-view journey now verifies that replacing a source or changing
 its structure requires a new review. The earlier evaluation remains readable,

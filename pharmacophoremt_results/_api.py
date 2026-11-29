@@ -255,6 +255,10 @@ class ScreeningRunView:
     The view remains fixed until closure and never executes stored code, loads
     molecular/citation providers, recomputes scores or creates attribution.
 
+    Opening, inspection and export accept keyword-only ``skip_digestion=False``.
+    With literal ``True``, callers supply canonical arguments. Saved-file
+    verification, result checks and exclusive export publication still apply.
+
     Counts describe declared work, not independent compounds. Top results cover
     observed scored work only; valid zero negatives remain scored and failures
     remain unscored. Selection scans outcomes and retains at most K payloads;
@@ -273,7 +277,7 @@ class ScreeningRunView:
     @classmethod
     @signal(tags=["results", "read", "open"])
     @arg_digest(config=config("ScreeningRunView.open"))
-    def open(cls, path, *, allow_legacy=False):
+    def open(cls, path, *, allow_legacy=False, skip_digestion=False):
         """Read public v1 files, optionally admitting the old reference format.
 
         ``allow_legacy=True`` permits read-only inspection of
@@ -301,7 +305,7 @@ class ScreeningRunView:
 
     @signal(tags=["results", "read", "manifest"])
     @arg_digest(config=config("ScreeningRunView.work_items"))
-    def work_items(self, *, status=None, source_key=None):
+    def work_items(self, *, status=None, source_key=None, skip_digestion=False):
         """Stream detached declared work, including pending/unpublished entries.
 
         Each record contains manifest_ordinal, work_key, source_key and
@@ -332,7 +336,7 @@ class ScreeningRunView:
 
     @signal(tags=["results", "read", "sources"])
     @arg_digest(config=config("ScreeningRunView.source_items"))
-    def source_items(self):
+    def source_items(self, *, skip_digestion=False):
         """Browse exact original source labels in first manifest encounter order.
 
         Yield detached source_key, first_manifest_ordinal and declared_work
@@ -353,7 +357,7 @@ class ScreeningRunView:
 
     @signal(tags=["results", "read", "work"])
     @arg_digest(config=config("ScreeningRunView.work_item"))
-    def work_item(self, work_key):
+    def work_item(self, work_key, *, skip_digestion=False):
         """Inspect one exact work key and its original confirmed evidence.
 
         Return detached original run/work identity, manifest mapping, confirmed
@@ -373,7 +377,7 @@ class ScreeningRunView:
 
     @signal(tags=["results", "read", "progress"])
     @arg_digest(config=config("ScreeningRunView.progress"))
-    def progress(self):
+    def progress(self, *, skip_digestion=False):
         """Inspect saved work and attempts without choosing a ranking criterion.
 
         Returns detached run/parent IDs, ``counts``, ``attempts`` and
@@ -396,7 +400,7 @@ class ScreeningRunView:
 
     @signal(tags=["results", "read", "summary"])
     @arg_digest(config=config("ScreeningRunView.summary"))
-    def summary(self, *, score_method):
+    def summary(self, *, score_method, skip_digestion=False):
         """Count confirmed/failed/pending work and retained attempts separately."""
         return _invoke(
             "summarize saved work", self._view.summary, score_method=score_method
@@ -404,7 +408,7 @@ class ScreeningRunView:
 
     @signal(tags=["results", "read", "rank"])
     @arg_digest(config=config("ScreeningRunView.top_results"))
-    def top_results(self, *, score_method, limit):
+    def top_results(self, *, score_method, limit, skip_digestion=False):
         """Select observed scores descending, with original manifest order for ties."""
         return _invoke(
             "rank observed work",
@@ -414,13 +418,13 @@ class ScreeningRunView:
         )
 
     @arg_digest(config=config("ScreeningRunView.results"))
-    def results(self):
+    def results(self, *, skip_digestion=False):
         """Iterate detached full confirmed outcomes in manifest order."""
         return _iterate("read original outcomes", self._view.results())
 
     @signal(tags=["results", "export", "jsonl"])
     @arg_digest(config=config("ScreeningRunView.to_jsonl"))
-    def to_jsonl(self, path):
+    def to_jsonl(self, path, *, skip_digestion=False):
         """Export every confirmed original outcome to a fresh UTF-8 JSONL file.
 
         Parameters
@@ -457,7 +461,7 @@ class ScreeningRunView:
 
     @signal(tags=["results", "export", "csv"])
     @arg_digest(config=config("ScreeningRunView.to_csv"))
-    def to_csv(self, path):
+    def to_csv(self, path, *, skip_digestion=False):
         """Export a complete scalar result table to a fresh UTF-8 CSV file.
 
         Parameters
