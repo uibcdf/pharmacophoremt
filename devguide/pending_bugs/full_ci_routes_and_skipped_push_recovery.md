@@ -59,10 +59,12 @@ installed delivery retain their own validation scope.
 
 Focused local qualification covers prepared-run argument admission at
 `8a165bb`, local worker boolean validation at `f3b9b76`, prepared-input
-iterator admission at `bc17257` and the independent reader. The
+iterator admission at `bc17257`, independent reader admission at `9b53208`
+and the independent writer. The
 [native API and worker receipts](../public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28)
-[iterator receipt](../public_prepared_screening.md#explicit-argument-control--2026-11-28) and
-[reader receipt](../public_prepared_runs.md#independent-reader-argument-control--2026-11-28)
+[iterator receipt](../public_prepared_screening.md#explicit-argument-control--2026-11-28),
+[reader receipt](../public_prepared_runs.md#independent-reader-argument-control--2026-11-28) and
+[writer receipt](../public_prepared_runs.md#independent-writer-argument-control--2026-11-28)
 give their separate source scopes. Full source and installed checks for a
 later candidate await the next authorized Ixtlilton checkpoint.
 

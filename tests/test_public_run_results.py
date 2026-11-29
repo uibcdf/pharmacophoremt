@@ -73,13 +73,14 @@ class TestPublicRunResults(unittest.TestCase):
         arguments.update(overrides)
         return ScreeningRunStore.create(self.path, **arguments)
 
-    def reopen(self):
-        return ScreeningRunStore.open(
-            self.path,
-            query_bytes=self.query,
-            context=self.context,
-            manifest_path=self.manifest,
-        )
+    def reopen(self, **overrides):
+        arguments = {
+            "query_bytes": self.query,
+            "context": self.context,
+            "manifest_path": self.manifest,
+        }
+        arguments.update(overrides)
+        return ScreeningRunStore.open(self.path, **arguments)
 
     def outcome(self, key, *, score=0.75, status="matched"):
         mapping = next(row for row in self.mapping if row["work_key"] == key)
@@ -323,8 +324,9 @@ class TestPublicRunResults(unittest.TestCase):
     ):
         self.create_legacy()
         before = self.directory_bytes()
-        with self.assertRaises(ValueError):
-            self.reopen()
+        for skip in (False, True):
+            with self.subTest(skip=skip), self.assertRaises(ScreeningRunError):
+                self.reopen(skip_digestion=skip)
         self.assertEqual(self.directory_bytes(), before)
 
     def test_confirmed_failure_stays_unscored_and_requires_a_new_run_for_retry(self):
@@ -355,6 +357,52 @@ class TestPublicRunResults(unittest.TestCase):
             self.assertEqual(
                 [row["committed"] for row in ledger.attempts("alpha")], [False, True]
             )
+
+    def test_expert_writer_preserves_attempts_after_refused_mutations(self):
+        options = {"skip_digestion": True}
+        with self.create(**options) as store:
+            first = store.begin("alpha", **options)
+            second = store.begin("alpha", **options)
+            with self.assertRaisesRegex(ScreeningRunError, "checksum mismatch"):
+                store.publish(first, **options)
+            with self.assertRaisesRegex(ScreeningRunError, "mapping mismatch"):
+                store.stage(first, self.outcome("beta"), **options)
+            self.assertEqual(
+                store.progress(**options)["attempts"],
+                {"started": 2, "staged": 0, "committed": 0},
+            )
+            original = self.outcome("alpha")
+            conflict = self.outcome("alpha", score=0.5)
+            store.stage(first, original, **options)
+            with self.assertRaisesRegex(ScreeningRunError, "different staged payload"):
+                store.stage(first, conflict, **options)
+            store.stage(second, conflict, **options)
+            self.assertTrue(store.publish(first, **options))
+            self.assertFalse(store.publish(first, **options))
+            with self.assertRaisesRegex(
+                ScreeningRunError, "conflicting committed outcome"
+            ):
+                store.publish(second, **options)
+            self.assertEqual(store.committed("alpha", **options), original)
+            self.assertEqual(
+                store.progress(**options)["attempts"],
+                {"started": 2, "staged": 2, "committed": 1},
+            )
+        with self.reopen(**options) as store:
+            self.assertEqual(list(store.results(**options)), [original])
+        before = self.path.read_bytes()
+        with self.assertRaises(ScreeningRunError) as refused:
+            self.create(**options)
+        self.assertIsInstance(refused.exception.__cause__, FileExistsError)
+        self.assertEqual(self.path.read_bytes(), before)
+
+    def test_invalid_writer_control_precedes_database_access(self):
+        for operation in (self.create, self.reopen):
+            for flag in (1, "yes", None):
+                with self.subTest(operation=operation.__name__, flag=flag):
+                    with self.assertRaisesRegex(ScreeningRunError, "skip_digestion"):
+                        operation(skip_digestion=flag)
+                    self.assertFalse(self.path.exists())
 
     def test_corruption_outside_requested_top_result_and_staged_attempt_is_refused(
         self,
@@ -507,6 +555,42 @@ assert not any(name.split('.')[0] in blocked for name in sys.modules)
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(self.directory_bytes(), before)
+
+    def test_fresh_public_writer_supports_both_digestion_modes(self):
+        result = self.fresh(
+            """
+import json
+from pathlib import Path
+from pharmacophoremt_results import ScreeningRunStore
+
+manifest = Path(sys.argv[1])
+row = json.loads(manifest.read_text().splitlines()[0])
+criterion = 'checked_pose_coverage@1'
+bindings = {'query_bytes': b'query', 'context': {}, 'manifest_path': manifest}
+outcome = dict(row, ranking_score=0, score_method=criterion,
+               native_result={'pose_id': row['work_key'], 'status': 'not_matched'})
+
+def write(skip):
+    path = manifest.with_name(f'writer-{skip}.sqlite3')
+    options = {'skip_digestion': skip}
+    with ScreeningRunStore.create(path, run_id='run:portable', **bindings, **options) as store:
+        assert store.expected(0, **options) == row
+        attempt = store.begin(row['work_key'], **options)
+        store.stage(attempt, outcome, **options)
+        assert store.committed(row['work_key'], **options) is None
+    with ScreeningRunStore.open(path, **bindings, **options) as store:
+        assert store.publish(attempt, **options)
+        assert store.committed(row['work_key'], **options) == outcome
+        return (list(store.results(**options)), list(store.attempts(row['work_key'], **options)),
+                store.progress(**options), store.summary(score_method=criterion, **options),
+                store.top_results(score_method=criterion, limit=1, **options))
+
+assert write(False) == write(True)
+assert not any(name.split('.')[0] in blocked for name in sys.modules)
+""",
+            self.manifest,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_public_module_command_emits_only_bounded_scalar_observations(self):
         self.create_partial()

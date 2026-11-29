@@ -25,6 +25,9 @@ options before the first pull, and the caller's input stays lazy in both modes.
 The independent reader now exposes the control when opening, inspecting and
 exporting saved screening results. Both modes verify the database and preserve
 exclusive export publication. [Reader contract and evidence](public_prepared_runs.md#independent-reader-argument-control--2026-11-28)
+The independent writer also exposes the control. Both modes preserve the
+exact reopen binding, retained attempts and exclusive creation.
+[Writer contract and evidence](public_prepared_runs.md#independent-writer-argument-control--2026-11-28)
 
 The internal `0.8.0` tag at `60d1e01` passed the complete manual Linux
 source run in Ixtlilton with 5,940 cases and 190 subtests. Five controls passed
@@ -73,9 +76,9 @@ analytical rehearsal.
 [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
 
 With the capsule and participant pending, continue the
-[API audit](pending_proposals/review_python_ecosystem_policy_adoption.md#independent-saved-reader-argument-control--2026-11-28)
-at the `ScreeningRunStore` writer, including binding checks, attempt admission
-and publication.
+[API audit](pending_proposals/review_python_ecosystem_policy_adoption.md#independent-saved-writer-argument-control--2026-11-28)
+at the companion's `canonical_json()` boundary. Keep its finite JSON, string
+key and independent import contracts.
 
 ## 0.7.0 development tag — 2026-11-25
 

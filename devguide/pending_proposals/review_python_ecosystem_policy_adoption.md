@@ -14,6 +14,14 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Independent saved-writer argument control — 2026-11-28
+
+The [writer increment](../public_prepared_runs.md#independent-writer-argument-control--2026-11-28)
+exposes the control on its 12 decorated operations. Exact reopen binding and
+attempt publication remain enforced in both modes. Review the companion's
+`canonical_json()` boundary next, including finite values, string keys and
+its provider-free import contract. Broader adoption remains partial.
+
 ## Independent saved-reader argument control — 2026-11-28
 
 The ten decorated `ScreeningRunView` read and export operations expose the
@@ -21,8 +29,7 @@ explicit keyword-only control. The
 [reader evidence](../public_prepared_runs.md#independent-reader-argument-control--2026-11-28)
 covers whole-file verification, explicit legacy admission, ranking and
 exclusive export in both modes, with scientific imports blocked in the fresh
-reader probes. Next audit the companion's writer, `ScreeningRunStore`, with
-its exact binding and retained attempt checks. Broader adoption remains partial.
+reader probes. See the subsequent [writer increment](#independent-saved-writer-argument-control--2026-11-28).
 
 ## Prepared-input iterator argument control — 2026-11-28
 

@@ -9,6 +9,11 @@ The reader's opening, inspection and export operations accept keyword-only
 `True`, use canonical arguments. Saved-file verification and exclusive
 export publication still apply.
 
+The writer, `ScreeningRunStore`, accepts the same keyword for creation,
+reopening, attempt operations and inspection. With either value it checks the
+saved query, context and ordered manifest on reopening. Publication confirms
+only a valid staged outcome.
+
 For a terminal preview of those mappings, use the
 [paged work inspection command](recoverable_prepared_screening.md#inspect-declared-work-in-pages).
 It includes unconfirmed work; the command does not infer labels or cohort indices.

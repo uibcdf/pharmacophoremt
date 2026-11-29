@@ -61,6 +61,10 @@ class ScreeningRunStore:
     query, context and original ordered manifest identities. Neither operation
     loads molecular providers, validates molecular preparation or runs a query.
 
+    Creation, reopening, attempt operations and inspection accept keyword-only
+    ``skip_digestion=False``. With literal ``True``, callers supply canonical
+    arguments. The writer still verifies run bindings and attempt transitions.
+
     Begin, stage and publish are separate retained transactions. Only publication
     confirms a terminal outcome. Confirmed failures stay unscored and immutable;
     retry or changed settings require a new run, optionally linked by parent ID.
@@ -93,6 +97,7 @@ class ScreeningRunStore:
         context,
         manifest_path,
         parent_run_id=None,
+        skip_digestion=False,
     ):
         """Create a fresh run from exact query bytes and a three-key JSONL manifest.
 
@@ -118,7 +123,7 @@ class ScreeningRunStore:
     @classmethod
     @signal(tags=["results", "run", "reopen"])
     @arg_digest(config=config("ScreeningRunStore.open"))
-    def open(cls, path, *, query_bytes, context, manifest_path):
+    def open(cls, path, *, query_bytes, context, manifest_path, skip_digestion=False):
         """Reopen the same public-format run, checking bindings before mutation.
 
         An incompatible saved binding raises ``ScreeningRunError`` with
@@ -166,44 +171,44 @@ class ScreeningRunStore:
         )
 
     @arg_digest(config=config("ScreeningRunStore.expected"))
-    def expected(self, ordinal):
+    def expected(self, ordinal, *, skip_digestion=False):
         """Return one ordered three-key mapping, or None after declared work."""
         return _invoke("read declared work", self._ledger.expected, ordinal)
 
     @arg_digest(config=config("ScreeningRunStore.begin"))
-    def begin(self, work_key):
+    def begin(self, work_key, *, skip_digestion=False):
         """Retain a new unpublished attempt for a known unconfirmed work key."""
         return _invoke("begin an attempt", self._ledger.begin, work_key)
 
     @arg_digest(config=config("ScreeningRunStore.stage"))
-    def stage(self, attempt_id, outcome):
+    def stage(self, attempt_id, outcome, *, skip_digestion=False):
         """Stage detached canonical evidence without confirming its visibility."""
         return _invoke("stage an outcome", self._ledger.stage, attempt_id, outcome)
 
     @signal(tags=["results", "run", "confirm"])
     @arg_digest(config=config("ScreeningRunStore.publish"))
-    def publish(self, attempt_id):
+    def publish(self, attempt_id, *, skip_digestion=False):
         """Confirm one outcome atomically; identical republication returns False."""
         return _invoke("confirm an outcome", self._ledger.publish, attempt_id)
 
     @arg_digest(config=config("ScreeningRunStore.committed"))
-    def committed(self, work_key):
+    def committed(self, work_key, *, skip_digestion=False):
         """Detach a confirmed outcome, or None while that work is pending."""
         return _invoke("read a confirmed outcome", self._ledger.committed, work_key)
 
     @arg_digest(config=config("ScreeningRunStore.results"))
-    def results(self):
+    def results(self, *, skip_digestion=False):
         """Iterate all confirmed original outcomes in declared manifest order."""
         return _iterate("read saved outcomes", self._ledger.results())
 
     @arg_digest(config=config("ScreeningRunStore.attempts"))
-    def attempts(self, work_key):
+    def attempts(self, work_key, *, skip_digestion=False):
         """Iterate retained attempt states for one known work key."""
         return _iterate("read retained attempts", self._ledger.attempts(work_key))
 
     @signal(tags=["results", "run", "progress"])
     @arg_digest(config=config("ScreeningRunStore.progress"))
-    def progress(self):
+    def progress(self, *, skip_digestion=False):
         """Count confirmed/pending work and attempts between writes, without ranking.
 
         Use this owned writer connection; a separate read view requires closing
@@ -215,7 +220,7 @@ class ScreeningRunStore:
 
     @signal(tags=["results", "run", "summary"])
     @arg_digest(config=config("ScreeningRunStore.summary"))
-    def summary(self, *, score_method):
+    def summary(self, *, score_method, skip_digestion=False):
         """Inspect work coverage between writes using the caller-owned connection."""
         return _invoke(
             "summarize saved work",
@@ -225,7 +230,7 @@ class ScreeningRunStore:
 
     @signal(tags=["results", "run", "rank"])
     @arg_digest(config=config("ScreeningRunStore.top_results"))
-    def top_results(self, *, score_method, limit):
+    def top_results(self, *, score_method, limit, skip_digestion=False):
         """Inspect observed ranks between writes, retaining at most limit payloads."""
         return _invoke(
             "rank observed work",

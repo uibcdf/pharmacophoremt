@@ -235,6 +235,7 @@ def test_invalid_plan_is_refused_before_creating_a_run(prepared_run):
         ("guided", {"skip_digestion": False}),
         ("guided", {"skip_digestion": True}),
         ("expert", {}),
+        ("expert", {"skip_digestion": True}),
     ],
 )
 @pytest.mark.parametrize(
@@ -280,6 +281,7 @@ def test_reopen_reports_the_incompatible_saved_binding(
                 query_bytes=plan.query_bytes,
                 context=plan.context,
                 manifest_path=manifest,
+                **control,
             )
 
     error = refused.value

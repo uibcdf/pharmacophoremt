@@ -172,6 +172,39 @@ is tracked in [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/4
 Ruff, the developer report checks and strict Sphinx HTML passed. The build
 used current source with the existing editable version metadata.
 
+## Independent writer argument control — 2026-11-28
+
+The 12 decorated `ScreeningRunStore` operations expose keyword-only
+`skip_digestion=False`. They reuse the independent companion's boolean digester
+and `PHMT-E201` diagnostics. A literal `True` bypasses argument digestion for
+the selected call and expects canonical arguments. Writer admission still
+requires exact query bytes, canonical context and the original ordered manifest
+on reopening. Creation keeps exclusive destination ownership and a legacy
+ledger remains read-only through the separate reader route.
+
+The existing attempt transactions still distinguish started, staged and
+confirmed work. Staging checks the work mapping and native result. A staged
+payload stays pending until publication. Republishing the same attempt is
+idempotent, and a competing outcome cannot replace a confirmed one.
+[User recipe](../docs/content/cookbook/saved_run_analysis.md)
+
+Three focused baseline cases failed at `9b53208` because the operations lacked
+the keyword. After the change, 289 selected source cases passed. They cover
+query, context and manifest mismatch before mutation, pending staged attempts,
+publication conflicts and exclusive creation. A fresh subprocess blocked
+scientific imports and verified equivalent creation, staging, reopening,
+confirmation and inspection in both modes. The suite also exercised the
+independent reader, exports, analysis and the panel's recovery path.
+
+The selection used Python 3.14.10 in `MolI_dev@3.14`, Pytest Receptor 1.2.0,
+ArgDigest `81f1c55`, SMonitor `39b93d4` with existing local changes, and the
+isolated MolSysMT `be9aadc06` and MolSysViewer `8fbb17e` roots. It took 43.98 seconds
+on one CPU and one numerical thread with `nice 10` and idle I/O. Peak memory
+was 588.5 MiB under the 2 GiB service limit, with zero swap. Logs and JUnit XML
+are in `build/phmt-saved-writer-arguments-20261128/`. Ruff, the developer report
+checks and strict Sphinx HTML passed. The documentation used current source
+with the existing editable version metadata.
+
 ## Version and compatibility contracts
 
 New public stores write `pharmacophoremt.screening-run@1`. The legacy
