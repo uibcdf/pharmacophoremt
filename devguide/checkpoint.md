@@ -41,6 +41,13 @@ on its exact local wheel. The turn is released. The post-tag panel change
 retains its focused source and browser evidence.
 [Manual qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-receiving-for-080--2026-11-28)
 
+The post-tag candidate `c9c282b` passed all 6,012 source tests and 244
+subtests in Ixtlilton. The final environment check detected a change in the
+shared SMonitor editable checkout. Fixed provider snapshots passed 146
+scoped source tests and five installed controls on the same local
+`0.8.0+13.gc9c282b` wheel.
+[Post-tag validation](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-validation-for-c9c282b--2026-11-29)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -81,11 +88,11 @@ analytical rehearsal.
 [Verification procedure](pending_proposals/qualify_public_library_workflow.md#verify-the-capsule-and-compare-the-two-runs) ·
 [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
 
-With the capsule and participant pending, prepare the next exact-source and
-local-wheel qualification for the post-tag changes under Forgejo #41.
-Select the exact commit for the next authorized Ixtlilton turn and keep its
-receipts tied to that source and wheel.
-[Post-tag qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#prepared-api-and-local-worker-after-080--2026-11-28)
+With the capsule and participant pending, repeat the complete
+`c9c282b` source suite with the fixed provider snapshots in the next
+authorized Ixtlilton window and receive the existing local wheel again.
+[Post-tag validation](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-validation-for-c9c282b--2026-11-29) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
 
 ## 0.7.0 development tag — 2026-11-25
 

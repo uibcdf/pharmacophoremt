@@ -1,0 +1,372 @@
+{
+  "base_environment": "MolI_dev@3.14",
+  "changed_providers_after_first_run": {
+    "smonitor": {
+      "head": "39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf",
+      "tracked_diff_sha256": "4f7c3fb7b18f0e9385acc50eba85800dc1ac9e1c2dbe3833529c449deb3a6620",
+      "untracked_package_files": {
+        "smonitor/_html_history.py": "4a9447a06a81e49a04f20406b8486e46715e50fec867f8e7f13900a159faf2b0",
+        "smonitor/_html_index.py": "258e850f34564e34184c515584073f32f876668a36882eb15ca70feaae5c6bb8",
+        "smonitor/_html_report.py": "62050b4b9fcd19f2517c0c0e904d1da8888c01d360043055ac107f0bd224b91d",
+        "smonitor/_html_server.py": "26cf2f9c4c2a6db011bf17a043130d2f883e934ad84c452ccd9d9ffec48f9983",
+        "smonitor/_sentinel_receive.py": "4a989d1be51127ed42f95ebe00e1734daa31c57c793f660cb82a83169c47a3e9",
+        "smonitor/_sentinel_snapshot.py": "117327780ce04b832eb6ef27a25a7ef864e9cb638225a031b4cda2301e42f6ba"
+      }
+    }
+  },
+  "development_version": "0.8.0+13.gc9c282b",
+  "distribution_versions": {
+    "ackredit": "0.12.2+6.g7b4814d",
+    "argdigest": "0.17.1+10.g39e10ff",
+    "beartype": "0.22.9",
+    "build": "1.6.1",
+    "coverage": "7.17.3",
+    "depdigest": "0.15.2+7.g60179c1",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "pytest-receptor": "1.2.0",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "rdkit": "2026.9.2",
+    "ruff": "0.16.5",
+    "setuptools": "84.2.1",
+    "smonitor": "0.23.0+7.g0319f65",
+    "versioningit": "2.3.0"
+  },
+  "local_evidence_directory": "build/phmt-ci-c9c282b",
+  "molsysmt_native_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+  "pinned_scoped_checks": {
+    "provider_fingerprints_match": true,
+    "provider_revisions": {
+      "ackredit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+      "argdigest": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+      "depdigest": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+      "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "smonitor": "39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf",
+      "viewer": "8fbb17ebf67e2bb714e8d75b2f965af0cd999f15"
+    },
+    "run": {
+      "exit": 0,
+      "finish": "2026-11-29 00:42:26 CST -0600",
+      "installed-junit.xml": {
+        "errors": 0,
+        "failed_cases": [],
+        "failures": 0,
+        "seconds": 17.92,
+        "sha256": "b7d3c552bbdf2c08562757b2ae8559fcf0ffb76bd9bf5552cec945e736c76e88",
+        "skipped": 0,
+        "tests": 5
+      },
+      "memory.peak": 488828928,
+      "memory.swap.peak": 0,
+      "pids.peak": 21,
+      "source-junit.xml": {
+        "errors": 0,
+        "failed_cases": [],
+        "failures": 0,
+        "seconds": 20.983,
+        "sha256": "799a8b2bc2ab7b533dc75f90bb6d700037edf1e8712ea2bf6a264ff5e93cf4cc",
+        "skipped": 0,
+        "tests": 204
+      },
+      "stages": {
+        "dependency-check": {
+          "exit": 0,
+          "finish": "2026-11-29T00:41:30-06:00",
+          "start": "2026-11-29T00:41:30-06:00"
+        },
+        "evidence-archive": {
+          "exit": 0,
+          "finish": "2026-11-29T00:41:40-06:00",
+          "start": "2026-11-29T00:41:36-06:00"
+        },
+        "format": {
+          "exit": 0,
+          "finish": "2026-11-29T00:41:31-06:00",
+          "start": "2026-11-29T00:41:31-06:00"
+        },
+        "install-wheel": {
+          "exit": 0,
+          "finish": "2026-11-29T00:42:03-06:00",
+          "start": "2026-11-29T00:42:03-06:00"
+        },
+        "installed-smoke": {
+          "exit": 0,
+          "finish": "2026-11-29T00:42:25-06:00",
+          "start": "2026-11-29T00:42:03-06:00"
+        },
+        "lint": {
+          "exit": 0,
+          "finish": "2026-11-29T00:41:31-06:00",
+          "start": "2026-11-29T00:41:30-06:00"
+        },
+        "provider-fingerprints": {
+          "exit": 0,
+          "finish": "2026-11-29T00:42:26-06:00",
+          "start": "2026-11-29T00:42:25-06:00"
+        },
+        "provider-parity": {
+          "exit": 0,
+          "finish": "2026-11-29T00:42:26-06:00",
+          "start": "2026-11-29T00:42:26-06:00"
+        },
+        "report-index": {
+          "exit": 0,
+          "finish": "2026-11-29T00:41:32-06:00",
+          "start": "2026-11-29T00:41:31-06:00"
+        },
+        "reporting": {
+          "exit": 0,
+          "finish": "2026-11-29T00:41:36-06:00",
+          "start": "2026-11-29T00:41:32-06:00"
+        },
+        "reuse-wheel": {
+          "exit": 0,
+          "finish": "2026-11-29T00:42:03-06:00",
+          "start": "2026-11-29T00:42:03-06:00"
+        },
+        "source-scoped": {
+          "exit": 0,
+          "finish": "2026-11-29T00:42:03-06:00",
+          "start": "2026-11-29T00:41:40-06:00"
+        }
+      },
+      "start": "2026-11-29 00:41:27 CST -0600"
+    },
+    "same_wheel_sha256": "ed383a902859f4942bed0a48e78080aaf4c0d6c0342410deebb7ba81938614b7",
+    "source_modules": [
+      "tests/test_native_io_diagnostics.py",
+      "tests/test_reference_index_diagnostics.py",
+      "tests/test_public_run_results.py",
+      "tests/test_public_prepared_runs.py"
+    ],
+    "source_sha": "c9c282b2d04f3d0b95c9f47571608f571843d9a9"
+  },
+  "preflight_collected": 6012,
+  "provider_fingerprints_match": false,
+  "provider_revisions": {
+    "ackredit": {
+      "head": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_package_files": {}
+    },
+    "argdigest": {
+      "head": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_package_files": {}
+    },
+    "depdigest": {
+      "head": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_package_files": {}
+    },
+    "molsysmt": {
+      "head": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_package_files": {}
+    },
+    "pyunitwizard": {
+      "head": "e26492d6eace02d64307b99e214d533be41fffe6",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_package_files": {}
+    },
+    "smonitor": {
+      "head": "39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf",
+      "tracked_diff_sha256": "a7505d1086d416f97a912fbd37c722df7e63c825d8c8be6086758d311146b359",
+      "untracked_package_files": {
+        "smonitor/_html_history.py": "4a9447a06a81e49a04f20406b8486e46715e50fec867f8e7f13900a159faf2b0",
+        "smonitor/_html_index.py": "361a487cd3d8d330b8331ceb06129c345a4e8599d87e36df21629f1f4f412e98",
+        "smonitor/_html_report.py": "a80b68c8c876bcc0c7fea951c60617bebf93d7ec65d72dbbfa98523e9789666b",
+        "smonitor/_html_server.py": "df810e2857f7cb04f3b7a59b09d45f6a15bbac5d69bb4d16745cc813bcf88adc",
+        "smonitor/_sentinel_receive.py": "fcf5951734ef19d3e6fedefc6019b295e2cbf73fa50dfe86a8cce0d393db999a",
+        "smonitor/_sentinel_snapshot.py": "117327780ce04b832eb6ef27a25a7ef864e9cb638225a031b4cda2301e42f6ba"
+      }
+    },
+    "viewer": {
+      "head": "8fbb17ebf67e2bb714e8d75b2f965af0cd999f15",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "untracked_package_files": {}
+    }
+  },
+  "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+  "run": {
+    "exit": 1,
+    "finish": "2026-11-29 00:39:04 CST -0600",
+    "installed-junit.xml": {
+      "errors": 0,
+      "failed_cases": [],
+      "failures": 0,
+      "seconds": 17.683,
+      "sha256": "45fb9916a2be56072811b9f2365a20443edfc58723658358d3b2a940454f5cd3",
+      "skipped": 0,
+      "tests": 5
+    },
+    "memory.peak": 1568493568,
+    "memory.swap.peak": 0,
+    "pids.peak": 21,
+    "resource_samples": {
+      "count": 19,
+      "maximum_full_pressure_avg10": 0.0,
+      "minimum_host_available_kib": 46502164
+    },
+    "source-coverage.xml": {
+      "branch-rate": "0.8475",
+      "branches-covered": "2207",
+      "branches-valid": "2604",
+      "complexity": "0",
+      "files": 131,
+      "line-rate": "0.908",
+      "lines-covered": "7370",
+      "lines-valid": "8117",
+      "sha256": "3392e1756147acfaefc9de90c4e32a908a3c338396049720e7700ca65de835cc",
+      "timestamp": "1795934313612",
+      "version": "7.17.3"
+    },
+    "source-events.jsonl": {
+      "session": {
+        "artifact_policy": {
+          "dropped_records": 0,
+          "max_bytes": 52428800,
+          "truncated": false
+        },
+        "complete": true,
+        "counts": {
+          "collected": 6012,
+          "deselected": 0,
+          "errors": 0,
+          "executed": 6012,
+          "failed": 0,
+          "not_executed": 0,
+          "passed": 6012,
+          "reruns": 0,
+          "skipped": 0,
+          "subtests": {
+            "passed": 244
+          },
+          "warnings": 42,
+          "xfailed": 0,
+          "xpassed": 0
+        },
+        "duration": 1194.8967513239477,
+        "exitstatus": 0,
+        "extensions": {
+          "dropped": 0,
+          "incomplete": false,
+          "recorded": 4273
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "fcd0f8b8bb0f25fa5810bbf78fb689e6367153e5a531714b032a74644ae7b4fb",
+          "records": 22596
+        },
+        "invalid_selections": [],
+        "note": "",
+        "outcome": "PASS",
+        "root_causes": 0,
+        "run_id": "c2472c7c411941a68fe7152590d20533",
+        "schema": "pytest-receptor.events@1",
+        "stop_reason": "",
+        "type": "session_finish"
+      },
+      "sha256": "62d42e52ab0812db6d6550ca180595c259afcbaf90ccbc396873f5dea06a1b01"
+    },
+    "source-junit.xml": {
+      "errors": 0,
+      "failed_cases": [],
+      "failures": 0,
+      "seconds": 1194.813,
+      "sha256": "d0ff2a5b58d481dfce79707ca3eff328860dffd1ba88f992e1cf53b17176f1a8",
+      "skipped": 0,
+      "tests": 6256
+    },
+    "stages": {
+      "build-wheel": {
+        "exit": 0,
+        "finish": "2026-11-29T00:38:42-06:00",
+        "start": "2026-11-29T00:38:39-06:00"
+      },
+      "dependency-check": {
+        "exit": 0,
+        "finish": "2026-11-29T00:18:27-06:00",
+        "start": "2026-11-29T00:18:26-06:00"
+      },
+      "evidence-archive": {
+        "exit": 0,
+        "finish": "2026-11-29T00:18:38-06:00",
+        "start": "2026-11-29T00:18:34-06:00"
+      },
+      "format": {
+        "exit": 0,
+        "finish": "2026-11-29T00:18:28-06:00",
+        "start": "2026-11-29T00:18:27-06:00"
+      },
+      "install-wheel": {
+        "exit": 0,
+        "finish": "2026-11-29T00:38:42-06:00",
+        "start": "2026-11-29T00:38:42-06:00"
+      },
+      "installed-smoke": {
+        "exit": 0,
+        "finish": "2026-11-29T00:39:03-06:00",
+        "start": "2026-11-29T00:38:42-06:00"
+      },
+      "lint": {
+        "exit": 0,
+        "finish": "2026-11-29T00:18:27-06:00",
+        "start": "2026-11-29T00:18:27-06:00"
+      },
+      "provider-fingerprints": {
+        "exit": 0,
+        "finish": "2026-11-29T00:39:04-06:00",
+        "start": "2026-11-29T00:39:03-06:00"
+      },
+      "provider-parity": {
+        "exit": 1,
+        "finish": "2026-11-29T00:39:04-06:00",
+        "start": "2026-11-29T00:39:04-06:00"
+      },
+      "report-index": {
+        "exit": 0,
+        "finish": "2026-11-29T00:18:29-06:00",
+        "start": "2026-11-29T00:18:28-06:00"
+      },
+      "reporting": {
+        "exit": 0,
+        "finish": "2026-11-29T00:18:34-06:00",
+        "start": "2026-11-29T00:18:29-06:00"
+      },
+      "source": {
+        "exit": 0,
+        "finish": "2026-11-29T00:38:39-06:00",
+        "start": "2026-11-29T00:18:38-06:00"
+      }
+    },
+    "start": "2026-11-29 00:18:23 CST -0600"
+  },
+  "scope": "Linux x86_64/Python 3.14.10 manual development source and local-wheel receiving",
+  "source_sha": "c9c282b2d04f3d0b95c9f47571608f571843d9a9",
+  "wheel": {
+    "bytes": 4694596,
+    "files": 257,
+    "name": "pharmacophoremt-0.8.0+13.gc9c282b-py3-none-any.whl",
+    "python_runtime_files": 209,
+    "sha256": "ed383a902859f4942bed0a48e78080aaf4c0d6c0342410deebb7ba81938614b7",
+    "version_file": "__version__ = \"0.8.0+13.gc9c282b\""
+  },
+  "window": {
+    "cgroup_cpu_quota_percent": 400,
+    "cpu_affinity": [
+      7
+    ],
+    "disk_allowance_bytes": 5368709120,
+    "host": "Ixtlilton",
+    "memory_high_bytes": 10737418240,
+    "memory_max_bytes": 12884901888,
+    "memory_swap_max_bytes": 0,
+    "numerical_threads": 1,
+    "start": "2026-11-29T00:18:23-06:00",
+    "stop_by": "2026-11-29T00:53:23-06:00",
+    "tasks_max": 128,
+    "unit": "phmt-c9c282b-20261129.service"
+  }
+}

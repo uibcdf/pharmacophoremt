@@ -67,8 +67,8 @@ control. The
 [reader receipt](../public_prepared_runs.md#independent-reader-argument-control--2026-11-28),
 [writer receipt](../public_prepared_runs.md#independent-writer-argument-control--2026-11-28) and
 [codec receipt](../public_prepared_runs.md#canonical-json-argument-control--2026-11-28)
-give their separate source scopes. Full source and installed checks for a
-later candidate await the next authorized Ixtlilton checkpoint.
+give their source scopes. The manual run below uses exact post-tag source
+`c9c282b`.
 
 For that checkpoint, pin one post-tag commit and record the source and wheel
 identities. Reuse the package-only provider roots and independent installed
@@ -78,6 +78,42 @@ ranking criterion, the prepared run and iterator APIs, and the companion's
 reader, writer and codec. It also includes the
 [prepared export receipt download](../pending_proposals/qualify_public_library_workflow.md#prepared-export-receipt-identity--2026-11-29).
 The SQLite storage core matches the tagged source.
+
+## Manual source and wheel validation for c9c282b — 2026-11-29
+
+The Ixtlilton run exercised `c9c282b2d04f3d0b95c9f47571608f571843d9a9`
+on Linux x86_64 with Python 3.14.10 in `MolI_dev@3.14`. All 6,012
+source tests and 244 subtests passed. The run recorded 42 warnings and
+coverage of 90.80% of lines and 84.75% of branches across 131 files.
+Dependency, Ruff, report-index, reporting and evidence-archive checks passed.
+Five installed controls and the independent package-origin and canonical
+configuration checks passed on the local `0.8.0+13.gc9c282b` wheel.
+
+The driver returned exit 1 because the SMonitor editable checkout changed
+during the run. The before and after fingerprints show a different tracked
+diff and changes in four untracked runtime modules. MolSysMT, MolSysViewer
+and the other support fingerprints matched. The full-suite result records
+the tested source and the provider change.
+
+A new isolated checkout of the same PharmacophoreMT source used
+provider-only import paths and fixed support checkouts, including SMonitor
+`39b93d4`. The pinned run passed 146 diagnostic and prepared-run source
+tests and repeated the five installed controls and independent checks
+against the same wheel bytes. All provider fingerprints matched before
+and after that run. Repeat the complete suite with these pinned providers
+and verify the same local wheel in the next authorized Ixtlilton window.
+The prepared checkout and bounded-run driver are in
+`build/phmt-ci-c9c282b/rerun`.
+
+The two units used one CPU and one numerical thread under the site
+ceilings. The first unit ran for 20 minutes 41 seconds, peaked at 1.46 GiB
+of memory and 21 tasks, and used zero swap. The scoped unit completed in
+59 seconds, peaked at 466 MiB and used zero swap. The turn was released at
+00:44:02 CST after both cgroups had exited. The receipt preserves the source
+and installed results and wheel SHA-256. Raw files remain on local disk.
+[Receipts and digests](../evidence/manual_ci_c9c282b_20261129.json) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) ·
+[Ixtlilton coordination](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
 
 ## Viewer work-plane placement — 2026-11-28
 
