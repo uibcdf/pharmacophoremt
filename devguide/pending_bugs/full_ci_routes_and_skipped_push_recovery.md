@@ -15,6 +15,46 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Manual source and wheel receiving for 0.8.0 — 2026-11-28
+
+The operator-authorized Ixtlilton turn exercised the internal `0.8.0` tag
+at `60d1e01f0543917ecfc677f53112341245a70330` on Linux x86_64/Python
+3.14.10. The final serial source run passed all 5,940 collected cases and
+190 subtests, with zero failures, errors or skips and 42 warnings. JUnit
+contains 6,130 entries. The coverage XML includes 131 files across the
+core, feature archive and saved-result packages, with 90.62% line and
+84.32% branch coverage. Dependency closure, Ruff, the report index and the
+reporting and evidence-archive tests passed.
+
+The build produced one `pharmacophoremt-0.8.0-py3-none-any.whl` with 257
+files. The final receiving reused that exact file and passed five installed
+controls, including discovery in both import orders, saved recipe replay and
+prepared-run recovery. The independent installed interpreter checked all
+four PharmacophoreMT package roots, version metadata and packaged data.
+
+The first source launch encountered 53 collection errors because a sibling
+checkout exposed its `tests` package on the import path. The first complete
+retry passed 5,938 cases and failed two addon discovery controls because
+MolSysMT's addon came from a different checkout than its core. The final
+run loaded MolSysViewer `8fbb17e` and both MolSysMT namespaces from
+`be9aadc06` through provider-only import paths. Separate local interpreter
+overlays preserved those paths in isolated Python subprocesses. The native
+binary was reused from the development checkout after verifying that the
+Rust sources and build metadata matched the selected MolSysMT revision.
+SMonitor's editable checkout included a tracked local diff with the same
+digest in the before and after checks.
+
+The run used one CPU and one numerical thread under the site's 4 CPU
+equivalent, 12 GiB RAM and 128 task ceilings. Peak cgroup memory across
+the attempts was 1.47 GiB with zero unit swap. The final unit exited at
+21:16:55 CST, and all owned units had exited when the turn was released.
+Raw logs, XML, receptor events, exact context and wheel remain in local
+disk-backed storage. Later heads, other supported platforms and public
+installed delivery retain their own validation scope.
+[Receipts and digests](../evidence/manual_ci_080_20261128.json) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) ·
+[Ixtlilton coordination](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+
 ## Viewer work-plane placement — 2026-11-28
 
 The placement increment passed 176 scoped source cases and the live

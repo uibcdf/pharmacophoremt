@@ -1,0 +1,463 @@
+{
+  "attempts": [
+    {
+      "environment_issue": "MolSysViewer's tests package shadowed the PharmacophoreMT test namespace. The first wheel was retained.",
+      "exit": 1,
+      "finish": "2026-11-28 20:39:37 CST -0600",
+      "installed-junit.xml": {
+        "errors": 0,
+        "failed_cases": [],
+        "failures": 0,
+        "seconds": 20.501,
+        "sha256": "948504df55f8ceed4e61af05632a9ff4e40de716be41e709c1b13c902e794c59",
+        "skipped": 0,
+        "tests": 5
+      },
+      "memory.peak": 511303680,
+      "memory.swap.peak": 0,
+      "pids.peak": 10,
+      "source-events.jsonl": {
+        "session": {
+          "artifact_policy": {
+            "dropped_records": 0,
+            "max_bytes": 52428800,
+            "truncated": false
+          },
+          "complete": false,
+          "counts": {
+            "collected": 3239,
+            "deselected": 0,
+            "errors": 0,
+            "executed": 53,
+            "failed": 53,
+            "not_executed": 3186,
+            "passed": 0,
+            "reruns": 0,
+            "skipped": 0,
+            "subtests": {},
+            "warnings": 0,
+            "xfailed": 0,
+            "xpassed": 0
+          },
+          "duration": 10.58417968917638,
+          "exitstatus": 2,
+          "extensions": {
+            "dropped": 0,
+            "incomplete": false,
+            "recorded": 0
+          },
+          "integrity": {
+            "algorithm": "sha256",
+            "digest": "b4a3968c18b7d612feb4f28088d8d9b302c74bdc9ce30d85bda9487637562275",
+            "records": 107
+          },
+          "invalid_selections": [],
+          "note": "",
+          "outcome": "COLLECTION_ERROR",
+          "root_causes": 53,
+          "run_id": "fa7925193ec643f5a1eb34de38623361",
+          "schema": "pytest-receptor.events@1",
+          "stop_reason": "incomplete: 53 of 3239 executed",
+          "type": "session_finish"
+        },
+        "sha256": "1883b8947acb2f65380db634b2d52733d467e522dcf7e6fdeaa273b6bc77966f"
+      },
+      "source-junit.xml": {
+        "errors": 53,
+        "failed_cases": [],
+        "failures": 0,
+        "seconds": 10.571,
+        "sha256": "909284741d908840b551c4302979d3690317794346e491893d52a5f1709be433",
+        "skipped": 0,
+        "tests": 53
+      },
+      "stages": {
+        "build-wheel": {
+          "exit": 0,
+          "finish": "2026-11-28T20:39:12-06:00",
+          "start": "2026-11-28T20:39:08-06:00"
+        },
+        "dependency-check": {
+          "exit": 0,
+          "finish": "2026-11-28T20:38:45-06:00",
+          "start": "2026-11-28T20:38:44-06:00"
+        },
+        "evidence-archive": {
+          "exit": 0,
+          "finish": "2026-11-28T20:38:56-06:00",
+          "start": "2026-11-28T20:38:52-06:00"
+        },
+        "format": {
+          "exit": 0,
+          "finish": "2026-11-28T20:38:46-06:00",
+          "start": "2026-11-28T20:38:45-06:00"
+        },
+        "installed-smoke": {
+          "exit": 0,
+          "finish": "2026-11-28T20:39:37-06:00",
+          "start": "2026-11-28T20:39:12-06:00"
+        },
+        "lint": {
+          "exit": 0,
+          "finish": "2026-11-28T20:38:45-06:00",
+          "start": "2026-11-28T20:38:45-06:00"
+        },
+        "report-index": {
+          "exit": 0,
+          "finish": "2026-11-28T20:38:47-06:00",
+          "start": "2026-11-28T20:38:46-06:00"
+        },
+        "reporting": {
+          "exit": 0,
+          "finish": "2026-11-28T20:38:52-06:00",
+          "start": "2026-11-28T20:38:47-06:00"
+        },
+        "source": {
+          "exit": 2,
+          "finish": "2026-11-28T20:39:08-06:00",
+          "start": "2026-11-28T20:38:56-06:00"
+        }
+      },
+      "start": "2026-11-28 20:38:42 CST -0600"
+    },
+    {
+      "environment_issue": "The MolSysMT addon came from another checkout. Both fresh discovery orders failed in source and installed checks.",
+      "exit": 1,
+      "finish": "2026-11-28 20:58:58 CST -0600",
+      "installed-junit.xml": {
+        "errors": 0,
+        "failed_cases": [
+          "tests.test_molsysviewer_pharmacophoremt_addon::test_fresh_process_import_order_preserves_discovery[molsysviewer]",
+          "tests.test_molsysviewer_pharmacophoremt_addon::test_fresh_process_import_order_preserves_discovery[molsysviewer_pharmacophoremt]"
+        ],
+        "failures": 2,
+        "seconds": 16.766,
+        "sha256": "9fde0f9d8420c3b78ffe34a44377421e23ba7f3f4d47ccb7a1fbbc02d5a55b59",
+        "skipped": 0,
+        "tests": 5
+      },
+      "memory.peak": 1574346752,
+      "memory.swap.peak": 0,
+      "pids.peak": 7,
+      "resource_samples": {
+        "count": 22,
+        "maximum_full_pressure_avg10": 0.0,
+        "minimum_host_available_kib": 45817584
+      },
+      "source-coverage.xml": {
+        "branch-rate": "0.8432",
+        "branches-covered": "2194",
+        "branches-valid": "2602",
+        "complexity": "0",
+        "files": 131,
+        "line-rate": "0.9062",
+        "lines-covered": "7350",
+        "lines-valid": "8111",
+        "sha256": "4507222f2dc14349304c8e3d4d98c8ee712357a618520192b8059b462988c88f",
+        "timestamp": "1795921113240",
+        "version": "7.17.3"
+      },
+      "source-events.jsonl": {
+        "session": {
+          "artifact_policy": {
+            "dropped_records": 0,
+            "max_bytes": 52428800,
+            "truncated": false
+          },
+          "complete": true,
+          "counts": {
+            "collected": 5940,
+            "deselected": 0,
+            "errors": 0,
+            "executed": 5940,
+            "failed": 2,
+            "not_executed": 0,
+            "passed": 5938,
+            "reruns": 0,
+            "skipped": 0,
+            "subtests": {
+              "passed": 190
+            },
+            "warnings": 42,
+            "xfailed": 0,
+            "xpassed": 0
+          },
+          "duration": 1074.6083331739064,
+          "exitstatus": 1,
+          "extensions": {
+            "dropped": 0,
+            "incomplete": false,
+            "recorded": 4164
+          },
+          "integrity": {
+            "algorithm": "sha256",
+            "digest": "0f12e93843456036f71619e065588cfae19c87f7d49a3995f7020999469f55eb",
+            "records": 22218
+          },
+          "invalid_selections": [],
+          "note": "",
+          "outcome": "FAIL",
+          "root_causes": 1,
+          "run_id": "f528ef3fff714a5a9b3046785c7c05cb",
+          "schema": "pytest-receptor.events@1",
+          "stop_reason": "",
+          "type": "session_finish"
+        },
+        "sha256": "b2aa26ace39219923a765f49805cfe70f1dcdee32f297bda7c86c8818d5d1bdd"
+      },
+      "source-junit.xml": {
+        "errors": 0,
+        "failed_cases": [
+          "tests.test_molsysviewer_pharmacophoremt_addon::test_fresh_process_import_order_preserves_discovery[molsysviewer]",
+          "tests.test_molsysviewer_pharmacophoremt_addon::test_fresh_process_import_order_preserves_discovery[molsysviewer_pharmacophoremt]"
+        ],
+        "failures": 2,
+        "seconds": 1074.535,
+        "sha256": "fb1017e97b9131a2c9ba79b462be3f340f4f0ab1803b69042a4df3c376b1a215",
+        "skipped": 0,
+        "tests": 6130
+      },
+      "stages": {
+        "check-original-wheel": {
+          "exit": 0,
+          "finish": "2026-11-28T20:58:38-06:00",
+          "start": "2026-11-28T20:58:38-06:00"
+        },
+        "dependency-check": {
+          "exit": 0,
+          "finish": "2026-11-28T20:40:28-06:00",
+          "start": "2026-11-28T20:40:28-06:00"
+        },
+        "evidence-archive": {
+          "exit": 0,
+          "finish": "2026-11-28T20:40:38-06:00",
+          "start": "2026-11-28T20:40:34-06:00"
+        },
+        "format": {
+          "exit": 0,
+          "finish": "2026-11-28T20:40:29-06:00",
+          "start": "2026-11-28T20:40:29-06:00"
+        },
+        "installed-smoke": {
+          "exit": 1,
+          "finish": "2026-11-28T20:58:58-06:00",
+          "start": "2026-11-28T20:58:38-06:00"
+        },
+        "lint": {
+          "exit": 0,
+          "finish": "2026-11-28T20:40:29-06:00",
+          "start": "2026-11-28T20:40:28-06:00"
+        },
+        "report-index": {
+          "exit": 0,
+          "finish": "2026-11-28T20:40:30-06:00",
+          "start": "2026-11-28T20:40:29-06:00"
+        },
+        "reporting": {
+          "exit": 0,
+          "finish": "2026-11-28T20:40:34-06:00",
+          "start": "2026-11-28T20:40:30-06:00"
+        },
+        "source": {
+          "exit": 1,
+          "finish": "2026-11-28T20:58:38-06:00",
+          "start": "2026-11-28T20:40:38-06:00"
+        }
+      },
+      "start": "2026-11-28 20:40:25 CST -0600"
+    },
+    {
+      "environment_recovery": "Provider-only import roots included the MolSysMT addon from the pinned source. Separate source and installed interpreter overlays preserved import roots under Python -I.",
+      "exit": 0,
+      "finish": "2026-11-28 21:16:55 CST -0600",
+      "installed-junit.xml": {
+        "errors": 0,
+        "failed_cases": [],
+        "failures": 0,
+        "seconds": 16.062,
+        "sha256": "8c2b3c6ff6e076e7ea52616d58f158a22e949954abad7dd6a2757ef88984f431",
+        "skipped": 0,
+        "tests": 5
+      },
+      "memory.peak": 1544527872,
+      "memory.swap.peak": 0,
+      "pids.peak": 7,
+      "resource_samples": {
+        "count": 21,
+        "maximum_full_pressure_avg10": 0.59,
+        "minimum_host_available_kib": 45857896
+      },
+      "source-coverage.xml": {
+        "branch-rate": "0.8432",
+        "branches-covered": "2194",
+        "branches-valid": "2602",
+        "complexity": "0",
+        "files": 131,
+        "line-rate": "0.9062",
+        "lines-covered": "7350",
+        "lines-valid": "8111",
+        "sha256": "add3d1920892dc6ba59b21e163a67af8611bb945003830a8fd2c6313dd538703",
+        "timestamp": "1795922190103",
+        "version": "7.17.3"
+      },
+      "source-events.jsonl": {
+        "session": {
+          "artifact_policy": {
+            "dropped_records": 0,
+            "max_bytes": 52428800,
+            "truncated": false
+          },
+          "complete": true,
+          "counts": {
+            "collected": 5940,
+            "deselected": 0,
+            "errors": 0,
+            "executed": 5940,
+            "failed": 0,
+            "not_executed": 0,
+            "passed": 5940,
+            "reruns": 0,
+            "skipped": 0,
+            "subtests": {
+              "passed": 190
+            },
+            "warnings": 42,
+            "xfailed": 0,
+            "xpassed": 0
+          },
+          "duration": 1020.9401045269333,
+          "exitstatus": 0,
+          "extensions": {
+            "dropped": 0,
+            "incomplete": false,
+            "recorded": 4160
+          },
+          "integrity": {
+            "algorithm": "sha256",
+            "digest": "f3c5c40fdf3507041bf47ddd0454e5ab265c4985aeadb88e48c3915d15598700",
+            "records": 22213
+          },
+          "invalid_selections": [],
+          "note": "",
+          "outcome": "PASS",
+          "root_causes": 0,
+          "run_id": "71dc6d8a8c59421f88054ac720486b64",
+          "schema": "pytest-receptor.events@1",
+          "stop_reason": "",
+          "type": "session_finish"
+        },
+        "sha256": "ecd6a494b861e4c30b85b160f75c6a7cd4efc5bf9a06bb17fede4287f15d74c9"
+      },
+      "source-junit.xml": {
+        "errors": 0,
+        "failed_cases": [],
+        "failures": 0,
+        "seconds": 1020.865,
+        "sha256": "81ae283108162d2b88c802b1223d2db03f91800354cc22273aab76bc331786a4",
+        "skipped": 0,
+        "tests": 6130
+      },
+      "stages": {
+        "check-original-wheel": {
+          "exit": 0,
+          "finish": "2026-11-28T21:16:35-06:00",
+          "start": "2026-11-28T21:16:35-06:00"
+        },
+        "dependency-check": {
+          "exit": 0,
+          "finish": "2026-11-28T20:59:20-06:00",
+          "start": "2026-11-28T20:59:19-06:00"
+        },
+        "evidence-archive": {
+          "exit": 0,
+          "finish": "2026-11-28T20:59:29-06:00",
+          "start": "2026-11-28T20:59:25-06:00"
+        },
+        "format": {
+          "exit": 0,
+          "finish": "2026-11-28T20:59:20-06:00",
+          "start": "2026-11-28T20:59:20-06:00"
+        },
+        "installed-smoke": {
+          "exit": 0,
+          "finish": "2026-11-28T21:16:55-06:00",
+          "start": "2026-11-28T21:16:35-06:00"
+        },
+        "lint": {
+          "exit": 0,
+          "finish": "2026-11-28T20:59:20-06:00",
+          "start": "2026-11-28T20:59:20-06:00"
+        },
+        "report-index": {
+          "exit": 0,
+          "finish": "2026-11-28T20:59:21-06:00",
+          "start": "2026-11-28T20:59:20-06:00"
+        },
+        "reporting": {
+          "exit": 0,
+          "finish": "2026-11-28T20:59:25-06:00",
+          "start": "2026-11-28T20:59:21-06:00"
+        },
+        "source": {
+          "exit": 0,
+          "finish": "2026-11-28T21:16:35-06:00",
+          "start": "2026-11-28T20:59:29-06:00"
+        }
+      },
+      "start": "2026-11-28 20:59:17 CST -0600"
+    }
+  ],
+  "base_environment": "MolI_dev@3.14",
+  "local_evidence_directory": "build/phmt-ci-080.R5xOUi",
+  "molsysmt_native_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+  "molsysmt_sha": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+  "molsysviewer_sha": "8fbb17ebf67e2bb714e8d75b2f965af0cd999f15",
+  "scope": "Linux x86_64/Python 3.14.10 manual development source and local-wheel receiving",
+  "source_sha": "60d1e01f0543917ecfc677f53112341245a70330",
+  "support_editable_state_unchanged_in_before_and_after_checks": true,
+  "support_revisions": {
+    "ackredit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "argdigest": "780a740dbf70cce42393cf93897755174d8667da",
+    "depdigest": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+    "pyunitwizard": "3be57cecd12592884bca88b6ce54d5e1cbbaa744",
+    "smonitor": {
+      "commit": "ff489d61900f73d33b4e3b7df5e907e465704955",
+      "modified_runtime_files": [
+        "smonitor/_diagnostics.py",
+        "smonitor/cli.py"
+      ],
+      "tracked_diff_sha256": "8cf3fe7a7ccc02215d97569d2b5c137b14495189a75388f797874bec836be1be"
+    }
+  },
+  "tag_object_sha": "65af30704f149271c2b977702378415f17d8c347",
+  "test_and_build_tools": {
+    "beartype": "0.22.9",
+    "coverage": "7.17.3",
+    "pytest": "9.2.0",
+    "pytest-receptor": "1.2.0",
+    "versioningit": "2.3.0"
+  },
+  "wheel": {
+    "bytes": 4693591,
+    "files": 257,
+    "name": "pharmacophoremt-0.8.0-py3-none-any.whl",
+    "python_runtime_files": 209,
+    "sha256": "17102b6145cbb4e979d36b39204c0e7cfe5e93def007e2c3949276d1e9bc1a1b",
+    "version_file": "__version__ = \"0.8.0\""
+  },
+  "window": {
+    "cgroup_cpu_quota_percent": 400,
+    "cpu_affinity": [
+      0
+    ],
+    "disk_allowance_bytes": 5368709120,
+    "host": "ixtlilton",
+    "last_unit_finished": "2026-11-28T21:16:55-06:00",
+    "memory_high_bytes": 10737418240,
+    "memory_max_bytes": 12884901888,
+    "numerical_threads": 1,
+    "start": "2026-11-28T20:38:42-06:00",
+    "stop_by": "2026-11-28T21:38:42-06:00",
+    "tasks_max": 128
+  }
+}

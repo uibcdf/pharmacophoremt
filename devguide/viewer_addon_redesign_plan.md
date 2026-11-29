@@ -678,7 +678,12 @@ the next tag decision, once the operator confirms the Ixtlilton turn.
 
 ### Candidate qualification handoff
 
-The post-0.7.0 review starts from the work-plane implementation `61a08ad`.
+The post-0.7.0 review started from the work-plane implementation `61a08ad`.
+The internal `0.8.0` tag at `60d1e01` passed the complete manual Linux
+source suite and five local-wheel controls in Ixtlilton.
+[Qualification receipt](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-receiving-for-080--2026-11-28)
+
+For each subsequent candidate, record its exact scope and evidence.
 Record the chosen PharmacophoreMT commit and the exact Viewer and MolSysMT
 source and installed inputs under Forgejo #41. The scoped placement receipt
 uses Viewer `8fbb17e` and MolSysMT `be9aadc06`. Keep each earlier receipt tied
@@ -696,10 +701,10 @@ Use the acceptance table above to prepare the candidate runs:
 - Cover saved and replayed results, independent pose rendering, portable
   validation and recovery of prepared screening. Exercise the corresponding
   installed workflows in Jupyter and native Qt where the table calls for them.
-- Check the queued Ixtlilton request before scheduling full execution. It
-  names `04af3dd`, the source behind `0.7.0`. Agree the exact target and
-  window with the operator. Record source suite, installed artifact and
-  dependency evidence against that target before the next tag decision.
+- Check the queued Ixtlilton request before scheduling full execution.
+  The earlier request identified `04af3dd`, the source behind `0.7.0`.
+  Agree the exact target and window with the operator. Record source suite,
+  installed artifact and dependency evidence against that target.
   [Site request](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1) ·
   [Recovery and qualification record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#ixtlilton-admission-recheck--2026-11-26)
 

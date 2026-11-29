@@ -11,6 +11,12 @@ displays launch refusals beside the run controls and guides a retry through
 a fresh plan review. Five focused source controls and a Chrome DOM probe
 passed. [Workflow and evidence](pending_proposals/qualify_public_library_workflow.md#prepared-worker-launch-feedback--2026-11-28)
 
+The internal `0.8.0` tag at `60d1e01` passed the complete manual Linux
+source run in Ixtlilton with 5,940 cases and 190 subtests. Five controls passed
+on its exact local wheel. The turn is released. The post-tag panel change
+retains its focused source and browser evidence.
+[Manual qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-receiving-for-080--2026-11-28)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -41,20 +47,12 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-1. Continue the prepared-library workflow under Forgejo #38. Use the
-   analytical inputs for focused controls and resume the first-time user
-   exercise when an authorized readable copy of the original PubChem3D
-   capsule and a participant are available.
-   [Exercise and evidence](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28) ·
-   [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
-2. Full source and installed qualification for the internal `0.8.0` tag at
-   `60d1e01f0543917ecfc677f53112341245a70330` is deferred at the maintainer's
-   direction. The proposed Ixtlilton turn is out of active scheduling.
-   Confirm the revision and request an operator-approved window when that
-   work resumes.
-   [Tag](https://git.uibcdf.org/MolI/pharmacophoremt/src/tag/0.8.0) ·
-   [Qualification #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) ·
-   [Site coordination](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+Continue the prepared-library workflow under Forgejo #38. Use the
+analytical inputs for focused controls and resume the first-time user
+exercise when an authorized readable copy of the original PubChem3D
+capsule and a participant are available.
+[Exercise and evidence](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28) ·
+[Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
 
 ## 0.7.0 development tag — 2026-11-25
 
