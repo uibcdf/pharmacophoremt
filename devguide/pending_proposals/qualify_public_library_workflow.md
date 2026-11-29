@@ -18,6 +18,47 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## First-time user exercise preparation — 2026-11-28
+
+Use the conserved caffeine query and the original three prepared PubChem3D
+snapshots in a new run directory. The capsule requires the saved query,
+`snapshot-manifest.json` and the three original `cid-*/prepared.h5msm` files.
+The original custody location is outside this workspace's read access.
+Resume from an authorized readable copy and verify its manifest and snapshot
+identities before running the exercise.
+
+Give a participant the [panel recipe](../../docs/content/cookbook/viewer_addon.md#screen-the-received-pubchem3d-pilot)
+and the task below. Use the [public Python recipe](../../docs/content/cookbook/recoverable_prepared_screening.md#run-in-a-bounded-local-process)
+with the same inputs and a separate destination as a reference.
+
+1. Review the query, ordered conformers, screening method and score criterion.
+2. Confirm one item, reopen the saved run from a fresh view and inspect its
+   confirmed and pending counts. Resume the pending work.
+3. Inspect one saved hit and its available pose. Export the confirmed JSONL
+   and identify the work item, score and status in the exported results.
+
+Record where the participant needs help and which task or label caused it.
+Compare original work identities, order, statuses, scores and attempt counts
+between the panel and Python. The retained case expects CIDs 1983, 2244 and
+2519 in that order, scores 0, 1 and 1, and three committed attempts at
+completion. Compare each export with its own native saved reader and preserve
+the separate run identities. Document a reproducible gap and an acceptance
+criterion in Forgejo #38 before changing the workflow.
+
+Five focused source controls passed in 23.84 seconds at `60d1e01` with
+Python 3.14.10, MolSysViewer `d9f5c1fece647744bb11d3acc07d6072e11fd82b` and
+MolSysMT `b8208fe8dafcef58795870b156d80de8072ebd1b`. The Viewer editable
+checkout included local changes in `molsysviewer/colors.py` and
+`tests/test_color_layers.py`. The
+[addon controls](../../tests/test_molsysviewer_pharmacophoremt_addon.py)
+checked manifest identity and order using dummy bytes, review and recovery
+with analytical H5MSM inputs, and exact saved pose inspection. The
+[Python reopening](../../tests/test_public_prepared_runs.py) and
+[saved export](../../tests/test_public_run_exports.py) controls checked
+confirmed work and exports. Execution used one CPU, one numerical thread
+and a 3 GiB per-process address-space limit. Live PubChem3D replay, participant
+observations and full candidate qualification remain pending.
+
 ## Provider receiving — 2026-11-24
 
 [MolSysMT #664](https://git.uibcdf.org/MolI/molsysmt/issues/664) requests

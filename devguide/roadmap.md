@@ -17,13 +17,14 @@ contracts for logical identity across Undo and Redo and individual glyph
 picks. The addon resolves the restored handles for registered overlays
 and inspects the exact site selected in a batched center-marker display.
 The addon uses the work-plane gesture from MolSysViewer `8fbb17e` to send
-the confirmed position to native authoring. The next addon step is to select
-the exact candidate, consolidate its evidence and agree the scope and
-Ixtlilton window for source and installed checks before reviewing the next
-tag. The independent public-library and validation milestones continue
-toward the mature 0.x goal.
+the confirmed position to native authoring. The internal `0.8.0` tag fixes
+this source snapshot at `60d1e01`. The next addon step is complete source
+and installed qualification on the exact revision after the Ixtlilton
+operator confirms the target and window. The prepared-library workstream
+has an explicit first-time user task ready for the retained PubChem3D input.
 [Resume here](checkpoint.md#resume-here--2026-11-28) ·
-[Candidate handoff](viewer_addon_redesign_plan.md#candidate-qualification-handoff)
+[Candidate handoff](viewer_addon_redesign_plan.md#candidate-qualification-handoff) ·
+[Library exercise](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28)
 
 The existing-view journey now verifies that replacing a source or changing
 its structure requires a new review. The earlier evaluation remains readable,

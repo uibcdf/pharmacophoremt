@@ -39,22 +39,20 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-1. Select the exact post-0.7.0 addon candidate and assemble its acceptance
-   checklist from the scoped receipts. Start with authoring and picking,
-   independent result cards, session and recipe replay, and dependency pins.
-   [Candidate handoff](viewer_addon_redesign_plan.md#candidate-qualification-handoff)
-2. Reconcile the selected revision with the queued `0.7.0` request under
-   the Ixtlilton procedure. The recorded request still names `04af3dd` and
-   awaits an operator-confirmed window. Record source and installed checks
-   for the agreed candidate before reviewing the next tag.
+1. Qualify the internal `0.8.0` source tag at
+   `60d1e01f0543917ecfc677f53112341245a70330` in a confirmed Ixtlilton turn.
+   The request proposes using the existing `0.7.0` turn for this revision
+   and awaits the operator's agreement and window. Record the full source
+   and installed evidence for the agreed candidate.
+   [Tag](https://git.uibcdf.org/MolI/pharmacophoremt/src/tag/0.8.0) ·
    [Qualification #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) ·
    [Site coordination](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
-3. Continue toward a mature 0.x with guided and expert workflows for
-   public libraries, traceable prepared screening and reproducible
-   retrospective validation. Keep reusable molecular collection and
-   acquisition contracts with MolSysMT.
-   [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x) ·
-   [Library registry](public_library_registry.md)
+2. Obtain an authorized readable copy of the original PubChem3D capsule for
+   a first-time user exercise. Five focused source controls passed at
+   `0.8.0` with repository fixtures. The same task with the three original
+   conformers and a participant remains pending.
+   [Exercise and evidence](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28) ·
+   [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
 
 ## 0.7.0 development tag — 2026-11-25
 
