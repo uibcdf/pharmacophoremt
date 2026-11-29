@@ -59,14 +59,23 @@ installed delivery retain their own validation scope.
 
 Focused local qualification covers prepared-run argument admission at
 `8a165bb`, local worker boolean validation at `f3b9b76`, prepared-input
-iterator admission at `bc17257`, independent reader admission at `9b53208`
-and the independent writer. The
+iterator admission at `bc17257`, independent reader admission at `9b53208`,
+independent writer admission at `bb770c4` and the companion's canonical JSON
+control. The
 [native API and worker receipts](../public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28)
 [iterator receipt](../public_prepared_screening.md#explicit-argument-control--2026-11-28),
-[reader receipt](../public_prepared_runs.md#independent-reader-argument-control--2026-11-28) and
-[writer receipt](../public_prepared_runs.md#independent-writer-argument-control--2026-11-28)
+[reader receipt](../public_prepared_runs.md#independent-reader-argument-control--2026-11-28),
+[writer receipt](../public_prepared_runs.md#independent-writer-argument-control--2026-11-28) and
+[codec receipt](../public_prepared_runs.md#canonical-json-argument-control--2026-11-28)
 give their separate source scopes. Full source and installed checks for a
 later candidate await the next authorized Ixtlilton checkpoint.
+
+For that checkpoint, pin one post-tag commit and record the source and wheel
+identities. Reuse the package-only provider roots and independent installed
+import checks from the [0.8.0 receiving procedure](#manual-source-and-wheel-receiving-for-080--2026-11-28).
+The post-tag runtime scope includes the panel's launch feedback and saved
+ranking criterion, the prepared run and iterator APIs, and the companion's
+reader, writer and codec. The SQLite storage core matches the tagged source.
 
 ## Viewer work-plane placement — 2026-11-28
 

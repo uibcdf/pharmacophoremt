@@ -42,13 +42,15 @@ def _iterate(operation, source):
 
 @signal(tags=["results", "json", "encode"])
 @arg_digest(config=config("canonical_json"))
-def canonical_json(value):
+def canonical_json(value, *, skip_digestion=False):
     """Encode finite plain JSON data without changing key types or units.
 
     Objects must have string keys; values are plain dict/list/string/bool/int,
     finite float or None. Cycles, duplicate keys on reading, nonfinite values
     and implicit conversion of arbitrary Python objects are refused. This codec
     does not interpret a scientific schema or authenticate its declared values.
+    A literal ``skip_digestion=True`` skips argument digestion while retaining
+    the codec's validation and canonical encoding.
     """
     return _invoke("encode JSON", _store.canonical_json, value)
 

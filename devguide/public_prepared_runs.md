@@ -205,6 +205,34 @@ are in `build/phmt-saved-writer-arguments-20261128/`. Ruff, the developer report
 checks and strict Sphinx HTML passed. The documentation used current source
 with the existing editable version metadata.
 
+## Canonical JSON argument control — 2026-11-28
+
+The independent companion's `canonical_json()` accepts keyword-only
+`skip_digestion=False`. It uses the same boolean admission and `PHMT-E201`
+diagnostic as the reader and writer. In both modes the standard-library codec
+produces compact UTF-8 text with sorted keys. It keeps valid numeric and unit
+records and refuses nonfinite numbers, nonstring keys, unsupported values,
+cycles and strings that cannot be encoded as UTF-8. The text and byte digests
+remain compatible with existing saved evidence.
+
+The companion exposes the control on all 23 decorated operations. Fresh
+subprocess checks block scientific imports and exercise the writer, reader
+and codec through their ordinary and explicit modes.
+
+Four focused cases failed before the codec accepted the keyword at `bb770c4`.
+The expanded selection uncovered five older regression cases still expecting
+`skip_digestion` to be an unknown keyword in plan description or saved-work
+inspection. Their updated assertions check exact results in both modes and
+continue to reject undeclared keywords.
+
+After those corrections, all 423 selected source cases passed in 63.64 seconds.
+The selection used Python 3.14.10 from `MolI_dev@3.14`, Pytest Receptor 1.2.0,
+ArgDigest `81f1c55`, SMonitor `39b93d4` with existing local changes and isolated
+MolSysMT `be9aadc06` and MolSysViewer `8fbb17e` roots. It ran on one CPU and one
+numerical thread at `nice 10` and idle I/O priority. The 2 GiB unit peaked at
+590.4 MiB with zero swap. Original and final logs and JUnit XML are in
+`build/phmt-canonical-json-arguments-20261128/`.
+
 ## Version and compatibility contracts
 
 New public stores write `pharmacophoremt.screening-run@1`. The legacy

@@ -14,13 +14,22 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Canonical JSON argument control — 2026-11-28
+
+The [codec increment](../public_prepared_runs.md#canonical-json-argument-control--2026-11-28)
+extends the companion's existing boolean control to `canonical_json()`.
+All 23 decorated companion operations expose the control. The codec guards
+verify exact UTF-8 bytes and reject invalid data in both modes. Close the
+post-tag receiving scope at the next authorized exact-candidate checkpoint
+under [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+Broader component adoption remains partial.
+
 ## Independent saved-writer argument control — 2026-11-28
 
 The [writer increment](../public_prepared_runs.md#independent-writer-argument-control--2026-11-28)
 exposes the control on its 12 decorated operations. Exact reopen binding and
-attempt publication remain enforced in both modes. Review the companion's
-`canonical_json()` boundary next, including finite values, string keys and
-its provider-free import contract. Broader adoption remains partial.
+attempt publication remain enforced in both modes. See the subsequent
+[codec increment](#canonical-json-argument-control--2026-11-28).
 
 ## Independent saved-reader argument control — 2026-11-28
 

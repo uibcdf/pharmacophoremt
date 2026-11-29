@@ -34,6 +34,8 @@ receipt with `file_format`, absolute `path`, `encoding`, `bytes`, `sha256`,
 current reader versions. Its digest uses the existing canonical codec. Pending
 work is declared work minus exported confirmations, including confirmed failures
 in the latter count. The caller can save the receipt with `canonical_json`.
+The [explicit codec control](public_prepared_runs.md#canonical-json-argument-control--2026-11-28)
+preserves receipt text, UTF-8 bytes and the codec's validation rules.
 Exporting two formats or saving that receipt is not a multi-file transaction.
 
 The database remains authoritative for query bytes, attempts and resumability;

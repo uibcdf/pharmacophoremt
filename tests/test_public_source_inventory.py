@@ -167,11 +167,17 @@ class TestPublicSourceInventory(unittest.TestCase):
             for options in (
                 {"status": "failed"},
                 {"source_key": "source:z"},
-                {"skip_digestion": True},
                 {"unknown": 1},
             ):
                 with self.subTest(options=options), self.assertRaises(TypeError):
                     view.source_items(**options)
+            for skip in (False, True):
+                with self.subTest(skip=skip):
+                    self.assertEqual(
+                        list(view.source_items(skip_digestion=skip)), expected
+                    )
+                    with self.assertRaises(TypeError):
+                        view.source_items(unknown=1, skip_digestion=skip)
 
     def test_lazy_detached_early_close_foreign_thread_and_closed_view_boundaries(self):
         expected = self.mixed()

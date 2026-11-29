@@ -173,13 +173,16 @@ class TestPublicWorkItem(unittest.TestCase):
             for key in [None, 0, True, b"alpha", "", " \t", [], {}]:
                 with self.subTest(key=key), self.assertRaises(ScreeningRunError):
                     view.work_item(key)
-            for extra in [
-                {"unknown": 1},
-                {"skip_digestion": True},
-                {"skip_digestion": False},
-            ]:
-                with self.subTest(extra=extra), self.assertRaises(TypeError):
-                    view.work_item("alpha", **extra)
+            with self.assertRaises(TypeError):
+                view.work_item("alpha", unknown=1)
+            original = view.work_item("alpha")
+            for skip in (False, True):
+                with self.subTest(skip=skip):
+                    self.assertEqual(
+                        view.work_item("alpha", skip_digestion=skip), original
+                    )
+                    with self.assertRaises(TypeError):
+                        view.work_item("alpha", unknown=1, skip_digestion=skip)
             with self.assertRaises(TypeError):
                 view.work_item()
 

@@ -138,13 +138,16 @@ class TestPublicWorkSelection(unittest.TestCase):
                     list(view.work_items(status=status))
             with self.assertRaises(TypeError):
                 view.work_items("failed")
-            for options in [
-                {"unknown": 1},
-                {"skip_digestion": True},
-                {"skip_digestion": False},
-            ]:
-                with self.subTest(options=options), self.assertRaises(TypeError):
-                    view.work_items(**options)
+            with self.assertRaises(TypeError):
+                view.work_items(unknown=1)
+            for skip in (False, True):
+                with self.subTest(skip=skip):
+                    self.assertEqual(
+                        list(view.work_items(status="failed", skip_digestion=skip)),
+                        self.records(3),
+                    )
+                    with self.assertRaises(TypeError):
+                        view.work_items(unknown=1, skip_digestion=skip)
 
     def test_filtered_records_are_detached_and_keep_closed_thread_errors(self):
         f = self.fixture

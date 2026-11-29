@@ -40,12 +40,15 @@ The prepared-input iterator now exposes the control while preserving lazy
 source access and independent evaluator admission. The independent reader
 admits it while verifying stored evidence and preserving export semantics.
 The independent writer preserves exact bindings and attempt transactions in
-both modes. The API audit continues at the companion's canonical JSON codec.
+both modes. The canonical JSON codec admits the control with the same output
+bytes and validation. The post-tag changes await exact source and local-wheel
+qualification under Forgejo #41.
 [Native contract and evidence](public_prepared_runs.md#native-prepared-run-argument-controls--2026-11-28) ·
 [Local worker evidence](public_prepared_runs.md#local-prepared-worker-boolean-admission--2026-11-28) ·
 [Iterator evidence](public_prepared_screening.md#explicit-argument-control--2026-11-28) ·
 [Reader evidence](public_prepared_runs.md#independent-reader-argument-control--2026-11-28) ·
-[Writer evidence](public_prepared_runs.md#independent-writer-argument-control--2026-11-28)
+[Writer evidence](public_prepared_runs.md#independent-writer-argument-control--2026-11-28) ·
+[Codec evidence](public_prepared_runs.md#canonical-json-argument-control--2026-11-28)
 
 The existing-view journey now verifies that replacing a source or changing
 its structure requires a new review. The earlier evaluation remains readable,

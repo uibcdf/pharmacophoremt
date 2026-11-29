@@ -116,6 +116,44 @@ class TestPublicRunResults(unittest.TestCase):
             staged = ledger.begin("epsilon")
             ledger.stage(staged, self.outcome("epsilon", score=1))
 
+    def test_canonical_json_preserves_exact_utf8_in_both_modes(self):
+        value = {"z": {"value": 0.15, "unit": "nm"}, "a": [None, True, -0.0, "μ"]}
+        expected = b'{"a":[null,true,-0.0,"\xce\xbc"],"z":{"unit":"nm","value":0.15}}'
+        self.assertEqual(canonical_json(value).encode("utf-8"), expected)
+        for skip in (False, True):
+            with self.subTest(skip=skip):
+                encoded = canonical_json(value, skip_digestion=skip)
+                self.assertEqual(encoded.encode("utf-8"), expected)
+                self.assertEqual(json.loads(encoded), value)
+
+    def test_canonical_json_rejects_invalid_data_in_both_modes(self):
+        circular = []
+        circular.append(circular)
+        cases = (
+            ("NaN", [float("nan")], "finite"),
+            ("infinity", {"value": float("inf")}, "finite"),
+            ("nontext key", {"nested": {2: "key"}}, "keys must be strings"),
+            ("tuple", {"values": (1,)}, "plain JSON values"),
+            ("cycle", circular, "cyclic"),
+            ("invalid UTF-8", "\ud800", "surrogates not allowed"),
+        )
+        for skip in (False, True):
+            for label, value, reason in cases:
+                with self.subTest(skip=skip, case=label):
+                    with self.assertRaisesRegex(ScreeningRunError, reason) as refused:
+                        canonical_json(value, skip_digestion=skip)
+                    self.assertEqual(refused.exception.code, "PHMT-E201")
+                    self.assertIsInstance(refused.exception.__cause__, ValueError)
+
+    def test_canonical_json_validates_boolean_control_and_closed_signature(self):
+        for flag in (1, "yes", None):
+            with self.subTest(flag=flag):
+                with self.assertRaisesRegex(ScreeningRunError, "skip_digestion"):
+                    canonical_json({}, skip_digestion=flag)
+        for skip in (False, True):
+            with self.subTest(skip=skip), self.assertRaises(TypeError):
+                canonical_json({}, typo=True, skip_digestion=skip)
+
     def test_public_seeded_scores_are_binary_and_agree_with_native_status(self):
         context = {"execution": {"score_method": "seeded_hit"}}
         with self.create(context=context) as ledger:
@@ -561,7 +599,7 @@ assert not any(name.split('.')[0] in blocked for name in sys.modules)
             """
 import json
 from pathlib import Path
-from pharmacophoremt_results import ScreeningRunStore
+from pharmacophoremt_results import ScreeningRunStore, canonical_json
 
 manifest = Path(sys.argv[1])
 row = json.loads(manifest.read_text().splitlines()[0])
@@ -585,7 +623,10 @@ def write(skip):
                 store.progress(**options), store.summary(score_method=criterion, **options),
                 store.top_results(score_method=criterion, limit=1, **options))
 
-assert write(False) == write(True)
+ordinary = write(False)
+explicit = write(True)
+assert ordinary == explicit
+assert canonical_json(list(ordinary)) == canonical_json(list(explicit), skip_digestion=True)
 assert not any(name.split('.')[0] in blocked for name in sys.modules)
 """,
             self.manifest,

@@ -146,7 +146,8 @@ def test_description_and_repr_do_not_reconstruct_or_check_current_runtime(
     monkeypatch.setattr(runtime, "_source_digest", forbidden)
     monkeypatch.setattr(runtime, "_load_query", forbidden)
     monkeypatch.setattr(PreparedRunPlan, "new_evaluator", forbidden)
-    assert plan.describe()["context"] == before
+    for skip in (False, True):
+        assert plan.describe(skip_digestion=skip)["context"] == before
     assert len(repr(plan)) < 240
 
 
@@ -174,8 +175,8 @@ def test_original_runtime_declarations_can_be_inspected_without_admitting_execut
     "options",
     [
         {"typo": True},
-        {"skip_digestion": False},
-        {"skip_digestion": True},
+        {"typo": True, "skip_digestion": False},
+        {"typo": True, "skip_digestion": True},
         {"kwargs": {}},
     ],
 )

@@ -28,6 +28,9 @@ exclusive export publication. [Reader contract and evidence](public_prepared_run
 The independent writer also exposes the control. Both modes preserve the
 exact reopen binding, retained attempts and exclusive creation.
 [Writer contract and evidence](public_prepared_runs.md#independent-writer-argument-control--2026-11-28)
+The companion's 23 decorated operations now expose the control, including
+`canonical_json()`. Encoder checks cover exact UTF-8 bytes and invalid data in
+both modes. [Codec contract and evidence](public_prepared_runs.md#canonical-json-argument-control--2026-11-28)
 
 The internal `0.8.0` tag at `60d1e01` passed the complete manual Linux
 source run in Ixtlilton with 5,940 cases and 190 subtests. Five controls passed
@@ -75,10 +78,11 @@ analytical rehearsal.
 [Verification procedure](pending_proposals/qualify_public_library_workflow.md#verify-the-capsule-and-compare-the-two-runs) ·
 [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
 
-With the capsule and participant pending, continue the
-[API audit](pending_proposals/review_python_ecosystem_policy_adoption.md#independent-saved-writer-argument-control--2026-11-28)
-at the companion's `canonical_json()` boundary. Keep its finite JSON, string
-key and independent import contracts.
+With the capsule and participant pending, prepare the next exact-source and
+local-wheel qualification for the post-tag changes under Forgejo #41.
+Select the exact commit for the next authorized Ixtlilton turn and keep its
+receipts tied to that source and wheel.
+[Post-tag qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#prepared-api-and-local-worker-after-080--2026-11-28)
 
 ## 0.7.0 development tag — 2026-11-25
 
