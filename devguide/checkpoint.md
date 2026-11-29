@@ -53,7 +53,10 @@ Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the
 panel and Python exercise with a first-time participant. Record where the
 participant needs help and compare the saved output from both routes.
+The facilitator's file-identity checks and native comparison passed an
+analytical rehearsal.
 [Exercise and evidence](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28) ·
+[Verification procedure](pending_proposals/qualify_public_library_workflow.md#verify-the-capsule-and-compare-the-two-runs) ·
 [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
 
 ## 0.7.0 development tag — 2026-11-25
