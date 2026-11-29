@@ -22,7 +22,8 @@ this source snapshot at `60d1e01`. Full source and local-wheel receiving
 passed in the manual Linux/Python 3.14 turn. Product work continues with
 prepared libraries. The analytical journey passed in Jupyter and Chrome,
 from launch refusal through recovery, saved ranking, exact pose inspection
-and native JSONL parity. The facilitator's checks for the original file
+and native JSONL parity. Export receipts carry Python's canonical configuration
+encoding through the download. The facilitator's checks for the original file
 identities and the two independent run receipts passed an analytical rehearsal.
 The exercise awaits authorized access to the original PubChem3D capsule and a
 first-time participant.
@@ -30,6 +31,7 @@ first-time participant.
 [Manual qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-receiving-for-080--2026-11-28) ·
 [Candidate handoff](viewer_addon_redesign_plan.md#candidate-qualification-handoff) ·
 [Live screening evidence](pending_proposals/qualify_public_library_workflow.md#live-recoverable-screening--2026-11-28) ·
+[Receipt evidence](pending_proposals/qualify_public_library_workflow.md#prepared-export-receipt-identity--2026-11-29) ·
 [Library exercise](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28)
 
 The native prepared-run API now exposes explicit argument controls for

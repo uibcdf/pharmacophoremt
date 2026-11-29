@@ -14,6 +14,7 @@ from molsysviewer.addons import AddonPanelWidget
 from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt.modeler import LigandBasedModeler
 from pharmacophoremt.screening import PoseEvaluator
+from pharmacophoremt_results import canonical_json
 
 from .. import source_recipes
 from ..recipes import _ranking_presentation
@@ -4094,7 +4095,7 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             )
             self._refresh_workspace(
                 workspace,
-                prepared_export=receipt,
+                prepared_export=canonical_json(receipt) + "\n",
                 prepared_export_id=run_id,
                 prepared_export_status=(
                     f"{receipt['exported_records']} confirmed outcomes exported · "

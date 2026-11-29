@@ -3979,7 +3979,7 @@ def test_studio_conformer_fit_opens_the_original_frame_of_the_selected_result():
 def test_prepared_studio_worker_resumes_the_same_saved_job(prepared_run, tmp_path):
     import molsysmt as msm
 
-    from pharmacophoremt_results import ScreeningRunView
+    from pharmacophoremt_results import ScreeningRunView, canonical_json
 
     def wait_for_stop(screen, run_id):
         deadline = time.monotonic() + 25
@@ -4094,7 +4094,15 @@ def test_prepared_studio_worker_resumes_the_same_saved_job(prepared_run, tmp_pat
         receiver.handle_action(
             fresh, "export_prepared", {**payload, "path": str(partial)}
         )
-        receipt = received[-1]["prepared_export"]
+        receipt_text = received[-1]["prepared_export"]
+        receipt = json.loads(receipt_text)
+        assert receipt_text == canonical_json(receipt) + "\n"
+        assert (
+            receipt["configuration_sha256"]
+            == sha256(
+                canonical_json(receipt["configuration"]).encode("utf-8")
+            ).hexdigest()
+        )
         assert receipt["configuration"]["run_id"] == run_id
         assert receipt["exported_records"] == receipt["pending_work"] == 1
         assert [

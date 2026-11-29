@@ -12,6 +12,9 @@ and retry, Stop and recovery in a fresh view, ranking with the saved criterion,
 and the original pose for the selected occurrence. All four confirmations
 appeared in the JSONL export, which matched the native reader byte for byte.
 [Live workflow and evidence](pending_proposals/qualify_public_library_workflow.md#live-recoverable-screening--2026-11-28)
+Prepared export receipts now download as canonical JSON text from the Python
+host. The configuration encoding is preserved in the downloaded file.
+[Receipt identity](pending_proposals/qualify_public_library_workflow.md#prepared-export-receipt-identity--2026-11-29)
 
 Native prepared-run operations now expose the explicit argument control.
 The 157 selected tests cover plan parity, resumption and saved binding

@@ -352,7 +352,9 @@ Once the worker closes, use **Export confirmed results** and enter a new
 file path on the Python host. JSONL preserves the full native reports,
 including failure diagnostics. CSV writes identifiers, status and score.
 **Download export receipt** records the run identity, SHA-256, exported count
-and pending count. Keep the receipt with the export when sharing a partial run.
+and pending count. Its JSON text preserves the Python host's configuration
+encoding so the configuration digest can be reproduced. Keep the receipt with
+the export when sharing a partial run.
 
 In Python, `ph.screening.review_prepared(run_id)` returns the reviewed plan.
 Pass `max_confirmations` to `ph.screening.start_prepared(run_id)` to limit a

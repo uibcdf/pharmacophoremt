@@ -18,6 +18,45 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Prepared export receipt identity — 2026-11-29
+
+Both retained analytical JSONL downloads match their declared output digests.
+The configurations in the two earlier downloaded receipts both re-encode to
+`cc96df1da344c3967b439cc7ee4ecc724d19671b0da836ef7e0d28c6d7c2d2db`.
+The native receipts declare
+`9160d61963973de8ffec8c95bf3bf0834819980a4b66c845ae4c7e591f33141a`.
+The panel had serialized the parsed receipt object in JavaScript, which can
+rewrite integral floats such as `0.0` as `0`. Ordinary Python dictionary
+equality treats those numbers as equal, so the earlier comparison missed the
+changed configuration encoding. The earlier files retain their original bytes.
+
+The panel sends canonical JSON text from the Python host for the browser to
+download. The headless exporter still returns a structured receipt. The
+browser probe recomputes the configuration SHA-256 from each downloaded file
+and checks it against its receipt. The facilitator's comparison also checks
+canonical encodings after accounting for the distinct export path.
+[Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38)
+
+JupyterLab 4.6.6 and Chrome 158.0.8127.36 passed all four analytical controls
+with zero page errors. The new run
+`local:148c9efe49c6d3da1e1faa3db112dcd4d1a4577dc8bb8dbec8a503b7c222bb5e`
+closed with four attempts and confirmed outcomes. Both the partial and complete
+downloads reproduce the declared configuration SHA-256
+`a1279d73c345fb1e0003dccfd2c0f248b7f23978a5e11bb04500bde0f3c1a4b1`.
+The final JSONL matches the direct saved-reader export byte for byte, with
+SHA-256 `8a1fe00d856e979f791a3580963b7762debef2e14d5290c7c1f38fccd0c8c03d`.
+Its independent pose and saved criterion also passed the existing checks.
+
+The run used `e4c7713` with the receipt transport change and extended browser
+probe, Python 3.14.10 and the isolated MolSysViewer `8fbb17e` and MolSysMT
+`be9aadc06` roots. The probe SHA-256 is
+`11abcb2d3e1cab47382cd919f6a0c638a9f5b6d722966e6102a3db10ef7cc8d0`.
+The 3 GiB unit used one CPU and one numerical thread, took 149.23 seconds,
+and peaked at 1,388,056,576 bytes and 124 tasks with zero swap. Sixteen focused
+addon and export cases also passed. The two new receipts, outputs and sanitized
+browser evidence are in `build/phmt-canonical-json-arguments-20261128/browser/`.
+Replay of the original PubChem3D case remains pending.
+
 ## Live recoverable screening — 2026-11-28
 
 The `recoverable_screening` probe passed through real JupyterLab widget comms
@@ -163,6 +202,8 @@ plan, the exact ordered outcomes and the export.
 ```python
 from tempfile import TemporaryDirectory
 
+from pharmacophoremt_results import canonical_json
+
 expected_rows = [
     (
         f"pubchem:{cid}:conformer:{conformer}:structure:0",
@@ -195,7 +236,7 @@ with TemporaryDirectory() as folder:
             if route == "panel":
                 downloaded = json.loads((exercise / "panel-receipt.json").read_text(encoding="utf-8"))
                 assert (exercise / "panel.jsonl").read_bytes() == native_export.read_bytes()
-                assert {**downloaded, "path": receipt["path"]} == receipt
+                assert canonical_json(dict(downloaded, path=receipt["path"])) == canonical_json(receipt)
             print(route, reader.configuration["run_id"], receipt["sha256"])
 
 assert configurations["panel"]["run_id"] != configurations["python"]["run_id"]
@@ -206,6 +247,7 @@ for key in ("query_sha256", "manifest_sha256", "context"):
 The comparison leaves each route's receipt bound to its own saved run ID.
 The panel JSONL and its downloaded receipt are checked against a direct export
 from that same run, allowing for the different export path.
+Canonical comparison checks the receipt's numeric representation.
 
 Both code blocks passed a rehearsal with an analytical substitute and its own
 five-file identity record. The retained PubChem3D record refused the substitute

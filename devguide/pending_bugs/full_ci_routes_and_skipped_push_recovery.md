@@ -75,7 +75,9 @@ identities. Reuse the package-only provider roots and independent installed
 import checks from the [0.8.0 receiving procedure](#manual-source-and-wheel-receiving-for-080--2026-11-28).
 The post-tag runtime scope includes the panel's launch feedback and saved
 ranking criterion, the prepared run and iterator APIs, and the companion's
-reader, writer and codec. The SQLite storage core matches the tagged source.
+reader, writer and codec. It also includes the
+[prepared export receipt download](../pending_proposals/qualify_public_library_workflow.md#prepared-export-receipt-identity--2026-11-29).
+The SQLite storage core matches the tagged source.
 
 ## Viewer work-plane placement — 2026-11-28
 

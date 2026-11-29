@@ -274,15 +274,21 @@ async function inspectRecoverableScreening(){
   ['work:displaced','not_matched',0],['work:repeat-match','matched',1],
  ]);
  const native = await cell([
-  'from pharmacophoremt_results import ScreeningRunView',
+  'from hashlib import sha256',
+  'from pathlib import Path',
+  'from pharmacophoremt_results import ScreeningRunView, canonical_json',
+  'def configuration_digest(filename):',
+  '    receipt = json.loads(Path(filename).read_bytes())',
+  '    return sha256(canonical_json(receipt["configuration"]).encode("utf-8")).hexdigest()',
   'with ScreeningRunView.open("recoverable-prepared/results.sqlite3") as reader:',
   '    counts = reader.progress()',
   '    export = reader.to_jsonl("direct-native.jsonl")',
- ].join('\n'),'[counts, export["sha256"]]');
+ ].join('\n'),'[counts, export["sha256"], configuration_digest("partial-confirmed.jsonl.receipt.json"), configuration_digest("all-confirmed.jsonl.receipt.json")]');
  assert.deepEqual(native[0].attempts,{started:4,staged:4,committed:4});
  assert.equal(native[1],final.receipt.sha256);
+ assert.deepEqual(native.slice(2), [partial.receipt.configuration_sha256,final.receipt.configuration_sha256]);
  assert.deepEqual(fs.readFileSync(base+'/notebooks/direct-native.jsonl'),fs.readFileSync(base+'/notebooks/all-confirmed.jsonl'));
- results.push({control:'a fresh view resumed only pending work and exported the same native evidence and bytes', counts:native[0].counts, attempts:native[0].attempts, sha256:native[1]});
+ results.push({control:'a fresh view resumed only pending work and exported the same native evidence and bytes', counts:native[0].counts, attempts:native[0].attempts, sha256:native[1], configurationSha256:native.slice(2)});
 
  await inspect.click();
  await page.locator('#pharmt-prepared-plan').filter({hasText:'work:repeat-match · matched · score 1'}).waitFor();
