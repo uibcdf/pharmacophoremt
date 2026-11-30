@@ -64,8 +64,9 @@ same saved criterion as the radians reference.
 [Angle conversion](pose_argument_controls.md#angle-conversion-with-application-unit-policies--2026-11-29)
 
 The receptor-ensemble work has an analytical control for a per-structure
-positive match and steric veto. The next molecular receiving step uses the
-mapped 181L structures and realized site from BindingMT.
+positive match and steric veto. Independent receiving verified four archived
+181L regions and reproduced the fixed-benzene geometric comparison.
+The general mapped export and compound benchmark are the next stages.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 

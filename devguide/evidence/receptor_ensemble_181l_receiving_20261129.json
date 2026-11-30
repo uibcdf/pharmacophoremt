@@ -1,0 +1,205 @@
+{
+  "pilot_report_sha256": "5cf38a554024a54a7fdf316bc62ea42a9fbef968936d1273fb445e78a1348cfe",
+  "screen_report_sha256": "0cc27915a9b18fee096af009c25408683c3ef61950c3134b0ec1b0303d19a9d4",
+  "verified_files": {
+    "pilot": 19,
+    "screen": 1
+  },
+  "source": {
+    "id": "MolSysMT:181L:pdb",
+    "sha256": "77018feaaa65bb22dea47c784e8c059b0ccc09cd6dc7442b79cce83f3170985f",
+    "structure_index": 0,
+    "chemical_state_index": 0
+  },
+  "screen_budget": {
+    "static_structure_index": 0,
+    "poses": 512,
+    "groups": 128,
+    "poses_per_group": 4,
+    "evaluations_per_arm": 512,
+    "static_counts_in_structure_order": [
+      512,
+      0,
+      0,
+      0
+    ],
+    "ensemble_counts_in_structure_order": [
+      128,
+      128,
+      128,
+      128
+    ]
+  },
+  "site": [
+    {
+      "structure_index": 0,
+      "site_record_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945",
+      "region_record_id": "c890b6ed-d368-4544-aeb6-08252f0ad496",
+      "chemical_state_index": 0,
+      "exclusion_sites": 35
+    },
+    {
+      "structure_index": 1,
+      "site_record_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945",
+      "region_record_id": "0cb08ca5-90ea-418a-89a1-675fefa6b5c7",
+      "chemical_state_index": 0,
+      "exclusion_sites": 35
+    },
+    {
+      "structure_index": 2,
+      "site_record_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945",
+      "region_record_id": "53cb3aa6-fe65-41a7-a1be-1021f656490f",
+      "chemical_state_index": 0,
+      "exclusion_sites": 35
+    },
+    {
+      "structure_index": 3,
+      "site_record_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945",
+      "region_record_id": "9bcbe129-1662-41d5-97e0-743ea2e42f20",
+      "chemical_state_index": 0,
+      "exclusion_sites": 35
+    }
+  ],
+  "pose_controls": [
+    {
+      "observed": {
+        "status": "matched",
+        "fit_value": 1.0,
+        "missing_essential_sites": [],
+        "clash_count": 0
+      },
+      "translated": {
+        "status": "not_matched",
+        "fit_value": 1.0,
+        "missing_essential_sites": [],
+        "clash_count": 1
+      }
+    },
+    {
+      "observed": {
+        "status": "matched",
+        "fit_value": 1.0,
+        "missing_essential_sites": [],
+        "clash_count": 0
+      },
+      "translated": {
+        "status": "not_matched",
+        "fit_value": 1.0,
+        "missing_essential_sites": [],
+        "clash_count": 1
+      }
+    },
+    {
+      "observed": {
+        "status": "matched",
+        "fit_value": 1.0,
+        "missing_essential_sites": [],
+        "clash_count": 0
+      },
+      "translated": {
+        "status": "not_matched",
+        "fit_value": 1.0,
+        "missing_essential_sites": [],
+        "clash_count": 1
+      }
+    },
+    {
+      "observed": {
+        "status": "matched",
+        "fit_value": 1.0,
+        "missing_essential_sites": [],
+        "clash_count": 0
+      },
+      "translated": {
+        "status": "not_matched",
+        "fit_value": 1.0,
+        "missing_essential_sites": [],
+        "clash_count": 1
+      }
+    }
+  ],
+  "screen": {
+    "poses": {
+      "static_matched": 204,
+      "ensemble_matched": 203,
+      "matched_by_both": 200,
+      "matched_only_by_ensemble": 3,
+      "matched_only_by_static": 4,
+      "matched_by_neither": 305
+    },
+    "groups": {
+      "static_matched": 81,
+      "ensemble_matched": 81,
+      "matched_by_both": 80,
+      "matched_only_by_ensemble": 1,
+      "matched_only_by_static": 1,
+      "matched_by_neither": 46
+    }
+  },
+  "native_pose_rechecks": {
+    "39": {
+      "supporting_structure_indices": [
+        0,
+        2
+      ],
+      "decisions": [
+        {
+          "status": "matched",
+          "fit_value": 1.0,
+          "missing_essential_sites": [],
+          "clash_count": 0
+        },
+        {
+          "status": "not_matched",
+          "fit_value": 1.0,
+          "missing_essential_sites": [],
+          "clash_count": 1
+        },
+        {
+          "status": "matched",
+          "fit_value": 1.0,
+          "missing_essential_sites": [],
+          "clash_count": 0
+        },
+        {
+          "status": "not_matched",
+          "fit_value": 1.0,
+          "missing_essential_sites": [],
+          "clash_count": 1
+        }
+      ]
+    },
+    "242": {
+      "supporting_structure_indices": [
+        2,
+        3
+      ],
+      "decisions": [
+        {
+          "status": "not_matched",
+          "fit_value": 1.0,
+          "missing_essential_sites": [],
+          "clash_count": 1
+        },
+        {
+          "status": "not_matched",
+          "fit_value": 1.0,
+          "missing_essential_sites": [],
+          "clash_count": 1
+        },
+        {
+          "status": "matched",
+          "fit_value": 1.0,
+          "missing_essential_sites": [],
+          "clash_count": 0
+        },
+        {
+          "status": "matched",
+          "fit_value": 1.0,
+          "missing_essential_sites": [],
+          "clash_count": 0
+        }
+      ]
+    }
+  }
+}
