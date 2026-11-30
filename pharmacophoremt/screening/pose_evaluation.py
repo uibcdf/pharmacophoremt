@@ -14,6 +14,7 @@ from pharmacophoremt._ackredit import attributed, credit_criterion, credit_softw
 from pharmacophoremt._private.arg_digestion.argument._contracts import (
     digest_center,
     digest_direction,
+    digest_direction_tolerance,
     digest_essential,
     digest_features,
     digest_normal,
@@ -62,6 +63,7 @@ class PoseEvaluator:
         Matching radius for Point sites.
     direction_tolerance : angle quantity, default='30 degrees'
         Maximum donor-H angle or unoriented aromatic-plane angle, including coincident centers.
+        Conversion uses explicit angular units under the active application policy.
     min_fit_value : float, default=0.0
         Minimum weighted fraction of matched non-exclusion sites, in [0, 1].
     skip_digestion : bool, default=False
@@ -108,22 +110,11 @@ class PoseEvaluator:
         self.point_tolerance = float(
             puw.get_value(digest_radius(point_tolerance), to_unit="nm")
         )
-        try:
-            angle = puw.ensure_quantity(direction_tolerance, dimensionality={})
-            self.direction_tolerance = float(puw.get_value(angle, to_unit="degrees"))
-        except Exception as error:
-            raise ArgumentError(
-                argument="direction_tolerance",
-                reason="expected an explicit angle quantity",
-            ) from error
-        if (
-            not np.isfinite(self.direction_tolerance)
-            or not 0 <= self.direction_tolerance <= 180
-        ):
-            raise ArgumentError(
-                argument="direction_tolerance",
-                reason="expected an angle in [0, 180] degrees",
+        self.direction_tolerance = float(
+            puw.get_value(
+                digest_direction_tolerance(direction_tolerance), to_unit="degrees"
             )
+        )
         try:
             self.min_fit_value = float(min_fit_value)
         except (TypeError, ValueError) as error:

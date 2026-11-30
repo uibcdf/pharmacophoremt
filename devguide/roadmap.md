@@ -58,6 +58,11 @@ The I/O dispatcher now exposes an explicit control at its own boundary.
 The reader and MolSysMT paths preserve format options and diagnostics in
 both modes. [Dispatcher evidence](native_io_argdigest_receiving.md#dispatcher-argument-control--2026-11-29)
 
+Placed-pose evaluation uses an explicit angular conversion under application
+unit policies. The retained H0/H1 case passed with pm/fs standards, with the
+same saved criterion as the radians reference.
+[Angle conversion](pose_argument_controls.md#angle-conversion-with-application-unit-policies--2026-11-29)
+
 The existing-view journey now verifies that replacing a source or changing
 its structure requires a new review. The earlier evaluation remains readable,
 and a fresh evaluation enables selection on the replacement.

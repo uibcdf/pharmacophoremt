@@ -14,6 +14,15 @@ supersedes: []
 
 # Review Python ecosystem policy adoption
 
+## Pose angle conversion with application units — 2026-11-29
+
+The shared direction-tolerance guard converts explicitly to radians through
+PyUnitWizard. The native constructor uses the same guard during a bypass.
+The retained H0/H1 case preserves its decision, angular criterion and
+application unit policy in both modes.
+[Contract and evidence](../pose_argument_controls.md#angle-conversion-with-application-unit-policies--2026-11-29) ·
+[Forgejo #176](https://git.uibcdf.org/MolI/pharmacophoremt/issues/176)
+
 ## Native I/O dispatcher argument control — 2026-11-29
 
 The [dispatcher increment](../native_io_argdigest_receiving.md#dispatcher-argument-control--2026-11-29)

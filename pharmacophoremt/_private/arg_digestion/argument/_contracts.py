@@ -466,7 +466,9 @@ def digest_point_tolerance(obj):
 
 def digest_direction_tolerance(obj):
     try:
-        quantity = puw.ensure_quantity(obj, dimensionality={})
+        quantity = puw.ensure_quantity(
+            obj, dimensionality={}, to_unit="radians", standardized=False
+        )
         value = np.asarray(puw.get_value(quantity, to_unit="degrees"), dtype=float)
     except Exception as error:
         raise ArgumentError(

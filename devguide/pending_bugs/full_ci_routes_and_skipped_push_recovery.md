@@ -143,6 +143,14 @@ strict cookbook build. Include the new dispatcher in the next deliberate
 exact-source and installed validation checkpoint under Forgejo #41.
 [Dispatcher contract and evidence](../native_io_argdigest_receiving.md#dispatcher-argument-control--2026-11-29)
 
+## Application angle standards after c9c282b — 2026-11-29
+
+The explicit angular conversion and native pose guard passed 1,348
+scoped source cases and a MolSysViewer placed-pose panel check. Carry this
+increment into the next exact-source and installed checkpoint under
+Forgejo #41.
+[Angle conversion evidence](../pose_argument_controls.md#angle-conversion-with-application-unit-policies--2026-11-29)
+
 ## Viewer work-plane placement — 2026-11-28
 
 The placement increment passed 176 scoped source cases and the live

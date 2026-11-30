@@ -187,6 +187,65 @@ def test_alternatives_and_hard_constraints_have_independent_expected_decisions()
     assert len(measured["evaluations"]["keep"]["missing_essential_sites"]) == 1
 
 
+@pytest.mark.parametrize("skip", [False, True])
+@pytest.mark.parametrize(
+    "options",
+    [{}, {"direction_tolerance": "0.5235987755982988 radians"}],
+    ids=["default-degrees", "explicit-radians"],
+)
+def test_primary_pose_uses_its_angle_when_the_application_has_no_angle_standard(
+    package, skip, options
+):
+    _, source, models = package
+    with puw.context(
+        default_form="pint",
+        default_parser="pint",
+        standard_units=["pm", "fs", "radians"],
+    ):
+        reference = PoseEvaluator(models["primary"], **options).evaluate(
+            source, selection=[2]
+        )
+
+    with puw.context(
+        default_form="pint", default_parser="pint", standard_units=["pm", "fs"]
+    ):
+        policy = puw.configure.report()
+        evaluator = PoseEvaluator(models["primary"], skip_digestion=skip, **options)
+        result = evaluator.evaluate(source, selection=[2])
+        assert puw.configure.report() == policy
+
+    assert evaluator.direction_tolerance == pytest.approx(30)
+    assert (result["status"], result["fit_value"]) == ("matched", 1)
+    assert (
+        result["criteria"]["direction_tolerance"]
+        == reference["criteria"]["direction_tolerance"]
+    )
+
+
+@pytest.mark.parametrize("skip", [False, True])
+@pytest.mark.parametrize(
+    "angle,reason",
+    [
+        (30, "expected an explicit angle quantity"),
+        ("30 nm", "expected an explicit angle quantity"),
+        ("nan degrees", "expected an angle in"),
+        ("181 degrees", "expected an angle in"),
+    ],
+)
+def test_absolute_direction_tolerance_refuses_invalid_inputs_without_angle_standard(
+    package, skip, angle, reason
+):
+    _, _, models = package
+    with puw.context(
+        default_form="pint", default_parser="pint", standard_units=["pm", "fs"]
+    ):
+        with pytest.raises(ArgumentError, match=reason) as caught:
+            PoseEvaluator(
+                models["primary"], direction_tolerance=angle, skip_digestion=skip
+            )
+    assert caught.value.extra["argument"] == "direction_tolerance"
+
+
 def test_conflicting_alternative_must_not_be_merged_by_same_participant(package):
     _, source, _ = package
     other = msm.h5msm.read(str(INPUTS / "alternative.h5msm"))

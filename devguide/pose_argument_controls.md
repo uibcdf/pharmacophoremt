@@ -2,6 +2,45 @@
 
 Owners LMMV/dprada; selected 2026-11-14 local date. PHMT#214 under partial #6.
 
+## Angle conversion with application unit policies — 2026-11-29
+
+[Forgejo #176](https://git.uibcdf.org/MolI/pharmacophoremt/issues/176) retains
+the BindingMT report. On `0320a68`, setting Pint standard units to
+`["pm", "fs"]` raised `ArgumentError` with `NoStandardsError` as the cause
+for the default `30 degrees`, in both argument modes. The same hypothesis
+constructed successfully when the policy included radians.
+
+The shared direction-tolerance validator requests an explicit conversion
+to radians through PyUnitWizard. It admits a finite scalar from zero to
+180 degrees, using the same radians-to-degrees conversion as the standard
+radian policy. `PoseEvaluator` uses this validator during native construction
+as well as ordinary argument digestion. The application retains ownership of
+the unit policy, and evaluated criteria still record angles in degrees.
+
+The twelve focused checks use the retained BindingMT H0/H1 native hypothesis
+and structure. Under pm/fs, the default and an explicit radian angle produce a
+matched result with fit value 1 and the same recorded angular criterion as
+pm/fs/radians. They check both argument modes and verify the application
+policy after evaluation. Bare numeric inputs, lengths, non-finite angles
+and values above 180 degrees receive their argument-specific diagnostics.
+Eight of these checks failed at baseline and all twelve pass after the fix.
+
+The wider source selection passed 1,348 cases across placed poses, aligned
+matching and cliques, rigid search and refinement, and prepared runs.
+Receptor run `96db2e00daad4f91afba27561c4b416a` and JUnit agree.
+The MolSysViewer panel check also passed with a native placed-pose result.
+An isolated provider probe on PyUnitWizard 0.28.1 source `25a4bc2`
+verified the two explicit conversions under pm/fs. Ruff and the strict
+Sphinx HTML build passed.
+
+The application checks used Linux/Python 3.14.10 in `MolI_dev@3.14` and
+fixed MolSysMT `be9aadc06`, PyUnitWizard `e26492d6`, ArgDigest `81f1c55`
+and SMonitor `39b93d4` sources. They used one CPU, one numerical thread
+and a 3 GiB per-process address-space limit. Baseline, passing events,
+JUnit and provider evidence are retained in `build/phmt-angle-policy.IB6ced/`.
+Complete source and installed qualification of the newer revision remain
+under [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+
 ## Three independent public operations
 
 `PoseEvaluator.__init__`, `evaluate` and `run` append keyword-only

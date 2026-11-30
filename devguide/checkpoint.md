@@ -52,6 +52,12 @@ reader or MolSysMT still admits the format options and raises its own
 diagnostics. The 312-case source selection and strict cookbook build passed.
 [Dispatcher contract and evidence](native_io_argdigest_receiving.md#dispatcher-argument-control--2026-11-29)
 
+`PoseEvaluator` uses an explicit angular conversion under the caller's unit
+policy. The retained H0/H1 case now evaluates with only pm/fs standards in
+both argument modes. The matching result and saved angular criterion agree
+with the complete-policy reference.
+[Angle conversion evidence](pose_argument_controls.md#angle-conversion-with-application-unit-policies--2026-11-29)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
