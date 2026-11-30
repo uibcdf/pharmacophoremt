@@ -66,11 +66,11 @@ same saved criterion as the radians reference.
 The receptor-ensemble work has an analytical control for a per-structure
 positive match and steric veto. Independent receiving verified four archived
 181L regions and reproduced the fixed-benzene geometric comparison.
-Two experimental-label compilations agree on the structures and labels of
-126 L99A candidates. Direct review of the original experiments established
-four binders and 21 binding nondetections in an assay panel independent of
-the eight reserved Merski geometry controls. Broader binder evidence, the
-held-out cohort and the general mapped export precede comparative screening.
+The receptor ensemble candidate pool now has twelve binders and 21 binding
+nondetections from primary experimental records. The reserved crystal
+controls include the three open Kamenik complexes. Independent open-state
+evidence, the held-out cohort and the mapped export precede comparative
+screening.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 

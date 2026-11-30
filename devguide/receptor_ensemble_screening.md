@@ -381,3 +381,72 @@ Table S4 was rendered locally with pypdfium2 5.15.2.
 Replay reproduced the manifest byte for byte. The verifier refused a changed
 diagram, a changed review receipt, the fluorine-free structure for row 123
 and an unrelated structure for row 138.
+
+## Kamenik positive-panel expansion — 2026-11-29
+
+Table 1 reports 18 binders from 33 candidates previously selected by
+docking. Thirteen have deposited X-ray complexes. The audit checked the
+accession, article DOI, L99A mutation and modeled ligand for each complex.
+It checked two wwPDB Chemical Component Dictionary SMILES for each ligand
+against the deposited InChIKey. The dictionary describes chemical identity.
+The coordinates serve as evidence of the deposited complex and are
+reserved from candidate pose generation. [Kamenik et al., Table 1 and Figure 4](https://doi.org/10.1073/pnas.2106195118) ·
+[wwPDB Chemical Component Dictionary](https://west.wwpdb.org/data/ccd)
+
+The label for 1-phenylpyrrole comes from differential scanning fluorimetry
+at 100 µM with a reported shift of +0.92 °C. PubChem maps the tested
+`ZINC01519708` to CID 12480. The other four thermal-only rows, 6, 7, 8
+and 15, await comparable structure identifiers. The article's fifteen
+unconfirmed candidates still carry no assay-negative label in the panel.
+[Kamenik et al., Table 1 and Methods](https://doi.org/10.1073/pnas.2106195118) ·
+[PubChem CID 12480](https://pubchem.ncbi.nlm.nih.gov/compound/12480)
+
+The 14 verified identities are distinct. None has an exact InChIKey match
+in the 137-compound workbook or the primary assay panel derived from it.
+Reserve the following six cases before using the remaining compounds for
+comparative screening:
+
+- `7LOF` and `7LX7` were checked against the modeled F helix and site
+  geometry. The upstream probe-size study also used the other two open
+  complexes, `7LX6` and `7LOJ`. These four remain geometry controls for the
+  downstream comparison. [ElastNetMT 181L geometry](https://git.uibcdf.org/MolI/elastnetmt/src/commit/c4384bb7c0000dd018f828e07648e0cc2d9d5c18/devguide/anm_sampling_plan.md#fitted-mixtures-and-held-out-crystal-structures)
+- `7LX9` and `7LXA` carry acyclic hydrocarbon side chains on benzene.
+  Keep them with the Merski control series to avoid testing close
+  analogues of the receptor geometry controls. [Merski et al.](https://doi.org/10.1073/pnas.1500806112)
+
+| Added candidate evidence | Compounds |
+| --- | ---: |
+| Closed cavity in the crystal | 4 |
+| Intermediate cavity in the crystal | 3 |
+| Thermal shift, cavity state unmeasured | 1 |
+
+The eight additions bring the proposed pool to 12 binders and 21 binding
+nondetections. Crystal assignments support candidate selection and
+independent geometric checks. The open state still needs ligands whose
+identities and complex structures are disjoint from the geometry controls.
+The final chemical-series review depends on which structures and site
+models are delivered. The pool joins selected compounds from several
+experiments, with assay conditions retained per source. Its composition
+does not estimate enrichment across the original docking library.
+
+The [audit driver](../devtools/audit_l99a_kamenik_binders.py) reads the
+earlier workbook ledger and assay manifest. The
+[receipt](evidence/receptor_ensemble_l99a_positive_expansion_20261129.json)
+records the source-to-identity mapping, original URLs and SHA-256 hashes for
+the 13 complexes, 13 dictionary files and PubChem responses acquired on
+2026-11-29. The original files are under
+`build/phmt-l99a-kamenik.LcgaaLg2/`. The wwPDB archive policy dedicates its
+data files to the public domain under CC0 1.0. [wwPDB Usage Policies](https://www.wwpdb.org/about/usage-policies)
+
+```bash
+build/phmt-181l-receiving.vMMbr7/venv/bin/python -IB \
+  devtools/audit_l99a_kamenik_binders.py build/phmt-l99a-kamenik.LcgaaLg2 \
+  build/phmt-181l-labels.WgtveXGN/candidate-rows.json \
+  devguide/evidence/receptor_ensemble_l99a_assay_anchors_20261129.json
+```
+
+The local audit used Python 3.14.10, Gemmi 0.7.5 and RDKit 2026.09.2.
+It took 0.39 s and peaked at 58,588 KiB RSS with one logical CPU, one
+numerical thread and a 3 GiB per-process address-space limit.
+Replay reproduced the receipt byte for byte. The audit refused an altered
+PDB citation, mismatched CCD identity and altered PubChem response.

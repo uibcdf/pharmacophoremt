@@ -72,11 +72,11 @@ one different matched group in each arm.
 
 Two source compilations agree on the identity and experimental label
 for 126 of the 137 L99A entries audited from the Shoichet Lab workbook.
-Direct review of Graves and Mobley established a 25-compound assay panel
-with four binders and 21 binding nondetections. The eight Merski geometry
-controls are reserved and absent from the panel.
-[Compound panel admission](receptor_ensemble_screening.md#l99a-compound-panel-admission--2026-11-29) ·
-[Primary assay panel](receptor_ensemble_screening.md#primary-l99a-assay-panel--2026-11-29)
+The Graves and Mobley assay panel plus eight eligible Kamenik additions
+yield a candidate pool of 12 binders and 21 binding nondetections.
+The tested open-cavity complexes from Kamenik remain geometry controls.
+[Primary assay panel](receptor_ensemble_screening.md#primary-l99a-assay-panel--2026-11-29) ·
+[Positive-panel expansion](receptor_ensemble_screening.md#kamenik-positive-panel-expansion--2026-11-29)
 
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
@@ -108,13 +108,12 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Broaden the primary L99A binder evidence and review overlap with the existing
-assay panel and geometry controls before freezing the held-out cohort.
-Receive the general mapped ensemble export from
-[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) before
-freezing the comparative screen. The 181L pilot supplies the
-mapped-site and fixed-pose geometric control.
-[Primary assay panel](receptor_ensemble_screening.md#primary-l99a-assay-panel--2026-11-29)
+Verify the remaining thermal-assay identities and seek independent
+open-cavity positives. Receive the general mapped ensemble from
+[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) and
+finish the chemical-series and receptor-overlap review before freezing the
+held-out comparison.
+[Positive-panel expansion](receptor_ensemble_screening.md#kamenik-positive-panel-expansion--2026-11-29)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the
