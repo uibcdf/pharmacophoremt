@@ -69,9 +69,10 @@ positive match and steric veto. Independent receiving verified four archived
 The receptor ensemble candidate pool now has thirteen binders and 21
 binding nondetections. Independent indole structures support local
 expansion with an F helix closest to the intermediate reference. All 34
-candidates have ordered receptor-independent placements. The held-out
-cohort, common site transformation and mapped export precede comparative
-screening. Open-state validation awaits independent coordinates.
+candidates have ordered receptor-independent placements and a checked
+equal-budget assignment. The held-out cohort, common site transformation
+and mapped export precede comparative screening. Open-state validation
+awaits independent coordinates.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 

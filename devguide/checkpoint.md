@@ -79,7 +79,10 @@ are closest to the intermediate F-helix reference in the measured comparison.
 
 Receptor-independent preparation saved 96 site-relative poses for each of the
 34 candidates. The 3,264 poses reopened with their declared chemical states.
-[Candidate poses](receptor_ensemble_screening.md#receptor-independent-candidate-poses--2026-11-29)
+The matched development schedule plans 96 evaluations per compound per arm
+and allocates six poses from every conformer to each of four ensemble queries.
+[Candidate poses](receptor_ensemble_screening.md#receptor-independent-candidate-poses--2026-11-29) ·
+[Matched schedule](receptor_ensemble_screening.md#matched-pose-and-query-schedule--2026-11-29)
 
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
@@ -111,13 +114,13 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Declare and verify the matched pose–query evaluation schedule. Receive the
-mapped ensemble from [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
-to resolve one common site transformation before freezing the held-out
-comparison. Revisit the open indole structures on release and the four
-unresolved Kamenik thermal identities when a usable structure source is
-available.
-[Candidate poses](receptor_ensemble_screening.md#receptor-independent-candidate-poses--2026-11-29)
+Wire the matched schedule to the native evaluator on the archived pilot.
+Receive the mapped ensemble from [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
+to resolve one common site transformation and bind the query slots before
+freezing the held-out comparison. Revisit the open indole structures on
+release and the four unresolved Kamenik thermal identities when a usable
+structure source is available.
+[Matched schedule](receptor_ensemble_screening.md#matched-pose-and-query-schedule--2026-11-29)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

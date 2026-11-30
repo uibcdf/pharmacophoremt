@@ -1,0 +1,28 @@
+{
+  "assignment_seed": 194,
+  "compound_count": 34,
+  "ensemble_evaluations_per_slot_per_compound": [
+    [
+      24,
+      24
+    ],
+    [
+      24,
+      24
+    ],
+    [
+      24,
+      24
+    ],
+    [
+      24,
+      24
+    ]
+  ],
+  "ensemble_size": 4,
+  "evaluations_per_arm": 3264,
+  "evaluations_per_compound_per_arm": 96,
+  "plan_sha256": "04b6ab3cd027e16a9816a18f0260253c99d3cb31e5c940845f807899573cd532",
+  "pose_receipt_sha256": "35c035586eb239368e958653c4bf0f56068895f59775d6693302eff1c570085e",
+  "ranking_criterion": "fraction of planned evaluations with a complete native match"
+}

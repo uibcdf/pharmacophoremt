@@ -595,3 +595,58 @@ scientific receipt byte for byte. All 74 file hashes verified across the
 two bundles. PharmacophoreMT's native ligand feature extraction returned
 the same participant sets for structures 0 and 95 of each compound.
 The driver refused to overwrite an existing bundle.
+
+## Matched pose and query schedule — 2026-11-29
+
+The plan enumerates the same 96 saved structure indices in both arms
+for every compound. The static arm assigns all 96 placements to its
+single reference query. The ensemble arm assigns each placement to one
+accepted query. A four-structure plan assigns 24 poses per query, including
+six from each conformer and one of the four centered poses. With 34
+compounds the budget is **3,264 planned evaluations per arm**.
+
+The assignment uses the InChIKey and seed `194`. It allocates each
+conformer's placements as evenly as possible to the available query slots.
+Remainders rotate across successive conformers. The assignment distributes
+the centered placements across available slots before shuffling the
+remaining placements. Each arm consumes its assigned poses in their
+original order. The planner reads the frozen pose receipt and verifies its
+hash. Its decisions use pose identities and conformer counts.
+
+The ranking score is the number of complete native matches divided
+by the number of planned evaluations. A complete match earns credit only
+when the same native query returns `matched`. An earlier match resolves
+the binary hit status. The ranking score resolves when all planned
+evaluations resolve. The result keeps failed and missing indices
+separately, exposes the supporting slots and gives the score range that
+the unresolved decisions could still produce. The execution ledger will
+record elapsed time per compound and arm. Freeze the final handling of a
+time limit and the operating cutoffs before the held-out run.
+
+This is a schedule for the prepared panel and four pilot slots. The slot
+numbers refer to each arm independently. For the comparison, bind the
+static slot to the prepared reference and the ensemble slots to verified
+structure, chemical-state and query identities in deterministic order.
+Use one verified transformation to the common site coordinates.
+
+The [planner](../devtools/plan_l99a_pose_queries.py) and
+[receipt](evidence/receptor_ensemble_l99a_pose_query_plan_20261129.json)
+identify the full assignment in
+`build/phmt-l99a-schedule.neHlpRW0/plan-4.json`.
+Four focused checks cover exact balance, uneven slot counts, incomplete
+decisions, duplicate or wrong-slot rows and the archived native veto.
+For diagnostic benzene poses 39 and 242, the archived static query matches
+only the first while slots 1 and 2 match only the second. The rejected
+pose in each arm retains fit 1 and a clash. Each complete two-pose score
+is 0.5. This control uses previously measured native decisions.
+
+```bash
+python -IB devtools/plan_l99a_pose_queries.py 4 --plan-output build/l99a-plan-4.json
+python -B -m unittest discover -s devtools/tests -p test_l99a_pose_query_plan.py
+```
+
+The planner used Python 3.14.10 in `MolI_dev@3.14`. Generation took
+0.10 s and peaked at 21,772 KiB RSS with one logical CPU and a 3 GiB
+per-process address-space limit. A repeat reproduced the complete
+assignment and receipt byte for byte. BindingMT #103 still owns the mapped
+ensemble required for evaluating the held-out panel.
