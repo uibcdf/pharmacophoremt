@@ -10,6 +10,12 @@ the BindingMT report. On `0320a68`, setting Pint standard units to
 for the default `30 degrees`, in both argument modes. The same hypothesis
 constructed successfully when the policy included radians.
 
+The current receiving case in [Forgejo #87](https://git.uibcdf.org/MolI/pharmacophoremt/issues/87)
+uses Pint with `["nm", "ps"]` and the same saved `primary.json` (SHA-256
+`16eb2005df6e4b3f1323eee21f72ddf339ca9148dcbdb3fa40b319dadd8fcbb7`).
+A follow-up on `4a55184` obtained the default 30-degree tolerance in both
+argument modes and preserved the application policy.
+
 The shared direction-tolerance validator requests an explicit conversion
 to radians through PyUnitWizard. It admits a finite scalar from zero to
 180 degrees, using the same radians-to-degrees conversion as the standard

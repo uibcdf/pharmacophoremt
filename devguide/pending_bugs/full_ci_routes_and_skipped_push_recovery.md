@@ -151,6 +151,10 @@ increment into the next exact-source and installed checkpoint under
 Forgejo #41.
 [Angle conversion evidence](../pose_argument_controls.md#angle-conversion-with-application-unit-policies--2026-11-29)
 
+The next source checkpoint also includes the receptor-ensemble analytical
+guard, which passed within a 152-case local source selection.
+[Receptor-ensemble evidence](../receptor_ensemble_screening.md#analytical-result--2026-11-29)
+
 ## Viewer work-plane placement — 2026-11-28
 
 The placement increment passed 176 scoped source cases and the live

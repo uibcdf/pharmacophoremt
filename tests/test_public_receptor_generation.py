@@ -17,6 +17,8 @@ from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt._private.smonitor.exceptions import ArgumentError
 from pharmacophoremt.io import load_json, load_yaml, to_json, to_yaml
 from pharmacophoremt.modeler import from_receptor_features, get_features
+from pharmacophoremt.screening import PoseEvaluator
+from phmt_test_support.absence_inputs import system
 from phmt_test_support.prepared_ccd_ligands import state_payload
 from phmt_test_support.prepared_receptor_workflow import load_input
 from phmt_test_support.prepared_workflow import models_equivalent
@@ -64,6 +66,98 @@ def build(source=None, **options):
     return from_receptor_features(
         inventory() if source is None else source, **(OPTIONS | options)
     )
+
+
+def test_receptor_ensemble_requires_a_match_and_no_clash_in_the_same_structure(
+    tmp_path,
+):
+    receptor = system("[2H]O.[He].[He]", [[0.1, 0, 0], [0, 0, 0], [2, 0, 0], [3, 0, 0]])
+    receptor.structures.append(
+        coordinates=puw.quantity(
+            [[[1.1, 0, 0], [1, 0, 0], [0.3, 0, 0], [1.3, 0, 0]]], "nm"
+        )
+    )
+    options = OPTIONS | {
+        "donor_distances": ["0.30 nm"],
+        "radius": "0.05 nm",
+        "max_hypotheses": 1,
+        "excluded_volume_radius": "0.10 nm",
+    }
+    queries = {}
+    with ackredit.session("mapped analytical receptor ensemble"), attribution():
+        donors = {
+            index: get_features(receptor, structure_index=index, features=["hb donor"])
+            for index in (0, 1)
+        }
+        volumes = {
+            index: get_features(
+                receptor, structure_index=index, features=["included volume"]
+            )
+            for index in (0, 1)
+        }
+        with pytest.raises(ArgumentError, match="same atom selection"):
+            from_receptor_features(
+                donors[0], **options, excluded_volume_inventory=volumes[1]
+            )
+        for index, expected_x in enumerate((0.3, 1.3)):
+            generated = from_receptor_features(
+                donors[index], **options, excluded_volume_inventory=volumes[index]
+            )
+            assert generated["complete"]
+            (query,) = generated["models"]
+            np.testing.assert_allclose(
+                puw.get_value(query.interaction_sites[0].center, to_unit="nm"),
+                [expected_x, 0, 0],
+                atol=1e-12,
+                rtol=0,
+            )
+            path = tmp_path / f"receptor-{index}.json"
+            to_json(query, path)
+            reopened = load_json(path)
+            assert reopened.ref_struct == index
+            assert reopened.metadata == query.metadata
+            assert reopened.metadata["excluded_volumes"]["structure_index"] == index
+            assert (
+                reopened.metadata["source_inventory"]["chemical_state"] == "reference"
+            )
+            assert reopened.metadata["source_attribution"]["status"] == "captured"
+            queries[index] = reopened
+
+        poses = {x: system("C=O", [[x, 0.12, 0], [x, 0, 0]]) for x in (0.3, 1.3)}
+        evidence = {
+            x: {
+                index: PoseEvaluator(query).evaluate(pose, pose_id=f"x={x}")
+                for index, query in queries.items()
+            }
+            for x, pose in poses.items()
+        }
+
+    assert [
+        (result["status"], result["fit_value"], result["excluded_volume_clashes"])
+        for per_structure in evidence.values()
+        for result in per_structure.values()
+    ] == [
+        ("matched", 1, []),
+        ("not_matched", 0, [{"site_index": 2, "atom_index": 1}]),
+        ("not_matched", 0, []),
+        ("not_matched", 1, [{"site_index": 3, "atom_index": 1}]),
+    ]
+    supporting = {
+        x: [index for index, result in rows.items() if result["status"] == "matched"]
+        for x, rows in evidence.items()
+    }
+    assert supporting == {0.3: [0], 1.3: []}
+    assert {x: int(bool(indices)) for x, indices in supporting.items()} == {
+        0.3: 1,
+        1.3: 0,
+    }
+    for x, rows in evidence.items():
+        for index, result in rows.items():
+            assert result["pose_id"] == f"x={x}"
+            assert (
+                result["model_metadata"]["source_inventory"]["structure_index"] == index
+            )
+            assert result["attribution"]["status"] == "captured"
 
 
 def test_definition_owned_argdigest_contract_and_closed_signature():

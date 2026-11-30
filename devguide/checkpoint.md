@@ -58,6 +58,12 @@ both argument modes. The matching result and saved angular criterion agree
 with the complete-policy reference.
 [Angle conversion evidence](pose_argument_controls.md#angle-conversion-with-application-unit-policies--2026-11-29)
 
+The first receptor-ensemble control confirms that a placed pose must satisfy
+both the required features and exclusions of an individual structure. The
+native queries reopen with their structure, chemical state and attribution.
+[Analytical control](receptor_ensemble_screening.md) ·
+[Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -87,6 +93,12 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
   [Case H](viewer_addon_workflow.md#open-the-saved-bindingsite-case-h)
 
 ### Next work
+
+Receive the mapped 181L structures and site identities from
+[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) for
+receptor-ensemble screening. The declared analytical open and closed
+structures supply the first per-structure scoring control.
+[Ensemble screening scope](receptor_ensemble_screening.md)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

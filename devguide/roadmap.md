@@ -63,6 +63,12 @@ unit policies. The retained H0/H1 case passed with pm/fs standards, with the
 same saved criterion as the radians reference.
 [Angle conversion](pose_argument_controls.md#angle-conversion-with-application-unit-policies--2026-11-29)
 
+The receptor-ensemble work has an analytical control for a per-structure
+positive match and steric veto. The next molecular receiving step uses the
+mapped 181L structures and realized site from BindingMT.
+[Screening across receptor structures](receptor_ensemble_screening.md) ·
+[Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+
 The existing-view journey now verifies that replacing a source or changing
 its structure requires a new review. The earlier evaluation remains readable,
 and a fresh evaluation enables selection on the replacement.
