@@ -77,6 +77,10 @@ Indole adds one binder. Its two recent complexes expand the cavity and
 are closest to the intermediate F-helix reference in the measured comparison.
 [Independent indole geometry](receptor_ensemble_screening.md#independent-indole-geometry-check--2026-11-29)
 
+Receptor-independent preparation saved 96 site-relative poses for each of the
+34 candidates. The 3,264 poses reopened with their declared chemical states.
+[Candidate poses](receptor_ensemble_screening.md#receptor-independent-candidate-poses--2026-11-29)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -107,14 +111,13 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Develop the receptor-independent pose preparation for the existing compound
-pool. Retain the exact chemical states and keep geometry controls and their
-series out of the held-out comparison. Receive the mapped ensemble from
-[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) before
-freezing the comparison. Revisit the open indole structures on release
-and the four unresolved Kamenik thermal identities when a usable
-structure source is available.
-[Independent indole geometry](receptor_ensemble_screening.md#independent-indole-geometry-check--2026-11-29)
+Declare and verify the matched pose–query evaluation schedule. Receive the
+mapped ensemble from [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
+to resolve one common site transformation before freezing the held-out
+comparison. Revisit the open indole structures on release and the four
+unresolved Kamenik thermal identities when a usable structure source is
+available.
+[Candidate poses](receptor_ensemble_screening.md#receptor-independent-candidate-poses--2026-11-29)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

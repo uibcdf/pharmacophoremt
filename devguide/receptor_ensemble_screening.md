@@ -528,3 +528,70 @@ Replay produced identical output under the default units and an
 angstrom/femtosecond policy. An independent Gemmi and NumPy calculation
 matched the distances and RMSDs within `1e-6 Å`. The driver refused a changed
 holdings receipt.
+
+## Receptor-independent candidate poses — 2026-11-29
+
+The preparation driver consumes the three frozen assay and identity
+receipts. The panel has 13 binders and 21 binding nondetections.
+Each compound uses its audited chemical graph with explicit hydrogens.
+For pterin, the input uses the lactam drawn in the Graves primary source.
+The assay receipt retains the workbook hydroxy tautomer alongside it.
+The 34 prepared graphs have zero formal charge in this chosen
+representation. This policy supplies one declared chemical state per
+compound. The source assays retain their own conditions.
+
+RDKit ETKDGv3 generates up to four starting conformers per compound. The
+seed derives from the compound's InChIKey and a fixed seed value, with
+one thread, explicit chirality enforcement, 100 embedding attempts per
+conformer and RMSD pruning disabled. The driver records the returned
+conformer count and preserves an unresolved embedding failure in the
+ledger. The generator receives neither receptor coordinates nor
+experimental ligand coordinates. [RDKit distance geometry](https://www.rdkit.org/docs/source/rdkit.Chem.rdDistGeom.html)
+
+Each conformer is centered on the arithmetic centroid of its heavy
+atoms. Every compound uses the same 96 placements, with conformer
+indices cycled in order. NumPy PCG64 seed `20261129` supplies quaternion
+orientations and offsets. The first four centroids sit at the origin.
+The remaining centroids sample a ball of radius 1.5 Å. SciPy turns the
+quaternions into proper rotations. The receipt keeps the seed, schedule
+hash and occurrence ordering. [SciPy rotations](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.from_quat.html)
+
+The resulting coordinates are expressed in a site-relative Cartesian
+system. The origin represents the common site anchor to be resolved in
+the mapped export. Apply one verified rigid transformation to the whole
+bundle before screening the static and ensemble queries. Use the same
+transformed poses in both arms. The 96 placements are a fixed development
+budget. The held-out protocol still needs the final mapped inputs, explicit
+assignment of native pose–query evaluations and the ranking and cutoff
+declaration.
+
+All 34 compounds produced four conformers and 96 saved structures.
+MolSysMT wrote and reopened 34 native `.h5msm` files with **3,264 poses**.
+The reader reproduced structure IDs and coordinates in order, the expected
+heavy-atom centroids and each conformer's bond lengths within `1e-10 Å`.
+The round trip preserved the canonical isomeric SMILES of each prepared
+state.
+
+The [driver](../devtools/prepare_l99a_candidate_poses.py) and
+[scientific receipt](evidence/receptor_ensemble_l99a_candidate_poses_20261129.json)
+preserve the input hashes and coordinate digests rounded to `1e-10 Å`.
+The local bundle in `build/phmt-l99a-poses.gMcO0LbE/panel/` contains the
+native files, full placement schedule, portable Ackredit capture and
+`files.json` with SHA-256 for that particular archive. Native HDF5
+serialization may produce different file bytes on a repeat. The scientific
+receipt checks the normalized coordinates and ordered chemistry.
+
+```bash
+build/phmt-181l-receiving.vMMbr7/venv/bin/python -IB \
+  devtools/prepare_l99a_candidate_poses.py build/l99a-candidate-poses
+```
+
+The measured preparation used Linux/Python 3.14.10, MolSysMT
+`be9aadc06`, RDKit 2026.09.2, NumPy 2.5.5 and SciPy 1.18.1.
+It took 13.17 s and peaked at 241,876 KiB RSS with one logical CPU, one
+numerical thread and a 3 GiB per-process address-space limit.
+A full replay under an angstrom/femtosecond policy reproduced the
+scientific receipt byte for byte. All 74 file hashes verified across the
+two bundles. PharmacophoreMT's native ligand feature extraction returned
+the same participant sets for structures 0 and 95 of each compound.
+The driver refused to overwrite an existing bundle.
