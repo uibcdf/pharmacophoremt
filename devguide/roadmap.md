@@ -71,11 +71,13 @@ binding nondetections. Independent indole structures support local
 expansion with an F helix closest to the intermediate reference. All 34
 candidates have ordered receptor-independent placements and a checked
 equal-budget assignment. Native replay of the archived benzene pilot matched
-the independent geometry across all 192 decisions with 96 per arm. The mapped
-export, common site transformation and frozen held-out protocol precede
-comparative screening. Open-state validation awaits independent coordinates.
+the independent geometry across all 192 decisions. The held-out protocol
+records 19 candidates across 16 chemical series and fixes the evaluation and
+analysis budgets. The mapped export, common site transformation and final
+review of receptor-development ligands precede comparative screening.
+Open-state validation awaits independent coordinates.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
-[Native 181L replay](receptor_ensemble_screening.md#native-replay-of-the-matched-budget--2026-11-30) ·
+[L99A comparison protocol](receptor_ensemble_screening.md#held-out-cohort-and-comparison-protocol--2026-11-30) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 
 The existing-view journey now verifies that replacing a source or changing

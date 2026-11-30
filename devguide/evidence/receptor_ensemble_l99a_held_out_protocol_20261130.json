@@ -1,0 +1,566 @@
+{
+  "acyclic_series_method": "canonical tautomer without stereochemistry",
+  "analysis": {
+    "bootstrap_confidence_level": 0.95,
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261130,
+    "enrichment_fraction": 0.2,
+    "matched_false_positive_rate_cap": 0.1,
+    "matched_rate_score_floor_in_native_matches": 1
+  },
+  "binding_status": "awaiting_mapped_receptor_export_and_leakage_review",
+  "compounds": [
+    {
+      "evidence": "positive_expansion",
+      "identity": "ZINC00402617",
+      "inchikey": "AITNMTXHTIIIBB-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "positive_expansion",
+      "identity": "ZINC00404216",
+      "inchikey": "IHLDFHCSSCVPQW-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "positive_expansion",
+      "identity": "ZINC00407029",
+      "inchikey": "VSKSBSORLCDRHS-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "positive_expansion",
+      "identity": "ZINC00407030",
+      "inchikey": "KGNQDBQYEBMPFZ-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "positive_expansion",
+      "identity": "ZINC01519708",
+      "inchikey": "GEZGAZKEOUKLBR-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1ccc(-n2cccc2)cc1"
+    },
+    {
+      "evidence": "positive_expansion",
+      "identity": "ZINC01680348",
+      "inchikey": "CWLKTJOTWITYSI-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1ccc2ccccc2c1"
+    },
+    {
+      "evidence": "positive_expansion",
+      "identity": "ZINC02034874",
+      "inchikey": "QSNMFWFDOFQASV-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1ccncc1"
+    },
+    {
+      "evidence": "positive_expansion",
+      "identity": "ZINC02548198",
+      "inchikey": "MABBMHBZKPIFFV-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:10",
+      "inchikey": "JRNVQLOKVMWBFR-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:12",
+      "inchikey": "RFFLAFLAYFXFSW-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:122",
+      "inchikey": "ZWDVQMVZZYIAHO-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:123",
+      "inchikey": "JZTPKAROPNTQQV-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:124",
+      "inchikey": "OSSNTDFYBPYIEC-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1c[nH]cn1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:125",
+      "inchikey": "KFDVPJUYSDEJTH-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1ccncc1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:126",
+      "inchikey": "GYCPLYCTMDTEPU-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1cncnc1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:127",
+      "inchikey": "NLRKCXQQSUWLCH-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:128",
+      "inchikey": "AWUPLMYXZJKHEG-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "acyclic:COC(=O)C(F)(F)Cl"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:129",
+      "inchikey": "XPNGNIFUDRPBFJ-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:130",
+      "inchikey": "XQRUEDXXCQDNOT-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:131",
+      "inchikey": "VSOSXKMEQPYESP-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1cnc2ccncc2c1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:132",
+      "inchikey": "PKZQIIZQFUXJNW-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1ncc2ccsc2n1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:133",
+      "inchikey": "SRNKZYRMFBGSGE-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1cnc2ncnn2c1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:134",
+      "inchikey": "WREVVZMUNPAPOV-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1ccc2ncccc2c1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:135",
+      "inchikey": "QPUYECUOLPXSFR-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1ccc2ccccc2c1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:136",
+      "inchikey": "RJWLFBCRNXZXTJ-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [
+        "workbook:50"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccc2[nH]ccc2c1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:137",
+      "inchikey": "HXGDTGSAIMULJN-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:C1=Cc2cccc3cccc1c23"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:138",
+      "inchikey": "HNXQXTQTPAJEJL-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:O=c1nc[nH]c2nccnc12"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:139",
+      "inchikey": "MXRPUVYQSUYFTH-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1ccc2ncncc2c1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:140",
+      "inchikey": "PBLNHHSDYFYZNC-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1ccc2ccccc2c1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:141",
+      "inchikey": "PCFUWBOSXMKGIP-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1ccc(Cc2ccccn2)cc1"
+    },
+    {
+      "evidence": "indole_geometry",
+      "identity": "workbook:50",
+      "inchikey": "SIKJAQJRHWYJAI-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [
+        "workbook:50"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccc2[nH]ccc2c1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:58",
+      "inchikey": "AFBPFSWMIHJQDM-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [
+        "pdb:7LX9",
+        "pdb:7LXA",
+        "workbook:37",
+        "workbook:46",
+        "workbook:56",
+        "workbook:57",
+        "workbook:59",
+        "workbook:60",
+        "workbook:66",
+        "workbook:72"
+      ],
+      "partition": "development",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:8",
+      "inchikey": "OXHNLMTVIGZXSG-UHFFFAOYSA-N",
+      "label": "binder",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1cc[nH]c1"
+    },
+    {
+      "evidence": "assay_anchors",
+      "identity": "workbook:81",
+      "inchikey": "GDQBPBMIAFIRIU-UHFFFAOYSA-N",
+      "label": "binding_not_detected",
+      "matching_controls": [],
+      "partition": "candidate_test",
+      "series": "scaffold:c1cc2ccsc2cn1"
+    }
+  ],
+  "evaluation": {
+    "assignment_seed": 194,
+    "hit_minimum_native_matches": 1,
+    "planned_per_arm_for_candidate_test": 1824,
+    "planned_per_compound_per_arm": 96,
+    "ranking_score": "fraction of planned evaluations with a complete native match",
+    "wall_seconds_per_compound_per_arm_before_dispatch": 30
+  },
+  "geometry_controls": [
+    {
+      "identity": "pdb:7LOF",
+      "series": "scaffold:c1ccsc1"
+    },
+    {
+      "identity": "pdb:7LOJ",
+      "series": "scaffold:c1ccc(CCCc2ccccc2)cc1"
+    },
+    {
+      "identity": "pdb:7LX6",
+      "series": "scaffold:c1ccc(CCSc2c[nH]nn2)cc1"
+    },
+    {
+      "identity": "pdb:7LX7",
+      "series": "scaffold:c1ccc(CCOc2ccccc2)cc1"
+    },
+    {
+      "identity": "pdb:7LX9",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "identity": "pdb:7LXA",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "identity": "workbook:37",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "identity": "workbook:46",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "identity": "workbook:50",
+      "series": "scaffold:c1ccc2[nH]ccc2c1"
+    },
+    {
+      "identity": "workbook:56",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "identity": "workbook:57",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "identity": "workbook:59",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "identity": "workbook:60",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "identity": "workbook:66",
+      "series": "scaffold:c1ccccc1"
+    },
+    {
+      "identity": "workbook:72",
+      "series": "scaffold:c1ccccc1"
+    }
+  ],
+  "partitions": {
+    "candidate_test": {
+      "compound_count": 19,
+      "label_counts": {
+        "binder": 4,
+        "binding_not_detected": 15
+      },
+      "series_count": 16
+    },
+    "development": {
+      "compound_count": 15,
+      "label_counts": {
+        "binder": 9,
+        "binding_not_detected": 6
+      },
+      "series_count": 2
+    }
+  },
+  "rdkit": "2026.09.2",
+  "schema": "pharmacophoremt.dev.l99a_held_out_protocol@1",
+  "series_method": "typed Bemis\u2013Murcko scaffold of the stereo-free canonical tautomer",
+  "source_sha256": {
+    "assay_anchors": "526c63254375a75b06472a8fd745b70789e528426544e25a45cc86fe5f37486b",
+    "candidate_poses": "35c035586eb239368e958653c4bf0f56068895f59775d6693302eff1c570085e",
+    "indole_geometry": "15b6901ac1cfe1f1c8f91baefb6da1e871664cf730b4395aa8a861aff11205cd",
+    "pose_query_plan": "a9676f5f24ca0dbe09914762fe114e7080c4a2954209a59085fe1cf62212da6d",
+    "positive_expansion": "635e1bc458175c622869cb78fe072bbbd593a1af9207e1000712048e0133aab5",
+    "workbook_ledger": "f5cdf20aa5065136e3f66292546f312b6f56ca37b4761685aa687e0c4d513cfb"
+  }
+}

@@ -711,3 +711,95 @@ run=build/phmt-181l-receiving.vMMbr7
 [Measured receipt](evidence/receptor_ensemble_l99a_native_pilot_20261130.json) ·
 [Decision ledger](evidence/receptor_ensemble_l99a_native_pilot_decisions_20261130.json.gz) ·
 [Captured attribution](evidence/receptor_ensemble_l99a_native_pilot_attribution_20261130.json)
+
+## Held-out cohort and comparison protocol — 2026-11-30
+
+The cohort rule groups compounds by exact RDKit Bemis–Murcko scaffold,
+retaining atom and bond types. It removes stereochemistry before selecting
+a canonical tautomer for grouping. Acyclic compounds use the entire resulting
+canonical graph. The rule leaves the prepared chemical states unchanged.
+The development references are the eight Merski compounds, six previously
+reserved Kamenik compounds and indole from the geometry check. Any candidate
+sharing a reference's series stays in development regardless of assay label.
+[Bemis and Murcko](https://pubmed.ncbi.nlm.nih.gov/8709122/) ·
+[RDKit implementation](https://www.rdkit.org/docs/source/rdkit.Chem.Scaffolds.MurckoScaffold.html)
+
+| Partition | Binders | Binding not detected | Series |
+| --- | ---: | ---: | ---: |
+| Development from the prepared pool | 9 | 6 | 2 |
+| Candidate test cohort | 4 | 15 | 16 |
+
+The two overlapping series are the single benzene scaffold and indole.
+The latter includes the indole binder and the Graves nondetection for
+3-(methoxymethyl)-1H-indole. The receipt identifies each candidate's assay
+evidence, chemical state, exact series key and any matching geometry controls.
+The cohort is small. Each binder accounts for 25 percentage points of observed
+binder recovery and each nondetection for about 6.7 points of false-positive
+rate. Different exact scaffolds can still be chemically related. Interpret
+the comparison within this reviewed assay panel.
+
+### Execution and analysis rules
+
+- **Budget.** Evaluate 96 placements in archived structure-index order per
+  compound per arm, with one assigned query per placement. That is 1,824
+  evaluations per arm for the current candidate cohort. After shared pose
+  placement and query construction, accumulate elapsed wall time for native
+  calls separately by compound and arm. Check the 30 s dispatch limit before
+  each call. Keep the result of an in-flight call that finishes after it. Preserve
+  any later undispatched poses as missing. Keep attempted failures separately.
+  Continue after a match within the same budget.
+- **Fixed hit and rank.** An observed complete native match makes the binary
+  hit positive. Mark an exhausted, failure-free schedule with zero matches
+  negative. Keep remaining cases unresolved. Rank complete schedules by
+  their number of whole-query matches divided by 96. Preserve ranking bounds
+  for incomplete schedules. Keep the full cohort denominators for the binary
+  binder-recovery and false-positive rates, with lower and upper bounds from
+  unresolved compounds. Report discordant compound IDs by assay label for
+  pairs with two resolved binary calls and count unresolved pairs.
+- **Ranking and recovery at comparable false-positive rates.** Use the existing
+  tie-aware `enrichment_factor` in the top `ceil(0.20 × N)` ranks. The current
+  full cohort gives four ranks. For the matched-rate analysis, require a
+  positive match count and use the smaller of 10% and the two arms' false-positive
+  rates when accepting all their positive scores. Descend by score and use the
+  same independent inclusion probability for each entry in the cutoff tie.
+  Choose that probability to use the remaining false-positive allowance. Report
+  the achieved rate, expected binder recovery and expected active-series
+  recovery. In the partial tie, an as-yet unrecovered series with `m` binders
+  and common inclusion probability `p` receives expected recovery
+  `1 - (1 - p)^m`. This interpolation is an analysis rule. The fixed native-hit
+  cutoff remains one whole-query match.
+- **Paired uncertainty.** Report ranking and matched-rate metrics on the full
+  cohort when both arms complete. If either arm has incomplete ranks, show
+  any metric on the jointly complete compounds with their own denominators
+  as a secondary result. A subset needs both labels to estimate comparisons.
+  Resample whole scaffold series with replacement in 2,000 paired draws with
+  seed `20261130`. Use the same sampled compounds in both arms, recompute the
+  matched rate in each draw and report the percentile 95% intervals for
+  ensemble-minus-static differences in enrichment and binder recovery.
+  Retain the count of resamples missing an assay class.
+
+Before execution, receive the mapped receptor export from BindingMT #103.
+Review the ligands behind every receptor or setting used for development and
+apply the same series rule to any additional controls. Record any further
+exclusions with their input evidence. Freeze the accepted query identities,
+positive and exclusion settings, static reference slot, ensemble order and
+one common site transformation. The receipt records the current cohort before
+that receptor-dependent review. No candidate was screened in this increment.
+
+The [planner](../devtools/plan_l99a_held_out.py) verifies six source hashes,
+including the [source ledger](#l99a-compound-panel-admission--2026-11-29)
+and the [matched schedule](#matched-pose-and-query-schedule--2026-11-29).
+The proposed cohort and declared cutoffs are in the
+[protocol receipt](evidence/receptor_ensemble_l99a_held_out_protocol_20261130.json).
+Python 3.14.10 and RDKit 2026.09.2 in `MolI_dev@3.14` reproduced that receipt
+byte for byte. The first run took 0.49 s and peaked at 77,148 KiB RSS with
+one CPU, one numerical thread and a 3 GiB per-process limit. The driver
+refused a modified workbook ledger before generating a protocol. Six
+cohort and assignment tests and 44 existing validation-metric cases passed.
+The 19 candidate pose files matched their recorded SHA-256 digests.
+
+```bash
+python -IB devtools/plan_l99a_held_out.py \
+    build/phmt-181l-labels.WgtveXGN/candidate-rows.json
+python -B -m unittest discover -s devtools/tests -p 'test_l99a*.py'
+```

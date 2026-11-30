@@ -164,6 +164,11 @@ and installed checkpoint remains tracked under Forgejo #41.
 [Native replay evidence](../receptor_ensemble_screening.md#native-replay-of-the-matched-budget--2026-11-30) ·
 [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
 
+The subsequent cohort declaration passed six focused planner tests and 44
+existing validation-metric cases. The paired comparison on the candidate
+cohort awaits mapped input. The next full checkpoint remains under #41.
+[Cohort and protocol](../receptor_ensemble_screening.md#held-out-cohort-and-comparison-protocol--2026-11-30)
+
 ## Viewer work-plane placement — 2026-11-28
 
 The placement increment passed 176 scoped source cases and the live
