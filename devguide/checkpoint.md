@@ -70,6 +70,12 @@ checked geometric comparison reproduced 81 matched groups per arm, with
 one different matched group in each arm.
 [181L receiving](receptor_ensemble_screening.md#independent-receiving-of-the-archived-181l-pilot--2026-11-29)
 
+The L99A candidate panel has 137 audited chemical identities from the
+Shoichet Lab workbook, with 68 binders and 69 outcomes of no detectable
+binding as labeled by the source. The 181L geometry controls are reserved
+for development. The assay review and frozen holdout are pending.
+[Compound panel admission](receptor_ensemble_screening.md#l99a-compound-panel-admission--2026-11-29)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -100,11 +106,12 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Receive the general mapped ensemble export from
-[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) and
-declare the compound benchmark. The retained 181L pilot already supplies
-the measured mapped-site and fixed-pose geometric control.
-[Ensemble screening scope](receptor_ensemble_screening.md)
+Review the compound-level assay evidence, resolve label and identity
+ambiguities and freeze the held-out L99A panel. Receive the general mapped
+ensemble export from [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
+before freezing the comparative screen. The 181L pilot supplies the
+mapped-site and fixed-pose geometric control.
+[Compound panel admission](receptor_ensemble_screening.md#l99a-compound-panel-admission--2026-11-29)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

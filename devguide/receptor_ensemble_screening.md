@@ -129,3 +129,94 @@ run=build/phmt-181l-receiving.vMMbr7
 
 [Receiver](../devtools/receive_181l_site_pilot.py) ·
 [Measured receipt](evidence/receptor_ensemble_181l_receiving_20261129.json)
+
+## L99A compound panel admission — 2026-11-29
+
+The Shoichet Lab model-systems page links a workbook of experimentally
+tested compounds. Its first worksheet refers to the apolar T4 lysozyme L99A
+cavity used in 181L. The source lists binders and compounds whose binding was
+undetectable under the experimental conditions. The rows cite several
+studies. Keep the assay, method and conditions attached to each compound.
+For example, Graves et al. describe thermal measurements at 1–10 mM for
+potential ligands. Their discussion describes the detection limits imposed by
+solubility and spectral interference. [Shoichet Lab workbook source](https://bkslab.org/projects/model_systems#table_data) ·
+[Graves et al. (2005)](https://doi.org/10.1021/jm0491187)
+
+The audit reads rows 5–72 and 81–149 from the frozen L99A sheet. All 137
+SMILES parsed with RDKit. All have distinct canonical isomeric SMILES.
+Rows 117 and 118 are stereoisomers and share a canonical SMILES when the
+stereochemistry is omitted. Both have the source label `binding_not_detected`.
+Normalized ZINC IDs are distinct when available. Row 83 has a usable SMILES
+and no ZINC ID. The row-level ledger preserves the original fields, including
+source references and missing values. The counts describe the candidate panel
+at data intake, before experimental-label review or pose preparation.
+
+| Label assigned by the source | Rows |
+| --- | ---: |
+| Binder | 68 |
+| Binding undetectable under the reported conditions | 69 |
+
+Kamenik et al. independently confirmed 18 binders among 33 candidates selected
+from a docking screen, using thermal shifts at 100 µM and crystallography.
+Thirteen binders have deposited structures. Use the confirmed ligands as a
+possible external positive panel after identity and overlap checks. Keep the
+other 15 candidates inconclusive for the binding endpoint unless compound-level
+evidence supports a different assignment. The accessible article provides
+identifiers for the 18 confirmed ligands. The supplemental PDF could not be
+retrieved from the publisher, PMC or Europe PMC in this run. The Kamenik
+panel's previous docking selection limits interpretation to that cohort.
+[Kamenik et al. (2021), Table 1 and Methods](https://doi.org/10.1073/pnas.2106195118)
+
+### Before screening
+
+1. Freeze a row-level review of the L99A endpoint with chemical identity,
+   assay source, conditions and label. Resolve inconsistent identifiers and
+   records that lack label support before assigning the test denominator.
+   Keep uncertain measurements in the ledger as inconclusive. Record all
+   exclusions, including any preparation failures.
+2. Keep ligands used to define receptor geometry, site placement or parameter
+   settings in the controls. Declare the chemical-series grouping and keep
+   control and held-out series disjoint. Group the two audited stereoisomers
+   together for splitting and uncertainty estimates. For an external panel,
+   compare chemical identity and series with the development inputs.
+3. After the mapped export is received, freeze the accepted receptor models,
+   positive/exclusion settings, pose-generation seeds, ranking and operating
+   cutoffs before evaluating held-out compounds. Generate candidate poses in
+   one aligned coordinate system without using a particular receptor
+   structure or a test ligand's experimental pose. Reuse the candidate list
+   in both arms. Match the number of native pose–query evaluations per
+   ligand and declare the assignment schedule and runtime budget in advance.
+   Any supplementary comparison that evaluates all poses against every
+   receptor also reports its extra evaluations.
+4. Only a complete native match in one receptor structure supports that
+   ligand. A fully evaluated schedule with no match yields a screening
+   negative. A schedule interrupted before it resolves a hit or completes
+   remains unresolved. Keep the supporting structure indices, budget and
+   failures per ligand. Report early enrichment with tie-aware ranks,
+   recovered active series at the same declared false-positive rate,
+   discordant ligand pairs and paired uncertainty grouped by series.
+   Use only reviewed assay-negative records in the false-positive
+   denominator and report unresolved outcomes alongside the paired scores.
+
+The [intake driver](../devtools/audit_l99a_compound_panel.py) and its
+[receipt](evidence/receptor_ensemble_l99a_labels_20261129.json) identify the
+workbook retrieved on 2026-11-29. Its original bytes and
+`candidate-rows.json` are in `build/phmt-181l-labels.WgtveXGN/`. The laboratory
+page gives no redistribution terms for the workbook. The repository retains
+its source link, hash and aggregate audit. The driver refuses a workbook
+whose checksum differs from the frozen copy.
+
+```bash
+run=build/phmt-181l-labels.WgtveXGN
+build/phmt-181l-receiving.vMMbr7/venv/bin/python -IB \
+  devtools/audit_l99a_compound_panel.py "$run/shoichet-model-systems.xlsx"
+```
+
+The local audit used Linux, Python 3.14.10 and RDKit 2026.09.2 in
+`MolI_dev@3.14`. It took 0.63 s and peaked at 51,892 KiB RSS with one
+logical CPU, one numerical thread and a 3 GiB per-process address-space
+limit. A repeat produced identical ledger and receipt bytes. A copy with an
+extra byte was refused before the ledger was written. This increment concerns
+chemical identity and source labels.
+Compound preparation, comparative screening and enrichment measurements
+remain pending under [PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).

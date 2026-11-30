@@ -1,0 +1,24 @@
+{
+  "groups_distinguished_by_stereochemistry": [
+    [
+      117,
+      118
+    ]
+  ],
+  "label_counts": {
+    "binder": 68,
+    "binding_not_detected": 69
+  },
+  "ledger_sha256": "f5cdf20aa5065136e3f66292546f312b6f56ca37b4761685aa687e0c4d513cfb",
+  "python": "3.14.10",
+  "rdkit": "2026.09.2",
+  "repeated_zinc_id_groups": [],
+  "rows_without_zinc_id": [
+    83
+  ],
+  "unique_isomeric_smiles": 137,
+  "unique_smiles_without_stereochemistry": 136,
+  "workbook_sha256": "1aea14bc87c2d43e6b0d296ace29365bb4400d0758c28772f6cda21310df29b2",
+  "workbook_url": "https://docs.google.com/spreadsheets/d/10_ktB5aA1Okr7FjIsShNlAuPWQAw9lcewVeHWOwQeL4/export?format=xlsx",
+  "worksheet": "L99A bindersnon-binders"
+}
