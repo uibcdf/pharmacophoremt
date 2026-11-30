@@ -307,3 +307,77 @@ limit were used. The successful audit took 1.23 s and peaked at 77,376 KiB RSS.
 A repeat reproduced the receipt and ledger bytes. Modified copies of both
 inputs were refused. A controlled opposite-label pair was recorded as a
 label conflict.
+
+## Primary L99A assay panel — 2026-11-29
+
+Graves et al. explicitly report eight newly tested L99A compounds from
+Table 3, items 5–10, 13 and 19. Table 5 contributes twelve compounds from
+the L99A column. The authors report undetectable binding for both sets.
+Visual review matched the twenty primary diagrams to Table S4. The verifier
+checks each transcribed structure against the frozen workbook. The compounds
+account for workbook rows 122–141. Table 5 draws on two
+protein variants. The cross-reference uses only the apolar L99A column.
+[Graves et al., Tables 3 and 5 and Experimental Section](https://pmc.ncbi.nlm.nih.gov/articles/PMC1557646/) ·
+[Table S4, ACS supplement](https://doi.org/10.1021/jm0491187.s001)
+
+The primary drawing for row 123 verifies the fluorine and its position
+relative to the nitrile. That resolves the identity discrepancy reported in
+the Xie cross-reference. Row 138 is pterin. Its Table 5 and S4 drawings
+depict the lactam, and the workbook uses the hydroxy tautomer. RDKit
+canonicalization verifies the same parent compound. Preserve both
+representations and record the chemical state chosen during preparation.
+The other nineteen Graves compounds match as exact canonical structures.
+[Graves et al., Tables 3 and 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC1557646/) ·
+[PubChem pterin](https://pubchem.ncbi.nlm.nih.gov/compound/135398660)
+
+| Directly reviewed study | Binders | Binding not detected |
+| --- | ---: | ---: |
+| Graves et al. (2005) | 0 | 20 |
+| Mobley et al. (2007) | 4 | 1 |
+| Combined assay panel | 4 | 21 |
+
+The four positives are the Mobley measurements documented above. The
+Graves study measured thermal denaturation for neutral compounds within
+the study's reported range of 1–10 mM. The study gives compound-specific
+buffers and reports at least two measurements per compound. The receipt
+retains the reported pH for each compound. Exact compound-level assay
+concentrations in the Graves study remain unavailable. The Mobley
+nondetection remains a separate assay observation at 2.5 mM. The twenty-one
+nondetections are candidates for the false-positive denominator. In a
+complete 21-negative evaluation, one false positive would change the rate
+by about 4.8 percentage points. The negative set is enriched for prior
+docking hits by design and refers to the reported assay conditions.
+
+The panel contains 25 distinct compounds. It excludes the eight reserved
+Merski geometry controls. This evidence defines a reproducible assay panel
+for development. The held-out benchmark still needs the final receptor
+inputs and leakage review. Broaden the reviewed binder evidence before
+comparing chemotype recovery. Use the original docking selection only
+as provenance and generate fresh poses for each arm of the comparison.
+
+The [assay manifest](evidence/receptor_ensemble_l99a_assay_anchors_20261129.json)
+records the source rows, identities, experimental labels and archived diagram
+URLs and hashes. The [verifier](../devtools/verify_l99a_assay_anchors.py)
+checks the drawings' archive, both papers, the workbook intake, structure
+assignments and unique panel membership. It reads the reserved control
+rows from the earlier label review and checks for overlap.
+The original Graves HTML and twenty diagrams are in
+`build/phmt-l99a-graves.4OHQXigg/`. The retained HTML was retrieved from
+PubMed Central on 2026-11-29. The PDF supplement and the Mobley article
+remain in `build/phmt-l99a-review.puFNPHI1/`.
+
+```bash
+build/phmt-181l-receiving.vMMbr7/venv/bin/python -IB \
+  devtools/verify_l99a_assay_anchors.py \
+  build/phmt-181l-labels.WgtveXGN/candidate-rows.json \
+  devguide/evidence/receptor_ensemble_l99a_label_review_20261129.json \
+  build/phmt-l99a-graves.4OHQXigg build/phmt-l99a-review.puFNPHI1
+```
+
+The measured verification used Python 3.14.10 and RDKit 2026.09.2 in
+`MolI_dev@3.14`, one logical CPU, one numerical thread and a 3 GiB
+per-process address-space limit. It took 0.22 s and peaked at 53,700 KiB RSS.
+Table S4 was rendered locally with pypdfium2 5.15.2.
+Replay reproduced the manifest byte for byte. The verifier refused a changed
+diagram, a changed review receipt, the fluorine-free structure for row 123
+and an unrelated structure for row 138.

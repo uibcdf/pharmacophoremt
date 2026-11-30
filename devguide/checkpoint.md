@@ -72,10 +72,11 @@ one different matched group in each arm.
 
 Two source compilations agree on the identity and experimental label
 for 126 of the 137 L99A entries audited from the Shoichet Lab workbook.
-Direct review of Mobley et al. verified four binders and one binding
-nondetection. All eight Merski geometry controls are reserved.
+Direct review of Graves and Mobley established a 25-compound assay panel
+with four binders and 21 binding nondetections. The eight Merski geometry
+controls are reserved and absent from the panel.
 [Compound panel admission](receptor_ensemble_screening.md#l99a-compound-panel-admission--2026-11-29) ·
-[Experimental label review](receptor_ensemble_screening.md#l99a-experimental-label-review--2026-11-29)
+[Primary assay panel](receptor_ensemble_screening.md#primary-l99a-assay-panel--2026-11-29)
 
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
@@ -107,13 +108,13 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Review the primary L99A negative assays in Graves et al. and resolve the
-remaining identity ambiguities before freezing the held-out panel. Receive
-the general mapped ensemble export from
+Broaden the primary L99A binder evidence and review overlap with the existing
+assay panel and geometry controls before freezing the held-out cohort.
+Receive the general mapped ensemble export from
 [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) before
 freezing the comparative screen. The 181L pilot supplies the
 mapped-site and fixed-pose geometric control.
-[Experimental label review](receptor_ensemble_screening.md#l99a-experimental-label-review--2026-11-29)
+[Primary assay panel](receptor_ensemble_screening.md#primary-l99a-assay-panel--2026-11-29)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the
