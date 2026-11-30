@@ -650,3 +650,64 @@ The planner used Python 3.14.10 in `MolI_dev@3.14`. Generation took
 per-process address-space limit. A repeat reproduced the complete
 assignment and receipt byte for byte. BindingMT #103 still owns the mapped
 ensemble required for evaluating the held-out panel.
+
+## Native replay of the matched budget — 2026-11-30
+
+The development replay uses the first 96 translations in the verified 181L
+archive, in archived order. Both arms receive the same placed benzene
+structure at each index. The static arm uses archived query 0 throughout.
+For the ensemble, seed `194` and identity `181L:benzene:archived` distribute
+the translations of one conformer evenly across the four archived query slots.
+Each slot retains the archived query hash and the mapped site, region,
+structure and chemical-state identities. The ledger records the assigned query
+for every native `PoseEvaluator` call and checks that the placement retains the
+expected coordinates and that the source benzene remains intact.
+
+| Arm | Native evaluations | Evaluations per query slot | Matched poses | Match fraction |
+| --- | ---: | --- | ---: | ---: |
+| Static | 96 | `[96, 0, 0, 0]` | 16 | 16/96 |
+| Ensemble | 96 | `[24, 24, 24, 24]` | 14 | 14/96 |
+
+All 192 native statuses, fit values, missing essential sites and clash counts
+matched direct distance calculations for the assigned query. Both arms matched
+14 of the same translations, and only the static arm matched two others.
+The complete ledger contains zero failed or missing evaluations. The run
+checks geometry and evaluation accounting on one benzene conformer. The
+prepared panel remains unevaluated. BindingMT #103 owns the mapped export
+needed to verify the common site transformation and bind the receptor queries.
+Freeze the held-out cohort, cutoffs and time-limit policy before its execution.
+
+The replay used the [archived 181L inputs](#independent-receiving-of-the-archived-181l-pilot--2026-11-29)
+and Python 3.14.10 via their task-owned interpreter backed by `MolI_dev@3.14`.
+The source base was `e2f683c` with the receiving helper extraction and new
+driver in this increment. MolSysMT `be9aadc06`, PyUnitWizard `e26492d`,
+ArgDigest `39e10ff`, SMonitor `39b93d4`, Ackredit `a95a95b`, BindingMT
+`9442a721` and ElastNetMT `b61276f` were used. Native matching used NumPy
+2.5.5 and SciPy 1.18.1. Driver and receiver SHA-256 values were
+`69f990cf7f1f5af47b49cfb83723041626054fbbb33b4f19e44cc91a99367600` and
+`44b65dee46deecfdb2fd3b0ffc855e2ac2c377e1c56a03011b3307c9a210e917`.
+
+| Unit policy | Whole-process elapsed (s) | Peak RSS (KiB) | Static evaluator (s) | Ensemble evaluator (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Default | 9.27 | 275,488 | 2.337 | 2.407 |
+| Angstrom and femtosecond | 9.41 | 275,772 | 2.322 | 2.389 |
+
+Both runs used one logical CPU, one numerical thread, low CPU and I/O priority,
+a 3 GiB per-process address-space limit and a 60 s process limit on a Linux
+7.0.0 workstation with an Intel Xeon E5-2630 v4. Times describe this replay.
+The angstrom run reproduced the receipt, ledger and attribution byte for byte.
+The earlier receiving command also reproduced its own receipt byte for byte.
+A deliberate invalid molecular source produced a ledger row with its native
+error code and stage. The summary marked its score unresolved.
+Raw logs and timing samples are in `build/phmt-l99a-native.6IQMho1V/`.
+
+```bash
+run=build/phmt-181l-receiving.vMMbr7
+"$run/venv/bin/python" -IB -m devtools.replay_l99a_native_pilot \
+    "$run/pilot" "$run/screen" build/l99a-native-replay
+```
+
+[Replay driver](../devtools/replay_l99a_native_pilot.py) ·
+[Measured receipt](evidence/receptor_ensemble_l99a_native_pilot_20261130.json) ·
+[Decision ledger](evidence/receptor_ensemble_l99a_native_pilot_decisions_20261130.json.gz) ·
+[Captured attribution](evidence/receptor_ensemble_l99a_native_pilot_attribution_20261130.json)

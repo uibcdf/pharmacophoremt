@@ -263,10 +263,16 @@ def _check_screen(directory, screen, pilot, ligand, centers):
         and group_counts == screen["group_matches"],
         "Geometric decisions do not reproduce the archived aggregate",
     )
-    return offsets, matches, {"poses": pose_counts, "groups": group_counts}
+    geometry = {
+        "offsets_nm": offsets,
+        "matches": matches,
+        "fit": fit,
+        "clash_counts": clash_counts,
+    }
+    return geometry, {"poses": pose_counts, "groups": group_counts}
 
 
-def receive(pilot_directory, screen_directory):
+def _screen_archives(pilot_directory, screen_directory):
     pilot, pilot_digest = _manifest(
         pilot_directory, "elastnetmt.example.181l_site_pilot@1"
     )
@@ -294,6 +300,10 @@ def receive(pilot_directory, screen_directory):
         ),
         "Screen report is bound to a different pilot",
     )
+    return pilot, screen, pilot_digest, screen_digest
+
+
+def _pilot_geometry(pilot_directory, pilot):
     ensemble = SampledConformations.load(pilot_directory / pilot["ensemble"])
     benzene = msm.h5msm.read(str(pilot_directory / pilot["benzene"]))
     coordinates = _nm(msm.get(ensemble.molecular_system, coordinates=True))
@@ -305,27 +315,37 @@ def receive(pilot_directory, screen_directory):
         atol=_GEOMETRY_TOLERANCE,
         rtol=0,
     )
+    queries, centers, structures = _receive_queries(
+        pilot_directory, pilot, ensemble, coordinates, ligand
+    )
+    return benzene, ligand, queries, centers, structures
 
+
+def receive(pilot_directory, screen_directory):
+    pilot, screen, pilot_digest, screen_digest = _screen_archives(
+        pilot_directory, screen_directory
+    )
     with ackredit.session("181L site pilot receiving"), phmt.attribution():
-        queries, centers, structures = _receive_queries(
-            pilot_directory, pilot, ensemble, coordinates, ligand
+        benzene, ligand, queries, centers, structures = _pilot_geometry(
+            pilot_directory, pilot
         )
         evaluators = [PoseEvaluator(query) for query in queries]
         controls = _replay_controls(pilot_directory, pilot, evaluators, benzene)
-        offsets, matches, comparison = _check_screen(
+        geometry, comparison = _check_screen(
             screen_directory, screen, pilot, ligand, centers
         )
         diagnostic_poses = {}
         for index in (39, 242):
             pose = msm.structure.translate(
-                benzene, translation=puw.quantity(offsets[index], "nm")
+                benzene, translation=puw.quantity(geometry["offsets_nm"][index], "nm")
             )
             results = [
                 evaluator.evaluate(pose, pose_id=index) for evaluator in evaluators
             ]
             status = [result["status"] == "matched" for result in results]
             _require(
-                status == matches[:, index].tolist(), f"Native pose {index} differs"
+                status == geometry["matches"][:, index].tolist(),
+                f"Native pose {index} differs",
             )
             diagnostic_poses[str(index)] = {
                 "supporting_structure_indices": np.flatnonzero(status).tolist(),

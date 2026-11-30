@@ -1,0 +1,369 @@
+{
+  "schema": "ackredit.attribution@1",
+  "name": "181L matched native pilot",
+  "context": {},
+  "items": [
+    {
+      "id": "pharmacophoremt:software:pharmacophoremt:0.6.0+43.gdbabe6d",
+      "type": "software",
+      "title": "PharmacophoreMT",
+      "version": "0.6.0+43.gdbabe6d",
+      "url": "https://github.com/uibcdf/pharmacophoremt",
+      "authors": [
+        "{UIBCDF Lab}"
+      ]
+    },
+    {
+      "id": "pharmacophoremt:software:numpy:2.5.5",
+      "type": "software",
+      "title": "NumPy",
+      "version": "2.5.5",
+      "url": "https://numpy.org/"
+    },
+    {
+      "id": "pharmacophoremt:doi:10.1038/s41586-020-2649-2",
+      "type": "article",
+      "title": "Array programming with NumPy",
+      "authors": [
+        "Harris, Charles R.",
+        "Millman, K. Jarrod",
+        "van der Walt, Stéfan J.",
+        "Gommers, Ralf",
+        "Virtanen, Pauli",
+        "Cournapeau, David",
+        "Wieser, Eric",
+        "Taylor, Julian",
+        "Berg, Sebastian",
+        "Smith, Nathaniel J.",
+        "Kern, Robert",
+        "Picus, Matti",
+        "Hoyer, Stephan",
+        "van Kerkwijk, Marten H.",
+        "Brett, Matthew",
+        "Haldane, Allan",
+        "Fernández del Río, Jaime",
+        "Wiebe, Mark",
+        "Peterson, Pearu",
+        "Gérard-Marchant, Pierre",
+        "Sheppard, Kevin",
+        "Reddy, Tyler",
+        "Weckesser, Warren",
+        "Abbasi, Hameer",
+        "Gohlke, Christoph",
+        "Oliphant, Travis E."
+      ],
+      "journal": "Nature",
+      "year": 2020,
+      "volume": "585",
+      "pages": "357–362",
+      "doi": "10.1038/s41586-020-2649-2"
+    },
+    {
+      "id": "pharmacophoremt:software:molsysmt:0.23.0+1045.gbe9aadc06",
+      "type": "software",
+      "title": "MolSysMT",
+      "version": "0.23.0+1045.gbe9aadc06",
+      "url": "https://github.com/uibcdf/molsysmt"
+    },
+    {
+      "id": "pharmacophoremt:software:pyunitwizard:0.29.6+1.ge26492d",
+      "type": "software",
+      "title": "PyUnitWizard",
+      "version": "0.29.6+1.ge26492d",
+      "url": "https://github.com/uibcdf/pyunitwizard"
+    },
+    {
+      "id": "pharmacophoremt:software:scipy:1.18.1",
+      "type": "software",
+      "title": "SciPy",
+      "version": "1.18.1",
+      "url": "https://scipy.org/"
+    },
+    {
+      "id": "pharmacophoremt:doi:10.1038/s41592-019-0686-2",
+      "type": "article",
+      "title": "SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python",
+      "authors": [
+        "Virtanen, Pauli",
+        "Gommers, Ralf",
+        "Oliphant, Travis E.",
+        "Haberland, Matt",
+        "Reddy, Tyler",
+        "Cournapeau, David",
+        "Burovski, Evgeni",
+        "Peterson, Pearu",
+        "Weckesser, Warren",
+        "Bright, Jonathan",
+        "van der Walt, Stéfan J.",
+        "Brett, Matthew",
+        "Wilson, Joshua",
+        "Millman, K. Jarrod",
+        "Mayorov, Nikolay",
+        "Nelson, Andrew R. J.",
+        "Jones, Eric",
+        "Kern, Robert",
+        "Larson, Eric",
+        "Carey, C J",
+        "Polat, İlhan",
+        "Feng, Yu",
+        "Moore, Eric W.",
+        "VanderPlas, Jake",
+        "Laxalde, Denis",
+        "Perktold, Josef",
+        "Cimrman, Robert",
+        "Henriksen, Ian",
+        "Quintero, E. A.",
+        "Harris, Charles R.",
+        "Archibald, Anne M.",
+        "Ribeiro, Antônio H.",
+        "Pedregosa, Fabian",
+        "van Mulbregt, Paul",
+        "{SciPy 1.0 Contributors}"
+      ],
+      "journal": "Nature Methods",
+      "year": 2020,
+      "volume": "17",
+      "pages": "261–272",
+      "doi": "10.1038/s41592-019-0686-2"
+    },
+    {
+      "id": "pharmacophoremt:doi:10.1109/TAES.2016.140952",
+      "type": "article",
+      "title": "On implementing 2D rectangular assignment algorithms",
+      "authors": [
+        "Crouse, David F."
+      ],
+      "year": 2016,
+      "journal": "IEEE Transactions on Aerospace and Electronic Systems",
+      "volume": "52",
+      "number": "4",
+      "pages": "1679–1696",
+      "doi": "10.1109/TAES.2016.140952"
+    }
+  ],
+  "uses": [
+    {
+      "item_id": "pharmacophoremt:software:pharmacophoremt:0.6.0+43.gdbabe6d",
+      "used_by": "pharmacophoremt.modeler.features.get_features",
+      "roles": [
+        "executed_software"
+      ],
+      "context": {
+        "software": "pharmacophoremt",
+        "version": "0.6.0+43.gdbabe6d"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:software:numpy:2.5.5",
+      "used_by": "pharmacophoremt.modeler.features.get_features",
+      "roles": [
+        "executed_software"
+      ],
+      "context": {
+        "software": "numpy",
+        "version": "2.5.5"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:doi:10.1038/s41586-020-2649-2",
+      "used_by": "pharmacophoremt.modeler.features.get_features",
+      "roles": [
+        "software_description"
+      ],
+      "context": {
+        "software": "numpy",
+        "version": "2.5.5"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:software:molsysmt:0.23.0+1045.gbe9aadc06",
+      "used_by": "pharmacophoremt.modeler.features.get_features",
+      "roles": [
+        "executed_software"
+      ],
+      "context": {
+        "software": "molsysmt",
+        "version": "0.23.0+1045.gbe9aadc06"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:software:pyunitwizard:0.29.6+1.ge26492d",
+      "used_by": "pharmacophoremt.modeler.features.get_features",
+      "roles": [
+        "executed_software"
+      ],
+      "context": {
+        "software": "pyunitwizard",
+        "version": "0.29.6+1.ge26492d"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:software:pharmacophoremt:0.6.0+43.gdbabe6d",
+      "used_by": "pharmacophoremt.modeler.excluded_volumes.get_excluded_volume_sites",
+      "roles": [
+        "executed_software"
+      ],
+      "context": {
+        "software": "pharmacophoremt",
+        "version": "0.6.0+43.gdbabe6d"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:software:numpy:2.5.5",
+      "used_by": "pharmacophoremt.modeler.excluded_volumes.get_excluded_volume_sites",
+      "roles": [
+        "executed_software"
+      ],
+      "context": {
+        "software": "numpy",
+        "version": "2.5.5"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:doi:10.1038/s41586-020-2649-2",
+      "used_by": "pharmacophoremt.modeler.excluded_volumes.get_excluded_volume_sites",
+      "roles": [
+        "software_description"
+      ],
+      "context": {
+        "software": "numpy",
+        "version": "2.5.5"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:software:pyunitwizard:0.29.6+1.ge26492d",
+      "used_by": "pharmacophoremt.modeler.excluded_volumes.get_excluded_volume_sites",
+      "roles": [
+        "executed_software"
+      ],
+      "context": {
+        "software": "pyunitwizard",
+        "version": "0.29.6+1.ge26492d"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:software:scipy:1.18.1",
+      "used_by": "pharmacophoremt.screening.PoseEvaluator.assignment",
+      "roles": [
+        "executed_software"
+      ],
+      "context": {
+        "software": "scipy",
+        "version": "1.18.1"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:doi:10.1038/s41592-019-0686-2",
+      "used_by": "pharmacophoremt.screening.PoseEvaluator.assignment",
+      "roles": [
+        "software_description"
+      ],
+      "context": {
+        "software": "scipy",
+        "version": "1.18.1"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:doi:10.1109/TAES.2016.140952",
+      "used_by": "pharmacophoremt.screening.PoseEvaluator.assignment",
+      "roles": [
+        "reference_implementation"
+      ],
+      "context": {
+        "method": "assignment",
+        "software": "scipy",
+        "version": "1.18.1"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:software:pharmacophoremt:0.6.0+43.gdbabe6d",
+      "used_by": "pharmacophoremt.screening.pose_evaluation.PoseEvaluator.evaluate",
+      "roles": [
+        "executed_software"
+      ],
+      "context": {
+        "software": "pharmacophoremt",
+        "version": "0.6.0+43.gdbabe6d"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:software:numpy:2.5.5",
+      "used_by": "pharmacophoremt.screening.pose_evaluation.PoseEvaluator.evaluate",
+      "roles": [
+        "executed_software"
+      ],
+      "context": {
+        "software": "numpy",
+        "version": "2.5.5"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:doi:10.1038/s41586-020-2649-2",
+      "used_by": "pharmacophoremt.screening.pose_evaluation.PoseEvaluator.evaluate",
+      "roles": [
+        "software_description"
+      ],
+      "context": {
+        "software": "numpy",
+        "version": "2.5.5"
+      }
+    },
+    {
+      "item_id": "pharmacophoremt:software:pyunitwizard:0.29.6+1.ge26492d",
+      "used_by": "pharmacophoremt.screening.pose_evaluation.PoseEvaluator.evaluate",
+      "roles": [
+        "executed_software"
+      ],
+      "context": {
+        "software": "pyunitwizard",
+        "version": "0.29.6+1.ge26492d"
+      }
+    }
+  ],
+  "usage_tree": {
+    "pharmacophoremt.modeler.features.get_features": {
+      "items": [
+        "pharmacophoremt:doi:10.1038/s41586-020-2649-2",
+        "pharmacophoremt:software:molsysmt:0.23.0+1045.gbe9aadc06",
+        "pharmacophoremt:software:numpy:2.5.5",
+        "pharmacophoremt:software:pharmacophoremt:0.6.0+43.gdbabe6d",
+        "pharmacophoremt:software:pyunitwizard:0.29.6+1.ge26492d"
+      ],
+      "children": [
+        "pharmacophoremt.modeler.features.get_features"
+      ]
+    },
+    "pharmacophoremt.modeler.excluded_volumes.get_excluded_volume_sites": {
+      "items": [
+        "pharmacophoremt:doi:10.1038/s41586-020-2649-2",
+        "pharmacophoremt:software:numpy:2.5.5",
+        "pharmacophoremt:software:pharmacophoremt:0.6.0+43.gdbabe6d",
+        "pharmacophoremt:software:pyunitwizard:0.29.6+1.ge26492d"
+      ],
+      "children": [
+        "pharmacophoremt.modeler.excluded_volumes.get_excluded_volume_sites"
+      ]
+    },
+    "pharmacophoremt.screening.pose_evaluation.PoseEvaluator.evaluate": {
+      "items": [
+        "pharmacophoremt:doi:10.1038/s41586-020-2649-2",
+        "pharmacophoremt:software:numpy:2.5.5",
+        "pharmacophoremt:software:pharmacophoremt:0.6.0+43.gdbabe6d",
+        "pharmacophoremt:software:pyunitwizard:0.29.6+1.ge26492d"
+      ],
+      "children": [
+        "pharmacophoremt.modeler.features.get_features",
+        "pharmacophoremt.screening.PoseEvaluator.assignment",
+        "pharmacophoremt.screening.pose_evaluation.PoseEvaluator.evaluate"
+      ]
+    },
+    "pharmacophoremt.screening.PoseEvaluator.assignment": {
+      "items": [
+        "pharmacophoremt:doi:10.1038/s41592-019-0686-2",
+        "pharmacophoremt:doi:10.1109/TAES.2016.140952",
+        "pharmacophoremt:software:scipy:1.18.1"
+      ],
+      "children": []
+    }
+  }
+}

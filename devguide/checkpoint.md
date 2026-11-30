@@ -84,6 +84,12 @@ and allocates six poses from every conformer to each of four ensemble queries.
 [Candidate poses](receptor_ensemble_screening.md#receptor-independent-candidate-poses--2026-11-29) ·
 [Matched schedule](receptor_ensemble_screening.md#matched-pose-and-query-schedule--2026-11-29)
 
+Native replay of the first 96 archived benzene translations used 96 evaluations
+per arm and reproduced all 192 independent geometric decisions. The static arm
+matched 16 poses and the ensemble matched 14. A repeat with an angstrom policy
+reproduced the ledger and receipt byte for byte.
+[Native 181L replay](receptor_ensemble_screening.md#native-replay-of-the-matched-budget--2026-11-30)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -114,13 +120,13 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Wire the matched schedule to the native evaluator on the archived pilot.
 Receive the mapped ensemble from [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
-to resolve one common site transformation and bind the query slots before
-freezing the held-out comparison. Revisit the open indole structures on
+to verify one common site transformation and bind the query slots. Freeze
+the held-out cohort, cutoffs and time-limit policy before screening it.
+Revisit the open indole structures on
 release and the four unresolved Kamenik thermal identities when a usable
 structure source is available.
-[Matched schedule](receptor_ensemble_screening.md#matched-pose-and-query-schedule--2026-11-29)
+[Native 181L replay](receptor_ensemble_screening.md#native-replay-of-the-matched-budget--2026-11-30)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

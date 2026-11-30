@@ -155,6 +155,15 @@ The next source checkpoint also includes the receptor-ensemble analytical
 guard, which passed within a 152-case local source selection.
 [Receptor-ensemble evidence](../receptor_ensemble_screening.md#analytical-result--2026-11-29)
 
+## Native matched-budget replay — 2026-11-30
+
+The development replay verified 192 native 181L benzene decisions against
+independent distances in two unit policies. The scoped source and archive
+selection passed 32 tests and 17 subtests. The next deliberate full source
+and installed checkpoint remains tracked under Forgejo #41.
+[Native replay evidence](../receptor_ensemble_screening.md#native-replay-of-the-matched-budget--2026-11-30) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Viewer work-plane placement — 2026-11-28
 
 The placement increment passed 176 scoped source cases and the live
