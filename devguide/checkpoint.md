@@ -96,6 +96,11 @@ assay nondetections across 16 series. The protocol fixes a 96-pose budget,
 30 s dispatch limit per arm and compound, and paired analysis rules.
 [L99A comparison protocol](receptor_ensemble_screening.md#held-out-cohort-and-comparison-protocol--2026-11-30)
 
+The L99A analyzer verifies the bound cohort and placement plan and reports
+paired rates, tie-aware enrichment and scaffold-level bootstrap intervals.
+Five analytical controls verify its output and incomplete-run handling.
+[Paired L99A analysis](receptor_ensemble_screening.md#paired-analysis-of-native-decisions--2026-11-30)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -129,9 +134,11 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 Receive the mapped ensemble from [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
 to verify one common site transformation, bind the query slots and check
 the proposed test cohort against any additional receptor-development ligands.
+Exercise the timed dispatch policy and produce the bound native decision
+ledger for the paired analysis.
 Revisit the open indole structures on release and the four unresolved Kamenik
 thermal identities when a usable structure source is available.
-[L99A comparison protocol](receptor_ensemble_screening.md#held-out-cohort-and-comparison-protocol--2026-11-30)
+[Paired L99A analysis](receptor_ensemble_screening.md#paired-analysis-of-native-decisions--2026-11-30)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

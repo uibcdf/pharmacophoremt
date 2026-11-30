@@ -169,6 +169,11 @@ existing validation-metric cases. The paired comparison on the candidate
 cohort awaits mapped input. The next full checkpoint remains under #41.
 [Cohort and protocol](../receptor_ensemble_screening.md#held-out-cohort-and-comparison-protocol--2026-11-30)
 
+The paired analyzer passed five analytical controls within the 11-case L99A
+selection. The native decision ledger awaits the mapped export and timed
+dispatch. Full candidate validation stays pending under Forgejo #41.
+[Paired analysis](../receptor_ensemble_screening.md#paired-analysis-of-native-decisions--2026-11-30)
+
 ## Viewer work-plane placement — 2026-11-28
 
 The placement increment passed 176 scoped source cases and the live

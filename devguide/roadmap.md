@@ -73,11 +73,13 @@ candidates have ordered receptor-independent placements and a checked
 equal-budget assignment. Native replay of the archived benzene pilot matched
 the independent geometry across all 192 decisions. The held-out protocol
 records 19 candidates across 16 chemical series and fixes the evaluation and
-analysis budgets. The mapped export, common site transformation and final
-review of receptor-development ligands precede comparative screening.
+analysis budgets. The analyzer passed controls for matched false-positive
+rates, ties, unresolved outcomes and paired series uncertainty. The mapped
+export, common site transformation and review of receptor-development
+ligands precede timed comparative screening.
 Open-state validation awaits independent coordinates.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
-[L99A comparison protocol](receptor_ensemble_screening.md#held-out-cohort-and-comparison-protocol--2026-11-30) ·
+[Paired L99A analysis](receptor_ensemble_screening.md#paired-analysis-of-native-decisions--2026-11-30) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 
 The existing-view journey now verifies that replacing a source or changing

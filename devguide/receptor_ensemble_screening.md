@@ -803,3 +803,48 @@ python -IB devtools/plan_l99a_held_out.py \
     build/phmt-181l-labels.WgtveXGN/candidate-rows.json
 python -B -m unittest discover -s devtools/tests -p 'test_l99a*.py'
 ```
+
+## Paired analysis of native decisions — 2026-11-30
+
+The analysis reads the frozen protocol and three input files. The run's
+cohort file binds the protocol and placement plan by their SHA-256 values.
+Its compound list can contain only members from the proposed test partition.
+The analyzer regenerates the placement plan for the stated ensemble size and
+checks the decoded plans for equality. Each pose decision must belong to the
+bound member, arm, structure index and assigned query slot.
+
+| File | Analysis fields |
+| --- | --- |
+| `cohort.json` | `protocol_sha256`, `plan_sha256`, `compound_ids` |
+| `plan.json` | Schedule written by `plan_l99a_pose_queries.py --plan-output` |
+| `native-decisions.json` | `cohort_sha256`, `compounds` keyed by compound ID and then by `static` or `ensemble` |
+
+Each arm's rows use `pose_structure_index`, `query_slot` and `status` from
+the native replay ledger. A compound, arm or placement with no row remains
+unattempted. Failed rows remain distinct from missing rows. The analyzer
+emits the four input hashes, per-compound outcomes and score bounds, full
+denominator binary rates, and the jointly complete ranking comparison.
+It reports the matched false-positive rate and expected recovery by chemical
+series. The paired bootstrap reports usable and single-class draws as well
+as the intervals for ensemble-minus-static differences.
+
+The analytical controls cover the cutoff tie, identical arms, a shared
+false-positive rate of zero, failure and interruption, and changed bound
+inputs. At a 10% matched rate, a tie containing two binders from one series
+and one nondetection grants each a 0.2 inclusion probability. The measured
+expectations are 0.4 binders and 0.36 recovered series. Identical arms have
+zero-width paired difference intervals. The compound panel awaits the
+mapped receptor export and bound queries. The timed dispatch policy still
+needs to be exercised in the run that produces the native decisions.
+
+```bash
+python -B -m devtools.analyze_l99a_screen cohort.json plan.json native-decisions.json
+python -B -m unittest discover -s devtools/tests -p 'test_l99a*.py'
+```
+
+The task-owned Python 3.14.10 interpreter backed by `MolI_dev@3.14` passed
+all 11 L99A controls, including five for the analysis. The process took
+2.46 s and peaked at 161,992 KiB RSS with one CPU, one numerical thread and
+a 3 GiB per-process limit. Logs are in `build/phmt-l99a-analysis.i0HlGw54/`.
+[Analyzer](../devtools/analyze_l99a_screen.py) ·
+[Analytical controls](../devtools/tests/test_l99a_screen_analysis.py)
