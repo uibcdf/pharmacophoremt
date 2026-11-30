@@ -220,3 +220,90 @@ extra byte was refused before the ledger was written. This increment concerns
 chemical identity and source labels.
 Compound preparation, comparative screening and enrichment measurements
 remain pending under [PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+
+## L99A experimental label review — 2026-11-29
+
+The [cross-reference driver](../devtools/reconcile_l99a_compound_labels.py)
+read Table S1 of Xie et al. directly from the ACS supplement. The table
+contains 70 entries listed as active and 71 as inactive. The workbook and
+the supplement draw on overlapping experimental studies. Their agreement
+checks transcription and molecular identity across two compilations of
+the same upstream observations. The cross-reference uses
+canonical isomeric SMILES. A normalized name identifies an item to review
+when structural identity could not be established. The comparison uses the
+reported experimental classes and leaves out predicted energies and scores.
+[Xie et al., experimental endpoints](https://pmc.ncbi.nlm.nih.gov/articles/PMC5612505/) ·
+[ACS supplement](https://doi.org/10.1021/acs.jctc.6b01183.s001)
+
+| Workbook outcome | Binder | Binding not detected |
+| --- | ---: | ---: |
+| Exact structure and source label agree | 63 | 63 |
+| Name matches and identity needs review | 2 | 2 |
+| No exact structure or name match | 3 | 4 |
+
+For the 126 exact structure matches, the reported classes all agree. Three
+SMILES in Table S1 fail parsing. A fourth SMILES maps the name
+3-fluorobenzonitrile to a structure without fluorine. Two workbook entries
+each match multiple Table S1 rows. Table S1 encodes D-camphor and DL-camphor
+without specified stereochemistry and lists 2-fluoroaniline twice.
+The [receipt](evidence/receptor_ensemble_l99a_label_review_20261129.json)
+records the row numbers. The local comparison retains the reported names,
+structures and labels so that uncertain entries can be checked against the
+original experiments.
+
+Mobley et al. provide direct evidence for five workbook entries. The four
+positives and one nondetection below follow the experimental column of
+Table 4. The thienopyridine identity also matches PubChem CID 9224. This
+nondetection is bounded to the reported buffer and tested concentration.
+The table and methods both identify 1,2-benzenedithiol in the authors'
+article. The thermal results for the first three positives also have
+isothermal titration calorimetry at 283 K and crystallographic support in
+the same paper. [Mobley et al., Tables 4–5 and §4.2.1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2104542/) ·
+[PubChem CID 9224](https://pubchem.ncbi.nlm.nih.gov/compound/9224)
+
+| Workbook row | Compound | Thermal shift (°C) | pH | Thermal readout | Evidence for the label |
+| ---: | --- | ---: | ---: | --- | --- |
+| 8 | 1-Methylpyrrole | +2.20 | 5.4 | Fluorescence | Binder, 2OU0 and calorimetry |
+| 12 | 1,2-Dichlorobenzene | +2.90 | 5.4 | Circular dichroism | Binder, 2OTY and calorimetry |
+| 58 | N-Methylaniline | +1.00 | 6.8 | Circular dichroism | Binder, 2OTZ and calorimetry |
+| 10 | 1,2-Benzenedithiol | +2.50 | 3.0 | Fluorescence | Binder by thermal shift |
+| 81 | Thieno[2,3-c]pyridine | −0.40 | 6.8 | Circular dichroism | Binding not detected at 2.5 mM, in 50 mM KCl and 38% (v/v) ethylene glycol |
+
+Reserve the complete eight-member series from Merski et al. for geometry
+controls because the 181L work uses its benzene, n-butylbenzene and
+n-hexylbenzene complexes to calibrate the receptor. A connectivity check
+found all eight ligands in the workbook. The reserve applies to sec-butylbenzene
+with unspecified stereochemistry as well. Complete the leakage review
+against the receptor structures used in the final benchmark. The current five
+directly reviewed labels are suitable assay anchors. They provide only one
+experimentally supported negative, which leaves the held-out false-positive
+denominator to be established. The next review can use the L99A ligand and
+decoy structure drawings in Tables S2 and S4 of Graves et al.
+[Merski et al., PDB 4W52–4W59](https://pmc.ncbi.nlm.nih.gov/articles/PMC4413287/) ·
+[Graves et al., ACS supplement](https://doi.org/10.1021/jm0491187.s001)
+
+The original supplements, the Mobley article and the comparison ledger
+`label-review-rows.json` are under `build/phmt-l99a-review.puFNPHI1/`.
+The ACS supplements were acquired on 2026-11-29 and carry CC BY-NC 4.0.
+The Xie SHA-256 is in the receipt. The Graves supplement SHA-256 is
+`f73ec338e42c0460497a55ac13c2c402a8e190c94d3637f6e6b24300aadc63f3`.
+The Mobley article was acquired from the coauthor's laboratory page and has
+SHA-256 `cc67c7e21c5ff249d127d8ab1f79efafb06b854f3f4d6fc73c11922875de908b`.
+[Chodera Lab publication entry](https://www.choderalab.org/publications/2014/4/26/predicting-absolute-ligand-binding-free-energies-to-a-simple-model-site)
+
+```bash
+run=build/phmt-l99a-review.puFNPHI1
+PYTHONPATH="$run/pypdf-7.2.0-py3-none-any.whl" \
+  build/phmt-181l-receiving.vMMbr7/venv/bin/python -PB \
+  devtools/reconcile_l99a_compound_labels.py \
+  build/phmt-181l-labels.WgtveXGN/candidate-rows.json "$run/ct6b01183_si_001.pdf"
+```
+
+The audit ran on Linux with Python 3.14.10, RDKit 2026.09.2 and pypdf
+7.2.0. The task-owned wheel has SHA-256
+`5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1`.
+One logical CPU, one numerical thread and a 3 GiB per-process address-space
+limit were used. The successful audit took 1.23 s and peaked at 77,376 KiB RSS.
+A repeat reproduced the receipt and ledger bytes. Modified copies of both
+inputs were refused. A controlled opposite-label pair was recorded as a
+label conflict.

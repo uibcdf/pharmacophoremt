@@ -70,11 +70,12 @@ checked geometric comparison reproduced 81 matched groups per arm, with
 one different matched group in each arm.
 [181L receiving](receptor_ensemble_screening.md#independent-receiving-of-the-archived-181l-pilot--2026-11-29)
 
-The L99A candidate panel has 137 audited chemical identities from the
-Shoichet Lab workbook, with 68 binders and 69 outcomes of no detectable
-binding as labeled by the source. The 181L geometry controls are reserved
-for development. The assay review and frozen holdout are pending.
-[Compound panel admission](receptor_ensemble_screening.md#l99a-compound-panel-admission--2026-11-29)
+Two source compilations agree on the identity and experimental label
+for 126 of the 137 L99A entries audited from the Shoichet Lab workbook.
+Direct review of Mobley et al. verified four binders and one binding
+nondetection. All eight Merski geometry controls are reserved.
+[Compound panel admission](receptor_ensemble_screening.md#l99a-compound-panel-admission--2026-11-29) ·
+[Experimental label review](receptor_ensemble_screening.md#l99a-experimental-label-review--2026-11-29)
 
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
@@ -106,12 +107,13 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Review the compound-level assay evidence, resolve label and identity
-ambiguities and freeze the held-out L99A panel. Receive the general mapped
-ensemble export from [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
-before freezing the comparative screen. The 181L pilot supplies the
+Review the primary L99A negative assays in Graves et al. and resolve the
+remaining identity ambiguities before freezing the held-out panel. Receive
+the general mapped ensemble export from
+[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) before
+freezing the comparative screen. The 181L pilot supplies the
 mapped-site and fixed-pose geometric control.
-[Compound panel admission](receptor_ensemble_screening.md#l99a-compound-panel-admission--2026-11-29)
+[Experimental label review](receptor_ensemble_screening.md#l99a-experimental-label-review--2026-11-29)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

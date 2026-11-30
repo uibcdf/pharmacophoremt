@@ -66,9 +66,11 @@ same saved criterion as the radians reference.
 The receptor-ensemble work has an analytical control for a per-structure
 positive match and steric veto. Independent receiving verified four archived
 181L regions and reproduced the fixed-benzene geometric comparison.
-The first compound intake audited 137 L99A chemical identities from an
-experimentally labeled source. Assay review, a held-out cohort and the
-general mapped export precede comparative screening.
+Two experimental-label compilations agree on the structures and labels of
+126 L99A candidates. Five assay labels have been checked against the
+original experiment and eight geometry controls are reserved. Final label
+review, the held-out cohort and the general mapped export precede
+comparative screening.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 

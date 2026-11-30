@@ -1,0 +1,77 @@
+{
+  "intake_and_supplement_sha256": {
+    "intake": "f5cdf20aa5065136e3f66292546f312b6f56ca37b4761685aa687e0c4d513cfb",
+    "supplement": "7c6c1f3f7e5426405f0c10ae976e2918b8fcfb90c1a4669e99578579f305c106"
+  },
+  "label_counts_by_status": {
+    "name_only_identity_unresolved": {
+      "binder": 2,
+      "binding_not_detected": 2
+    },
+    "no_exact_structure_or_name_match": {
+      "binder": 3,
+      "binding_not_detected": 4
+    },
+    "structure_and_label_agree": {
+      "binder": 63,
+      "binding_not_detected": 63
+    }
+  },
+  "ledger_sha256": "4c94b78b3eb1d41fe0b93fd69855efc17bc2bc4464c3092265c02fa9bf6dbdac",
+  "pypdf": "7.2.0",
+  "python": "3.14.10",
+  "rdkit": "2026.09.2",
+  "reserved_geometry_control_rows": {
+    "4W52": [
+      37
+    ],
+    "4W53": [
+      72
+    ],
+    "4W54": [
+      46
+    ],
+    "4W55": [
+      60
+    ],
+    "4W56": [
+      66
+    ],
+    "4W57": [
+      56
+    ],
+    "4W58": [
+      59
+    ],
+    "4W59": [
+      57
+    ]
+  },
+  "workbook_rows_with_multiple_exact_xie_matches": [
+    119,
+    144
+  ],
+  "workbook_rows_without_agreement": {
+    "name_only_identity_unresolved": [
+      28,
+      62,
+      98,
+      123
+    ],
+    "no_exact_structure_or_name_match": [
+      6,
+      13,
+      36,
+      81,
+      114,
+      118,
+      138
+    ]
+  },
+  "xie_rows_with_unparseable_smiles": [
+    16,
+    57,
+    141
+  ],
+  "xie_table_s1_doi": "10.1021/acs.jctc.6b01183.s001"
+}
