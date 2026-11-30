@@ -72,11 +72,10 @@ one different matched group in each arm.
 
 Two source compilations agree on the identity and experimental label
 for 126 of the 137 L99A entries audited from the Shoichet Lab workbook.
-The Graves and Mobley assay panel plus eight eligible Kamenik additions
-yield a candidate pool of 12 binders and 21 binding nondetections.
-The tested open-cavity complexes from Kamenik remain geometry controls.
-[Primary assay panel](receptor_ensemble_screening.md#primary-l99a-assay-panel--2026-11-29) ·
-[Positive-panel expansion](receptor_ensemble_screening.md#kamenik-positive-panel-expansion--2026-11-29)
+The candidate pool now has 13 binders and 21 binding nondetections.
+Indole adds one binder. Its two recent complexes expand the cavity and
+are closest to the intermediate F-helix reference in the measured comparison.
+[Independent indole geometry](receptor_ensemble_screening.md#independent-indole-geometry-check--2026-11-29)
 
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
@@ -108,12 +107,14 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Verify the remaining thermal-assay identities and seek independent
-open-cavity positives. Receive the general mapped ensemble from
-[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) and
-finish the chemical-series and receptor-overlap review before freezing the
-held-out comparison.
-[Positive-panel expansion](receptor_ensemble_screening.md#kamenik-positive-panel-expansion--2026-11-29)
+Develop the receptor-independent pose preparation for the existing compound
+pool. Retain the exact chemical states and keep geometry controls and their
+series out of the held-out comparison. Receive the mapped ensemble from
+[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) before
+freezing the comparison. Revisit the open indole structures on release
+and the four unresolved Kamenik thermal identities when a usable
+structure source is available.
+[Independent indole geometry](receptor_ensemble_screening.md#independent-indole-geometry-check--2026-11-29)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

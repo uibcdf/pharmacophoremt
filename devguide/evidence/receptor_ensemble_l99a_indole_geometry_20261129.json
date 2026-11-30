@@ -1,0 +1,176 @@
+{
+  "alternate_location_id": "A",
+  "assay_panel_sha256": "526c63254375a75b06472a8fd745b70789e528426544e25a45cc86fe5f37486b",
+  "candidate_pool_label_counts": {
+    "binder": 13,
+    "binding_not_detected": 21
+  },
+  "chain_id": "A",
+  "core_ca_count": 149,
+  "f_helix_residue_ids": [
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+  ],
+  "fit_reference": "4W52",
+  "geometry_references": {
+    "closed": "4W52",
+    "intermediate": "4W57",
+    "open": "4W59"
+  },
+  "ligand": {
+    "canonical_isomeric_smiles": "c1ccc2[nH]ccc2c1",
+    "ccd_id": "IND",
+    "ccd_sha256": "e40e1c1b797a76646eaf3f357f78b51b121ba490c09bbf9c9975ea29840ffc67",
+    "ccd_url": "https://files.rcsb.org/ligands/download/IND.cif",
+    "earlier_assay_rows_with_indole_core": [
+      136
+    ],
+    "inchi_key": "SIKJAQJRHWYJAI-UHFFFAOYSA-N",
+    "label": "binder",
+    "workbook_row": 50
+  },
+  "molsysmt": "0.23.0+1045.gbe9aadc06",
+  "positive_expansion_sha256": "635e1bc458175c622869cb78fe072bbbd593a1af9207e1000712048e0133aab5",
+  "rdkit": "2026.09.2",
+  "serial_preprint_holdings": {
+    "holdings_date": "2026-11-29",
+    "holdings_sha256": "0c71b44be5c5c87b64731bb08e5e148c6c928906f2c2ce4216d78916c12d98c3",
+    "preprint_doi": "10.64898/2026.03.26.714466",
+    "reported_states": {
+      "29NF": "HPUB",
+      "29NG": "HPUB",
+      "29NH": "HPUB",
+      "29NI": "HPUB",
+      "29NJ": "HPUB",
+      "29NK": "HPUB",
+      "29NL": "HPUB",
+      "29NM": "HPUB",
+      "29NN": "HPUB",
+      "29NO": "HPUB"
+    }
+  },
+  "structures": {
+    "185L": {
+      "ala99_ala112_ca_distance_angstrom": 11.342015,
+      "closest_f_helix_reference": "closed",
+      "f_helix_ca_rmsd_angstrom": {
+        "closed": 0.912946,
+        "intermediate": 1.268788,
+        "matched_apo": 0.741905,
+        "open": 2.262924
+      },
+      "indole_residues": [
+        [
+          "A",
+          "400"
+        ]
+      ],
+      "primary_doi_in_mmcif": null,
+      "sha256": "32603ef5404108b2bdb353d7294889ae2dd3feef1707ff98e30f58640c1f8379",
+      "source_url": "https://files.rcsb.org/download/185L.cif"
+    },
+    "4W52": {
+      "ala99_ala112_ca_distance_angstrom": 10.719571,
+      "closest_f_helix_reference": "closed",
+      "f_helix_ca_rmsd_angstrom": {
+        "closed": 0.0,
+        "intermediate": 2.012175,
+        "matched_apo": 0.225029,
+        "open": 2.623889
+      },
+      "indole_residues": [],
+      "primary_doi_in_mmcif": "10.1073/pnas.1500806112",
+      "sha256": "29636d4be96bd30079007ffd65835fc351bf751238e701068d1b4d924aaf8a22",
+      "source_url": "https://files.rcsb.org/download/4W52.cif"
+    },
+    "4W57": {
+      "ala99_ala112_ca_distance_angstrom": 13.115683,
+      "closest_f_helix_reference": "intermediate",
+      "f_helix_ca_rmsd_angstrom": {
+        "closed": 2.012175,
+        "intermediate": 0.0,
+        "matched_apo": 1.891615,
+        "open": 1.816837
+      },
+      "indole_residues": [],
+      "primary_doi_in_mmcif": "10.1073/pnas.1500806112",
+      "sha256": "55ee1bcfd699f64de606218d29051c9bc52a3fd5bb2c8ae71dfd39301f9cb56b",
+      "source_url": "https://files.rcsb.org/download/4W57.cif"
+    },
+    "4W59": {
+      "ala99_ala112_ca_distance_angstrom": 14.732595,
+      "closest_f_helix_reference": "open",
+      "f_helix_ca_rmsd_angstrom": {
+        "closed": 2.623889,
+        "intermediate": 1.816837,
+        "matched_apo": 2.593135,
+        "open": 0.0
+      },
+      "indole_residues": [],
+      "primary_doi_in_mmcif": "10.1073/pnas.1500806112",
+      "sha256": "68f2201175011369f351763125d4451ecc9f2ffa17e2b3572d80a79b7c3ad2c0",
+      "source_url": "https://files.rcsb.org/download/4W59.cif"
+    },
+    "9R4F": {
+      "ala99_ala112_ca_distance_angstrom": 10.51528,
+      "closest_f_helix_reference": "closed",
+      "f_helix_ca_rmsd_angstrom": {
+        "closed": 0.225029,
+        "intermediate": 1.891615,
+        "matched_apo": 0.0,
+        "open": 2.593135
+      },
+      "indole_residues": [],
+      "primary_doi_in_mmcif": "10.1038/s42004-025-01784-9",
+      "sha256": "bdb60c970af8fd5c6c2875e3dd1ea985eb3a7a039860bd46d90481c3db2b7b40",
+      "source_url": "https://files.rcsb.org/download/9R4F.cif"
+    },
+    "9R4G": {
+      "ala99_ala112_ca_distance_angstrom": 12.275864,
+      "closest_f_helix_reference": "intermediate",
+      "f_helix_ca_rmsd_angstrom": {
+        "closed": 1.594024,
+        "intermediate": 0.689774,
+        "matched_apo": 1.441827,
+        "open": 1.895399
+      },
+      "indole_residues": [
+        [
+          "A",
+          "201"
+        ]
+      ],
+      "primary_doi_in_mmcif": "10.1038/s42004-025-01784-9",
+      "sha256": "65721a7913c8b4acd248eea8a0e189f754bb4a8692a373adfd4fc53e056f26c7",
+      "source_url": "https://files.rcsb.org/download/9R4G.cif"
+    },
+    "9R4H": {
+      "ala99_ala112_ca_distance_angstrom": 12.281866,
+      "closest_f_helix_reference": "intermediate",
+      "f_helix_ca_rmsd_angstrom": {
+        "closed": 1.691419,
+        "intermediate": 0.703,
+        "matched_apo": 1.532493,
+        "open": 1.946769
+      },
+      "indole_residues": [
+        [
+          "A",
+          "201"
+        ]
+      ],
+      "primary_doi_in_mmcif": "10.1038/s42004-025-01784-9",
+      "sha256": "46c62168964f096e482e185061422afbe129f690d0819d245d6ca25aaa31109f",
+      "source_url": "https://files.rcsb.org/download/9R4H.cif"
+    }
+  },
+  "study_doi": "10.1038/s42004-025-01784-9",
+  "workbook_sha256": "f5cdf20aa5065136e3f66292546f312b6f56ca37b4761685aa687e0c4d513cfb"
+}

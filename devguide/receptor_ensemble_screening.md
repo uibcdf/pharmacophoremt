@@ -450,3 +450,81 @@ It took 0.39 s and peaked at 58,588 KiB RSS with one logical CPU, one
 numerical thread and a 3 GiB per-process address-space limit.
 Replay reproduced the receipt byte for byte. The audit refused an altered
 PDB citation, mismatched CCD identity and altered PubChem response.
+
+## Independent indole geometry check — 2026-11-29
+
+Spiliopoulou et al. measured L99A in the apo state and after 1 s and 10 s
+of indole soaking. The deposits contain an apo structure (`9R4F`) and two
+complexes (`9R4G`, `9R4H`). The study describes an expansion of the cavity
+with movement of the F helix. The indole CCD also matches workbook row 50
+and the historical complex `185L`. Those structures support one distinct
+binder. The resulting candidate pool has **13 binders and 21 compounds
+without detectable binding**. Preserve the indole ring series across
+the eventual chemical-series split. The reviewed Graves assay includes
+3-(methoxymethyl)-1H-indole, workbook row 136, as a nondetection.
+[Spiliopoulou et al., Figure 6](https://doi.org/10.1038/s42004-025-01784-9) ·
+[9R4G](https://www.rcsb.org/structure/9R4G) ·
+[9R4H](https://www.rcsb.org/structure/9R4H) ·
+[185L](https://www.rcsb.org/structure/185L)
+
+Use the [existing MolSysMT alignment procedure](https://git.uibcdf.org/MolI/elastnetmt/src/commit/c4384bb7c0000dd018f828e07648e0cc2d9d5c18/devguide/anm_sampling_plan.md#experimental-calibration-of-the-181l-cavity)
+with chain A and alternate location A in each crystal. Select the 149 common
+Cα atoms outside the F helix by residue number and identity. Align to
+`4W52` on those atoms, then measure the F-helix RMSD over residues 107–115
+against the closed `4W52`, intermediate `4W57` and open `4W59` references.
+The reported Ala99–Ala112 Cα distance is invariant to the alignment.
+[Merski et al.](https://doi.org/10.1073/pnas.1500806112)
+
+| Crystal | Ala99–Ala112 Cα (Å) | RMSD to closed (Å) | RMSD to intermediate (Å) | RMSD to open (Å) |
+| --- | ---: | ---: | ---: | ---: |
+| 9R4F, apo | 10.515 | 0.225 | 1.892 | 2.593 |
+| 9R4G, indole at 1 s | 12.276 | 1.594 | 0.690 | 1.895 |
+| 9R4H, indole at 10 s | 12.282 | 1.691 | 0.703 | 1.947 |
+| 185L, historical indole | 11.342 | 0.913 | 1.269 | 2.263 |
+
+The matched indole complexes expand the Cα separation by 1.761 and 1.767 Å
+and are closest to the intermediate reference in this comparison. The
+historical indole complex is closest to the closed reference. The structural
+observations apply to their crystallization and soaking conditions. The
+nearest reference describes the backbone in this metric. Solvent
+connectivity and the recovery of verified binders by screening remain
+unmeasured. The two time points keep a single compound-level label.
+
+A follow-up preprint reports an open F-helix state in indole-bound
+structures. Individual holdings queries on 2026-11-29 reported `HPUB`
+for all ten accessions `29NF`–`29NO`. The coordinate downloads returned
+HTTP 404. Revisit the deposited models after release before adding
+open-state evidence. The four Kamenik thermal-only identities also remain
+unresolved. The public legacy ZINC records and the author-uploaded
+preprint PDF returned HTTP 403 during this review.
+[Serial-crystallography preprint](https://doi.org/10.64898/2026.03.26.714466) ·
+[wwPDB publication hold policy](https://www.wwpdb.org/documentation/journals)
+
+The [geometry driver](../devtools/audit_l99a_indole_geometry.py) and its
+[receipt](evidence/receptor_ensemble_l99a_indole_geometry_20261129.json)
+record the source files, cavity-reference distances and the earlier panel
+hashes. The original wwPDB coordinates, CCD, individual holdings replies
+and follow-up preprint are in `build/phmt-l99a-open.9Ls3V6m4/`.
+The preprint SHA-256 is
+`58f1dd2ef94280427ee7f837f336e8160754351d53cae38ed24b7060ee4f110a`.
+The coordinate and CCD files are wwPDB archive data under CC0 1.0. The
+preprint carries CC BY-NC-ND 4.0.
+[wwPDB usage policy](https://www.wwpdb.org/about/usage-policies) ·
+[Preprint archive](https://pure.mpg.de/rest/items/item_3702724_1/component/file_3702725/content)
+
+```bash
+build/phmt-181l-receiving.vMMbr7/venv/bin/python -IB \
+  devtools/audit_l99a_indole_geometry.py build/phmt-l99a-open.9Ls3V6m4 \
+  build/phmt-181l-labels.WgtveXGN/candidate-rows.json \
+  devguide/evidence/receptor_ensemble_l99a_assay_anchors_20261129.json \
+  devguide/evidence/receptor_ensemble_l99a_positive_expansion_20261129.json
+```
+
+The audit used Linux, Python 3.14.10, MolSysMT `be9aadc06`, PyUnitWizard
+`4b68ca4`, Gemmi 0.7.5 and RDKit 2026.09.2. It used one logical CPU, one
+numerical thread and a 3 GiB per-process address-space limit. The
+measured audit took 5.12 s and peaked at 325,364 KiB RSS.
+Replay produced identical output under the default units and an
+angstrom/femtosecond policy. An independent Gemmi and NumPy calculation
+matched the distances and RMSDs within `1e-6 Å`. The driver refused a changed
+holdings receipt.
