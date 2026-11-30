@@ -174,6 +174,13 @@ selection. The native decision ledger awaits the mapped export and timed
 dispatch. Full candidate validation stays pending under Forgejo #41.
 [Paired analysis](../receptor_ensemble_screening.md#paired-analysis-of-native-decisions--2026-11-30)
 
+Timed dispatch preserved the complete archive receipt and kept the last native
+match in each arm of the interrupted pilot. All 13 local L99A tests passed.
+The focused evaluation, metric and archive selection passed 76 tests and 17
+subtests.
+The next full source and installed checkpoint remains under Forgejo #41.
+[Timed dispatch evidence](../receptor_ensemble_screening.md#timed-dispatch-on-native-181l-poses--2026-11-30)
+
 ## Viewer work-plane placement — 2026-11-28
 
 The placement increment passed 176 scoped source cases and the live

@@ -848,3 +848,56 @@ all 11 L99A controls, including five for the analysis. The process took
 a 3 GiB per-process limit. Logs are in `build/phmt-l99a-analysis.i0HlGw54/`.
 [Analyzer](../devtools/analyze_l99a_screen.py) ·
 [Analytical controls](../devtools/tests/test_l99a_screen_analysis.py)
+
+## Timed dispatch on native 181L poses — 2026-11-30
+
+The dispatcher keeps a separate clock for each arm of a compound. It checks
+the frozen 30 s limit before starting each native call and records a call
+that crosses the limit once it returns. It uses the same prepared poses in
+both arms. Shared placement and geometry checks run outside the call timers.
+The ledger preserves any failed calls with their diagnostics. Unstarted poses
+have no decision row and the analyzer reports them as missing.
+
+With the default monotonic clock, the archived benzene pilot completed all
+96 calls per arm. The receipt, decision ledger and attribution matched the
+previously archived full replay byte for byte. A second control passed real
+native evaluations through the dispatcher with a deterministic simulated clock.
+It charged 1.5 s to each of the first 15 static calls, 8 s to the next static
+call and 0.5 s to each ensemble call. Evaluation results and geometry checks
+came from the archived poses and queries.
+
+| Arm | Completed calls | Last completed pose index | Simulated native seconds | Missing poses | Failed poses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Static | 16 | 15 | 30.5 | 80 | 0 |
+| Ensemble | 60 | 59 | 30.0 | 36 | 0 |
+
+The 76 returned decisions were exact prefixes of the complete ledger. Both
+arms retained a match from their last call. The analyzer reported a positive
+binary hit in both arms and incomplete ranking scores. A separate analytical
+control passed a failed source call through dispatch and confirmed that it
+remains distinct from a missing pose. All 13 L99A tests passed.
+
+The full and partial runs took 10.11 s and 6.96 s in actual process time and
+peaked at 275,944 and 275,524 KiB RSS, respectively. Both used one CPU, one
+numerical thread, low CPU and I/O priority, and a 3 GiB per-process limit.
+They used the same Python 3.14.10 task-owned environment as the
+[native replay](#native-replay-of-the-matched-budget--2026-11-30).
+The timed-control script, logs, native ledger and analysis are in
+`build/phmt-l99a-dispatch.faTLk1m1/`.
+
+```bash
+run=build/phmt-181l-receiving.vMMbr7
+"$run/venv/bin/python" -IB -m devtools.replay_l99a_native_pilot \
+    "$run/pilot" "$run/screen" build/l99a-dispatch-replay
+"$run/venv/bin/python" -IB -m unittest discover -s devtools/tests -p 'test_l99a*.py'
+```
+
+To repeat the boundary control, call `replay()` on the same archive with
+`allow_partial=True` and inject a clock returning the start and end timestamps
+for each duration in `[1.5, 0.5] * 15 + [8, 0.5] + [0.5] * 44` in order.
+Pass the resulting ledger to `analyze()` under the archive's benzene identity
+and the same four-slot schedule. The timed cohort run still needs the mapped
+export, verified common transform, bound queries and final ligand review.
+
+[Dispatcher](../devtools/l99a_pose_dispatch.py) ·
+[Timed control receipt](evidence/receptor_ensemble_l99a_timed_dispatch_20261130.json)

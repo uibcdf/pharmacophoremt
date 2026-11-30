@@ -241,15 +241,19 @@ def _read(path):
     return json.loads(data), sha256(data).hexdigest()
 
 
-def analyze_files(cohort_path, plan_path, ledger_path):
+def load_protocol():
     protocol, protocol_digest = _read(_PROTOCOL)
+    if protocol_digest != _PROTOCOL_SHA256:
+        raise ValueError("Unexpected SHA-256 for the frozen L99A protocol")
+    return protocol, protocol_digest
+
+
+def analyze_files(cohort_path, plan_path, ledger_path):
+    protocol, protocol_digest = load_protocol()
     cohort, cohort_digest = _read(cohort_path)
     plan, plan_digest = _read(plan_path)
     ledger, ledger_digest = _read(ledger_path)
-    if (
-        protocol_digest != _PROTOCOL_SHA256
-        or cohort["protocol_sha256"] != protocol_digest
-    ):
+    if cohort["protocol_sha256"] != protocol_digest:
         raise ValueError("The cohort must bind the frozen L99A protocol")
     if ledger["cohort_sha256"] != cohort_digest:
         raise ValueError("The native ledger must bind the exact cohort")

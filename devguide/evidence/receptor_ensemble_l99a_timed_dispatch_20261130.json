@@ -1,0 +1,44 @@
+{
+  "schema": "pharmacophoremt.dev.181l_timed_dispatch_control@1",
+  "pose_identity": "181L:benzene:archived",
+  "protocol_sha256": "0a7aa855818d01bab242926f87787962a75e6e65e03d9254ad2dbb954f946199",
+  "wall_limit_seconds": 30,
+  "clock": "deterministic simulated call times with real native evaluations",
+  "native_decisions_sha256": "a0f08a6e593876ad76df01552d0738a035707bd1c3783bd282dc8944a6f4d1dc",
+  "native_receipt_sha256": "bd3cafa45b958c840c463af05b18974984b5c87b2b6b369c796b65aa76c9f9be",
+  "analysis_sha256": "d6a7a68c8bfeafa5fd93c35e3359d51032dcbd90bdb4c7e805868949c859cc9b",
+  "arms": {
+    "static": {
+      "attempted_count": 16,
+      "last_started_pose_structure_index": 15,
+      "last_completed_status": "matched",
+      "simulated_native_seconds": 30.5,
+      "matched_pose_count": 1,
+      "missing_pose_count": 80,
+      "failed_pose_count": 0,
+      "hit_status": "matched",
+      "ranking_score_bounds": [
+        0.010416666666666666,
+        0.84375
+      ]
+    },
+    "ensemble": {
+      "attempted_count": 60,
+      "last_started_pose_structure_index": 59,
+      "last_completed_status": "matched",
+      "simulated_native_seconds": 30.0,
+      "matched_pose_count": 10,
+      "missing_pose_count": 36,
+      "failed_pose_count": 0,
+      "hit_status": "matched",
+      "ranking_score_bounds": [
+        0.10416666666666667,
+        0.4791666666666667
+      ]
+    }
+  },
+  "analysis": {
+    "ranking_scope": "jointly_complete_secondary",
+    "ranking_metrics": null
+  }
+}

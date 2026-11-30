@@ -101,6 +101,11 @@ paired rates, tie-aware enrichment and scaffold-level bootstrap intervals.
 Five analytical controls verify its output and incomplete-run handling.
 [Paired L99A analysis](receptor_ensemble_screening.md#paired-analysis-of-native-decisions--2026-11-30)
 
+The native dispatcher applies the 30 s limit separately in each arm.
+The complete 181L replay reproduced the archived ledger. The timed control
+retained the in-flight match and passed the interrupted ledger to the analyzer.
+[Timed dispatch](receptor_ensemble_screening.md#timed-dispatch-on-native-181l-poses--2026-11-30)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -134,11 +139,11 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 Receive the mapped ensemble from [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
 to verify one common site transformation, bind the query slots and check
 the proposed test cohort against any additional receptor-development ligands.
-Exercise the timed dispatch policy and produce the bound native decision
-ledger for the paired analysis.
+Use the verified placed poses and bound queries to produce the timed native
+decision ledger for the paired analysis.
 Revisit the open indole structures on release and the four unresolved Kamenik
 thermal identities when a usable structure source is available.
-[Paired L99A analysis](receptor_ensemble_screening.md#paired-analysis-of-native-decisions--2026-11-30)
+[Timed dispatch](receptor_ensemble_screening.md#timed-dispatch-on-native-181l-poses--2026-11-30)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the
