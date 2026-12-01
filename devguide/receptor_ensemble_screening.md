@@ -1577,8 +1577,8 @@ python -m devtools.plan_l99a_pose_queries 6 \
 ```
 
 Panel admission still awaits the compound-level Morton assay evidence.
-Before dispatch, bind the prepared panel to the frozen receptors and
-confinement comparison and declare the confirmatory analysis criteria.
+The confirmatory comparison consumes the prepared panel and plan through
+the [frozen receptor binding](#confirmatory-receptor-binding-and-paired-execution--2026-12-01).
 [Panel receiver](../devtools/plan_l99a_held_out.py) ·
 [Pose preparation driver](../devtools/prepare_l99a_candidate_poses.py) ·
 [Assignment planner](../devtools/plan_l99a_pose_queries.py)
@@ -1606,3 +1606,59 @@ original runs and JUnit are in
 | Panel manifest | `8911a06fed8da3a28c96f94ab3281b5ae04e50495dedc09cf1fbc5c60eab61fb` |
 | Pose receipt | `99d89c3c6b3ddd1d0966f0fc97a2f8d929065a9221a3d9d3fb1e2db963198eac` |
 | Six-slot plan | `adb2db5678d25f07d0138b65eae906e26f526309c619fd52486321f437aba0c9` |
+
+## Confirmatory receptor binding and paired execution — 2026-12-01
+
+The [confirmation driver](../devtools/run_l99a_confirmation.py)
+combines the reviewed manifest and its prepared poses with the original
+six receptor queries. It reopens the mapped receptor structures and
+chemical states, checks the common coordinate transform, and recomputes
+the assignments from the exact pose receipt. It binds each prepared row
+to the reviewed compound and evidence, and verifies the pose file hashes
+and original placement settings before dispatch.
+
+Each arm and compound retains 96 assignments and a 30 s native dispatch
+limit. The static arm uses the reference, and the ensemble arm uses the
+assigned occurrence for each pose. Each native evaluation contributes
+the baseline status and, for a match, the status after checking that all
+heavy-atom centers lie inside the convex hull of the 35 mapped exclusion
+centers. The tolerance is `1e-13 nm`. The confirmatory criterion uses
+the development decision rule declared before execution. Both arms must
+complete, each baseline binder hit must remain a hit in its arm, and
+at least one arm must call fewer assay nondetections positive. The
+report keeps the exact denominators and unresolved calls for each mode.
+
+```bash
+python -m devtools.run_l99a_confirmation frozen-comparison panel.json \
+  confirmatory-poses confirmatory-plan.json confirmatory-run \
+  --panel-sha256 "$panel_sha256"
+```
+
+The command writes the input binding to `cohort.json` before dispatch,
+saves completed compound measurements in `paired.json` and writes the
+binary comparison, timings and attribution to `report.json`. The
+ledger references the exact cohort, and the report records both hashes.
+A timed arm retains its completed calls. An interruption between
+compounds leaves the previously saved ledger available.
+
+The native control used oxazole and isoxazole with synthetic labels.
+All 384 calls completed and preserved the receptor and pose assignments
+in their expected order. The test measured the paired outcomes for each
+native hit. The control produced no confinement veto. A replay of
+development compound `workbook:136` reproduced all 192 archived
+decision rows, including its ensemble veto at pose index 44. The
+driver also refused an edited assignment and changed panel provenance
+before creating output. All 23 focused L99A tests passed. The real
+confirmatory panel still awaits the Morton assay evidence.
+
+The native control used Python 3.14.10 and MolSysMT `be9aadc06`.
+It ran in 17.02 s with peak RSS of 408,232 KiB, logical CPU 7, one
+numerical thread, low CPU and I/O priority and a 3 GiB address-space
+limit. The inputs, rejection logs, binding check, output and focused
+suite JUnit are in `build/phmt-l99a-confirmation-20261201/`.
+
+| Synthetic execution artifact | SHA-256 |
+| --- | --- |
+| Input binding | `dd081e41c82cd1f38f1bfafc2f74cd90b310b6dd8bb50a2fbe951fe4606865c5` |
+| Paired ledger | `75b80fc11bc91d4d6fe0c949b4fb4d969cca39a03808ed9ee5d819e188afec3e` |
+| Report | `84dd991075219ecbe37f74a70359c06428e32ae97d7e393172e2ed53ffecb196` |

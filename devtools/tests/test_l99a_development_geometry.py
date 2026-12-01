@@ -2,12 +2,14 @@
 
 import unittest
 from itertools import product
+from unittest.mock import patch
 
 import numpy as np
 from scipy.spatial import ConvexHull
 
 from devtools.evaluate_l99a_development_geometry import (
     _development_result,
+    _dispatch_envelope,
     _face_offsets_nm,
     _inside_envelope,
 )
@@ -54,3 +56,39 @@ class TestL99aDevelopmentGeometry(unittest.TestCase):
         self.assertEqual(
             report["lost_baseline_binders"], {"static": [], "ensemble": ["binder"]}
         )
+
+    def test_paired_dispatch_uses_the_assigned_envelope_and_keeps_native_failures(self):
+        cube_points = np.array(list(product((-1, 1), repeat=3)))
+        hulls = [
+            ConvexHull(cube_points).equations,
+            ConvexHull(cube_points + [1, 0, 0]).equations,
+        ]
+        coordinates = np.array([[[1.2, 0, 0]], [[0, 0, 0]]])
+        plan = {"evaluations_per_compound_per_arm": 2, "static_query_slot": 0}
+        schedule = {"ensemble_query_slots": [1, 0]}
+        with (
+            patch("devtools.evaluate_l99a_development_geometry.msm.extract"),
+            patch("devtools.evaluate_l99a_development_geometry._evaluate") as native,
+        ):
+            native.side_effect = [
+                {"status": status}
+                for status in ("matched", "matched", "failed", "failed")
+            ]
+            rows, _ = _dispatch_envelope(
+                object(),
+                coordinates,
+                plan,
+                schedule,
+                ["static query", "second query"],
+                hulls,
+                wall_seconds=30,
+            )
+        self.assertEqual(native.call_count, 4)
+        self.assertEqual(rows["static"][0]["status"], "matched")
+        self.assertEqual(rows["static"][0]["envelope_status"], "not_matched")
+        self.assertEqual(rows["ensemble"][0]["envelope_status"], "matched")
+        self.assertGreater(rows["static"][0]["max_face_offset_nm"], 0)
+        self.assertLess(rows["ensemble"][0]["max_face_offset_nm"], 0)
+        for arm in ("static", "ensemble"):
+            self.assertEqual(rows[arm][1]["envelope_status"], "failed")
+            self.assertNotIn("max_face_offset_nm", rows[arm][1])

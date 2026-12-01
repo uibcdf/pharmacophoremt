@@ -201,6 +201,33 @@ def _development_result(members, plan, paired):
     }
 
 
+def _dispatch_envelope(
+    placed, coordinates, plan, schedule, evaluators, hulls, *, wall_seconds
+):
+    budget = plan["evaluations_per_compound_per_arm"]
+    poses = [msm.extract(placed, structure_indices=[index]) for index in range(budget)]
+
+    def evaluate(_arm, slot, pose, index):
+        result = _evaluate(evaluators[slot], pose, index)
+        result["envelope_status"] = result["status"]
+        if result["status"] == "matched":
+            offset = float(_face_offsets_nm(coordinates[index], hulls[slot]).max())
+            result["max_face_offset_nm"] = offset
+            if not _inside_envelope(offset):
+                result["envelope_status"] = "not_matched"
+        return result
+
+    return dispatch_poses(
+        poses,
+        {
+            "static": [plan["static_query_slot"]] * budget,
+            "ensemble": schedule["ensemble_query_slots"],
+        },
+        evaluate,
+        wall_seconds=wall_seconds,
+    )
+
+
 def develop(frozen, pose_directory, output):
     """Keep the frozen schedule and gate native matches by mapped confinement."""
     output.mkdir()
@@ -218,35 +245,17 @@ def develop(frozen, pose_directory, output):
         ]
         if {row["identity"] for row in members} & set(cohort["compound_ids"]):
             raise ValueError("Held-out compounds cannot enter the development trial")
-        budget = plan["evaluations_per_compound_per_arm"]
         for member in members:
             identity = member["identity"]
             schedule = schedules[identity]
             placed, coordinates = _placed(cohort, plan, schedule, pose_directory)
-            poses = [
-                msm.extract(placed, structure_indices=[index])
-                for index in range(budget)
-            ]
-
-            def evaluate(_arm, slot, pose, index):
-                result = _evaluate(evaluators[slot], pose, index)
-                result["envelope_status"] = result["status"]
-                if result["status"] == "matched":
-                    offset = float(
-                        _face_offsets_nm(coordinates[index], hulls[slot]).max()
-                    )
-                    result["max_face_offset_nm"] = offset
-                    if not _inside_envelope(offset):
-                        result["envelope_status"] = "not_matched"
-                return result
-
-            rows[identity], timing[identity] = dispatch_poses(
-                poses,
-                {
-                    "static": [plan["static_query_slot"]] * budget,
-                    "ensemble": schedule["ensemble_query_slots"],
-                },
-                evaluate,
+            rows[identity], timing[identity] = _dispatch_envelope(
+                placed,
+                coordinates,
+                plan,
+                schedule,
+                evaluators,
+                hulls,
                 wall_seconds=protocol["evaluation"][
                     "wall_seconds_per_compound_per_arm_before_dispatch"
                 ],
