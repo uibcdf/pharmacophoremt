@@ -1052,10 +1052,9 @@ The package names `181L:BNZ` as a development ligand. The confirmation
 covers one reference and three archived ANM structures. Accessibility is
 unassessed for these occurrences, and the reusable export and open/closed
 controls remain in BindingMT #103. The held-out comparison awaits the
-final receptor and development-ligand review. The executor's current slot
-check expects distinct structure indices in a shared molecular system.
-Carry the verified occurrence ID alongside each file's local axes to
-admit this layout.
+final receptor and development-ligand review. At this readback checkpoint,
+the executor still expected distinct structure indices in a shared
+molecular system.
 
 The readback used the task-owned Python 3.14.10 environment on
 PharmacophoreMT `6b1b147`. The BindingMT reader took 10.26 s with
@@ -1067,3 +1066,56 @@ commands, raw receipts and ledger are retained under
 [BindingMT handoff](https://git.uibcdf.org/MolI/bindingmt/src/commit/0c60ddcc34f6000c98794ed939b33694057a1ed1/devguide/pending_proposals/export_binding_site_ensembles.md) ·
 [Readback receipt](evidence/receptor_ensemble_bindingmt_181l_readback_20261130.json) ·
 [PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+
+## Execution with separate receptor files — 2026-11-30
+
+For the mapped 181L layout the cohort declares `reference_occurrence_id` and
+adds `receptor_occurrence` to each query slot. The binding contains the
+occurrence `id`, its `directory` basename under the query directory,
+and the `sha256` of that directory's `occurrence.json`. The slot's
+`structure_index` and `chemical_state_index` still identify the source
+of its archived query. The occurrence record supplies the prepared
+receptor's local structure and state indices. Query and archived region
+files remain alongside the occurrence directories.
+
+The executor checks the occurrence ID and archived region and verifies
+the prepared receptor and region hashes. It reads the local chemical
+state from the H5MSM and checks the ordered site map and exclusion centers
+against the archived query. The static slot must use the reference
+occurrence. Its mapped coordinates must match the declared receptor
+landmarks of the common transform. Shared-system cohorts use
+`reference_structure_index` and distinct structure indices directly.
+
+The executor accepted the original BindingMT 181L ZIP with four local
+structure indices of zero. Both arms reproduced the archived decisions for
+96 placements, including 16 static matches and 14 ensemble matches.
+With a simulated clock and real native calls, the analyzer read 16 static
+and 60 ensemble attempts. It retained the last match in each arm and
+reported 80 and 36 missing poses, respectively. The shared-system replay
+reproduced both of its earlier ledger hashes exactly. The mapped and
+shared-system ledgers have different cohort hashes.
+
+Admission refused a repeated occurrence ID, the wrong static reference,
+exchanged occurrences, shifted reference landmarks, a wrong local chemical
+state and altered receptor bytes. All 18 focused L99A tests passed. The
+mapped full and timed runs took 19.08 s together and peaked at 447,988 KiB
+RSS. The shared-system runs took 13.56 s and peaked at 374,748 KiB.
+Both used the Python 3.14.10 task-owned environment with one logical CPU,
+one numerical thread, low CPU and I/O priority and a 3 GiB address-space
+limit. Raw evidence remains under `build/phmt-l99a-occurrence.mSjsTKSC/`.
+
+```bash
+run=build/phmt-181l-receiving.vMMbr7
+"$run/venv/bin/python" -IB -m devtools.replay_l99a_cohort_control \
+    "$run/pilot" build/phmt-l99a-transform.7ZmK9aQ4/confirmed \
+    build/l99a-occurrence-control \
+    --bindingmt-zip build/phmt-bindingmt-103.Id6PUAUr/bindingmt-103-181l-site-ensemble.zip
+```
+
+This receipt covers the pilot layout from BindingMT #103. The reusable
+export and mapped open and closed accessibility controls remain pending
+there. The held-out comparison awaits those inputs and the final
+receptor-development ligand review.
+[Executor](../devtools/run_l99a_screen.py) ·
+[Occurrence execution receipt](evidence/receptor_ensemble_l99a_occurrence_execution_20261130.json) ·
+[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)

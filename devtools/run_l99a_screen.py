@@ -37,17 +37,117 @@ def _verified_asset(directory, name, digest):
     return path
 
 
+def _verify_occurrence(binding, row, archived_region, query, cohort, directory):
+    name = binding["directory"]
+    root = directory / name
+    if Path(name).name != name or root.resolve().parent != directory.resolve():
+        raise ValueError(f"Occurrence must be inside the query directory: {name}")
+    path = _verified_asset(root, "occurrence.json", binding["sha256"])
+    occurrence = archive._json(path)
+    if (
+        occurrence["occurrence_id"] != binding["id"]
+        or occurrence["archive_structure_index"] != row["structure_index"]
+        or occurrence["mapping_status"] != "complete"
+        or occurrence["preparation_status"] != "accepted"
+    ):
+        raise ValueError(
+            f"Unexpected receptor occurrence for query slot {row['query_slot']}"
+        )
+    _verified_asset(root, "provider-region.json", row["region_sha256"])
+    files = occurrence["files"]
+    region_file = _verified_asset(root, "region.json", files["region.json"])
+    region = BindingSite.region_from_dict(archive._json(region_file), experimental=True)
+    projection = region["projection"]
+    axes = projection["axes"]
+    structure = occurrence["structure_index"]
+    state = occurrence["chemical_state_index"]
+    target_indices = occurrence["ordered_site_atom_indices"]
+    source_indices = occurrence["ordered_observed_source_atom_indices"]
+    if (
+        region["definition_ref"] != archived_region["definition_ref"]
+        or projection["coverage"] != "complete"
+        or (axes["target_structure_index"], axes["chemical_state_index"])
+        != (structure, state)
+        or projection["exported_target_atom_indices"] != target_indices
+        or source_indices
+        != [
+            atom
+            for entry in archived_region["projection"]["entries"]
+            for atom in entry["output_source_atom_indices"]
+        ]
+    ):
+        raise ValueError(f"Unexpected site map, structure or state for {region_file}")
+
+    receptor = _verified_asset(root, "receptor.h5msm", files["receptor.h5msm"])
+    system = msm.h5msm.read(str(receptor))
+    (actual_state,) = msm.get(
+        system, structure_indices=[structure], structure_chemical_state_index=True
+    )
+    if actual_state != state:
+        raise ValueError(f"Unexpected local chemical state for {receptor}")
+    coordinates = msm.get(
+        system,
+        element="atom",
+        selection=target_indices,
+        structure_indices=[structure],
+        coordinates=True,
+    )[0]
+    exclusions = [
+        query.interaction_sites[index]
+        for index in query.metadata["excluded_volumes"]["global_site_indices"]
+    ]
+    if [site.metadata["atom_indices"] for site in exclusions] != [
+        [index] for index in source_indices
+    ] or not np.allclose(
+        archive._nm(coordinates),
+        [archive._nm(site.center) for site in exclusions],
+        atol=archive._GEOMETRY_TOLERANCE,
+        rtol=0,
+    ):
+        raise ValueError(
+            f"Query exclusions disagree with the mapped site in {receptor}"
+        )
+    if binding["id"] == cohort["reference_occurrence_id"]:
+        landmarks = archive._length_record(
+            cohort["site_transform"]["receptor_landmarks"],
+            "l99a_site_transform.receptor_landmarks",
+        )
+        if not np.allclose(
+            archive._nm(coordinates),
+            archive._nm(landmarks),
+            atol=archive._GEOMETRY_TOLERANCE,
+            rtol=0,
+        ):
+            raise ValueError(
+                "Declared transform landmarks disagree with the reference occurrence"
+            )
+
+
+def _check_slot_identity(cohort, rows, static_slot):
+    if "reference_occurrence_id" in cohort:
+        if "reference_structure_index" in cohort:
+            raise ValueError("Declare one static reference identity")
+        ids = [row.get("receptor_occurrence", {}).get("id") for row in rows]
+        if any(not isinstance(identity, str) or not identity for identity in ids):
+            raise ValueError("Each query slot must declare a receptor occurrence ID")
+        if len(set(ids)) != len(ids):
+            raise ValueError("Each query slot must use a distinct receptor occurrence")
+        if ids[static_slot] != cohort["reference_occurrence_id"]:
+            raise ValueError("The static query slot must bind the reference occurrence")
+        return
+    if any("receptor_occurrence" in row for row in rows):
+        raise ValueError("Bound receptor occurrences require a reference occurrence ID")
+    if rows[static_slot]["structure_index"] != cohort["reference_structure_index"]:
+        raise ValueError("The static query slot must bind the reference structure")
+    if len({row["structure_index"] for row in rows}) != len(rows):
+        raise ValueError("Each query slot must use a distinct receptor structure")
+
+
 def _load_evaluators(cohort, plan, directory):
     rows = cohort["query_slots"]
     if [row["query_slot"] for row in rows] != list(range(plan["ensemble_size"])):
         raise ValueError("Bound queries must follow the plan's slot order")
-    if (
-        rows[plan["static_query_slot"]]["structure_index"]
-        != cohort["reference_structure_index"]
-    ):
-        raise ValueError("The static query slot must bind the reference structure")
-    if len({row["structure_index"] for row in rows}) != len(rows):
-        raise ValueError("Each query slot must use a distinct receptor structure")
+    _check_slot_identity(cohort, rows, plan["static_query_slot"])
     evaluators = []
     for row in rows:
         structure, state = row["structure_index"], row["chemical_state_index"]
@@ -78,6 +178,10 @@ def _load_evaluators(cohort, plan, directory):
             volumes.get("chemical_state"),
         ) != (structure, state):
             raise ValueError(f"Unexpected region, structure or state for {query_path}")
+        if "receptor_occurrence" in row:
+            _verify_occurrence(
+                row["receptor_occurrence"], row, region, query, cohort, directory
+            )
         evaluators.append(PoseEvaluator(query))
     return evaluators
 

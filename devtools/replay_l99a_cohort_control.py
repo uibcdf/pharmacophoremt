@@ -3,6 +3,8 @@
 import argparse
 from itertools import accumulate, chain
 from pathlib import Path
+from shutil import copyfile
+from zipfile import ZipFile
 
 import molsysmt as msm
 import numpy as np
@@ -27,6 +29,10 @@ _TRANSFORM_RECEIPT = (
     / "devguide/evidence/receptor_ensemble_l99a_site_transform_20261130.json"
 )
 _TRANSFORM_SHA256 = "43c4bfca836ed50badf7b1c171c7c76275765bc5ac9fa3a69f1cfb49227af536"
+_MAPPED_ZIP_SHA256 = "3749d5acafd7c6b86248686283d6f9ed1eb8752202b4d57f31fe839d0d18f1a4"
+_MAPPED_MANIFEST_SHA256 = (
+    "baf7081d32dcaad8ece04c0da434b1e42bd15aeb0e8147fe5aecb63e0b456217"
+)
 
 
 def _inputs(pilot_directory, transform_directory, output, protocol_digest):
@@ -115,7 +121,89 @@ def _inputs(pilot_directory, transform_directory, output, protocol_digest):
     return cohort_path, plan_path, receipt["decisions_sha256"]
 
 
-def replay(pilot, source, output):
+def _mapped_inputs(zip_path, pilot, source, output, cohort, plan):
+    archive._require(
+        archive._sha256(zip_path) == _MAPPED_ZIP_SHA256,
+        "The mapped control requires the verified BindingMT 181L ZIP",
+    )
+    with ZipFile(zip_path) as bundle:
+        bundle.extractall(output)
+    query_directory = output / "181l-binding-site-ensemble"
+    manifest = archive._json(
+        _verified_asset(query_directory, "ensemble.json", _MAPPED_MANIFEST_SHA256)
+    )
+    for row, member in zip(cohort["query_slots"], manifest["members"], strict=True):
+        occurrence_directory = query_directory / member["directory"]
+        occurrence = archive._json(
+            _verified_asset(
+                occurrence_directory, "occurrence.json", member["occurrence_sha256"]
+            )
+        )
+        row["receptor_occurrence"] = {
+            "id": occurrence["occurrence_id"],
+            "directory": member["directory"],
+            "sha256": member["occurrence_sha256"],
+        }
+        for role in ("region", "query"):
+            name = row[f"{role}_file"]
+            archived = _verified_asset(pilot, name, row[f"{role}_sha256"])
+            copyfile(archived, query_directory / name)
+
+    shipped = manifest["site_to_receptor"]
+    reference = manifest["members"][manifest["sampling"]["reference_slot"]]
+    reference_record = archive._json(
+        _verified_asset(
+            query_directory / reference["directory"],
+            "occurrence.json",
+            reference["occurrence_sha256"],
+        )
+    )
+    origin = archive._nm(
+        puw.quantity(shipped["translation"]["value"], shipped["translation"]["unit"])
+    )
+    relative_landmarks = archive._nm(
+        puw.quantity(
+            shipped["relative_landmarks"]["value"],
+            shipped["relative_landmarks"]["unit"],
+        )
+    )
+    old = cohort["site_transform"]
+    old_origin = archive._length_record(
+        old["translation"], "l99a_site_transform.translation"
+    )
+    schedule = plan["compounds"][0]
+    name = schedule["source_file"]
+    original = _verified_asset(source, name, cohort["pose_sha256"][name])
+    series = msm.h5msm.read(str(original))
+    coordinates = archive._nm(msm.get(series, coordinates=True))
+    placed = coordinates @ np.asarray(old["rotation"]).T + archive._nm(old_origin)
+    relative = (placed - origin) @ np.asarray(shipped["rotation"])
+    msm.set(series, coordinates=puw.quantity(relative, "nm"))
+    pose_path = output / name
+    msm.convert(series, to_form=str(pose_path))
+    reopened = msm.h5msm.read(str(pose_path))
+    schedule["coordinates_sha256"] = pose_coordinate_digest(
+        puw.get_value(msm.get(reopened, coordinates=True), to_unit="angstrom")
+    )
+    cohort["pose_sha256"][name] = archive._sha256(pose_path)
+    cohort["site_transform"] = {
+        "rotation": shipped["rotation"],
+        "tolerance_nm": old["tolerance_nm"],
+        "translation": _length(origin, "l99a_site_transform.translation"),
+        "relative_landmarks": _length(
+            relative_landmarks, "l99a_site_transform.relative_landmarks"
+        ),
+        "receptor_landmarks": _length(
+            np.asarray(reference_record["site_coordinates_nm"]),
+            "l99a_site_transform.receptor_landmarks",
+        ),
+    }
+    del cohort["reference_structure_index"]
+    cohort["reference_occurrence_id"] = shipped["reference_occurrence_id"]
+    return query_directory
+
+
+def replay(pilot, source, output, *, bindingmt_zip=None):
     protocol, protocol_digest = load_protocol()
     output.mkdir()
     cohort_path, plan_path, expected_digest = _inputs(
@@ -123,6 +211,17 @@ def replay(pilot, source, output):
     )
     cohort, cohort_digest = _read(cohort_path)
     plan, plan_digest = _read(plan_path)
+    pose_directory, query_directory = source, pilot
+    if bindingmt_zip is not None:
+        query_directory = _mapped_inputs(
+            bindingmt_zip, pilot, source, output, cohort, plan
+        )
+        pose_directory = output
+        _write_json(plan_path, plan)
+        plan_digest = archive._sha256(plan_path)
+        cohort["plan_sha256"] = plan_digest
+        _write_json(cohort_path, cohort)
+        cohort_digest = archive._sha256(cohort_path)
     _check_cohort_plan(cohort, plan_digest, protocol_digest)
     expected_path = _verified_asset(source, "decisions.json", expected_digest)
     expected = {
@@ -143,8 +242,8 @@ def replay(pilot, source, output):
             cohort,
             cohort_digest,
             plan,
-            source,
-            pilot,
+            pose_directory,
+            query_directory,
             output / name,
             wall_seconds=protocol["evaluation"][
                 "wall_seconds_per_compound_per_arm_before_dispatch"
@@ -175,8 +274,14 @@ def main():
     parser.add_argument("pilot_directory", type=Path)
     parser.add_argument("transform_directory", type=Path)
     parser.add_argument("output_directory", type=Path)
+    parser.add_argument("--bindingmt-zip", type=Path)
     args = parser.parse_args()
-    replay(args.pilot_directory, args.transform_directory, args.output_directory)
+    replay(
+        args.pilot_directory,
+        args.transform_directory,
+        args.output_directory,
+        bindingmt_zip=args.bindingmt_zip,
+    )
 
 
 if __name__ == "__main__":

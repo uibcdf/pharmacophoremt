@@ -191,6 +191,11 @@ focused L99A controls. The 34 frozen pose files passed input verification.
 Full source and installed validation remain pending under Forgejo #41.
 [Cohort execution evidence](../receptor_ensemble_screening.md#native-cohort-execution--2026-11-30)
 
+Occurrence binding passed the complete and timed replay from the mapped
+181L ZIP and reproduced both shared-system ledgers. All 18 focused L99A
+tests passed. Full source and installed validation remain under Forgejo #41.
+[Separate receptor execution evidence](../receptor_ensemble_screening.md#execution-with-separate-receptor-files--2026-11-30)
+
 The Studio presentation redesign passed the 78 focused addon tests and a
 Chrome/JupyterLab walkthrough with an independent panel window. The full
 source and installed candidate still follow the checkpoint under Forgejo #41.
