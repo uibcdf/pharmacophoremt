@@ -185,6 +185,13 @@ different shifts for two compounds. Their shared positive labels are
 retained and the exact numeric assignments remain unresolved.
 [Thermal identity review](receptor_ensemble_screening.md#kamenik-thermal-identity-review--2026-12-01)
 
+The Graves supplement corroborates the identity and historical L99A
+nondetection label of all four priority aromatic compounds. The 20
+direct Graves assays are already in the earlier protocol. Compound-level
+conditions for the priority set still await Morton. A new holdings check
+found all ten indole accessions on publication hold.
+[Nondetection cross-reference](receptor_ensemble_screening.md#graves-nondetection-cross-reference--2026-12-01)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four

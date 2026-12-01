@@ -1,0 +1,378 @@
+{
+  "article_doi": "10.1021/jm0491187",
+  "article_sha256": "775a07d728610e0f1aa100efe70029031502d2471a0e132372e1fe4884d2cfdc",
+  "confirmatory_poses_evaluated": 0,
+  "graves_assays_in_previous_comparison": [
+    {
+      "article_diagram": "T3-06",
+      "assay_ph": 3.0,
+      "prior_partition": "development",
+      "series": "scaffold:c1ccccc1",
+      "table_s4_item": 45,
+      "workbook_row": 122
+    },
+    {
+      "article_diagram": "T3-05",
+      "assay_ph": 5.4,
+      "prior_partition": "development",
+      "series": "scaffold:c1ccccc1",
+      "table_s4_item": 44,
+      "workbook_row": 123
+    },
+    {
+      "article_diagram": "T3-13",
+      "assay_ph": 6.8,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:c1c[nH]cn1",
+      "table_s4_item": 50,
+      "workbook_row": 124
+    },
+    {
+      "article_diagram": "T3-10",
+      "assay_ph": 6.8,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:c1ccncc1",
+      "table_s4_item": 49,
+      "workbook_row": 125
+    },
+    {
+      "article_diagram": "T3-09",
+      "assay_ph": 5.4,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:c1cncnc1",
+      "table_s4_item": 48,
+      "workbook_row": 126
+    },
+    {
+      "article_diagram": "T3-08",
+      "assay_ph": 3.0,
+      "prior_partition": "development",
+      "series": "scaffold:c1ccccc1",
+      "table_s4_item": 47,
+      "workbook_row": 127
+    },
+    {
+      "article_diagram": "T3-07",
+      "assay_ph": 3.0,
+      "prior_partition": "candidate_test",
+      "series": "acyclic:COC(=O)C(F)(F)Cl",
+      "table_s4_item": 46,
+      "workbook_row": 128
+    },
+    {
+      "article_diagram": "T3-19",
+      "assay_ph": 3.0,
+      "prior_partition": "development",
+      "series": "scaffold:c1ccccc1",
+      "table_s4_item": 51,
+      "workbook_row": 129
+    },
+    {
+      "article_diagram": "T5-05",
+      "assay_ph": 6.8,
+      "prior_partition": "development",
+      "series": "scaffold:c1ccccc1",
+      "table_s4_item": 57,
+      "workbook_row": 130
+    },
+    {
+      "article_diagram": "T5-07",
+      "assay_ph": 5.4,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:c1cnc2ccncc2c1",
+      "table_s4_item": 59,
+      "workbook_row": 131
+    },
+    {
+      "article_diagram": "T5-06",
+      "assay_ph": 6.8,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:c1ncc2ccsc2n1",
+      "table_s4_item": 58,
+      "workbook_row": 132
+    },
+    {
+      "article_diagram": "T5-09",
+      "assay_ph": 5.4,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:c1cnc2ncnn2c1",
+      "table_s4_item": 61,
+      "workbook_row": 133
+    },
+    {
+      "article_diagram": "T5-03",
+      "assay_ph": 6.8,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:c1ccc2ncccc2c1",
+      "table_s4_item": 55,
+      "workbook_row": 134
+    },
+    {
+      "article_diagram": "T5-11",
+      "assay_ph": 3.0,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:c1ccc2ccccc2c1",
+      "table_s4_item": 63,
+      "workbook_row": 135
+    },
+    {
+      "article_diagram": "T5-08",
+      "assay_ph": 6.8,
+      "prior_partition": "development",
+      "series": "scaffold:c1ccc2[nH]ccc2c1",
+      "table_s4_item": 60,
+      "workbook_row": 136
+    },
+    {
+      "article_diagram": "T5-04",
+      "assay_ph": 3.0,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:C1=Cc2cccc3cccc1c23",
+      "table_s4_item": 56,
+      "workbook_row": 137
+    },
+    {
+      "article_diagram": "T5-02",
+      "assay_ph": 6.8,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:O=c1nc[nH]c2nccnc12",
+      "table_s4_item": 54,
+      "workbook_row": 138
+    },
+    {
+      "article_diagram": "T5-01",
+      "assay_ph": 6.8,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:c1ccc2ncncc2c1",
+      "table_s4_item": 53,
+      "workbook_row": 139
+    },
+    {
+      "article_diagram": "T5-10",
+      "assay_ph": 3.0,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:c1ccc2ccccc2c1",
+      "table_s4_item": 62,
+      "workbook_row": 140
+    },
+    {
+      "article_diagram": "T5-12",
+      "assay_ph": 3.0,
+      "prior_partition": "candidate_test",
+      "series": "scaffold:c1ccc(Cc2ccccn2)cc1",
+      "table_s4_item": 64,
+      "workbook_row": 141
+    }
+  ],
+  "historical_table_s4_cross_reference": [
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        2
+      ],
+      "workbook_inchikey": "HEDRZPFGACZZDS-UHFFFAOYSA-N",
+      "workbook_row": 82
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        21
+      ],
+      "workbook_inchikey": "OKKJLVBELUTLKV-UHFFFAOYSA-N",
+      "workbook_row": 83
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        10
+      ],
+      "workbook_inchikey": "LDLCZOVUSADOIV-UHFFFAOYSA-N",
+      "workbook_row": 84
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        11
+      ],
+      "workbook_inchikey": "QSECPQCFCWVBKM-UHFFFAOYSA-N",
+      "workbook_row": 85
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        18
+      ],
+      "workbook_inchikey": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+      "workbook_row": 86
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        5
+      ],
+      "workbook_inchikey": "IAZDPXIOMUYVGZ-UHFFFAOYSA-N",
+      "workbook_row": 87
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        12
+      ],
+      "workbook_inchikey": "BDERNNFJNOPAEC-UHFFFAOYSA-N",
+      "workbook_row": 88
+    },
+    {
+      "aromatic_priority": true,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        15
+      ],
+      "workbook_inchikey": "YLQBMQCUIZJEEH-UHFFFAOYSA-N",
+      "workbook_row": 89
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        31
+      ],
+      "workbook_inchikey": "NNPPMTNAJDCUHE-UHFFFAOYSA-N",
+      "workbook_row": 90
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        28
+      ],
+      "workbook_inchikey": "TUMNHQRORINJKE-UHFFFAOYSA-N",
+      "workbook_row": 92
+    },
+    {
+      "aromatic_priority": true,
+      "structure_match": "exact",
+      "table_3_item": 24,
+      "table_s4_items": [
+        16
+      ],
+      "workbook_inchikey": "GSNUFIFRDBKVIE-UHFFFAOYSA-N",
+      "workbook_row": 100
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        20
+      ],
+      "workbook_inchikey": "XDTMQSROBMDMFD-UHFFFAOYSA-N",
+      "workbook_row": 101
+    },
+    {
+      "aromatic_priority": true,
+      "structure_match": "exact",
+      "table_3_item": 18,
+      "table_s4_items": [
+        23
+      ],
+      "workbook_inchikey": "FZKCAHQKNJXICB-UHFFFAOYSA-N",
+      "workbook_row": 102
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        13
+      ],
+      "workbook_inchikey": "BBMCTIGTTCKYKF-UHFFFAOYSA-N",
+      "workbook_row": 108
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        14
+      ],
+      "workbook_inchikey": "KBPLFHHGFOOTCA-UHFFFAOYSA-N",
+      "workbook_row": 110
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "exact",
+      "table_3_item": null,
+      "table_s4_items": [
+        32
+      ],
+      "workbook_inchikey": "CUDSBWGCGSUXDB-UHFFFAOYSA-N",
+      "workbook_row": 111
+    },
+    {
+      "aromatic_priority": true,
+      "structure_match": "exact",
+      "table_3_item": 25,
+      "table_s4_items": [
+        19
+      ],
+      "workbook_inchikey": "CUFNKYGDVFVPHO-UHFFFAOYSA-N",
+      "workbook_row": 115
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "connectivity_only",
+      "table_3_item": null,
+      "table_s4_items": [
+        36
+      ],
+      "workbook_inchikey": "CRPUJAZIXJMDBK-DTWKUNHWSA-N",
+      "workbook_row": 117
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "connectivity_only",
+      "table_3_item": null,
+      "table_s4_items": [
+        36
+      ],
+      "workbook_inchikey": "CRPUJAZIXJMDBK-BDAKNGLRSA-N",
+      "workbook_row": 118
+    },
+    {
+      "aromatic_priority": false,
+      "structure_match": "connectivity_only",
+      "table_3_item": null,
+      "table_s4_items": [
+        35,
+        37
+      ],
+      "workbook_inchikey": "DSSYKIVIOFKYAU-UHFFFAOYSA-N",
+      "workbook_row": 119
+    }
+  ],
+  "new_confirmatory_nondetections": 0,
+  "previous_intake_sha256": "3ed331f6911692f393605fff7b3895805564069542e0242abdaaeeb1e6149698",
+  "protocol_sha256": "0a7aa855818d01bab242926f87787962a75e6e65e03d9254ad2dbb954f946199",
+  "rdkit_version": "2026.09.2",
+  "schema": "pharmacophoremt.dev.l99a_graves_nondetection_review@1",
+  "supplement_doi": "10.1021/jm0491187.s001",
+  "supplement_sha256": "f73ec338e42c0460497a55ac13c2c402a8e190c94d3637f6e6b24300aadc63f3",
+  "workbook_ledger_sha256": "f5cdf20aa5065136e3f66292546f312b6f56ca37b4761685aa687e0c4d513cfb"
+}

@@ -92,13 +92,14 @@ ranking estimates with paired intervals that include zero. The envelope
 development trial preserved nine binder hits in both arms and removed one
 positive ensemble nondetection. The independent panel intake and the
 Kamenik thermal identity review reserved nine binders from seven series.
-The original L99A assay tables remain the direct source for the priority
-nondetection review before confirmation.
+The Graves supplement corroborates the four priority aromatic
+nondetections. Their original assay conditions still await Morton.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
 [Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01) ·
 [Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01) ·
 [Independent assay intake](receptor_ensemble_screening.md#independent-l99a-assay-intake--2026-12-01) ·
 [Thermal identity review](receptor_ensemble_screening.md#kamenik-thermal-identity-review--2026-12-01) ·
+[Nondetection cross-reference](receptor_ensemble_screening.md#graves-nondetection-cross-reference--2026-12-01) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 
 The existing-view journey now verifies that replacing a source or changing

@@ -1490,3 +1490,54 @@ python -m devtools.audit_l99a_kamenik_thermal \
   build/phmt-l99a-source-recovery/pubchem-properties.json \
   build/phmt-181l-labels.WgtveXGN/candidate-rows.json
 ```
+
+## Graves nondetection cross-reference — 2026-12-01
+
+Table S4 of Graves et al. lists chemically identified, experimentally
+tested decoys for the apolar L99A cavity. Cross-referencing the entire
+provisional intake recovered 17 exact structures. For the two workbook
+enantiomers of methylenebicycloheptane and the camphor row, the review
+checked connectivity. The supplement provides one methylenebicycloheptane
+drawing and two camphor drawings. Keep the stereochemical correspondence
+open for those rows.
+[Graves et al., Table S4](https://doi.org/10.1021/jm0491187.s001)
+
+| Priority compound | Workbook row | Graves Table S4 | Graves Table 3 |
+| --- | ---: | ---: | ---: |
+| Furan | 89 | 15 | — |
+| 2,5-Dimethylfuran | 100 | 16 | 24 |
+| 2,1-Benzoxazole | 102 | 23 | 18 |
+| Azulene | 115 | 19 | 25 |
+
+The article identifies the new Table 3 experiments by row and states
+which Table 5 predictions were tested. All 20 direct Graves nondetections
+already appear in the frozen protocol. Six were in development and
+14 were in the completed comparison. The four priority compounds are
+historical entries in Table S4. Their original assay conditions remain
+unverified. The panel still needs admitted nondetections before running
+confirmation. Publisher and bibliographic checks located the Morton
+article record, with the experimental tables still unavailable in the
+consulted copies.
+[Graves et al., Results and Tables 3 and 5](https://files.docking.org/bkslab/publications/graves_jmc_2005.pdf#page=4) ·
+[Morton et al., publisher record](https://pubs.acs.org/doi/10.1021/bi00027a006)
+
+RCSB returned `HPUB` for all ten indole accessions `29NF`–`29NO`
+on 2026-12-01. The response for each entry identified update `2026_47`.
+The original replies remain in `build/phmt-l99a-graves2005/`.
+[RCSB holdings status example](https://data.rcsb.org/rest/v1/holdings/status/29NF) ·
+[Indole structural preprint](https://doi.org/10.64898/2026.03.26.714466)
+
+The [audit driver](../devtools/audit_l99a_graves_nondetections.py) verifies
+the PDF and ledger hashes, recomputes structural matches and checks each
+direct Graves assay against the previous protocol. It ran in 0.40 s and
+peaked at 77,888 KiB RSS with Python 3.14.10 and RDKit 2026.09.2. The run
+used logical CPU 7, one numerical thread, low CPU and I/O priority and a
+3 GiB address-space limit.
+[Nondetection review receipt](evidence/receptor_ensemble_l99a_graves_nondetection_review_20261201.json)
+
+```bash
+python -m devtools.audit_l99a_graves_nondetections \
+  build/phmt-l99a-graves2005/graves-jmc-2005.pdf \
+  build/phmt-l99a-review.puFNPHI1/jm0491187_si_001.pdf \
+  build/phmt-181l-labels.WgtveXGN/candidate-rows.json
+```
