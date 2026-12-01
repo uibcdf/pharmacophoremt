@@ -192,6 +192,11 @@ conditions for the priority set still await Morton. A new holdings check
 found all ten indole accessions on publication hold.
 [Nondetection cross-reference](receptor_ensemble_screening.md#graves-nondetection-cross-reference--2026-12-01)
 
+The confirmatory preparation route now accepts a frozen reviewed panel,
+checks assay classes, molecular identities and series overlap, and builds
+a pose bundle and assignment plan bound to their input hashes.
+[Confirmatory panel preparation](receptor_ensemble_screening.md#confirmatory-panel-preparation--2026-12-01)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -224,10 +229,12 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 Receive the original Morton et al. L99A assay tables and review the four
 priority aromatic nondetections by identity, endpoint and conditions.
-Once both assay classes are independently admitted, freeze the panel
-and envelope settings before running confirmation.
+Once both assay classes are independently admitted, prepare the frozen
+panel and bind its pose plan to the fixed receptors and confinement
+settings before running confirmation.
 Revisit the open indole structures on release.
-[Independent assay intake](receptor_ensemble_screening.md#independent-l99a-assay-intake--2026-12-01)
+[Independent assay intake](receptor_ensemble_screening.md#independent-l99a-assay-intake--2026-12-01) ·
+[Confirmatory panel preparation](receptor_ensemble_screening.md#confirmatory-panel-preparation--2026-12-01)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

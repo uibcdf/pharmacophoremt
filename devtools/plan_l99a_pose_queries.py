@@ -91,41 +91,76 @@ def summarize_decisions(assignments, decisions):
     }
 
 
-def make_plan(ensemble_size):
-    data = _RECEIPT.read_bytes()
-    if sha256(data).hexdigest() != _POSES_SHA256:
+def make_plan(
+    ensemble_size, *, pose_receipt=_RECEIPT, pose_receipt_sha256=_POSES_SHA256
+):
+    data = pose_receipt.read_bytes()
+    if sha256(data).hexdigest() != pose_receipt_sha256:
         raise ValueError("Unexpected SHA-256 for the frozen pose preparation receipt")
     receipt = json.loads(data)
-    budget = receipt["planned_placements_per_compound"]
+    if not isinstance(receipt, dict):
+        raise ValueError("Expected a pose preparation receipt")
+    budget = receipt.get("planned_placements_per_compound")
+    origin_count = receipt.get("requested_conformers_per_compound")
+    compounds = receipt.get("compounds")
+    if (
+        type(budget) is not int
+        or type(origin_count) is not int
+        or not 1 <= origin_count <= budget
+        or not isinstance(compounds, list)
+        or not compounds
+    ):
+        raise ValueError(
+            "Expected a nonempty pose receipt with a valid placement budget"
+        )
     if type(ensemble_size) is not int or not 1 <= ensemble_size <= budget:
         raise ValueError(f"Ensemble size must be between 1 and {budget}")
     rows = []
-    for compound in receipt["compounds"]:
-        conformers = compound["embedded_conformer_count"]
-        if (
-            compound["status"] != "prepared"
-            or compound["pose_count"] != budget
-            or not conformers
+    identities, inchikeys = set(), set()
+    for compound in compounds:
+        if not isinstance(compound, dict) or any(
+            not isinstance(compound.get(key), str) or not compound[key].strip()
+            for key in ("identity", "inchikey")
         ):
-            raise ValueError(f"Missing prepared placements for {compound['identity']}")
+            raise ValueError(
+                "Expected a compound identity and InChIKey in the pose receipt"
+            )
+        identity, inchikey = compound["identity"], compound["inchikey"]
+        if identity in identities or inchikey in inchikeys:
+            raise ValueError(f"Repeated pose receipt identity for {identity}")
+        conformers = compound.get("embedded_conformer_count")
+        if (
+            compound.get("status") != "prepared"
+            or compound.get("pose_count") != budget
+            or type(conformers) is not int
+            or not 1 <= conformers <= origin_count
+        ):
+            raise ValueError(f"Missing prepared placements for {identity}")
+        if any(
+            not isinstance(compound.get(key), str) or not compound[key].strip()
+            for key in ("file", "coordinates_sha256")
+        ):
+            raise ValueError(f"Missing pose file or coordinate digest for {identity}")
+        identities.add(identity)
+        inchikeys.add(inchikey)
         rows.append(
             {
-                "identity": compound["identity"],
-                "inchikey": compound["inchikey"],
+                "identity": identity,
+                "inchikey": inchikey,
                 "source_file": compound["file"],
                 "coordinates_sha256": compound["coordinates_sha256"],
                 "embedded_conformer_count": conformers,
                 "ensemble_query_slots": _ensemble_slots(
-                    compound["inchikey"],
+                    inchikey,
                     budget,
                     conformers,
-                    receipt["requested_conformers_per_compound"],
+                    origin_count,
                     ensemble_size,
                 ),
             }
         )
     return {
-        "pose_receipt_sha256": _POSES_SHA256,
+        "pose_receipt_sha256": pose_receipt_sha256,
         "assignment_seed": _ASSIGNMENT_SEED,
         "ensemble_size": ensemble_size,
         "static_query_slot": 0,
@@ -141,10 +176,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ensemble_size", type=int)
     parser.add_argument("--plan-output", type=Path)
+    parser.add_argument(
+        "--pose-receipt", type=Path, help="explicit pose preparation receipt"
+    )
+    parser.add_argument("--pose-receipt-sha256", help="expected receipt SHA-256")
     options = parser.parse_args()
+    if (options.pose_receipt is None) != (options.pose_receipt_sha256 is None):
+        parser.error(
+            "--pose-receipt and --pose-receipt-sha256 must be supplied together"
+        )
     try:
-        plan = make_plan(options.ensemble_size)
-    except ValueError as error:
+        plan = make_plan(
+            options.ensemble_size,
+            pose_receipt=options.pose_receipt or _RECEIPT,
+            pose_receipt_sha256=options.pose_receipt_sha256
+            if options.pose_receipt is not None
+            else _POSES_SHA256,
+        )
+    except (OSError, ValueError) as error:
         parser.error(str(error))
     serialized = json.dumps(plan, sort_keys=True, separators=(",", ":")) + "\n"
     if options.plan_output is not None:

@@ -19,6 +19,8 @@ _INPUTS = {
     "pose_query_plan": "a9676f5f24ca0dbe09914762fe114e7080c4a2954209a59085fe1cf62212da6d",
     "workbook_ledger": "f5cdf20aa5065136e3f66292546f312b6f56ca37b4761685aa687e0c4d513cfb",
 }
+CONFIRMATORY_PANEL_SCHEMA = "pharmacophoremt.dev.l99a_confirmatory_panel@1"
+_ASSAY_LABELS = {"binder", "binding_not_detected"}
 
 
 def _load(path, expected_digest):
@@ -44,6 +46,77 @@ def series_key(smiles):
     if scaffold.GetNumAtoms():
         return "scaffold:" + Chem.MolToSmiles(scaffold)
     return "acyclic:" + Chem.MolToSmiles(parent)
+
+
+def load_confirmatory_panel(path, expected_digest, prior_protocol):
+    """Check reviewed compound identities and their independence from the prior panel."""
+    panel = _load(path, expected_digest)
+    if (
+        not isinstance(panel, dict)
+        or panel.get("schema") != CONFIRMATORY_PANEL_SCHEMA
+        or not isinstance(panel.get("compounds"), list)
+    ):
+        raise ValueError("Expected a frozen L99A confirmatory panel")
+
+    prior_members = prior_protocol["compounds"] + prior_protocol["geometry_controls"]
+    identities = {row["identity"] for row in prior_members}
+    inchikeys = {row["inchikey"] for row in prior_protocol["compounds"]}
+    prior_series = {row["series"] for row in prior_members}
+    labels = set()
+    entries = []
+    for row in panel["compounds"]:
+        if not isinstance(row, dict) or any(
+            not isinstance(row.get(key), str) or not row[key].strip()
+            for key in ("identity", "smiles", "inchikey", "label")
+        ):
+            raise ValueError("Expected compound identity, SMILES, InChIKey and label")
+
+        identity = row["identity"]
+        label = row["label"]
+        if label not in _ASSAY_LABELS:
+            raise ValueError(f"Expected a reviewed assay label for {identity}")
+        evidence = row.get("evidence")
+        if not isinstance(evidence, dict) or any(
+            not isinstance(evidence.get(key), str) or not evidence[key].strip()
+            for key in ("source", "locator", "experimental_context")
+        ):
+            raise ValueError(
+                f"Missing source, locator or experimental context for {identity}"
+            )
+
+        molecule = Chem.MolFromSmiles(row["smiles"])
+        if molecule is None or not any(
+            atom.GetAtomicNum() > 1 for atom in molecule.GetAtoms()
+        ):
+            raise ValueError(f"Expected a molecule with heavy atoms for {identity}")
+        inchikey = Chem.MolToInchiKey(molecule)
+        if not inchikey or inchikey != row["inchikey"]:
+            raise ValueError(f"SMILES and InChIKey disagree for {identity}")
+        if identity in identities or inchikey in inchikeys:
+            raise ValueError(
+                f"Repeated or previously used compound identity for {identity}"
+            )
+        series = series_key(row["smiles"])
+        if series in prior_series:
+            raise ValueError(f"Chemical series was used previously for {identity}")
+
+        identities.add(identity)
+        inchikeys.add(inchikey)
+        labels.add(label)
+        entries.append(
+            {
+                "identity": identity,
+                "smiles": row["smiles"],
+                "inchikey": inchikey,
+                "label": label,
+                "series": series,
+                "evidence": evidence,
+            }
+        )
+
+    if labels != _ASSAY_LABELS:
+        raise ValueError("Confirmation requires both reviewed assay labels")
+    return entries
 
 
 def _partition(compounds, controls):

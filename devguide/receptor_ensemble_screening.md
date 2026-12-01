@@ -1541,3 +1541,68 @@ python -m devtools.audit_l99a_graves_nondetections \
   build/phmt-l99a-review.puFNPHI1/jm0491187_si_001.pdf \
   build/phmt-181l-labels.WgtveXGN/candidate-rows.json
 ```
+
+## Confirmatory panel preparation — 2026-12-01
+
+Once compound-level review is complete, record the admitted panel in a
+JSON object with schema `pharmacophoremt.dev.l99a_confirmatory_panel@1`
+and a `compounds` array in the intended processing order. Each compound
+records `identity`, isomeric `smiles`, `inchikey`, `label` and an
+`evidence` object with `source`, `locator` and `experimental_context`.
+The source and locator identify the primary experiment and row. The
+context records the endpoint and reported conditions. Use `binder` and
+`binding_not_detected` as the reviewed labels.
+
+Freeze the manifest bytes and pass their SHA-256 to the preparation driver.
+The driver recomputes each InChIKey and the typed series, refuses repeats
+and overlap with the prior comparison, development and geometry-control
+series, and requires both label classes. It retains the evidence,
+manifest digest and prior protocol digest in the preparation receipt.
+The evidence references carry the scientific review. The loader verifies
+their presence and binds the reviewed records by checksum.
+
+Use the resulting receipt and its SHA-256 to construct the assignment
+plan for the six receptor queries. This preserves the 96-placement
+schedule and assignment seed. The planner refuses an incomplete pose
+receipt before publishing a plan, so a failed preparation cannot
+silently reduce the compound denominator.
+
+```bash
+python -m devtools.prepare_l99a_candidate_poses confirmatory-poses \
+  --panel panel.json --panel-sha256 "$panel_sha256"
+python -m devtools.plan_l99a_pose_queries 6 \
+  --pose-receipt confirmatory-poses/receipt.json \
+  --pose-receipt-sha256 "$receipt_sha256" \
+  --plan-output confirmatory-plan.json
+```
+
+Panel admission still awaits the compound-level Morton assay evidence.
+Before dispatch, bind the prepared panel to the frozen receptors and
+confinement comparison and declare the confirmatory analysis criteria.
+[Panel receiver](../devtools/plan_l99a_held_out.py) ·
+[Pose preparation driver](../devtools/prepare_l99a_candidate_poses.py) ·
+[Assignment planner](../devtools/plan_l99a_pose_queries.py)
+
+The analytical control used cyclopropane and cyclobutane with synthetic
+labels. The two native H5MSM files reopened through the screening
+reader with the recorded 192 structures and exact coordinate digests.
+The six-slot plan allocated 16 poses per compound to each slot and
+192 total evaluations per arm. The check stopped before evaluation.
+A changed manifest digest was refused before creating the output bundle.
+Replaying the historical path reproduced the 34-compound preparation
+receipt and placement schedule byte for byte. The previous six-slot
+assignment plan also matched in full.
+
+All 22 focused L99A tests passed on Python 3.14.10 with MolSysMT
+`be9aadc06` and RDKit 2026.09.2. The synthetic and historical
+preparations took 3.46 s and 11.78 s, with peak RSS of 286,308 KiB and
+286,628 KiB. Both used logical CPU 7, one numerical thread, low CPU and
+I/O priority and a 3 GiB address-space limit. The input manifest,
+original runs and JUnit are in
+`build/phmt-l99a-confirmatory-receiving-20261201/`.
+
+| Synthetic control file | SHA-256 |
+| --- | --- |
+| Panel manifest | `8911a06fed8da3a28c96f94ab3281b5ae04e50495dedc09cf1fbc5c60eab61fb` |
+| Pose receipt | `99d89c3c6b3ddd1d0966f0fc97a2f8d929065a9221a3d9d3fb1e2db963198eac` |
+| Six-slot plan | `adb2db5678d25f07d0138b65eae906e26f526309c619fd52486321f437aba0c9` |

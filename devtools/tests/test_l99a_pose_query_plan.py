@@ -3,12 +3,54 @@
 import json
 import unittest
 from collections import Counter
+from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from devtools.plan_l99a_pose_queries import make_plan, summarize_decisions
 
 
 class TestL99aPoseQueryPlan(unittest.TestCase):
+    def test_receipt_binding_and_preparation_failures(self):
+        repo = Path(__file__).resolve().parents[2]
+        source = (
+            repo
+            / "devguide/evidence/receptor_ensemble_l99a_candidate_poses_20261129.json"
+        )
+        receipt = json.loads(source.read_bytes())
+        receipt["compounds"] = receipt["compounds"][:2]
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "receipt.json"
+
+            def plan(contents):
+                data = json.dumps(contents).encode()
+                path.write_bytes(data)
+                digest = sha256(data).hexdigest()
+                return make_plan(6, pose_receipt=path, pose_receipt_sha256=digest)
+
+            planned = plan(receipt)
+            self.assertEqual(
+                planned["pose_receipt_sha256"], sha256(path.read_bytes()).hexdigest()
+            )
+            self.assertEqual(planned["evaluations_per_arm"], 192)
+            for row in planned["compounds"]:
+                self.assertEqual(
+                    Counter(row["ensemble_query_slots"]),
+                    {slot: 16 for slot in range(6)},
+                )
+
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                make_plan(6, pose_receipt=path, pose_receipt_sha256="0" * 64)
+            with self.assertRaisesRegex(ValueError, "Repeated"):
+                plan({**receipt, "compounds": [receipt["compounds"][0]] * 2})
+            failed = {
+                **receipt["compounds"][0],
+                "status": "embedding_failed",
+                "pose_count": 0,
+            }
+            with self.assertRaisesRegex(ValueError, "Missing prepared placements"):
+                plan({**receipt, "compounds": [failed]})
+
     def test_four_slots_share_each_conformer_and_the_origin_poses(self):
         plan = make_plan(4)
         self.assertEqual(plan["evaluations_per_compound_per_arm"], 96)

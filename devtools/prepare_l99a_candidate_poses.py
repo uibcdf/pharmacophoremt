@@ -20,6 +20,7 @@ from devtools.l99a_site_placement import (
     POSE_COORDINATE_PRECISION,
     pose_coordinate_digest,
 )
+from devtools.plan_l99a_held_out import load_confirmatory_panel
 
 _EVIDENCE = Path(__file__).resolve().parents[1] / "devguide" / "evidence"
 _INPUTS = {
@@ -189,7 +190,7 @@ def _prepare(entry, molecule, inchikey, rotations, centers, directory):
     }
 
 
-def _run(directory):
+def _run(directory, panel, evidence_hashes):
     rotations, centers, schedule = _pose_schedule()
     with (
         ackredit.session("L99A candidate pose preparation"),
@@ -198,7 +199,7 @@ def _run(directory):
     ):
         rows = []
         identities = set()
-        for entry in _panel():
+        for entry in panel:
             molecule = Chem.MolFromSmiles(entry["smiles"])
             if molecule is None:
                 raise ValueError(f"Invalid state for {entry['identity']}")
@@ -232,7 +233,7 @@ def _run(directory):
     )
     (directory / "schedule.json").write_text(schedule, encoding="utf-8")
     receipt = {
-        "evidence_inputs_sha256": _INPUTS,
+        "evidence_inputs_sha256": evidence_hashes,
         "coordinate_system": "site-relative Cartesian, origin at the future common site anchor",
         "coordinate_units": "angstrom",
         "placement_seed": _SEED,
@@ -265,15 +266,38 @@ def main():
     parser.add_argument(
         "output", type=Path, help="new bundle directory with an existing parent"
     )
-    output = parser.parse_args().output
+    parser.add_argument(
+        "--panel", type=Path, help="reviewed L99A confirmatory manifest"
+    )
+    parser.add_argument("--panel-sha256", help="expected manifest SHA-256")
+    options = parser.parse_args()
+    if (options.panel is None) != (options.panel_sha256 is None):
+        parser.error("--panel and --panel-sha256 must be supplied together")
+    output = options.output
     if output.exists():
         parser.error(f"Output already exists: {output}")
+    if options.panel is None:
+        panel, evidence_hashes = _panel(), _INPUTS
+    else:
+        from devtools.analyze_l99a_screen import load_protocol
+
+        protocol, protocol_digest = load_protocol()
+        try:
+            panel = load_confirmatory_panel(
+                options.panel, options.panel_sha256, protocol
+            )
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+        evidence_hashes = {
+            "confirmatory_panel": options.panel_sha256,
+            "prior_protocol": protocol_digest,
+        }
     with tempfile.TemporaryDirectory(
         dir=output.parent, prefix=".l99a-poses-"
     ) as scratch:
         stage = Path(scratch) / "bundle"
         stage.mkdir()
-        _run(stage)
+        _run(stage, panel, evidence_hashes)
         stage.rename(output)
 
 
