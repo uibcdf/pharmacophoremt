@@ -396,10 +396,11 @@ reserved from candidate pose generation. [Kamenik et al., Table 1 and Figure 4](
 The label for 1-phenylpyrrole comes from differential scanning fluorimetry
 at 100 µM with a reported shift of +0.92 °C. PubChem maps the tested
 `ZINC01519708` to CID 12480. The other four thermal-only rows, 6, 7, 8
-and 15, await comparable structure identifiers. The article's fifteen
-unconfirmed candidates still carry no assay-negative label in the panel.
+and 15, were unresolved in that receiving pass. The article's fifteen
+unconfirmed candidates carry no assay-negative label in the panel.
 [Kamenik et al., Table 1 and Methods](https://doi.org/10.1073/pnas.2106195118) ·
-[PubChem CID 12480](https://pubchem.ncbi.nlm.nih.gov/compound/12480)
+[PubChem CID 12480](https://pubchem.ncbi.nlm.nih.gov/compound/12480) ·
+[Subsequent thermal identity review](#kamenik-thermal-identity-review--2026-12-01)
 
 The 14 verified identities are distinct. None has an exact InChIKey match
 in the 137-compound workbook or the primary assay panel derived from it.
@@ -494,11 +495,11 @@ A follow-up preprint reports an open F-helix state in indole-bound
 structures. Individual holdings queries on 2026-11-29 reported `HPUB`
 for all ten accessions `29NF`–`29NO`. The coordinate downloads returned
 HTTP 404. Revisit the deposited models after release before adding
-open-state evidence. The four Kamenik thermal-only identities also remain
-unresolved. The public legacy ZINC records and the author-uploaded
-preprint PDF returned HTTP 403 during this review.
+open-state evidence. The Kamenik thermal identity search in that pass
+encountered HTTP 403 on the public legacy ZINC records and the preprint PDF.
 [Serial-crystallography preprint](https://doi.org/10.64898/2026.03.26.714466) ·
-[wwPDB publication hold policy](https://www.wwpdb.org/documentation/journals)
+[wwPDB publication hold policy](https://www.wwpdb.org/documentation/journals) ·
+[Subsequent thermal identity review](#kamenik-thermal-identity-review--2026-12-01)
 
 The [geometry driver](../devtools/audit_l99a_indole_geometry.py) and its
 [receipt](evidence/receptor_ensemble_l99a_indole_geometry_20261129.json)
@@ -1437,3 +1438,55 @@ compilations, archived structures and CCD records were checked with
 Python 3.14.10, RDKit 2026.09.2 and Gemmi 0.7.5. Raw source records and
 the reproducing checks are in `build/phmt-l99a-independent.BkrTX0od/`.
 [Independent intake receipt](evidence/receptor_ensemble_l99a_independent_assay_intake_20261201.json)
+
+## Kamenik thermal identity review — 2026-12-01
+
+The lab-hosted final article supplies the chemical drawings and ZINC IDs
+for the four remaining thermal-only positives. Transcribed isomeric
+structures agree with the canonical graph and InChIKey from the PubChem
+Compound records. PubChem corroborates the chemical identities from the
+drawings. The assay linkage comes from Table 1, which displays the ZINC
+ID and structure together. The paper reports differential scanning
+fluorimetry at 100 µM with a shift greater than 0.9 °C for a
+thermal-only binder.
+[Kamenik et al., Figure 3 and Table 1](https://files.docking.org/bkslab/publications/kamenik_2021.pdf#page=5) ·
+[PubChem compound records](https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/519073,19089,252325,6424797/property/InChIKey,SMILES,MolecularFormula,IUPACName/JSON)
+
+| Table row | ZINC ID | PubChem CID | Table ΔTm (°C) | Figure ΔTm (°C, approximate) | Series decision |
+| --- | --- | ---: | ---: | ---: | --- |
+| 6 | ZINC02512480 | 519073 | 2.0 | 2.0 | Thiophene, shared with geometry control 7LOF |
+| 7 | ZINC01574322 | 19089 | 5.5 | 1.0 | Benzene, used in development and geometry controls |
+| 8 | ZINC01692469 | 252325 | 1.0 | 5.5 | Benzene, used in development and geometry controls |
+| 15 | ZINC33947720 | 6424797 | 1.4 | 1.4 | Unique dipyrrolylmethane series, reserve for independent review |
+
+The table and figure appear to exchange the shifts for rows 7 and 8.
+Both are above the paper's positive threshold in both presentations.
+Preserve both reported values and leave the compound-specific numeric
+assignments unresolved. Row 15 expands the positive reserve to nine
+compounds across seven series. No exact InChIKey from these four rows
+occurs in the workbook or the earlier evaluated panel.
+
+The recovered preprint includes its supplementary figures and tables.
+Those pages provide simulation and crystallography evidence for the
+reported cases. The 15 unconfirmed compounds still lack a usable list
+with identities and per-compound nondetection measurements. The priority
+nondetections from Morton et al. still await their original assay tables.
+The independent screen remains pending.
+[Kamenik et al., preprint and supplement](https://scispace.com/pdf/energy-penalties-enhance-flexible-receptor-docking-in-a-1dx53lc8a6.pdf#page=24) ·
+[Morton et al. survey](https://doi.org/10.1021/bi00027a006)
+
+The [identity review driver](../devtools/audit_l99a_kamenik_thermal.py)
+verifies the article, PubChem properties and frozen ledgers by SHA-256,
+recomputes the isomeric identities and applies the existing series rule.
+It ran in 0.38 s with peak RSS of 77,868 KiB on Python 3.14.10 and RDKit
+2026.09.2. The run used logical CPU 7, one numerical thread, low CPU and
+I/O priority and a 3 GiB address-space limit. Article pages and the raw
+PubChem records remain in `build/phmt-l99a-source-recovery/`.
+[Thermal review receipt](evidence/receptor_ensemble_l99a_kamenik_thermal_review_20261201.json)
+
+```bash
+python -m devtools.audit_l99a_kamenik_thermal \
+  build/phmt-l99a-source-recovery/kamenik-lab.pdf \
+  build/phmt-l99a-source-recovery/pubchem-properties.json \
+  build/phmt-181l-labels.WgtveXGN/candidate-rows.json
+```

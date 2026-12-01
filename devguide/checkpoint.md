@@ -178,6 +178,13 @@ and await the experimental table. Four aromatic rows across three
 series have priority for the existing query.
 [Independent assay intake](receptor_ensemble_screening.md#independent-l99a-assay-intake--2026-12-01)
 
+The Kamenik review resolved four thermal-only ligand drawings and added
+one previously unused series to the positive reserve. The reserve now
+contains nine compounds in seven series. Table 1 and Figure 3 give
+different shifts for two compounds. Their shared positive labels are
+retained and the exact numeric assignments remain unresolved.
+[Thermal identity review](receptor_ensemble_screening.md#kamenik-thermal-identity-review--2026-12-01)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -212,8 +219,7 @@ Receive the original Morton et al. L99A assay tables and review the four
 priority aromatic nondetections by identity, endpoint and conditions.
 Once both assay classes are independently admitted, freeze the panel
 and envelope settings before running confirmation.
-Revisit the open indole structures on release and the four unresolved Kamenik
-thermal identities when a usable structure source is available.
+Revisit the open indole structures on release.
 [Independent assay intake](receptor_ensemble_screening.md#independent-l99a-assay-intake--2026-12-01)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
