@@ -251,9 +251,13 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 Receive the original Morton et al. L99A assay tables and review the four
 priority aromatic nondetections by identity, endpoint and conditions.
 Once both assay classes are independently admitted, prepare the frozen
-panel and run the bound comparison on the six receptors.
+panel and run the bound comparison on the six receptors. The driver now
+resumes at the compound boundary and retains the original decisions,
+timings and attribution.
 Revisit the open indole structures on release.
 [Independent assay intake](receptor_ensemble_screening.md#independent-l99a-assay-intake--2026-12-01) ·
+[Morton follow-up](receptor_ensemble_screening.md#morton-assay-follow-up--2026-12-01) ·
+[Checkpoint recovery](receptor_ensemble_screening.md#confirmatory-checkpoint-recovery--2026-12-01) ·
 [Confirmatory binding and execution](receptor_ensemble_screening.md#confirmatory-receptor-binding-and-paired-execution--2026-12-01)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an

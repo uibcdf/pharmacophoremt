@@ -1662,3 +1662,56 @@ suite JUnit are in `build/phmt-l99a-confirmation-20261201/`.
 | Input binding | `dd081e41c82cd1f38f1bfafc2f74cd90b310b6dd8bb50a2fbe951fe4606865c5` |
 | Paired ledger | `75b80fc11bc91d4d6fe0c949b4fb4d969cca39a03808ed9ee5d819e188afec3e` |
 | Report | `84dd991075219ecbe37f74a70359c06428e32ae97d7e393172e2ed53ffecb196` |
+
+## Confirmatory checkpoint recovery — 2026-12-01
+
+The confirmation driver saves the paired decisions, elapsed times and
+attribution for each dispatched compound together in `paired.json`. A
+controlled stop can set `--max-compounds 1`. Resume with the same panel, pose
+files, plan, receptors and output directory and add `--resume`. The driver
+verifies the saved checksum, cohort, runtime identity and completed compound
+order before it dispatches pending compounds. A second writer is refused.
+A resume of a finalized checkpoint returns its existing report.
+
+The checkpoint commits at the compound boundary. After interruption during a
+compound, resumption executes that compound from its first assignment. A
+compound whose arm reached the time limit keeps the calls already recorded and
+continues to contribute its saved unresolved outcomes to the final report.
+An uninterrupted run keeps the original report and attribution shape. A
+resumed run records `pharmacophoremt.dev.l99a_confirmatory_result@2` and
+composes the original binding and per-compound captures as an Ackredit
+bundle. The historical ledgers stay readable through their existing reader.
+Resumption requires a ledger written with the new checkpoint fields.
+
+The frozen two-compound synthetic control ran uninterrupted and in two
+separate invocations, with one compound saved in the first invocation. The
+resumed run preserved that compound's original decisions, timings and
+attribution. The two finished runs reproduced the 384 archived decisions
+and the same confirmation summary. The regression checks cover interruption
+inside a compound, changed checkpoint bytes, runtime mismatch, an unexpected
+compound order and concurrent writer refusal. All 26 focused L99A tests
+passed. A second resume returned the existing report and left both saved
+files byte-identical. Runs used one allowed logical CPU and one numerical
+thread with a 3 GiB address-space limit and idle I/O priority. Local run
+files are in `build/phmt-l99a-confirmation-resume.yUzGaF/`.
+[Recovery evidence](evidence/receptor_ensemble_l99a_confirmation_resume_20261201.json)
+
+## Morton assay follow-up — 2026-12-01
+
+Malmstrom and Watowich's Table 4 reports furan and azulene as nondetections.
+Their description of the screening set attributes those thermal-shift
+classifications to Morton et al. (reference 39). The original compound
+rows and assay conditions are still required for these two compounds,
+2,5-dimethylfuran and 2,1-benzoxazole. The available abstract and publisher
+record establish the study identity. The requested article is
+*Biochemistry* 34(27), pages 8564–8575, DOI
+`10.1021/bi00027a006`. An authorized copy of the original table and the
+associated methods can be used to complete the label review.
+[Malmstrom and Watowich, Table 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC3145410/#T4) ·
+[Morton et al., publisher record](https://pubs.acs.org/doi/10.1021/bi00027a006)
+
+A single RCSB holdings query returned all ten indole accessions `29NF`–`29NO`
+with `HPUB`, update `2026_47`. The follow-up geometry check remains pending
+their release. The confirmatory phenotype labels remain pending the original
+assay evidence.
+[RCSB holdings query](https://data.rcsb.org/rest/v1/holdings/status?ids=29NF,29NG,29NH,29NI,29NJ,29NK,29NL,29NM,29NN,29NO)

@@ -1,0 +1,102 @@
+{
+  "schema": "pharmacophoremt.dev.l99a_confirmation_resume_evidence@1",
+  "date_utc": "2026-12-01",
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/194",
+  "scope": "Synthetic control with preserved scientific inputs and the frozen six receptor queries",
+  "producer_base": "d77f71e610e0c504a8e05f62c876d0e2dd95eed4",
+  "execution": {
+    "python": [
+      3,
+      14,
+      10
+    ],
+    "phmt_python_sources_sha256": "3d67b8d3e50b195a9276cbe2d735813156bbb5250c88ed689fdb1edcb5416f82",
+    "results_python_sources_sha256": "604fb32e9499e22f8bd395c5bb61cc15e84c015121d537b1577c96206ea24056",
+    "provider_versions": {
+      "molsysmt": "0.23.0+1045.gbe9aadc06",
+      "rdkit": "2026.9.2",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "argdigest": "0.17.1+10.g39e10ff",
+      "smonitor": "0.23.0+7.g0319f65",
+      "depdigest": "0.15.2+7.g60179c1",
+      "pyunitwizard": "0.29.5+5.g4b68ca4"
+    },
+    "driver_sha256": {
+      "run_l99a_confirmation.py": "cff98158adf4df7d3833bec324b1982d2c0a5aa5db663b35f94c74c395af430a",
+      "run_l99a_screen.py": "303586b23068eb5eb986a6c0815d423aec70ae9830d800c8f6d42628c503a2e4",
+      "evaluate_l99a_development_geometry.py": "80cf10f81e799a5d2c6a207f96ce82c735d38aacbbfd02bc3807937d034aab42",
+      "l99a_pose_dispatch.py": "b9ea61d7ee424c7661b4355353785788e136e68a19d167d0ba5c6c0ecaa3ba1a",
+      "l99a_site_placement.py": "f11ebed775f90592c0e48852902cd8165c9b442ea5c179a45812c41baffc0873"
+    },
+    "bindingmt_version": "0.2.0+37.g9442a721",
+    "ackredit_version": "0.12.2+6.g7b4814d"
+  },
+  "cohort_sha256": "dd081e41c82cd1f38f1bfafc2f74cd90b310b6dd8bb50a2fbe951fe4606865c5",
+  "confirmed_at_pause": [
+    "fixture:oxazole"
+  ],
+  "recovered_compound_order": [
+    "fixture:oxazole",
+    "fixture:isoxazole"
+  ],
+  "native_decisions": 384,
+  "decisions_and_confirmation_summary_match_archived_uninterrupted_control": true,
+  "paused_compound_rows_timings_and_attribution_preserved": true,
+  "finalized_resume_leaves_report_and_checkpoint_bytes_unchanged": true,
+  "archived_paired_sha256": "75b80fc11bc91d4d6fe0c949b4fb4d969cca39a03808ed9ee5d819e188afec3e",
+  "uninterrupted_report_sha256": "a8d00f44444a849c3ebe62042ba03b6dcaba2583eb59809b0e10715ab0810708",
+  "paused_paired_sha256": "0cdf77dced2bdcb0e774d0dbf0b5c24ca34c1da59176ee1ca1f6ce9470db3775",
+  "resumed_paired_sha256": "a562a200b5379c69c4d685ad80b6663e1347394ab936a803ed0b7da556f45a83",
+  "resumed_report_sha256": "a150742b9209471dd73d269c279f8378ff3326b98983d90066d44d2394250309",
+  "report_schemas": {
+    "uninterrupted": "pharmacophoremt.dev.l99a_confirmatory_result@1",
+    "resumed": "pharmacophoremt.dev.l99a_confirmatory_result@2"
+  },
+  "focused_tests": 26,
+  "resources": {
+    "cpu": 7,
+    "numerical_threads": 1,
+    "address_space_limit_bytes": 3221225472,
+    "uninterrupted": {
+      "elapsed_seconds": 17.47,
+      "peak_rss_kib": 409068
+    },
+    "paused": {
+      "elapsed_seconds": 12.66,
+      "peak_rss_kib": 408388
+    },
+    "resumed": {
+      "elapsed_seconds": 12.86,
+      "peak_rss_kib": 406084
+    }
+  },
+  "assay_follow_up": {
+    "primary_doi": "10.1021/bi00027a006",
+    "status": "original compound-level tables and conditions pending",
+    "later_study_doi": "10.1021/ci200126v",
+    "later_study_locator": "Table 4 and Test Systems, reference 39",
+    "later_study_transcribes_thermal_shift_nondetections_for": [
+      "furan",
+      "azulene"
+    ]
+  },
+  "indole_holdings": {
+    "entries": [
+      "29NF",
+      "29NG",
+      "29NH",
+      "29NI",
+      "29NJ",
+      "29NK",
+      "29NL",
+      "29NM",
+      "29NN",
+      "29NO"
+    ],
+    "status_code": "HPUB",
+    "update_id": "2026_47",
+    "response_sha256": "d9bf693f0aaeaa078143c43ae8cc6d368e2ab8302d127ddc653d11e35099a61c"
+  }
+}

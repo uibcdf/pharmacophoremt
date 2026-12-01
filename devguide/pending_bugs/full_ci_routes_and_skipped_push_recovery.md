@@ -206,6 +206,11 @@ The confinement trial passed all 20 focused L99A controls and completed
 remain under Forgejo #41.
 [Development evidence](../receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01)
 
+The confirmatory recovery driver passed 26 focused L99A checks and matched
+384 archived decisions across uninterrupted and resumed native runs. The
+complete candidate check remains under Forgejo #41.
+[Recovery evidence](../receptor_ensemble_screening.md#confirmatory-checkpoint-recovery--2026-12-01)
+
 The Studio presentation redesign passed the 78 focused addon tests and a
 Chrome/JupyterLab walkthrough with an independent panel window. The full
 source and installed candidate still follow the checkpoint under Forgejo #41.

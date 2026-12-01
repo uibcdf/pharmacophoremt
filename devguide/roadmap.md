@@ -105,7 +105,9 @@ The Graves supplement corroborates the four priority aromatic
 nondetections. Their original assay conditions still await Morton. The
 confirmatory route can check a reviewed manifest and prepare the matched
 poses and assignments. The native control verified binding all six frozen
-receptors and recording both baseline and confinement decisions.
+receptors and recording both baseline and confinement decisions. A resumed
+control reproduced all 384 decisions and kept the saved compound's timings
+and attribution.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
 [Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01) ·
 [Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01) ·
@@ -114,6 +116,7 @@ receptors and recording both baseline and confinement decisions.
 [Nondetection cross-reference](receptor_ensemble_screening.md#graves-nondetection-cross-reference--2026-12-01) ·
 [Confirmatory panel preparation](receptor_ensemble_screening.md#confirmatory-panel-preparation--2026-12-01) ·
 [Confirmatory binding and execution](receptor_ensemble_screening.md#confirmatory-receptor-binding-and-paired-execution--2026-12-01) ·
+[Checkpoint recovery](receptor_ensemble_screening.md#confirmatory-checkpoint-recovery--2026-12-01) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 
 The existing-view journey now verifies that replacing a source or changing
