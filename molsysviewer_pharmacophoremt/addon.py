@@ -70,19 +70,28 @@ addon = AddonSpec(
             id="pharmacophoremt",
             title="PharmacophoreMT",
             entry_panel="pharmacophore",
-            description="Workspace for pharmacophore model visualization.",
+            description="Create, display and evaluate pharmacophores.",
             order=30,
         ),
     ),
     panels=(
         AddonPanelSpec(
-            id="pharmacophore",
-            title="Pharmacophore",
+            id=key,
+            title=title,
             entry="molsysviewer_pharmacophoremt.panels.pharmacophore",
-            description="Summary panel with interaction site render controls.",
-            order=10,
-            widget_class="molsysviewer_pharmacophoremt.panels.pharmacophore.PharmacophMTPharmacophorePanel",
-        ),
+            order=10 * position,
+            widget_class=f"molsysviewer_pharmacophoremt.panels.pharmacophore.{widget}",
+        )
+        for position, (key, title, widget) in enumerate(
+            (
+                ("pharmacophore", "Models", "PharmacophMTPharmacophorePanel"),
+                ("build", "Build", "PharmacophoreBuildPanel"),
+                ("evaluate", "Evaluate", "PharmacophoreEvaluatePanel"),
+                ("screening", "Screening", "PharmacophoreScreeningPanel"),
+                ("results", "Results", "PharmacophoreResultsPanel"),
+            ),
+            1,
+        )
     ),
     context_actions=(
         AddonContextActionSpec(

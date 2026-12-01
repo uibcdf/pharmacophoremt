@@ -117,7 +117,13 @@ def test_addon_spec_matches_molsysviewer_contract():
     assert addon.version == __version__
     assert addon.workspaces[0].id == "pharmacophoremt"
     assert addon.workspaces[0].entry_panel == "pharmacophore"
-    assert [p.id for p in addon.panels] == ["pharmacophore"]
+    assert [(p.id, p.title) for p in addon.panels] == [
+        ("pharmacophore", "Models"),
+        ("build", "Build"),
+        ("evaluate", "Evaluate"),
+        ("screening", "Screening"),
+        ("results", "Results"),
+    ]
     assert addon.panels[0].widget_class == (
         "molsysviewer_pharmacophoremt.panels.pharmacophore.PharmacophMTPharmacophorePanel"
     )
@@ -278,11 +284,19 @@ def test_pharmacophore_panel_widget_class_is_resolvable():
     molsysviewer.addons.register(get_addon())
     view = molsysviewer.MolSysView()
 
-    widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
-
-    molsysviewer.addons.clear()
-    assert widget is not None
-    assert type(widget).__name__ == "PharmacophMTPharmacophorePanel"
+    try:
+        for panel in get_addon().panels:
+            widget = view.addons.resolve_panel_widget("pharmacophoremt", panel.id)
+            assert widget is not None
+            try:
+                assert type(widget).__name__ == panel.widget_class.rsplit(".", 1)[1]
+                page = "models" if panel.id == "pharmacophore" else panel.id
+                assert f'const page = "{page}"' in widget._esm
+            finally:
+                widget.close()
+    finally:
+        view.close()
+        molsysviewer.addons.clear()
     assert isinstance(widget, molsysviewer.AddonPanelWidget)
 
 

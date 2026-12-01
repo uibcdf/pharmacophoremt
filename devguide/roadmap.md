@@ -10,6 +10,10 @@ The active workspace is `MolI_dev@3.14`.
 
 ## Addon acceptance after 0.7.0
 
+PharmacophoreMT has registered Models, Build, Evaluate, Screening and Results
+under the native Add-ons header. The shared panel styling follows Studio's
+compact controls and row-level inspection. [Presentation redesign](viewer_addon_redesign_plan.md#studio-presentation-redesign--2026-11-30)
+
 Attached and recipe-reopened rankings, leave-one-out fits and retrospective
 scores at a chosen threshold use the floating card for independent results
 from MolSysViewer `cdc5ee55`. MolSysViewer `65233aa3` supplies the experimental

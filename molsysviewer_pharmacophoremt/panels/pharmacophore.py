@@ -1,4 +1,4 @@
-"""PharmacophMT Pharmacophore panel widget — site list with render controls."""
+"""PharmacophoreMT task panels for the MolSysViewer Add-ons workspace."""
 
 from __future__ import annotations
 
@@ -107,6 +107,7 @@ def _length_nm(record, *, field=None):
 
 _ESM = """
 function render({ model, el }) {
+  const page = "__PHARMT_PAGE__";
   const nativeJsonMiB = __NATIVE_JSON_MIB__;
   const nativeJsonBytes = nativeJsonMiB * 1024 ** 2;
   let state = {
@@ -167,29 +168,43 @@ function render({ model, el }) {
   }
 
   el.innerHTML = `
-    <div class="pharmt-panel">
-      <div class="pharmt-summary" id="pharmt-summary">
-        <span class="pharmt-empty">No pharmacophore loaded.</span>
-      </div>
-      <div class="pharmt-actions">
-        <button class="pharmt-btn pharmt-btn--primary" id="pharmt-render">Render</button>
-        <button class="pharmt-btn pharmt-btn--secondary" id="pharmt-clear">Clear</button>
-      </div>
-      <div class="pharmt-status" id="pharmt-status"></div>
-      <details open class="pharmt-task">
-        <summary>Models and overlays</summary>
-        <label>Open native JSON <input id="pharmt-file" type="file" accept=".json,application/json"></label>
-        <label>Model revision <select id="pharmt-model"></select></label>
+    <div class="pharmt-panel" data-pharmt-page="${page}">
+      <label data-pharmt-pages="models build evaluate results" ${page === "models" ? "hidden" : ""}>Model revision <select id="pharmt-model"></select></label>
+      <section class="pharmt-task" data-pharmt-pages="models" aria-label="Model revisions">
+        <div class="pharmt-fields">
+          <label>Open native model <input id="pharmt-file" type="file" accept=".json,application/json"></label>
+          <label id="pharmt-model-filter-field" hidden>Find a model <input id="pharmt-model-filter" type="search"></label>
+        </div>
+        <p id="pharmt-model-empty" class="pharmt-note">Open a native JSON model or add a site.</p>
+        <ul id="pharmt-model-rows" class="pharmt-list" aria-label="Model revisions"></ul>
+        <p id="pharmt-overlay-status" role="status"></p>
+      </section>
+      <details id="pharmt-attached" class="pharmt-task" data-pharmt-pages="models" open hidden>
+        <summary>Attached pharmacophore</summary>
+        <div class="pharmt-summary" id="pharmt-summary"></div>
+        <div class="pharmt-actions">
+          <button class="pharmt-primary" id="pharmt-render">Show attached model</button>
+          <button id="pharmt-clear">Clear attached drawing</button>
+        </div>
+        <p class="pharmt-status" id="pharmt-status" role="status"></p>
+      </details>
+      <div id="pharmt-model-inspector" class="pharmt-inspector" data-pharmt-pages="" hidden>
+        <ul id="pharmt-site-rows" class="pharmt-list" aria-label="Interaction sites"></ul>
+        <p id="pharmt-site-summary" class="pharmt-note" hidden></p>
+        <details>
+          <summary>Site evidence and display settings</summary>
+          <pre id="pharmt-sites"></pre>
+          <div class="pharmt-fields">
         <label>Site body opacity <input id="pharmt-overlay-opacity" type="number" min="0" max="1" step="any"></label>
         <label title="Requires MolSysViewer support for oriented aromatic glyphs">
           <input type="checkbox" id="pharmt-fill-disks"> Fill aromatic disks
         </label>
+          </div>
         <div class="pharmt-actions">
-          <button data-action="show_model">Show</button>
-          <button data-action="inspect_model">Inspect sites</button>
+          <button data-action="show_model">Apply display settings</button>
           <button data-action="save_model">Download JSON</button>
         </div>
-        <pre id="pharmt-sites" aria-live="polite"></pre>
+        </details>
         <div id="pharmt-site-centers" hidden>
           <div class="pharmt-actions">
             <button data-action="show_site_centers">Show pickable site centers</button>
@@ -198,6 +213,9 @@ function render({ model, el }) {
           <pre id="pharmt-picked-site" aria-live="polite"></pre>
           <p id="pharmt-site-center-status" role="status"></p>
         </div>
+      </div>
+      <details class="pharmt-task" data-pharmt-pages="models" data-overlay-editor>
+        <summary>Manage scene overlays</summary>
         <label>Overlay <select id="pharmt-overlay"></select></label>
         <div class="pharmt-actions">
           <button data-action="hide_overlay">Hide</button>
@@ -210,16 +228,15 @@ function render({ model, el }) {
           <button data-action="show_overlay_site">Show site</button>
           <button data-action="focus_overlay_site">Focus site</button>
         </div>
-        <p id="pharmt-overlay-status" role="status"></p>
       </details>
-      <details class="pharmt-task">
+      <details class="pharmt-task" data-pharmt-pages="models">
         <summary>Open a BindingSite association</summary>
         <label>Saved BindingSite JSON <input id="pharmt-binding-site-file" type="file" accept=".json,application/json"></label>
         <label>Exact hypothesis JSON <input id="pharmt-binding-hypothesis-file" type="file" accept=".json,application/json"></label>
         <button id="pharmt-import-binding-site">Open association</button>
         <pre id="pharmt-binding-site-status" aria-live="polite"></pre>
       </details>
-      <details class="pharmt-task">
+      <details class="pharmt-task" data-pharmt-pages="models">
         <summary>Save and reopen a project</summary>
         <p>Use paths on the Python host. When reopening, files default to the manifest folder.</p>
         <label>Project manifest path <input id="pharmt-project-path" placeholder="project.json"></label>
@@ -238,7 +255,7 @@ function render({ model, el }) {
           <button data-project-destination="window">Open project in a window</button>
         </div>
       </details>
-      <details class="pharmt-task">
+      <details class="pharmt-task" data-pharmt-pages="models" data-site-editor>
         <summary>Add a site</summary>
         <label>Name <input id="pharmt-name" placeholder="Manual site"></label>
         <label>Feature
@@ -268,7 +285,8 @@ function render({ model, el }) {
         <label data-geometry="sigma">Sigma <input id="pharmt-sigma" type="number" min="0" step="any" value="1.5"></label>
         <label data-geometry="direction">Direction or normal (x, y, z) <input id="pharmt-direction" value="0, 0, 1"></label>
         <label><input type="checkbox" id="pharmt-extend"> Add to a new revision of selected model</label>
-        <button data-action="add_site">Add site</button>
+        <details data-site-source><summary>Molecular selection and state</summary></details>
+        <button class="pharmt-primary" data-action="add_site">Add site</button>
         <details id="pharmt-site-placement" hidden>
           <summary>Place on a work plane</summary>
           <label>Point on plane (x, y, z) <input id="pharmt-plane-point" value="0, 0, 0"></label>
@@ -282,37 +300,26 @@ function render({ model, el }) {
           <p id="pharmt-placement-status" role="status"></p>
         </details>
       </details>
-      <details class="pharmt-task">
-        <summary>Build and evaluate</summary>
+      <section class="pharmt-card" data-pharmt-pages="build evaluate">
+        <label>Method <select id="pharmt-source-method"></select></label>
+        <p id="pharmt-source-context" class="pharmt-note" hidden>Load a molecular system in Studio to use this method.</p>
+        <div id="pharmt-source-fields" class="pharmt-fields">
         <label>MolSysMT atom selection <input id="pharmt-selection" placeholder="Use active selection"></label>
         <label>Chemical state
           <select id="pharmt-state"><option value="reference">Reference</option><option value="structure">Associated with the structure</option></select>
         </label>
         <label>Explicit state index <input id="pharmt-state-index" type="number" min="0" step="1" placeholder="Optional"></label>
-        <label for="pharmt-source-snapshot">Save molecular snapshot for replay</label>
-        <input id="pharmt-source-snapshot" placeholder="Optional new .h5msm path on Python host">
-        <div class="pharmt-actions">
-          <button data-action="review_build">Review ligand query</button>
-          <button data-action="review_evaluate">Review placed pose</button>
-          <button data-action="review_frame_scores">Review structure scores</button>
-          <button data-action="inspect_chemistry">Inspect chemistry</button>
-          <button data-action="confirm_source" disabled>Run reviewed operation</button>
         </div>
-        <details class="pharmt-task">
-          <summary>Receptor donor and aromatic projections</summary>
+        <div class="pharmt-fields" data-pharmt-pages="build" data-source-fields="review_receptor" hidden>
           <label>Donor offsets <input id="pharmt-donor-offsets" value="2.8 angstrom"></label>
           <label>Aromatic offsets <input id="pharmt-aromatic-offsets" value="3.5 angstrom"></label>
           <label>Matching radius <input id="pharmt-projection-radius" value="1.5 angstrom"></label>
           <label>Maximum hypotheses <input id="pharmt-max-models" type="number" min="0" max="50" step="1" value="4"></label>
-          <button data-action="review_receptor">Review receptor region</button>
-        </details>
-        <details class="pharmt-task">
-          <summary>Complex from stored observations</summary>
+        </div>
+        <div class="pharmt-fields" data-pharmt-pages="build" data-source-fields="review_complex" hidden>
           <label>Names of stored MolSysMT analyses <input id="pharmt-interaction-names" placeholder="Separate names with commas"></label>
-          <button data-action="review_complex">Review complex model</button>
-        </details>
-        <details class="pharmt-task">
-          <summary>Ligand consensus</summary>
+        </div>
+        <div class="pharmt-fields" data-pharmt-pages="build" data-source-fields="review_consensus" hidden>
           <label>Prepared ligand selections, one per line <textarea id="pharmt-ligands" rows="3"></textarea></label>
           <label>Method <select id="pharmt-consensus-method">
             <option value="aligned">Aligned to the first ligand</option>
@@ -322,15 +329,28 @@ function render({ model, el }) {
           <label><input id="pharmt-aligned-frame" type="checkbox"> Ligand coordinates are already aligned</label>
           <label>Minimum supporting ligands <input id="pharmt-min-support" type="number" value="2" min="2" max="8" step="1"></label>
           <label>Center tolerance <input id="pharmt-consensus-tolerance" value="1.5 angstrom"></label>
-          <button data-action="review_consensus">Review ligand consensus</button>
-        </details>
-        <details class="pharmt-task">
-          <summary>Fit a ligand pose</summary>
+        </div>
+        <div class="pharmt-fields" data-pharmt-pages="evaluate" data-source-fields="review_rigid_pose" hidden>
           <label>Maximum rigid trials <input id="pharmt-pose-trials" type="number" value="1000" min="1" max="10000" step="1"></label>
           <label>Prepared structure indices <input id="pharmt-conformer-frames" placeholder="Current structure or e.g. 0, 3, 5"></label>
-          <button data-action="review_rigid_pose">Review rigid fitting</button>
+        </div>
+        <details>
+          <summary>Replay options</summary>
+          <label>Save molecular snapshot <input id="pharmt-source-snapshot" placeholder="Optional new .h5msm path on Python host"></label>
         </details>
-        <pre id="pharmt-result" aria-live="polite"></pre>
+        <div class="pharmt-actions">
+          <button data-action="review_build">Review ligand query</button>
+          <button data-action="review_receptor">Review receptor region</button>
+          <button data-action="review_complex">Review complex model</button>
+          <button data-action="review_consensus">Review ligand consensus</button>
+          <button data-action="review_evaluate">Review placed pose</button>
+          <button data-action="review_frame_scores">Review structure scores</button>
+          <button data-action="review_rigid_pose">Review rigid fitting</button>
+          <button data-action="inspect_chemistry">Inspect chemistry</button>
+          <button class="pharmt-primary" data-action="confirm_source" disabled>Run reviewed operation</button>
+        </div>
+        <p class="pharmt-report" id="pharmt-result" role="status"></p>
+        <div data-pharmt-pages="evaluate" class="pharmt-stack">
         <pre id="pharmt-last-placed" aria-live="polite" hidden></pre>
         ${evidenceMarkup("placed", "Inspect placed-pose evidence", "Pose evidence")}
         <div id="pharmt-frame-evidence" hidden>
@@ -347,12 +367,13 @@ function render({ model, el }) {
             <button data-destination="window">Open in a window</button>
           </div>
         </div>
+        </div>
         <textarea id="pharmt-recipe" rows="4" readonly aria-label="Python recipe" hidden></textarea>
         <button id="pharmt-copy-recipe" hidden>Copy Python recipe</button>
         <button id="pharmt-source-recipe" hidden>Download source recipe</button>
         <div id="pharmt-trajectory-capture"></div>
-      </details>
-      <details class="pharmt-task">
+      </section>
+      <details class="pharmt-task" data-pharmt-pages="models" data-model-tool>
         <summary>Compare models</summary>
         <p>Supports positive point and sphere sites.</p>
         <label for="pharmt-candidate">Candidate</label>
@@ -381,7 +402,7 @@ function render({ model, el }) {
           </div>
         </div>
       </details>
-      <details class="pharmt-task">
+      <details class="pharmt-task" data-pharmt-pages="models" data-model-tool>
         <summary>Curate a variant</summary>
         <label>Variant name <input id="pharmt-variant-name" placeholder="Optional"></label>
         <label>Site index <input id="pharmt-site-index" type="number" min="0" step="1" value="0"></label>
@@ -392,7 +413,7 @@ function render({ model, el }) {
         </select></label>
         <button data-action="edit_model">Create variant</button>
       </details>
-      <details class="pharmt-task">
+      <details class="pharmt-task" data-pharmt-pages="screening" open>
         <summary>Prepared library screening</summary>
         <label>Prepared run <select id="pharmt-prepared"></select></label>
         <p id="pharmt-prepared-help">Attach local inputs with <code>ph.screening.attach_prepared</code> or the received PubChem3D pilot with <code>ph.screening.attach_pubchem3d_pilot</code> in Python.</p>
@@ -427,7 +448,7 @@ function render({ model, el }) {
           <button id="pharmt-prepared-export-receipt" hidden>Download export receipt</button>
         </details>
       </details>
-      <details class="pharmt-task">
+      <details class="pharmt-task" data-pharmt-pages="results" open>
         <summary>Saved screening runs</summary>
         <label>Run <select id="pharmt-run"></select></label>
         <button data-action="inspect_saved">View saved progress</button>
@@ -503,7 +524,7 @@ function render({ model, el }) {
           ${comparedSamplesMarkup("compared")}
         </details>
       </details>
-      <details class="pharmt-task">
+      <details class="pharmt-task" data-pharmt-pages="results">
         <summary>Replay a recipe</summary>
         <label for="pharmt-replay-file">Recipe JSON</label>
         <input type="file" id="pharmt-replay-file" accept=".json,application/json">
@@ -553,13 +574,13 @@ function render({ model, el }) {
         <p id="pharmt-replay-status" role="status"></p>
         <div id="pharmt-trajectory-replay"></div>
       </details>
-      <div id="pharmt-trajectory-view" hidden>
+      <div id="pharmt-trajectory-view" data-pharmt-pages="build evaluate results" hidden>
         <button data-action="prepare_trajectory_view">Prepare a view of scored structures</button>
         <button data-trajectory-destination="notebook">Show scored structures below the notebook cell</button>
         <button data-trajectory-destination="window">Open scored structures in a window</button>
         <p id="pharmt-trajectory-status" role="status"></p>
       </div>
-      <details class="pharmt-task">
+      <details class="pharmt-task" data-pharmt-pages="results">
         <summary>Validate prepared ligands</summary>
         <label for="pharmt-validation-kind">Validation method</label>
         <select id="pharmt-validation-kind">
@@ -628,10 +649,25 @@ function render({ model, el }) {
     </div>
   `;
 
-  const summaryEl  = el.querySelector("#pharmt-summary");
-  const renderBtn  = el.querySelector("#pharmt-render");
-  const clearBtn   = el.querySelector("#pharmt-clear");
-  const statusEl   = el.querySelector("#pharmt-status");
+  const panel = el.firstElementChild;
+  const inactive = document.createDocumentFragment();
+  const query = selector => panel.querySelector(selector) ?? inactive.querySelector(selector);
+  const queryAll = selector => [...panel.querySelectorAll(selector), ...inactive.querySelectorAll(selector)];
+  if (page === "models") {
+    query("[data-site-source]").append(query("#pharmt-source-fields"));
+    query("[data-overlay-editor]").before(query("[data-site-editor]"));
+    query("#pharmt-model-inspector").append(...queryAll("[data-model-tool]"));
+  }
+  for (const section of panel.querySelectorAll("[data-pharmt-pages]")) {
+    if (panel.contains(section) && !section.dataset.pharmtPages.split(" ").includes(page)) {
+      inactive.append(section);
+    }
+  }
+
+  const summaryEl = query("#pharmt-summary");
+  const renderBtn = query("#pharmt-render");
+  const clearBtn = query("#pharmt-clear");
+  const statusEl = query("#pharmt-status");
 
   function buildSummaryHtml(counts) {
     const entries = Object.entries(counts);
@@ -648,6 +684,7 @@ function render({ model, el }) {
 
   function applyState(s) {
     state = { ...state, ...s };
+    query("#pharmt-attached").hidden = !state.has_pharmacophore;
 
     if (!state.has_pharmacophore) {
       summaryEl.innerHTML = '<span class="pharmt-empty">No pharmacophore loaded.</span>';
@@ -661,7 +698,7 @@ function render({ model, el }) {
     }
 
     renderBtn.disabled = state.status === "rendering" || state.n_sites === 0;
-    renderBtn.textContent = state.status === "rendering" ? "Rendering…" : "Render";
+    renderBtn.textContent = state.status === "rendering" ? "Showing…" : "Show attached model";
 
     if (state.status === "done") {
       statusEl.textContent = "Rendered.";
@@ -686,10 +723,10 @@ function render({ model, el }) {
     model.send({ type: "action", id: "clear_pharmacophore", payload: {} });
   }
 
-  const find = (id) => el.querySelector("#pharmt-" + id);
+  const find = (id) => query("#pharmt-" + id);
   const value = (id) => find(id).value;
   const optional = (id) => value(id) === "" ? null : Number(value(id));
-  const confirm = el.querySelector('[data-action="confirm_source"]');
+  const confirm = query('[data-action="confirm_source"]');
   let reviewToken = null;
   let reviewRequest = 0;
   let mounted = true;
@@ -713,7 +750,7 @@ function render({ model, el }) {
   let validationRequest = 0;
   let validationToken = null;
   let validationFileRequest = 0;
-  const runValidation = el.querySelector('[data-action="run_validation"]');
+  const runValidation = query('[data-action="run_validation"]');
   const actions = new AbortController();
   const listen = { signal: actions.signal };
   const sourceFields = () => ({
@@ -721,12 +758,172 @@ function render({ model, el }) {
     chemical_state: optional("state-index") ?? value("state"),
   });
 
+  const ownerDocument = el.ownerDocument;
+  const draftStores = ownerDocument[Symbol.for("pharmacophoremt.panel-drafts")] ??= new Map();
+  const draftFields = 'input[id]:not([type="file"], #pharmt-prepared-limit), textarea[id]:not([readonly]), select[id]';
+  let workspaceDraft = null;
+  let pageDraft = null;
+  function restoreDraft(scope) {
+    if (workspaceDraft || !scope) return false;
+    workspaceDraft = draftStores.get(scope) ?? {model: "", pages: {}};
+    draftStores.set(scope, workspaceDraft);
+    pageDraft = workspaceDraft.pages[page] ??= {fields: {}, open: {}};
+    modelExpanded = pageDraft.modelExpanded !== false;
+    for (const field of queryAll(draftFields)) {
+      const previous = pageDraft.fields[field.id];
+      if (previous === undefined) continue;
+      if (field.type === "checkbox") field.checked = previous;
+      else if (field.tagName !== "SELECT" || Array.from(field.options).some(option => option.value === previous)) {
+        field.value = previous;
+      }
+    }
+    for (const details of queryAll("details")) {
+      const name = details.id || details.querySelector(":scope > summary")?.textContent.trim();
+      if (name && name in pageDraft.open) details.open = pageDraft.open[name];
+    }
+    showGeometry();
+    updateConsensusControls();
+    resetValidationReview();
+    applySourceMethod();
+    return true;
+  }
+  function saveDraft() {
+    if (!pageDraft) return;
+    pageDraft.modelExpanded = modelExpanded;
+    for (const field of panel.querySelectorAll(draftFields)) {
+      pageDraft.fields[field.id] = field.type === "checkbox" ? field.checked : field.value;
+    }
+    for (const details of panel.querySelectorAll("details")) {
+      const name = details.id || details.querySelector(":scope > summary")?.textContent.trim();
+      if (name) pageDraft.open[name] = details.open;
+    }
+  }
+
   function fill(selector, rows, chosen, placeholder = "Choose " + selector) {
     const select = find(selector);
-    const current = chosen ?? select.value;
+    const current = chosen ?? (select.value || pageDraft?.fields[select.id]);
     select.replaceChildren(new Option(placeholder, ""));
     for (const row of rows) select.add(new Option(row.label, row.id));
     if (rows.some(row => row.id === current)) select.value = current;
+  }
+
+  let modelRows = [];
+  let modelOverlays = [];
+  let inspectedModel = null;
+  let modelExpanded = true;
+
+  function rowButton(text, handler, key) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.dataset.focusKey = key;
+    button.addEventListener("click", () => {
+      if (mounted && panel.contains(button)) handler();
+    });
+    return button;
+  }
+
+  function renderModels() {
+    const list = find("model-rows");
+    const inspector = find("model-inspector");
+    const filter = find("model-filter");
+    const selected = value("model");
+    const focus = list.contains(ownerDocument.activeElement) ? ownerDocument.activeElement.dataset.focusKey : null;
+    inactive.append(inspector);
+    inspector.hidden = true;
+    find("model-filter-field").hidden = modelRows.length < 2 && !filter.value;
+    const expression = filter.value.trim().toLowerCase();
+    const matches = modelRows.filter(row => row.label.toLowerCase().includes(expression));
+    const empty = find("model-empty");
+    empty.hidden = matches.length > 0;
+    empty.textContent = modelRows.length ? "No models match the search." : "Open a native JSON model or add a site.";
+    list.replaceChildren(...matches.map(row => {
+      const item = document.createElement("li");
+      const line = document.createElement("div");
+      line.className = "pharmt-list-row";
+      const expanded = row.id === selected && modelExpanded;
+      const choose = rowButton(row.label, () => {
+        saveDraft();
+        modelExpanded = row.id !== value("model") || !modelExpanded;
+        find("model").value = row.id;
+        find("model").dispatchEvent(new Event("input", {bubbles: true}));
+        if (workspaceDraft) workspaceDraft.model = row.id;
+        updateModelInspector();
+        renderModels();
+      }, `model:${row.id}`);
+      choose.className = "pharmt-row-title";
+      choose.dataset.modelId = row.id;
+      choose.setAttribute("aria-expanded", String(expanded));
+      if (expanded) choose.setAttribute("aria-controls", inspector.id);
+      const overlay = modelOverlays.find(item => item.id === row.id);
+      line.append(choose, rowButton("Show", () => {
+        send("show_registered_model", {model_id: row.id});
+      }, `show:${row.id}`));
+      if (overlay) line.append(rowButton("Hide", () => send("hide_overlay", {overlay_id: overlay.id}), `hide:${row.id}`));
+      item.classList.toggle("pharmt-selected", expanded);
+      item.append(line);
+      if (expanded) {
+        inspector.hidden = false;
+        item.append(inspector);
+      }
+      return item;
+    }));
+    if (focus) [...list.querySelectorAll("[data-focus-key]")]
+      .find(button => button.dataset.focusKey === focus)?.focus({preventScroll: true});
+  }
+
+  function renderSiteRows(rows) {
+    const modelId = value("model");
+    const overlay = modelOverlays.find(row => row.id === modelId);
+    const list = find("site-rows");
+    const focus = list.contains(ownerDocument.activeElement) ? ownerDocument.activeElement.dataset.focusKey : null;
+    list.replaceChildren(...rows.map(row => {
+      const item = document.createElement("li");
+      const line = document.createElement("div");
+      line.className = "pharmt-list-row";
+      const name = document.createElement("span");
+      name.className = "pharmt-row-title";
+      name.textContent = `${row.index} · ${row.features.join(", ")} · ${row.shape}`;
+      line.append(name);
+      if (overlay?.site_indices.includes(row.index)) {
+        for (const [label, action] of [["Show", "show_overlay_site"], ["Hide", "hide_overlay_site"], ["Focus", "focus_overlay_site"]]) {
+          const button = rowButton(label, () => send(action, {overlay_id: modelId, site_index: row.index}), `site:${row.index}:${action}`);
+          button.setAttribute("aria-label", `${label} site ${row.index}`);
+          line.append(button);
+        }
+      }
+      item.append(line);
+      return item;
+    }));
+    if (focus) [...list.querySelectorAll("[data-focus-key]")]
+      .find(button => button.dataset.focusKey === focus)?.focus({preventScroll: true});
+  }
+
+  function updateModelInspector() {
+    const selected = value("model");
+    if (!modelExpanded || selected === inspectedModel) return;
+    inspectedModel = selected;
+    inspectedSites = [];
+    find("sites").textContent = "";
+    find("site-summary").hidden = true;
+    renderSiteRows([]);
+    if (selected) send("inspect_model", {model_id: selected});
+  }
+
+  let inspectedSites = [];
+  function updateModels(msg) {
+    modelRows = msg.models;
+    modelOverlays = msg.overlays;
+    if (msg.selected) modelExpanded = true;
+    updateModelInspector();
+    if (msg.inspected_model === value("model")) {
+      inspectedSites = msg.site_rows;
+      const summary = find("site-summary");
+      summary.hidden = msg.site_count === inspectedSites.length && msg.site_count > 0;
+      summary.textContent = msg.site_count ? `Showing ${inspectedSites.length} of ${msg.site_count} sites. Use Python for the full model.` : "No interaction sites.";
+    }
+    renderSiteRows(inspectedSites);
+    renderModels();
   }
 
   function onState(msg) {
@@ -747,6 +944,10 @@ function render({ model, el }) {
       if (trajectoryView?.handle === msg.id) showTrajectory({...trajectoryView, handle: null});
     }
     if (msg?.type !== "phmt-workspace") return;
+    hasMolecularSource = msg.has_molecular_source ?? true;
+    find("source-context").hidden = hasMolecularSource;
+    const restored = restoreDraft(msg.panel_scope);
+    applySourceMethod();
     placedInspector.update(msg);
     scoreInspector.update(msg);
     if (msg.model_comparison_request === modelComparisonRequest ||
@@ -759,10 +960,13 @@ function render({ model, el }) {
     if (msg.frame_score !== undefined) showFrameScore(msg.frame_score);
     find("site-placement").hidden = !msg.site_placement_available;
     if (msg.placement_status !== undefined) find("placement-status").textContent = msg.placement_status;
-    fill("model", msg.models, msg.selected);
+    const selected = (restored && workspaceDraft.model) || msg.selected || value("model")
+      || workspaceDraft?.model || msg.models[0]?.id;
+    fill("model", msg.models, selected);
+    if (workspaceDraft) workspaceDraft.model = value("model");
     find("site-centers").hidden = !msg.site_picking_available;
-    el.querySelector('[data-action="show_site_centers"]').disabled = !msg.models.length;
-    el.querySelector('[data-action="clear_site_centers"]').disabled = !msg.site_centers_active;
+    query('[data-action="show_site_centers"]').disabled = !msg.models.length;
+    query('[data-action="clear_site_centers"]').disabled = !msg.site_centers_active;
     const picked = msg.picked_site;
     find("picked-site").textContent = picked
       ? `${picked.model_name || "Untitled"} · Site ${picked.site_index}\n${picked.features.join(", ")} · ${picked.shape} · ${picked.essential ? "essential" : "optional"} · weight ${picked.weight}`
@@ -772,6 +976,7 @@ function render({ model, el }) {
     );
     fill("candidate", msg.models);
     fill("overlay", msg.overlays, msg.overlay);
+    if (page === "models") updateModels(msg);
     const modelIds = new Set(msg.models.map(row => row.id));
     fill("project-overlay", msg.overlays.filter(row => modelIds.has(row.id)), undefined, "Choose an overlay (optional)");
     const priorRun = value("run");
@@ -869,7 +1074,7 @@ function render({ model, el }) {
         find("prepared-plan").textContent = msg.prepared_plan;
       }
       find("prepared-progress").textContent = msg.prepared_text;
-    } else if (preparedSection.open && selectedPrepared && previousPrepared !== selectedPrepared) {
+    } else if (page === "screening" && preparedSection.open && selectedPrepared && previousPrepared !== selectedPrepared) {
       send("prepared_status", {prepared_id: selectedPrepared});
     }
     updatePreparedControls();
@@ -883,7 +1088,9 @@ function render({ model, el }) {
       find("last-placed").textContent = msg.last_placed ?? "";
       find("last-placed").hidden = !msg.last_placed;
     }
-    if (msg.sites !== undefined) find("sites").textContent = msg.sites;
+    if (msg.sites !== undefined && (!msg.inspected_model || msg.inspected_model === value("model"))) {
+      find("sites").textContent = msg.sites;
+    }
     if (msg.progress !== undefined) find("progress").textContent = msg.progress;
     if (msg.recipe !== undefined) {
       find("recipe").value = msg.recipe;
@@ -895,6 +1102,7 @@ function render({ model, el }) {
     if (msg.review !== undefined && (msg.review_request === undefined || msg.review_request === reviewRequest)) {
       reviewToken = msg.review;
       confirm.disabled = !reviewToken;
+      applySourceMethod();
     }
     if (msg.download) {
       const url = URL.createObjectURL(new Blob([msg.download], { type: "application/json" }));
@@ -914,12 +1122,12 @@ function render({ model, el }) {
   function showProjectView(view) {
     projectView = view;
     find("project-view").hidden = !view;
-    for (const button of el.querySelectorAll("[data-project-destination]")) {
+    for (const button of queryAll("[data-project-destination]")) {
       button.hidden = !view?.destinations.includes(button.dataset.projectDestination);
     }
   }
 
-  for (const button of el.querySelectorAll("[data-project-destination]")) {
+  for (const button of queryAll("[data-project-destination]")) {
     button.addEventListener("click", async () => {
       if (!projectView) return;
       button.disabled = true;
@@ -937,21 +1145,21 @@ function render({ model, el }) {
   function updatePreparedControls() {
     const selected = value("prepared");
     const current = preparedState?.run_id === selected ? preparedState : null;
-    el.querySelector('[data-action="review_prepared"]').disabled = !selected;
-    el.querySelector('[data-action="stop_prepared"]').disabled =
+    query('[data-action="review_prepared"]').disabled = !selected;
+    query('[data-action="stop_prepared"]').disabled =
       !current?.active || current.phase === "stopping";
-    el.querySelector('[data-action="inspect_prepared"]').disabled =
+    query('[data-action="inspect_prepared"]').disabled =
       !current?.saved || current.active;
     find("prepared-export").hidden = !current?.saved || current.active;
     find("prepared-launch").hidden = !preparedReview;
-    el.querySelector('[data-action="start_prepared"]').disabled =
+    query('[data-action="start_prepared"]').disabled =
       !preparedReview || !selected || current?.active || current?.phase === "complete";
   }
 
   function updateRunComparison() {
     const baseline = value("baseline-run");
     const comparison = value("comparison-run");
-    el.querySelector('[data-action="compare_saved"]').disabled =
+    query('[data-action="compare_saved"]').disabled =
       comparing || !cohortText || !baseline || !comparison || baseline === comparison || !value("run-criterion");
   }
 
@@ -966,8 +1174,8 @@ function render({ model, el }) {
 
   function updateRankControls() {
     const disabled = !value("run") || !value("work-criterion");
-    el.querySelector('[data-action="rank_saved_work"]').disabled = disabled;
-    el.querySelector('[data-action="plot_saved_work"]').disabled = disabled;
+    query('[data-action="rank_saved_work"]').disabled = disabled;
+    query('[data-action="plot_saved_work"]').disabled = disabled;
   }
 
   function bindRankingChart(prefix, onSelect) {
@@ -1055,9 +1263,9 @@ function render({ model, el }) {
       label: (ranked ? `${index + 1}. Score ${row.ranking_score} · ` : "") +
         `${row.work_key} · ${row.source_key} · ${row.occurrence_key}`,
     })), rows[0]?.work_key, "Choose a work item");
-    el.querySelector('[data-page-step="-1"]').disabled = !workPage?.offset;
-    el.querySelector('[data-page-step="1"]').disabled = workPage?.next_offset == null;
-    el.querySelector('[data-action="inspect_saved_work"]').disabled = !rows.length;
+    query('[data-page-step="-1"]').disabled = !workPage?.offset;
+    query('[data-page-step="1"]').disabled = workPage?.next_offset == null;
+    query('[data-action="inspect_saved_work"]').disabled = !rows.length;
   }
 
   function resetSavedWork() {
@@ -1494,7 +1702,7 @@ function render({ model, el }) {
       pageModelComparison(modelComparison?.scope, modelComparison?.[direction + "_offset"]);
     }, listen);
   }
-  for (const button of el.querySelectorAll("[data-show-comparison-model]")) {
+  for (const button of queryAll("[data-show-comparison-model]")) {
     button.addEventListener("click", () => {
       if (!modelComparison) return;
       send("show_comparison_model", {
@@ -1683,8 +1891,8 @@ function render({ model, el }) {
     }
   }, listen);
 
-  const replayButton = el.querySelector('[data-action="replay_recipe"]');
-  const replayFields = [...el.querySelectorAll("[data-replay-role]")];
+  const replayButton = query('[data-action="replay_recipe"]');
+  const replayFields = [...queryAll("[data-replay-role]")];
   const replayedRanking = bindRankingChart("replayed-ranking", workKey => {
     replayRankedWorkKey = workKey;
     replayedWorkRecipe(null);
@@ -1832,7 +2040,7 @@ function render({ model, el }) {
 
   function showGeometry() {
     const geo = value("geometry");
-    for (const label of el.querySelectorAll("[data-geometry]")) {
+    for (const label of queryAll("[data-geometry]")) {
       const field = label.dataset.geometry;
       label.hidden = !(
         (field === "radius" && ["sphere", "sphere and vector", "disk", "cylinder"].includes(geo))
@@ -1849,7 +2057,26 @@ function render({ model, el }) {
   find("anchor").addEventListener("change", showGeometry, listen);
   const reviewTasks = ["review_build", "review_evaluate", "review_receptor", "review_complex",
     "review_consensus", "review_rigid_pose", "review_frame_scores"];
-  for (const id of ["selection", "state", "state-index", "model", "source-snapshot",
+  let hasMolecularSource = false;
+  const sourceMethods = page === "build" ? [
+    ["review_build", "Ligand"], ["review_consensus", "Ligand consensus"],
+    ["review_receptor", "Receptor region"], ["review_complex", "Stored interactions"],
+  ] : [
+    ["review_evaluate", "Placed pose"], ["review_rigid_pose", "Rigid fitting"],
+    ["review_frame_scores", "Structure scores"],
+  ];
+  const sourceMethod = find("source-method");
+  for (const [id, label] of sourceMethods) sourceMethod.add(new Option(label, id));
+  function applySourceMethod() {
+    for (const field of queryAll("[data-source-fields]")) field.hidden = field.dataset.sourceFields !== sourceMethod.value;
+    for (const id of reviewTasks) {
+      const button = query(`[data-action="${id}"]`);
+      button.hidden = id !== sourceMethod.value;
+      button.classList.toggle("pharmt-primary", !button.hidden && confirm.disabled);
+    }
+  }
+  applySourceMethod();
+  for (const id of ["source-method", "selection", "state", "state-index", "model", "source-snapshot",
     "donor-offsets", "aromatic-offsets", "projection-radius", "max-models", "interaction-names",
     "ligands", "consensus-method", "aligned-frame", "min-support", "consensus-tolerance",
     "pose-trials", "conformer-frames"]) {
@@ -1857,6 +2084,8 @@ function render({ model, el }) {
       reviewRequest += 1;
       confirm.disabled = true;
       reviewToken = null;
+      if (id === "source-method") find("result").textContent = "";
+      applySourceMethod();
     }, listen);
   }
   function updateConsensusControls() {
@@ -1912,7 +2141,7 @@ function render({ model, el }) {
   const preparedSection = find("prepared").closest("details");
   preparedSection.addEventListener("toggle", () => {
     const id = value("prepared");
-    if (preparedSection.open && id) send("prepared_status", {prepared_id: id});
+    if (page === "screening" && preparedSection.open && id) send("prepared_status", {prepared_id: id});
   }, listen);
   function resetPrepared() {
     preparedReview = null;
@@ -1928,12 +2157,12 @@ function render({ model, el }) {
     updatePreparedControls();
     if (value("prepared")) send("prepared_status", {prepared_id: value("prepared")});
   }, listen);
-  const preparedPoll = setInterval(() => {
+  const preparedPoll = page === "screening" ? setInterval(() => {
     const id = value("prepared");
     if (id && preparedState?.active && id === preparedState.run_id && preparedSection.open) {
       send("prepared_status", {prepared_id: id});
     }
-  }, 2000);
+  }, 2000) : null;
   find("file").addEventListener("change", async () => {
     const file = find("file").files[0];
     if (!file) return;
@@ -1971,7 +2200,7 @@ function render({ model, el }) {
       if (mounted) bindingImport.disabled = false;
     }
   }, listen);
-  for (const button of el.querySelectorAll('[data-action]:not([data-action="prepare_compared_pose"], [data-action="prepare_loo_pose"])')) {
+  for (const button of queryAll('[data-action]:not([data-action="prepare_compared_pose"], [data-action="prepare_loo_pose"])')) {
     button.addEventListener("click", () => {
       const id = button.dataset.action;
       const payload = {
@@ -2157,6 +2386,13 @@ function render({ model, el }) {
   }
   showGeometry();
   updatePreparedControls();
+  find("model").addEventListener("change", () => {
+    if (workspaceDraft) workspaceDraft.model = value("model");
+  }, listen);
+  if (page === "models") find("model-filter").addEventListener("input", () => {
+    saveDraft();
+    renderModels();
+  }, listen);
   renderBtn.addEventListener("click", onRender);
   clearBtn.addEventListener("click", onClear);
   model.on("msg:custom", onState);
@@ -2164,6 +2400,7 @@ function render({ model, el }) {
   model.send({ type: "action", id: "refresh_pharmacophore", payload: {} });
   applyState(state);
   return () => {
+    saveDraft();
     mounted = false;
     clearInterval(preparedPoll);
     actions.abort();
@@ -2177,107 +2414,110 @@ export default { render };
 
 _CSS = """
 .pharmt-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 8px;
-  font-size: 13px;
-  font-family: sans-serif;
-}
-.pharmt-summary {
-  min-height: 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.pharmt-empty {
-  font-size: 11px;
-  opacity: 0.5;
-  font-style: italic;
-}
-.pharmt-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-}
-.pharmt-feat {
-  text-transform: capitalize;
-  opacity: 0.8;
-}
-.pharmt-count {
-  font-weight: 600;
-}
-.pharmt-actions {
-  display: flex;
-  gap: 6px;
-}
-.pharmt-btn {
-  padding: 5px 10px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 13px;
-}
-.pharmt-btn--primary {
-  background: #3a7bd5;
-  color: #fff;
-}
-.pharmt-btn--secondary {
-  background: transparent;
-  border: 1px solid #555;
-  color: inherit;
-}
-.pharmt-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.pharmt-status {
-  font-size: 11px;
-  min-height: 16px;
-}
-.pharmt-status--ok    { color: #4caf50; }
-.pharmt-status--error { color: #f44336; }
-.pharmt-status--busy  { opacity: 0.7; }
-.pharmt-panel .pharmt-task { border-top: 1px solid currentColor; padding: 6px 0; }
-.pharmt-panel .pharmt-task summary { cursor: pointer; font-weight: 600; }
-.pharmt-panel .pharmt-task label { display: block; margin: 5px 0; }
-.pharmt-panel .pharmt-task [hidden] { display: none; }
-.pharmt-panel .pharmt-actions { flex-wrap: wrap; }
-.pharmt-panel .pharmt-task :is(button, select, input, textarea) {
+  --pharmt-text: #f4f4f5;
+  --pharmt-muted: rgba(244, 244, 245, .74);
+  --pharmt-border: rgba(255, 255, 255, .10);
+  --pharmt-accent: #a5b4fc;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 2px 4px 8px 0;
+  color: var(--pharmt-text);
+  color-scheme: dark;
   font: inherit;
-  color: inherit;
-  color-scheme: light dark;
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-  border-radius: 4px;
-  padding: 3px 6px;
-  background: color-mix(in srgb, currentColor 5%, transparent);
-  max-width: 100%;
-  box-sizing: border-box;
+  font-size: 12px;
+  line-height: 1.4;
 }
-.pharmt-panel .pharmt-task button { cursor: pointer; }
-.pharmt-panel .pharmt-task button:disabled { opacity: 0.5; cursor: default; }
-.pharmt-panel .pharmt-task :focus-visible { outline: 2px solid #498deb; outline-offset: 2px; }
-.pharmt-panel textarea { width: 100%; }
+.pharmt-panel *, .pharmt-panel *::before { box-sizing: border-box; }
+.pharmt-panel :is(p, pre, ul) { margin: 0; }
+.pharmt-panel :is(.pharmt-card, .pharmt-task, .pharmt-stack, .pharmt-inspector) {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.pharmt-panel .pharmt-card {
+  padding: 10px;
+  border: 1px solid var(--pharmt-border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .03);
+}
+.pharmt-panel .pharmt-task { border-top: 1px solid var(--pharmt-border); padding-top: 8px; }
+.pharmt-panel details { min-width: 0; }
+.pharmt-panel details:not([open]) > :not(summary) { display: none; }
+.pharmt-panel details[open] > summary { margin-bottom: 6px; }
+.pharmt-panel details[open] > :not(summary) + :not(summary) { margin-top: 6px; }
+.pharmt-panel summary { cursor: pointer; font-weight: 600; }
+.pharmt-panel .pharmt-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 8px;
+  align-items: end;
+  min-width: 0;
+}
+.pharmt-panel label { display: grid; gap: 4px; min-width: 0; }
+.pharmt-panel label:has(input[type="checkbox"]) { display: flex; align-items: center; gap: 6px; }
+.pharmt-panel :is(button, input, select, textarea) { font: inherit; color: inherit; min-width: 0; }
+.pharmt-panel :is(input:not([type="checkbox"]), select, textarea) {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--pharmt-border);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .04);
+}
+.pharmt-panel input[type="checkbox"] { margin: 0; accent-color: var(--pharmt-accent); }
+.pharmt-panel option { background: #25262d; color: var(--pharmt-text); }
+.pharmt-panel button {
+  justify-self: start;
+  min-height: 24px;
+  padding: 4px 8px;
+  border: 1px solid var(--pharmt-border);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .06);
+  cursor: pointer;
+}
+.pharmt-panel button.pharmt-primary { border-color: rgba(165, 180, 252, .42); background: rgba(129, 140, 248, .18); }
+.pharmt-panel button:not(:disabled):hover { background: rgba(255, 255, 255, .13); }
+.pharmt-panel :disabled { opacity: .48; cursor: not-allowed; }
+.pharmt-panel :focus-visible { outline: 2px solid var(--pharmt-accent); outline-offset: 1px; }
+.pharmt-panel :is(.pharmt-actions, .pharmt-list-row) { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.pharmt-panel .pharmt-note, .pharmt-panel [role="status"] { color: var(--pharmt-muted); overflow-wrap: anywhere; }
+.pharmt-panel .pharmt-report { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pharmt-panel :is([role="status"], pre, .pharmt-list, .pharmt-stack):empty { display: none; }
+.pharmt-panel .pharmt-status--error { color: #fca5a5; }
+.pharmt-panel .pharmt-status--ok { color: #86efac; }
+.pharmt-panel .pharmt-list { list-style: none; padding: 0; min-width: 0; }
+.pharmt-panel .pharmt-list li { border-bottom: 1px solid var(--pharmt-border); }
+.pharmt-panel .pharmt-list-row { padding: 4px 6px; }
+.pharmt-panel .pharmt-row-title { flex: 1 1 8rem; text-align: left; overflow-wrap: anywhere; }
+.pharmt-panel button.pharmt-row-title { border-color: transparent; background: transparent; font-weight: 600; }
+.pharmt-panel .pharmt-selected > .pharmt-list-row {
+  background: rgba(165, 180, 252, .10);
+  box-shadow: inset 2px 0 var(--pharmt-accent);
+}
+.pharmt-panel .pharmt-inspector { margin: 0 6px 6px 14px; }
+.pharmt-panel .pharmt-inspector .pharmt-list-row { padding-inline: 0; }
 .pharmt-panel pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
-.pharmt-panel .pharmt-ranking-bars { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 4px; }
+.pharmt-panel .pharmt-ranking-bars { list-style: none; padding: 0; display: grid; gap: 4px; }
 .pharmt-panel .pharmt-ranking-bars button {
   width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(2.5rem, 1.5fr) max-content;
   align-items: center; gap: 6px; text-align: left;
 }
-.pharmt-panel .pharmt-ranking-bars button[aria-current] { border-color: #498deb; }
+.pharmt-panel .pharmt-ranking-bars button[aria-current] { border-color: var(--pharmt-accent); }
 .pharmt-panel .pharmt-ranking-bars span:first-child { overflow-wrap: anywhere; }
 .pharmt-panel .pharmt-ranking-bars meter { width: 100%; }
-.pharmt-panel .pharmt-evidence-table { overflow-x: auto; }
-.pharmt-panel .pharmt-evidence-table :is(th, td):not(:nth-child(4)) { white-space: nowrap; }
-.pharmt-panel .pharmt-evidence-table td:nth-child(4) { overflow-wrap: anywhere; }
-.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table, .pharmt-evidence-table) table { border-collapse: collapse; width: 100%; margin: 0.6rem 0; }
-.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table, .pharmt-evidence-table) caption { text-align: left; font-weight: 600; }
-.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table, .pharmt-evidence-table) :is(th, td) { text-align: left; padding: 0.25rem; border-bottom: 1px solid currentColor; }
+.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table, .pharmt-evidence-table) { min-width: 0; overflow-x: auto; }
+.pharmt-panel :is(#pharmt-run-comparison, .pharmt-comparison-table, .pharmt-evidence-table) table {
+  border-collapse: collapse; width: 100%; margin-block: 6px; font-variant-numeric: tabular-nums;
+}
+.pharmt-panel table caption { text-align: left; font-weight: 600; }
+.pharmt-panel table :is(th, td) { text-align: left; padding: 4px; border-bottom: 1px solid var(--pharmt-border); }
+.pharmt-panel table th { color: var(--pharmt-muted); }
+.pharmt-panel [hidden] { display: none !important; }
 """
 
 
 class PharmacophMTPharmacophorePanel(AddonPanelWidget):
-    _esm: str = _ESM
+    _esm: str = _ESM.replace("__PHARMT_PAGE__", "models")
     _css: str = _CSS
     read_only_actions = (
         "refresh_pharmacophore",
@@ -2403,12 +2643,25 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         models = [
             {
                 "id": key,
-                "label": f"{model.name or 'Untitled'} · {model.n_interaction_sites} sites",
+                "label": (
+                    f"{model.name or 'Untitled'} · {model.n_interaction_sites} "
+                    f"{'site' if model.n_interaction_sites == 1 else 'sites'}"
+                ),
             }
             for key, model in workspace._models.items()
         ]
         overlays = [
-            {"id": key, "label": overlay["name"]}
+            {
+                "id": key,
+                "label": overlay["name"],
+                "site_indices": sorted(
+                    {
+                        record["index"]
+                        for record in overlay["records"]
+                        if record["index"] < 30
+                    }
+                ),
+            }
             for key, overlay in workspace._overlays.items()
         ]
         runs = []
@@ -2456,6 +2709,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
         self.send(
             {
                 "type": "phmt-workspace",
+                "panel_scope": workspace._panel_scope,
+                "has_molecular_source": getattr(workspace._view(), "molsys", None)
+                is not None,
                 "models": models,
                 "overlays": overlays,
                 "runs": runs,
@@ -2667,6 +2923,9 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             }
         elif action in {"save_project", "open_project"}:
             state = self._project_action(workspace, action, values)
+        elif action == "show_registered_model":
+            workspace.scene._show_registered_model(self._selected(model_id))
+            state = self._shown(workspace, model_id)
         elif action == "show_model":
             opacity = values.get("overlay_opacity")
             workspace.scene.show(
@@ -2697,7 +2956,19 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 )
             if "binding_site" in summary:
                 sites.append(self._binding_site_summary(summary["binding_site"]))
-            state = {"sites": "\n".join(sites) if sites else "No interaction sites."}
+            state = {
+                "sites": "\n".join(sites) if sites else "No interaction sites.",
+                "inspected_model": model_id,
+                "site_count": summary["n_sites"],
+                "site_rows": [
+                    {
+                        "index": index,
+                        "features": site["features"],
+                        "shape": site["shape"],
+                    }
+                    for index, site in enumerate(summary["sites"][:30])
+                ],
+            }
         elif action == "inspect_saved":
             run = workspace._saved_runs[self._selected(values.get("run_id"))]
             progress = run["progress"]
@@ -3408,7 +3679,10 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             receipt["models"] = [
                 {
                     "id": str(index),
-                    "label": f"{model.name or 'Untitled'} · {model.n_interaction_sites} sites",
+                    "label": (
+                        f"{model.name or 'Untitled'} · {model.n_interaction_sites} "
+                        f"{'site' if model.n_interaction_sites == 1 else 'sites'}"
+                    ),
                 }
                 for index, model in enumerate(models)
             ]
@@ -4922,3 +5196,19 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
             "status": "idle",
             "error": None,
         }
+
+
+class PharmacophoreBuildPanel(PharmacophMTPharmacophorePanel):
+    _esm = _ESM.replace("__PHARMT_PAGE__", "build")
+
+
+class PharmacophoreEvaluatePanel(PharmacophMTPharmacophorePanel):
+    _esm = _ESM.replace("__PHARMT_PAGE__", "evaluate")
+
+
+class PharmacophoreScreeningPanel(PharmacophMTPharmacophorePanel):
+    _esm = _ESM.replace("__PHARMT_PAGE__", "screening")
+
+
+class PharmacophoreResultsPanel(PharmacophMTPharmacophorePanel):
+    _esm = _ESM.replace("__PHARMT_PAGE__", "results")

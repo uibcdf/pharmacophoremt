@@ -56,6 +56,43 @@ async function remount(){
  await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]:not([data-molsysviewer-result] *)').click();
  await page.locator('.pharmt-panel').waitFor();
 }
+async function openTab(id, target=page){
+ const pageName = id === 'pharmacophore' ? 'models' : id;
+ const container = typeof target.page === 'function'
+  ? target.locator('xpath=ancestor::*[descendant::*[@data-molsysviewer-addon-header-host]][1]')
+  : target;
+ const body = container.locator(`.pharmt-panel[data-pharmt-page="${pageName}"]`);
+ if (!await body.isVisible()) {
+  const tab = `[data-molsysviewer-addon-panel-tab="${id}"]`;
+  await container.locator(container === target ? `${tab}:not([data-molsysviewer-result] *)` : tab).click();
+ }
+ await body.waitFor();
+}
+const taskPanels = {
+ 'Add a site':'pharmacophore', 'Compare models':'pharmacophore', 'Curate a variant':'pharmacophore',
+ 'Manage scene overlays':'pharmacophore', 'Site evidence and display settings':'pharmacophore',
+ 'Open a BindingSite association':'pharmacophore', 'Save and reopen a project':'pharmacophore',
+ 'Prepared library screening':'screening', 'Saved screening runs':'results',
+ 'Replay a recipe':'results', 'Validate prepared ligands':'results',
+};
+async function openTask(name, target=page){
+ if (taskPanels[name]) await openTab(taskPanels[name], target);
+ const summary = (typeof target.page === 'function' ? target : target.locator('.pharmt-panel')).getByText(name,{exact:true});
+ if (!await summary.evaluate(node => node.closest('details').open)) await summary.click();
+}
+async function openSource(action, target=page){
+ await openTab(['review_build','review_consensus','review_receptor','review_complex'].includes(action) ? 'build' : 'evaluate', target);
+ await target.locator('#pharmt-source-method').selectOption(action);
+}
+async function chooseModel(id, target=page){
+ const select = target.locator('#pharmt-model');
+ if (await select.isVisible()) {
+  await select.selectOption(id);
+ } else {
+  const row = target.locator(`[data-model-id="${id}"]`);
+  if (await row.getAttribute('aria-expanded') !== 'true') await row.click();
+ }
+}
 async function confirmReviewedAction(){
  const confirm = page.locator('[data-action="confirm_source"]');
  await page.waitForFunction(() => !document.querySelector('[data-action="confirm_source"]').disabled);
@@ -74,8 +111,7 @@ async function clickPlotFrame(svg, sample){
  await svg.click({position:point});
 }
 async function inspectConsensusAndPoses(){
- await page.getByText('Build and evaluate',{exact:true}).click();
- await page.getByText('Ligand consensus',{exact:true}).click();
+ await openSource('review_consensus');
  await page.locator('#pharmt-ligands').fill('atom_index < 8\natom_index >= 8 and atom_index < 16');
  await page.locator('#pharmt-aligned-frame').check();
  await page.locator('[data-action="review_consensus"]').click();
@@ -84,8 +120,8 @@ async function inspectConsensusAndPoses(){
  const consensus=await cell('',"[model.n_interaction_sites for model in view.addons.pharmacophoremt._models.values()]");
  assert.ok(consensus.length===1 && consensus[0]>=3);
  results.push({control:'aligned consensus from two prepared selections',consensus});
+ await openSource('review_rigid_pose');
  await page.locator('#pharmt-selection').fill('atom_index >= 16');
- await page.getByText('Fit a ligand pose',{exact:true}).click();
  await page.locator('#pharmt-conformer-frames').fill('0');
  await page.locator('[data-action="review_rigid_pose"]').click();
  await confirmReviewedAction();
@@ -105,7 +141,7 @@ async function inspectConsensusAndPoses(){
  await page.locator('.jp-Notebook canvas').last().screenshot({path:base+'/fitted-pose.png'});
  results.push({control:'fitted pose and query in an independent notebook view',result});
  await remount();
- await page.getByText('Build and evaluate',{exact:true}).click();
+ await openSource('review_rigid_pose');
  await page.locator('#pharmt-poses').waitFor({state:'visible'});
  assert.deepEqual(await cell('', '[record["state"] for record in host.records()]'), ['shown']);
  await cell('host.close(pose_id)', 'host.records()');
@@ -126,7 +162,7 @@ const preparedCases = {
 };
 async function inspectPreparedRun(expected){
  const openPrepared = async () => {
-  await page.getByText('Prepared library screening',{exact:true}).click();
+  await openTask('Prepared library screening');
   await page.waitForFunction(name => document.querySelector('#pharmt-prepared option:checked')?.text === name, expected.name);
  };
  const progress = page.locator('#pharmt-prepared-progress');
@@ -165,7 +201,6 @@ async function inspectPreparedRun(expected){
 
 async function inspectRecoverableScreening(){
  page.setDefaultTimeout(22000);
- const section = page.getByText('Prepared library screening',{exact:true});
  const prepared = page.locator('#pharmt-prepared');
  const progress = page.locator('#pharmt-prepared-progress');
  const start = page.getByRole('button',{name:'Start or resume screening',exact:true});
@@ -197,7 +232,7 @@ async function inspectRecoverableScreening(){
   return {receipt,rows:raw.toString().trim().split('\n').map(row=>JSON.parse(row))};
  };
 
- await section.click();
+ await openTask('Prepared library screening');
  await prepared.locator('option:checked').filter({hasText:'Recoverable propane'}).waitFor({state:'attached'});
  const runId = await prepared.inputValue();
  const originalPlan = await review();
@@ -240,7 +275,7 @@ async function inspectRecoverableScreening(){
  await page.locator('canvas').last().waitFor({state:'visible'});
  await cell('view.set_panel_mode("addons", expanded=True)', 'True');
  await selectAddonOn(page);
- await section.click();
+ await openTask('Prepared library screening');
  await page.getByText('Reopen a prepared run',{exact:true}).click();
  await page.getByLabel('Run folder on Python host',{exact:true}).fill('recoverable-prepared');
  await page.getByLabel('Allow the bounded local worker',{exact:true}).check();
@@ -249,7 +284,7 @@ async function inspectRecoverableScreening(){
  assert.equal(await prepared.inputValue(),runId);
  await progress.filter({hasText:'1 failed · 2 pending'}).waitFor();
  await inspect.click();
- await page.getByText('Saved screening runs',{exact:true}).click();
+ await openTask('Saved screening runs');
  await page.getByText('Browse saved work items',{exact:true}).click();
  await page.waitForFunction(() => document.querySelector('#pharmt-work-criterion')?.value === 'checked_pose_coverage@1');
  assert.equal(await page.getByRole('button',{name:'Rank observed scores',exact:true}).isEnabled(),true);
@@ -338,7 +373,7 @@ async function compareModels(){
   '    send_to_view(message)',
   'view._send = capture_focus',
  ].join('\n'), 'ids');
- await page.getByText('Compare models',{exact:true}).click();
+ await openTask('Compare models');
  const revisions = page.locator('#pharmt-model');
  await revisions.selectOption(reference);
  await page.getByLabel('Candidate',{exact:true}).selectOption(candidate);
@@ -383,7 +418,7 @@ async function compareModels(){
 }
 
 async function compareSavedRuns(){
- await page.getByText('Saved screening runs',{exact:true}).click();
+ await openTask('Saved screening runs');
  await page.getByText('Compare two saved runs',{exact:true}).click();
  await page.getByLabel('Baseline run',{exact:true}).selectOption({label:'Baseline control'});
  await page.getByLabel('Comparison run',{exact:true}).selectOption({label:'Comparison control'});
@@ -448,7 +483,7 @@ async function compareSavedRuns(){
 
  const moved = base+'/notebooks/relocated-comparison.sqlite3';
  fs.copyFileSync(base+'/notebooks/comparison.sqlite3', moved);
- await page.getByText('Replay a recipe',{exact:true}).click();
+ await openTask('Replay a recipe');
  await page.locator('#pharmt-replay-file').setInputFiles(base+'/notebooks/paired-recipe.json');
  await page.getByText('Relocated files',{exact:true}).click();
  await page.locator('[data-replay-role="comparison"] input').fill('relocated-comparison.sqlite3');
@@ -483,7 +518,7 @@ async function inspectFloatingLeaveOneOut(){
  await cell('view.set_panel_mode("addons", expanded=True)', 'True');
  await selectAddonOn(page);
  const panel = page.locator('.pharmt-panel');
- await panel.getByText('Validate prepared ligands',{exact:true}).click();
+ await openTask('Validate prepared ligands', panel);
  await panel.getByLabel('Validation method',{exact:true}).selectOption('loo');
  await panel.locator('#pharmt-validation-aligned').check();
  const active = panel.getByLabel('Active ligand selections, one per line',{exact:true});
@@ -540,7 +575,7 @@ async function inspectFloatingLeaveOneOut(){
 
  await cell('host.close(restored["id"])\nview.set_structure(0)\nview.set_panel_mode("addons", expanded=True)', 'True');
  await selectAddonOn(page);
- if (!await active.isVisible()) await panel.getByText('Validate prepared ligands',{exact:true}).click();
+ if (!await active.isVisible()) await openTask('Validate prepared ligands', panel);
  await runCohort([0,3,9]);
  await report.filter({hasText:'0 of 3 retrieved'}).waitFor();
  await chart.waitFor({state:'detached'});
@@ -556,7 +591,7 @@ async function inspectFloatingRetrospective(){
  await cell('view.set_panel_mode("addons", expanded=True)', 'True');
  await selectAddonOn(page);
  const panel = page.locator('.pharmt-panel');
- await panel.getByText('Validate prepared ligands',{exact:true}).click();
+ await openTask('Validate prepared ligands', panel);
  await panel.locator('#pharmt-model').selectOption({index:1});
  const selections = [0,3,6,9].map(index => `atom_index >= ${index} and atom_index < ${index + 3}`);
  await panel.getByLabel('Active ligand selections, one per line',{exact:true}).fill(selections.slice(0,3).join('\n'));
@@ -633,7 +668,7 @@ async function inspectFloatingRetrospective(){
 }
 
 async function validateCohortAndPlot(){
- await page.getByText('Validate prepared ligands',{exact:true}).click();
+ await openTask('Validate prepared ligands');
  await page.locator('#pharmt-model').selectOption({index:1});
  const selections = [0,3,6,9].map(index => `atom_index >= ${index} and atom_index < ${index + 3}`);
  await page.getByLabel('Active ligand selections, one per line',{exact:true}).fill(selections.slice(0,3).join('\n'));
@@ -788,7 +823,7 @@ async function inspectLinkedFrameScores(){
  await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
  await page.getByTitle('Dock panel (Split)',{exact:true}).click();
  await page.getByTitle('Float panel',{exact:true}).waitFor({state:'visible'});
- await page.getByText('Build and evaluate',{exact:true}).click();
+ await openSource('review_frame_scores');
  await page.locator('#pharmt-model').selectOption({index:1});
  await page.locator('#pharmt-selection').fill('atom_index < 3');
  await page.getByRole('button',{name:'Review structure scores',exact:true}).click();
@@ -857,7 +892,7 @@ async function inspectLinkedFrameScores(){
  await page.screenshot({path:base+'/linked-frame-scores.png'});
 
  await remount();
- await page.getByText('Build and evaluate',{exact:true}).click();
+ await openSource('review_frame_scores');
  await page.waitForFunction(() => document.querySelector('#pharmt-frame-report')?.textContent?.includes('Structure 2 · Validation query · coverage 1'));
  await page.getByRole('button',{name:'Clear structure scores',exact:true}).click();
  await card.waitFor({state:'detached'});
@@ -870,10 +905,11 @@ async function inspectPortableFrameScores(){
  if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
  await addons.click();
  await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
- await page.getByText('Build and evaluate',{exact:true}).click();
+ await openSource('review_frame_scores');
  await page.locator('#pharmt-model').selectOption({index:1});
  await page.locator('#pharmt-selection').fill('atom_index < 3');
- await page.getByLabel('Save molecular snapshot for replay',{exact:true}).fill('score-source.h5msm');
+ await openTask('Replay options');
+ await page.getByLabel('Save molecular snapshot',{exact:true}).fill('score-source.h5msm');
  await page.getByRole('button',{name:'Review structure scores',exact:true}).click();
  await page.locator('#pharmt-result').filter({hasText:'all 3 loaded structures'}).waitFor();
  await confirmReviewedAction();
@@ -884,7 +920,7 @@ async function inspectPortableFrameScores(){
  assert.equal(await page.locator('[data-molsysviewer-datacard^="pharmacophoremt:frame-scores:"]').count(),0);
  await cell('view.set_structure(2)', 'view.current_structure_index');
  fs.renameSync(base+'/notebooks/score-source.h5msm',base+'/notebooks/relocated-trajectory.h5msm');
- await page.getByText('Replay a recipe',{exact:true}).click();
+ await openTask('Replay a recipe');
  await page.getByLabel('Recipe JSON',{exact:true}).setInputFiles(base+'/notebooks/frame-score-recipe.json');
  await page.getByText('Relocated files',{exact:true}).click();
  await page.locator('[data-replay-role="source"] input').fill('relocated-trajectory.h5msm');
@@ -917,15 +953,16 @@ async function inspectPortableFrameScores(){
 async function selectAddonOn(target){
  const addTab = '[data-molsysviewer-addon-workspace-tab=pharmacophoremt]';
  await target.waitForFunction(selector => {
-  if (document.querySelector('#pharmt-render')?.getClientRects().length) return true;
+  if (document.querySelector('.pharmt-panel')?.getClientRects().length) return true;
   if (document.querySelector(selector)?.getClientRects().length) return true;
   const addons = [...document.querySelectorAll('button')].find(button =>
     button.textContent.trim()==='Add-ons' && button.getClientRects().length);
   if (addons) addons.click();
   return false;
  }, addTab);
- if (!await target.locator('#pharmt-render').isVisible()) await target.locator(addTab).click();
- await target.locator('#pharmt-render').waitFor();
+ if (!await target.locator('.pharmt-panel').isVisible()) await target.locator(addTab).click();
+ await target.locator('.pharmt-panel').waitFor();
+ await openTab('pharmacophore', target);
 }
 
 async function openAddonPanelPopup(){
@@ -987,8 +1024,8 @@ async function inspectHostPopups(){
  ].join('\n'), '[old_panel in ph._panels, canvas_panel in ph._panels, retired_callback in view._frame_change_callbacks]');
  assert.deepEqual(endpoints,[true,true,true]);
  const inspect = async (target, model) => {
-  await target.locator('#pharmt-model').selectOption(model);
-  await target.getByRole('button',{name:'Inspect sites',exact:true}).click();
+  await chooseModel(model, target);
+  await openTask('Site evidence and display settings', target);
  };
  await inspect(panel,first);
  const buffered = await cell([
@@ -1063,9 +1100,9 @@ async function inspectPlacedPoseEvidence(revision, sourceIdentity, initial) {
   `built = ph.models.add(${query}, name="Evaluated EST query")`,
   'manual = ph.models.add(observed, name="Observed EST interface")',
  ].join('\n'), '[built, manual]', 60000);
- await page.getByText('Build and evaluate',{exact:true}).click();
+ await openSource('review_evaluate');
  await page.locator('#pharmt-selection').fill('group_name == "EST"');
- await revision.selectOption(built);
+ await chooseModel(built);
  await page.getByRole('button',{name:'Review placed pose',exact:true}).click();
  await confirmReviewedAction();
  await page.locator('#pharmt-result').filter({hasText:'matched · fit 1.0'}).waitFor();
@@ -1076,7 +1113,7 @@ async function inspectPlacedPoseEvidence(revision, sourceIdentity, initial) {
  assert.equal(await table.locator('tbody tr').count(),14);
  assert.equal(await table.getByRole('columnheader',{name:'Distance (nm)'}).count(),1);
  assert.equal(Number(await ring.locator('td').last().innerText()),0);
- await revision.selectOption(manual);
+ await chooseModel(manual);
  const status = page.locator('#pharmt-placed-status');
  await page.getByRole('button',{name:'Show evaluated query',exact:true}).click();
  await status.filter({hasText:'Showing the evaluated query.'}).waitFor();
@@ -1144,18 +1181,20 @@ async function inspectEralphaComplex(){
  const external = await revision.inputValue();
  console.log('ERα external overlay opened');
 
- await page.getByText('Build and evaluate',{exact:true}).click();
+ await openTask('Add a site');
+ await openTask('Molecular selection and state');
  await page.locator('#pharmt-selection').fill('group_name == "EST"');
- await page.getByText('Add a site',{exact:true}).click();
  await page.locator('#pharmt-name').fill('Manual EST center');
  await page.locator('#pharmt-geometry').selectOption('sphere');
  await page.locator('#pharmt-feature').selectOption('hydrophobicity');
  await page.locator('#pharmt-anchor').check();
  await page.getByRole('button',{name:'Add site',exact:true}).click();
- await revision.locator('option:checked').filter({hasText:'Manual EST center · 1 sites'}).waitFor({state:'attached'});
+ await revision.locator('option:checked').filter({hasText:'Manual EST center · 1 site'}).waitFor({state:'attached'});
  const manual = await revision.inputValue();
  console.log('ERα manual site placed');
 
+ await openSource('review_build');
+ await page.locator('#pharmt-selection').fill('group_name == "EST"');
  await page.getByRole('button',{name:'Review ligand query',exact:true}).click();
  await page.locator('#pharmt-result').filter({hasText:'44 atoms'}).waitFor();
  await confirmReviewedAction();
@@ -1165,7 +1204,7 @@ async function inspectEralphaComplex(){
  console.log('ERα native ligand query built');
 
 
- await page.getByRole('button',{name:'Inspect sites',exact:true}).click();
+ await openTask('Site evidence and display settings');
  await page.locator('#pharmt-sites').filter({hasText:'aromatic ring · disk'}).waitFor();
  const glyph = await cell([
    `active_model = ph.models.get(${JSON.stringify(built)})`,
@@ -1178,6 +1217,9 @@ async function inspectEralphaComplex(){
  assert.ok(glyph[2] > 1 - 1e-10);
  results.push({control:'loaded the external interface, added a site anchored to EST and displayed the native ligand disk with its expected normal',glyph});
 
+ await openSource('review_evaluate');
+ await page.locator('#pharmt-selection').fill('group_name == "EST"');
+ await openTask('Replay options');
  await page.locator('#pharmt-source-snapshot').fill('est-capture.h5msm');
  await page.getByRole('button',{name:'Review placed pose',exact:true}).click();
  await confirmReviewedAction();
@@ -1186,18 +1228,19 @@ async function inspectEralphaComplex(){
  assert.equal(placed.operation,'evaluate');
  assert.equal(placed.options.selection.length,44);
  console.log('ERα placed evaluation downloaded');
- await page.getByText('Curate a variant',{exact:true}).click();
+ await openTask('Curate a variant');
  await page.getByLabel('Variant name',{exact:true}).fill('EST wider site 0');
  await page.locator('#pharmt-edit-radius').fill('0.2');
  await page.getByRole('button',{name:'Create variant',exact:true}).click();
  await revision.locator('option:checked').filter({hasText:'EST wider site 0 · 14 sites'}).waitFor({state:'attached'});
  const variant = await revision.inputValue();
+ await openTask('Site evidence and display settings');
  const saved = await downloadRecipe(page.getByRole('button',{name:'Download JSON',exact:true}),'est-variant.json');
  assert.equal(saved.name,'EST wider site 0');
  assert.ok(fs.statSync(base+'/notebooks/est-variant.json').size > 1024**2);
  const before = await cell('', '[len(ph._models),view.shapes.tags()]');
  for (let reopen=0;reopen<2;reopen++) {
-  await revision.selectOption(built);
+  await chooseModel(built);
   await upload.setInputFiles(base+'/notebooks/est-variant.json');
   await revision.locator('option:checked').filter({hasText:'EST wider site 0 · 14 sites'}).waitFor({state:'attached'});
   assert.equal(await revision.inputValue(),variant);
@@ -1213,7 +1256,7 @@ async function inspectEralphaComplex(){
  assert.deepEqual(check[8],[external,manual,built,variant].sort());
  assert.equal(new Set(check[9]).size,4);
  results.push({control:'evaluated EST against the original query, then reopened the downloaded variant twice with no duplicate revision or glyph', atomCount:4047, fit:check[2], assignments:check[3], variantBytes:fs.statSync(base+'/notebooks/est-variant.json').size});
- await page.getByText('Replay a recipe',{exact:true}).click();
+ await openTask('Replay a recipe');
  await page.getByLabel('Recipe JSON',{exact:true}).setInputFiles(base+'/notebooks/est-placed-recipe.json');
  await page.getByRole('button',{name:'Replay recipe',exact:true}).click();
  await page.locator('#pharmt-replay-report').filter({hasText:'matched · fit 1.0'}).waitFor();
@@ -1243,8 +1286,8 @@ async function inspectSourceReplacement(){
   'evaluation_guard.start()',
  ].join('\n'), '[query, id(view.molsys)]');
  await selectAddonOn(page);
- await page.locator('#pharmt-model').selectOption(modelId);
- await page.getByText('Build and evaluate',{exact:true}).click();
+ await chooseModel(modelId);
+ await openSource('review_evaluate');
  await page.locator('#pharmt-selection').fill('all');
  const review = page.getByRole('button',{name:'Review placed pose',exact:true});
  const confirm = page.getByRole('button',{name:'Run reviewed operation',exact:true});
@@ -1401,7 +1444,7 @@ async function inspectPickedSiteCenters(){
   'view.on_click(events.append)',
  ].join('\n'), 'revision');
  await openPanel();
- await page.locator('#pharmt-model').selectOption(modelId);
+ await chooseModel(modelId);
  await show.click();
  await centerStatus.filter({hasText:'Click a site center'}).waitFor();
  await cell([
@@ -1431,9 +1474,9 @@ async function inspectPickedSiteCenters(){
  await page.bringToFront();
  await cell('view.shapes.resolve(first_render["site_pick"]["shape_reference"]).focus(duration="0 ms", extra_radius="1.2 nm")', 'True');
  await popup.bringToFront();
- await popup.locator('#pharmt-model').waitFor();
+ await popup.locator('.pharmt-panel').waitFor();
  await popup.getByTitle('Close (Esc)',{exact:true}).click();
- await popup.locator('#pharmt-model').waitFor({state:'hidden'});
+ await popup.locator('.pharmt-panel').waitFor({state:'hidden'});
  await pickSiteCenter(popup,-20,'0');
  await page.bringToFront();
  await openPanel();
@@ -1488,7 +1531,7 @@ async function placeSitesOnWorkPlane(){
  }
  await cell('ph = view.addons.pharmacophoremt\nview.set_panel_mode("addons", expanded=True)', 'view.molsys is None');
  await selectAddonOn(page);
- await page.getByText('Add a site',{exact:true}).click();
+ await openTask('Add a site');
  await page.getByText('Place on a work plane',{exact:true}).click();
  await page.locator('#pharmt-name').fill('Placed acceptor');
  await page.locator('#pharmt-geometry').selectOption('sphere');
@@ -1589,10 +1632,10 @@ async function inspectStudioShapeHistory(){
  const upload = page.locator('#pharmt-file');
  const model = page.locator('#pharmt-model');
  await upload.setInputFiles(base+'/notebooks/primary.json');
- await model.locator('option:checked').filter({hasText:'Primary · 1 sites'}).waitFor({state:'attached'});
+ await model.locator('option:checked').filter({hasText:'Primary · 1 site'}).waitFor({state:'attached'});
  const primary = await model.inputValue();
  await upload.setInputFiles(base+'/notebooks/secondary.json');
- await model.locator('option:checked').filter({hasText:'Secondary · 1 sites'}).waitFor({state:'attached'});
+ await model.locator('option:checked').filter({hasText:'Secondary · 1 site'}).waitFor({state:'attached'});
  const secondary = await model.inputValue();
  const [old, other, references] = await cell([
   `primary, secondary = ${JSON.stringify([primary,secondary])}`,
@@ -1614,6 +1657,7 @@ async function inspectStudioShapeHistory(){
  const overlay = page.locator('#pharmt-overlay');
  const status = page.locator('#pharmt-overlay-status');
  const focus = page.getByRole('button',{name:'Focus site',exact:true});
+ await openTask('Manage scene overlays');
  await overlay.selectOption(primary);
  await page.locator('#pharmt-overlay-site').fill('0');
  await focus.click();
@@ -1631,6 +1675,7 @@ async function inspectStudioShapeHistory(){
  if (references.every(Boolean)) {
   await openAddon();
   for (const key of [primary,secondary]) {
+   await openTask('Manage scene overlays');
    await overlay.selectOption(key);
    await page.locator('#pharmt-overlay-site').fill('0');
    await focus.click();
@@ -1644,6 +1689,7 @@ async function inspectStudioShapeHistory(){
   await sceneAction('undo');
   await shapeRow(rename).waitFor();
   await openAddon();
+  await openTask('Manage scene overlays');
   await overlay.selectOption(primary);
   await page.locator('#pharmt-overlay-site').fill('0');
   await page.getByRole('button',{name:'Hide site',exact:true}).click();
@@ -1660,11 +1706,12 @@ async function inspectStudioShapeHistory(){
    `    replacement = view.shapes.add_sphere(center="[0, 0, 0] nm", radius="0.2 nm", tag=${JSON.stringify(rename)}, layer_tag=original_handles[0].layer_tag)`,
   ].join('\n'), 'replacement.reference != references[0]'),true);
   await openAddon();
+  await openTask('Manage scene overlays');
   await overlay.selectOption(primary);
   await page.locator('#pharmt-overlay-site').fill('0');
   await focus.click();
   await status.filter({hasText:'Show this site before focusing it.'}).waitFor();
-  await model.selectOption(primary);
+  await chooseModel(primary);
   await page.getByRole('button',{name:'Show',exact:true}).click();
   await page.locator('#pharmt-work-status').filter({hasText:'Display: sphere'}).waitFor();
   const safe = await cell([
@@ -1677,11 +1724,12 @@ async function inspectStudioShapeHistory(){
  }
 
  await openAddon();
+ await openTask('Manage scene overlays');
  await overlay.selectOption(primary);
  await page.locator('#pharmt-overlay-site').fill('0');
  await focus.click();
  await status.filter({hasText:'Studio restored or replaced graphics'}).waitFor({timeout:7000});
- await model.selectOption(primary);
+ await chooseModel(primary);
  await page.getByRole('button',{name:'Show',exact:true}).click();
  await page.locator('#pharmt-work-status').filter({hasText:'Studio restored or replaced graphics'}).waitFor({timeout:7000});
  assert.deepEqual(await cell('', 'sorted(view.shapes.tags())'),restored[0]);
@@ -1689,7 +1737,7 @@ async function inspectStudioShapeHistory(){
  await page.locator(`[data-molsysviewer-shape-delete="${rename}"]`).click();
  await shapeRow(rename).waitFor({state:'detached'});
  await openAddon();
- await model.selectOption(primary);
+ await chooseModel(primary);
  await page.getByRole('button',{name:'Show',exact:true}).click();
  await page.locator('#pharmt-work-status').filter({hasText:'Display: sphere'}).waitFor();
  const recovered = await cell('', `[len(ph._models), len(view.shapes.tags()), view.shapes.contains(${JSON.stringify(other)}), view.shapes.contains("unrelated-control"), view.shapes.contains(${JSON.stringify(rename)})]`);
@@ -1702,7 +1750,7 @@ async function inspectBindingSiteAssociation(){
   '[view.molsys.get_n_atoms(), len(view.shapes.tags()), len(ph._overlays), ph._frame_source_identity()]');
  assert.deepEqual(initial.slice(0,3),[3,3,1]);
  await selectAddonOn(page);
- await page.getByText('Open a BindingSite association',{exact:true}).click();
+ await openTask('Open a BindingSite association');
  const site = page.getByLabel('Saved BindingSite JSON',{exact:true});
  const hypothesis = page.getByLabel('Exact hypothesis JSON',{exact:true});
  const open = page.getByRole('button',{name:'Open association',exact:true});
@@ -1737,8 +1785,8 @@ async function inspectBindingSiteAssociation(){
  assert.deepEqual(shown[5],initial[3]);
  await page.locator('canvas').first().screenshot({path:base+'/binding-site-case-h.png'});
  await remount();
- await page.locator('#pharmt-model').selectOption(revision);
- await page.getByRole('button',{name:'Inspect sites',exact:true}).click();
+ await chooseModel(revision);
+ await openTask('Site evidence and display settings');
  await page.locator('#pharmt-sites').filter({hasText:'Retained projection source atoms [[1, 0]]'}).waitFor();
  assert.deepEqual(await cell('', '[len(ph._models),len(view.shapes.tags())]'),[1,4]);
  results.push({control:'Pharmacophore.show opened the original system and its linked overlay',atoms:initial[0]});
@@ -1766,20 +1814,35 @@ async function inspectEmptyCanvas(){
  await page.locator('#pharmt-file').setInputFiles(base+'/notebooks/canvas-model.json');
  await revision.locator('option:checked').filter({hasText:'Imported diagram · 2 sites'}).waitFor({state:'attached'});
  const imported = await revision.inputValue();
+ await page.getByRole('button',{name:'Focus site 0',exact:true}).waitFor();
+ await openSource('review_consensus');
+ await page.locator('#pharmt-ligands').fill('atom_index < 10');
+ await openSource('review_evaluate');
+ assert.equal(await page.locator('#pharmt-model').inputValue(),imported);
+ assert.equal(await page.locator('#pharmt-ligands').count(),0);
+ await openTab('screening');
+ await page.locator('#pharmt-prepared').waitFor();
+ await openTab('results');
+ await page.locator('#pharmt-run').waitFor();
+ await openTab('build');
+ assert.equal(await page.locator('#pharmt-source-method').inputValue(),'review_consensus');
+ assert.equal(await page.locator('#pharmt-ligands').inputValue(),'atom_index < 10');
+ await openTab('pharmacophore');
+ results.push({control:'Native task tabs retain the model and restore the local builder draft.'});
  const camera = await cell([
   'snapshot = view.camera.get_snapshot() or {}',
   'snapshot.update(position=[6, 8, 38], target=[1, 2, 3], up=[0, 1, 0])',
   'view.camera.set_snapshot(snapshot)',
  ].join('\n'), 'view.camera.get_snapshot()');
  const before = await captureCanvas('empty-imported.png');
- await page.getByText('Add a site',{exact:true}).click();
+ await openTask('Add a site');
  await page.locator('#pharmt-name').fill('Loose aromatic site');
  await page.locator('#pharmt-geometry').selectOption('disk');
  await page.locator('#pharmt-feature').selectOption('aromatic ring');
  await page.locator('#pharmt-center').fill('2, 4, 6');
  await page.locator('#pharmt-direction').fill('0, 1, 0');
  await page.getByRole('button',{name:'Add site',exact:true}).click();
- await revision.locator('option:checked').filter({hasText:'Loose aromatic site · 1 sites'}).waitFor({state:'attached'});
+ await revision.locator('option:checked').filter({hasText:'Loose aromatic site · 1 site'}).waitFor({state:'attached'});
  const loose = await revision.inputValue();
  const drawn = await cell(`loose_tag = ph._overlays[${JSON.stringify(loose)}]['records'][0]['tag']`,
   '[view.molsys is None, view.camera.get_snapshot(), [s["options"] for s in view.export_state()["shapes"] if s["tag"] == loose_tag]]');
@@ -1797,14 +1860,16 @@ async function inspectEmptyCanvas(){
    'snapshot.update(position=[2, 24, 6], target=[2, 4, 6], up=[0, 0, 1])',
    'view.camera.set_snapshot(snapshot)',
   ].join('\n'), `ph.models.export_json(${model})`);
-  await revision.selectOption(loose);
+  await chooseModel(loose);
+  await openTask('Site evidence and display settings');
   await page.getByLabel('Site body opacity',{exact:true}).fill('0.3');
-  const show = page.getByRole('button',{name:'Show',exact:true});
+  const show = page.getByRole('button',{name:'Apply display settings',exact:true});
   await show.click();
   await page.locator('#pharmt-work-status').filter({hasText:'Display: disk outline'}).waitFor();
   const outline = await captureCanvas('aromatic-disk-outline.png');
 
-  await revision.selectOption(loose);
+  await chooseModel(loose);
+  await openTask('Site evidence and display settings');
   await page.getByLabel('Site body opacity',{exact:true}).fill('0.3');
   await page.getByRole('checkbox',{name:'Fill aromatic disks'}).check();
   await show.click();
@@ -1823,6 +1888,7 @@ async function inspectEmptyCanvas(){
   return;
  }
 
+ await openTask('Manage scene overlays');
  await overlay.selectOption(loose);
  await page.locator('#pharmt-overlay-site').fill('0');
  const focusSite = page.getByRole('button',{name:'Focus site',exact:true});
@@ -1850,6 +1916,7 @@ async function inspectEmptyCanvas(){
  await page.getByRole('button',{name:'Hide',exact:true}).click();
  await remount();
  await revision.locator('option').filter({hasText:'Loose aromatic site'}).waitFor({state:'attached'});
+ await openTask('Manage scene overlays');
  await overlay.selectOption(loose);
  assert.equal(await cell('', 'next(s["hidden"] for s in view.export_state()["shapes"] if s["tag"] == loose_tag)'),true);
  await page.getByRole('button',{name:'Remove overlay',exact:true}).click();
@@ -1858,7 +1925,7 @@ async function inspectEmptyCanvas(){
  results.push({control:'an empty canvas displayed imported and authored geometry, preserved the selected camera and restored hidden state across panel remount', imported, loose});
 
  const panel = await openAddonPanelPopup();
- await panel.locator('#pharmt-model').selectOption(loose);
+ await chooseModel(loose, panel);
  await panel.getByRole('button',{name:'Show',exact:true}).click();
  await panel.locator('#pharmt-work-status').filter({hasText:'disk outline'}).waitFor();
  assert.deepEqual(await cell('', '[len(view.shapes.tags()), view.shapes.contains("unrelated-control")]'),[4,true]);
@@ -1874,7 +1941,7 @@ async function inspectEmptyCanvas(){
 }
 
 async function reopenWorkspaceProject(){
- await page.getByText('Save and reopen a project',{exact:true}).click();
+ await openTask('Save and reopen a project');
  const manifest = page.locator('#pharmt-project-path');
  const query = page.locator('#pharmt-project-query');
  const run = page.locator('#pharmt-project-run');
@@ -1905,7 +1972,7 @@ async function reopenWorkspaceProject(){
  await open.click();
  await status.filter({hasText:'Reopened the query and saved run browser:project'}).waitFor();
  assert.match(await page.locator('#pharmt-model option:checked').innerText(),/Original project query/);
- await page.getByText('Saved screening runs',{exact:true}).click();
+ await openTask('Saved screening runs');
  await page.getByRole('button',{name:'View saved progress',exact:true}).click();
  const progress = page.locator('#pharmt-progress').filter({hasText:'1 of 1 confirmed'});
  await progress.waitFor();
@@ -1947,7 +2014,7 @@ async function reopenSessionAndProject(){
  await addons.click();
  await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').last().click();
  const panel = page.locator('.pharmt-panel').last();
- await panel.getByText('Save and reopen a project',{exact:true}).click();
+ await openTask('Save and reopen a project', panel);
  await panel.locator('#pharmt-project-path').fill('project.json');
  await panel.getByLabel('Scene already contains the query overlay').check();
  const sceneExpr = '[view.shapes.tags(), view.current_structure_index, view.active_selection.atom_indices, view.selections.get("session-ligand").atom_indices]';
@@ -1959,7 +2026,7 @@ async function reopenSessionAndProject(){
  assert.match(await panel.locator('#pharmt-model option:checked').innerText(),/Original project query/);
  const retained = await cell('', sceneExpr);
  assert.deepEqual(retained,beforeProject);
- await panel.getByText('Saved screening runs',{exact:true}).click();
+ await openTask('Saved screening runs', panel);
  await panel.getByRole('button',{name:'View saved progress',exact:true}).click();
  const progress = panel.locator('#pharmt-progress').filter({hasText:'1 of 1 confirmed'});
  await progress.scrollIntoViewIfNeeded();
@@ -1975,7 +2042,7 @@ async function reopenLinkedSession(managed=false){
  if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
  await addons.click();
  await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
- await page.getByText('Save and reopen a project',{exact:true}).click();
+ await openTask('Save and reopen a project');
  const manifest = page.locator('#pharmt-project-path');
  const session = page.locator('#pharmt-project-session');
  const status = page.locator('#pharmt-project-status');
@@ -2043,7 +2110,7 @@ async function inspectSavedWorkPages(){
  if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
  await addons.click();
  await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
- await page.getByText('Saved screening runs',{exact:true}).click();
+ await openTask('Saved screening runs');
  await page.locator('#pharmt-run').selectOption({index:1});
  await page.getByText('Browse saved work items',{exact:true}).click();
  const pageLabel = page.locator('#pharmt-work-page');
@@ -2094,7 +2161,7 @@ async function inspectSavedWorkPages(){
   '    report = receiver.addons.pharmacophoremt.recipes.replay_file("rank-recipe.json")',
  ].join('\n'), '[report["status"], [row["outcome"]["ranking_score"] for row in report["result"]["records"]]]');
  assert.deepEqual(replayed,['replayed',[1,0]]);
- await page.getByText('Replay a recipe',{exact:true}).click();
+ await openTask('Replay a recipe');
  const replayButton = page.getByRole('button',{name:'Replay recipe',exact:true});
  const replayReport = page.locator('#pharmt-replay-report');
  await page.getByLabel('Recipe JSON',{exact:true}).setInputFiles(base+'/notebooks/rank-recipe.json');
@@ -2117,9 +2184,10 @@ async function captureAndReplayMolecularSource(){
  if (!await addons.isVisible()) await cell('view.set_panel_mode("addons", expanded=True)', 'True');
  await addons.click();
  await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
- await page.getByText('Build and evaluate',{exact:true}).click();
+ await openSource('review_build');
  await page.locator('#pharmt-selection').fill('all');
- await page.getByLabel('Save molecular snapshot for replay',{exact:true}).fill('captured.h5msm');
+ await openTask('Replay options');
+ await page.getByLabel('Save molecular snapshot',{exact:true}).fill('captured.h5msm');
  await page.getByRole('button',{name:'Review ligand query',exact:true}).click();
  await page.locator('#pharmt-result').filter({hasText:'Molecular snapshot · captured.h5msm'}).waitFor();
  await confirmReviewedAction();
@@ -2127,7 +2195,7 @@ async function captureAndReplayMolecularSource(){
  assert.equal(recipe.operation,'from_ligand');
  assert.deepEqual(recipe.options.selection,[0,1,2]);
  fs.renameSync(base+'/notebooks/captured.h5msm',base+'/notebooks/exact-relocated.h5msm');
- await page.getByText('Replay a recipe',{exact:true}).click();
+ await openTask('Replay a recipe');
  await page.getByLabel('Recipe JSON',{exact:true}).setInputFiles(base+'/notebooks/source-recipe.json');
  const replay = page.getByRole('button',{name:'Replay recipe',exact:true});
  const report = page.locator('#pharmt-replay-report');
@@ -2152,7 +2220,7 @@ async function finishRankedPreparedRun(){
  await cell('view.set_panel_mode("addons", expanded=True)', 'True');
  await selectAddonOn(page);
  const panel = page.locator('.pharmt-panel');
- await panel.getByText('Prepared library screening',{exact:true}).click();
+ await openTask('Prepared library screening', panel);
  await panel.getByRole('button',{name:'Review plan',exact:true}).click();
  await panel.getByRole('button',{name:'Start or resume screening',exact:true}).click();
  await panel.locator('#pharmt-prepared-progress').filter({hasText:'2 matched · 0 not matched'}).waitFor();
@@ -2162,7 +2230,7 @@ async function finishRankedPreparedRun(){
 async function inspectFloatingSavedRanking(){
  const panel = await finishRankedPreparedRun();
  await panel.locator('[data-action="inspect_prepared"]').click();
- await panel.getByText('Saved screening runs',{exact:true}).click();
+ await openTask('Saved screening runs', panel);
  await panel.getByText('Browse saved work items',{exact:true}).click();
  await panel.getByLabel('Ranking criterion',{exact:true}).selectOption('seeded_hit@1');
  const run = panel.locator('#pharmt-run');
@@ -2241,7 +2309,7 @@ async function inspectFloatingReplayedRanking(){
   'source_structure = view.current_structure_index',
  ].join('\n'), '[moved_run.is_file(), len(ph._saved_runs)]');
  assert.deepEqual(ready,[true,0]);
- await panel.getByText('Replay a recipe',{exact:true}).click();
+ await openTask('Replay a recipe', panel);
  await panel.locator('#pharmt-replay-file').setInputFiles(base+'/notebooks/replay-ranking.json');
  await panel.getByText('Relocated files',{exact:true}).click();
  await panel.locator('[data-replay-role="run"] input').fill('moved-ranked-rigid/results.sqlite3');
@@ -2279,7 +2347,7 @@ async function inspectFloatingReplayedRanking(){
  await chart.getByRole('status').filter({hasText:/differs from the recipe/}).waitFor();
  await cell('view.set_panel_mode("addons", expanded=True)', 'True');
  await selectAddonOn(page);
- if (!await replay.isVisible()) await panel.getByText('Replay a recipe',{exact:true}).click();
+ if (!await replay.isVisible()) await openTask('Replay a recipe', panel);
  await replay.click();
  await report.filter({hasText:'results.sqlite3 · changed'}).waitFor();
  await chart.waitFor({state:'detached'});
@@ -2295,12 +2363,12 @@ async function inspectRankedSavedPose(){
  await addons.click();
  await page.locator('[data-molsysviewer-addon-workspace-tab=pharmacophoremt]').click();
  const panel = page.locator('.pharmt-panel');
- await panel.getByText('Prepared library screening',{exact:true}).click();
+ await openTask('Prepared library screening', panel);
  await panel.getByRole('button',{name:'Review plan',exact:true}).click();
  await panel.getByRole('button',{name:'Start or resume screening',exact:true}).click();
  await panel.locator('#pharmt-prepared-progress').filter({hasText:'2 matched · 0 not matched'}).waitFor();
  await panel.locator('[data-action="inspect_prepared"]').click();
- await panel.getByText('Saved screening runs',{exact:true}).click();
+ await openTask('Saved screening runs', panel);
  const run = panel.locator('#pharmt-run');
  if (!await run.inputValue()) await run.selectOption({index:1});
  await panel.getByText('Browse saved work items',{exact:true}).click();
@@ -2360,7 +2428,7 @@ async function inspectRankedSavedPose(){
   'Path("prepared-comparison.json").write_text(json.dumps(paired))',
   'before_attachments = len(ph._saved_runs)',
  ].join('\n'), 'len(host.records())');
- await panel.getByText('Replay a recipe',{exact:true}).click();
+ await openTask('Replay a recipe', panel);
  await panel.locator('#pharmt-replay-file').setInputFiles(base+'/notebooks/ranking-recipe.json');
  await panel.getByText('Relocated files',{exact:true}).click();
  await panel.locator('[data-replay-role="run"] input').fill('moved-ranked-rigid/results.sqlite3');
@@ -2502,7 +2570,7 @@ try{
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'consensus_pose') {
   await inspectConsensusAndPoses();
  } else if (process.env.PHMT_BROWSER_SCENARIO === 'workspace') {
- await page.getByText('Add a site', {exact:true}).click();
+ await openTask('Add a site');
  await page.locator('#pharmt-geometry').selectOption('disk');
  await page.locator('#pharmt-feature').selectOption('aromatic ring');
  await page.locator('#pharmt-name').fill('Manual disk');
@@ -2528,13 +2596,15 @@ try{
   const opened=await cell('',"[len(view_phmt._models), len(view.shapes.tags()), view.shapes.contains('unrelated-control')]");
   assert.deepEqual(opened,[2,4,true]);
   if(models[1]){
-   await page.getByText('Build and evaluate',{exact:true}).click();
+   await openSource('review_build');
    await page.locator('#pharmt-selection').fill('all');
    await page.locator('[data-action="review_build"]').click();
    await page.locator('[data-action="confirm_source"]').waitFor();
    await page.waitForFunction(()=>!document.querySelector('[data-action="confirm_source"]').disabled);
    await page.locator('[data-action="confirm_source"]').click();
    await page.waitForFunction(()=>document.querySelector('#pharmt-result')?.textContent?.includes('Query with'));
+   await openSource('review_evaluate');
+   await page.locator('#pharmt-selection').fill('all');
    await page.locator('[data-action="review_evaluate"]').click();
    await page.waitForFunction(()=>!document.querySelector('[data-action="confirm_source"]').disabled);
    await page.locator('[data-action="confirm_source"]').click();
@@ -2643,9 +2713,9 @@ try{
  await page.screenshot({path:base+'/empty-model.png',fullPage:true});
  await cell('runtime.pharmacophore = None',stateExpr);
  await remount();
- await page.waitForFunction(()=>document.querySelector('#pharmt-summary')?.textContent?.includes('No pharmacophore loaded.'));
+ await page.locator('#pharmt-attached').waitFor({state:'hidden'});
  assert.equal(await page.locator('#pharmt-render').isDisabled(),true);
- results.push({control:'absent model is distinguished from empty input',summary:await page.locator('#pharmt-summary').innerText()});
+ results.push({control:'absent model is distinguished from an attached empty model',summary:await page.locator('#pharmt-model-empty').innerText()});
  await cell('runtime.pharmacophore = object()',stateExpr);
  await remount();
  await page.waitForFunction(()=>document.querySelector('#pharmt-summary')?.textContent?.includes('Unable to read pharmacophore.'));

@@ -12,6 +12,14 @@ and retry, Stop and recovery in a fresh view, ranking with the saved criterion,
 and the original pose for the selected occurrence. All four confirmations
 appeared in the JSONL export, which matched the native reader byte for byte.
 [Live workflow and evidence](pending_proposals/qualify_public_library_workflow.md#live-recoverable-screening--2026-11-28)
+
+PharmacophoreMT now presents Models, Build, Evaluate, Screening and Results
+as native tabs in the Studio/Add-ons card. Models starts with revision and
+site rows. Method choices reveal their own fields in Build and Evaluate.
+The pre-redesign source is recoverable at `e0cd86d`. All 78 focused addon tests
+passed, and Chrome/Jupyter exercised native model loading, site actions,
+the five tabs and draft recovery.
+[Studio presentation redesign](viewer_addon_redesign_plan.md#studio-presentation-redesign--2026-11-30)
 Prepared export receipts now download as canonical JSON text from the Python
 host. The configuration encoding is preserved in the downloaded file.
 [Receipt identity](pending_proposals/qualify_public_library_workflow.md#prepared-export-receipt-identity--2026-11-29)

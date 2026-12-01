@@ -181,6 +181,11 @@ subtests.
 The next full source and installed checkpoint remains under Forgejo #41.
 [Timed dispatch evidence](../receptor_ensemble_screening.md#timed-dispatch-on-native-181l-poses--2026-11-30)
 
+The Studio presentation redesign passed the 78 focused addon tests and a
+Chrome/JupyterLab walkthrough with an independent panel window. The full
+source and installed candidate still follow the checkpoint under Forgejo #41.
+[Addon redesign evidence](../viewer_addon_redesign_plan.md#studio-presentation-redesign--2026-11-30)
+
 ## Viewer work-plane placement — 2026-11-28
 
 The placement increment passed 176 scoped source cases and the live

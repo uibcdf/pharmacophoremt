@@ -319,6 +319,7 @@ class PharmacophoreWorkspace:
         self._last_panel_model_comparison = None
         self._frame_scores = None
         self._frame_score_tag = f"pharmacophoremt:frame-scores:{uuid4().hex}"
+        self._panel_scope = uuid4().hex
         self._panels = set()
         self.scene = Scene(self)
         self.models = Models(self)

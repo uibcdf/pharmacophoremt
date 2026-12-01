@@ -2,6 +2,50 @@
 
 Design for review, 2026-11-24.
 
+## Studio presentation redesign — 2026-11-30
+
+The baseline is `e0cd86d`. PharmacophoreMT registers **Models**, **Build**,
+**Evaluate**, **Screening** and **Results** in the host header. The existing
+`pharmacophore` panel ID remains the entry for Models. The active panel mounts
+its task controls while the shared action adapter resolves their native
+inputs and results. MolSysViewer supplies the tab navigation, dock and popup
+containers. [Panel declaration](../molsysviewer_pharmacophoremt/addon.py)
+
+Models opens native JSON and browses registered revisions by name. The active
+row expands to a bounded sample of native sites, with controls for each site's
+registered drawing. The companion disclosure retains exact site evidence,
+including BindingSite provenance, and the advanced display settings. Loose
+or caller-attached drawings keep their own controls and ownership. Build and
+Evaluate reveal only the selected method's options and keep source review
+and its pending action together. Screening holds the controls for a prepared
+request. Results holds the saved work, comparisons, validation and replay.
+[Cookbook](../docs/content/cookbook/viewer_addon.md)
+
+The shared stylesheet inherits host typography, uses scoped containers and
+lets fields and actions wrap at narrow widths. Input drafts and open
+disclosures are retained in memory by view, document and task. The active
+model selection follows the tasks in that document. Each mount acquires its
+own review and presentation handles. Pending reviews, uploaded files and
+unpresented views follow the widget lifetime. Durable results keep their
+existing workspace ownership.
+
+The focused source selection passed all 78 addon tests. Chrome 158 and
+JupyterLab on Python 3.14.10 exercised all five tabs, opened a native query
+on an empty canvas, focused and toggled one registered site after loading a
+prepared molecule, submitted a reviewed placed-pose evaluation and recovered
+the Build draft. The Models body fit the 320 px test container. A panel-only
+popup mounted Models and Build and retained a separate draft from the notebook.
+This used the local MolSysViewer checkout at `4f11fb4c` with its existing working changes
+and `viewer.js` SHA-256
+`bef63394af2750106a24d93aecec380feaa6ca22471eabdbe4982b88da6e0838`.
+MolSysMT was `a8bf1f17a`. The tests used one CPU and one numerical thread.
+The source selection took 46.83 s and peaked at 524,996 KiB RSS with a 3 GiB
+per-process limit. The standard Sphinx build passed with `-W`. With `-n -W`,
+both the baseline and the redesign reported the same 26 API type references.
+The browser used a separate profile and loopback Jupyter server. Logs and
+the live harness are in `build/phmt-addon-studio.GaCboPTF/`. Its `live-11.log`
+records the successful browser run, and `models-popup.png` shows its Models tab.
+
 ## Product goal
 
 The addon makes an existing MolSysViewer view a workspace for pharmacophore

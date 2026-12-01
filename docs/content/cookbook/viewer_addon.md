@@ -2,7 +2,7 @@
 
 PharmacophoreMT includes a MolSysViewer addon. Open the **Studio/Add-ons** card,
 select **Add-ons**, then choose **PharmacophoreMT** on a loaded view or an empty
-canvas. Use **Models and overlays** to open a native JSON model, inspect its
+canvas. Use **Models** to open a native JSON model, inspect its
 sites and control which representations appear in the scene. Opening a model
 preserves the molecule already on screen. Imported geometry is displayed in
 the coordinates in its file. Use a model already aligned with your system
@@ -15,9 +15,9 @@ window keeps its own model selection and site inspection. Rendering and
 clearing addon figures affect the shared molecular view. You can close
 either window and continue from the other one.
 
-To center the camera on a site, select its overlay, enter the zero-based site
-index shown by **Inspect sites**, and choose **Focus site**. Use **Show site**
-first if its glyph is hidden. From Python, call
+To center the camera on a site, open its model row and choose **Focus** next
+to the site. Use **Show** on the site row first if its glyph is hidden.
+**Manage scene overlays** also accepts a zero-based site index. From Python, call
 `ph.scene.focus_site(overlay_id, site_index=0)`. Accurate sphere and ring
 framing requires a MolSysViewer build that includes the
 [shape focus correction](https://git.uibcdf.org/MolI/molsysviewer/commit/d738842d08dc5371e969032454535eac3495658a).
@@ -30,8 +30,9 @@ identity. On earlier MolSysViewer builds, remove any conflicting restored
 graphics in **Studio → Shapes** before showing the model again.
 [Shape identity in MolSysViewer](https://git.uibcdf.org/MolI/molsysviewer/issues/375)
 
-To display filled aromatic disks, select a model, check **Fill aromatic
-disks**, and choose **Show**. Set **Site body opacity** to a value from 0
+To display filled aromatic disks, open **Site evidence and display settings**
+in the model row, check **Fill aromatic disks**, and choose **Apply display
+settings**. Set **Site body opacity** to a value from 0
 to 1, or leave it blank for the default. From Python, call
 `ph.scene.show(model_id, fill_aromatic_disks=True, alpha=0.3)`.
 The default display uses an oriented outline. Filled display requires
@@ -49,7 +50,7 @@ A Point uses a small marker whose size does
 not affect matching.
 
 On a prepared molecular system, enter a MolSysMT ligand selection or use
-the active atom selection. Under **Build and evaluate**, review the atoms,
+the active atom selection. In **Build** or **Evaluate**, review the atoms,
 structure and chemical-state policy before running ligand modeling or
 placed-pose evaluation. Choose a model revision before evaluating. The evaluation
 shows assignments, unfilled essential sites and exclusion clashes. The panel
@@ -125,10 +126,10 @@ association. Each file can be up to 2 MiB. Choose **Open association** to
 register the verified hypothesis as a model revision and read its original
 region, expanded recognition context and retained projection.
 
-Use **Show** under **Models and overlays** to draw the saved coordinates.
+Use **Show** next to the revision in **Models** to draw the saved coordinates.
 Superpose them on a system in the same coordinate system. Reopening the
-association in the same view selects its original revision. **Inspect
-sites** recovers the historical context for that revision. A fresh
+association in the same view selects its original revision. **Site evidence
+and display settings** recovers the historical context for that revision. A fresh
 molecular assessment is needed to establish applicability to a changed
 structure or chemical state.
 
@@ -149,16 +150,16 @@ ph.scene.show(revision)
 
 ## Build consensus and inspect poses
 
-In **Build and evaluate → Ligand consensus**, enter one MolSysMT selection
+In **Build**, choose **Ligand consensus** and enter one MolSysMT selection
 per prepared ligand in the visible structure. The selections must be distinct.
 Choose **Aligned to the first ligand** or **Aligned, alternative hypotheses**
 when the ligand coordinates are already aligned. **Rigid consensus** fits the
 ligands through the native solver. Review the support threshold, center tolerance and
 calculation bounds before running. Each hypothesis has its own revision, and
-**Inspect sites** shows which ligands support the consensus sites.
+**Site evidence and display settings** shows which ligands support the consensus sites.
 
 To compare positions, choose a query revision and enter the candidate
-selection under **Fit a ligand pose**. Leave the conformer list empty for the
+selection under **Evaluate → Rigid fitting**. Leave the conformer list empty for the
 current structure or enter up to eight zero-based structure indices for the same
 reviewed atoms. The report retains the status of each structure and distinguishes
 failed evaluations from unmatched poses. Choose **Original** or **Fitted**,
@@ -168,7 +169,7 @@ fit stays available when reopening the PharmacophoreMT panel on the same view.
 
 ### Inspect a placed pose
 
-Choose the query revision and ligand selection under **Build and evaluate**.
+Choose **Placed pose**, a query revision and the ligand selection in **Evaluate**.
 Review and confirm **Review placed pose** to evaluate the ligand at its
 current position. If you change the system, structure or selection after
 reviewing, the panel asks you to review again before running the operation.
@@ -193,7 +194,7 @@ selects the original atoms from the first assignment in that report.
 
 ## Compare two models site by site
 
-Choose the reference under **Models and overlays → Model revision** and the
+Choose the reference by opening its row in **Models** and the
 other model under **Compare models → Candidate**. Confirm that their coordinates
 use the same coordinate system. You can enter a center distance tolerance with
 units, such as `0.1 nm`. The default is `0.15 nm`. The native comparison uses positive
@@ -223,8 +224,8 @@ with the original molecular system loaded in `view`.
 
 ### Capture the exact molecular source
 
-In **Build and evaluate**, enter a new `.h5msm` path under **Save molecular
-snapshot for replay** before reviewing the operation. The review lists the
+In **Build** or **Evaluate**, open **Replay options** and enter a new `.h5msm`
+path in **Save molecular snapshot** before reviewing the operation. The review lists the
 resolved atom selection, original structure index and chemical state. **Run reviewed
 operation** captures the complete molecular system, reads it back and runs
 the native operation against that snapshot. Use **Download source recipe**
@@ -741,7 +742,7 @@ accepts evidence files up to 4 MiB with at most eight ligands.
 (explore-frame-scores-in-a-floating-plot)=
 ## Explore structure scores in a floating plot
 
-In **Add-ons → PharmacophoreMT → Build and evaluate**, select a model and
+In **Add-ons → PharmacophoreMT → Evaluate → Structure scores**, select a model and
 enter the candidate atom selection. Choose **Review structure scores** and then
 **Run reviewed operation**. The analysis uses the same selected atoms in
 every loaded structure. Click a point in the floating chart to show that
@@ -881,7 +882,7 @@ overlay in **Query overlay to manage after reopening** when saving the
 project. The add-on verifies that the overlay belongs to the saved query
 revision and that the session contains its exact shapes. The saved
 project can then attach those shapes as the query's overlay. In the new
-view, use **Models and overlays** to hide or show a site by index or
+view, use **Models** to hide or show a site by index or
 remove the complete overlay. The underlying query stays available.
 Python callers pass the overlay ID as `session_overlay_id` and can
 use the returned `report["overlay_id"]` in the new view.
