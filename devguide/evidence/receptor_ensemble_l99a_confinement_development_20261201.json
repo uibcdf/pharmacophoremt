@@ -1,0 +1,371 @@
+{
+  "schema": "pharmacophoremt.dev.l99a_ligand_confinement_development@1",
+  "source_commit_before_diagnostic_and_trial": "206ee08c94c19df3839b93ded978d9d683476cde",
+  "frozen_cohort_sha256": "896c59e5fb17fe1dc59c4cf776a5dda078ca9ae7fac4c7a512eca0e2f0f30aa2",
+  "plan_sha256": "22aa2a891c0ce9b128fb88e477e0525164c1964fd8b2f920da06e0bf8a45d1eb",
+  "original_comparison_ledger_sha256": "ae832e4900172df4a734f203cf65495ae41f7913e874c0dbd743b582877680dd",
+  "diagnostic_sha256": "f9eb0cf8fcf45ddec8c4c4bb12522e6cfad1da3f21b6faef51fed5f845860b7b",
+  "saved_matched_poses": {
+    "static": {
+      "binder": {
+        "matched_poses": 16,
+        "poses_with_heavy_atoms_outside": 8,
+        "ring_center_offset_median_nm": 0.21263111358918402,
+        "ring_center_offset_range_nm": [
+          0.15727232620543918,
+          0.3854335732572914
+        ],
+        "max_signed_face_offset_median_nm": 0.004484402759766942
+      },
+      "binding_not_detected": {
+        "matched_poses": 67,
+        "poses_with_heavy_atoms_outside": 13,
+        "ring_center_offset_median_nm": 0.24523260786115172,
+        "ring_center_offset_range_nm": [
+          0.13241315749932983,
+          0.3778393040542089
+        ],
+        "max_signed_face_offset_median_nm": -0.0522924502999218
+      }
+    },
+    "ensemble": {
+      "binder": {
+        "matched_poses": 19,
+        "poses_with_heavy_atoms_outside": 11,
+        "ring_center_offset_median_nm": 0.21273467636030555,
+        "ring_center_offset_range_nm": [
+          0.12057212614470689,
+          0.3854335732572914
+        ],
+        "max_signed_face_offset_median_nm": 0.01472733401274784
+      },
+      "binding_not_detected": {
+        "matched_poses": 60,
+        "poses_with_heavy_atoms_outside": 10,
+        "ring_center_offset_median_nm": 0.23894719667001546,
+        "ring_center_offset_range_nm": [
+          0.13241315749932983,
+          0.3778393040542089
+        ],
+        "max_signed_face_offset_median_nm": -0.051966126816308744
+      }
+    }
+  },
+  "development_paired_sha256": "5d4178de52c468d45219cf150aaf5dc69892e56d88c4696c42ba4da4187a5f79",
+  "development_report_sha256": "9672895931fefc11569981c4fd0e30fa8d0ca32fc1ce1240813cebf60a9fb6f1",
+  "development_outcomes_by_arm": {
+    "static": {
+      "attempted": 1440,
+      "failed": 0,
+      "missing": 0,
+      "baseline_matches": 56,
+      "envelope_matches": 45,
+      "max_dispatch_seconds": 2.6548660579137504
+    },
+    "ensemble": {
+      "attempted": 1440,
+      "failed": 0,
+      "missing": 0,
+      "baseline_matches": 61,
+      "envelope_matches": 49,
+      "max_dispatch_seconds": 2.519854353973642
+    }
+  },
+  "development_endpoints": {
+    "complete": true,
+    "lost_baseline_binders": {
+      "static": [],
+      "ensemble": []
+    },
+    "passes_development_gate": true,
+    "by_mode": {
+      "status": {
+        "static": {
+          "binder_recovery": {
+            "denominator": 9,
+            "hits": 9,
+            "negative_calls": 0,
+            "unresolved": 0,
+            "bounds": [
+              1.0,
+              1.0
+            ]
+          },
+          "false_positive_rate": {
+            "denominator": 6,
+            "hits": 5,
+            "negative_calls": 1,
+            "unresolved": 0,
+            "bounds": [
+              0.8333333333333334,
+              0.8333333333333334
+            ]
+          }
+        },
+        "ensemble": {
+          "binder_recovery": {
+            "denominator": 9,
+            "hits": 9,
+            "negative_calls": 0,
+            "unresolved": 0,
+            "bounds": [
+              1.0,
+              1.0
+            ]
+          },
+          "false_positive_rate": {
+            "denominator": 6,
+            "hits": 6,
+            "negative_calls": 0,
+            "unresolved": 0,
+            "bounds": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "envelope_status": {
+        "static": {
+          "binder_recovery": {
+            "denominator": 9,
+            "hits": 9,
+            "negative_calls": 0,
+            "unresolved": 0,
+            "bounds": [
+              1.0,
+              1.0
+            ]
+          },
+          "false_positive_rate": {
+            "denominator": 6,
+            "hits": 5,
+            "negative_calls": 1,
+            "unresolved": 0,
+            "bounds": [
+              0.8333333333333334,
+              0.8333333333333334
+            ]
+          }
+        },
+        "ensemble": {
+          "binder_recovery": {
+            "denominator": 9,
+            "hits": 9,
+            "negative_calls": 0,
+            "unresolved": 0,
+            "bounds": [
+              1.0,
+              1.0
+            ]
+          },
+          "false_positive_rate": {
+            "denominator": 6,
+            "hits": 5,
+            "negative_calls": 1,
+            "unresolved": 0,
+            "bounds": [
+              0.8333333333333334,
+              0.8333333333333334
+            ]
+          }
+        }
+      }
+    }
+  },
+  "development_compound_pose_matches": {
+    "ZINC00402617": {
+      "static": {
+        "native_matched_poses": 3,
+        "envelope_matched_poses": 2
+      },
+      "ensemble": {
+        "native_matched_poses": 3,
+        "envelope_matched_poses": 3
+      }
+    },
+    "ZINC00404216": {
+      "static": {
+        "native_matched_poses": 2,
+        "envelope_matched_poses": 2
+      },
+      "ensemble": {
+        "native_matched_poses": 2,
+        "envelope_matched_poses": 2
+      }
+    },
+    "ZINC00407029": {
+      "static": {
+        "native_matched_poses": 4,
+        "envelope_matched_poses": 2
+      },
+      "ensemble": {
+        "native_matched_poses": 5,
+        "envelope_matched_poses": 3
+      }
+    },
+    "ZINC00407030": {
+      "static": {
+        "native_matched_poses": 4,
+        "envelope_matched_poses": 3
+      },
+      "ensemble": {
+        "native_matched_poses": 4,
+        "envelope_matched_poses": 3
+      }
+    },
+    "ZINC02548198": {
+      "static": {
+        "native_matched_poses": 4,
+        "envelope_matched_poses": 2
+      },
+      "ensemble": {
+        "native_matched_poses": 4,
+        "envelope_matched_poses": 2
+      }
+    },
+    "workbook:10": {
+      "static": {
+        "native_matched_poses": 3,
+        "envelope_matched_poses": 1
+      },
+      "ensemble": {
+        "native_matched_poses": 4,
+        "envelope_matched_poses": 2
+      }
+    },
+    "workbook:12": {
+      "static": {
+        "native_matched_poses": 3,
+        "envelope_matched_poses": 3
+      },
+      "ensemble": {
+        "native_matched_poses": 4,
+        "envelope_matched_poses": 4
+      }
+    },
+    "workbook:122": {
+      "static": {
+        "native_matched_poses": 5,
+        "envelope_matched_poses": 5
+      },
+      "ensemble": {
+        "native_matched_poses": 6,
+        "envelope_matched_poses": 5
+      }
+    },
+    "workbook:123": {
+      "static": {
+        "native_matched_poses": 3,
+        "envelope_matched_poses": 1
+      },
+      "ensemble": {
+        "native_matched_poses": 3,
+        "envelope_matched_poses": 2
+      }
+    },
+    "workbook:127": {
+      "static": {
+        "native_matched_poses": 5,
+        "envelope_matched_poses": 5
+      },
+      "ensemble": {
+        "native_matched_poses": 6,
+        "envelope_matched_poses": 6
+      }
+    },
+    "workbook:129": {
+      "static": {
+        "native_matched_poses": 4,
+        "envelope_matched_poses": 4
+      },
+      "ensemble": {
+        "native_matched_poses": 5,
+        "envelope_matched_poses": 4
+      }
+    },
+    "workbook:130": {
+      "static": {
+        "native_matched_poses": 5,
+        "envelope_matched_poses": 4
+      },
+      "ensemble": {
+        "native_matched_poses": 5,
+        "envelope_matched_poses": 4
+      }
+    },
+    "workbook:136": {
+      "static": {
+        "native_matched_poses": 0,
+        "envelope_matched_poses": 0
+      },
+      "ensemble": {
+        "native_matched_poses": 1,
+        "envelope_matched_poses": 0
+      }
+    },
+    "workbook:50": {
+      "static": {
+        "native_matched_poses": 6,
+        "envelope_matched_poses": 6
+      },
+      "ensemble": {
+        "native_matched_poses": 5,
+        "envelope_matched_poses": 5
+      }
+    },
+    "workbook:58": {
+      "static": {
+        "native_matched_poses": 5,
+        "envelope_matched_poses": 5
+      },
+      "ensemble": {
+        "native_matched_poses": 4,
+        "envelope_matched_poses": 4
+      }
+    }
+  },
+  "tolerance_nm": 1e-13,
+  "resources": {
+    "python": "3.14.10",
+    "molsysmt": "be9aadc06",
+    "bindingmt": "d23fea52",
+    "logical_cpu": 7,
+    "numerical_threads": 1,
+    "nice": 10,
+    "io_priority": "idle",
+    "address_space_limit_kib": 3145728,
+    "local_directory": "/fast_data/home/diego/repos@MolI/pharmacophoremt/build/phmt-l99a-envelope.6zGi5rpp",
+    "diagnose": {
+      "elapsed_seconds": 15.6,
+      "peak_rss_kib": 396268
+    },
+    "develop": {
+      "elapsed_seconds": 85.26,
+      "peak_rss_kib": 395712
+    }
+  },
+  "completed_test_panel_scope": "retrospective geometry of saved matches only; admission and revised binary endpoints use development members",
+  "confirmatory_source_preflight": [
+    {
+      "source": "Su et al. (2001), Table V",
+      "url": "https://sulab.org/pdf/Su_2000.pdf#page=10",
+      "direct_l99a_nondetections_reviewed": 1,
+      "overlap_by_series": {
+        "scaffold:c1ccccc1": 1
+      },
+      "independent_nondetections": 0
+    },
+    {
+      "source": "Wei et al. (2002), Table 2",
+      "url": "https://doi.org/10.1016/S0022-2836(02)00777-5",
+      "direct_l99a_nondetections_reviewed": 7,
+      "overlap_by_series": {
+        "scaffold:c1ccccc1": 6,
+        "scaffold:c1cc[nH]c1": 1
+      },
+      "independent_nondetections": 0
+    }
+  ],
+  "confirmatory_panel_status": "awaiting independently admitted assay nondetections and binders"
+}

@@ -201,6 +201,11 @@ archived full and timed 181L replay. Full source and installed validation
 remain under Forgejo #41.
 [Frozen comparison inputs](../receptor_ensemble_screening.md#frozen-inputs-for-the-paired-comparison--2026-12-01)
 
+The confinement trial passed all 20 focused L99A controls and completed
+1,440 development decisions per arm. Full source and installed validation
+remain under Forgejo #41.
+[Development evidence](../receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01)
+
 The Studio presentation redesign passed the 78 focused addon tests and a
 Chrome/JupyterLab walkthrough with an independent panel window. The full
 source and installed candidate still follow the checkpoint under Forgejo #41.

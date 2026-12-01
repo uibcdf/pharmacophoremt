@@ -88,10 +88,13 @@ ID. The five accessibility controls passed mapped receiving. The prepared
 4W52 and 4W59 carriers passed state, map and exclusion checks with physical
 access still unresolved. The paired comparison completed all 3,648
 native decisions with identical binary calls. The ensemble had higher
-ranking estimates with paired intervals that include zero. Use the saved
-result as the baseline for developing a more selective positive hypothesis.
+ranking estimates with paired intervals that include zero. The envelope
+development trial preserved nine binder hits in both arms and removed one
+positive ensemble nondetection. Confirm any selectivity improvement on
+an independently admitted assay panel.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
 [Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01) ·
+[Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 
 The existing-view journey now verifies that replacing a source or changing

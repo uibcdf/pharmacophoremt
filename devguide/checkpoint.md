@@ -166,6 +166,12 @@ identical binary calls. Both arms recovered all four binders and called
 under the declared metrics, with paired intervals including zero.
 [Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01)
 
+The receptor-envelope trial preserved all nine development binder hits
+and reduced positive ensemble nondetections from six to five. Static
+binary calls stayed the same. The diagnostic reproduced the 162 original
+matches and recovered their ring and envelope measurements.
+[Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -196,9 +202,10 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Recover the assigned aromatic ring and measure ligand confinement in
-the saved matches. Test the receptor envelope on development members
-against the declared binder-recovery and nondetection criteria.
+Find an independent L99A assay panel with reviewed binders, explicit
+nondetections and chemical series disjoint from the existing comparison
+and development inputs. Freeze admission and the envelope settings before
+running confirmation.
 Revisit the open indole structures on release and the four unresolved Kamenik
 thermal identities when a usable structure source is available.
 [Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01)

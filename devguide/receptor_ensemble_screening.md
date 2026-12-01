@@ -1337,3 +1337,49 @@ and acceptance conditions before recovering the old matched poses.
 Evaluation of the new decision rule uses development members. A
 confirmatory comparison requires independent compounds and frozen rules.
 [Trial driver](../devtools/evaluate_l99a_development_geometry.py)
+
+### Diagnostic and development result
+
+The diagnostic reproduced all 162 original native matches and recovered
+their assigned rings. Ring-center distances overlap between assay groups
+in each arm. Among the saved static matches, a heavy atom lay beyond a
+hull face in 8 of 16 binder poses and in 13 of 67 nondetection poses.
+The ensemble counts were 11 of 19 and 10 of 60, respectively.
+These are pose counts from the completed comparison.
+
+The development trial completed all 1,440 scheduled calls in each arm
+without failures or missing rows. The confinement rule preserved all nine
+binder hits in both arms. The ensemble lost one positive nondetection,
+workbook row 136, which had one native matching pose. The static binary
+calls stayed the same.
+
+| Development endpoint | Static baseline | Static with envelope | Ensemble baseline | Ensemble with envelope |
+| --- | ---: | ---: | ---: | ---: |
+| Binders called positive | 9/9 | 9/9 | 9/9 | 9/9 |
+| Nondetections called positive | 5/6 | 5/6 | 6/6 | 5/6 |
+| Native or confinement-filtered pose matches | 56 | 45 | 61 | 49 |
+
+The rule met the declared development criterion. The change affects one
+nondetection in a development panel drawn from two chemical series. The
+current prepared pool of 34 compounds is allocated to development and
+the completed comparison. A confirmatory panel requires additional assay
+binders and explicit nondetections from independent series. Keep the
+original 19-compound comparison as a diagnostic baseline.
+
+A source preflight checked the one L99A nondetection in Su et al.,
+Table V, and the seven explicit L99A nondetections in Wei et al.,
+Table 2. Seven belong to the benzene series used for development. The
+remaining row belongs to the pyrrole series already in the completed
+comparison. These two tables contribute zero independently eligible
+nondetections.
+[Su et al., Table V](https://sulab.org/pdf/Su_2000.pdf#page=10) ·
+[Wei et al., Table 2](https://doi.org/10.1016/S0022-2836(02)00777-5)
+
+On Python 3.14.10 with MolSysMT `be9aadc06` and BindingMT `d23fea52`,
+the diagnostic took 15.60 s and peaked at 396,268 KiB RSS. The development
+trial took 85.26 s and peaked at 395,712 KiB. Both runs used one logical
+CPU, one numerical thread, low CPU and I/O priority and a 3 GiB
+address-space limit. All 20 focused L99A tests passed. Pose geometry,
+paired decisions and attribution remain under
+`build/phmt-l99a-envelope.6zGi5rpp/`.
+[Development and diagnostic receipt](evidence/receptor_ensemble_l99a_confinement_development_20261201.json)
