@@ -1,0 +1,450 @@
+{
+  "schema": "pharmacophoremt.dev.l99a_independent_assay_intake@1",
+  "protocol_sha256": "0a7aa855818d01bab242926f87787962a75e6e65e03d9254ad2dbb954f946199",
+  "workbook_ledger_sha256": "f5cdf20aa5065136e3f66292546f312b6f56ca37b4761685aa687e0c4d513cfb",
+  "compiled_cross_reference_ledger_sha256": "4c94b78b3eb1d41fe0b93fd69855efc17bc2bc4464c3092265c02fa9bf6dbdac",
+  "series_excluded_by_existing_geometry_development_and_completed_panel": [
+    "acyclic:COC(=O)C(F)(F)Cl",
+    "scaffold:C1=Cc2cccc3cccc1c23",
+    "scaffold:O=c1nc[nH]c2nccnc12",
+    "scaffold:c1c[nH]cn1",
+    "scaffold:c1cc2ccsc2cn1",
+    "scaffold:c1cc[nH]c1",
+    "scaffold:c1ccc(-n2cccc2)cc1",
+    "scaffold:c1ccc(CCCc2ccccc2)cc1",
+    "scaffold:c1ccc(CCOc2ccccc2)cc1",
+    "scaffold:c1ccc(CCSc2c[nH]nn2)cc1",
+    "scaffold:c1ccc(Cc2ccccn2)cc1",
+    "scaffold:c1ccc2[nH]ccc2c1",
+    "scaffold:c1ccc2ccccc2c1",
+    "scaffold:c1ccc2ncccc2c1",
+    "scaffold:c1ccc2ncncc2c1",
+    "scaffold:c1ccccc1",
+    "scaffold:c1ccncc1",
+    "scaffold:c1ccsc1",
+    "scaffold:c1cnc2ccncc2c1",
+    "scaffold:c1cnc2ncnn2c1",
+    "scaffold:c1cncnc1",
+    "scaffold:c1ncc2ccsc2n1"
+  ],
+  "workbook_candidate_counts_after_series_check": {
+    "binder": 23,
+    "binding_not_detected": 20
+  },
+  "source_verified_binders": [
+    {
+      "workbook_row": 21,
+      "label": "binder",
+      "source": "https://www.rcsb.org/structure/182L",
+      "doi": "10.1021/bi00027a007",
+      "pdb": "182L",
+      "ccd": "BZF",
+      "mmcif_sha256": "8a002dbd934dcb84615e7077da65b178d42b18fcb1d9ab7dc768a440cf8b1151",
+      "ccd_sha256": "693e00601478e4b989572f292654b80ebde8bfa331a96a2dda617058222aa557",
+      "inchikey": "IANQTJSKSUMEQM-UHFFFAOYSA-N",
+      "series": "scaffold:c1ccc2occc2c1",
+      "rdkit_aromatic_atoms": 9,
+      "deposited_substitutions": [
+        [
+          "THR",
+          "CYS",
+          "54"
+        ],
+        [
+          "ALA",
+          "CYS",
+          "97"
+        ],
+        [
+          "ALA",
+          "LEU",
+          "99"
+        ]
+      ],
+      "support": "observed X-ray ligand in L99A cavity"
+    },
+    {
+      "workbook_row": 49,
+      "label": "binder",
+      "source": "https://www.rcsb.org/structure/183L",
+      "doi": "10.1021/bi00027a007",
+      "pdb": "183L",
+      "ccd": "DEN",
+      "mmcif_sha256": "2985e32fe57513dabbb70e2245bca16e02a3db195f281613d7e4a7a3af33e71c",
+      "ccd_sha256": "77c0fca9160cc4449a7a6157aa4cd6e84676f559d2b5879e6af41c060c3e47dc",
+      "inchikey": "YBYIRNPNPLQARY-UHFFFAOYSA-N",
+      "series": "scaffold:C1=Cc2ccccc2C1",
+      "rdkit_aromatic_atoms": 6,
+      "deposited_substitutions": [
+        [
+          "THR",
+          "CYS",
+          "54"
+        ],
+        [
+          "ALA",
+          "CYS",
+          "97"
+        ],
+        [
+          "ALA",
+          "LEU",
+          "99"
+        ]
+      ],
+      "support": "observed X-ray ligand in L99A cavity"
+    },
+    {
+      "workbook_row": 13,
+      "label": "binder",
+      "source": "https://www.rcsb.org/structure/3HH3",
+      "doi": "10.1002/anie.200903390",
+      "pdb": "3HH3",
+      "ccd": "B20",
+      "mmcif_sha256": "f35a044815ee7ce644d72385d982cc588fa751703b984a6f3ce51c1f38221e76",
+      "ccd_sha256": "c8a29afb76500855c52b7db402e92c7c72ae9f95e1baf4b40bfd78f40a64db2d",
+      "inchikey": "OGZZEGWWYQKMSO-UHFFFAOYSA-N",
+      "series": "scaffold:B1C=CC=CN1",
+      "rdkit_aromatic_atoms": 0,
+      "deposited_substitutions": [
+        [
+          "THR",
+          "CYS",
+          "54"
+        ],
+        [
+          "ALA",
+          "CYS",
+          "97"
+        ],
+        [
+          "ALA",
+          "LEU",
+          "99"
+        ]
+      ],
+      "support": "observed X-ray ligand in L99A cavity",
+      "corroborating_apolar_itc_doi": "10.1021/jacs.6b06566",
+      "itc_temperature_celsius": 10.0,
+      "itc_binding_free_energy_kcal_per_mol": -5.04
+    },
+    {
+      "workbook_row": 6,
+      "label": "binder",
+      "source": "https://www.rcsb.org/structure/3HH5",
+      "doi": "10.1002/anie.200903390",
+      "pdb": "3HH5",
+      "ccd": "B24",
+      "mmcif_sha256": "2071c21c25c4ed31b1e00df2b4c54b41dea2b08448356032292bdf554c7f7f0a",
+      "ccd_sha256": "9f97d84b182f7bc202966d2e0a64483798af641fd4e50913745c58fddf53dd2b",
+      "inchikey": "CXNLOBXKEIGPFX-UHFFFAOYSA-N",
+      "series": "scaffold:B1C=CC=CN1",
+      "rdkit_aromatic_atoms": 0,
+      "deposited_substitutions": [
+        [
+          "THR",
+          "CYS",
+          "54"
+        ],
+        [
+          "ALA",
+          "CYS",
+          "97"
+        ],
+        [
+          "ALA",
+          "LEU",
+          "99"
+        ]
+      ],
+      "support": "observed X-ray ligand in L99A cavity"
+    },
+    {
+      "workbook_row": 36,
+      "label": "binder",
+      "source": "https://www.rcsb.org/structure/5JWS",
+      "doi": "10.1021/jacs.6b06566",
+      "pdb": "5JWS",
+      "ccd": "6OQ",
+      "mmcif_sha256": "cc03045d40c68f0e8f99e6a005e7b792912bdf2787d953a57bf5f8e7fad11ad9",
+      "ccd_sha256": "b526d207b636e4142637ada342ffec0d22aa12795252b466f468b016d0c25fb8",
+      "inchikey": "LWNVLMFFYVOFEQ-UHFFFAOYSA-N",
+      "series": "scaffold:B1C=CC=CN1",
+      "rdkit_aromatic_atoms": 0,
+      "deposited_substitutions": [
+        [
+          "GLY",
+          "ARG",
+          "12"
+        ],
+        [
+          "THR",
+          "CYS",
+          "54"
+        ],
+        [
+          "ALA",
+          "CYS",
+          "97"
+        ],
+        [
+          "ALA",
+          "LEU",
+          "99"
+        ],
+        [
+          "ARG",
+          "ILE",
+          "137"
+        ]
+      ],
+      "support": "observed X-ray ligand in L99A cavity",
+      "corroborating_apolar_itc_doi": "10.1021/jacs.6b06566",
+      "itc_temperature_celsius": 10.0,
+      "itc_binding_free_energy_kcal_per_mol": -5.12
+    },
+    {
+      "workbook_row": 7,
+      "label": "binder",
+      "doi": "10.1002/1097-0134(20010201)42:2<279::aid-prot150>3.0.co;2-u",
+      "source": "primary thermal denaturation experiment",
+      "inchikey": "MMYZGQDXYZNAQW-UHFFFAOYSA-N",
+      "series": "scaffold:C1=CCCC1",
+      "rdkit_aromatic_atoms": 0,
+      "thermal_experiment": {
+        "table": "V",
+        "delta_tm_celsius": 1.2,
+        "concentration": "up to 1 mM"
+      },
+      "support": "scope control for a mandatory aromatic feature"
+    },
+    {
+      "workbook_row": 31,
+      "label": "binder",
+      "doi": "10.1016/j.jmb.2008.01.049",
+      "source": "primary thermal denaturation experiment",
+      "inchikey": "KUFDSEQTHICIIF-UHFFFAOYSA-N",
+      "series": "acyclic:C=CCCC=C(C)C",
+      "rdkit_aromatic_atoms": 0,
+      "thermal_experiment": {
+        "table": "1",
+        "delta_tm_celsius": 2.8,
+        "concentration_millimolar": 10,
+        "pH": 3.0
+      },
+      "support": "scope control for a mandatory aromatic feature"
+    },
+    {
+      "workbook_row": 41,
+      "label": "binder",
+      "doi": "10.1016/j.jmb.2008.01.049",
+      "source": "primary thermal denaturation experiment",
+      "inchikey": "XJHQVZQZUGLZLS-ARJAWSKDSA-N",
+      "series": "acyclic:CCC=CCCOC=O",
+      "rdkit_aromatic_atoms": 0,
+      "thermal_experiment": {
+        "table": "1",
+        "delta_tm_celsius": 1.5,
+        "concentration_millimolar": 10,
+        "pH": 3.0
+      },
+      "support": "scope control for a mandatory aromatic feature"
+    }
+  ],
+  "nondetection_rows_awaiting_morton_primary_table": [
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    92,
+    100,
+    101,
+    102,
+    108,
+    110,
+    111,
+    115,
+    117,
+    118,
+    119
+  ],
+  "priority_aromatic_nondetections": [
+    {
+      "worksheet_row": 89,
+      "series": "scaffold:c1ccoc1",
+      "compiled_xie_cross_reference": "structure_and_label_agree"
+    },
+    {
+      "worksheet_row": 100,
+      "series": "scaffold:c1ccoc1",
+      "compiled_xie_cross_reference": "structure_and_label_agree"
+    },
+    {
+      "worksheet_row": 102,
+      "series": "scaffold:c1ccc2nocc2c1",
+      "compiled_xie_cross_reference": "structure_and_label_agree"
+    },
+    {
+      "worksheet_row": 115,
+      "series": "scaffold:c1ccc2cccc-2cc1",
+      "compiled_xie_cross_reference": "structure_and_label_agree"
+    }
+  ],
+  "compiled_cross_reference_of_nondetections": {
+    "structure_and_label_agree": 19,
+    "no_exact_structure_or_name_match": 1
+  },
+  "nondetection_primary_source": "https://doi.org/10.1021/bi00027a006",
+  "status": "positives verified; independent nondetections await primary row-level review",
+  "assay_nondetections_admitted": 0,
+  "confirmatory_poses_evaluated": 0,
+  "python": "3.14.10",
+  "rdkit": "2026.09.2",
+  "gemmi": "0.7.5",
+  "positive_reserve": {
+    "verified_compounds": 8,
+    "series": 6,
+    "rdkit_aromatic_compounds": 2
+  },
+  "primary_source_receiving": {
+    "morton_1995_publisher": "Available abstract and first-page preview; experimental tables unavailable in the consulted copy.",
+    "kamenik_2021": "Article confirms 33 tests and 18 binders; row-level supplement did not reopen through the publisher or Europe PMC."
+  },
+  "review_resources": {
+    "logical_cpu": 7,
+    "numerical_threads": 1,
+    "nice": 10,
+    "io_priority": "idle",
+    "address_space_limit_kib": 3145728,
+    "elapsed_seconds": 0.94,
+    "peak_rss_kib": 86624,
+    "local_directory": "build/phmt-l99a-independent.BkrTX0od",
+    "local_script_sha256": "098be124be246fe28c48884ac65e9dc6feb3489afa2fe02020a5928b35590662",
+    "local_receipt_sha256": "45c305f6e1729d93bee02e2e3d9d9e08b4e54f40fef2aea279ff8c175f7872ea"
+  },
+  "native_aromatic_ring_diagnostic": {
+    "scope": "Chemistry-only aromatic participant recognition from the workbook states",
+    "molsysmt_commit": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "molsysmt_import": "build/phmt-ci-080.R5xOUi/molsysmt/molsysmt/__init__.py",
+    "rdkit_version": "2026.09.2",
+    "python": "3.14.10",
+    "workbook_triage_sha256": "0b926cf1049c4c92ab3826615492fce9b23cf3dd912e30010ae6223c3c46467b",
+    "structure_count_per_candidate": 0,
+    "rows": [
+      {
+        "worksheet_row": 21,
+        "label_review_partition": "verified_binder",
+        "name": "2,3-benzofuran",
+        "inchikey": "IANQTJSKSUMEQM-UHFFFAOYSA-N",
+        "aromatic_ring_sizes": [
+          6,
+          5
+        ]
+      },
+      {
+        "worksheet_row": 49,
+        "label_review_partition": "verified_binder",
+        "name": "indene",
+        "inchikey": "YBYIRNPNPLQARY-UHFFFAOYSA-N",
+        "aromatic_ring_sizes": [
+          6
+        ]
+      },
+      {
+        "worksheet_row": 13,
+        "label_review_partition": "verified_binder",
+        "name": "1,2-dihydro-1,2-azaborine",
+        "inchikey": "OGZZEGWWYQKMSO-UHFFFAOYSA-N",
+        "aromatic_ring_sizes": []
+      },
+      {
+        "worksheet_row": 6,
+        "label_review_partition": "verified_binder",
+        "name": "1-ethyl-2-hydro-1,2-azaborine",
+        "inchikey": "CXNLOBXKEIGPFX-UHFFFAOYSA-N",
+        "aromatic_ring_sizes": []
+      },
+      {
+        "worksheet_row": 36,
+        "label_review_partition": "verified_binder",
+        "name": "b-et-1,2-azaborine",
+        "inchikey": "LWNVLMFFYVOFEQ-UHFFFAOYSA-N",
+        "aromatic_ring_sizes": []
+      },
+      {
+        "worksheet_row": 7,
+        "label_review_partition": "verified_binder",
+        "name": "1-ethyl-2-methylcyclopentene",
+        "inchikey": "MMYZGQDXYZNAQW-UHFFFAOYSA-N",
+        "aromatic_ring_sizes": []
+      },
+      {
+        "worksheet_row": 31,
+        "label_review_partition": "verified_binder",
+        "name": "6-methyl-1,5,heptadiene",
+        "inchikey": "KUFDSEQTHICIIF-UHFFFAOYSA-N",
+        "aromatic_ring_sizes": []
+      },
+      {
+        "worksheet_row": 41,
+        "label_review_partition": "verified_binder",
+        "name": "cis-3-hexenyl formate",
+        "inchikey": "XJHQVZQZUGLZLS-ARJAWSKDSA-N",
+        "aromatic_ring_sizes": []
+      },
+      {
+        "worksheet_row": 89,
+        "label_review_partition": "provisional_nondetection",
+        "name": "furan",
+        "inchikey": "YLQBMQCUIZJEEH-UHFFFAOYSA-N",
+        "aromatic_ring_sizes": [
+          5
+        ]
+      },
+      {
+        "worksheet_row": 100,
+        "label_review_partition": "provisional_nondetection",
+        "name": "2,5-dimethylfuran",
+        "inchikey": "GSNUFIFRDBKVIE-UHFFFAOYSA-N",
+        "aromatic_ring_sizes": [
+          5
+        ]
+      },
+      {
+        "worksheet_row": 102,
+        "label_review_partition": "provisional_nondetection",
+        "name": "2,1-benzoxazole",
+        "inchikey": "FZKCAHQKNJXICB-UHFFFAOYSA-N",
+        "aromatic_ring_sizes": [
+          6,
+          5
+        ]
+      },
+      {
+        "worksheet_row": 115,
+        "label_review_partition": "provisional_nondetection",
+        "name": "azulene",
+        "inchikey": "CUFNKYGDVFVPHO-UHFFFAOYSA-N",
+        "aromatic_ring_sizes": [
+          10
+        ]
+      }
+    ],
+    "resources": {
+      "logical_cpu": 7,
+      "numerical_threads": 1,
+      "nice": 10,
+      "io_priority": "idle",
+      "address_space_limit_kib": 3145728,
+      "elapsed_seconds": 5.33,
+      "peak_rss_kib": 241824,
+      "local_script_sha256": "9bc3a0785aded9d0b94d069e2b7db1af0345eab00154befbb258a96f47f9b33e",
+      "local_result_sha256": "d6b73d0027a493c3c3c17ea82d409cd6a776b915e645bb05099cd6c7ade25eea"
+    }
+  }
+}

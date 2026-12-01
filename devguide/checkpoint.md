@@ -172,6 +172,12 @@ binary calls stayed the same. The diagnostic reproduced the 162 original
 matches and recovered their ring and envelope measurements.
 [Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01)
 
+The independent assay intake verified eight candidate binders in six
+series. All 20 candidate nondetections trace to the same Morton survey
+and await the experimental table. Four aromatic rows across three
+series have priority for the existing query.
+[Independent assay intake](receptor_ensemble_screening.md#independent-l99a-assay-intake--2026-12-01)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -202,13 +208,13 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Find an independent L99A assay panel with reviewed binders, explicit
-nondetections and chemical series disjoint from the existing comparison
-and development inputs. Freeze admission and the envelope settings before
-running confirmation.
+Receive the original Morton et al. L99A assay tables and review the four
+priority aromatic nondetections by identity, endpoint and conditions.
+Once both assay classes are independently admitted, freeze the panel
+and envelope settings before running confirmation.
 Revisit the open indole structures on release and the four unresolved Kamenik
 thermal identities when a usable structure source is available.
-[Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01)
+[Independent assay intake](receptor_ensemble_screening.md#independent-l99a-assay-intake--2026-12-01)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

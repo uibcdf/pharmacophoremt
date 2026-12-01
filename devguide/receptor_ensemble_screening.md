@@ -1383,3 +1383,57 @@ address-space limit. All 20 focused L99A tests passed. Pose geometry,
 paired decisions and attribution remain under
 `build/phmt-l99a-envelope.6zGi5rpp/`.
 [Development and diagnostic receipt](evidence/receptor_ensemble_l99a_confinement_development_20261201.json)
+
+## Independent L99A assay intake — 2026-12-01
+
+Applying the frozen typed-scaffold rule to the 137 workbook entries
+left 23 reported binders and 20 reported nondetections in series
+disjoint from the existing geometry controls, development subset and
+completed comparison. The intake also checked exact InChIKeys against
+the previously evaluated compounds. These counts summarize candidates
+for experimental review.
+
+Eight binders across six independent series have direct evidence. Five
+ligand identities match the wwPDB chemical components for deposited
+X-ray complexes. The audit checked the modeled ligand, the L99A
+substitution and retention of Met102 in each deposit. Lee et al. also
+report ITC for the parent and B-ethyl azaborines in the apolar cavity.
+The B-ethyl structure 5JWS carries the additional substitutions R12G and
+I137R. Three further ligands have positive thermal shifts in the primary
+tables. Benzofuran and indene are the two verified compounds whose
+workbook structures contain atoms recognized as aromatic by the current
+RDKit representation.
+[Morton and Matthews, crystallography](https://doi.org/10.1021/bi00027a007) ·
+[Liu et al.](https://doi.org/10.1002/anie.200903390) ·
+[Lee et al., Table 1](https://doi.org/10.1021/jacs.6b06566) ·
+[Su et al., Table V](https://sulab.org/pdf/Su_2000.pdf#page=10) ·
+[Graves et al., Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2752715/#T1)
+
+All 20 candidate nondetections cite Morton et al. The original assay
+tables were unavailable through the consulted publisher and library
+routes. Among those rows, 19 have exact structure and label agreement
+with the Xie compilation. Both compilations trace back to the underlying
+experiments. The four rows with aromatic structures merit first review
+for the fixed aromatic hypothesis. They cover three series and all four
+match the Xie transcription. They are furan, 2,5-dimethylfuran,
+2,1-benzoxazole and azulene. Verify the original experimental row,
+endpoint and assay conditions before admission.
+[Morton, Baase and Matthews, original binding survey](https://doi.org/10.1021/bi00027a006) ·
+[Xie et al., Table S1](https://doi.org/10.1021/acs.jctc.6b01183.s001)
+
+The MolSysMT aromatic-participant check used the workbook chemical states
+with explicit hydrogens and zero coordinate structures. It found rings in
+benzofuran (six and five atoms), indene (six), furan and 2,5-dimethylfuran
+(five each), 2,1-benzoxazole (six and five), and azulene (a ten-atom
+perimeter). The three azaborines have no ring participants under the
+stored-aromatic-bond definition for these inputs. This topology diagnostic
+establishes representation coverage. The original assay labels retain
+their review status.
+
+The positive candidates are reserved. Confirmatory admission and pose
+evaluation await compound-level nondetection evidence. The diagnostic
+and development results keep their original scope. The exact
+compilations, archived structures and CCD records were checked with
+Python 3.14.10, RDKit 2026.09.2 and Gemmi 0.7.5. Raw source records and
+the reproducing checks are in `build/phmt-l99a-independent.BkrTX0od/`.
+[Independent intake receipt](evidence/receptor_ensemble_l99a_independent_assay_intake_20261201.json)
