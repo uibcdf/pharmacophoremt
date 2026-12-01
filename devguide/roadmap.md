@@ -82,13 +82,13 @@ rates, ties, unresolved outcomes and paired series uncertainty. The timed
 native pilot preserved an in-flight match and exposed the missing poses.
 The cohort executor verifies site-relative pose files and bound queries.
 Its saved ledgers passed the complete and timed 181L controls through the
-paired analyzer. The mapped BindingMT pilot now follows the same path,
-with occurrence IDs distinguishing four separately saved receptors. Review
-the reusable export, mapped accessibility controls and the full
+paired analyzer. The experimental BindingMT 0.1 export reproduced both
+ledgers with the reference listed second and the queries bound by occurrence
+ID. Receive the mapped accessibility controls and review the full
 receptor-development ligand inventory before the held-out comparison.
 Open-state validation awaits independent coordinates.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
-[Execution with separate receptor files](receptor_ensemble_screening.md#execution-with-separate-receptor-files--2026-11-30) ·
+[BindingMT 0.1 consumer receiving](receptor_ensemble_screening.md#bindingmt-01-consumer-receiving--2026-11-30) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 
 The existing-view journey now verifies that replacing a source or changing

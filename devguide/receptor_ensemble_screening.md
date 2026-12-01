@@ -1119,3 +1119,39 @@ receptor-development ligand review.
 [Executor](../devtools/run_l99a_screen.py) ·
 [Occurrence execution receipt](evidence/receptor_ensemble_l99a_occurrence_execution_20261130.json) ·
 [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
+
+## BindingMT 0.1 consumer receiving — 2026-11-30
+
+PharmacophoreMT reopened a relocated copy of the experimental 0.1 ZIP
+from BindingMT `60cced01`. The ZIP matched SHA-256
+`2456d893ee28d083ecd4f9c8959a23e11db3d113a0e4ab078b0f75cc9679795c`.
+The consumer used `bindingmt.read_site_ensemble` with the pinned manifest
+SHA-256 and `experimental=True` to verify the prepared receptors, regions,
+site maps and shared transform. The transform matched the preceding
+mapped control. The manifest lists the occurrence suffixes in order
+`/1, /0, /2, /3`. The static reference is `/0`, selected through
+`reference_occurrence_id`. Every saved H5MSM uses local structure and
+chemical-state indices `0`.
+
+The consumer indexed the manifest's members by `id` and looked up each
+already reviewed query's occurrence ID. The execution order remained
+`/0, /1, /2, /3` for the frozen assignment. A position-based join failed
+the static reference check before dispatch.
+
+The full ledger reproduced all 192 archived native outcomes, including
+16 static and 14 ensemble matches. A clock-simulated run with real native
+calls reproduced the earlier partial decisions and the analyzer reported
+80 static and 36 ensemble poses missing. The complete ledger and cohort
+hashes matched the producer's separate 0.1 replay. Evaluation covered
+archived development benzene. The mapped open and closed accessibility
+controls remain in BindingMT #103, and the held-out comparison remains
+pending.
+
+The two runs took 20.44 s together and peaked at 444,836 KiB RSS on
+Python 3.14.10, PharmacophoreMT `7011064`, and MolSysMT `be9aadc06`.
+They used one logical CPU, one numerical thread, low CPU and I/O priority
+and a 3 GiB virtual memory limit. The copied ZIP, consumer driver and raw
+ledgers remain under `build/phmt-bindingmt-01.VRjeXioH/`.
+[BindingMT 0.1 contract](https://git.uibcdf.org/MolI/bindingmt/src/commit/60cced01ff914687aba7670aa81789b09688620f/devguide/pending_proposals/export_binding_site_ensembles.md#reusable-export-01) ·
+[Consumer receipt](evidence/receptor_ensemble_bindingmt_01_receiving_20261130.json) ·
+[PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)

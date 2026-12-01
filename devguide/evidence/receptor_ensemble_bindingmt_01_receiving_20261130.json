@@ -1,0 +1,130 @@
+{
+  "schema": "pharmacophoremt.dev.181l_bindingmt_01_receiving@1",
+  "bindingmt_source": "60cced01ff914687aba7670aa81789b09688620f",
+  "pharmacophoremt_source": "7011064f2bb5df32a8d535b4d07a180cfc362ea7",
+  "zip_sha256": "2456d893ee28d083ecd4f9c8959a23e11db3d113a0e4ab078b0f75cc9679795c",
+  "manifest_sha256": "cc7e82af3bbcb009f3c4ae837e899b5c7f3782e3c7928b19f285430863d8f571",
+  "plan_sha256": "2aa38f02e76bfcf88408ad4e51dfe42acde0940acde7c52a33eba1872efd0bbf",
+  "protocol_sha256": "0a7aa855818d01bab242926f87787962a75e6e65e03d9254ad2dbb954f946199",
+  "cohort_sha256": "e922fd6af5e72c9f1b9d5a8217b410d29a294f6b700302b75a784b325eed9d91",
+  "reference_occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+  "export_member_ids": [
+    "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+    "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+    "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+    "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3"
+  ],
+  "reference_member_index": 1,
+  "query_bindings": [
+    {
+      "query_slot": 0,
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "directory": "receptor-001",
+      "occurrence_sha256": "6a2fe888b680cf072ee0d590b90f0cc1aa0baeeccdbf162e74578009bad5323f",
+      "query_sha256": "1f774e67de82dad24d749765239c35b6e6eab36a7c5b4fe64f877546f90330d5",
+      "archived_region_sha256": "3d9b74fb3cd1607fe74323f61573b25c08377c5de67e367839232f5c1a2911c7",
+      "prepared_receptor_sha256": "a1e45f9d0427404207f8415f5763251853296684cbeaf82bebf4ce413070a11b",
+      "local_structure_index": 0,
+      "local_chemical_state_index": 0,
+      "mapped_site_atoms": 35
+    },
+    {
+      "query_slot": 1,
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "directory": "receptor-000",
+      "occurrence_sha256": "9fe51e658f51a0d492a76b0a3aa0350bf68f10130d444b4bf2e69c7edd53d062",
+      "query_sha256": "d3b24dbb29e1f5636393ac49367da0657326153f933f178b9d9ed340d13b5a5c",
+      "archived_region_sha256": "52c013150fe4b1ede3af7265022f10312a0e103fede6cc5955c354fe6673c72d",
+      "prepared_receptor_sha256": "2e8984d24dad35c0538ab2810e943cf489d137eb33d5dac1d84a3e6c3f38d1f0",
+      "local_structure_index": 0,
+      "local_chemical_state_index": 0,
+      "mapped_site_atoms": 35
+    },
+    {
+      "query_slot": 2,
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "directory": "receptor-002",
+      "occurrence_sha256": "7d4500fb5fa03d0368d0757df6b007a76651601d5c595d6642bf5cdf0f17b435",
+      "query_sha256": "7758339138028b7876a6cbff38ba4776febc7f8ac771174f312f9f687b39cb8d",
+      "archived_region_sha256": "05b73af4cd1249654a13011774775355e11dfd04121070b4e695fac5356b17b4",
+      "prepared_receptor_sha256": "fc0bfd92e0ab77c50f31add9ff37f8322c03510154e72661655d779377c3bf18",
+      "local_structure_index": 0,
+      "local_chemical_state_index": 0,
+      "mapped_site_atoms": 35
+    },
+    {
+      "query_slot": 3,
+      "occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3",
+      "directory": "receptor-003",
+      "occurrence_sha256": "ef81bfd3ea1969f270d09b1868c25bd5f6d65a9614bfecdd71b7e70e93e38b1c",
+      "query_sha256": "c71dc90781e4f9367e2cf5c4ad2c574ce420a0071ab8a5271e20ccc41df13044",
+      "archived_region_sha256": "a32b8a2bee1a49051dc73e10b1c319eb0fea85477d1b7236ddaf0b4446d42dd8",
+      "prepared_receptor_sha256": "780bdedf90f34c3b2ae3a8f6ef5f63457f015678562e177faaa8632992ea8872",
+      "local_structure_index": 0,
+      "local_chemical_state_index": 0,
+      "mapped_site_atoms": 35
+    }
+  ],
+  "position_only_refusal": "The static query slot must bind the reference occurrence",
+  "decisions": {
+    "full": {
+      "original_ledger_sha256": "c304b55bd7a0fa1576a8cd8e768f5b4f0d5424a8391849101cc8e8f5237af9cd",
+      "replayed_ledger_sha256": "34655dafb44dc9c3d16f72ed859983203dde235ce13b8e9fdb667d682f9eafc0",
+      "analysis_sha256": "81d534a287f8b06df5a31731b43753afa23308b39b8cfbf2d5c890941d0a65fc",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched": 16,
+          "missing": 0,
+          "failed": 0
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched": 14,
+          "missing": 0,
+          "failed": 0
+        }
+      }
+    },
+    "partial": {
+      "original_ledger_sha256": "6b482620b5d7dcbc3e1349876519cd1cff7a70a9a9b000f58644af2e805512a4",
+      "replayed_ledger_sha256": "cf17cc6a704408fd554c763d52fb87638b0767093c3d2322b427f99e34f445a3",
+      "analysis_sha256": "f1e1aa51fa4b41a1f1f6e71613ae04bab37fdfcd80c356af20705750c3100882",
+      "arms": {
+        "static": {
+          "attempted": 16,
+          "matched": 1,
+          "missing": 80,
+          "failed": 0
+        },
+        "ensemble": {
+          "attempted": 60,
+          "matched": 10,
+          "missing": 36,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "development_ligands": [
+    "181L:BNZ"
+  ],
+  "held_out_candidates_evaluated": 0,
+  "producer_receipt_sha256": "622721fc705bed01d859b2c80ec69540322a98998475b0cce20665ead51f282d",
+  "consumer_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/194",
+  "producer_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "resources": {
+    "python": "3.14.10",
+    "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "logical_cpu": 7,
+    "numerical_threads": 1,
+    "nice": 10,
+    "io_priority": "idle",
+    "address_space_limit_kib": 3145728,
+    "elapsed_seconds": 20.44,
+    "peak_rss_kib": 444836,
+    "local_directory": "build/phmt-bindingmt-01.VRjeXioH",
+    "local_raw_receipt_sha256": "5cbbc6798813245acf4fa51dc7f8eb0af6a0508934134d54a0880a87bd63e63f",
+    "local_consumer_driver_sha256": "16dba689d9f6907a5cb8727ecefd36253bd75b977ca7bb67cf866907c5f12aff"
+  }
+}
