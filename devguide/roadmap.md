@@ -86,10 +86,12 @@ paired analyzer. The experimental BindingMT 0.1 export reproduced both
 ledgers with the reference listed second and the queries bound by occurrence
 ID. The five accessibility controls passed mapped receiving. The prepared
 4W52 and 4W59 carriers passed state, map and exclusion checks with physical
-access still unresolved. The comparison now has frozen inputs for all
-19 compounds and six receptor queries. Execute the timed paired analysis.
+access still unresolved. The paired comparison completed all 3,648
+native decisions with identical binary calls. The ensemble had higher
+ranking estimates with paired intervals that include zero. Use the saved
+result as the baseline for developing a more selective positive hypothesis.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
-[Frozen comparison inputs](receptor_ensemble_screening.md#frozen-inputs-for-the-paired-comparison--2026-12-01) ·
+[Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 
 The existing-view journey now verifies that replacing a source or changing

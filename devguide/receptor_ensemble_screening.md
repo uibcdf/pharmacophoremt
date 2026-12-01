@@ -1269,3 +1269,44 @@ one numerical thread and a 3 GiB address-space limit. The checked inputs
 remain in `build/phmt-l99a-compare.625pCEmQ/frozen/`.
 [Input builder](../devtools/freeze_l99a_comparison.py) ·
 [Frozen input receipt](evidence/receptor_ensemble_l99a_frozen_inputs_20261201.json)
+
+## Paired L99A result — 2026-12-01
+
+The archived aromatic-site hypothesis completed all 1,824 planned calls
+per arm on the 19 evaluated compounds. No call failed or remained missing.
+The native match accounting and query schedule were checked against the
+saved ledger. The analysis uses four assay binders and 15 compounds with
+binding undetected across 16 chemical series.
+
+| Outcome | Static 181L | Six-receptor ensemble |
+| --- | ---: | ---: |
+| Matched poses | 83 | 79 |
+| Binders with a native hit | 4 of 4 | 4 of 4 |
+| Assay nondetections with a native hit | 14 of 15 | 14 of 15 |
+| Enrichment factor in the first four ranks with ties | 0.594 | 1.188 |
+| Expected binder recovery at matched 10% false-positive rate | 0% | 18.75% |
+
+Binary calls were identical for all 19 compounds. At the rank cutoff
+with a matched 10% false-positive rate, tie interpolation gives both
+arms 1.5 expected false positives and yields 0.75 expected recovered
+binders for the ensemble. The paired bootstrap retained 1,975 of 2,000
+draws. The 95% intervals for the ensemble-minus-static differences were
+`[0, 1.80]` for enrichment and `[0, 0.524]` for binder recovery. Both
+intervals include zero. The simple aromatic hypothesis gave a binary
+false-positive rate of 93.3% in both arms.
+
+The executor used the frozen inputs committed at `9fce658` and finished
+in 108.13 s. No compound or arm reached its 30 s native call limit.
+The highest individual accumulations were 2.737 s for static and 2.542 s
+for ensemble, rounded up. Peak execution RSS was 397,392 KiB. The
+declared analyzer finished in 3.20 s. Both processes used the Python
+3.14.10 task-owned environment, one logical CPU, one numerical thread,
+low CPU and I/O priority and a 3 GiB address-space limit. The native
+ledger, paired analysis, attribution and timings remain in
+`build/phmt-l99a-compare.625pCEmQ/`.
+
+The result measures this fixed query and reviewed assay panel. It
+preserves unresolved physical access for the crystal structures.
+Use the frozen comparison as a baseline for subsequent development.
+[Frozen inputs](evidence/receptor_ensemble_l99a_frozen_inputs_20261201.json) ·
+[Paired result and per-compound counts](evidence/receptor_ensemble_l99a_paired_result_20261201.json)

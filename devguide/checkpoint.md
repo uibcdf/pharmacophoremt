@@ -160,6 +160,12 @@ aromatic positive site and use exclusions from their assigned prepared
 structure. The input receipt fixes the query and plan identities.
 [Frozen comparison inputs](receptor_ensemble_screening.md#frozen-inputs-for-the-paired-comparison--2026-12-01)
 
+The paired L99A comparison completed 1,824 native decisions per arm with
+identical binary calls. Both arms recovered all four binders and called
+14 of 15 nondetections positive. The ensemble ranked the panel higher
+under the declared metrics, with paired intervals including zero.
+[Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -190,11 +196,12 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Execute the paired comparison with the frozen cohort, save the timed
-decision ledger and analyze it using the declared protocol.
+Review the poses behind the fixed aromatic query's positive calls on
+assay nondetections. Preserve the completed paired result as the baseline
+and use the development inputs to plan a more selective hypothesis.
 Revisit the open indole structures on release and the four unresolved Kamenik
 thermal identities when a usable structure source is available.
-[Frozen comparison inputs](receptor_ensemble_screening.md#frozen-inputs-for-the-paired-comparison--2026-12-01)
+[Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

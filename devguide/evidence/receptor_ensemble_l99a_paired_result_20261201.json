@@ -1,0 +1,780 @@
+{
+  "schema": "pharmacophoremt.dev.l99a_fixed_aromatic_comparison_result@1",
+  "execution_source_commit": "9fce658e754ea5c5e283817879202004a73239f4",
+  "freeze_receipt_sha256": "35021adfd14126dea967913c8a456f35a70dc89d4f3c98b657b30f410d4cd6c0",
+  "protocol_sha256": "0a7aa855818d01bab242926f87787962a75e6e65e03d9254ad2dbb954f946199",
+  "plan_sha256": "22aa2a891c0ce9b128fb88e477e0525164c1964fd8b2f920da06e0bf8a45d1eb",
+  "cohort_sha256": "896c59e5fb17fe1dc59c4cf776a5dda078ca9ae7fac4c7a512eca0e2f0f30aa2",
+  "decisions_sha256": "ae832e4900172df4a734f203cf65495ae41f7913e874c0dbd743b582877680dd",
+  "analysis_sha256": "42c9066313b3b7fef4d1d8b543b0a8addade42b2f30b3a6226a5ed0342bef6ad",
+  "attribution_sha256": "15c81956f5c0c07af49b451d2c2de0a6a453735003548ffdf9a5c7f1ceb88c96",
+  "timing_sha256": "7adeca2420287702d2d5f2c793ac94c694e3ce09063fcbe8a95efc8a2f11f180",
+  "scope": "paired retrospective test of a fixed aromatic-site hypothesis",
+  "query_occurrence_ids": [
+    "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+    "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+    "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+    "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3",
+    "181l-accessibility/4W52/A/0",
+    "181l-accessibility/4W59/A/0"
+  ],
+  "candidate_count": 19,
+  "chemistry_series_count": 16,
+  "max_native_seconds_for_one_arm_and_compound": {
+    "static": 2.7366257291287184,
+    "ensemble": 2.541409957455471
+  },
+  "outcomes_by_arm": {
+    "static": {
+      "attempted": 1824,
+      "missing": 0,
+      "failed": 0,
+      "matched": 83
+    },
+    "ensemble": {
+      "attempted": 1824,
+      "missing": 0,
+      "failed": 0,
+      "matched": 79
+    }
+  },
+  "binary": {
+    "arms": {
+      "static": {
+        "binder_recovery": {
+          "denominator": 4,
+          "hits": 4,
+          "negative_calls": 0,
+          "unresolved": 0,
+          "bounds": [
+            1.0,
+            1.0
+          ]
+        },
+        "false_positive_rate": {
+          "denominator": 15,
+          "hits": 14,
+          "negative_calls": 1,
+          "unresolved": 0,
+          "bounds": [
+            0.9333333333333333,
+            0.9333333333333333
+          ]
+        }
+      },
+      "ensemble": {
+        "binder_recovery": {
+          "denominator": 4,
+          "hits": 4,
+          "negative_calls": 0,
+          "unresolved": 0,
+          "bounds": [
+            1.0,
+            1.0
+          ]
+        },
+        "false_positive_rate": {
+          "denominator": 15,
+          "hits": 14,
+          "negative_calls": 1,
+          "unresolved": 0,
+          "bounds": [
+            0.9333333333333333,
+            0.9333333333333333
+          ]
+        }
+      }
+    },
+    "compound_ids_by_discordance": {
+      "binder": {
+        "static_only": [],
+        "ensemble_only": [],
+        "unresolved": []
+      },
+      "binding_not_detected": {
+        "static_only": [],
+        "ensemble_only": [],
+        "unresolved": []
+      }
+    }
+  },
+  "ranking": {
+    "scope": "full_cohort",
+    "omitted_compound_ids": [],
+    "label_counts": {
+      "binder": 4,
+      "binding_not_detected": 15
+    },
+    "series_count": 16,
+    "metrics": {
+      "top_count": 4,
+      "matched_false_positive_rate": 0.1,
+      "arms": {
+        "static": {
+          "enrichment_factor": 0.59375,
+          "binder_recovery_at_matched_rate": 0.0,
+          "expected_false_positives": 1.5,
+          "expected_recovered_binders": 0.0,
+          "expected_recovered_series": 0.0,
+          "series_inclusion_probabilities": {
+            "scaffold:c1cc[nH]c1": 0.0,
+            "scaffold:c1ccc(-n2cccc2)cc1": 0.0,
+            "scaffold:c1ccc2ccccc2c1": 0.0,
+            "scaffold:c1ccncc1": 0.0
+          },
+          "cutoff": {
+            "matches": 7,
+            "inclusion_probability": 0.5
+          }
+        },
+        "ensemble": {
+          "enrichment_factor": 1.1875,
+          "binder_recovery_at_matched_rate": 0.1875,
+          "expected_false_positives": 1.5,
+          "expected_recovered_binders": 0.75,
+          "expected_recovered_series": 0.75,
+          "series_inclusion_probabilities": {
+            "scaffold:c1cc[nH]c1": 0.0,
+            "scaffold:c1ccc(-n2cccc2)cc1": 0.75,
+            "scaffold:c1ccc2ccccc2c1": 0.0,
+            "scaffold:c1ccncc1": 0.0
+          },
+          "cutoff": {
+            "matches": 7,
+            "inclusion_probability": 0.75
+          }
+        }
+      },
+      "ensemble_minus_static": {
+        "enrichment_factor": 0.59375,
+        "binder_recovery_at_matched_rate": 0.1875
+      }
+    },
+    "uncertainty": {
+      "requested_draws": 2000,
+      "usable_draws": 1975,
+      "draws_missing_an_assay_class": 25,
+      "confidence_level": 0.95,
+      "intervals": {
+        "enrichment_factor": [
+          0.0,
+          1.7999999999999998
+        ],
+        "binder_recovery_at_matched_rate": [
+          0.0,
+          0.5240277777777774
+        ]
+      }
+    }
+  },
+  "compounds": [
+    {
+      "identity": "ZINC01519708",
+      "label": "binder",
+      "series": "scaffold:c1ccc(-n2cccc2)cc1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 6,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.0625,
+          "ranking_score_bounds": [
+            0.0625,
+            0.0625
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 7,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.07291666666666667,
+          "ranking_score_bounds": [
+            0.07291666666666667,
+            0.07291666666666667
+          ]
+        }
+      }
+    },
+    {
+      "identity": "ZINC01680348",
+      "label": "binder",
+      "series": "scaffold:c1ccc2ccccc2c1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 4,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.041666666666666664,
+          "ranking_score_bounds": [
+            0.041666666666666664,
+            0.041666666666666664
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 5,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.052083333333333336,
+          "ranking_score_bounds": [
+            0.052083333333333336,
+            0.052083333333333336
+          ]
+        }
+      }
+    },
+    {
+      "identity": "ZINC02034874",
+      "label": "binder",
+      "series": "scaffold:c1ccncc1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 3,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.03125,
+          "ranking_score_bounds": [
+            0.03125,
+            0.03125
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 4,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.041666666666666664,
+          "ranking_score_bounds": [
+            0.041666666666666664,
+            0.041666666666666664
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:124",
+      "label": "binding_not_detected",
+      "series": "scaffold:c1c[nH]cn1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 8,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.08333333333333333,
+          "ranking_score_bounds": [
+            0.08333333333333333,
+            0.08333333333333333
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 7,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.07291666666666667,
+          "ranking_score_bounds": [
+            0.07291666666666667,
+            0.07291666666666667
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:125",
+      "label": "binding_not_detected",
+      "series": "scaffold:c1ccncc1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 5,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.052083333333333336,
+          "ranking_score_bounds": [
+            0.052083333333333336,
+            0.052083333333333336
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 5,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.052083333333333336,
+          "ranking_score_bounds": [
+            0.052083333333333336,
+            0.052083333333333336
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:126",
+      "label": "binding_not_detected",
+      "series": "scaffold:c1cncnc1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 6,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.0625,
+          "ranking_score_bounds": [
+            0.0625,
+            0.0625
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 5,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.052083333333333336,
+          "ranking_score_bounds": [
+            0.052083333333333336,
+            0.052083333333333336
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:128",
+      "label": "binding_not_detected",
+      "series": "acyclic:COC(=O)C(F)(F)Cl",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 0,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "not_matched",
+          "ranking_score": 0.0,
+          "ranking_score_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 0,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "not_matched",
+          "ranking_score": 0.0,
+          "ranking_score_bounds": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:131",
+      "label": "binding_not_detected",
+      "series": "scaffold:c1cnc2ccncc2c1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 6,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.0625,
+          "ranking_score_bounds": [
+            0.0625,
+            0.0625
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 5,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.052083333333333336,
+          "ranking_score_bounds": [
+            0.052083333333333336,
+            0.052083333333333336
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:132",
+      "label": "binding_not_detected",
+      "series": "scaffold:c1ncc2ccsc2n1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 2,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.020833333333333332,
+          "ranking_score_bounds": [
+            0.020833333333333332,
+            0.020833333333333332
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 3,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.03125,
+          "ranking_score_bounds": [
+            0.03125,
+            0.03125
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:133",
+      "label": "binding_not_detected",
+      "series": "scaffold:c1cnc2ncnn2c1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 5,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.052083333333333336,
+          "ranking_score_bounds": [
+            0.052083333333333336,
+            0.052083333333333336
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 4,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.041666666666666664,
+          "ranking_score_bounds": [
+            0.041666666666666664,
+            0.041666666666666664
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:134",
+      "label": "binding_not_detected",
+      "series": "scaffold:c1ccc2ncccc2c1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 5,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.052083333333333336,
+          "ranking_score_bounds": [
+            0.052083333333333336,
+            0.052083333333333336
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 4,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.041666666666666664,
+          "ranking_score_bounds": [
+            0.041666666666666664,
+            0.041666666666666664
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:135",
+      "label": "binding_not_detected",
+      "series": "scaffold:c1ccc2ccccc2c1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 6,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.0625,
+          "ranking_score_bounds": [
+            0.0625,
+            0.0625
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 6,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.0625,
+          "ranking_score_bounds": [
+            0.0625,
+            0.0625
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:137",
+      "label": "binding_not_detected",
+      "series": "scaffold:C1=Cc2cccc3cccc1c23",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 5,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.052083333333333336,
+          "ranking_score_bounds": [
+            0.052083333333333336,
+            0.052083333333333336
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 6,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.0625,
+          "ranking_score_bounds": [
+            0.0625,
+            0.0625
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:138",
+      "label": "binding_not_detected",
+      "series": "scaffold:O=c1nc[nH]c2nccnc12",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 3,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.03125,
+          "ranking_score_bounds": [
+            0.03125,
+            0.03125
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 2,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.020833333333333332,
+          "ranking_score_bounds": [
+            0.020833333333333332,
+            0.020833333333333332
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:139",
+      "label": "binding_not_detected",
+      "series": "scaffold:c1ccc2ncncc2c1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 3,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.03125,
+          "ranking_score_bounds": [
+            0.03125,
+            0.03125
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 3,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.03125,
+          "ranking_score_bounds": [
+            0.03125,
+            0.03125
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:140",
+      "label": "binding_not_detected",
+      "series": "scaffold:c1ccc2ccccc2c1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 3,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.03125,
+          "ranking_score_bounds": [
+            0.03125,
+            0.03125
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 1,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.010416666666666666,
+          "ranking_score_bounds": [
+            0.010416666666666666,
+            0.010416666666666666
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:141",
+      "label": "binding_not_detected",
+      "series": "scaffold:c1ccc(Cc2ccccn2)cc1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 3,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.03125,
+          "ranking_score_bounds": [
+            0.03125,
+            0.03125
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 2,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.020833333333333332,
+          "ranking_score_bounds": [
+            0.020833333333333332,
+            0.020833333333333332
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:8",
+      "label": "binder",
+      "series": "scaffold:c1cc[nH]c1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 3,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.03125,
+          "ranking_score_bounds": [
+            0.03125,
+            0.03125
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 3,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.03125,
+          "ranking_score_bounds": [
+            0.03125,
+            0.03125
+          ]
+        }
+      }
+    },
+    {
+      "identity": "workbook:81",
+      "label": "binding_not_detected",
+      "series": "scaffold:c1cc2ccsc2cn1",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched_poses": 7,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.07291666666666667,
+          "ranking_score_bounds": [
+            0.07291666666666667,
+            0.07291666666666667
+          ]
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched_poses": 7,
+          "missing_poses": 0,
+          "failed_poses": 0,
+          "hit_status": "matched",
+          "ranking_score": 0.07291666666666667,
+          "ranking_score_bounds": [
+            0.07291666666666667,
+            0.07291666666666667
+          ]
+        }
+      }
+    }
+  ],
+  "resources": {
+    "python": "3.14.10",
+    "molsysmt": "be9aadc06",
+    "bindingmt": "d23fea52",
+    "logical_cpu": 7,
+    "numerical_threads": 1,
+    "nice": 10,
+    "io_priority": "idle",
+    "address_space_limit_kib": 3145728,
+    "execution": {
+      "elapsed_seconds": 108.13,
+      "peak_rss_kib": 397392
+    },
+    "analysis": {
+      "elapsed_seconds": 3.2,
+      "peak_rss_kib": 148496
+    }
+  },
+  "local_directory": "build/phmt-l99a-compare.625pCEmQ"
+}
