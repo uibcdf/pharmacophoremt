@@ -196,12 +196,12 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Review the poses behind the fixed aromatic query's positive calls on
-assay nondetections. Preserve the completed paired result as the baseline
-and use the development inputs to plan a more selective hypothesis.
+Recover the assigned aromatic ring and measure ligand confinement in
+the saved matches. Test the receptor envelope on development members
+against the declared binder-recovery and nondetection criteria.
 Revisit the open indole structures on release and the four unresolved Kamenik
 thermal identities when a usable structure source is available.
-[Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01)
+[Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

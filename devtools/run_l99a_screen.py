@@ -232,6 +232,20 @@ def _write_atomic(path, data):
     temporary.replace(path)
 
 
+def _placement_settings(cohort):
+    transform = cohort["site_transform"]
+    return {
+        "rotation": transform["rotation"],
+        "tolerance_nm": transform["tolerance_nm"],
+        **{
+            field: archive._length_record(
+                transform[field], f"l99a_site_transform.{field}"
+            )
+            for field in ("translation", "relative_landmarks", "receptor_landmarks")
+        },
+    }
+
+
 def _execute_bound_cohort(
     cohort,
     cohort_digest,
@@ -245,17 +259,7 @@ def _execute_bound_cohort(
 ):
     budget = plan["evaluations_per_compound_per_arm"]
     schedules = {row["identity"]: row for row in plan["compounds"]}
-    transform = cohort["site_transform"]
-    placement = {
-        "rotation": transform["rotation"],
-        "tolerance_nm": transform["tolerance_nm"],
-        **{
-            field: archive._length_record(
-                transform[field], f"l99a_site_transform.{field}"
-            )
-            for field in ("translation", "relative_landmarks", "receptor_landmarks")
-        },
-    }
+    placement = _placement_settings(cohort)
     ledger = {"cohort_sha256": cohort_digest, "compounds": {}}
     timings = {}
     with (

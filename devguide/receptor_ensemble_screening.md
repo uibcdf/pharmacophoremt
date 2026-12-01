@@ -1310,3 +1310,30 @@ preserves unresolved physical access for the crystal structures.
 Use the frozen comparison as a baseline for subsequent development.
 [Frozen inputs](evidence/receptor_ensemble_l99a_frozen_inputs_20261201.json) ·
 [Paired result and per-compound counts](evidence/receptor_ensemble_l99a_paired_result_20261201.json)
+
+## Ligand confinement development trial — 2026-12-01
+
+The diagnostic reopens only the original native matches to recover the
+assigned aromatic ring and its center distance from the query site. It
+reports the number of ligand heavy atoms outside the convex hull of the
+35 mapped exclusion centers and the maximum signed face offset. These
+are geometry measurements on the completed comparison.
+
+The development trial keeps the six receptor queries, matched assignments,
+common transform, 96 placements and 30 s per-arm dispatch limit. As a
+second decision on each native match, it requires every ligand heavy-atom
+center to lie inside or on the convex hull of the assigned receptor's
+35 mapped exclusion centers. Positive signed face offsets above
+`1e-13 nm` fail this check. That tolerance is numerical. The hull is a
+geometric confinement rule and carries no physical accessibility claim.
+A single native call supplies both decisions and timing includes the
+additional geometric check.
+
+The development partition contains nine assay binders and six
+nondetections. Advance the rule only if both arms complete, every
+baseline binder hit remains a hit in its own arm, and at least one arm
+has fewer positive calls on assay nondetections. Choose the geometry
+and acceptance conditions before recovering the old matched poses.
+Evaluation of the new decision rule uses development members. A
+confirmatory comparison requires independent compounds and frozen rules.
+[Trial driver](../devtools/evaluate_l99a_development_geometry.py)
