@@ -1024,3 +1024,46 @@ before creating its cohort file.
 [181L control](../devtools/replay_l99a_cohort_control.py) ·
 [Cohort execution receipt](evidence/receptor_ensemble_l99a_cohort_execution_20261130.json) ·
 [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
+
+## BindingMT 181L pilot readback — 2026-11-30
+
+PharmacophoreMT reopened a relocated copy of the 181L handoff ZIP from
+BindingMT `0c60ddcc`. The ZIP matched SHA-256
+`3749d5acafd7c6b86248686283d6f9ed1eb8752202b4d57f31fe839d0d18f1a4`.
+The BindingMT reader verified the manifest, four H5MSM files, resolved
+regions, chemical states and ordered atom maps. The consumer used the
+coordinates read from the reference H5MSM to check the centroid and
+recover all 35 ordered reference landmarks with the shipped transform.
+The translation was `[2.4839914285714273, 0.6929914285714288, 0.3505085714285714] nm`
+with the archived Cartesian axes preserved. The maximum landmark error
+was `5.56e-17 nm` rounded up, within `1e-13 nm`.
+
+The verification linked `receptor-000` through `receptor-003` to
+`query-000.json` through `query-003.json` by occurrence ID and the hash
+of the original region. Each H5MSM uses local structure index `0` and
+chemical-state index `0`. The receipt preserves the distinct archived
+structure indices and the hashes of the prepared receptor, both region
+records and the matching archived query. Reconstructing 35 exclusions
+per prepared receptor yielded exact agreement for the 140 centers and radii.
+Applying the common transform to 96 archived benzene placements
+reproduced the complete 192-decision ledger byte for byte.
+
+The package names `181L:BNZ` as a development ligand. The confirmation
+covers one reference and three archived ANM structures. Accessibility is
+unassessed for these occurrences, and the reusable export and open/closed
+controls remain in BindingMT #103. The held-out comparison awaits the
+final receptor and development-ligand review. The executor's current slot
+check expects distinct structure indices in a shared molecular system.
+Carry the verified occurrence ID alongside each file's local axes to
+admit this layout.
+
+The readback used the task-owned Python 3.14.10 environment on
+PharmacophoreMT `6b1b147`. The BindingMT reader took 10.26 s with
+446,952 KiB peak RSS. The consumer replay took 12.72 s with 411,528 KiB
+peak RSS. Both used one logical CPU, one numerical thread, low CPU and
+I/O priority and a 3 GiB address-space limit. The relocated package,
+commands, raw receipts and ledger are retained under
+`build/phmt-bindingmt-103.Id6PUAUr/`.
+[BindingMT handoff](https://git.uibcdf.org/MolI/bindingmt/src/commit/0c60ddcc34f6000c98794ed939b33694057a1ed1/devguide/pending_proposals/export_binding_site_ensembles.md) ·
+[Readback receipt](evidence/receptor_ensemble_bindingmt_181l_readback_20261130.json) ·
+[PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)

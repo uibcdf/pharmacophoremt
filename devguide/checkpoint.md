@@ -125,6 +125,12 @@ control reproduced 192 decisions. The timed control retained 76 completed
 calls and the analyzer counted the 116 missing poses separately.
 [Native cohort execution](receptor_ensemble_screening.md#native-cohort-execution--2026-11-30)
 
+The mapped 181L pilot from BindingMT #103 passed consumer readback.
+The common transform recovered 35 reference landmarks, and all 140
+exclusions matched the archived queries. The receipt binds each prepared
+receptor to its archived query by occurrence ID.
+[BindingMT 181L pilot readback](receptor_ensemble_screening.md#bindingmt-181l-pilot-readback--2026-11-30)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -155,14 +161,14 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Receive the mapped ensemble from [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
-to verify one common site transformation, bind the query slots and check
-the proposed test cohort against any additional receptor-development ligands.
-Freeze those bindings in the execution cohort before running the timed
-comparison and analyzing the saved native ledger.
+Carry the verified occurrence IDs into the executor for receptor files that
+each have a local structure index of zero. Review the reusable export and
+mapped accessibility controls from [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
+Check the proposed test cohort against the full receptor-development ligand
+inventory before freezing the timed comparison.
 Revisit the open indole structures on release and the four unresolved Kamenik
 thermal identities when a usable structure source is available.
-[Native cohort execution](receptor_ensemble_screening.md#native-cohort-execution--2026-11-30)
+[BindingMT 181L pilot readback](receptor_ensemble_screening.md#bindingmt-181l-pilot-readback--2026-11-30)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

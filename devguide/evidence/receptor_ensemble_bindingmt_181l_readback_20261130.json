@@ -1,0 +1,149 @@
+{
+  "schema": "pharmacophoremt.dev.181l_mapped_handoff_readback@1",
+  "producer_commit": "0c60ddcc34f6000c98794ed939b33694057a1ed1",
+  "consumer_commit": "6b1b147cec184904124eb99bfe232fa4d807ac29",
+  "zip_sha256": "3749d5acafd7c6b86248686283d6f9ed1eb8752202b4d57f31fe839d0d18f1a4",
+  "manifest_sha256": "baf7081d32dcaad8ece04c0da434b1e42bd15aeb0e8147fe5aecb63e0b456217",
+  "archived_pilot_sha256": "5cf38a554024a54a7fdf316bc62ea42a9fbef968936d1273fb445e78a1348cfe",
+  "protocol_sha256": "0a7aa855818d01bab242926f87787962a75e6e65e03d9254ad2dbb954f946199",
+  "development_ligands": [
+    "181L:BNZ"
+  ],
+  "reference_query_slot": 0,
+  "reference_occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+  "rotation": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "translation_nm": [
+    2.4839914285714273,
+    0.6929914285714288,
+    0.3505085714285714
+  ],
+  "reference_landmarks_checked": 35,
+  "max_landmark_error_nm": 5.551115123125783e-17,
+  "max_placement_component_error_nm": 0.0,
+  "tolerance_nm": 1e-13,
+  "query_bindings": [
+    {
+      "query_slot": 0,
+      "receptor_occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+      "occurrence_sha256": "2d542564cdee2562bf084e8d33ccd9dd470b4e01f1bc0d1124e12cafca52f8ad",
+      "prepared_receptor_sha256": "a1e45f9d0427404207f8415f5763251853296684cbeaf82bebf4ce413070a11b",
+      "prepared_region_sha256": "327725a286e096e4f9c8b019f236db6223d83b835d14a63f32806188a7756c3a",
+      "prepared_structure_index": 0,
+      "prepared_chemical_state_index": 0,
+      "prepared_chemical_state_id": "181L-explicit-HIE-ammonium-carboxylate",
+      "archived_structure_index": 0,
+      "archived_query": "query-000.json",
+      "archived_query_sha256": "1f774e67de82dad24d749765239c35b6e6eab36a7c5b4fe64f877546f90330d5",
+      "archived_region_sha256": "3d9b74fb3cd1607fe74323f61573b25c08377c5de67e367839232f5c1a2911c7",
+      "mapped_exclusions": 35,
+      "max_center_component_delta_nm": 0.0,
+      "max_radius_delta_nm": 0.0
+    },
+    {
+      "query_slot": 1,
+      "receptor_occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+      "occurrence_sha256": "f63dd42c21b76fdcb1250a48f4be9a46ec6f7cb02a36939ba717a6d99f34af14",
+      "prepared_receptor_sha256": "2e8984d24dad35c0538ab2810e943cf489d137eb33d5dac1d84a3e6c3f38d1f0",
+      "prepared_region_sha256": "111ba11e959a49b591139870be33bfb6564443b44163417a50196d4efe743443",
+      "prepared_structure_index": 0,
+      "prepared_chemical_state_index": 0,
+      "prepared_chemical_state_id": "181L-explicit-HIE-ammonium-carboxylate",
+      "archived_structure_index": 1,
+      "archived_query": "query-001.json",
+      "archived_query_sha256": "d3b24dbb29e1f5636393ac49367da0657326153f933f178b9d9ed340d13b5a5c",
+      "archived_region_sha256": "52c013150fe4b1ede3af7265022f10312a0e103fede6cc5955c354fe6673c72d",
+      "mapped_exclusions": 35,
+      "max_center_component_delta_nm": 0.0,
+      "max_radius_delta_nm": 0.0
+    },
+    {
+      "query_slot": 2,
+      "receptor_occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+      "occurrence_sha256": "d3c5f7672153012a6b6d53ca1c275d476f0b1ad79b6d777d9a78cf6172f97df6",
+      "prepared_receptor_sha256": "fc0bfd92e0ab77c50f31add9ff37f8322c03510154e72661655d779377c3bf18",
+      "prepared_region_sha256": "ad454ab788a296fd500527052d210605b8cf23d2034c925396e3ec4a5621ffc7",
+      "prepared_structure_index": 0,
+      "prepared_chemical_state_index": 0,
+      "prepared_chemical_state_id": "181L-explicit-HIE-ammonium-carboxylate",
+      "archived_structure_index": 2,
+      "archived_query": "query-002.json",
+      "archived_query_sha256": "7758339138028b7876a6cbff38ba4776febc7f8ac771174f312f9f687b39cb8d",
+      "archived_region_sha256": "05b73af4cd1249654a13011774775355e11dfd04121070b4e695fac5356b17b4",
+      "mapped_exclusions": 35,
+      "max_center_component_delta_nm": 0.0,
+      "max_radius_delta_nm": 0.0
+    },
+    {
+      "query_slot": 3,
+      "receptor_occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3",
+      "occurrence_sha256": "899de58b79cc4066b4c195ebd91b5a11a481cf224e61293310016a14f39b72c9",
+      "prepared_receptor_sha256": "780bdedf90f34c3b2ae3a8f6ef5f63457f015678562e177faaa8632992ea8872",
+      "prepared_region_sha256": "d474f4f351711a43f82b282d1f9f508ab23dc5877f8c66b6753b7e14a0504fc9",
+      "prepared_structure_index": 0,
+      "prepared_chemical_state_index": 0,
+      "prepared_chemical_state_id": "181L-explicit-HIE-ammonium-carboxylate",
+      "archived_structure_index": 3,
+      "archived_query": "query-003.json",
+      "archived_query_sha256": "c71dc90781e4f9367e2cf5c4ad2c574ce420a0071ab8a5271e20ccc41df13044",
+      "archived_region_sha256": "a32b8a2bee1a49051dc73e10b1c319eb0fea85477d1b7236ddaf0b4446d42dd8",
+      "mapped_exclusions": 35,
+      "max_center_component_delta_nm": 0.0,
+      "max_radius_delta_nm": 0.0
+    }
+  ],
+  "native_decisions_sha256": "af8002386b7d80e2f9ed8d63cae91ade742837997d22b3330d2a05237d0528c0",
+  "native_calls_by_arm": {
+    "static": 96,
+    "ensemble": 96
+  },
+  "matches_by_arm": {
+    "static": 16,
+    "ensemble": 14
+  },
+  "native_seconds_by_arm": {
+    "static": 2.160105573479086,
+    "ensemble": 2.3054410179611295
+  },
+  "producer_reader_receipt_sha256": "27ae07eec9be9f994dc9085cf8948d4bf26d6984087d1c36f36f7b4a4c575e7e",
+  "attribution_sha256": "9799dde84f8b5d4ee592c3c0a9f61524730572ef47f7caa2c7a893e4aeaf1c46",
+  "owner_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "consumer_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/194",
+  "accessibility": "unassessed on all four occurrences",
+  "held_out_candidates_evaluated": 0,
+  "resources": {
+    "python": "3.14.10",
+    "molsysmt": "be9aadc06",
+    "bindingmt": "9442a721",
+    "elastnetmt": "b61276f",
+    "logical_cpu": 7,
+    "numerical_threads": 1,
+    "nice": 10,
+    "io_priority": "idle",
+    "address_space_limit_kib": 3145728,
+    "bindingmt_reader_seconds": 10.26,
+    "bindingmt_reader_peak_rss_kib": 446952,
+    "pharmacophoremt_replay_seconds": 12.72,
+    "pharmacophoremt_replay_peak_rss_kib": 411528
+  },
+  "local_receipts": {
+    "directory": "build/phmt-bindingmt-103.Id6PUAUr",
+    "consumer_receipt_sha256": "7140fd2e4ec61302a2acdeabc88c911fba3a1d4baa803faa34981f8ed5f055ae",
+    "replay_driver_sha256": "69a8f2f80b9e67229fd5609595235bff7957ba4b5781109530f907ac7e5774ff"
+  }
+}
