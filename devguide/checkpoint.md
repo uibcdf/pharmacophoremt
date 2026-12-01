@@ -148,6 +148,12 @@ preserve unresolved physical access. Two synthetic certificates and the
 missing-correspondence refusal passed receiving.
 [Accessibility controls](receptor_ensemble_screening.md#bindingmt-accessibility-controls--2026-11-30)
 
+The prepared 4W52 and 4W59 files passed mapped receiving. PharmacophoreMT
+verified the retained coordinates and arginine bond orders and reconstructed
+35 exclusions per receptor. The development-ligand review for this package
+kept the 19 prospective test compounds across 16 series.
+[Prepared crystals and ligand review](receptor_ensemble_screening.md#prepared-crystals-and-development-ligand-review--2026-12-01)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -178,16 +184,14 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Receive provider-reviewed chemical preparation and observed-to-prepared
-atom maps for 4W52 and 4W59 from
-[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103) and
-MolSysMT. Keep physical access unresolved until suitable evidence is
-available for the selected receptor structures.
-Check the proposed test cohort against the full receptor-development ligand
-inventory before freezing the timed comparison.
+Freeze the receptor list, shared positive-site rule and complete queries
+before binding the 19 prospective compounds to the timed execution cohort.
+Use the verified prepared maps and keep physical access unresolved for the
+two crystal occurrences. Review any additional development input before
+freezing the comparison.
 Revisit the open indole structures on release and the four unresolved Kamenik
 thermal identities when a usable structure source is available.
-[Accessibility controls](receptor_ensemble_screening.md#bindingmt-accessibility-controls--2026-11-30)
+[Prepared crystals and ligand review](receptor_ensemble_screening.md#prepared-crystals-and-development-ligand-review--2026-12-01)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

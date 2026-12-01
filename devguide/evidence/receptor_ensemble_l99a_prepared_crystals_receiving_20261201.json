@@ -1,0 +1,257 @@
+{
+  "schema": "pharmacophoremt.dev.181l_prepared_crystal_receiving@1",
+  "bindingmt_commit": "d23fea52d3f3622ee4b97a25c8944513a9d314d0",
+  "pharmacophoremt_commit": "9a5a8b856810012e589d54f73e03b9d957fc291e",
+  "zip_sha256": "1b954cd2e6f485d246244a470112207d969ca96bcfb3376cbe7f40f0dc84127a",
+  "manifest_sha256": "c717426529ad874c25b0fb48fb8c8ff3484b848e6d780bceb192c2a6bff96002",
+  "observed_manifest_sha256": "60c19b83178f60ef7f779da43b5c43e728e74109e4058c1383a6a132f2f1ca27",
+  "reference_ensemble_manifest_sha256": "cc7e82af3bbcb009f3c4ae837e899b5c7f3782e3c7928b19f285430863d8f571",
+  "reference_occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+  "site_definition_sha256": "2d46412cea3040e1c1cc2c0c96086ad6e1dd50c97619c370311793e6480f6dee",
+  "by_occurrence_id": {
+    "181l-accessibility/4W52/A/0": {
+      "prepared_receptor_sha256": "134ae1eb757e5058d2f7c80ea2373b6e87f513d9dc77b7037fe0c000d3ddca9a",
+      "map_sha256": "d99a415f519d14528351197618d59c020b7a4fe6b4c0c356c8d50f59b1bde642",
+      "preparation_sha256": "df4e52acce68964e44e78bc59a5f8d7bc6f3f6ac7e36dea1c88893cc8ae07c4d",
+      "prepared_region_sha256": "79a783cc6d51954026fa96dd3fdd688a557c914f84af523312498607d28a6296",
+      "exclusions_sha256": "49142259231834ff09334f2580a3005ff00ba90f690be8381084b1680212fde5",
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "retained_observed_atoms": 1287,
+      "generated_heavy_atoms": 19,
+      "generated_hydrogens": 1328,
+      "preserved_observed_arginine_bond_orders": 22,
+      "ordered_prepared_site_atoms": [
+        649,
+        650,
+        651,
+        652,
+        653,
+        654,
+        655,
+        656,
+        673,
+        674,
+        675,
+        676,
+        677,
+        678,
+        679,
+        767,
+        768,
+        769,
+        770,
+        771,
+        855,
+        856,
+        857,
+        858,
+        859,
+        860,
+        861,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910
+      ],
+      "exclusion_count": 35,
+      "exclusion_radius_nm": 0.12,
+      "physical_access": [
+        "unresolved"
+      ]
+    },
+    "181l-accessibility/4W59/A/0": {
+      "prepared_receptor_sha256": "bd55b866dc0ba2f441f9c783536cdb5feb8f2d1ae4bfb0b11cbcdd44d18092de",
+      "map_sha256": "481c368702580efadafaefc704b966b5e05ee09c4981cf091703f20efa5543d9",
+      "preparation_sha256": "483a5a8f67427e739cb75d66532bafc265ece550c4a349dd313fe7c733f1a324",
+      "prepared_region_sha256": "3df6f300a86bafe554cbd13d4fbf39cfaec7b8e3cc8c22e1bb19b2ea869461b3",
+      "exclusions_sha256": "062475590f6fdf002a32e796b64daad3221fa6f2eb1e6bf2097a00aa3a691b02",
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "retained_observed_atoms": 1295,
+      "generated_heavy_atoms": 11,
+      "generated_hydrogens": 1328,
+      "preserved_observed_arginine_bond_orders": 26,
+      "ordered_prepared_site_atoms": [
+        649,
+        650,
+        651,
+        652,
+        653,
+        654,
+        655,
+        656,
+        673,
+        674,
+        675,
+        676,
+        677,
+        678,
+        679,
+        767,
+        768,
+        769,
+        770,
+        771,
+        855,
+        856,
+        857,
+        858,
+        859,
+        860,
+        861,
+        903,
+        904,
+        905,
+        906,
+        907,
+        908,
+        909,
+        910
+      ],
+      "exclusion_count": 35,
+      "exclusion_radius_nm": 0.12,
+      "physical_access": [
+        "unresolved"
+      ]
+    }
+  },
+  "original_accessibility_controls_preserved": 5,
+  "attribution_sha256": "ecf3701459fb6c67c738714e4d6e6e830357bdbd19e0617651e50e1577cea8c9",
+  "development_ligand_audit_sha256": "147c6b148efd7f8474b75acf2bd1210054d812d7aff6459cd6fcc993a7ad3c37",
+  "held_out_candidates_evaluated": 0,
+  "development_ligand_audit": {
+    "protocol_sha256": "0a7aa855818d01bab242926f87787962a75e6e65e03d9254ad2dbb954f946199",
+    "original_geometry_controls": [
+      {
+        "identity": "pdb:7LOF",
+        "series": "scaffold:c1ccsc1"
+      },
+      {
+        "identity": "pdb:7LOJ",
+        "series": "scaffold:c1ccc(CCCc2ccccc2)cc1"
+      },
+      {
+        "identity": "pdb:7LX6",
+        "series": "scaffold:c1ccc(CCSc2c[nH]nn2)cc1"
+      },
+      {
+        "identity": "pdb:7LX7",
+        "series": "scaffold:c1ccc(CCOc2ccccc2)cc1"
+      },
+      {
+        "identity": "pdb:7LX9",
+        "series": "scaffold:c1ccccc1"
+      },
+      {
+        "identity": "pdb:7LXA",
+        "series": "scaffold:c1ccccc1"
+      },
+      {
+        "identity": "workbook:37",
+        "series": "scaffold:c1ccccc1"
+      },
+      {
+        "identity": "workbook:46",
+        "series": "scaffold:c1ccccc1"
+      },
+      {
+        "identity": "workbook:50",
+        "series": "scaffold:c1ccc2[nH]ccc2c1"
+      },
+      {
+        "identity": "workbook:56",
+        "series": "scaffold:c1ccccc1"
+      },
+      {
+        "identity": "workbook:57",
+        "series": "scaffold:c1ccccc1"
+      },
+      {
+        "identity": "workbook:59",
+        "series": "scaffold:c1ccccc1"
+      },
+      {
+        "identity": "workbook:60",
+        "series": "scaffold:c1ccccc1"
+      },
+      {
+        "identity": "workbook:66",
+        "series": "scaffold:c1ccccc1"
+      },
+      {
+        "identity": "workbook:72",
+        "series": "scaffold:c1ccccc1"
+      }
+    ],
+    "placement_ligand": "181L:BNZ",
+    "crystal_and_alignment_ligands": [
+      {
+        "pdb": "4W52",
+        "ccd": "BNZ",
+        "inchi_key": "UHOVQNZJYSORNB-UHFFFAOYSA-N",
+        "series": "scaffold:c1ccccc1",
+        "cif_sha256": "29636d4be96bd30079007ffd65835fc351bf751238e701068d1b4d924aaf8a22"
+      },
+      {
+        "pdb": "4W57",
+        "ccd": "N4B",
+        "inchi_key": "OCKPCBLVNKHBMX-UHFFFAOYSA-N",
+        "series": "scaffold:c1ccccc1",
+        "cif_sha256": "55ee1bcfd699f64de606218d29051c9bc52a3fd5bb2c8ae71dfd39301f9cb56b"
+      },
+      {
+        "pdb": "4W59",
+        "ccd": "3GZ",
+        "inchi_key": "LTEQMZWBSYACLV-UHFFFAOYSA-N",
+        "series": "scaffold:c1ccccc1",
+        "cif_sha256": "68f2201175011369f351763125d4451ecc9f2ffa17e2b3572d80a79b7c3ad2c0"
+      }
+    ],
+    "compound_ids": [
+      "ZINC01519708",
+      "ZINC01680348",
+      "ZINC02034874",
+      "workbook:124",
+      "workbook:125",
+      "workbook:126",
+      "workbook:128",
+      "workbook:131",
+      "workbook:132",
+      "workbook:133",
+      "workbook:134",
+      "workbook:135",
+      "workbook:137",
+      "workbook:138",
+      "workbook:139",
+      "workbook:140",
+      "workbook:141",
+      "workbook:8",
+      "workbook:81"
+    ],
+    "new_exclusions": [],
+    "status": "reviewed for the prepared package and declared placement inputs"
+  },
+  "producer_receipt_sha256": "9141e0ac73536e7773ff708fed2d7ba7b91e12275a589e08f99a88c4ee8fb6f8",
+  "producer_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "chemistry_issue": "https://git.uibcdf.org/MolI/molsysmt/issues/702",
+  "consumer_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/194",
+  "resources": {
+    "python": "3.14.10",
+    "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "logical_cpu": 7,
+    "numerical_threads": 1,
+    "nice": 10,
+    "io_priority": "idle",
+    "address_space_limit_kib": 3145728,
+    "elapsed_seconds": 9.92,
+    "peak_rss_kib": 471204,
+    "local_directory": "build/phmt-l99a-prepared.w8MnCjN5/pinned",
+    "local_raw_receipt_sha256": "994a7035c8632ef42666c990b0a2d20a37dda0e09f43f203afc36b949dc7cd89",
+    "local_consumer_driver_sha256": "4405b261fad0085e5a9ecd3a454b84e5127a13fbf77062a282768b0400306aa8"
+  }
+}

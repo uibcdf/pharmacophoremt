@@ -1190,3 +1190,52 @@ remain under `build/phmt-bindingmt-access.ZDAEPp4r/`.
 [Producer manifest](https://git.uibcdf.org/MolI/bindingmt/src/commit/aaad8570974da057782da1de718f7192625e819d/devguide/validation/data/site_ensemble_181l/expected_accessibility_2026-11-30.json) ·
 [Consumer receipt](evidence/receptor_ensemble_bindingmt_accessibility_receiving_20261130.json) ·
 [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
+
+## Prepared crystals and development-ligand review — 2026-12-01
+
+The prepared handoff from BindingMT `d23fea52` binds the original observed
+manifest and all five occurrence IDs. PharmacophoreMT rechecked the ZIP,
+the prepared and observed manifests, the reference occurrence and the
+original observations. Each of the two prepared H5MSM files reopened at
+local structure index `0` and chemical-state index `0`. The declared
+template uses HIE histidines, an ammonium N-terminus and a carboxylate
+C-terminus.
+
+For each crystal, the observed-to-prepared and inverse maps preserved all
+observed atom names, elements, group and chain IDs and coordinates.
+The consumer located the retained arginine CZ–NH1 and CZ–NH2 pairs on the
+observed axis by group and atom names, then used the atom map to verify their
+explicit bond orders in the prepared H5MSM. Complete BindingSite projection
+recovered the same 35 ordered reference atoms. Native feature extraction
+and exclusion construction placed a sphere of radius `0.12 nm` at each
+mapped atom, using the radius fixed in the archived 181L pilot.
+
+| Occurrence | Retained atoms | Added heavy atoms | Added hydrogens | Preserved arginine bonds checked | Exclusions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `181l-accessibility/4W52/A/0` | 1,287 | 19 | 1,328 | 22 | 35 |
+| `181l-accessibility/4W59/A/0` | 1,295 | 11 | 1,328 | 26 | 35 |
+
+Physical access remains unresolved at the scope of the two observed
+crystal DFND records. The prepared carriers and exclusion reports support
+query construction. The receiving run evaluated zero held-out candidates.
+
+The development audit kept the frozen protocol's 15 geometry references
+and its original series rule. It reviewed 181L benzene and the deposited
+ligands for 4W52 (`BNZ`), alignment-only 4W57 (`N4B`, n-butylbenzene)
+and 4W59 (`3GZ`, n-hexylbenzene). The three checked crystal ligands map
+to the benzene scaffold already reserved for development. The current
+package adds no identity or series overlap with the 19 prospective test
+compounds, which include four binders and 15 assay nondetections across
+16 series. Bind these reviewed members only after freezing the receptor
+list and complete positive and exclusion query settings.
+
+The consumer used Python 3.14.10, MolSysMT `be9aadc06` and an isolated
+BindingMT `d23fea52` source snapshot. The complete run took 9.92 s and
+peaked at 471,204 KiB RSS.
+It used one CPU, one numerical thread, low CPU and I/O priority and a
+3 GiB address-space limit. The relocated ZIP, consumer driver, mapped
+prepared regions, exclusion reports and raw receipt remain under
+`build/phmt-l99a-prepared.w8MnCjN5/pinned/`.
+[Prepared handoff](https://git.uibcdf.org/MolI/bindingmt/src/commit/d23fea52d3f3622ee4b97a25c8944513a9d314d0/devguide/pending_proposals/export_binding_site_ensembles.md#prepared-crystal-manifests--2026-12-01) ·
+[Prepared consumer receipt](evidence/receptor_ensemble_l99a_prepared_crystals_receiving_20261201.json) ·
+[MolSysMT #702](https://git.uibcdf.org/MolI/molsysmt/issues/702)
