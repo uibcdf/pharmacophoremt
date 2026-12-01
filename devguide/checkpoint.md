@@ -154,6 +154,12 @@ verified the retained coordinates and arginine bond orders and reconstructed
 kept the 19 prospective test compounds across 16 series.
 [Prepared crystals and ligand review](receptor_ensemble_screening.md#prepared-crystals-and-development-ligand-review--2026-12-01)
 
+The paired comparison inputs are frozen for 19 compounds against a static
+181L reference and a six-receptor ensemble. Both arms share the archived
+aromatic positive site and use exclusions from their assigned prepared
+structure. The input receipt fixes the query and plan identities.
+[Frozen comparison inputs](receptor_ensemble_screening.md#frozen-inputs-for-the-paired-comparison--2026-12-01)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -184,14 +190,11 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-Freeze the receptor list, shared positive-site rule and complete queries
-before binding the 19 prospective compounds to the timed execution cohort.
-Use the verified prepared maps and keep physical access unresolved for the
-two crystal occurrences. Review any additional development input before
-freezing the comparison.
+Execute the paired comparison with the frozen cohort, save the timed
+decision ledger and analyze it using the declared protocol.
 Revisit the open indole structures on release and the four unresolved Kamenik
 thermal identities when a usable structure source is available.
-[Prepared crystals and ligand review](receptor_ensemble_screening.md#prepared-crystals-and-development-ligand-review--2026-12-01)
+[Frozen comparison inputs](receptor_ensemble_screening.md#frozen-inputs-for-the-paired-comparison--2026-12-01)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the

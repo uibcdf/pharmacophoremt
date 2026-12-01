@@ -37,34 +37,39 @@ def _verified_asset(directory, name, digest):
     return path
 
 
-def _verify_occurrence(binding, row, archived_region, query, cohort, directory):
+def _verify_occurrence(binding, row, query_region, query, cohort, directory):
     name = binding["directory"]
     root = directory / name
     if Path(name).name != name or root.resolve().parent != directory.resolve():
         raise ValueError(f"Occurrence must be inside the query directory: {name}")
     path = _verified_asset(root, "occurrence.json", binding["sha256"])
     occurrence = archive._json(path)
+    files = occurrence["files"]
+    prepared_query = row["region_sha256"] == files["region.json"]
+    structure = occurrence["structure_index"]
+    query_structure = (
+        structure if prepared_query else occurrence.get("archive_structure_index")
+    )
     if (
         occurrence["occurrence_id"] != binding["id"]
-        or occurrence["archive_structure_index"] != row["structure_index"]
+        or query_structure != row["structure_index"]
         or occurrence["mapping_status"] != "complete"
         or occurrence["preparation_status"] != "accepted"
     ):
         raise ValueError(
             f"Unexpected receptor occurrence for query slot {row['query_slot']}"
         )
-    _verified_asset(root, "provider-region.json", row["region_sha256"])
-    files = occurrence["files"]
+    if not prepared_query:
+        _verified_asset(root, "provider-region.json", row["region_sha256"])
     region_file = _verified_asset(root, "region.json", files["region.json"])
     region = BindingSite.region_from_dict(archive._json(region_file), experimental=True)
     projection = region["projection"]
     axes = projection["axes"]
-    structure = occurrence["structure_index"]
     state = occurrence["chemical_state_index"]
     target_indices = occurrence["ordered_site_atom_indices"]
     source_indices = occurrence["ordered_observed_source_atom_indices"]
     if (
-        region["definition_ref"] != archived_region["definition_ref"]
+        region["definition_ref"] != query_region["definition_ref"]
         or projection["coverage"] != "complete"
         or (axes["target_structure_index"], axes["chemical_state_index"])
         != (structure, state)
@@ -72,7 +77,7 @@ def _verify_occurrence(binding, row, archived_region, query, cohort, directory):
         or source_indices
         != [
             atom
-            for entry in archived_region["projection"]["entries"]
+            for entry in query_region["projection"]["entries"]
             for atom in entry["output_source_atom_indices"]
         ]
     ):
@@ -96,8 +101,9 @@ def _verify_occurrence(binding, row, archived_region, query, cohort, directory):
         query.interaction_sites[index]
         for index in query.metadata["excluded_volumes"]["global_site_indices"]
     ]
+    query_indices = target_indices if prepared_query else source_indices
     if [site.metadata["atom_indices"] for site in exclusions] != [
-        [index] for index in source_indices
+        [index] for index in query_indices
     ] or not np.allclose(
         archive._nm(coordinates),
         [archive._nm(site.center) for site in exclusions],

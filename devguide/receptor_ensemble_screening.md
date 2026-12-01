@@ -1239,3 +1239,33 @@ prepared regions, exclusion reports and raw receipt remain under
 [Prepared handoff](https://git.uibcdf.org/MolI/bindingmt/src/commit/d23fea52d3f3622ee4b97a25c8944513a9d314d0/devguide/pending_proposals/export_binding_site_ensembles.md#prepared-crystal-manifests--2026-12-01) ·
 [Prepared consumer receipt](evidence/receptor_ensemble_l99a_prepared_crystals_receiving_20261201.json) ·
 [MolSysMT #702](https://git.uibcdf.org/MolI/molsysmt/issues/702)
+
+## Frozen inputs for the paired comparison — 2026-12-01
+
+The primary ensemble contains the four prepared 181L pilot occurrences
+in reference-first archived order, followed by prepared 4W52 and 4W59.
+The static arm uses the 181L reference alone. Both arms use one shared
+aromatic disk, copied from the essential positive site of the original
+181L reference query. Each receptor contributes 35 mapped heavy-atom
+exclusions of radius `0.12 nm` in its own prepared state. This defines a
+paired retrospective test of a fixed aromatic-site hypothesis.
+
+BindingMT exported the six prepared carriers and resolved regions into
+one checked manifest. The executor accepted each query on the prepared
+region's local structure and state, resolved the static reference by
+occurrence ID and verified the mapped exclusion centers and anchor before
+dispatch. All six saved positive-site records equal the archived disk.
+The first four queries reproduce the archived exclusion geometry.
+
+The planned test has 19 compounds across 16 series and uses the frozen
+protocol's 96 matched evaluations and 30 s dispatch limit per arm and
+compound. The ensemble schedule gives each slot 16 poses per compound.
+The freeze receipt fixes the cohort, plan, pose files, reference, regions,
+queries and common transform before test evaluation. The prepared
+crystal input records retain unresolved physical access.
+
+The freeze took 24.84 s and peaked at 464,784 KiB RSS with one logical CPU,
+one numerical thread and a 3 GiB address-space limit. The checked inputs
+remain in `build/phmt-l99a-compare.625pCEmQ/frozen/`.
+[Input builder](../devtools/freeze_l99a_comparison.py) ·
+[Frozen input receipt](evidence/receptor_ensemble_l99a_frozen_inputs_20261201.json)

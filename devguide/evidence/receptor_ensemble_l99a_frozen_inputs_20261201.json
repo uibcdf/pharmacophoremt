@@ -1,0 +1,125 @@
+{
+  "schema": "pharmacophoremt.dev.l99a_comparison_inputs@1",
+  "cohort_sha256": "896c59e5fb17fe1dc59c4cf776a5dda078ca9ae7fac4c7a512eca0e2f0f30aa2",
+  "plan_sha256": "22aa2a891c0ce9b128fb88e477e0525164c1964fd8b2f920da06e0bf8a45d1eb",
+  "protocol_sha256": "0a7aa855818d01bab242926f87787962a75e6e65e03d9254ad2dbb954f946199",
+  "prepared_review_sha256": "d2650acabebee294e53abce07be5cea31383dcb40349f88c80f1d6fdb2433764",
+  "reference_pilot_manifest_sha256": "cc7e82af3bbcb009f3c4ae837e899b5c7f3782e3c7928b19f285430863d8f571",
+  "verified_ensemble_manifest_sha256": "ab2bb2202cf6a428fc557b3a54acdc1f13d8f5bf8906066f1e63ca428a8a1fac",
+  "source_positive_query_sha256": "1f774e67de82dad24d749765239c35b6e6eab36a7c5b4fe64f877546f90330d5",
+  "exclusion_radius": "0.12 nm",
+  "reference_occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+  "query_slots": [
+    {
+      "query_slot": 0,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "region_file": "region-000.json",
+      "region_sha256": "327725a286e096e4f9c8b019f236db6223d83b835d14a63f32806188a7756c3a",
+      "query_file": "query-000.json",
+      "query_sha256": "f175f2c116ce83db810466025a290a7c2c1fd3c852c3f6c430f21e13b9c7c7e9",
+      "receptor_occurrence": {
+        "id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+        "directory": "receptor-000",
+        "sha256": "23b2d3cf5e2e4256788b10616805798dec8ec7514830dd49ddedcfd64a51b774"
+      }
+    },
+    {
+      "query_slot": 1,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "region_file": "region-001.json",
+      "region_sha256": "111ba11e959a49b591139870be33bfb6564443b44163417a50196d4efe743443",
+      "query_file": "query-001.json",
+      "query_sha256": "860529500defed2f8be97dc1fca29f700839e047b4c837c2bc4d21e0d893261f",
+      "receptor_occurrence": {
+        "id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/1",
+        "directory": "receptor-001",
+        "sha256": "85e9722295be1b95df072612a85ed70c9f30ff9f58655f5eb208681e2707f80e"
+      }
+    },
+    {
+      "query_slot": 2,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "region_file": "region-002.json",
+      "region_sha256": "ad454ab788a296fd500527052d210605b8cf23d2034c925396e3ec4a5621ffc7",
+      "query_file": "query-002.json",
+      "query_sha256": "eb3346ecedab3b134d7840c888d1f06b00969e2693a5fde7f2a037c5f70b3795",
+      "receptor_occurrence": {
+        "id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/2",
+        "directory": "receptor-002",
+        "sha256": "b1839b8d24a03eb76c57b72ac58f7955f0e14c0128a005352e987962f61215d7"
+      }
+    },
+    {
+      "query_slot": 3,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "region_file": "region-003.json",
+      "region_sha256": "d474f4f351711a43f82b282d1f9f508ab23dc5877f8c66b6753b7e14a0504fc9",
+      "query_file": "query-003.json",
+      "query_sha256": "a3adc3f0dc6f29fd25312871579ae35f3c63ee32cd33edd3e7b65c42762840a9",
+      "receptor_occurrence": {
+        "id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/3",
+        "directory": "receptor-003",
+        "sha256": "6da9776cc8da0d5d08b56f02cc3d895a65aa4cecdc92e94602a033bba754cb7e"
+      }
+    },
+    {
+      "query_slot": 4,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "region_file": "region-004.json",
+      "region_sha256": "79a783cc6d51954026fa96dd3fdd688a557c914f84af523312498607d28a6296",
+      "query_file": "query-004.json",
+      "query_sha256": "6007ffbec86ba5a01cdace66a8580c24a4339092b96d6a40136cf237ae4811f9",
+      "receptor_occurrence": {
+        "id": "181l-accessibility/4W52/A/0",
+        "directory": "receptor-004",
+        "sha256": "1f21dc1a294e1af2db67f915f2b1722e22ae78236738ee92e97a9529532cb075"
+      }
+    },
+    {
+      "query_slot": 5,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "region_file": "region-005.json",
+      "region_sha256": "3df6f300a86bafe554cbd13d4fbf39cfaec7b8e3cc8c22e1bb19b2ea869461b3",
+      "query_file": "query-005.json",
+      "query_sha256": "6d557d8503fec9f0ce677086cb40048cc83c99a498fab20e930cacc9b71d5416",
+      "receptor_occurrence": {
+        "id": "181l-accessibility/4W59/A/0",
+        "directory": "receptor-005",
+        "sha256": "3691e172bf97b2dfaa7c8ba7cf4d169527de31e7fc33f31e395a1ccaab377bab"
+      }
+    }
+  ],
+  "compound_ids": [
+    "ZINC01519708",
+    "ZINC01680348",
+    "ZINC02034874",
+    "workbook:124",
+    "workbook:125",
+    "workbook:126",
+    "workbook:128",
+    "workbook:131",
+    "workbook:132",
+    "workbook:133",
+    "workbook:134",
+    "workbook:135",
+    "workbook:137",
+    "workbook:138",
+    "workbook:139",
+    "workbook:140",
+    "workbook:141",
+    "workbook:8",
+    "workbook:81"
+  ],
+  "pose_file_manifest_sha256": "2bd3dbd3dece57b3933328c91328cf2bfb15bf8b2b47c7592690d86e599c3d37",
+  "local_directory": "build/phmt-l99a-compare.625pCEmQ",
+  "ensemble_placements_per_slot_and_compound": 16,
+  "freeze_wall_seconds": 24.84,
+  "freeze_peak_rss_kib": 464784,
+  "scope": "matched retrospective test of a fixed aromatic-site hypothesis"
+}

@@ -86,11 +86,10 @@ paired analyzer. The experimental BindingMT 0.1 export reproduced both
 ledgers with the reference listed second and the queries bound by occurrence
 ID. The five accessibility controls passed mapped receiving. The prepared
 4W52 and 4W59 carriers passed state, map and exclusion checks with physical
-access still unresolved. The development-ligand review for these inputs
-kept all 19 prospective test compounds. Freeze the complete queries and
-the receptor list before executing the timed held-out comparison.
+access still unresolved. The comparison now has frozen inputs for all
+19 compounds and six receptor queries. Execute the timed paired analysis.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
-[Prepared crystals and ligand review](receptor_ensemble_screening.md#prepared-crystals-and-development-ligand-review--2026-12-01) ·
+[Frozen comparison inputs](receptor_ensemble_screening.md#frozen-inputs-for-the-paired-comparison--2026-12-01) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 
 The existing-view journey now verifies that replacing a source or changing
