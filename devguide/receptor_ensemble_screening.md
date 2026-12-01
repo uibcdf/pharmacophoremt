@@ -901,3 +901,53 @@ export, verified common transform, bound queries and final ligand review.
 
 [Dispatcher](../devtools/l99a_pose_dispatch.py) ·
 [Timed control receipt](evidence/receptor_ensemble_l99a_timed_dispatch_20261130.json)
+
+## Common site transformation and query binding — 2026-11-30
+
+The receiving control starts with the first 96 archived placements of
+benzene. It encodes them in a site-relative coordinate system using the
+inverse of a declared, non-identity proper rotation and translation. The
+translation is the centroid of the 35 reference exclusion centers for this
+control. Those centers are traceable to the prepared receptor's mapped atoms.
+The driver writes and reopens the site-relative `.h5msm` series. It verifies
+the forward transform against the ordered landmarks before using MolSysMT to
+apply it to the entire series. The source coordinates and structure IDs are
+preserved. The timed dispatcher receives the same placed poses in both arms.
+
+The archived BindingSite, resolved regions and prepared receptor ensemble
+bind each query slot to its exact structure and chemical state, with hashes
+for the saved receptor ensemble, region and query. The static arm uses the
+reference slot. Each ensemble slot keeps the geometry of its own receptor.
+A swapped query was refused at the region check, and a query with a changed
+chemical-state declaration was refused at the exclusion check.
+
+Both the default and angstrom/femtosecond unit policies restored all 96
+placements. The largest absolute coordinate-component error across both
+runs was `4.45e-16 nm` rounded up. The 192 native decisions agreed with the
+independent geometry and reproduced the archived ledger byte for byte.
+There were 16 static matches and 14 ensemble matches. The archived replay
+command reproduced its own receipt byte for byte after the dispatcher
+helper was extracted. The 16 L99A tests include refusal of a reflection,
+multiple transforms, collinear landmarks and a row swap in the landmarks.
+
+The controlled run used Python 3.14.10, MolSysMT `be9aadc06`, PyUnitWizard
+`e26492d`, BindingMT `9442a721` and ElastNetMT `b61276f` in the task-owned
+181L environment. The recorded default and alternative-unit processes took
+10.44 s and 10.37 s with peak RSS of 375,268 and 375,352 KiB, respectively. Both ran
+on one logical CPU with one numerical thread, low CPU and I/O priority and
+a 3 GiB per-process limit. A default-policy repeat reproduced the scientific
+receipt values and generated its own `.h5msm` file digest. Raw runs and the query-rejection probe
+are in `build/phmt-l99a-transform.7ZmK9aQ4/`.
+
+```bash
+run=build/phmt-181l-receiving.vMMbr7
+"$run/venv/bin/python" -IB -m devtools.replay_l99a_site_transform \
+    "$run/pilot" "$run/screen" build/l99a-transform-replay
+```
+
+The control uses archived development geometry. Receiving the mapped export
+from BindingMT #103 will establish the authoritative transform, receptor
+occurrences and ligand review for the candidate cohort.
+[Placement helper](../devtools/l99a_site_placement.py) ·
+[Replay driver](../devtools/replay_l99a_site_transform.py) ·
+[Transform receipt](evidence/receptor_ensemble_l99a_site_transform_20261130.json)

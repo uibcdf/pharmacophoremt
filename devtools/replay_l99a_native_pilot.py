@@ -49,6 +49,31 @@ def _run_pair(benzene, ligand, geometry, evaluators, assignments, wall_seconds, 
         for offset in offsets
     ]
     shared_placement_seconds = perf_counter() - started
+    decisions, native_seconds = _dispatch_against_geometry(
+        poses, geometry, evaluators, assignments, wall_seconds, clock
+    )
+    for pose, offset in zip(poses, offsets, strict=True):
+        np.testing.assert_allclose(
+            archive._nm(msm.get(pose, coordinates=True))[0],
+            ligand + offset,
+            rtol=0,
+            atol=archive._GEOMETRY_TOLERANCE,
+        )
+    np.testing.assert_allclose(
+        archive._nm(msm.get(benzene, coordinates=True))[0],
+        ligand,
+        rtol=0,
+        atol=archive._GEOMETRY_TOLERANCE,
+    )
+    return decisions, {
+        "shared_placement_seconds": shared_placement_seconds,
+        "native_seconds_by_arm": native_seconds,
+    }
+
+
+def _dispatch_against_geometry(
+    poses, geometry, evaluators, assignments, wall_seconds, clock=perf_counter
+):
     decisions, native_seconds = dispatch_poses(
         poses,
         assignments,
@@ -72,23 +97,7 @@ def _run_pair(benzene, ligand, geometry, evaluators, assignments, wall_seconds, 
             row["agrees_with_geometry"] = all(
                 row.get(key) == value for key, value in expected.items()
             )
-    for pose, offset in zip(poses, offsets, strict=True):
-        np.testing.assert_allclose(
-            archive._nm(msm.get(pose, coordinates=True))[0],
-            ligand + offset,
-            rtol=0,
-            atol=archive._GEOMETRY_TOLERANCE,
-        )
-    np.testing.assert_allclose(
-        archive._nm(msm.get(benzene, coordinates=True))[0],
-        ligand,
-        rtol=0,
-        atol=archive._GEOMETRY_TOLERANCE,
-    )
-    return decisions, {
-        "shared_placement_seconds": shared_placement_seconds,
-        "native_seconds_by_arm": native_seconds,
-    }
+    return decisions, native_seconds
 
 
 def replay(

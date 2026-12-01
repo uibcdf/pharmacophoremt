@@ -181,6 +181,11 @@ subtests.
 The next full source and installed checkpoint remains under Forgejo #41.
 [Timed dispatch evidence](../receptor_ensemble_screening.md#timed-dispatch-on-native-181l-poses--2026-11-30)
 
+The site transformation increment passed the 16-case L99A selection and
+reproduced the archived native ledger in two unit policies. Full source and
+installed validation remains tracked under Forgejo #41.
+[Transform evidence](../receptor_ensemble_screening.md#common-site-transformation-and-query-binding--2026-11-30)
+
 The Studio presentation redesign passed the 78 focused addon tests and a
 Chrome/JupyterLab walkthrough with an independent panel window. The full
 source and installed candidate still follow the checkpoint under Forgejo #41.

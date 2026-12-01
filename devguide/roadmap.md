@@ -80,11 +80,12 @@ records 19 candidates across 16 chemical series and fixes the evaluation and
 analysis budgets. The analyzer passed controls for matched false-positive
 rates, ties, unresolved outcomes and paired series uncertainty. The timed
 native pilot preserved an in-flight match and exposed the missing poses.
-The mapped export, common site transformation and review of receptor-development
-ligands precede comparative screening.
+The common transformation control now restores the archived decisions using
+site-relative poses and bound queries. The mapped export and review of
+receptor-development ligands precede comparative screening.
 Open-state validation awaits independent coordinates.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
-[Timed dispatch](receptor_ensemble_screening.md#timed-dispatch-on-native-181l-poses--2026-11-30) ·
+[Common site transformation](receptor_ensemble_screening.md#common-site-transformation-and-query-binding--2026-11-30) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 
 The existing-view journey now verifies that replacing a source or changing

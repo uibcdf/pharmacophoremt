@@ -114,6 +114,11 @@ The complete 181L replay reproduced the archived ledger. The timed control
 retained the in-flight match and passed the interrupted ledger to the analyzer.
 [Timed dispatch](receptor_ensemble_screening.md#timed-dispatch-on-native-181l-poses--2026-11-30)
 
+A single verified site transformation recovered 96 archived benzene poses
+and reproduced their 192 native decisions. The receipt preserves four query
+bindings with structure, chemical state, region and query identities.
+[Common site transformation](receptor_ensemble_screening.md#common-site-transformation-and-query-binding--2026-11-30)
+
 For work-plane placement, the scoped run at `61a08ad` used Python 3.14.10, MolSysViewer
 `8fbb17ebf67e2bb714e8d75b2f965af0cd999f15` and MolSysMT
 `be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44`. It passed 176 scoped cases, four
@@ -151,7 +156,7 @@ Use the verified placed poses and bound queries to produce the timed native
 decision ledger for the paired analysis.
 Revisit the open indole structures on release and the four unresolved Kamenik
 thermal identities when a usable structure source is available.
-[Timed dispatch](receptor_ensemble_screening.md#timed-dispatch-on-native-181l-poses--2026-11-30)
+[Common site transformation](receptor_ensemble_screening.md#common-site-transformation-and-query-binding--2026-11-30)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the
