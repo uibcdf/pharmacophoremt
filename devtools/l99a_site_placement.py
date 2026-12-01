@@ -1,9 +1,21 @@
 """Receive a declared common site transformation for the L99A experiment."""
 
+from hashlib import sha256
+
 import molsysmt as msm
 import numpy as np
 
 from pharmacophoremt import pyunitwizard as puw
+
+POSE_COORDINATE_PRECISION = 10
+
+
+def pose_coordinate_digest(angstrom):
+    """Hash ordered angstrom coordinates with the frozen preparation precision."""
+    canonical = np.ascontiguousarray(
+        np.round(angstrom, POSE_COORDINATE_PRECISION), dtype="<f8"
+    )
+    return sha256(canonical.tobytes()).hexdigest()
 
 
 def place_site_relative(

@@ -14,9 +14,8 @@ from devtools import receive_181l_site_pilot as archive
 from devtools.analyze_l99a_screen import load_protocol
 from devtools.l99a_pose_dispatch import dispatch_poses
 from devtools.plan_l99a_pose_queries import _ensemble_slots, summarize_decisions
+from devtools.run_l99a_screen import _evaluate
 from pharmacophoremt import pyunitwizard as puw
-from pharmacophoremt._private.pose_batch import failure_record
-from pharmacophoremt._private.smonitor.exceptions import PoseEvaluationError
 from pharmacophoremt.screening import PoseEvaluator
 
 _BUDGET = 96
@@ -27,18 +26,6 @@ def _write_json(path, value):
     path.write_text(
         json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )
-
-
-def _evaluate(evaluator, pose, index):
-    try:
-        result = evaluator.evaluate(pose, pose_id=index)
-    except PoseEvaluationError as error:
-        failure = failure_record(error, index)
-        return {"status": failure["status"], "error": failure["error"]}
-    archive._require(
-        result["pose_id"] == index, "Native evaluation changed the pose ID"
-    )
-    return archive._summary(result)
 
 
 def _run_pair(benzene, ligand, geometry, evaluators, assignments, wall_seconds, clock):

@@ -186,6 +186,11 @@ reproduced the archived native ledger in two unit policies. Full source and
 installed validation remains tracked under Forgejo #41.
 [Transform evidence](../receptor_ensemble_screening.md#common-site-transformation-and-query-binding--2026-11-30)
 
+The cohort executor passed the complete and timed 181L replay and all 16
+focused L99A controls. The 34 frozen pose files passed input verification.
+Full source and installed validation remain pending under Forgejo #41.
+[Cohort execution evidence](../receptor_ensemble_screening.md#native-cohort-execution--2026-11-30)
+
 The Studio presentation redesign passed the 78 focused addon tests and a
 Chrome/JupyterLab walkthrough with an independent panel window. The full
 source and installed candidate still follow the checkpoint under Forgejo #41.

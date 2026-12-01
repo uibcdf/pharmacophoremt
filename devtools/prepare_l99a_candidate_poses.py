@@ -16,6 +16,11 @@ from rdkit import Chem, rdBase
 from rdkit.Chem import rdDistGeom
 from scipy.spatial.transform import Rotation
 
+from devtools.l99a_site_placement import (
+    POSE_COORDINATE_PRECISION,
+    pose_coordinate_digest,
+)
+
 _EVIDENCE = Path(__file__).resolve().parents[1] / "devguide" / "evidence"
 _INPUTS = {
     "assay_anchors": "526c63254375a75b06472a8fd745b70789e528426544e25a45cc86fe5f37486b",
@@ -27,7 +32,6 @@ _CONFORMERS = 4
 _EMBED_ITERATIONS = 100
 _PLACEMENTS = 96
 _RADIUS_ANGSTROM = 1.5
-_COORDINATE_PRECISION = 10
 
 
 def _json(value):
@@ -159,9 +163,6 @@ def _prepare(entry, molecule, inchikey, rotations, centers, directory):
     positions = bases[base_indices] @ rotations.transpose(0, 2, 1) + centers[:, None, :]
     path = directory / f"{inchikey}.h5msm"
     saved, reopened = _write_positions(with_hydrogens, positions, path)
-    coordinates = np.ascontiguousarray(
-        np.round(reopened, _COORDINATE_PRECISION), dtype="<f8"
-    )
     np.testing.assert_allclose(
         reopened[:, heavy].mean(axis=1), centers, atol=1e-10, rtol=0
     )
@@ -184,7 +185,7 @@ def _prepare(entry, molecule, inchikey, rotations, centers, directory):
         "pose_count": _PLACEMENTS,
         "atom_count": msm.get(saved, n_atoms=True),
         "file": path.name,
-        "coordinates_sha256": sha256(coordinates.tobytes()).hexdigest(),
+        "coordinates_sha256": pose_coordinate_digest(reopened),
     }
 
 
@@ -241,7 +242,7 @@ def _run(directory):
         "embedding_method": "ETKDGv3",
         "embedding_iterations_per_conformer": _EMBED_ITERATIONS,
         "schedule_sha256": sha256(schedule.encode()).hexdigest(),
-        "coordinate_digest_decimal_places": _COORDINATE_PRECISION,
+        "coordinate_digest_decimal_places": POSE_COORDINATE_PRECISION,
         "pose_assignment": "structure_index modulo embedded_conformer_count",
         "molsysmt": msm.__version__,
         "rdkit": rdBase.rdkitVersion,

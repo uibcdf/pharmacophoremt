@@ -1,0 +1,123 @@
+{
+  "schema": "pharmacophoremt.dev.181l_cohort_execution_control@1",
+  "pose_identity": "181L:benzene:archived",
+  "protocol_sha256": "0a7aa855818d01bab242926f87787962a75e6e65e03d9254ad2dbb954f946199",
+  "plan_sha256": "e4a045730395215c818863bd870f2ff6512826382806d4df3be71cbc198506bf",
+  "cohort_sha256": "b49ad8f9607dbb51ec1b7e5b17568766149d20a4b965c201969b02253ee90779",
+  "archived_transform_receipt_sha256": "43c4bfca836ed50badf7b1c171c7c76275765bc5ac9fa3a69f1cfb49227af536",
+  "archived_native_decisions_sha256": "af8002386b7d80e2f9ed8d63cae91ade742837997d22b3330d2a05237d0528c0",
+  "prepared_pose_file_sha256": {
+    "relative-benzene.h5msm": "542cb9b8ec0e651e18d9d6a059b507be0a223030ad0d420b8086fda90ba7ef8b"
+  },
+  "wall_limit_seconds_per_arm": 30,
+  "runs": {
+    "full": {
+      "clock": "perf_counter",
+      "arms": {
+        "static": {
+          "attempted": 96,
+          "matched": 16,
+          "missing": 0,
+          "failed": 0,
+          "last_pose_structure_index": 95,
+          "last_status": "not_matched",
+          "ranking_score": 0.16666666666666666,
+          "ranking_score_bounds": [
+            0.16666666666666666,
+            0.16666666666666666
+          ],
+          "native_seconds": 2.367798774736002
+        },
+        "ensemble": {
+          "attempted": 96,
+          "matched": 14,
+          "missing": 0,
+          "failed": 0,
+          "last_pose_structure_index": 95,
+          "last_status": "not_matched",
+          "ranking_score": 0.14583333333333334,
+          "ranking_score_bounds": [
+            0.14583333333333334,
+            0.14583333333333334
+          ],
+          "native_seconds": 2.3220859761349857
+        }
+      },
+      "max_landmark_error_nm": 5.551115123125783e-17,
+      "native_decisions_sha256": "d2615c635e38b334bfe3ce74bad620d12acdc68ebfaa2fcf1e0d22c72b04932e",
+      "analysis_sha256": "81d534a287f8b06df5a31731b43753afa23308b39b8cfbf2d5c890941d0a65fc",
+      "attribution_sha256": "15c81956f5c0c07af49b451d2c2de0a6a453735003548ffdf9a5c7f1ceb88c96"
+    },
+    "partial": {
+      "clock": "simulated times with real native evaluations",
+      "arms": {
+        "static": {
+          "attempted": 16,
+          "matched": 1,
+          "missing": 80,
+          "failed": 0,
+          "last_pose_structure_index": 15,
+          "last_status": "matched",
+          "ranking_score": null,
+          "ranking_score_bounds": [
+            0.010416666666666666,
+            0.84375
+          ],
+          "native_seconds": 30.5
+        },
+        "ensemble": {
+          "attempted": 60,
+          "matched": 10,
+          "missing": 36,
+          "failed": 0,
+          "last_pose_structure_index": 59,
+          "last_status": "matched",
+          "ranking_score": null,
+          "ranking_score_bounds": [
+            0.10416666666666667,
+            0.4791666666666667
+          ],
+          "native_seconds": 30.0
+        }
+      },
+      "max_landmark_error_nm": 5.551115123125783e-17,
+      "native_decisions_sha256": "fc058901c07ee711a4452742eaa8ae33f0f6c0fd36ebe3219778fcef814c13a8",
+      "analysis_sha256": "f1e1aa51fa4b41a1f1f6e71613ae04bab37fdfcd80c356af20705750c3100882",
+      "attribution_sha256": "15c81956f5c0c07af49b451d2c2de0a6a453735003548ffdf9a5c7f1ceb88c96"
+    }
+  },
+  "candidate_preflight": {
+    "pose_file_manifest_sha256": "2bd3dbd3dece57b3933328c91328cf2bfb15bf8b2b47c7592690d86e599c3d37",
+    "checked_pose_files": 34,
+    "admitted_prospective_test_identities": 19,
+    "evaluated_prospective_test_identities": 0,
+    "refusals": [
+      "changed native file bytes",
+      "different ordered coordinate digest",
+      "query for a different region",
+      "wrong static reference structure",
+      "development control plan submitted to the held-out entry point"
+    ]
+  },
+  "local_execution": {
+    "python": "3.14.10",
+    "molsysmt": "be9aadc06",
+    "pyunitwizard": "e26492d",
+    "bindingmt": "9442a721",
+    "elastnetmt": "b61276f",
+    "logical_cpu": 7,
+    "numerical_threads": 1,
+    "nice": 10,
+    "io_priority": "idle",
+    "address_space_limit_kib": 3145728,
+    "elapsed_seconds_full_and_partial": 13.83,
+    "peak_rss_kib": 373840,
+    "archive_directory": "build/phmt-l99a-cohort.eUhPveA8",
+    "focused_l99a_tests_passed": 16
+  },
+  "held_out_status": {
+    "mapped_export_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+    "mapped_export_available": false,
+    "comparison_executed": false
+  }
+}

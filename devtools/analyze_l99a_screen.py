@@ -248,16 +248,22 @@ def load_protocol():
     return protocol, protocol_digest
 
 
-def analyze_files(cohort_path, plan_path, ledger_path):
-    protocol, protocol_digest = load_protocol()
-    cohort, cohort_digest = _read(cohort_path)
-    plan, plan_digest = _read(plan_path)
-    ledger, ledger_digest = _read(ledger_path)
+def _check_cohort_plan(cohort, plan_digest, protocol_digest):
     if cohort["protocol_sha256"] != protocol_digest:
         raise ValueError("The cohort must bind the frozen L99A protocol")
+    if cohort["plan_sha256"] != plan_digest:
+        raise ValueError("The cohort must bind the exact equal-budget plan")
+
+
+def _read_ledger(ledger_path, cohort_digest):
+    ledger, ledger_digest = _read(ledger_path)
     if ledger["cohort_sha256"] != cohort_digest:
         raise ValueError("The native ledger must bind the exact cohort")
-    if cohort["plan_sha256"] != plan_digest or plan != make_plan(plan["ensemble_size"]):
+    return ledger["compounds"], ledger_digest
+
+
+def _candidate_members(cohort, plan, protocol):
+    if plan != make_plan(plan["ensemble_size"]):
         raise ValueError("The cohort must bind the exact equal-budget plan")
 
     candidates = {
@@ -276,19 +282,28 @@ def analyze_files(cohort_path, plan_path, ledger_path):
         or len(set(identities)) != len(identities)
     ):
         raise ValueError("The cohort must identify unique candidate-test compounds")
-    members = [candidates[identity] for identity in identities]
     if (
         plan["evaluations_per_compound_per_arm"]
         != protocol["evaluation"]["planned_per_compound_per_arm"]
     ):
         raise ValueError("The native schedule must preserve the frozen pose budget")
+    return [candidates[identity] for identity in identities]
+
+
+def analyze_files(cohort_path, plan_path, ledger_path):
+    protocol, protocol_digest = load_protocol()
+    cohort, cohort_digest = _read(cohort_path)
+    plan, plan_digest = _read(plan_path)
+    decisions, ledger_digest = _read_ledger(ledger_path, cohort_digest)
+    _check_cohort_plan(cohort, plan_digest, protocol_digest)
+    members = _candidate_members(cohort, plan, protocol)
     return {
         "schema": "pharmacophoremt.dev.l99a_paired_analysis@1",
         "protocol_sha256": protocol_digest,
         "cohort_sha256": cohort_digest,
         "plan_sha256": plan_digest,
         "decisions_sha256": ledger_digest,
-        **analyze(members, plan, ledger["compounds"], protocol["analysis"]),
+        **analyze(members, plan, decisions, protocol["analysis"]),
     }
 
 

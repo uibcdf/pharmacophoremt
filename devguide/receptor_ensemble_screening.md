@@ -951,3 +951,76 @@ occurrences and ligand review for the candidate cohort.
 [Placement helper](../devtools/l99a_site_placement.py) ·
 [Replay driver](../devtools/replay_l99a_site_transform.py) ·
 [Transform receipt](evidence/receptor_ensemble_l99a_site_transform_20261130.json)
+
+## Native cohort execution — 2026-11-30
+
+The executor opens the reviewed cohort and the exact placement plan. It
+verifies each native pose file's SHA-256, ordered structure IDs and
+coordinate digest. The query checks bind every slot to the saved region,
+receptor structure and chemical state. The static slot must refer to the
+declared reference structure. The region records must cover the same
+BindingSite and the query's exclusions must use that region's structure
+and state.
+
+Extend the analyzer's `cohort.json` with these fields after reviewing the
+mapped receptor export and receptor-development ligands.
+
+| Field | Source and meaning |
+| --- | --- |
+| `pose_sha256` | Map from each admitted plan row's `source_file` basename to its SHA-256 in the prepared pose bundle |
+| `site_content_sha256` | BindingSite content digest from the resolved region records |
+| `reference_structure_index` | Prepared receptor structure used in the plan's static slot |
+| `query_slots` | Ordered rows with `query_slot`, `structure_index`, `chemical_state_index`, `query_file`, `query_sha256`, `region_file` and `region_sha256`. Use basenames from the query directory. |
+| `site_transform` | One proper `rotation`, a positive `tolerance_nm`, and length records for `translation`, `relative_landmarks` and `receptor_landmarks`. Use PyUnitWizard quantity-record fields `l99a_site_transform.<name>` and preserve the correspondence order. |
+
+The executor places each pose series once and uses those same poses in both
+arms. It checks each arm's 30 s limit before starting the next native call.
+The ledger carries the cohort hash and is replaced atomically after each
+compound, including when its arms reach their limits. A process interruption
+leaves the last saved compound boundary. The analyzer reports absent rows
+as missing. `timing.json` records native time by arm and shared preparation
+time. `attribution.json` records the completed execution's attribution.
+
+```bash
+python -IB -m devtools.run_l99a_screen \
+    cohort.json plan.json pose-directory query-directory new-run-directory
+python -IB -m devtools.analyze_l99a_screen \
+    cohort.json plan.json new-run-directory/native-decisions.json
+```
+
+The archived 181L benzene control exercised the same file checks, placement,
+dispatcher and ledger reader. The full ledger reproduced all 192 archived
+native outcomes, with 16 static matches and 14 ensemble matches. With a
+simulated clock and real native calls, the static arm reached 30.5 s after
+16 attempts and the ensemble reached 30 s after 60. The analyzer retained the
+final match in both arms, counted 80 and 36 missing poses respectively, and
+left both ranking scores unresolved.
+
+The preflight verified all 34 frozen candidate files and rejected changed
+pose bytes, a mismatched coordinate digest, a query for the wrong region,
+and an incorrect static reference. The held-out entry point refused the
+control's development schedule. Native evaluation was limited to the
+archived benzene control.
+
+The complete and timed replay took 13.83 s together and peaked at 373,840
+KiB RSS in the same Python 3.14.10 task-owned environment as the common
+transform control. The run used one logical CPU, one numerical thread,
+low CPU and I/O priority and a 3 GiB per-process address-space limit. All
+16 focused L99A tests passed. The earlier native pilot reproduced its
+original receipt byte for byte. Raw logs and both ledgers are in
+`build/phmt-l99a-cohort.eUhPveA8/`.
+
+```bash
+run=build/phmt-181l-receiving.vMMbr7
+"$run/venv/bin/python" -IB -m devtools.replay_l99a_cohort_control \
+    "$run/pilot" build/phmt-l99a-transform.7ZmK9aQ4/confirmed \
+    build/l99a-cohort-control
+```
+
+The candidate comparison awaits the mapped export from BindingMT #103.
+Review the final receptor geometry and the proposed cohort's independence
+before creating its cohort file.
+[Executor](../devtools/run_l99a_screen.py) ·
+[181L control](../devtools/replay_l99a_cohort_control.py) ·
+[Cohort execution receipt](evidence/receptor_ensemble_l99a_cohort_execution_20261130.json) ·
+[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
