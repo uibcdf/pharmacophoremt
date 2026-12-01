@@ -1,0 +1,116 @@
+{
+  "schema": "pharmacophoremt.dev.181l_accessibility_consumer@1",
+  "bindingmt_source": "aaad8570974da057782da1de718f7192625e819d",
+  "pharmacophoremt_source": "227c90af4bfc208def3877740a6a294a86af34cf",
+  "zip_sha256": "99a3b9fcf22faefc8aad0e28789f7199d3b96b05f0337dd62beb3095f2ccb86c",
+  "manifest_sha256": "60c19b83178f60ef7f779da43b5c43e728e74109e4058c1383a6a132f2f1ca27",
+  "reference_ensemble_manifest_sha256": "cc7e82af3bbcb009f3c4ae837e899b5c7f3782e3c7928b19f285430863d8f571",
+  "reference_occurrence_id": "cf75aa5a-6038-4e6e-960a-763ffd8a1945/0",
+  "site_definition_sha256": "2d46412cea3040e1c1cc2c0c96086ad6e1dd50c97619c370311793e6480f6dee",
+  "source_topography_revision": "a67834f32021136a5a554333ba4debffc1dfaac2",
+  "by_occurrence_id": {
+    "topomt/shell_with_opening/origin": {
+      "kind": "certified_synthetic_geometry",
+      "certificate": "open_at_water_probe",
+      "system_reference_sha256": "df6017ba5798caac2fb1b73251f16c37dc2592aa53e67f4a558ef7cc79407835",
+      "physical_access": "origin_free_and_exterior_connected",
+      "probe_radius_nm": 0.14
+    },
+    "topomt/closed_shell/origin": {
+      "kind": "certified_synthetic_geometry",
+      "certificate": "certified_wall",
+      "system_reference_sha256": "2cd156c8b30adf1729f3c5479dba75e6a4853f781f390eef008e9a0ea0176e58",
+      "physical_access": "origin_free_and_enclosed",
+      "probe_radius_nm": 0.14
+    },
+    "181l-accessibility/4W59/A/0": {
+      "kind": "crystal_geometry",
+      "pdb_id": "4W59",
+      "deposited_ligand_ccd_id": "3GZ",
+      "mapped_site_atoms": 35,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "observed_receptor_sha256": "cc32f710a3e42b1edbfd78732bec72cf3321a4f958318c863682b843224bc64e",
+      "region_sha256": "8c7772f2c4988e74e00331da34bce511a66c6883c540f38d5c70901b82490c8c",
+      "topography_sha256": "2602ce4e4676f810361a186053978a5b675dc98c343639f1bc346463e1bea89b",
+      "probe_results": [
+        {
+          "probe_radius_nm": 0.14,
+          "dfnd_exterior_link_count": 1,
+          "physical_access": "unresolved"
+        },
+        {
+          "probe_radius_nm": 0.1,
+          "dfnd_exterior_link_count": 1,
+          "physical_access": "unresolved"
+        }
+      ],
+      "producer_preparation": {
+        "admission": "refused",
+        "readiness": "geometry_only",
+        "reason": "explicit_assignment_conflict (source, bond_order, index 70)"
+      }
+    },
+    "181l-accessibility/4W52/A/0": {
+      "kind": "crystal_geometry",
+      "pdb_id": "4W52",
+      "deposited_ligand_ccd_id": "BNZ",
+      "mapped_site_atoms": 35,
+      "structure_index": 0,
+      "chemical_state_index": 0,
+      "observed_receptor_sha256": "cfc58e3bcca4250cca2fc480d1e26be96a36b85f2a841e76838306afc7f961c2",
+      "region_sha256": "8ca0ee0cdaefe17c8b1360be3ac20c08ead3557e956d9ac64f384b15f67f505e",
+      "topography_sha256": "3ce5382b8f32d0cc18c2696bad74041581ede105aa8e4e32eb170dcac68e9cec",
+      "probe_results": [
+        {
+          "probe_radius_nm": 0.14,
+          "dfnd_exterior_link_count": 0,
+          "physical_access": "unresolved"
+        },
+        {
+          "probe_radius_nm": 0.1,
+          "dfnd_exterior_link_count": 0,
+          "physical_access": "unresolved"
+        }
+      ],
+      "producer_preparation": {
+        "admission": "refused",
+        "readiness": "geometry_only",
+        "reason": "explicit_assignment_conflict (source, bond_order, index 70)"
+      }
+    },
+    "181l-accessibility/4W52/A/0/missing-member": {
+      "kind": "correspondence_refusal",
+      "parent_occurrence_id": "181l-accessibility/4W52/A/0",
+      "expected_projection": "refused_under_require_complete",
+      "partial_coverage": "partial",
+      "partial_site_atoms": 34,
+      "omitted_181l_atom_index": 650,
+      "physical_access": "unassessed"
+    }
+  },
+  "controls": {
+    "swapped_crystal_observations": "refused",
+    "consumer_screening_candidates_evaluated": 0,
+    "consumer_chemistry_replayed": false,
+    "consumer_topography_recomputed": false
+  },
+  "producer_receipt_sha256": "13a6dfc0ed25456861867993e24ca81e8f922c82f22581e85bf2546ba9ddf98f",
+  "reference_consumer_receipt_sha256": "7fe12d5fdfab863de5281700753af57c3ad0a4b236f398e4734e4d5266fc6bca",
+  "producer_issue": "https://git.uibcdf.org/MolI/bindingmt/issues/103",
+  "consumer_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/194",
+  "resources": {
+    "python": "3.14.10",
+    "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "logical_cpu": 7,
+    "numerical_threads": 1,
+    "nice": 10,
+    "io_priority": "idle",
+    "address_space_limit_kib": 3145728,
+    "elapsed_seconds": 7.49,
+    "peak_rss_kib": 392432,
+    "local_directory": "build/phmt-bindingmt-access.ZDAEPp4r",
+    "local_raw_receipt_sha256": "5a65fab21baa78d07fb318b0e9afb4d587c5595ce8078284233427147b95312a",
+    "local_consumer_driver_sha256": "b939567a205d097ae78ac10f15cada57309ff8197f2a499f0641c4fde695d235"
+  }
+}

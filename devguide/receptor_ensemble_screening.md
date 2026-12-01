@@ -1155,3 +1155,38 @@ ledgers remain under `build/phmt-bindingmt-01.VRjeXioH/`.
 [BindingMT 0.1 contract](https://git.uibcdf.org/MolI/bindingmt/src/commit/60cced01ff914687aba7670aa81789b09688620f/devguide/pending_proposals/export_binding_site_ensembles.md#reusable-export-01) ·
 [Consumer receipt](evidence/receptor_ensemble_bindingmt_01_receiving_20261130.json) ·
 [PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+
+## BindingMT accessibility controls — 2026-11-30
+
+The accessibility handoff from BindingMT `aaad8570` links five controls
+to the verified experimental 0.1 reference occurrence and BindingSite
+content digest. The consumer verified the ZIP and the original manifest
+bytes against the producer's receipt, reopened the observed H5MSM
+carriers and projected the same 35 ordered reference atoms onto each
+crystal. The saved results were joined by occurrence ID with reverse
+manifest traversal. Exchanging the two crystal observations failed the
+comparison.
+
+| Occurrence | Verified receiving result |
+| --- | --- |
+| `181l-accessibility/4W52/A/0` | The saved DFND component has zero exterior links at both 0.14 and 0.10 nm. Physical access is unresolved. |
+| `181l-accessibility/4W59/A/0` | The saved DFND component has one exterior link at both probes. Physical access is unresolved. |
+| `181l-accessibility/4W52/A/0/missing-member` | Complete projection refused the omitted correspondence. Partial projection retained 34 site atoms and physical access is unassessed. |
+| `topomt/closed_shell/origin` | The saved wall-coverage certificate gives a free, enclosed origin at 0.14 nm. |
+| `topomt/shell_with_opening/origin` | The saved ray certificate gives a free origin connected to the exterior at 0.14 nm. |
+
+Receiving checked the saved DFND observations and synthetic certificates
+with their original scope. BindingMT's preparation records for both
+observed crystals report an explicit bond-order conflict. The crystal
+controls remain geometry-only. Prepared receptor admission requires
+MolSysMT review of the chemical preparation and an observed-to-prepared
+atom map. The held-out comparison remains pending.
+
+The receiving process took 7.49 s and peaked at 392,432 KiB RSS with
+Python 3.14.10, MolSysMT `be9aadc06` and BindingMT `aaad8570`. It used
+one logical CPU, one numerical thread, low CPU and I/O priority and a
+3 GiB address-space limit. The relocated ZIP, driver and raw receipt
+remain under `build/phmt-bindingmt-access.ZDAEPp4r/`.
+[Producer manifest](https://git.uibcdf.org/MolI/bindingmt/src/commit/aaad8570974da057782da1de718f7192625e819d/devguide/validation/data/site_ensemble_181l/expected_accessibility_2026-11-30.json) ·
+[Consumer receipt](evidence/receptor_ensemble_bindingmt_accessibility_receiving_20261130.json) ·
+[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)

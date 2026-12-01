@@ -84,11 +84,12 @@ The cohort executor verifies site-relative pose files and bound queries.
 Its saved ledgers passed the complete and timed 181L controls through the
 paired analyzer. The experimental BindingMT 0.1 export reproduced both
 ledgers with the reference listed second and the queries bound by occurrence
-ID. Receive the mapped accessibility controls and review the full
+ID. The five accessibility controls passed mapped receiving. The open and
+closed crystal geometries retain unresolved physical access and await
+validated chemical preparation. Review their prepared maps and the full
 receptor-development ligand inventory before the held-out comparison.
-Open-state validation awaits independent coordinates.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
-[BindingMT 0.1 consumer receiving](receptor_ensemble_screening.md#bindingmt-01-consumer-receiving--2026-11-30) ·
+[Accessibility controls](receptor_ensemble_screening.md#bindingmt-accessibility-controls--2026-11-30) ·
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 
 The existing-view journey now verifies that replacing a source or changing
