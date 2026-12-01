@@ -31,6 +31,10 @@ documents these routes. [PubChem3D](https://pubchem.ncbi.nlm.nih.gov/pcfe/docs/m
 supplies computed geometry, not an experimental bound pose or guaranteed energy
 minimum. Planarity or all-zero z values are not a 2D-fallback detector.
 
+The December 1 [source recovery and reproduction](pending_proposals/qualify_public_library_workflow.md#recovering-the-original-pubchem3d-sources--2026-12-01)
+verifies the original SDF identities against a new acquisition and records
+the separate prepared capsule generated with the current provider.
+
 ## Receiving and publication
 
 The original case-specific receiving command is retained with its evidence; no

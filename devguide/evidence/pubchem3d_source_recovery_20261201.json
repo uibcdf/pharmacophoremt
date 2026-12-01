@@ -1,0 +1,291 @@
+{
+  "schema": "pharmacophoremt.dev.pubchem3d_source_recovery@1",
+  "date": "2026-12-01",
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/38",
+  "producer_head": "3d5ab01739e45d707a2b42d74044bc8aaa35408d",
+  "python": "3.14.10",
+  "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+  "historical_archive": {
+    "bytes": 182834,
+    "sha256": "73fc30fbbc8bd57b492860ea3785c1236d06c3b642e142ba7ecc50523e3e95bf"
+  },
+  "plan_sha256": "c3d5cf966de3538c9cd9c2864b6ddba96e2c60d0fe2214c926794bab5054b9df",
+  "live_acquisition": {
+    "bytes": 6385,
+    "sha256": "e7f9eefbbea92adc090c3a3084d861b29c4a809097bc99222f6cd41d399b1eb3"
+  },
+  "requests": [
+    {
+      "kind": "conformer_listing",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/1983/conformers/TXT",
+      "started_at_utc": "2026-12-01T20:49:25.325867+00:00",
+      "http_status": 200,
+      "body": {
+        "bytes": 34,
+        "sha256": "c4cbe73eba21053c3cbedac1b517eb20b231bc55d3da6c7f7289e3df07cf7889"
+      },
+      "same_historical_body": true
+    },
+    {
+      "kind": "conformer_sdf",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/conformers/000007BF00000001/SDF",
+      "started_at_utc": "2026-12-01T20:49:26.325970+00:00",
+      "http_status": 200,
+      "body": {
+        "bytes": 3632,
+        "sha256": "d3c472a22e81eba93be422e9fde00a350658964b37daefc13264db373d0dcee0"
+      },
+      "same_historical_body": false
+    },
+    {
+      "kind": "conformer_listing",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/conformers/TXT",
+      "started_at_utc": "2026-12-01T20:49:27.326059+00:00",
+      "http_status": 200,
+      "body": {
+        "bytes": 170,
+        "sha256": "a701fa807097814686534b8f08a91f14704f89d88091efa579f0b841d4f2b11b"
+      },
+      "same_historical_body": true
+    },
+    {
+      "kind": "conformer_sdf",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/conformers/000008C400000001/SDF",
+      "started_at_utc": "2026-12-01T20:49:28.326152+00:00",
+      "http_status": 200,
+      "body": {
+        "bytes": 4055,
+        "sha256": "2f9a9fdd10f19076c69b6c3652398a7a93f8b8a1fa734dfbaf54a3f5f5a0a791"
+      },
+      "same_historical_body": false
+    },
+    {
+      "kind": "conformer_listing",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2519/conformers/TXT",
+      "started_at_utc": "2026-12-01T20:49:29.326280+00:00",
+      "http_status": 200,
+      "body": {
+        "bytes": 17,
+        "sha256": "439d73dc3dc95aa461d16485584bfe788293023d342705de993bbf993a07e959"
+      },
+      "same_historical_body": true
+    },
+    {
+      "kind": "conformer_sdf",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/conformers/000009D700000001/SDF",
+      "started_at_utc": "2026-12-01T20:49:30.326425+00:00",
+      "http_status": 200,
+      "body": {
+        "bytes": 3950,
+        "sha256": "da5de61d8beee788a5b4a56a77137daf33770396a0de9aa106e473b3998b13b5"
+      },
+      "same_historical_body": false
+    }
+  ],
+  "recovered_original_sdfs": [
+    {
+      "cid": 1983,
+      "conformer_id": "000007BF00000001",
+      "archive_request_started_at_utc": "2026-11-07T01:36:03.757002+00:00",
+      "recovered_sdf": {
+        "bytes": 3632,
+        "sha256": "a62a61d71fea1161dc471b66299695fe4a75a4fe56ff0da3b98dbae380ae2cba"
+      }
+    },
+    {
+      "cid": 2244,
+      "conformer_id": "000008C400000001",
+      "archive_request_started_at_utc": "2026-11-07T01:36:06.700831+00:00",
+      "recovered_sdf": {
+        "bytes": 4055,
+        "sha256": "4c50ede7ef33b5c1b2c26b5a321a8c268145594edfbe0543006d266f4d3f1544"
+      }
+    },
+    {
+      "cid": 2519,
+      "conformer_id": "000009D700000001",
+      "archive_request_started_at_utc": "2026-11-07T01:36:09.597526+00:00",
+      "recovered_sdf": {
+        "bytes": 3950,
+        "sha256": "244e5f035851ab06ad99ef94e13f2d99cbf0286b6f0a66ac36bca26dc2b3a120"
+      }
+    }
+  ],
+  "tampered_sdf_refused_before_publication": true,
+  "prepared_capsule": {
+    "original_custody": "authorized readable copy pending",
+    "regenerated_file_identities": {
+      "snapshot-manifest.json": {
+        "original_attempt3": {
+          "bytes": 2797,
+          "sha256": "f1cbd7a82b346f9a5708887152ae8379991e265544a00336b1457226abd565ff"
+        },
+        "reproduction": {
+          "bytes": 2797,
+          "sha256": "1b128d98dc7d8327afcd6a1af3ed7fd2d7db1feedd1c012de2b1f2c47780a2ae"
+        }
+      },
+      "query.json": {
+        "original_attempt3": {
+          "bytes": 21959,
+          "sha256": "cd0a6a33ca3981429a030a8f96a6ed94825dfece847467a72043b4cda116273d"
+        },
+        "reproduction": {
+          "bytes": 36398,
+          "sha256": "d3b1cfb91d71686875a609202882d078bf6fa915f5bcfd5ec34b037224994460"
+        }
+      },
+      "cid-1983/prepared.h5msm": {
+        "original_attempt3": {
+          "bytes": 132344,
+          "sha256": "2f37262e9d129a193ad68538ba296a1e4f693d334cc932854bec700a4f3c28c3"
+        },
+        "reproduction": {
+          "bytes": 132504,
+          "sha256": "11cb7dedbda57cab96b412dc4ad00f3d00466e877e6889d9a49243ef89b4d473"
+        }
+      },
+      "cid-2244/prepared.h5msm": {
+        "original_attempt3": {
+          "bytes": 132328,
+          "sha256": "f85347096774a34bccaeff76d7dd9711edf6376453346339efb570011a6ccc1c"
+        },
+        "reproduction": {
+          "bytes": 132488,
+          "sha256": "c8608ffc90251148b87212e1049f6bf131b2026fec0ddaba32e0d14c5d78dea0"
+        }
+      },
+      "cid-2519/prepared.h5msm": {
+        "original_attempt3": {
+          "bytes": 132328,
+          "sha256": "7d750624a78b0f1e9fb2dda3bb583ae32c231695ea7c203152e54f11534e55de"
+        },
+        "reproduction": {
+          "bytes": 132488,
+          "sha256": "51705aae55b7c386d74aaa2a7660a548acdb64e0212ccebe7688920cfd339d0b"
+        }
+      }
+    },
+    "preparation_and_readback_inventories_agree_for_live_and_recovered_sources": true,
+    "native_saved_and_composed_outcomes_agree": true,
+    "native_outcomes": [
+      {
+        "cid": 1983,
+        "conformer_id": "000007BF00000001",
+        "work_key": "pubchem:1983:conformer:000007BF00000001:structure:0",
+        "status": "not_matched",
+        "ranking_score": 0.0,
+        "fit_value": null,
+        "score_method": "seeded_hit@1"
+      },
+      {
+        "cid": 2244,
+        "conformer_id": "000008C400000001",
+        "work_key": "pubchem:2244:conformer:000008C400000001:structure:0",
+        "status": "matched",
+        "ranking_score": 1.0,
+        "fit_value": 1.0,
+        "score_method": "seeded_hit@1"
+      },
+      {
+        "cid": 2519,
+        "conformer_id": "000009D700000001",
+        "work_key": "pubchem:2519:conformer:000009D700000001:structure:0",
+        "status": "matched",
+        "ranking_score": 1.0,
+        "fit_value": 1.0,
+        "score_method": "seeded_hit@1"
+      }
+    ],
+    "native_resume": {
+      "confirmed_before_interruption": 1,
+      "newly_confirmed_after_reopen": 2,
+      "first_work_attempts": 1,
+      "full_view_count": 3
+    },
+    "source_self_control": {
+      "cid": 2519,
+      "expected_score": 1,
+      "observed_score": 1.0
+    },
+    "translation_control": {
+      "expected_score": 1,
+      "observed_score": 1,
+      "source_coordinates_unchanged": true
+    },
+    "elapsed_seconds": 13.8,
+    "peak_rss_kib": 378484,
+    "allowed_cpu": 7,
+    "numerical_threads": 1,
+    "address_space_limit_bytes": 3221225472
+  },
+  "participant_observations": "pending",
+  "reproduced_routes": {
+    "panel": {
+      "run_id": "local:b65fd3762c82c6ad7ff19a9239772b417756db6a47d975e369bae0b5b5571fc5",
+      "export_sha256": "1f7b6cfddd1a66064dfcf6e203812a8bf06ef6b65a93b0226c2e219e6382baa5",
+      "ordered_statuses": [
+        "not_matched",
+        "matched",
+        "matched"
+      ],
+      "ordered_scores": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "attempts": {
+        "started": 3,
+        "staged": 3,
+        "committed": 3
+      }
+    },
+    "python": {
+      "run_id": "local:f21bd615a7abef3e13a8afc43453acd7f7b1c6cdc385dfd3ac9820f5c1cbe495",
+      "export_sha256": "1f7b6cfddd1a66064dfcf6e203812a8bf06ef6b65a93b0226c2e219e6382baa5",
+      "ordered_statuses": [
+        "not_matched",
+        "matched",
+        "matched"
+      ],
+      "ordered_scores": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "attempts": {
+        "started": 3,
+        "staged": 3,
+        "committed": 3
+      }
+    },
+    "same_query_sha256": "d3b1cfb91d71686875a609202882d078bf6fa915f5bcfd5ec34b037224994460",
+    "same_manifest_sha256": "ec49c35424d627ce3930e6d1ddfecce851c844dfeae7de66467ba9b74e0caabe",
+    "panel_export_matches_native_reader": true,
+    "panel_export": {
+      "bytes": 69146,
+      "sha256": "1f7b6cfddd1a66064dfcf6e203812a8bf06ef6b65a93b0226c2e219e6382baa5",
+      "configuration_sha256_verified": "fa3d008eb2ee5e0f7c882bb26178f1d96faaa4ab0c904cddba6a29fa6b292b9d"
+    },
+    "molsysviewer": "8fbb17ebf67e2bb714e8d75b2f965af0cd999f15",
+    "panel_mode": "JupyterLab and Chrome WebGL2",
+    "browser_resources": {
+      "memory.peak": "1360461824",
+      "memory.swap.peak": "0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "pids.peak": "125",
+      "cpu.max": "100000 100000",
+      "memory.max": "3221225472",
+      "seconds": 58.09,
+      "affinity": [
+        7
+      ]
+    },
+    "browser_probe": {
+      "bytes": 171517,
+      "sha256": "26d1cf9c920abbc4097e8b92bb968a97a029ec04d47bcf1e9a0f23a612c128d2"
+    },
+    "chrome": "158.0.8127.88",
+    "browser_page_errors": []
+  }
+}

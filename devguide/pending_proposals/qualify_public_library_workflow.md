@@ -18,6 +18,75 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Recovering the original PubChem3D sources — 2026-12-01
+
+Six bounded sequential requests to NLM PubChem returned HTTP 200. The three
+ordered conformer lists have the original hashes and selected first IDs. Each
+current SDF has the original length and a different timestamp in its OEChem
+header. The [offline recovery command](../../devtools/recover_pubchem3d_pilot_sources.py)
+restores only the ten timestamp digits in a separate copy. The resulting three
+SHA-256 digests match the 2026-11-07 archive exactly. The acquisition files stay
+untouched. Changing a byte outside the header and updating its declared input
+digest causes the command to refuse recovery before publishing an output.
+[Source and preparation receipt](../evidence/pubchem3d_source_recovery_20261201.json) ·
+[PUG-REST specification](https://pubchem.ncbi.nlm.nih.gov/pcfe/docs/markdown/pug-rest.md) ·
+[Throttling policy](https://pubchem.ncbi.nlm.nih.gov/pcfe/docs/markdown/dynamic-request-throttling.md)
+
+Use the frozen receiving plan and the fresh acquisition manifest to rebuild
+the source set and prepare a new capsule through the existing receiver. The
+[original archive](../evidence/pubchem3d_pilot_20261107_public.json.gz) retains
+the case-specific `capsule/receive_declared.py` acquisition recipe. The working
+files for this reproduction are under
+`build/phmt-pubchem3d-source-recovery-20261201/`.
+
+```bash
+python -B -m devtools.recover_pubchem3d_pilot_sources \
+    "$acquisition" "$recovered_sources"
+python -B -m phmt_test_support.pubchem3d_receiving_pilot \
+    devguide/evidence/pubchem3d_pilot_plan_20261107.json \
+    "$recovered_sources/acquisition.json" "$new_capsule"
+```
+
+The current provider prepared the three records from both acquisitions. The
+chemical and coordinate inventories before preparation, after preparation and
+after H5MSM readback agree across the two runs. The commands above also
+reproduced the preparation inventories and outcomes in a fresh directory.
+Both source variants resumed after one
+confirmed item and reported `not_matched`, `matched` and `matched` in CID
+order, with `seeded_hit@1` scores of 0, 1 and 1. The caffeine self and
+translated-self controls passed. These are observations on three fixed
+computed conformers with a caffeine query. The recovered-source run took
+13.80 seconds and peaked at 378,484 KiB RSS with Python 3.14.10 and MolSysMT
+`be9aadc06`. It used one CPU and one numerical thread with a 3 GiB
+address-space limit, `nice 10` and idle I/O priority.
+
+The five files in the newly prepared capsule each have a different identity
+from November's `attempt3` capsule. The originals still require an authorized
+readable copy.
+
+The automated rehearsal used the new capsule in JupyterLab and Chrome
+158.0.8127.88 with MolSysViewer `8fbb17eb`. The panel reviewed the three work
+keys, stopped at one confirmation, recovered the two pending items after
+remounting and displayed all three outcomes. An independent Python run
+reopened after one confirmation and resumed the same two items. Both runs
+bound the same query bytes, ordered work manifest and execution context.
+Each recorded three starts, three staged attempts and three commits. The
+panel's 69,146-byte JSONL matched both native exports byte for byte. The
+downloaded panel receipt also matched its native configuration digest.
+
+The live browser probe took 58.09 seconds on CPU 7 with one numerical
+thread and idle I/O priority. The service peaked at 1,360,461,824 bytes and
+125 tasks under the 3 GiB and 160-task limits, with zero swap and zero page
+errors. Setup retries corrected the Chrome wrapper permissions and socket
+path, then enforced CPU affinity before the notebook loaded. The local
+workspace retains the probe, notebook, native runs and sanitized logs.
+Fourteen focused receiving, quantity and addon checks passed in the isolated
+development environment. Full validation remains under Forgejo #41.
+The first-time participant exercise still awaits an authorized `attempt3`
+copy and a participant. This rehearsal remounted the panel in the same view
+and inspected saved outcomes. The participant task calls for a fresh view
+and inspection of an available saved pose.
+
 ## Prepared export receipt identity — 2026-11-29
 
 Both retained analytical JSONL downloads match their declared output digests.

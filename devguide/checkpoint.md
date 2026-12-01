@@ -23,6 +23,12 @@ the five tabs and draft recovery.
 Prepared export receipts now download as canonical JSON text from the Python
 host. The configuration encoding is preserved in the downloaded file.
 [Receipt identity](pending_proposals/qualify_public_library_workflow.md#prepared-export-receipt-identity--2026-11-29)
+The December PubChem3D acquisition yielded the exact original SDF identities
+after restoration of the original export timestamps. The current provider
+prepared a separate capsule. The automated panel and independent Python runs
+resumed after one confirmation, reproduced all three outcomes and
+exported identical JSONL.
+[Source recovery](pending_proposals/qualify_public_library_workflow.md#recovering-the-original-pubchem3d-sources--2026-12-01)
 
 Native prepared-run operations now expose the explicit argument control.
 The 157 selected tests cover plan parity, resumption and saved binding
@@ -245,8 +251,8 @@ Continue the prepared-library workflow under Forgejo #38. Verify an
 authorized readable copy of the original PubChem3D capsule, then run the
 panel and Python exercise with a first-time participant. Record where the
 participant needs help and compare the saved output from both routes.
-The facilitator's file-identity checks and native comparison passed an
-analytical rehearsal.
+The separately prepared December capsule passed the automated panel and
+Python rehearsal on the same three source conformers.
 [Exercise and evidence](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28) ·
 [Verification procedure](pending_proposals/qualify_public_library_workflow.md#verify-the-capsule-and-compare-the-two-runs) ·
 [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
