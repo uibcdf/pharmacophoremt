@@ -18,6 +18,34 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Facilitator command rehearsal — 2026-12-01
+
+The [facilitator command](../../devtools/pubchem3d_exercise.py) replaces the
+inline verification snippets with `prepare`, `reference` and `compare`. The
+default reads the historical identities of all five `attempt3` files before
+creating a run. The explicit `--rehearsal` flag selects the frozen December
+reproduction and identifies it in the result.
+
+The rehearsal prepared a fresh panel directory and created an independent
+Python reference. The reference preserved one confirmation, reopened with
+CID 2244 and CID 2519 pending and completed with three attempts. Comparing
+it with the retained fresh-view browser run gave scores `0, 1, 1` and a
+byte-identical 69,146-byte JSONL. The browser receipt matched the direct
+native receipt after normalizing the path. The reference took 8.00 seconds
+with one allowed CPU, one numerical thread and a 3 GiB address-space limit.
+
+Eight refusal controls covered admitting the reproduction as `attempt3`,
+same-size edits to query and snapshot, a missing manifest, an edited JSONL,
+the numeric change from `0.0` to `0` in a receipt, a receipt belonging to
+another run with identical JSONL, and supplying the panel as its own
+Python reference. The preflight refusals left the panel destination absent.
+Twenty-four focused receiving, export and addon checks passed in the isolated
+development environment. Six report checks passed.
+The local workspace `build/phmt-pubchem3d-facilitator-20261201.xpDiHM/`
+retains the native runs, comparison and control outputs.
+[Facilitator receipt](../evidence/pubchem3d_facilitator_20261201.json) ·
+[Participant procedure](#verify-the-capsule-and-compare-the-two-runs)
+
 ## Fresh-view PubChem3D rehearsal — 2026-12-01
 
 The maintained `pubchem3d_pilot` browser scenario uses the separately prepared
@@ -259,111 +287,50 @@ passed the complete Linux source suite and local-wheel controls.
 
 ### Verify the capsule and compare the two runs
 
-The facilitator runs these checks from the development checkout. Set `capsule`
-to the authorized copy of `attempt3`. Use an existing private output folder
-named `exercise` with two fresh run destinations. The original [postcheck
-record](../evidence/pubchem3d_pilot_quantity_postcheck_plan_20261107.json)
-identifies the five files independently of the received manifest.
+Use the [facilitator command](../../devtools/pubchem3d_exercise.py) from the
+checkout in `MolI_dev@3.14`. Set `capsule` to the authorized copy of `attempt3`
+and `exercise` to an existing private output folder. The command checks all
+five files against the [original postcheck record](../evidence/pubchem3d_pilot_quantity_postcheck_plan_20261107.json)
+before opening a native run or creating its directory.
 
-```python
-import json
-from hashlib import sha256
-from pathlib import Path
-
-from pharmacophoremt.screening import LocalPreparedScreeningRun
-
-capsule = Path("received-pubchem3d")
-exercise = Path("exercise")
-conformers = (
-    (1983, "000007BF00000001", "not_matched", 0),
-    (2244, "000008C400000001", "matched", 1),
-    (2519, "000009D700000001", "matched", 1),
-)
-record = Path("devguide/evidence/pubchem3d_pilot_quantity_postcheck_plan_20261107.json")
-original = json.loads(record.read_text(encoding="utf-8"))["input_artifacts"]
-manifest = capsule / "snapshot-manifest.json"
-query = capsule / "query.json"
-snapshots = [f"cid-{cid}/prepared.h5msm" for cid, _, _, _ in conformers]
-for name in ("query.json", "snapshot-manifest.json", *snapshots):
-    expected = original[f"attempt3/{name}"]
-    path = capsule / name
-    if (
-        path.stat().st_size != expected["bytes"]
-        or sha256(path.read_bytes()).hexdigest() != expected["sha256"]
-    ):
-        raise ValueError(f"Original PubChem3D file identity differs: {name}")
-
-panel = LocalPreparedScreeningRun.from_pubchem3d_pilot(exercise / "panel", manifest, query)
+```bash
+python -B -m devtools.pubchem3d_exercise prepare "$capsule" "$exercise"
 ```
 
-Attach `panel.directory` with **Reopen a prepared run** in a fresh view with
-the PharmacophoreMT addon enabled. Enable **Allow the bounded local worker**.
-This setup gives the participant a ready run while preserving the exact query
-file used for the Python reference. Keep the task and panel recipe available;
-record any help given as the participant reviews, resumes, inspects and exports.
-Save their JSONL as `exercise/panel.jsonl` and the downloaded receipt as
+The command prints the `panel_directory` and the reviewed run ID. Attach that
+folder with **Reopen a prepared run** in a fresh MolSysViewer view with the
+PharmacophoreMT addon enabled. Enable **Allow the bounded local worker**.
+Give the participant the [panel recipe](../../docs/content/cookbook/viewer_addon.md#screen-the-received-pubchem3d-pilot)
+and the task above. Record where they needed guidance. Save their JSONL as
+`exercise/panel.jsonl` and the downloaded receipt as
 `exercise/panel-receipt.json`.
 
-Create the separate reference once the panel run closes. Follow the
-[bounded Python procedure](../../docs/content/cookbook/recoverable_prepared_screening.md#run-in-a-bounded-local-process)
-with `exercise / "python"` and the same `manifest` and `query` paths. Record
-the run ID, counts and pending work keys after the first confirmation and before
-resuming each route. At completion, use the native reader to check the declared
-plan, the exact ordered outcomes and the export.
+After the panel run closes, execute and verify the independent Python run.
+The `reference` command confirms one item, reopens, reports the two pending
+work keys and completes in `exercise/python`. The `compare` command reads the
+saved runs without starting either worker.
 
-```python
-from tempfile import TemporaryDirectory
-
-from pharmacophoremt_results import canonical_json
-
-expected_rows = [
-    (
-        f"pubchem:{cid}:conformer:{conformer}:structure:0",
-        f"PubChemCID:{cid}", f"selected:{index}", status, score, "seeded_hit@1",
-    )
-    for index, (cid, conformer, status, score) in enumerate(conformers)
-]
-configurations = {}
-manifest_hash = original["attempt3/snapshot-manifest.json"]["sha256"]
-with TemporaryDirectory() as folder:
-    for route in ("panel", "python"):
-        with LocalPreparedScreeningRun(exercise / route).open_results() as reader:
-            configurations[route] = reader.configuration
-            assert reader.query_bytes == query.read_bytes(), route
-            compatibility = configurations[route]["context"]["compatibility"]
-            assert compatibility["prepared_snapshot"]["manifest_sha256"] == manifest_hash, route
-            progress = reader.progress()
-            assert progress["manifest_work_complete"], route
-            assert progress["attempts"] == {"started": 3, "staged": 3, "committed": 3}, route
-            rows = [
-                (
-                    row["work_key"], row["source_key"], row["occurrence_key"],
-                    row["native_result"]["status"], row["ranking_score"], row["score_method"],
-                )
-                for row in reader.results()
-            ]
-            assert rows == expected_rows, (route, rows)
-            native_export = Path(folder) / f"{route}.jsonl"
-            receipt = reader.to_jsonl(native_export)
-            if route == "panel":
-                downloaded = json.loads((exercise / "panel-receipt.json").read_text(encoding="utf-8"))
-                assert (exercise / "panel.jsonl").read_bytes() == native_export.read_bytes()
-                assert canonical_json(dict(downloaded, path=receipt["path"])) == canonical_json(receipt)
-            print(route, reader.configuration["run_id"], receipt["sha256"])
-
-assert configurations["panel"]["run_id"] != configurations["python"]["run_id"]
-for key in ("query_sha256", "manifest_sha256", "context"):
-    assert configurations["panel"][key] == configurations["python"][key], key
+```bash
+python -B -m devtools.pubchem3d_exercise reference "$capsule" "$exercise"
+python -B -m devtools.pubchem3d_exercise compare "$capsule" "$exercise"
 ```
 
-The comparison leaves each route's receipt bound to its own saved run ID.
-The panel JSONL and its downloaded receipt are checked against a direct export
-from that same run, allowing for the different export path.
-Canonical comparison checks the receipt's numeric representation.
+The comparison requires distinct run IDs and equal captured query, ordered
+work manifest and execution context. It checks the saved status and score of
+each occurrence and counts started, staged and committed attempts. It compares
+both native JSONL files and the participant's JSONL byte for byte. The
+participant's receipt must match the native receipt in canonical JSON after
+normalizing the export path. Save the scalar command outputs with the session
+observations. A technical pass leaves the observations to the facilitator.
 
-Both code blocks passed a rehearsal with an analytical substitute and its own
-five-file identity record. The retained PubChem3D record refused the substitute
-before capture. The Python panel handlers and headless route each confirmed
+Use `--rehearsal` on all three commands to run against the frozen December
+reproduction. This flag selects its separate recorded file identities and tags
+the result `reproduction`. Omit it for the original participant exercise.
+See the [command rehearsal](#facilitator-command-rehearsal--2026-12-01).
+
+The earlier inline checks passed a rehearsal with an analytical substitute
+and its own five-file identity record. The retained PubChem3D record refused
+the substitute before capture. The Python panel handlers and headless route each confirmed
 one entry, reopened and resumed to three committed attempts. They kept distinct
 run IDs and the same ordered scores `0, 1, 1`. Negative controls rejected a
 same-length query edit, a changed JSONL byte sequence and a changed export

@@ -33,6 +33,11 @@ The PubChem3D browser scenario now reopens the run in a fresh view and
 opens the saved fitted pose for aspirin. All 21 atom coordinates agree
 with the saved alignment, and the export matches the Python reference.
 [Fresh-view rehearsal](pending_proposals/qualify_public_library_workflow.md#fresh-view-pubchem3d-rehearsal--2026-12-01)
+The facilitator command now verifies capsule identity, prepares the panel
+run and compares the participant's export with an independent Python run.
+Its rehearsal accepted the December reproduction with the explicit flag and
+refused it under the historical `attempt3` identities.
+[Facilitator rehearsal](pending_proposals/qualify_public_library_workflow.md#facilitator-command-rehearsal--2026-12-01)
 
 Native prepared-run operations now expose the explicit argument control.
 The 157 selected tests cover plan parity, resumption and saved binding
@@ -252,9 +257,10 @@ Revisit the open indole structures on release.
 [Confirmatory binding and execution](receptor_ensemble_screening.md#confirmatory-receptor-binding-and-paired-execution--2026-12-01)
 
 Continue the prepared-library workflow under Forgejo #38. Verify an
-authorized readable copy of the original PubChem3D capsule, then run the
-panel and Python exercise with a first-time participant. Record where the
-participant needs help and compare the saved output from both routes.
+authorized readable copy of the original PubChem3D capsule with the
+facilitator command, then run the panel exercise with a first-time
+participant. Record where the participant needs help and compare the saved
+output with the independent Python reference.
 The separately prepared December capsule passed the automated panel and
 Python rehearsal on the same three source conformers, including fresh-view
 recovery and inspection of the saved fitted pose.

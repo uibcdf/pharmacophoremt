@@ -218,6 +218,9 @@ remains tracked under Forgejo #41.
 The follow-up browser probe reopened the run in an independent view and
 verified the saved fitted pose and export.
 [Fresh-view evidence](../pending_proposals/qualify_public_library_workflow.md#fresh-view-pubchem3d-rehearsal--2026-12-01)
+The facilitator command passed the December reproduction and eight refusal
+controls. Full candidate qualification remains tracked under Forgejo #41.
+[Facilitator evidence](../pending_proposals/qualify_public_library_workflow.md#facilitator-command-rehearsal--2026-12-01)
 
 ## Viewer work-plane placement — 2026-11-28
 

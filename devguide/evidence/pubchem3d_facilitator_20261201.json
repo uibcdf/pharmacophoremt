@@ -1,0 +1,79 @@
+{
+  "schema": "pharmacophoremt.dev.pubchem3d_facilitator@1",
+  "date": "2026-12-01",
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/38",
+  "producer_base": "4975f8a347bf563ae380f2dbe914af9dd80810b3",
+  "driver_sha256": "66bea2c1a5a14c33042f383cfe6055fe21fe30c6f80b94f92ea9e1f883099dae",
+  "python": "3.14.10",
+  "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+  "molsysviewer": "8fbb17ebf67e2bb714e8d75b2f965af0cd999f15",
+  "prepared_panel_run_id": "local:4bee023e737f19d990dcc5ebceef82d9be4930c05389f1bca3fc2b81bf2c5365",
+  "reference": {
+    "run_id": "local:31230cc1922fc5be209cb61878e34e48ec6491a90cb112cff6e1260607335bd2",
+    "pending_before_resume": [
+      "pubchem:2244:conformer:000008C400000001:structure:0",
+      "pubchem:2519:conformer:000009D700000001:structure:0"
+    ],
+    "capsule": "reproduction"
+  },
+  "comparison_with_retained_browser_run": {
+    "panel_run_id": "local:0fb4bd83602968e7c8f075bef92f84df21f8e115d75109a579bd24dd7b65d170",
+    "python_run_id": "local:31230cc1922fc5be209cb61878e34e48ec6491a90cb112cff6e1260607335bd2",
+    "query_sha256": "d3b1cfb91d71686875a609202882d078bf6fa915f5bcfd5ec34b037224994460",
+    "source_manifest_sha256": "1b128d98dc7d8327afcd6a1af3ed7fd2d7db1feedd1c012de2b1f2c47780a2ae",
+    "ordered_work_sha256": "ec49c35424d627ce3930e6d1ddfecce851c844dfeae7de66467ba9b74e0caabe",
+    "export_sha256": "1f7b6cfddd1a66064dfcf6e203812a8bf06ef6b65a93b0226c2e219e6382baa5",
+    "export_bytes": 69146,
+    "scores": [
+      0,
+      1,
+      1
+    ],
+    "committed_attempts_per_run": 3,
+    "capsule": "reproduction"
+  },
+  "refusal_checks": {
+    "original_receipt_refuses_reproduction": {
+      "status": "refused",
+      "diagnostic": "original attempt3 file identity differs: query.json"
+    },
+    "same_size_query_edit": {
+      "status": "refused",
+      "diagnostic": "December reproduction file identity differs: query.json"
+    },
+    "same_size_snapshot_edit": {
+      "status": "refused",
+      "diagnostic": "December reproduction file identity differs: cid-2244/prepared.h5msm"
+    },
+    "missing_source_manifest": {
+      "status": "refused",
+      "diagnostic": "Missing December reproduction file: snapshot-manifest.json"
+    },
+    "same_size_panel_export_edit": {
+      "status": "refused",
+      "diagnostic": "The panel JSONL differs from its native saved export"
+    },
+    "canonical_number_edit": {
+      "status": "refused",
+      "diagnostic": "The panel receipt differs from its native saved receipt"
+    },
+    "receipt_from_another_run_with_same_export": {
+      "status": "refused",
+      "diagnostic": "The panel receipt differs from its native saved receipt"
+    },
+    "reusing_panel_as_python_reference": {
+      "status": "refused",
+      "diagnostic": "The panel and Python must have distinct run IDs"
+    }
+  },
+  "preflight_refusals_left_panel_destination_absent": true,
+  "reference_resources": {
+    "elapsed_seconds": 8.0,
+    "peak_rss_kib": 355884,
+    "allowed_cpu": 7,
+    "numerical_threads": 1,
+    "address_space_limit_bytes": 3221225472
+  },
+  "historical_attempt3_positive_execution": "pending authorized readable files",
+  "participant_observations": "pending"
+}
