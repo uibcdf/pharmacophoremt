@@ -215,6 +215,9 @@ The December PubChem3D reproduction passed 14 focused source cases and the
 live panel and independent Python runs. The next complete candidate check
 remains tracked under Forgejo #41.
 [PubChem3D evidence](../pending_proposals/qualify_public_library_workflow.md#recovering-the-original-pubchem3d-sources--2026-12-01)
+The follow-up browser probe reopened the run in an independent view and
+verified the saved fitted pose and export.
+[Fresh-view evidence](../pending_proposals/qualify_public_library_workflow.md#fresh-view-pubchem3d-rehearsal--2026-12-01)
 
 ## Viewer work-plane placement — 2026-11-28
 

@@ -1880,6 +1880,11 @@ Aggregate process RSS peaked at 2,424 MiB with one allowed CPU and a monitored
 3 GiB browser-process stop threshold. The provider checkouts were MolSysViewer
 `2a58c31d` and MolSysMT `be9aadc06`.
 
+The [December fresh-view rehearsal](pending_proposals/qualify_public_library_workflow.md#fresh-view-pubchem3d-rehearsal--2026-12-01)
+extends that scenario to reopen the run by its folder, verify a downloaded
+receipt and open the fitted pose from the saved ranking. It uses the separately
+prepared December capsule with the same three recovered conformer sources.
+
 The distribution inventory now includes the pilot receiver and the existing
 retrospective and Viewer overlay digestion modules. All 27 distribution
 contract tests passed with the pinned local MolSysSuite SDK `1c248b6`. A

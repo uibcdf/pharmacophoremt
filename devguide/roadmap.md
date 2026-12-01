@@ -31,14 +31,17 @@ encoding through the download. The facilitator's checks for the original file
 identities and the two independent run receipts passed an analytical rehearsal.
 The December acquisition recovered the exact original PubChem3D SDFs and the
 current provider prepared a separate capsule. Jupyter and Python independently
-resumed the three-conformer run and produced identical JSONL. The exercise on
-the original capsule awaits authorized access and a first-time participant.
+resumed the three-conformer run and produced identical JSONL. A fresh Jupyter
+view also recovered the pending work and opened the exact saved aspirin fit.
+The exercise on the original capsule awaits authorized access and a first-time
+participant.
 [Resume here](checkpoint.md#resume-here--2026-11-28) ·
 [Manual qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-receiving-for-080--2026-11-28) ·
 [Candidate handoff](viewer_addon_redesign_plan.md#candidate-qualification-handoff) ·
 [Live screening evidence](pending_proposals/qualify_public_library_workflow.md#live-recoverable-screening--2026-11-28) ·
 [Receipt evidence](pending_proposals/qualify_public_library_workflow.md#prepared-export-receipt-identity--2026-11-29) ·
 [PubChem3D source recovery](pending_proposals/qualify_public_library_workflow.md#recovering-the-original-pubchem3d-sources--2026-12-01) ·
+[Fresh-view PubChem3D rehearsal](pending_proposals/qualify_public_library_workflow.md#fresh-view-pubchem3d-rehearsal--2026-12-01) ·
 [Library exercise](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28)
 
 The native prepared-run API now exposes explicit argument controls for

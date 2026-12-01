@@ -1,0 +1,96 @@
+{
+  "schema": "pharmacophoremt.dev.pubchem3d_fresh_view@1",
+  "date": "2026-12-01",
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/38",
+  "producer_base": "0a24730376134096fb2837cd92aadb59ad95b0ab",
+  "python": "3.14.10",
+  "jupyterlab": "4.6.6",
+  "molsysviewer": "8fbb17ebf67e2bb714e8d75b2f965af0cd999f15",
+  "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+  "fixture": {
+    "bytes": 18056,
+    "sha256": "f7f2efe7c84bac4abd8ff8578afb03fd71f6f288ddff94fb6fd37a955727f75e"
+  },
+  "pubchem3d": {
+    "chrome": "158.0.8127.88",
+    "page_errors": [],
+    "controls": 4,
+    "probe": {
+      "bytes": 176821,
+      "sha256": "8139b9faa85c4e33e7ab9764eb4122d306b6ea50c4dab6f659bda952331311e4"
+    },
+    "resources": {
+      "memory.peak": "1379770368",
+      "memory.swap.peak": "0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "pids.peak": "125",
+      "cpu.max": "100000 100000",
+      "memory.max": "3221225472",
+      "seconds": 78.65,
+      "affinity": [
+        7
+      ]
+    },
+    "run_id": "local:0fb4bd83602968e7c8f075bef92f84df21f8e115d75109a579bd24dd7b65d170",
+    "counts": {
+      "committed_work": 3,
+      "declared_work": 3,
+      "failed_work": 0,
+      "matched_work": 2,
+      "not_matched_work": 1,
+      "pending_work": 0,
+      "scored_work": 3
+    },
+    "pose": {
+      "title": "pubchem:2244:conformer:000008C400000001:structure:0 \u00b7 selected:1 \u00b7 structure 0 \u00b7 fitted",
+      "destination": "notebook",
+      "atoms": 21,
+      "maximum_error_nm": 0,
+      "source_view_empty": true
+    },
+    "attempts": {
+      "started": 3,
+      "staged": 3,
+      "committed": 3
+    },
+    "query_file": {
+      "bytes": 36398,
+      "sha256": "d3b1cfb91d71686875a609202882d078bf6fa915f5bcfd5ec34b037224994460"
+    },
+    "source_manifest": {
+      "bytes": 2797,
+      "sha256": "1b128d98dc7d8327afcd6a1af3ed7fd2d7db1feedd1c012de2b1f2c47780a2ae"
+    },
+    "export": {
+      "bytes": 69146,
+      "sha256": "1f7b6cfddd1a66064dfcf6e203812a8bf06ef6b65a93b0226c2e219e6382baa5",
+      "configuration_sha256": "8ce3fa354d81c251d9bf530f44b8f4f4206e1d8ff9b6e5070b97c0bf65dae872",
+      "matches_native_export": true,
+      "matches_native_receipt_with_export_path_normalized": true,
+      "matches_independent_run_id": "local:f21bd615a7abef3e13a8afc43453acd7f7b1c6cdc385dfd3ac9820f5c1cbe495"
+    }
+  },
+  "analytical": {
+    "chrome": "158.0.8127.88",
+    "page_errors": [],
+    "controls": 4,
+    "probe": {
+      "bytes": 177031,
+      "sha256": "e7593c52c7e541ac05b9b5745a7db1ebef051273813c85ab7d14264ec186bf59"
+    },
+    "resources": {
+      "memory.peak": "1395470336",
+      "memory.swap.peak": "0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "pids.peak": "125",
+      "cpu.max": "100000 100000",
+      "memory.max": "3221225472",
+      "seconds": 92.8,
+      "affinity": [
+        7
+      ]
+    }
+  },
+  "scope": "automated browser rehearsal on the regenerated prepared capsule",
+  "original_capsule_and_participant": "pending"
+}

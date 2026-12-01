@@ -29,6 +29,10 @@ prepared a separate capsule. The automated panel and independent Python runs
 resumed after one confirmation, reproduced all three outcomes and
 exported identical JSONL.
 [Source recovery](pending_proposals/qualify_public_library_workflow.md#recovering-the-original-pubchem3d-sources--2026-12-01)
+The PubChem3D browser scenario now reopens the run in a fresh view and
+opens the saved fitted pose for aspirin. All 21 atom coordinates agree
+with the saved alignment, and the export matches the Python reference.
+[Fresh-view rehearsal](pending_proposals/qualify_public_library_workflow.md#fresh-view-pubchem3d-rehearsal--2026-12-01)
 
 Native prepared-run operations now expose the explicit argument control.
 The 157 selected tests cover plan parity, resumption and saved binding
@@ -252,7 +256,8 @@ authorized readable copy of the original PubChem3D capsule, then run the
 panel and Python exercise with a first-time participant. Record where the
 participant needs help and compare the saved output from both routes.
 The separately prepared December capsule passed the automated panel and
-Python rehearsal on the same three source conformers.
+Python rehearsal on the same three source conformers, including fresh-view
+recovery and inspection of the saved fitted pose.
 [Exercise and evidence](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28) ·
 [Verification procedure](pending_proposals/qualify_public_library_workflow.md#verify-the-capsule-and-compare-the-two-runs) ·
 [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)

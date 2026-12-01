@@ -18,6 +18,47 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Fresh-view PubChem3D rehearsal — 2026-12-01
+
+The maintained `pubchem3d_pilot` browser scenario uses the separately prepared
+December capsule. It captures the exact caffeine query file, reviews the three
+ordered conformers and stops at one confirmation. The probe closes that
+molecular view, creates a fresh one, and uses **Reopen a prepared run** with
+the worker enabled. The same run ID, query and work-manifest digests are
+retained. The reopened panel shows two pending items and ends with all three
+confirmed and exactly three attempts. The ordered scores are `0, 1, 1`.
+
+After export, the probe explicitly selects **PubChem3D pilot** under
+**Results → Saved screening runs** before ranking with `seeded_hit@1`.
+The zero remains visible. Selecting CID 2244 (aspirin, `selected:1`, structure
+0) opens the fitted pose in an independent notebook view and leaves the main
+view without a molecular system. All 21 atom coordinates agree with the
+saved alignment, with a maximum absolute difference of 0 nm at the declared
+1e-12 nm tolerance. The panel's JSONL matches the direct saved-reader export
+and the earlier independent Python reference byte for byte. The downloaded
+receipt matches the direct saved-reader receipt after normalizing only the
+export path.
+
+The live probe passed four controls with zero page errors in JupyterLab 4.6.6
+and Chrome 158.0.8127.88. It took 78.65 seconds, with one allowed CPU, one
+numerical thread and idle I/O priority. The 3 GiB service peaked at
+1,379,770,368 bytes and 125 tasks, with zero swap. The first two probe attempts
+reached export and recorded the same JSONL. They stopped before pose selection
+while the browser script was being aligned with the documented run selector.
+The task workspace `build/phmt-pubchem3d-fresh-view-20261201/` retains those
+attempts and the passing probe, configuration, native outputs and sanitized
+logs. [Fresh-view receipt](../evidence/pubchem3d_fresh_view_20261201.json) ·
+[Opt-in browser procedure](../viewer_addon_workflow.md#repeat-the-opt-in-scenario)
+
+The separate recoverable-screening scenario now visits Screening and Results
+explicitly and selects the saved run before browsing or ranking. Its four
+analytical controls passed with zero page errors, including the saved failure,
+the zero score, both exports and the original-pose presentation.
+Four focused addon source checks and the strict Sphinx HTML build passed.
+
+The participant exercise on the original `attempt3` capsule still needs an
+authorized readable copy and a first-time participant.
+
 ## Recovering the original PubChem3D sources — 2026-12-01
 
 Six bounded sequential requests to NLM PubChem returned HTTP 200. The three

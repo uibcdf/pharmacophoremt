@@ -341,8 +341,9 @@ Select **Review plan** again before retrying.
 The run directory retains the query, plan, ordered manifest, prepared input
 copies and native SQLite database. After the worker closes, use **Inspect
 saved progress** to see confirmed outcomes and their scores, including
-unmatched outcomes scored zero. This also selects the run under **Saved
-screening runs**, where you can browse failures and pending work by identity.
+unmatched outcomes scored zero. This makes the run available under **Saved
+screening runs** in **Results**. Choose the run there to browse failures and
+pending work by identity.
 
 After changing views or kernels, choose **Reopen a prepared run** and enter
 the existing folder on the Python host. Enable **Allow the bounded local
@@ -398,8 +399,11 @@ In the PharmacophoreMT panel, expand **Prepared library screening** and review
 **PubChem3D pilot**.
 It uses rigid `seeded_hit` for structure 0 of the supplied reference state. The
 review lists the exact three conformers. Saved inspection retains them in
-the received order. The addon delegates capture, execution and saved reading
-to `LocalPreparedScreeningRun`. Use the [same workflow without MolSysViewer](recoverable_prepared_screening.md#run-in-a-bounded-local-process)
+the received order. To inspect a hit, choose **Inspect saved progress**, then
+select **PubChem3D pilot** under **Results → Saved screening runs**. Follow the
+[saved pose steps](#rank-observed-scores-and-open-a-saved-pose) using **Seeded hit**.
+The addon delegates capture, execution and saved reading to
+`LocalPreparedScreeningRun`. Use the [same workflow without MolSysViewer](recoverable_prepared_screening.md#run-in-a-bounded-local-process)
 from a script or notebook. Automatic PubChem3D acquisition is a separate increment.
 
 ## Browse saved screening work
