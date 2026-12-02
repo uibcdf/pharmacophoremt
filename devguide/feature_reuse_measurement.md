@@ -113,6 +113,35 @@ attribution in a separate session before considering the 48-pair schedule.
 [Pilot receipt](evidence/feature_reuse_pilot_20261201.json) ·
 [Forgejo #44](https://git.uibcdf.org/MolI/pharmacophoremt/issues/44)
 
+## One measured pair
+
+Use a new output directory for the standalone measured pair. This command
+uses the fixed pilot workload and keeps its observations outside the
+48-pair schedule. Use the same managed limits and run the arms in order.
+Record the whole-command duration and the process and cgroup memory peaks
+alongside the two arm files.
+
+```bash
+"$development_python" -B -m devtools.feature_reuse_pilot fresh "$snapshots" "$output" --timed
+"$development_python" -B -m devtools.feature_reuse_pilot reused "$snapshots" "$output" --timed
+"$development_python" -B -m devtools.feature_reuse_pilot compare "$snapshots" "$output"
+"$development_python" -B -m devtools.feature_reuse_pilot attribution "$snapshots" "$output"
+```
+
+Each arm reports wall and process CPU nanoseconds. Imports, snapshot loading
+and construction of the reference inventories have separate preparation
+intervals. The fresh query cost includes source extraction and the native
+query. The reused workload total charges its one inventory build together
+with both native queries. Totals sum the measured intervals, leaving
+immutability verification, file hashing and final output outside those
+intervals. The system observes the whole command separately.
+
+The comparison admits timing only after verifying equal complete native
+reports. It checks the ordered queries and extraction records of both arms.
+The separate untimed attribution command opens an application-owned Ackredit
+session, replays the reused arm and verifies its native reports against the
+measured original before saving detached references and uses.
+
 ## Equivalent scientific work and timing boundary
 
 The future native driver must reuse the existing public feature extraction,
@@ -154,10 +183,9 @@ amortization threshold. A later representative collection is a separate case.
 ## Execution admission and current disposition
 
 The November declaration left the measurement driver pending. The later
-two-process command implements the untimed pilot. The planned timing schedule
-still requires its own driver and admission. Verify actual provider, source
-and native identities for each producer. Reuse the existing scientific
-operations for both arms.
+two-process command admits the untimed pilot and the standalone measured
+pair. The planned timing schedule still requires a driver and admission.
+Verify actual provider, source and native identities for each producer.
 
 The original equality run enforced 512 MiB aggregate cgroup memory,
 zero swap, 32 tasks, one CPU/quota, one backend thread and low priorities.

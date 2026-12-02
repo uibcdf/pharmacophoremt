@@ -5,14 +5,17 @@ import hashlib
 import json
 import os
 import sys
+import tracemalloc
 from importlib.metadata import version
 from pathlib import Path
+from time import perf_counter_ns, process_time_ns
 
 from devtools.feature_reuse_plan import ROOT, verify_inputs
 
 _PLAN = ROOT / "devguide/evidence/feature_reuse_profile_plan_20261108.json"
 _ARM_SCHEMA = "pharmacophoremt.dev.feature_reuse_pilot_arm@1"
 _RESULT_SCHEMA = "pharmacophoremt.dev.feature_reuse_pilot_result@1"
+_PREPARATION = ("imports", "snapshots", "reference_inventories")
 
 
 def _canonical(document):
@@ -38,7 +41,27 @@ def _binding(plan, raw, verified):
     }
 
 
-def _run_arm(arm, plan, binding, verified):
+def _clock(timed):
+    return (perf_counter_ns(), process_time_ns()) if timed else None
+
+
+def _elapsed(start):
+    if start is None:
+        return None
+    wall, cpu = start
+    cpu_ns = process_time_ns() - cpu
+    return {"wall_ns": perf_counter_ns() - wall, "cpu_ns": cpu_ns}
+
+
+def _run_arm(arm, plan, binding, verified, *, timed=False, tracked=False):
+    if timed and (
+        tracked
+        or sys.getprofile() is not None
+        or sys.gettrace() is not None
+        or tracemalloc.is_tracing()
+    ):
+        raise ValueError("Timing requires attribution, profiling and tracing disabled")
+    started = _clock(timed)
     import molsysmt as msm
     import numpy as np
 
@@ -52,6 +75,7 @@ def _run_arm(arm, plan, binding, verified):
         _workflow_options,
     )
 
+    preparation = {"imports": _elapsed(started)}
     paths = {row["cid"]: row["path"] for row in verified}
     expected_counts = {
         row["cid"]: row["expected_acceptor_features"] for row in plan["source_records"]
@@ -71,24 +95,40 @@ def _run_arm(arm, plan, binding, verified):
         return inventory
 
     cid = binding["cid"]
-    with phmt.attribution(enabled=False):
+    with phmt.attribution(enabled=tracked):
+        started = _clock(timed)
+        source = msm.h5msm.read(paths[cid])
+        reference_systems = {
+            row["cid"]: msm.h5msm.read(paths[row["cid"]]) for row in plan["references"]
+        }
+        preparation["snapshots"] = _elapsed(started)
+        started = _clock(timed)
         references = {
-            row["key"]: extract(msm.h5msm.read(paths[row["cid"]]), row["cid"])
+            row["key"]: extract(reference_systems[row["cid"]], row["cid"])
             for row in plan["references"]
         }
+        preparation["reference_inventories"] = _elapsed(started)
+        del reference_systems
         before_references = detached(references)
-        source = msm.h5msm.read(paths[cid])
         before_coordinates = _source_coordinates(source)
-        reused = extract(source, cid) if arm == "reused" else None
+        reused, inventory_build = None, None
+        if arm == "reused":
+            started = _clock(timed)
+            reused = extract(source, cid)
+            inventory_build = _elapsed(started)
         extractions = int(reused is not None)
         queries = []
+        query_times = []
         for request in binding["queries"]:
-            inventory = reused
+            inventory, extraction = reused, None
             if inventory is None:
+                started = _clock(timed)
                 inventory = extract(source, cid)
+                extraction = _elapsed(started)
                 extractions += 1
             before_inventory = detached(inventory)
             key = request["reference"]
+            started = _clock(timed)
             native = _native_query(
                 source,
                 {"key": key, "inventory": references[key]},
@@ -97,6 +137,15 @@ def _run_arm(arm, plan, binding, verified):
                 proposal,
                 placement,
             )
+            native_time = _elapsed(started)
+            if timed:
+                query_times.append(
+                    {
+                        "key": request["key"],
+                        "extraction": extraction,
+                        "native": native_time,
+                    }
+                )
             if detached(inventory) != before_inventory:
                 raise ValueError("Native query changed the source inventory")
             if detached(references) != before_references:
@@ -107,7 +156,7 @@ def _run_arm(arm, plan, binding, verified):
                 {**request, "source_inventory": before_inventory, "native": native}
             )
 
-    return {
+    result = {
         "schema": _ARM_SCHEMA,
         "arm": arm,
         "pid": os.getpid(),
@@ -133,6 +182,61 @@ def _run_arm(arm, plan, binding, verified):
         "outer_source_extractions": extractions,
         "references": before_references,
         "queries": queries,
+    }
+    if timed:
+        result["timing"] = {
+            "preparation": preparation,
+            "inventory_build": inventory_build,
+            "queries": query_times,
+        }
+    return result
+
+
+def _interval(record):
+    if (
+        not isinstance(record, dict)
+        or record.keys() != {"wall_ns", "cpu_ns"}
+        or any(type(value) is not int or value < 0 for value in record.values())
+    ):
+        raise ValueError("Timing intervals require nonnegative integer nanoseconds")
+    return record
+
+
+def _total(intervals):
+    return {
+        key: sum(interval[key] for interval in intervals)
+        for key in ("wall_ns", "cpu_ns")
+    }
+
+
+def _timing_summary(name, timing, request_keys):
+    preparation = {key: _interval(timing["preparation"][key]) for key in _PREPARATION}
+    inventory_build = timing["inventory_build"]
+    if name == "reused":
+        _interval(inventory_build)
+    elif inventory_build is not None:
+        raise ValueError("The fresh arm must time extraction inside each query")
+    if [row["key"] for row in timing["queries"]] != request_keys:
+        raise ValueError(f"The {name} arm timing queries differ from the pilot binding")
+    queries = []
+    for row in timing["queries"]:
+        native = _interval(row["native"])
+        intervals = [native]
+        if name == "fresh":
+            intervals.append(_interval(row["extraction"]))
+        elif row["extraction"] is not None:
+            raise ValueError("A reused query cannot include another source extraction")
+        queries.append({**row, "complete": _total(intervals)})
+    query_costs = [row["complete"] for row in queries]
+    return {
+        "preparation": preparation,
+        "inventory_build": inventory_build,
+        "queries": queries,
+        "first_request": query_costs[0],
+        "subsequent_requests": _total(query_costs[1:]),
+        "total": _total(
+            query_costs if inventory_build is None else [inventory_build, *query_costs]
+        ),
     }
 
 
@@ -193,7 +297,7 @@ def _compare(plan, binding, fresh, reused):
             "The aspirin self-query did not produce a matched checked pose"
         )
 
-    return {
+    result = {
         "schema": _RESULT_SCHEMA,
         "binding": binding,
         "runtime": fresh["runtime"],
@@ -202,15 +306,75 @@ def _compare(plan, binding, fresh, reused):
         "timed_samples": 0,
         "queries": summaries,
     }
+    arm_timing = {"fresh": fresh.get("timing"), "reused": reused.get("timing")}
+    if any(timing is not None for timing in arm_timing.values()):
+        if any(timing is None for timing in arm_timing.values()):
+            raise ValueError("The measured comparison requires timing in both arms")
+        keys = [key for key, _ in request_keys]
+        result["timed_samples"] = 1
+        result["timing"] = {
+            "included_in_schedule": False,
+            **{
+                name: _timing_summary(name, timing, keys)
+                for name, timing in arm_timing.items()
+            },
+        }
+    return result
+
+
+def _receive_attribution(plan, binding, inputs, output):
+    raw = (output / "reused.json").read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    expected = json.loads(raw)
+    comparison = json.loads((output / "compare.json").read_bytes())
+    if (
+        comparison["schema"] != _RESULT_SCHEMA
+        or comparison["timed_samples"] != 1
+        or comparison["native_evidence_equal"] is not True
+        or comparison["arm_sha256"]["reused"] != digest
+        or _canonical(comparison["binding"]) != _canonical(binding)
+    ):
+        raise ValueError("Attribution requires a verified measured reused arm")
+
+    import ackredit
+
+    import pharmacophoremt as phmt
+    from pharmacophoremt._ackredit import attributed
+
+    with ackredit.session("Molecular feature reuse"), phmt.attribution():
+        observed = attributed()(_run_arm)("reused", plan, binding, inputs, tracked=True)
+    for key in (
+        "binding",
+        "runtime",
+        "references",
+        "queries",
+        "outer_source_extractions",
+    ):
+        if _canonical(expected[key]) != _canonical(observed[key]):
+            raise ValueError(
+                f"Untimed attribution differs from the measured arm in {key}"
+            )
+    capture = observed["attribution"]
+    if capture["status"] != "captured" or not capture["references"]["uses"]:
+        raise ValueError("The untimed workload did not capture actual attribution uses")
+    return {
+        "schema": "pharmacophoremt.dev.feature_reuse_attribution@1",
+        "arm_sha256": digest,
+        "native_evidence_equal": True,
+        "attribution": capture,
+    }
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("fresh", "reused", "compare"))
+    parser.add_argument("stage", choices=("fresh", "reused", "compare", "attribution"))
     parser.add_argument("snapshot_root", type=Path)
     parser.add_argument("output", type=Path, help="existing private pilot directory")
+    parser.add_argument("--timed", action="store_true", help="measure a single arm")
     args = parser.parse_args(argv)
     try:
+        if args.timed and args.stage not in ("fresh", "reused"):
+            raise ValueError("Only fresh and reused arm executions accept --timed")
         if not args.output.is_dir():
             raise ValueError("Choose an existing private pilot directory")
         destination = args.output / f"{args.stage}.json"
@@ -235,8 +399,11 @@ def main(argv=None):
                 stage: hashlib.sha256(raw_arm).hexdigest()
                 for stage, raw_arm in arm_bytes.items()
             }
+        elif args.stage == "attribution":
+            result = _receive_attribution(plan, binding, inputs, args.output)
+            verify_inputs(plan, snapshot_root=args.snapshot_root)
         else:
-            result = _run_arm(args.stage, plan, binding, inputs)
+            result = _run_arm(args.stage, plan, binding, inputs, timed=args.timed)
             verify_inputs(plan, snapshot_root=args.snapshot_root)
         report = json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n"
         with destination.open("x", encoding="utf-8") as stream:

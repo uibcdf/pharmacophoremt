@@ -10,6 +10,14 @@ by the coordinate/inventory immutability checks below.
 from copy import deepcopy
 
 from pharmacophoremt._ackredit import attributed
+from pharmacophoremt._private.molsysmt import detached
+from pharmacophoremt.modeler import from_feature_inventory
+from pharmacophoremt.screening import (
+    PoseEvaluator,
+    get_rigid_feature_correspondences,
+    get_rigid_feature_placements,
+    get_screening_score,
+)
 
 
 def _declarations(references, features, max_placements):
@@ -76,15 +84,6 @@ def _workflow_options(source_options, families, settings):
 def _native_query(
     molecular_system, reference, inventory, source_options, proposal, placement
 ):
-    from pharmacophoremt._private.molsysmt import detached
-    from pharmacophoremt.modeler import from_feature_inventory
-    from pharmacophoremt.screening import (
-        PoseEvaluator,
-        get_rigid_feature_correspondences,
-        get_rigid_feature_placements,
-        get_screening_score,
-    )
-
     proposals = get_rigid_feature_correspondences(
         reference["inventory"], inventory, **proposal
     )
@@ -170,7 +169,6 @@ def compare_feature_reuse(
 
     import numpy as np
 
-    from pharmacophoremt._private.molsysmt import detached
     from pharmacophoremt.modeler import get_features
 
     families = tuple(features)

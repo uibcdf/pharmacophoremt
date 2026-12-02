@@ -64,6 +64,66 @@ def test_complete_pair_keeps_prefix_omissions_and_unscored_query(pair):
     assert aspirin["checked_poses"][0]["score"] == 1.0
 
 
+def _interval(wall, cpu):
+    return {"wall_ns": wall, "cpu_ns": cpu}
+
+
+@pytest.fixture
+def timed_pair(pair):
+    _, binding, fresh, reused = pair
+    for arm in (fresh, reused):
+        arm["timing"] = {
+            "preparation": {key: _interval(100, 80) for key in pilot._PREPARATION},
+            "inventory_build": _interval(3, 2) if arm is reused else None,
+            "queries": [
+                {
+                    "key": request["key"],
+                    "extraction": _interval(4, 3) if arm is fresh else None,
+                    "native": _interval(10, 7),
+                }
+                for request in binding["queries"]
+            ],
+        }
+    return pair
+
+
+def test_measured_totals_charge_inventory_build_and_exclude_preparation(timed_pair):
+    report = pilot._compare(*timed_pair)
+    timings = report["timing"]
+    assert report["timed_samples"] == 1 and timings["included_in_schedule"] is False
+    assert timings["fresh"]["first_request"] == _interval(14, 10)
+    assert timings["fresh"]["subsequent_requests"] == _interval(14, 10)
+    assert timings["fresh"]["total"] == _interval(28, 20)
+    assert timings["reused"]["first_request"] == _interval(10, 7)
+    assert timings["reused"]["total"] == _interval(23, 16)
+
+
+@pytest.mark.parametrize(
+    "change, message",
+    [
+        ("mixed_modes", "requires timing in both arms"),
+        ("missing_build", "require nonnegative integer nanoseconds"),
+        ("duplicate_build", "fresh arm must time extraction inside each query"),
+        ("negative_time", "require nonnegative integer nanoseconds"),
+        ("reordered_times", "timing queries differ"),
+    ],
+)
+def test_refuse_inconsistent_timing_evidence(timed_pair, change, message):
+    _, _, fresh, reused = timed_pair
+    if change == "mixed_modes":
+        reused.pop("timing")
+    elif change == "missing_build":
+        reused["timing"]["inventory_build"] = None
+    elif change == "duplicate_build":
+        fresh["timing"]["inventory_build"] = _interval(3, 2)
+    elif change == "negative_time":
+        reused["timing"]["queries"][0]["native"]["cpu_ns"] = -1
+    else:
+        fresh["timing"]["queries"].reverse()
+    with pytest.raises(ValueError, match=message):
+        pilot._compare(*timed_pair)
+
+
 @pytest.mark.parametrize(
     "change, message",
     [
