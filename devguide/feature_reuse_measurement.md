@@ -181,6 +181,47 @@ runner before scheduling the measured batch.
 [Measured pair receipt](evidence/feature_reuse_measured_pair_20261201.json) ·
 [Forgejo #44](https://git.uibcdf.org/MolI/pharmacophoremt/issues/44)
 
+## Ordered campaign and recovery
+
+The [campaign command](../devtools/feature_reuse_campaign.py) consumes the
+48 pairs from the verified declaration in their recorded order. It starts
+each arm in a fresh process, within the admitted Linux user service, and
+uses the existing measured molecular operation. The campaign binds the
+inputs, schedule, code and runtime in `manifest.json`. Use an isolated
+source checkout with its generated version and the verified development
+interpreter. Admit the service under the declared memory, swap, CPU and
+task limits and secure a shared workstation turn for the full campaign.
+
+Use a new output path for the verification run. Each command below runs
+inside its own admitted service with the same CPU affinity and environment.
+
+```bash
+"$development_python" -IB -m devtools.feature_reuse_campaign "$snapshots" "$output" --verify --max-arms 1
+"$development_python" -IB -m devtools.feature_reuse_campaign "$snapshots" "$output" --verify --resume
+```
+
+The two verification pairs use CID 2244 and the two mixed queries in
+repeat 0 and repeat 1. They exercise fresh then reused and reused then
+fresh. Their measurements remain outside the 48-pair campaign. The full
+campaign uses the same command with a new output path and the default
+scope. Pass `--resume` with the original scope and output to continue an
+existing campaign.
+
+Each arm has a numbered directory with its start, command log, whole
+command resource record, optional native report and terminal receipt.
+A single writer holds the campaign lock and passes it to an active child.
+Resuming verifies the committed receipt and native file hashes before
+dispatch. A reserved arm without a terminal receipt contributes an
+interrupted attempt. Pending schedule positions remain eligible for launch.
+Exit failures, timeouts and interrupted attempts remain in the report.
+
+`report.json` keeps the full planned denominators, arm outcomes, pair
+outcomes and ordered observations. The per-source and per-workload
+summaries use complete equivalent pairs and report the minimum, median
+and maximum work times and paired differences. Completed arms with
+different native reports or inadmissible timing evidence stay in the
+denominator as ineligible pairs.
+
 ## Equivalent scientific work and timing boundary
 
 The future native driver must reuse the existing public feature extraction,

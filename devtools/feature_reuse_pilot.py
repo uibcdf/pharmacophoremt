@@ -22,17 +22,23 @@ def _canonical(document):
     return json.dumps(document, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
-def _binding(plan, raw, verified):
-    pilot = plan["admission_pilot"]
-    case = next(
-        pair
-        for pair in plan["pairs"]
-        if pair["cid"] == pilot["cid"] and pair["workload"] == pilot["workload"]
-    )
+def _binding(plan, raw, verified, *, pair=None):
+    if pair is None:
+        pilot = plan["admission_pilot"]
+        case = next(
+            row
+            for row in plan["pairs"]
+            if row["cid"] == pilot["cid"] and row["workload"] == pilot["workload"]
+        )
+        occurrence = {}
+    else:
+        case = pair
+        occurrence = {key: pair[key] for key in ("pair_key", "repeat", "arm_order")}
     return {
         "plan_sha256": hashlib.sha256(raw).hexdigest(),
-        "cid": pilot["cid"],
-        "workload": pilot["workload"],
+        **occurrence,
+        "cid": case["cid"],
+        "workload": case["workload"],
         "queries": case["queries"],
         "snapshots": [
             {key: record[key] for key in ("cid", "bytes", "sha256")}
@@ -240,7 +246,7 @@ def _timing_summary(name, timing, request_keys):
     }
 
 
-def _compare(plan, binding, fresh, reused):
+def _compare(plan, binding, fresh, reused, *, require_pilot_fit=True):
     request_keys = [(row["key"], row["reference"]) for row in binding["queries"]]
     expected_counts = {"fresh": len(request_keys), "reused": 1}
     for name, arm in (("fresh", fresh), ("reused", reused)):
@@ -291,11 +297,14 @@ def _compare(plan, binding, fresh, reused):
                 ],
             }
         )
-    aspirin = next(row for row in summaries if row["reference"] == "aspirin-acceptors")
-    if not any(pose["status"] == "matched" for pose in aspirin["checked_poses"]):
-        raise ValueError(
-            "The aspirin self-query did not produce a matched checked pose"
+    if require_pilot_fit:
+        aspirin = next(
+            row for row in summaries if row["reference"] == "aspirin-acceptors"
         )
+        if not any(pose["status"] == "matched" for pose in aspirin["checked_poses"]):
+            raise ValueError(
+                "The aspirin self-query did not produce a matched checked pose"
+            )
 
     result = {
         "schema": _RESULT_SCHEMA,
@@ -371,10 +380,13 @@ def main(argv=None):
     parser.add_argument("snapshot_root", type=Path)
     parser.add_argument("output", type=Path, help="existing private pilot directory")
     parser.add_argument("--timed", action="store_true", help="measure a single arm")
+    parser.add_argument("--pair", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     try:
         if args.timed and args.stage not in ("fresh", "reused"):
             raise ValueError("Only fresh and reused arm executions accept --timed")
+        if args.pair is not None and not args.timed:
+            raise ValueError("A scheduled pair requires a timed arm execution")
         if not args.output.is_dir():
             raise ValueError("Choose an existing private pilot directory")
         destination = args.output / f"{args.stage}.json"
@@ -383,7 +395,14 @@ def main(argv=None):
         raw = _PLAN.read_bytes()
         plan = json.loads(raw)
         inputs = verify_inputs(plan, snapshot_root=args.snapshot_root)
-        binding = _binding(plan, raw, inputs)
+        case = None
+        if args.pair is not None:
+            case = next(
+                (row for row in plan["pairs"] if row["pair_key"] == args.pair), None
+            )
+            if case is None:
+                raise ValueError(f"Unknown scheduled pair: {args.pair}")
+        binding = _binding(plan, raw, inputs, pair=case)
         if args.stage == "compare":
             arm_bytes = {
                 stage: (args.output / f"{stage}.json").read_bytes()
