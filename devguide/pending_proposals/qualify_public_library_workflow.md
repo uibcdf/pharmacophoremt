@@ -20,6 +20,12 @@ increment. The broader workflow remains tracked by this proposal.
 
 ## Participant session setup rehearsal — 2026-12-01
 
+The historical capsule is readable from the shared project data root at
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-pubchem3d-receiving-20261107-wmmlnn0j/attempt3/`.
+The query, manifest and three prepared snapshots match the SHA-256 values
+of the November originals. The first-time participant run remains pending.
+[Shared-data checkpoint](../checkpoint.md#shared-development-data--2026-12-01)
+
 The [prepared-folder exercise](../../docs/content/cookbook/viewer_addon.md#practice-with-a-prepared-pubchem3d-run-folder)
 starts in an empty view with a facilitator-prepared directory. The
 [session sheet](#observe-the-participant-session) records which steps the
@@ -123,8 +129,9 @@ analytical controls passed with zero page errors, including the saved failure,
 the zero score, both exports and the original-pose presentation.
 Four focused addon source checks and the strict Sphinx HTML build passed.
 
-The participant exercise on the original `attempt3` capsule still needs an
-authorized readable copy and a first-time participant.
+At the time of the browser rehearsal, the participant exercise still awaited
+a readable copy of the original `attempt3` capsule and a first-time participant.
+The shared location now supplies the verified original files.
 
 ## Recovering the original PubChem3D sources — 2026-12-01
 
@@ -169,8 +176,8 @@ computed conformers with a caffeine query. The recovered-source run took
 address-space limit, `nice 10` and idle I/O priority.
 
 The five files in the newly prepared capsule each have a different identity
-from November's `attempt3` capsule. The originals still require an authorized
-readable copy.
+from November's `attempt3` capsule. The shared-data checkpoint records the
+verified copy of the originals.
 
 The automated rehearsal used the new capsule in JupyterLab and Chrome
 158.0.8127.88 with MolSysViewer `8fbb17eb`. The panel reviewed the three work

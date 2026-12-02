@@ -93,6 +93,15 @@ placeholder. Use `MolI_dev@3.14`. Restore an owned historical source checkout
 from recorded revisions only when needed; do not recreate the old workspace
 or use its stale editable registration as the normal development route.
 
+## Shared development artifacts
+
+Keep retained development inputs, exact package artifacts and run evidence
+that contributors need outside Git under
+`/fast_data_2/MolI/pharmacophoremt/local_data/`. Preserve access for the
+`moli-users` group and record the path and identity of retained inputs in
+the owning record. Use the approved site scratch for transient work.
+See the [shared-data checkpoint](devguide/checkpoint.md#shared-development-data--2026-12-01).
+
 ## Implementation increments and continuity
 
 At Liliana's instruction (2026-11-07), update `devguide/` with every implementation

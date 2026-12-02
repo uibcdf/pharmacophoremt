@@ -4,6 +4,29 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Shared development data — 2026-12-01
+
+The project data root for both maintainers is
+`/fast_data_2/MolI/pharmacophoremt/local_data/`, with group `moli-users`.
+For the migrated workspaces in older records, replace the former checkout's
+`build/` prefix with this data root. The relative paths within each workspace
+and the original evidence records retain their recorded identities.
+
+The migration verified SHA-256 for 30,875 files across 120 task directories
+and preserved 151 symlinks. It retained the exact historical inputs, run
+databases, package artifacts and continuity archives. An additional 66
+validation artifacts from the checkout cache are available under `receipts/`.
+Two test FIFOs were omitted. The group-readable inventory is
+`MIGRATION_MANIFEST_2026_12_01.json`, SHA-256
+`9628323fc6b41991a4f6249dfbe86e67654d47551bf52212cbeb871691f351ba`.
+
+Use `phmt-pubchem3d-receiving-20261107-wmmlnn0j/attempt3/` under the data
+root for the historical participant exercise. All five required files were
+opened at the new location and match the original SHA-256 values. The
+December rehearsal and `4154352` wheel still need receiving from their
+producing environment. [Original PubChem3D exercise](pending_proposals/qualify_public_library_workflow.md#participant-session-setup-rehearsal--2026-12-01) ·
+[Wheel receipt](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-validation-for-4154352--2026-12-01)
+
 ## Resume here — 2026-11-28
 
 Resume on Forgejo `main` in `MolI_dev@3.14`. The live analytical screening
