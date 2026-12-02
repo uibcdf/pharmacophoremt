@@ -297,16 +297,13 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-The feature-reuse campaign driver passed two original-input verification
-pairs in opposite orders on `a70d66a`. After a controlled pause it
-preserved the first arm and ran only the three pending arms. Both pairs
-produced equivalent native reports and all 203 focused tests passed.
-The read-only review reproduced the shared verification archive, and
-the three input hashes and isolated execution runtime still match its
-manifest. Next reserve an Ixtlilton turn for the complete 48-pair campaign.
-[Campaign verification](feature_reuse_measurement.md#campaign-verification-result--2026-12-01) ·
-[Read-only review](feature_reuse_measurement.md#read-only-review-of-a-saved-campaign) ·
-[Standalone measurement](feature_reuse_measurement.md#standalone-measurement-result--2026-12-01)
+The full feature-reuse campaign completed 96 arms and found exact native
+equivalence in all 48 pairs. Reuse lowered work time in all 12 eight-query
+pairs and 11 of 12 two-query pairs. Twelve untimed attribution replays
+matched, the shared archive reproduced the report and the turn was released.
+Keep in-memory reuse for repeated queries. Evaluate persistence against a
+representative collection and its complete build and retrieval costs.
+[Campaign result and evidence](feature_reuse_measurement.md#full-campaign-result--2026-12-02)
 
 Receive the original Morton et al. L99A assay tables and review the four
 priority aromatic nondetections by identity, endpoint and conditions.

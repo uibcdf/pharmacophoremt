@@ -3,6 +3,7 @@
 Owners LMMV/dprada; 2026-11-08 UTC;
 [#148](https://github.com/uibcdf/pharmacophoremt/issues/148), within #108/#95.
 The fixed declaration specifies the prospective 48-pair schedule. The
+[full campaign](#full-campaign-result--2026-12-02) received all 48 pairs. The
 [standalone result](#standalone-measurement-result--2026-12-01) records one
 measured pair outside that schedule. The earlier
 [native equality experiment](feature_inventory_reuse.md) retains its six
@@ -271,10 +272,70 @@ All owned services closed.
 The full reports, recorded limits, original pause report and hashes are in
 `/fast_data_2/MolI/pharmacophoremt/local_data/phmt-feature-reuse-campaign-20261201.nEWYo5/`.
 Reopening the shared reports reproduced the final verification report.
-The next increment is to run the 48-pair campaign during a reserved
-Ixtlilton turn and review the paired distributions.
+The two verification pairs remain separate from the full campaign.
 [Verification receipt](evidence/feature_reuse_campaign_verification_20261201.json) ·
 [Forgejo #44](https://git.uibcdf.org/MolI/pharmacophoremt/issues/44)
+
+### Full campaign result — 2026-12-02
+
+Source `a70d66a` completed all 96 arms of the fixed schedule using the
+three original H5MSM snapshots, Python 3.14.10 and MolSysMT `be9aadc06`.
+All 48 pairs had identical detached inventories, mappings, placements and
+checked-pose evidence in their two arms. Every stratum contains four
+equivalent pairs, two in each process order. The outer source extraction
+count fell from 144 calls to 48, including one build in every reused arm.
+Reference preparation and post-fit checks kept their declared boundaries.
+
+The table reports paired fresh-minus-reused differences in milliseconds.
+Each work interval sums the complete queries and, for the reused arm,
+its inventory build. A positive difference favors reuse. Whole-command
+wall time includes imports and reference preparation. The processes
+started fresh with the host OS cache in its usual state.
+
+| PubChem CID | Query workload | Work wall min / median / max (ms) | Work CPU min / median / max (ms) | Whole-command wall median (ms) |
+| --- | --- | ---: | ---: | ---: |
+| 1983 | One caffeine | −2.0 / 1.0 / 4.0 | −2.1 / 1.0 / 4.0 | 65 |
+| 1983 | One aspirin | −13.0 / −0.3 / 8.1 | −13.0 / −0.3 / 8.1 | −10 |
+| 1983 | Two mixed | 14.4 / 26.0 / 27.9 | 14.3 / 25.9 / 27.9 | 65 |
+| 1983 | Eight alternating | 117.2 / 149.1 / 155.1 | 116.9 / 148.8 / 155.2 | 115 |
+| 2244 | One caffeine | −37.2 / −4.0 / 298.7 | −36.8 / −3.9 / 198.4 | 85 |
+| 2244 | One aspirin | −40.9 / −11.0 / 22.5 | −40.6 / −10.9 / 22.2 | −5 |
+| 2244 | Two mixed | 55.7 / 80.5 / 106.1 | 54.4 / 79.8 / 105.0 | 165 |
+| 2244 | Eight alternating | 94.7 / 153.0 / 201.3 | 95.1 / 152.4 / 201.1 | 185 |
+| 2519 | One caffeine | −49.4 / −24.7 / 2.3 | −49.5 / −24.6 / 2.2 | −125 |
+| 2519 | One aspirin | −129.2 / −14.8 / 16.3 | −127.7 / −14.9 / 16.8 | 5 |
+| 2519 | Two mixed | −17.3 / 27.2 / 116.8 | −17.1 / 26.8 / 115.5 | 100 |
+| 2519 | Eight alternating | 125.1 / 142.7 / 165.7 | 125.2 / 138.4 / 147.9 | 125 |
+
+Reuse lowered work wall time in 12 of 12 eight-query pairs, 11 of 12
+two-query pairs and 8 of 24 single-query pairs. The eight-query median
+savings span 142.7 to 153.0 ms across the three sources. These observations
+support keeping the in-memory reuse route for repeated queries. A decision
+about persistent caching or indexing still needs a representative collection
+and costs for build, storage, retrieval and invalidation. The repeated queries
+use two fixed geometries, so the result describes these workloads.
+
+Ixtlilton ran the timed campaign on CPU 7 of an Intel Xeon E5-2630 v4,
+Linux x86_64 kernel `7.0.0-44-generic`. The service used one logical CPU,
+one backend thread, 512 MiB of aggregate memory, zero swap and 32 tasks.
+It finished in 424.477 s. The largest cgroup peak recorded at an arm close
+was 307,924,992 bytes with zero swap and 20 tasks. The largest whole-command
+RSS was 359,492 KiB for fresh and 359,356 KiB for reused.
+
+A separate untimed service replayed the first equivalent reused arm from
+each of the 12 strata. All replays matched their measured native output and
+captured actual Ackredit references. Both services closed and the shared
+turn was released. The read-only review reproduced the saved report, and
+independent summation of raw intervals reproduced the work totals.
+
+The full native outputs, first and subsequent query intervals, process
+observations, ordered receipts and portable attribution are in
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-feature-reuse-full-20261202.sruU70/`.
+All 515 files listed in the archive inventory matched their source hashes.
+The shared outputs reproduced the review and timing summary byte for byte.
+[Campaign receipt](evidence/feature_reuse_full_campaign_20261202.json) ·
+[Forgejo #44](https://git.uibcdf.org/MolI/pharmacophoremt/issues/44) ·
+[Ixtlilton turn](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
 
 ## Equivalent scientific work and timing boundary
 
@@ -318,8 +379,8 @@ amortization threshold. A later representative collection is a separate case.
 
 The November declaration left the measurement driver pending. The later
 commands qualified the untimed pilot, a standalone measured pair and
-campaign recovery. The full schedule awaits its managed execution and
-site turn. Verify actual provider, source and native identities for each
+campaign recovery. The full schedule ran in a managed Ixtlilton turn on
+2026-12-02. Verify actual provider, source and native identities for each
 producer.
 
 The original equality run enforced 512 MiB aggregate cgroup memory,

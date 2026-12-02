@@ -1,0 +1,513 @@
+{
+  "archive_files_verified": 515,
+  "arm_outcomes": {
+    "completed": 96,
+    "pending": 0
+  },
+  "cpu": "Intel(R) Xeon(R) CPU E5-2630 v4 @ 2.20GHz",
+  "date": "2026-12-02",
+  "environment": "MolI_dev@3.14 isolated checkout and overlay",
+  "files": {
+    "SHA256SUMS": {
+      "bytes": 49587,
+      "sha256": "87567281bcd400401f9c71af8bf27151f0615991b78cf424e483ca48aae8e92a"
+    },
+    "attribution-unit.log": {
+      "bytes": 1024,
+      "sha256": "f59e227a19377b66bfe38d1c652622febfb637ee03b18f67dceed4c235d47512"
+    },
+    "attribution/index.json": {
+      "bytes": 5514,
+      "sha256": "3effc5ccbcdf73e88f05680ff89c1b69b10817a26527f88a0fa217a04d34b974"
+    },
+    "campaign/manifest.json": {
+      "bytes": 29574,
+      "sha256": "9973eb5f2a7662d686e316115f288e1371392a28ec37cf77a0f6ba467c8021a2"
+    },
+    "campaign/report.json": {
+      "bytes": 1007406,
+      "sha256": "32ef9dbce3b1054db14b9313417cf7bc9b199885b7539f724a4c703d70885460"
+    },
+    "cleanup.txt": {
+      "bytes": 201,
+      "sha256": "6291be93114636b330460ecf08fe3ae00dfa802942563fe8f937a961830369eb"
+    },
+    "review.json": {
+      "bytes": 40758,
+      "sha256": "32193b35a7790b4ea5b08ee9e69fdfb4e6b7b1d121da5e3a8a23dd473fefc0fa"
+    },
+    "timing-summary.json": {
+      "bytes": 16965,
+      "sha256": "d6ed323083738327e77608ace75bbe5a913be325d7a8dbea973112a4113d920c"
+    },
+    "unit.log": {
+      "bytes": 5529,
+      "sha256": "cf01b498c6214d3beee374be20bad9452e02268ab9ed6af92fdce0fe2453e34b"
+    }
+  },
+  "input_root": "/fast_data_2/MolI/pharmacophoremt/local_data/phmt-pubchem3d-receiving-20261107-wmmlnn0j/attempt3",
+  "inputs": [
+    {
+      "bytes": 132344,
+      "cid": 1983,
+      "sha256": "2f37262e9d129a193ad68538ba296a1e4f693d334cc932854bec700a4f3c28c3"
+    },
+    {
+      "bytes": 132328,
+      "cid": 2244,
+      "sha256": "f85347096774a34bccaeff76d7dd9711edf6376453346339efb570011a6ccc1c"
+    },
+    {
+      "bytes": 132328,
+      "cid": 2519,
+      "sha256": "7d750624a78b0f1e9fb2dda3bb583ae32c231695ea7c203152e54f11534e55de"
+    }
+  ],
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/44",
+  "kernel": "7.0.0-44-generic",
+  "manifest_canonical_sha256": "18351868854bda1404aa15dcc3c7748b956792c657844f7e4eb7847c7af032a3",
+  "outer_source_extractions": {
+    "fresh": 144,
+    "reused": 48
+  },
+  "pair_outcomes": {
+    "equivalent": 48
+  },
+  "paired_directions": {
+    "command_ms": {
+      "fresh_faster": 14,
+      "reused_faster": 34
+    },
+    "cpu_ns": {
+      "fresh_faster": 17,
+      "reused_faster": 31
+    },
+    "wall_ns": {
+      "fresh_faster": 17,
+      "reused_faster": 31
+    }
+  },
+  "plan_sha256": "50626f60e5bf74205326f8368ed837f67648c4ac869807a09daa8f31a59805e1",
+  "planned_arms": 96,
+  "planned_pairs": 48,
+  "readback": {
+    "all_attribution_receipts_bound_to_measured_native_hashes": true,
+    "assessment": "current",
+    "shared_review_reproduced_byte_for_byte": true,
+    "shared_timing_summary_reproduced_byte_for_byte": true
+  },
+  "runtime": {
+    "architecture": "x86_64",
+    "driver_sha256": {
+      "devtools/feature_reuse_campaign.py": "6beec3178d1c464c1f2f02954ab860bf6948d656b5ce69db846b811b9c3c2ef2",
+      "devtools/feature_reuse_native_qualification.py": "fb308b7c3c335a718489df80aec65d5120eb4b6e31209b186c077eb0ee71b10a",
+      "devtools/feature_reuse_pilot.py": "30091464ab44724f6d03f5011c2395d00d345b8f88e02a5a55b139abfda067c5",
+      "devtools/feature_reuse_plan.py": "62a75e8efb6f366f57351d4ea70e07be1904fe93edccd7a747706de2edee3211",
+      "phmt_test_support/feature_reuse_experiment.py": "dc2056c963cc331854032346d0dda5a54f3a7d63ec3bfc444392cb87e50bda80"
+    },
+    "executable_sha256": "44c265b796b95395d71f67cab3036830e3a267887978ee22806f469f843f6a38",
+    "host": "ixtlilton",
+    "package_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "providers": {
+      "argdigest": {
+        "entrypoint_sha256": "07518ec0f8d53c99d67f40aa76dc1a9f021ab659fc97ee4eb24a2e325e4feaee",
+        "source": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "version": "0.17.1+10.g39e10ff"
+      },
+      "depdigest": {
+        "entrypoint_sha256": "401e1f2b69d68053bdf91b524eb9d876fa2839908ca2dc5df17e77d3a389b6b1",
+        "source": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "version": "0.15.2+7.g60179c1"
+      },
+      "molsysmt": {
+        "entrypoint_sha256": "dc89c5f21ab7ba4bb94b289927a19856d27cb670baf1b03d7f6fcb7fced03f90",
+        "native_sha256": {
+          "_rust.abi3.so": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4"
+        },
+        "source": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "version": "0.23.0+1045.gbe9aadc06"
+      },
+      "networkx": {
+        "entrypoint_sha256": "1bc359b4d01d991c0e61956ea6aff993988b9bcba5063289fd20b09ff036f74a",
+        "version": "3.7"
+      },
+      "numpy": {
+        "entrypoint_sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11",
+        "version": "2.5.5"
+      },
+      "pharmacophoremt": {
+        "entrypoint_sha256": "c74ca9f81936c6bdbe29fbb0f08d6231aa73cf704221b87e0ada097912112fec",
+        "generated_version_sha256": "3b425879191a74da8c0225048b6698d4bdb07702934c5dfe608e2d02cbe25b9f"
+      },
+      "pyunitwizard": {
+        "entrypoint_sha256": "0626585fc22e349385955b0abd97b08e4d6e5f8f809d5e5be86ff7f27883973f",
+        "source": "e26492d6eace02d64307b99e214d533be41fffe6",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "version": "0.29.5+5.g4b68ca4"
+      },
+      "rdkit": {
+        "entrypoint_sha256": "2016bed97c1f271a44e69205e991fcd62bcda82e4dac0aae93cc3727fc6e0a56",
+        "version": "2026.9.2"
+      },
+      "scipy": {
+        "entrypoint_sha256": "39ccae300a4739cc53719bd3b39ce3f8f66e736c6eb672006e338a4c5cc3dc76",
+        "version": "1.18.1"
+      },
+      "smonitor": {
+        "entrypoint_sha256": "70c4f2fe6991bdb52774220bbdba19afc981941884f8330520f28d802a739beb",
+        "source": "39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "version": "0.23.0+7.g0319f65"
+      }
+    },
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "source": "a70d66a699dec9d6fc71dd33d30359a62ff23361"
+  },
+  "scope": {
+    "affinity": [
+      7
+    ],
+    "backend_threads": 1,
+    "cgroup": "0::/user.slice/user-2001.slice/user@2001.service/app.slice/phmt-feature-reuse-20261202t111812.service",
+    "limits": {
+      "cpu.max": "100000 100000",
+      "memory.max": "536870912",
+      "memory.oom.group": "1",
+      "memory.swap.max": "0",
+      "pids.max": "32"
+    }
+  },
+  "shared_group": "moli-users",
+  "shared_root": "/fast_data_2/MolI/pharmacophoremt/local_data/phmt-feature-reuse-full-20261202.sruU70",
+  "source": "a70d66a699dec9d6fc71dd33d30359a62ff23361",
+  "strata": [
+    {
+      "cid": 1983,
+      "outcomes": {
+        "equivalent": 4
+      },
+      "paired_differences_fresh_minus_reused": {
+        "command_ms": {
+          "max": 140,
+          "median": 115.0,
+          "min": 110
+        },
+        "cpu_ns": {
+          "max": 155198411,
+          "median": 148829837.0,
+          "min": 116894141
+        },
+        "wall_ns": {
+          "max": 155125328,
+          "median": 149082744.0,
+          "min": 117209410
+        }
+      },
+      "workload": "eight-repeated"
+    },
+    {
+      "cid": 1983,
+      "outcomes": {
+        "equivalent": 4
+      },
+      "paired_differences_fresh_minus_reused": {
+        "command_ms": {
+          "max": 180,
+          "median": -10.0,
+          "min": -50
+        },
+        "cpu_ns": {
+          "max": 8085464,
+          "median": -252730.5,
+          "min": -12966863
+        },
+        "wall_ns": {
+          "max": 8057311,
+          "median": -254709.5,
+          "min": -13025593
+        }
+      },
+      "workload": "one-aspirin"
+    },
+    {
+      "cid": 1983,
+      "outcomes": {
+        "equivalent": 4
+      },
+      "paired_differences_fresh_minus_reused": {
+        "command_ms": {
+          "max": 480,
+          "median": 65.0,
+          "min": -30
+        },
+        "cpu_ns": {
+          "max": 4016904,
+          "median": 1019112.5,
+          "min": -2087384
+        },
+        "wall_ns": {
+          "max": 4038415,
+          "median": 1020564.5,
+          "min": -1951358
+        }
+      },
+      "workload": "one-caffeine"
+    },
+    {
+      "cid": 1983,
+      "outcomes": {
+        "equivalent": 4
+      },
+      "paired_differences_fresh_minus_reused": {
+        "command_ms": {
+          "max": 190,
+          "median": 65.0,
+          "min": -90
+        },
+        "cpu_ns": {
+          "max": 27869034,
+          "median": 25873202.5,
+          "min": 14300624
+        },
+        "wall_ns": {
+          "max": 27906600,
+          "median": 25951540.5,
+          "min": 14382065
+        }
+      },
+      "workload": "two-mixed"
+    },
+    {
+      "cid": 2244,
+      "outcomes": {
+        "equivalent": 4
+      },
+      "paired_differences_fresh_minus_reused": {
+        "command_ms": {
+          "max": 270,
+          "median": 185.0,
+          "min": 130
+        },
+        "cpu_ns": {
+          "max": 201113558,
+          "median": 152422236.5,
+          "min": 95102487
+        },
+        "wall_ns": {
+          "max": 201259876,
+          "median": 152981854.5,
+          "min": 94746322
+        }
+      },
+      "workload": "eight-repeated"
+    },
+    {
+      "cid": 2244,
+      "outcomes": {
+        "equivalent": 4
+      },
+      "paired_differences_fresh_minus_reused": {
+        "command_ms": {
+          "max": 70,
+          "median": -5.0,
+          "min": -220
+        },
+        "cpu_ns": {
+          "max": 22219368,
+          "median": -10906978.5,
+          "min": -40592065
+        },
+        "wall_ns": {
+          "max": 22507963,
+          "median": -11027380.5,
+          "min": -40926438
+        }
+      },
+      "workload": "one-aspirin"
+    },
+    {
+      "cid": 2244,
+      "outcomes": {
+        "equivalent": 4
+      },
+      "paired_differences_fresh_minus_reused": {
+        "command_ms": {
+          "max": 210,
+          "median": 85.0,
+          "min": 10
+        },
+        "cpu_ns": {
+          "max": 198444973,
+          "median": -3878423.0,
+          "min": -36841104
+        },
+        "wall_ns": {
+          "max": 298728914,
+          "median": -3985040.0,
+          "min": -37161542
+        }
+      },
+      "workload": "one-caffeine"
+    },
+    {
+      "cid": 2244,
+      "outcomes": {
+        "equivalent": 4
+      },
+      "paired_differences_fresh_minus_reused": {
+        "command_ms": {
+          "max": 340,
+          "median": 165.0,
+          "min": 10
+        },
+        "cpu_ns": {
+          "max": 105028528,
+          "median": 79750468.0,
+          "min": 54407274
+        },
+        "wall_ns": {
+          "max": 106083228,
+          "median": 80516036.0,
+          "min": 55714275
+        }
+      },
+      "workload": "two-mixed"
+    },
+    {
+      "cid": 2519,
+      "outcomes": {
+        "equivalent": 4
+      },
+      "paired_differences_fresh_minus_reused": {
+        "command_ms": {
+          "max": 160,
+          "median": 125.0,
+          "min": 70
+        },
+        "cpu_ns": {
+          "max": 147887024,
+          "median": 138446594.5,
+          "min": 125193256
+        },
+        "wall_ns": {
+          "max": 165663556,
+          "median": 142683181.5,
+          "min": 125076314
+        }
+      },
+      "workload": "eight-repeated"
+    },
+    {
+      "cid": 2519,
+      "outcomes": {
+        "equivalent": 4
+      },
+      "paired_differences_fresh_minus_reused": {
+        "command_ms": {
+          "max": 70,
+          "median": 5.0,
+          "min": -320
+        },
+        "cpu_ns": {
+          "max": 16839852,
+          "median": -14856798.0,
+          "min": -127728433
+        },
+        "wall_ns": {
+          "max": 16344390,
+          "median": -14843359.0,
+          "min": -129222399
+        }
+      },
+      "workload": "one-aspirin"
+    },
+    {
+      "cid": 2519,
+      "outcomes": {
+        "equivalent": 4
+      },
+      "paired_differences_fresh_minus_reused": {
+        "command_ms": {
+          "max": -40,
+          "median": -125.0,
+          "min": -240
+        },
+        "cpu_ns": {
+          "max": 2249544,
+          "median": -24648137.5,
+          "min": -49468415
+        },
+        "wall_ns": {
+          "max": 2327458,
+          "median": -24693951.0,
+          "min": -49364452
+        }
+      },
+      "workload": "one-caffeine"
+    },
+    {
+      "cid": 2519,
+      "outcomes": {
+        "equivalent": 4
+      },
+      "paired_differences_fresh_minus_reused": {
+        "command_ms": {
+          "max": 340,
+          "median": 100.0,
+          "min": -110
+        },
+        "cpu_ns": {
+          "max": 115477667,
+          "median": 26779622.5,
+          "min": -17069706
+        },
+        "wall_ns": {
+          "max": 116765516,
+          "median": 27162040.5,
+          "min": -17293673
+        }
+      },
+      "workload": "two-mixed"
+    }
+  ],
+  "turn": {
+    "both_cgroups_collected": true,
+    "id": "phmt-feature-reuse-20261202t111812",
+    "released": "2026-12-02T11:26:52-06:00",
+    "replay_unit_exit": 0,
+    "replay_unit_runtime_seconds": 13.055,
+    "timed_unit_exit": 0,
+    "timed_unit_runtime_seconds": 424.477,
+    "url": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1",
+    "window_end_epoch_s": 1796233092,
+    "window_start_epoch_s": 1796231892
+  },
+  "unit_peaks_observed_at_arm_close": {
+    "memory.peak": 307924992,
+    "memory.swap.peak": 0,
+    "pids.peak": 20
+  },
+  "untimed_attribution": {
+    "equivalent_replays": 12,
+    "provider": {
+      "entrypoint_sha256": "43264d45f63ed941ac032aed67c882543a952bc6f58a3555e1a100a5d7b13533",
+      "version": "0.12.2+6.g7b4814d"
+    },
+    "scope": "first equivalent reused arm of each of the 12 source/workload strata"
+  },
+  "whole_command_max_rss_kib": {
+    "fresh": {
+      "max": 359492,
+      "median": 355220.0,
+      "min": 240032
+    },
+    "reused": {
+      "max": 359356,
+      "median": 355202.0,
+      "min": 240236
+    }
+  }
+}

@@ -8,7 +8,7 @@ verification: measured
 area: [screening, performance]
 guard: tests/test_feature_reuse_profile_plan.py
 normative: devguide/feature_reuse_measurement.md
-blocked_by: [uibcdf/uibcdf-infrastructure#1]
+blocked_by: []
 supersedes: []
 ---
 
@@ -53,7 +53,8 @@ intervals. The observed wall totals were 1.584935 s for fresh extraction
 and 1.579311 s for reuse including its 22.337 ms inventory build. The
 whole commands took 5.44 and 5.45 s respectively. The separate untimed
 reused replay captured 16 Ackredit records and 49 contextual uses.
-The selected suite passed 195 cases. The 48-pair schedule remains planned.
+The selected suite passed 195 cases. The standalone pair stays outside the
+48-pair campaign statistics.
 [Standalone measurement](../feature_reuse_measurement.md#standalone-measurement-result--2026-12-01)
 
 ## Campaign verification — 2026-12-01
@@ -67,9 +68,17 @@ full-schedule offline control and incomplete-pair accounting.
 [Campaign verification](../feature_reuse_measurement.md#campaign-verification-result--2026-12-01)
 
 The read-only command reproduced the shared verification archive's
-denominators and timing strata from its committed arm receipts. Scientific
-execution remains pending the campaign turn.
+denominators and timing strata from its committed arm receipts.
 [Read-only review](../feature_reuse_measurement.md#read-only-review-of-a-saved-campaign)
+
+## Full campaign — 2026-12-02
+
+The fixed measurement completed in a reserved Ixtlilton turn with 48
+equivalent pairs and 96 completed arms. The measured work includes the
+reused inventory build. All eight-query pairs and 11 of 12 two-query
+pairs saved work wall time. Shared readback recovered the complete
+denominators, and one untimed attribution replay per stratum matched.
+[Full campaign receipt and paired statistics](../feature_reuse_measurement.md#full-campaign-result--2026-12-02)
 
 ## Acceptance and continuation
 
@@ -85,15 +94,13 @@ payload restrictions remain explicit. Before remote molecular work, qualify its
 provider/input context and authorized exact-input delivery, then the shared arm
 and separate native pilot. No molecular library or input is used by this probe.
 
-Reserve a managed Ixtlilton turn for the declared 48-pair schedule.
-Retain each started arm, complete or incomplete pair, exact reports and
-its raw work intervals. Review descriptive variability and the scope of
-each completed equivalent pair before making a decision about an inventory
-cache or index.
+The declared 48-pair schedule is complete. The paired results support
+in-memory reuse for repeated requests on these sources. A persistent
+cache or index decision needs a representative collection case with
+build, storage, retrieval and invalidation costs.
 
-This issue stays open. Independent #108 public-workflow/source coverage can
-advance while native execution is unavailable. It is not a reason to stop or
-mark the mature0.x goal complete.
+Independent #108 public-workflow and source coverage continues under its
+own acceptance scope.
 
 The [subsequent full source checkpoint](../plan_api_ci_checkpoint.md) receives
 27c1178/42451906584/attempt1:2505full-suite cases pass in every Linux/macOS arm64
