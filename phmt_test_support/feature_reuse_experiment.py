@@ -34,6 +34,103 @@ def _declarations(references, features, max_placements):
         raise ValueError("max_placements must be a positive integer")
 
 
+def _source_coordinates(molecular_system):
+    import molsysmt as msm
+    import numpy as np
+
+    from pharmacophoremt import pyunitwizard as puw
+
+    values = np.asarray(
+        puw.get_value(msm.get(molecular_system, coordinates=True), to_unit="nm")
+    )
+    if values.ndim != 3 or values.shape[-1] != 3 or not np.isfinite(values).all():
+        raise ValueError("source requires finite structure coordinates")
+    return values.copy()
+
+
+def _workflow_options(source_options, families, settings):
+    proposal = {
+        key: settings[key]
+        for key in (
+            "correspondence_strategy",
+            "distance_tolerance",
+            "min_matches",
+            "max_graph_nodes",
+            "max_cliques",
+            "max_trials",
+            "max_matrix_entries",
+        )
+    }
+    placement = dict(
+        **source_options,
+        features=families,
+        min_matches=settings["min_matches"],
+        distance_tolerance=settings["distance_tolerance"],
+        direction_tolerance=settings["direction_tolerance"],
+        max_fits=settings["max_placements"],
+        max_matrix_entries=settings["max_matrix_entries"],
+    )
+    return proposal, placement
+
+
+def _native_query(
+    molecular_system, reference, inventory, source_options, proposal, placement
+):
+    from pharmacophoremt._private.molsysmt import detached
+    from pharmacophoremt.modeler import from_feature_inventory
+    from pharmacophoremt.screening import (
+        PoseEvaluator,
+        get_rigid_feature_correspondences,
+        get_rigid_feature_placements,
+        get_screening_score,
+    )
+
+    proposals = get_rigid_feature_correspondences(
+        reference["inventory"], inventory, **proposal
+    )
+    selected = proposals["correspondences"][: placement["max_fits"]]
+    placed = get_rigid_feature_placements(
+        molecular_system,
+        reference["inventory"],
+        selected,
+        feature_inventory=inventory,
+        **placement,
+    )
+    query = from_feature_inventory(
+        reference["inventory"],
+        radius=proposal["distance_tolerance"],
+        name=reference["key"],
+    )
+    evaluator = PoseEvaluator(
+        query,
+        point_tolerance=proposal["distance_tolerance"],
+        direction_tolerance=placement["direction_tolerance"],
+    )
+    evaluations = []
+    for index, result in enumerate(placed["placements"]):
+        native = evaluator.evaluate(
+            result["molecular_system"],
+            pose_id=f"{reference['key']}:accepted:{index}",
+            **source_options,
+        )
+        evaluations.append(
+            dict(
+                native_result=native,
+                score_method="checked_pose_coverage@1",
+                ranking_score=get_screening_score(
+                    native, score_method="checked_pose_coverage"
+                ),
+            )
+        )
+    return detached(
+        dict(
+            proposals=proposals,
+            placement_report=placed["report"],
+            native_evaluations=evaluations,
+        )
+    )
+
+
 @attributed()
 def compare_feature_reuse(
     molecular_system,
@@ -71,18 +168,10 @@ def compare_feature_reuse(
     """
     _declarations(references, features, max_placements)
 
-    import molsysmt as msm
     import numpy as np
 
-    from pharmacophoremt import pyunitwizard as puw
     from pharmacophoremt._private.molsysmt import detached
-    from pharmacophoremt.modeler import from_feature_inventory, get_features
-    from pharmacophoremt.screening import (
-        PoseEvaluator,
-        get_rigid_feature_correspondences,
-        get_rigid_feature_placements,
-        get_screening_score,
-    )
+    from pharmacophoremt.modeler import get_features
 
     families = tuple(features)
     references = deepcopy(references)
@@ -94,84 +183,29 @@ def compare_feature_reuse(
             chemical_state=chemical_state,
         )
     )
-    proposal_options = dict(
-        correspondence_strategy=correspondence_strategy,
-        distance_tolerance=distance_tolerance,
-        min_matches=min_matches,
-        max_graph_nodes=max_graph_nodes,
-        max_cliques=max_cliques,
-        max_trials=max_trials,
-        max_matrix_entries=max_matrix_entries,
+    proposal_options, placement_options = _workflow_options(
+        source_options,
+        families,
+        dict(
+            correspondence_strategy=correspondence_strategy,
+            distance_tolerance=distance_tolerance,
+            direction_tolerance=direction_tolerance,
+            min_matches=min_matches,
+            max_graph_nodes=max_graph_nodes,
+            max_cliques=max_cliques,
+            max_trials=max_trials,
+            max_matrix_entries=max_matrix_entries,
+            max_placements=max_placements,
+        ),
     )
-    placement_options = dict(
-        **source_options,
-        features=families,
-        min_matches=min_matches,
-        distance_tolerance=distance_tolerance,
-        direction_tolerance=direction_tolerance,
-        max_fits=max_placements,
-        max_matrix_entries=max_matrix_entries,
-    )
-
-    def coordinates():
-        values = np.asarray(
-            puw.get_value(msm.get(molecular_system, coordinates=True), to_unit="nm")
-        )
-        if values.ndim != 3 or values.shape[-1] != 3 or not np.isfinite(values).all():
-            raise ValueError("source requires finite coordinate frames")
-        return values.copy()
-
-    original_coordinates = coordinates()
+    original_coordinates = _source_coordinates(molecular_system)
     reused_inventory = get_features(
         molecular_system, features=families, **source_options
     )
     inventory_before = detached(reused_inventory)
 
-    def run_arm(reference, inventory):
-        proposals = get_rigid_feature_correspondences(
-            reference["inventory"], inventory, **proposal_options
-        )
-        selected = proposals["correspondences"][:max_placements]
-        placed = get_rigid_feature_placements(
-            molecular_system,
-            reference["inventory"],
-            selected,
-            feature_inventory=inventory,
-            **placement_options,
-        )
-        query = from_feature_inventory(
-            reference["inventory"], radius=distance_tolerance, name=reference["key"]
-        )
-        evaluator = PoseEvaluator(
-            query,
-            point_tolerance=distance_tolerance,
-            direction_tolerance=direction_tolerance,
-        )
-        evaluations = []
-        for index, placement in enumerate(placed["placements"]):
-            native = evaluator.evaluate(
-                placement["molecular_system"],
-                pose_id=f"{reference['key']}:accepted:{index}",
-                **source_options,
-            )
-            evaluations.append(
-                dict(
-                    native_result=native,
-                    score_method="checked_pose_coverage@1",
-                    ranking_score=get_screening_score(
-                        native, score_method="checked_pose_coverage"
-                    ),
-                )
-            )
-        return detached(
-            dict(
-                proposals=proposals,
-                placement_report=placed["report"],
-                native_evaluations=evaluations,
-            )
-        )
-
     comparisons = []
+    options = (source_options, proposal_options, placement_options)
     for reference in references:
         fresh_inventory = get_features(
             molecular_system, features=families, **source_options
@@ -180,15 +214,17 @@ def compare_feature_reuse(
             raise ValueError(
                 "fresh source inventory differs from the reused observation"
             )
-        fresh = run_arm(reference, fresh_inventory)
-        reused = run_arm(reference, reused_inventory)
+        fresh = _native_query(molecular_system, reference, fresh_inventory, *options)
+        reused = _native_query(molecular_system, reference, reused_inventory, *options)
         if fresh != reused:
             raise ValueError("fresh and reused native subworkflow evidence differs")
         if detached(reused_inventory) != inventory_before:
             raise ValueError("native subworkflow changed the reused inventory")
         if detached(references) != reference_before:
             raise ValueError("native subworkflow changed a reference inventory")
-        if not np.array_equal(coordinates(), original_coordinates):
+        if not np.array_equal(
+            _source_coordinates(molecular_system), original_coordinates
+        ):
             raise ValueError("native subworkflow changed source coordinates")
         proposed = len(fresh["proposals"]["correspondences"])
         selected_count = min(proposed, max_placements)

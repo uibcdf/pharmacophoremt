@@ -43,6 +43,37 @@ or creating a replacement. Writing a new declaration uses exclusive creation;
 it cannot overwrite an existing plan. A checked declaration is not measured
 performance or an execution permission.
 
+## Two-process pilot
+
+The [pilot command](../devtools/feature_reuse_pilot.py) runs the frozen
+CID 2244 workload with caffeine and aspirin reference inventories in that
+order. It uses the same native query operation as the existing equality
+experiment. Each arm verifies all three prepared snapshot identities before
+and after the scientific operations. Both arms keep the complete detached
+inventories, correspondence, placement and checked-pose evidence in the
+private output directory. Record the provider source and native binary
+identities when admitting a producer.
+
+Use the original `attempt3` directory in the shared data root as
+`snapshots`. Use a new output directory, the verified development
+interpreter and the [declared execution limits](#execution-admission-and-current-disposition).
+Run each arm as a separate process, in the order shown, with one numerical
+thread. The managed scope owns process limits and its cleanup.
+
+```bash
+"$development_python" -B -m devtools.feature_reuse_pilot fresh "$snapshots" "$output"
+"$development_python" -B -m devtools.feature_reuse_pilot reused "$snapshots" "$output"
+"$development_python" -B -m devtools.feature_reuse_pilot compare "$snapshots" "$output"
+```
+
+The final command compares the complete reports and requires a matched
+checked pose for the aspirin self-query. It preserves omitted mappings and
+empty checked-pose lists. The extraction counts cover the source requests
+made before native queries. References, post-fit recognition and evaluation
+have their own operations. The pilot contributes zero timed samples. Keep
+the full reports with the shared development data and publish their hashes
+and scalar summary.
+
 ## Equivalent scientific work and timing boundary
 
 The future native driver must reuse the existing public feature extraction,
@@ -83,12 +114,11 @@ amortization threshold. A later representative collection is a separate case.
 
 ## Execution admission and current disposition
 
-The native measurement driver is **not implemented or qualified** by this
-declaration increment. Actual provider/source/native identities must be verified
-at admission; the old equality run's identity is not silently transferred to a
-new process. Implement/reuse one scientific arm only after its appropriate
-native verification route is available. Do not duplicate a fitter, matcher,
-quantity decoder or provider geometry in this consumer.
+The November declaration left the measurement driver pending. The later
+two-process command implements the untimed pilot. The planned timing schedule
+still requires its own driver and admission. Verify actual provider, source
+and native identities for each producer. Reuse the existing scientific
+operations for both arms.
 
 The old equality run enforced512MiB aggregate cgroup memory, zero swap,32 tasks,
 one CPU/quota, one backend thread and low priorities. The current process lacks
