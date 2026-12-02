@@ -1,4 +1,4 @@
-"""Execute and resume the fixed feature-reuse schedule in a managed Linux scope."""
+"""Execute, resume or review the fixed feature-reuse campaign on Linux."""
 
 import argparse
 import fcntl
@@ -21,10 +21,11 @@ from time import monotonic, sleep
 
 from devtools.feature_reuse_native_qualification import THREADS, healthy, snapshot
 from devtools.feature_reuse_pilot import _PLAN, _binding, _canonical, _compare
-from devtools.feature_reuse_plan import ROOT, verify_inputs
+from devtools.feature_reuse_plan import ROOT, validate_plan, verify_inputs
 
 _MANIFEST_SCHEMA = "pharmacophoremt.dev.feature_reuse_campaign_manifest@1"
 _REPORT_SCHEMA = "pharmacophoremt.dev.feature_reuse_campaign_report@1"
+_REVIEW_SCHEMA = "pharmacophoremt.dev.feature_reuse_campaign_review@1"
 _VERIFY_KEYS = ("cid-2244:two-mixed:repeat-0", "cid-2244:two-mixed:repeat-1")
 
 
@@ -60,12 +61,14 @@ def _read(path):
 
 
 @contextmanager
-def _writer(output):
-    with (output / "campaign.lock").open("ab") as lock:
+def _campaign_lock(output, *, writable):
+    access = fcntl.LOCK_EX if writable else fcntl.LOCK_SH
+    with (output / "campaign.lock").open("ab" if writable else "rb") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(lock, access | fcntl.LOCK_NB)
         except BlockingIOError as error:
-            raise ValueError("The campaign already has a writer") from error
+            owner = "a writer or reader" if writable else "a writer"
+            raise ValueError(f"The campaign already has {owner}") from error
         # The worker inherits this descriptor and protects its active slot.
         yield lock.fileno()
 
@@ -455,6 +458,66 @@ def _summary(output, manifest, cases, receipts, plan, raw, verified):
     }
 
 
+def _inspect(output):
+    raw = _PLAN.read_bytes()
+    plan = json.loads(raw)
+    validate_plan(plan)
+    with _campaign_lock(output, writable=False):
+        manifest = _read(output / "manifest.json")
+        if manifest["schema"] != _MANIFEST_SCHEMA or manifest["scope"] not in (
+            "verification",
+            "schedule",
+        ):
+            raise ValueError("Unrecognized feature-reuse campaign manifest")
+        cases = _cases(plan, manifest["scope"] == "verification")
+        inputs = [
+            {"cid": row["cid"], **row["snapshot"]} for row in plan["source_records"]
+        ]
+        if (
+            manifest["plan_sha256"] != _sha(raw)
+            or _canonical(manifest["cases"]) != _canonical(cases)
+            or _canonical(manifest["inputs"]) != _canonical(inputs)
+        ):
+            raise ValueError("The archived campaign differs from the fixed declaration")
+        receipts = _receipts(output, _slots(cases))
+        report = _summary(output, manifest, cases, receipts, plan, raw, inputs)
+        saved_path = output / "report.json"
+        status = "missing"
+        if saved_path.exists():
+            saved = _read(saved_path)
+            if (
+                saved["schema"] != _REPORT_SCHEMA
+                or saved["manifest_sha256"] != report["manifest_sha256"]
+            ):
+                raise ValueError(
+                    "Saved report belongs to a different campaign manifest"
+                )
+            status = (
+                "current" if _canonical(saved) == _canonical(report) else "outdated"
+            )
+    fields = (
+        "scope",
+        "manifest_sha256",
+        "planned_pairs",
+        "planned_arms",
+        "started_arms",
+        "arm_outcomes",
+        "pair_outcomes",
+        "strata",
+    )
+    return {
+        "schema": _REVIEW_SCHEMA,
+        "source": manifest["runtime"]["source"],
+        "plan_sha256": manifest["plan_sha256"],
+        "saved_report": status,
+        **{key: report[key] for key in fields},
+        "pairs": [
+            {key: row[key] for key in ("pair_key", "status", "reason") if key in row}
+            for row in report["pairs"]
+        ],
+    }
+
+
 def _retain_arm(path, slot, record):
     if record["status"] == "completed":
         worker_file = path / f"{slot['arm']}.json"
@@ -508,11 +571,15 @@ def _execute(output, manifest, cases, plan, raw, verified, launch, max_arms, *, 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("snapshot_root", type=Path)
+    parser.add_argument("snapshot_root", type=Path, nargs="?")
     parser.add_argument(
         "output",
         type=Path,
+        nargs="?",
         help="new campaign directory, or existing directory with --resume",
+    )
+    parser.add_argument(
+        "--inspect", type=Path, metavar="CAMPAIGN", help="review the saved campaign"
     )
     parser.add_argument(
         "--verify",
@@ -523,6 +590,23 @@ def main(argv=None):
     parser.add_argument("--max-arms", type=int, help="pause after this many new arms")
     args = parser.parse_args(argv)
     try:
+        if args.inspect is not None:
+            if (
+                args.snapshot_root is not None
+                or args.output is not None
+                or args.verify
+                or args.resume
+                or args.max_arms is not None
+            ):
+                raise ValueError("Use --inspect with a saved campaign directory only")
+            print(
+                json.dumps(
+                    _inspect(args.inspect), indent=2, sort_keys=True, allow_nan=False
+                )
+            )
+            return 0
+        if args.snapshot_root is None or args.output is None:
+            raise ValueError("Execution requires the snapshot root and campaign output")
         if args.max_arms is not None and args.max_arms < 1:
             raise ValueError("The arm limit must be a positive integer")
         root, output = args.snapshot_root.resolve(), args.output.resolve()
@@ -545,7 +629,7 @@ def main(argv=None):
         }
         if not args.resume:
             output.mkdir(mode=0o700)
-        with _writer(output) as writer:
+        with _campaign_lock(output, writable=True) as writer:
             request = output / "manifest.json"
             if args.resume:
                 if _canonical(_read(request)) != _canonical(manifest):

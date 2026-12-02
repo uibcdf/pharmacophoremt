@@ -301,9 +301,11 @@ The feature-reuse campaign driver passed two original-input verification
 pairs in opposite orders on `a70d66a`. After a controlled pause it
 preserved the first arm and ran only the three pending arms. Both pairs
 produced equivalent native reports and all 203 focused tests passed.
-The standalone timing and attribution receipts remain linked. Next
-reserve an Ixtlilton turn and run the complete 48-pair campaign.
+The read-only review reproduced the shared verification archive, and
+the three input hashes and isolated execution runtime still match its
+manifest. Next reserve an Ixtlilton turn for the complete 48-pair campaign.
 [Campaign verification](feature_reuse_measurement.md#campaign-verification-result--2026-12-01) ·
+[Read-only review](feature_reuse_measurement.md#read-only-review-of-a-saved-campaign) ·
 [Standalone measurement](feature_reuse_measurement.md#standalone-measurement-result--2026-12-01)
 
 Receive the original Morton et al. L99A assay tables and review the four

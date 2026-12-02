@@ -222,9 +222,35 @@ and maximum work times and paired differences. Completed arms with
 different native reports or inadmissible timing evidence stay in the
 denominator as ineligible pairs.
 
+### Read-only review of a saved campaign
+
+Use a saved campaign directory as `output` from a checkout with the
+campaign's fixed plan.
+
+```bash
+"$development_python" -B -m devtools.feature_reuse_campaign --inspect "$output"
+```
+
+The review checks the archived declaration, ordered arm receipts and
+native report hashes. It reconstructs the pair and arm denominators and
+the per-source and per-workload statistics. The `saved_report` field
+identifies a current, outdated or missing projection. The archive stays
+readable after an interrupted update, and a shared lock excludes an
+active writer. Reviewing uses the saved source identity and runs outside
+the managed scientific service.
+
+The review of the shared `a70d66a` verification archive reproduced its
+two equivalent pairs, four completed arms and timing strata. The check
+blocked scientific imports and subprocess launches and retained the
+archived report. The JSON review SHA-256 was
+`dccdb0d41aacc1aeb78a737160962774d8f705e96523f6874025fb9de9156ef2`.
+All 46 focused tests passed, including current, outdated and missing
+report states, writer exclusion and refusal after an arm hash changes.
+[Verification archive](#campaign-verification-result--2026-12-01)
+
 ### Campaign verification result — 2026-12-01
 
-Source `a70d66a`, Python 3.14.10 and MolSysMT `be9aadc06) ran both
+Source `a70d66a`, Python 3.14.10 and MolSysMT `be9aadc06` ran both
 original-input verification pairs on Ixtlilton. The controlled stop
 after the first fresh arm reported one incomplete pair and one pending
 pair. Resumption ran the remaining three arms in the order reused,

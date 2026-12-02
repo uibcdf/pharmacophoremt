@@ -66,6 +66,11 @@ arms. The current suite passed all 203 selected cases, including a
 full-schedule offline control and incomplete-pair accounting.
 [Campaign verification](../feature_reuse_measurement.md#campaign-verification-result--2026-12-01)
 
+The read-only command reproduced the shared verification archive's
+denominators and timing strata from its committed arm receipts. Scientific
+execution remains pending the campaign turn.
+[Read-only review](../feature_reuse_measurement.md#read-only-review-of-a-saved-campaign)
+
 ## Acceptance and continuation
 
 An additional [hosted scope probe](../feature_reuse_measurement.md#hosted-scope-probe-declared-2026-11-08-utc)

@@ -65,7 +65,16 @@ def _native(plan, raw, verified, case, arm, pid):
 def _run(fixed, verification=True, *, outcomes=None, admit=lambda: None):
     output, plan, raw, verified = fixed
     cases = campaign._cases(plan, verification)
-    manifest = {"scope": "verification" if verification else "schedule", "cases": cases}
+    manifest = {
+        "schema": campaign._MANIFEST_SCHEMA,
+        "scope": "verification" if verification else "schedule",
+        "plan_sha256": campaign._sha(raw),
+        "cases": cases,
+        "runtime": {"source": "a" * 40},
+        "inputs": verified,
+    }
+    (output / "campaign.lock").touch()
+    campaign._save(output / "manifest.json", manifest)
     by_key = {case["pair_key"]: case for case in cases}
     launched = []
 
@@ -206,7 +215,64 @@ def test_different_native_evidence_excludes_pair_from_timing(fixed):
 
 
 def test_second_writer_is_refused(tmp_path):
-    with campaign._writer(tmp_path):
+    with campaign._campaign_lock(tmp_path, writable=True):
         with pytest.raises(ValueError, match="already has a writer"):
-            with campaign._writer(tmp_path):
+            with campaign._campaign_lock(tmp_path, writable=True):
                 pytest.fail("a second writer acquired the campaign lock")
+
+
+@pytest.mark.parametrize("saved_state", ["current", "outdated", "missing"])
+def test_inspect_reconstructs_report_without_execution_or_writes(
+    fixed, monkeypatch, capsys, saved_state
+):
+    execute, _, _ = _run(fixed)
+    output = fixed[0]
+    saved = output / "report.json"
+    execute(1)
+    partial = saved.read_bytes()
+    execute()
+    if saved_state == "outdated":
+        saved.write_bytes(partial)
+    elif saved_state == "missing":
+        saved.unlink()
+    before = {
+        path.relative_to(output): path.read_bytes()
+        for path in output.rglob("*")
+        if path.is_file()
+    }
+
+    def refuse_execution(*args, **kwargs):
+        pytest.fail("Read-only review should not enter scientific or execution setup")
+
+    for name in ("verify_inputs", "_managed_scope", "_runtime", "_launch", "_save"):
+        monkeypatch.setattr(campaign, name, refuse_execution)
+    capsys.readouterr()
+    assert campaign.main(["--inspect", str(output)]) == 0
+    review = json.loads(capsys.readouterr().out)
+    assert review["saved_report"] == saved_state
+    assert review["pair_outcomes"] == {"equivalent": 2}
+    assert review["arm_outcomes"] == {"completed": 4, "pending": 0}
+    assert review["strata"][0]["work_totals_ns"]["fresh_minus_reused"]["wall_ns"] == {
+        "min": 3,
+        "median": 3,
+        "max": 3,
+    }
+    after = {
+        path.relative_to(output): path.read_bytes()
+        for path in output.rglob("*")
+        if path.is_file()
+    }
+    assert after == before
+
+
+def test_inspect_rejects_changed_arm_and_active_writer(fixed):
+    execute, _, _ = _run(fixed)
+    execute(1)
+    output = fixed[0]
+    with campaign._campaign_lock(output, writable=True):
+        with pytest.raises(ValueError, match="already has a writer"):
+            campaign._inspect(output)
+    raw = output / "arms/000/fresh.json"
+    raw.write_bytes(raw.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="Saved native arm changed"):
+        campaign._inspect(output)

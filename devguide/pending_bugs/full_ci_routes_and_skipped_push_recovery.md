@@ -73,9 +73,11 @@ Source `d408f03` passed the 189-case focused selection and original-input
 two-process pilot. Source `b690ba4` passed the 195-case focused selection,
 standalone measured pair and untimed attribution replay. Source `a70d66a`
 passed the 203-case focused selection and the two-pair campaign recovery
-control. Complete source and installed qualification for the later
-candidate remain pending.
-[Feature-reuse receipt](../feature_reuse_measurement.md#campaign-verification-result--2026-12-01)
+control. The read-only archive review passed its 46 focused tests.
+Complete source and installed qualification for the later candidate
+remain pending.
+[Feature-reuse receipt](../feature_reuse_measurement.md#campaign-verification-result--2026-12-01) ·
+[Read-only review](../feature_reuse_measurement.md#read-only-review-of-a-saved-campaign)
 
 ## Manual source and wheel receiving for 0.8.0 — 2026-11-28
 
