@@ -46,12 +46,11 @@ contracts, issue state and original receipts prove narrower details. Dated old
 controls retain their exact source/provider/native identities. A correct cache,
 geometry, archive or build is not biological validation or public delivery.
 
-The last recorded immutable source tag is 0.6.0; its
-[cut/delivery record](release_0_6_0_source_cut.md) keeps exact-source qualification
-distinct from package publication. Public delivery was last recorded as 0.4.0;
-it has not been queried during the pause. The older 0.5.0 source cut/package
-staging keeps its historical scope. Later bounded increments advance toward
-0.7.0 and the mature-0.x plan, with partial #6 and full #9/#10/#23 gates separate.
+The latest internal tag is 0.8.0 at `60d1e01`. Public package delivery was last
+recorded at 0.4.0. The next internal source tag planned is 0.9.0.
+[0.8.0 validation](evidence/manual_ci_080_20261128.json) ·
+[0.9.0 plan](plan_0_9_0.md) ·
+[0.6.0 source-cut archive](release_0_6_0_source_cut.md)
 Both #103
 biological studies remain unfinished. Deliberate destination resumption now
 [receives the published BRD4 capacity plan](receptor_study2_label_capacity_receiving.md):

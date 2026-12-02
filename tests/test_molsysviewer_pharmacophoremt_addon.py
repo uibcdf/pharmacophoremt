@@ -1685,6 +1685,17 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatc
         )
         retrospective_json = sent[-1]["validation_evidence_json"]
         detached_report = validation.from_evidence_json(retrospective_json)
+        assert detached_report["report"]["query_identity"] == direct["query_identity"]
+        legacy_report = dict(detached_report["report"])
+        legacy_report.pop("query_identity")
+        legacy_json = validation.as_evidence_json(
+            {**detached_report, "report": legacy_report}
+        )
+        legacy = validation.from_evidence_json(legacy_json)
+        assert "query_identity" not in legacy["report"]
+        np.testing.assert_array_equal(
+            legacy["report"]["scores"], legacy_report["scores"]
+        )
         assert detached_report["ligand_atom_indices"] == [
             [0, 1, 2],
             [3, 4, 5],

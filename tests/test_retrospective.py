@@ -1,17 +1,78 @@
 """Retrospective accounting protects input identity and failure semantics."""
 
+from copy import deepcopy
+
 import numpy as np
 import pytest
 
+from pharmacophoremt import Pharmacophore
 from pharmacophoremt._private.smonitor.exceptions import (
     ArgumentError,
     PoseEvaluationError,
 )
 from pharmacophoremt.interaction_site import InteractionSite
 from pharmacophoremt.interaction_site.shape import Sphere
-from pharmacophoremt.screening import PoseEvaluator
+from pharmacophoremt.screening import ConformerScreening, PoseEvaluator, RigidPoseSearch
 from pharmacophoremt.validation.retrospective import RetrospectiveValidator
+from phmt_test_support.absence_inputs import reference
 from tests.test_pose_evaluation import model_from_source, system
+
+
+def _volume_query(center):
+    model = Pharmacophore()
+    model.add_interaction_site(
+        InteractionSite(Sphere(center, "0.02 nm"), "included volume")
+    )
+    return model
+
+
+def test_retrospective_report_identifies_evaluated_query_and_preserves_scores():
+    active = system("C", [[0, 0, 0]])
+    decoy = system("C", [[1, 0, 0]])
+    identities = []
+    for x, expected, auc in [(0, [1, 0], 1), (1, [0, 1], 0)]:
+        original = _volume_query(f"[{x},0,0] nm")
+        declared = _volume_query(f"[{10 * x},0,0] angstrom")
+        declared.name = "Display name"
+        tool = RetrospectiveValidator(declared, evaluator=PoseEvaluator(original))
+        report = tool.run([active], [decoy])
+        assert report["scores"].tolist() == expected
+        assert report["AUC"] == auc
+        copy = RetrospectiveValidator(deepcopy(original), evaluator=tool.evaluator)
+        assert copy.run([active], [decoy])["query_identity"] == report["query_identity"]
+        identities.append(report["query_identity"])
+    assert identities[0] != identities[1]
+
+
+@pytest.mark.parametrize(
+    "evaluate_with", [PoseEvaluator, RigidPoseSearch, ConformerScreening]
+)
+@pytest.mark.parametrize("skip", [False, True])
+@pytest.mark.parametrize("change", ["model", "geometry", "weight", "essential"])
+def test_retrospective_refuses_mismatched_queries_before_reading_inputs(
+    evaluate_with, skip, change
+):
+    _, model = reference()
+    evaluator = evaluate_with(model)
+
+    def inputs():
+        pytest.fail("the cohort was read before the query mismatch was reported")
+        yield
+
+    with pytest.raises(ArgumentError, match="evaluator query"):
+        if change == "model":
+            model = _volume_query("[1,0,0] nm")
+        tool = RetrospectiveValidator(
+            model, evaluator=evaluator, score_method="checked_pose_coverage"
+        )
+        site = model.interaction_sites[0]
+        if change == "geometry":
+            site.shape.radius *= 2
+        elif change == "weight":
+            site.weight = 2
+        elif change == "essential":
+            site.essential = False
+        tool.run(inputs(), inputs(), skip_digestion=skip)
 
 
 def test_placed_pose_retrospective_has_perfect_known_ranking_and_generator_inputs():

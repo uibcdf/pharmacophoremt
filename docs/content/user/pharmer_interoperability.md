@@ -91,3 +91,24 @@ directional/search policy or lossless export. The
 [P1 analytical comparison](../validation/pharmer_p1.md) retains its separately
 unexecuted external arm. Current evidence and the exact admission profile are
 linked from the [developer contract](https://github.com/uibcdf/pharmacophoremt/blob/main/devguide/pharmer_interoperability.md).
+## Write Pharmer JSON and LigandScout PML
+
+Use `phmt.io.to_pharmer(model, "query.json")` or
+`phmt.io.to_ligandscout(model, "query.pml")`. Both write single-role spheres
+for hydrophobicity, donors, acceptors, aromatic rings, positive and negative
+charge, and excluded volume. Pharmer also writes inclusion spheres. Both
+write supported donor, acceptor and aromatic vectors with dimensionless
+components. Lengths are in ångströms. Numeric text preserves the float64
+values after unit conversion, including small positive radii.
+
+By default a site with feature alternatives, optional status or a weight
+other than one raises `ProjectionLossError`, identifying the affected fields.
+With explicit `on_loss="warn"` or `"ignore"`, the writer keeps the first
+feature and the file represents the site as essential with weight one.
+`return_report=True` returns the omitted fields and their meanings.
+An unsupported first feature or shape raises in all modes. Use native PHMT
+JSON or YAML to preserve those site properties. A writer replaces its
+destination after encoding and writing the complete query.
+
+The interchange profile covers the local readers and writers. Use the
+receiving engine's documentation for its screening and matching semantics.

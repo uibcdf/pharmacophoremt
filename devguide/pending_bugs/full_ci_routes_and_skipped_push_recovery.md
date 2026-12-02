@@ -79,6 +79,19 @@ remain pending.
 [Feature-reuse receipt](../feature_reuse_measurement.md#campaign-verification-result--2026-12-01) ·
 [Read-only review](../feature_reuse_measurement.md#read-only-review-of-a-saved-campaign)
 
+### Internal 0.9.0 candidate
+
+The candidate has 329 passing focused source tests and the exact 181L replay
+ledger. The frozen-candidate run will use the ordinary pytest configuration
+for the full source test suite. That selection includes the feature-reuse
+pilot, campaign and confirmation recovery modules. Run the other L99A
+modules as supplemental controls. After source validation, build from the
+private annotated 0.9.0 tag at the same SHA and exercise the corrected
+public operations from an isolated wheel installation. The `37d50d4` baseline
+and the 0.9.0 candidate require separate receipts.
+[Candidate and focused evidence](../plan_0_9_0.md#candidate-changes-and-focused-evidence) ·
+[Internal Linux validation](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
+
 ## Manual source and wheel receiving for 0.8.0 — 2026-11-28
 
 The operator-authorized Ixtlilton turn exercised the internal `0.8.0` tag

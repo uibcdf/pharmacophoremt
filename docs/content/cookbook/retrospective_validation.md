@@ -61,6 +61,7 @@ assert report['failures'][0]['fit_value'] is None
 
 | Field | Meaning |
 | --- | --- |
+| `query_identity` | Versioned SHA-256 of the evaluator's ordered scientific sites |
 | `n_actives`, `n_decoys` | Original input counts |
 | `n_evaluated`, `n_failed` | Resolved inputs and excluded calculation failures |
 | `n_actives_evaluated`, `n_decoys_evaluated` | Class counts actually entering metrics |
@@ -73,6 +74,12 @@ Coverage ranks the inputs; a high score alone does not establish an accepted hit
 or predicted affinity. Ties share ranking credit instead of receiving credit
 from favorable input order. Use `ef_fractions` and `bedroc_alpha` to configure
 the metric parameters explicitly.
+
+The declared query must agree with the native evaluator's query snapshot.
+The validator checks the sites, feature alternatives, geometry, essential
+flags and weights before reading the cohort. Equivalent copies and names
+are accepted. After editing the query, build a new evaluator from the edited
+model. Saved reports retain the query identity when it was recorded.
 
 Default failures raise. Explicit recording excludes failures from metric inputs
 and preserves their identity and diagnostic evidence. The resulting metrics

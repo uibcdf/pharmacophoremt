@@ -1,11 +1,23 @@
 """Retrospective ranking with stable input accounting and explicit failures."""
 
+from hashlib import sha256
+from json import dumps
+
 import numpy as np
 from argdigest import arg_digest
 from smonitor import signal
 
+from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt._ackredit import attributed
-from pharmacophoremt._private.arg_digestion.argument._contracts import digest_evaluator
+from pharmacophoremt._private.arg_digestion.argument._contracts import (
+    digest_center,
+    digest_direction,
+    digest_essential,
+    digest_evaluator,
+    digest_features,
+    digest_radius,
+    digest_weight,
+)
 from pharmacophoremt._private.arg_digestion.retrospective_run import (
     CONFIG as RUN_CONFIG,
 )
@@ -14,9 +26,69 @@ from pharmacophoremt._private.smonitor.exceptions import (
     ArgumentError,
     PoseEvaluationError,
 )
+from pharmacophoremt.screening.conformer_screening import ConformerScreening
+from pharmacophoremt.screening.rigid_search import RigidPoseSearch
 from pharmacophoremt.screening.scoring import _resolve_score_method, get_screening_score
 from pharmacophoremt.validation.metrics import bedroc, enrichment_factor, roc_auc
 from pharmacophoremt.validation.saved_results import _settings
+
+
+def _scientific_sites(sites):
+    rows = []
+    for site in sites:
+        kind = site.shape_name
+        point = site.shape.position if kind == "point" else site.center
+        geometry = puw.get_value(digest_center(point), to_unit="nm").tolist()
+        if kind != "point":
+            geometry.append(
+                float(puw.get_value(digest_radius(site.radius), to_unit="nm"))
+            )
+        if kind == "sphere and vector":
+            geometry.extend(digest_direction(site.direction).tolist())
+        elif kind == "disk":
+            normal = digest_direction(site.shape.normal)
+            if normal[np.flatnonzero(normal)[0]] < 0:
+                normal = -normal
+            geometry.extend(normal.tolist())
+        rows.append(
+            (
+                kind,
+                sorted(digest_features(site.features)),
+                digest_essential(site.essential),
+                digest_weight(site.weight),
+                geometry,
+            )
+        )
+    return rows
+
+
+def _query_identity(model, evaluator):
+    if isinstance(evaluator, ConformerScreening):
+        evaluator = evaluator.search
+    if isinstance(evaluator, RigidPoseSearch):
+        evaluator = evaluator.evaluator
+    actual = _scientific_sites(evaluator.sites)
+    declared = model.interaction_sites
+    mismatch = "declared model differs from the native evaluator query"
+    if len(actual) != len(declared) or any(
+        site.shape_name != row[0] for site, row in zip(declared, actual)
+    ):
+        raise ArgumentError(argument="pharmacophore", reason=mismatch)
+    relative_rounding = 8 * np.finfo(np.float64).eps
+    for index, (given, used) in enumerate(zip(_scientific_sites(declared), actual)):
+        left, right = np.asarray(given[-1]), np.asarray(used[-1])
+        if given[:-1] != used[:-1] or np.any(
+            np.abs(left - right)
+            > relative_rounding * np.maximum(np.abs(left), np.abs(right))
+        ):
+            raise ArgumentError(
+                argument="pharmacophore", reason=f"{mismatch} at site {index}"
+            )
+    data = dumps(actual, separators=(",", ":"), allow_nan=False).encode("ascii")
+    return {
+        "schema": "pharmacophoremt.scientific-query@1",
+        "sha256": sha256(data).hexdigest(),
+    }
 
 
 class RetrospectiveValidator:
@@ -25,7 +97,8 @@ class RetrospectiveValidator:
     Parameters
     ----------
     pharmacophore : Pharmacophore
-        Query model.
+        Query model. Its scientific sites must agree with the native evaluator
+        snapshot when the validator runs.
     min_match_ratio : float, default=1.0
         Inert historical default. Other values are refused; the evaluator owns
         essential-site and weighted-coverage hit criteria.
@@ -82,6 +155,7 @@ class RetrospectiveValidator:
         self.pharmacophore = pharmacophore
         self.evaluator = evaluator
         self.score_method = _resolve_score_method(evaluator, score_method)
+        _query_identity(pharmacophore, evaluator)
 
     @signal(tags=["validation", "retrospective", "run"])
     @arg_digest(config=RUN_CONFIG)
@@ -119,6 +193,7 @@ class RetrospectiveValidator:
                 argument="on_error", reason="expected 'raise' or 'record'"
             )
         ef_fractions, bedroc_alpha = _settings(ef_fractions, bedroc_alpha)
+        query_identity = _query_identity(self.pharmacophore, self.evaluator)
         actives, decoys = list(actives), list(decoys)
         systems = actives + decoys
         true_labels = np.array([1] * len(actives) + [0] * len(decoys), dtype=int)
@@ -149,6 +224,7 @@ class RetrospectiveValidator:
         labels = true_labels[indices]
         hits = [entry["status"] == "matched" for entry in valid]
         report = dict(
+            query_identity=query_identity,
             n_actives=len(actives),
             score_method=self.score_method + "@1",
             n_decoys=len(decoys),

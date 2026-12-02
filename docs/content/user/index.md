@@ -48,6 +48,8 @@ inputs. Each recipe explains the corresponding class or public tool contract.
   using explicit radii and a report of omitted fields.
 - Read [enabled Pharmer points](pharmer_interoperability.md), preserving original
   point mappings and the declared limits of query interchange.
+- Write [Pharmer JSON and LigandScout PML](pharmer_interoperability.md#write-pharmer-json-and-ligandscout-pml)
+  with explicit reports for any projected query fields.
 
 Lengths and angles have explicit units. Molecular preparation and transformations
 are MolSysMT operations; the recipes identify the inputs the consumer must supply.

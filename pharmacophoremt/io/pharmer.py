@@ -11,8 +11,8 @@ from pharmacophoremt import interaction_site as interaction_sites
 from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt._private.arg_digestion.pharmer_io import CONFIG
 
-from ._pharmer_profile import _plan
-from ._projection import _loss_policy, _options
+from ._pharmer_profile import DIRECTED, _plan
+from ._projection import _loss_policy, _options, _sphere_export, _write_export
 
 
 @signal(tags=["io", "pharmer", "read"])
@@ -90,9 +90,25 @@ def from_pharmer(pharmacophore, *, return_report=False, on_loss="warn"):
     return (model, deepcopy(report)) if return_report else model
 
 
-def to_pharmer(pharmacophore, file_name):
+@signal(tags=["io", "pharmer", "write"])
+@arg_digest(config=CONFIG)
+def to_pharmer(
+    pharmacophore,
+    file_name,
+    *,
+    on_loss="raise",
+    return_report=False,
+    skip_digestion=False,
+):
+    """Write the supported spherical Pharmer profile in angstroms.
 
-    pharmer_interaction_site_name = {  # dictionary to map pharmacophoremt feature names to pharmer feature names
+    Directed spheres use dimensionless unit vectors. By default a loss of
+    feature alternatives, essential status or weight raises ProjectionLossError.
+    Opt into those projections with on_loss="warn" or "ignore". Unsupported
+    families and shapes always raise. Return the field report on request.
+    """
+    _options(return_report, on_loss)
+    types = {
         "aromatic ring": "Aromatic",
         "hydrophobicity": "Hydrophobic",
         "hb acceptor": "HydrogenAcceptor",
@@ -102,42 +118,28 @@ def to_pharmer(pharmacophore, file_name):
         "positive charge": "PositiveIon",
         "negative charge": "NegativeIon",
     }
+    rows, report = _sphere_export(
+        pharmacophore, "pharmer_export", types, DIRECTED, on_loss
+    )
     points = []
-    for interaction_site in pharmacophore.interaction_sites:
-        point_dict = {}
-        temp_center = puw.get_value(interaction_site.center, to_unit="angstroms")
-        point_dict["name"] = pharmer_interaction_site_name[
-            interaction_site.feature_name
-        ]
-        point_dict["svector"] = {}
-        if hasattr(interaction_site, "direction"):
-            point_dict["hasvec"] = True
-            point_dict["svector"]["x"] = interaction_site.direction[0]
-            point_dict["svector"]["y"] = interaction_site.direction[1]
-            point_dict["svector"]["z"] = interaction_site.direction[2]
-        else:
-            point_dict["hasvec"] = False
-            point_dict["svector"]["x"] = 1
-            point_dict["svector"]["y"] = 0
-            point_dict["svector"]["z"] = 0
-        point_dict["x"] = temp_center[0]
-        point_dict["y"] = temp_center[1]
-        point_dict["z"] = temp_center[2]
-        point_dict["radius"] = puw.get_value(
-            interaction_site.radius, to_unit="angstroms"
+    for name, (x, y, z), radius, direction in rows:
+        point = dict(
+            name=name,
+            x=x,
+            y=y,
+            z=z,
+            radius=radius,
+            enabled=True,
+            vector_on=int(direction is not None),
+            hasvec=direction is not None,
+            minsize="",
+            maxsize="",
+            selected=False,
         )
-        point_dict["enabled"] = True
-        point_dict["vector_on"] = 0
-        point_dict["minsize"] = ""
-        point_dict["maxsize"] = ""
-        point_dict["selected"] = False
-
-        points.append(point_dict)
-
-    pharmer_dict = {}
-    pharmer_dict["points"] = points
-
-    # TODO: add ligand and/or receptor
-
-    with open(file_name, "w") as outfile:
-        json.dump(pharmer_dict, outfile)
+        if direction is not None:
+            point["svector"] = dict(zip("xyz", direction, strict=True))
+        points.append(point)
+    _write_export(
+        file_name, json.dumps({"points": points}, allow_nan=False).encode("utf-8")
+    )
+    return report if return_report else None

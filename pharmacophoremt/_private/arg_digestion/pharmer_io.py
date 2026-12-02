@@ -1,10 +1,13 @@
-"""Definition-owned admission for the public Pharmer projection endpoint."""
+"""Definition-owned admission for the public foreign query projections."""
 
 from argdigest import DigestConfig, FunctionContract
 
 CONTRACTS = [
-    FunctionContract(
-        caller="pharmacophoremt.io.pharmer.from_pharmer", admits="signature"
+    FunctionContract(caller=f"pharmacophoremt.io.{name}", admits="signature")
+    for name in (
+        "pharmer.from_pharmer",
+        "pharmer.to_pharmer",
+        "ligandscout.to_ligandscout",
     )
 ]
 

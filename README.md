@@ -14,11 +14,11 @@ certify a full matrix or scientific correctness. See the
 [namespace contract](devguide/coverage_xml_identity.md) and
 [0.5.0 source-cut qualification](devguide/release_0_5_0_source_cut.md).
 
-The **[0.5.0 source tag](https://github.com/uibcdf/pharmacophoremt/tree/0.5.0)**,
-delivered 2026-11-11, consolidates the implemented development APIs. Its
-[scope and qualification](devguide/release_0_5_0_source_cut.md) distinguish the
-source tag from package delivery. It adds no public 0.5.0 Conda/PyPI artifact;
-0.6.0 is the next development series.
+The latest internal source tag is **0.8.0** at `60d1e01`, with source and local
+wheel validation on Linux/Python 3.14. Development for **0.9.0** focuses on
+reliable pose decisions, traceable validation and query interchange.
+[0.8.0 validation](devguide/evidence/manual_ci_080_20261128.json) ·
+[0.9.0 plan](devguide/plan_0_9_0.md)
 
 The development source supports Python **3.11–3.14** (`>=3.11,<3.15`). Release
 **[0.4.0](https://github.com/uibcdf/pharmacophoremt/releases/tag/0.4.0)** is public

@@ -11,7 +11,7 @@ from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt.interaction_site import InteractionSite
 from pharmacophoremt.interaction_site.shape import Sphere, SphereAndVector
 from pharmacophoremt.modeler import from_interactions
-from pharmacophoremt.screening import PoseEvaluator
+from pharmacophoremt.screening import PoseEvaluator, get_screening_score
 from phmt_test_support.absence_inputs import system
 
 
@@ -78,6 +78,89 @@ def test_one_to_one_assignment_and_zero_weight_essential_site():
     assert result["status"] == "not_matched"
     assert len(result["assignments"]) == 1
     assert len(result["missing_essential_sites"]) == 1
+
+
+@pytest.mark.parametrize(("count", "weight"), [(10, 1), (10, 0.1), (15, 0.1)])
+def test_full_weighted_coverage_scores_exactly_one(count, weight):
+    positions = [[i * 0.15, 0, 0] for i in range(count)]
+    source = system("C" * count, positions)
+    model = Pharmacophore()
+    for position in positions:
+        model.add_interaction_site(
+            InteractionSite(
+                Sphere(puw.quantity(position, "nm"), "0.02 nm"),
+                "included volume",
+                weight=weight,
+            )
+        )
+    result = PoseEvaluator(model, min_fit_value=1).evaluate(source)
+    assert result["status"] == "matched"
+    assert len(result["assignments"]) == count
+    assert get_screening_score(result, score_method="checked_pose_coverage") == 1
+
+
+@pytest.mark.parametrize("scale", [1, 2])
+def test_partial_weighted_coverage_respects_the_threshold(scale):
+    source = system("C", [[0, 0, 0]])
+    model = Pharmacophore()
+    for center, weight, essential in [
+        ("[0,0,0] nm", 3, True),
+        ("[1,0,0] nm", 1, False),
+    ]:
+        model.add_interaction_site(
+            InteractionSite(
+                Sphere(center, "0.02 nm"),
+                "included volume",
+                weight=weight * scale,
+                essential=essential,
+            )
+        )
+    for threshold, status in [
+        (0.75, "matched"),
+        (np.nextafter(0.75, 1), "not_matched"),
+    ]:
+        result = PoseEvaluator(model, min_fit_value=threshold).evaluate(source)
+        assert result["status"] == status
+        assert result["fit_value"] == 0.75
+
+
+@pytest.mark.parametrize("unit", ["nm", "angstrom"])
+@pytest.mark.parametrize(
+    ("center", "position", "clash"),
+    [
+        (0, 0.1, False),
+        (0.2, 0.3, False),
+        (0.2, 0.299, True),
+        (0.2, 0.301, False),
+        (0.2, 0.3 - 1e-14, True),
+        (0.2, 0.3 + 1e-14, False),
+    ],
+)
+def test_exclusion_surface_is_stable_under_translation_and_units(
+    unit, center, position, clash
+):
+    scale = 10 if unit == "angstrom" else 1
+    source = system("C", [[scale * position, 0, 0]], unit=unit)
+    model = Pharmacophore()
+    for coordinate, radius, feature in [
+        (position, 0.02, "included volume"),
+        (center, 0.1, "excluded volume"),
+    ]:
+        model.add_interaction_site(
+            InteractionSite(
+                Sphere(
+                    puw.quantity([scale * coordinate, 0, 0], unit),
+                    puw.quantity(scale * radius, unit),
+                ),
+                feature,
+            )
+        )
+    result = PoseEvaluator(model).evaluate(source)
+    assert result["fit_value"] == 1
+    assert result["status"] == ("not_matched" if clash else "matched")
+    assert result["excluded_volume_clashes"] == (
+        [{"site_index": 1, "atom_index": 0}] if clash else []
+    )
 
 
 def test_excluded_volume_vetoes_otherwise_matching_pose():

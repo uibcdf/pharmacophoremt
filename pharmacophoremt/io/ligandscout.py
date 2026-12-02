@@ -1,7 +1,12 @@
 import xml.etree.ElementTree as ET
 
+from argdigest import arg_digest
+
 from pharmacophoremt import interaction_site as interaction_sites
 from pharmacophoremt import pyunitwizard as puw
+from pharmacophoremt._private.arg_digestion.pharmer_io import CONFIG
+
+from ._projection import _options, _sphere_export, _write_export
 
 # Mapping from LigandScout feature types to pharmacophoremt feature names
 LS_TO_PHMT = {
@@ -114,50 +119,45 @@ def from_ligandscout(pharmacophore):
     return tmp_ph
 
 
-def to_ligandscout(pharmacophore, file_name=None):
-    """Export a pharmacophore to a LigandScout .pml file.
+@arg_digest(config=CONFIG)
+def to_ligandscout(
+    pharmacophore,
+    file_name=None,
+    *,
+    on_loss="raise",
+    return_report=False,
+    skip_digestion=False,
+):
+    """Write the supported LigandScout PML spherical profile in angstroms.
 
-    Parameters
-    ----------
-    pharmacophore : Pharmacophore
-        The pharmacophore object to export.
-    file_name : str, optional
-        Path to the output .pml file.
+    By default a loss of feature alternatives, essential status or weight
+    raises ProjectionLossError. Opt into those projections with on_loss="warn"
+    or "ignore". Unsupported families and shapes always raise. Return the
+    field report on request.
     """
-    root = ET.Element("pharmacophore")
-    root.set(
-        "name", pharmacophore.name if pharmacophore.name else "PharmacophoreMT Export"
+    _options(return_report, on_loss)
+    rows, report = _sphere_export(
+        pharmacophore, "ligandscout_export", PHMT_TO_LS, {"HBD", "HBA", "AR"}, on_loss
     )
-
-    for i, site in enumerate(pharmacophore.interaction_sites):
-        ls_type = PHMT_TO_LS.get(
-            site.feature_name, "H"
-        )  # Default to Hydrophobic if unknown
-
-        feature_xml = ET.SubElement(root, "feature")
-        feature_xml.set("type", ls_type)
-        feature_xml.set("id", str(i))
-
-        # Position
-        pos_xml = ET.SubElement(feature_xml, "position")
-        center = puw.get_value(site.center, to_unit="angstroms")
-        pos_xml.set("x", f"{center[0]:.3f}")
-        pos_xml.set("y", f"{center[1]:.3f}")
-        pos_xml.set("z", f"{center[2]:.3f}")
-
-        radius = puw.get_value(site.radius, to_unit="angstroms")
-        pos_xml.set("tolerance", f"{radius:.3f}")
-
-        # Direction (if applicable)
-        if hasattr(site, "direction") and site.direction is not None:
-            dir_xml = ET.SubElement(feature_xml, "direction")
-            direction = puw.get_value(site.direction)  # Direction is dimensionless
-            dir_xml.set("x", f"{direction[0]:.3f}")
-            dir_xml.set("y", f"{direction[1]:.3f}")
-            dir_xml.set("z", f"{direction[2]:.3f}")
-
-    tree = ET.ElementTree(root)
+    root = ET.Element(
+        "pharmacophore", name=pharmacophore.name or "PharmacophoreMT Export"
+    )
+    for i, (type_name, (x, y, z), radius, direction) in enumerate(rows):
+        feature = ET.SubElement(root, "feature", type=type_name, id=str(i))
+        ET.SubElement(
+            feature, "position", x=repr(x), y=repr(y), z=repr(z), tolerance=repr(radius)
+        )
+        if direction is not None:
+            ET.SubElement(
+                feature,
+                "direction",
+                {
+                    axis: repr(value)
+                    for axis, value in zip("xyz", direction, strict=True)
+                },
+            )
     if file_name:
-        with open(file_name, "wb") as f:
-            f.write(b'<?xml version="1.0" encoding="UTF-8"?>\n')
-            tree.write(f, encoding="utf-8", xml_declaration=False)
+        _write_export(
+            file_name, ET.tostring(root, encoding="UTF-8", xml_declaration=True)
+        )
+    return report if return_report else None

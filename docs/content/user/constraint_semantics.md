@@ -19,8 +19,17 @@ vetoes the pose. These shapes cannot combine arbitrary feature alternatives.
 
 Inclusive positive-site distance comparisons allow a relative margin of eight
 float64 epsilons to preserve equality through ordinary unit-conversion roundoff.
-Results expose it as `position_comparison_relative_slack`; it does not replace
-the declared radius or Point tolerance. Exclusion boundaries remain strict.
+Results expose it as `position_comparison_relative_slack`. The declared radius
+or Point tolerance stays in the query.
+
+An exclusion clash requires an interior displacement larger than the
+float64 rounding bound. For atom coordinates `a`, sphere center `c`, radius
+`r` and factor `f = 8 * eps(float64)`, the bound is
+`norm(f * abs(a) + f * abs(c)) + f * r`. This covers roundoff in the input
+lengths, subtraction and distance calculation, including translations that
+increase the magnitude of the coordinates. A distance within that bound of
+the surface is treated as equality. Results record the factor and method in
+`criteria["excluded_volume_rounding"]`.
 The [receptor sensitivity controls](../validation/receptor_sensitivity.md)
 illustrate these separate roles.
 

@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 # https://packaging.python.org/en/latest/specifications/declaring-project-metadata/
 [project]
 name = "pharmacophoremt"
-description = "A short description of the project"
+description = "Build, evaluate, and validate pharmacophore models with molecular evidence."
 dynamic = ["version"]
 readme = "README.md"
 authors = [
@@ -126,4 +126,9 @@ extend-exclude = [
 select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = [
+    "tests",
+    "devtools/tests/test_feature_reuse_pilot.py",
+    "devtools/tests/test_feature_reuse_campaign.py",
+    "devtools/tests/test_l99a_confirmation_resume.py",
+]

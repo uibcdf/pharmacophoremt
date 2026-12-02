@@ -24,6 +24,38 @@ each finding. Reuse or open its Forgejo issue when starting the fix, link it
 from #42 and record the reproduction, regression test and correcting commit.
 [Reporting protocol](reporting_protocol.md)
 
+## Candidate changes and focused evidence
+
+The five fixes are tracked in the internal Forgejo issues below. Weighted
+coverage now uses the same compensated sum for assigned and total weights.
+Exclusion comparisons use a float64 bound that accounts for the coordinates
+of the atom and the sphere center. The 181L BindingMT 0.1 pilot replayed
+192 archived decisions with identical rows and ledger SHA-256
+`34655dafb44dc9c3d16f72ed859983203dde235ce13b8e9fdb667d682f9eafc0`.
+The original 16 static and 14 ensemble matches were reproduced.
+[181L input identities](evidence/receptor_ensemble_bindingmt_01_receiving_20261130.json)
+
+Retrospective validation binds metrics to the evaluated query's ordered
+scientific sites and records their identity. The foreign-format writers
+encode supported spheres and vectors, preserve float64 text precision,
+publish completed files atomically and report unsupported query fields.
+The three additional pytest modules are part of the ordinary test selection
+in `pyproject.toml`. The manual run uses the same default selection and runs
+only the remaining L99A controls separately.
+
+On Linux/Python 3.14.10 in `MolI_dev@3.14`, 329 focused source cases passed,
+including the 12 pilot, 12 campaign and 3 recovery cases once each in the
+ordinary selection. The historical prepared run yielded its original score,
+one pending item and matching JSONL values. Resume refused the old software
+binding before pulling an input. Both linked-run routes confirmed two items
+under new IDs and left the archived parent bytes intact. Raw JUnit, replay
+and compatibility evidence is retained with SHA-256 in the shared project
+data under `phmt-090-focused-20261202/`.
+
+The `0.9.0` candidate needs its own coordinated Linux/Python 3.14 source
+suite and installed-wheel receipt. The December 2 request for `37d50d4`
+remains the baseline. [Manual validation](pending_bugs/full_ci_routes_and_skipped_push_recovery.md)
+
 ## Implementation order and acceptance
 
 ### 1. Weighted pose coverage
@@ -36,7 +68,7 @@ and miss an optional site of weight 1. Coverage must be 0.75, pass at 0.75
 and fail at the next representable threshold above it. Double both weights
 and expect the same results. A missing essential site must still veto a hit
 even when its weight is zero.
-[Evaluator](../pharmacophoremt/screening/pose_evaluation.py) · [Scorer](../pharmacophoremt/screening/scoring.py)
+[Forgejo #195](https://git.uibcdf.org/MolI/pharmacophoremt/issues/195) · [Evaluator](../pharmacophoremt/screening/pose_evaluation.py) · [Scorer](../pharmacophoremt/screening/scoring.py)
 
 ### 2. Steric exclusion boundary
 
@@ -52,7 +84,7 @@ each row by arm, `pose_structure_index` and receptor `occurrence_id` recovered
 from the query slot. Require every archived key exactly once. For any change,
 identify the atom and exclusion site and independently calculate their distance
 minus the radius from the archived coordinates.
-[Constraint semantics](../docs/content/user/constraint_semantics.md) · [181L replay](receptor_ensemble_screening.md#bindingmt-01-consumer-receiving--2026-11-30)
+[Forgejo #196](https://git.uibcdf.org/MolI/pharmacophoremt/issues/196) · [Constraint semantics](../docs/content/user/constraint_semantics.md) · [181L replay](receptor_ensemble_screening.md#bindingmt-01-consumer-receiving--2026-11-30)
 
 ### 3. Retrospective query identity
 
@@ -68,7 +100,7 @@ cohort item is read, including with `skip_digestion=True`. Cover placed-pose,
 rigid-search and conformer evaluators. Save and reopen a new report and check
 its query identity. An older report without that field must still reopen with
 its recorded metrics and its original provenance.
-[Retrospective validator](../pharmacophoremt/validation/retrospective.py) · [Saved validation evidence](../pharmacophoremt/validation/evidence.py)
+[Forgejo #197](https://git.uibcdf.org/MolI/pharmacophoremt/issues/197) · [Retrospective validator](../pharmacophoremt/validation/retrospective.py) · [Saved validation evidence](../pharmacophoremt/validation/evidence.py)
 
 ### 4. Pharmer export
 
@@ -79,7 +111,7 @@ a spherical site and a directed donor. Check family, center, radius, vector
 and activation against expected JSON fields and the reconstructed query. For
 multi-family sites, optional status and non-unit weights, preserve each field
 within the supported profile or identify it in a default export refusal.
-[Pharmer adapter](../pharmacophoremt/io/pharmer.py) · [Field contract](pharmer_interoperability.md)
+[Forgejo #198](https://git.uibcdf.org/MolI/pharmacophoremt/issues/198) · [Pharmer adapter](../pharmacophoremt/io/pharmer.py) · [Field contract](pharmer_interoperability.md)
 
 ### 5. LigandScout PML fidelity
 
@@ -90,7 +122,7 @@ for any explicitly selected lossy projection. Round-trip supported queries.
 For the optional inclusion volume of weight 0.4 and the donor-or-acceptor
 site, verify preservation of the constraints or an explicit field-specific
 refusal. Native JSON/YAML provide a lossless route for those two examples.
-[PML adapter](../pharmacophoremt/io/ligandscout.py) · [Projection diagnostics](../pharmacophoremt/io/_projection.py)
+[Forgejo #199](https://git.uibcdf.org/MolI/pharmacophoremt/issues/199) · [PML adapter](../pharmacophoremt/io/ligandscout.py) · [Projection diagnostics](../pharmacophoremt/io/_projection.py)
 
 For both writers, check an oblique direction and a fractional length in
 ångströms against independently specified JSON or XML values, then reopen

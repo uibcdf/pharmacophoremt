@@ -8,8 +8,9 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
-The [proposed 0.9.0 plan](plan_0_9_0.md) prioritizes pose decisions,
-retrospective query identity and export fidelity for the next internal source tag.
+The 0.9.0 candidate implements five fixes for pose decisions, retrospective
+query identity and export fidelity. The next internal tag follows complete
+source and isolated wheel validation. [0.9.0 candidate](plan_0_9_0.md)
 
 ## Addon acceptance after 0.7.0
 

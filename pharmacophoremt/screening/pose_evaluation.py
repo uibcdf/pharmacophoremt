@@ -1,6 +1,7 @@
 """Evaluation of placed poses, with chemistry supplied by MolSysMT."""
 
 from copy import deepcopy
+from math import fsum, inf
 
 import molsysmt as msm
 import numpy as np
@@ -32,6 +33,7 @@ from pharmacophoremt.modeler.features import DEFINITION, get_features
 
 _ANGLE_COSINE_SLACK = float(8 * np.finfo(np.float64).eps)
 _POSITION_RELATIVE_SLACK = float(8 * np.finfo(np.float64).eps)
+_EXCLUSION_ROUNDING_FACTOR = float(8 * np.finfo(np.float64).eps)
 
 
 class PoseEvaluator:
@@ -186,7 +188,10 @@ class PoseEvaluator:
                 self.exclusions.append((index, site))
             else:
                 self.query.append((index, site))
-        self.total_weight = sum(site.weight for _, site in self.query)
+        try:
+            self.total_weight = fsum(site.weight for _, site in self.query)
+        except OverflowError:
+            self.total_weight = inf
         if (
             not self.query
             or not np.isfinite(self.total_weight)
@@ -233,12 +238,17 @@ class PoseEvaluator:
 
     def _match(self, features, coordinates, heavy):
         clashes = []
+        atoms = coordinates[heavy]
         for index, site in self.exclusions:
             center = puw.get_value(site.center, to_unit="nm")
             radius = float(puw.get_value(site.radius, to_unit="nm"))
-            for atom in heavy[
-                np.linalg.norm(coordinates[heavy] - center, axis=1) < radius
-            ]:
+            distances = np.hypot.reduce(atoms - center, axis=1)
+            # Bound representation and arithmetic error, including cancellation
+            # when a small displacement is obtained from translated coordinates.
+            factor = _EXCLUSION_ROUNDING_FACTOR
+            component_error = factor * np.abs(atoms) + factor * np.abs(center)
+            rounding = np.hypot.reduce(component_error, axis=1) + factor * radius
+            for atom in heavy[radius - distances > rounding]:
                 clashes.append(dict(site_index=index, atom_index=int(atom)))
         # Dummy columns keep every row feasible. Normalize weights to bound the
         # objective; essential bonuses dominate all optional weights together.
@@ -287,14 +297,14 @@ class PoseEvaluator:
         credit_criterion(
             "assignment", "pharmacophoremt.screening.PoseEvaluator.assignment"
         )
-        assignments, matched, weight = [], set(), 0.0
+        assignments, matched, assigned_weights = [], set(), []
         for row, column in zip(rows, columns):
             if (row, column) not in distances:
                 continue
             index, site = self.query[row]
             feature = features[column]
             matched.add(index)
-            weight += site.weight
+            assigned_weights.append(site.weight)
             assignments.append(
                 dict(
                     site_index=index,
@@ -312,7 +322,7 @@ class PoseEvaluator:
             for index, site in self.query
             if site.essential and index not in matched
         ]
-        fit = weight / self.total_weight
+        fit = fsum(assigned_weights) / self.total_weight
         hit = (
             bool(assignments)
             and not missing
@@ -411,6 +421,10 @@ class PoseEvaluator:
                 aromatic_disk_position="center_distance_within_radius",
                 essential="all",
                 excluded_volume_boundary="strictly_inside",
+                excluded_volume_rounding=dict(
+                    method="float64_coordinate_norm_bound@1",
+                    factor=_EXCLUSION_ROUNDING_FACTOR,
+                ),
             ),
         )
 
