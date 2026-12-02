@@ -38,6 +38,12 @@ run and compares the participant's export with an independent Python run.
 Its rehearsal accepted the December reproduction with the explicit flag and
 refused it under the historical `attempt3` identities.
 [Facilitator rehearsal](pending_proposals/qualify_public_library_workflow.md#facilitator-command-rehearsal--2026-12-01)
+The participant recipe now starts from a prepared folder in an empty
+view. The facilitator checks shell and notebook import identity before
+capture and records the stopped pass, recovered counts, fitted pose and
+export on the session sheet. The corrected reproduction passed from
+initial open through fresh-view recovery and native export comparison.
+[Session setup rehearsal](pending_proposals/qualify_public_library_workflow.md#participant-session-setup-rehearsal--2026-12-01)
 
 Native prepared-run operations now expose the explicit argument control.
 The 157 selected tests cover plan parity, resumption and saved binding
@@ -275,7 +281,8 @@ output with the independent Python reference.
 The separately prepared December capsule passed the automated panel and
 Python rehearsal on the same three source conformers, including fresh-view
 recovery and inspection of the saved fitted pose.
-[Exercise and evidence](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28) ·
+[Participant steps](../docs/content/cookbook/viewer_addon.md#practice-with-a-prepared-pubchem3d-run-folder) ·
+[Session sheet](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session) ·
 [Verification procedure](pending_proposals/qualify_public_library_workflow.md#verify-the-capsule-and-compare-the-two-runs) ·
 [Roadmap](roadmap.md#accepted-destination-a-mature-pre-10-0x)
 

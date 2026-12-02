@@ -18,6 +18,45 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Participant session setup rehearsal — 2026-12-01
+
+The [prepared-folder exercise](../../docs/content/cookbook/viewer_addon.md#practice-with-a-prepared-pubchem3d-run-folder)
+starts in an empty view with a facilitator-prepared directory. The
+[session sheet](#observe-the-participant-session) records which steps the
+participant completes, the counts before and after reopening and any help
+they need.
+
+The first rehearsal used `python -B -m` from the working checkout. That
+resolved an old generated PharmacophoreMT version, `0.6.0+43.gdbabe6d`,
+while the isolated view loaded `0.8.0+52.g4154352`. The worker refused
+the changed software binding before it wrote results. The facilitator
+procedure now uses the notebook's interpreter and invokes the script by
+path in isolated mode. The shell and notebook import probe identifies
+the actual code and version before capture.
+
+The corrected rehearsal used Python 3.14.10, PharmacophoreMT `4154352`,
+MolSysViewer `8fbb17e`, MolSysMT `be9aadc06` and the December reproduction.
+The first panel opened the prepared directory before a results database
+existed. Its worker stopped with one confirmation and two pending. The
+second view reopened the same run and completed with three confirmations.
+Saved inspection returned the fitted pose for CID 2244, occurrence
+`selected:1`, with status `matched` and score 1. The independent Python
+reference and panel produced the same 69,146-byte JSONL, with SHA-256
+`0edfa7b3778553b05b277ca5ce219bffbd9ca4b6e87a62812e84b59c50f9096a`.
+The panel receipt matched the native receipt. The panel run ended in
+`c0faf2d15e9c5bc0ee949545fefa399989a03ca0b17e085a6beee42827773fb5` and the
+Python run in `e5334e873e892707233cfdaa2e12fb82b11f21cbcd1a4da9c4557f5d7dd08e56`.
+
+The Python panel-handler rehearsal took 21.84 seconds and peaked at
+356,520 KiB RSS with a single logical CPU and numerical thread and a 3 GiB
+per-process address-space limit. The local ElastNetMT auto-enable hook
+logged a compatibility warning with the pinned Viewer. PharmacophoreMT
+attached and completed both passes. The strict Sphinx HTML build passed.
+The two local workspaces `build/phmt-pubchem3d-session-20261201.kSrKeK/`
+and `build/phmt-pubchem3d-session-20261201.2PfhjS/` retain the initial
+refusal and corrected rehearsal. The technical rehearsal leaves the
+first-time participant observations and original `attempt3` run pending.
+
 ## Facilitator command rehearsal — 2026-12-01
 
 The [facilitator command](../../devtools/pubchem3d_exercise.py) replaces the
@@ -251,9 +290,11 @@ The original custody location is outside this workspace's read access.
 Resume from an authorized readable copy and verify its manifest and snapshot
 identities before running the exercise.
 
-Give a participant the [panel recipe](../../docs/content/cookbook/viewer_addon.md#screen-the-received-pubchem3d-pilot)
-and the task below. Use the [public Python recipe](../../docs/content/cookbook/recoverable_prepared_screening.md#run-in-a-bounded-local-process)
-with the same inputs and a separate destination as a reference.
+Give the participant the
+[prepared-folder exercise](../../docs/content/cookbook/viewer_addon.md#practice-with-a-prepared-pubchem3d-run-folder)
+and the task below. Use the
+[facilitator commands](#verify-the-capsule-and-compare-the-two-runs) for
+the independent Python reference on the same inputs in a separate destination.
 
 1. Review the query, ordered conformers, screening method and score criterion.
 2. Confirm one item, reopen the saved run from a fresh view and inspect its
@@ -261,12 +302,10 @@ with the same inputs and a separate destination as a reference.
 3. Inspect one saved hit and its available pose. Export the confirmed JSONL
    and identify the work item, score and status in the exported results.
 
-Record where the participant needs help and which task or label caused it.
-Compare original work identities, order, statuses, scores and attempt counts
-between the panel and Python. The retained case expects CIDs 1983, 2244 and
-2519 in that order, scores 0, 1 and 1, and three committed attempts at
-completion. Compare each export with its own native saved reader and preserve
-the separate run identities. Document a reproducible gap and an acceptance
+Record the observed workflow on the
+[session sheet](#observe-the-participant-session). The retained case expects
+CIDs 1983, 2244 and 2519 in that order, scores 0, 1 and 1, and three committed
+attempts at completion. Document a reproducible gap and an acceptance
 criterion in Forgejo #38 before changing the workflow.
 
 Five focused source controls passed in 23.84 seconds at `60d1e01` with
@@ -288,22 +327,53 @@ passed the complete Linux source suite and local-wheel controls.
 ### Verify the capsule and compare the two runs
 
 Use the [facilitator command](../../devtools/pubchem3d_exercise.py) from the
-checkout in `MolI_dev@3.14`. Set `capsule` to the authorized copy of `attempt3`
-and `exercise` to an existing private output folder. The command checks all
-five files against the [original postcheck record](../evidence/pubchem3d_pilot_quantity_postcheck_plan_20261107.json)
+checkout. Set `exercise_python` to the executable used by the notebook kernel
+in `MolI_dev@3.14` or its isolated development environment. Read the kernel
+executable from `sys.executable`. Run the Python statements below in the
+notebook as well and check that both sessions load the same PharmacophoreMT
+and MolSysMT code. Running the script by path in isolated mode keeps the
+working directory from taking precedence over those imports.
+
+```bash
+"$exercise_python" -IB - <<'PY'
+import molsysmt
+import pharmacophoremt
+
+print(pharmacophoremt.__version__)
+print(pharmacophoremt.__file__)
+print(molsysmt.__file__)
+PY
+```
+
+Set `capsule` to the authorized copy of `attempt3` and `exercise` to an
+existing private output folder. The command checks all five files against the
+[original postcheck record](../evidence/pubchem3d_pilot_quantity_postcheck_plan_20261107.json)
 before opening a native run or creating its directory.
 
 ```bash
-python -B -m devtools.pubchem3d_exercise prepare "$capsule" "$exercise"
+"$exercise_python" -IB devtools/pubchem3d_exercise.py prepare "$capsule" "$exercise"
 ```
 
-The command prints the `panel_directory` and the reviewed run ID. Attach that
-folder with **Reopen a prepared run** in a fresh MolSysViewer view with the
-PharmacophoreMT addon enabled. Enable **Allow the bounded local worker**.
-Give the participant the [panel recipe](../../docs/content/cookbook/viewer_addon.md#screen-the-received-pubchem3d-pilot)
-and the task above. Record where they needed guidance. Save their JSONL as
-`exercise/panel.jsonl` and the downloaded receipt as
+The command prints the `panel_directory` and the reviewed run ID. Give
+the participant the absolute path to that directory and the absolute path
+to `panel.jsonl` under the exercise folder. They use **Reopen a prepared
+run** to open the folder before its first launch and again after the
+first confirmation. Save their downloaded receipt as
 `exercise/panel-receipt.json`.
+
+The facilitator can start each notebook view with the following cell.
+Close the first view after the worker has stopped, then run the cell
+again for the fresh view. Leave the prepared folder unselected for the
+participant to open.
+
+```python
+from IPython.display import display
+from molsysviewer import MolSysView
+
+view = MolSysView()
+view.addons.enable("pharmacophoremt")
+display(view)
+```
 
 After the panel run closes, execute and verify the independent Python run.
 The `reference` command confirms one item, reopens, reports the two pending
@@ -311,8 +381,8 @@ work keys and completes in `exercise/python`. The `compare` command reads the
 saved runs without starting either worker.
 
 ```bash
-python -B -m devtools.pubchem3d_exercise reference "$capsule" "$exercise"
-python -B -m devtools.pubchem3d_exercise compare "$capsule" "$exercise"
+"$exercise_python" -IB devtools/pubchem3d_exercise.py reference "$capsule" "$exercise"
+"$exercise_python" -IB devtools/pubchem3d_exercise.py compare "$capsule" "$exercise"
 ```
 
 The comparison requires distinct run IDs and equal captured query, ordered
@@ -340,6 +410,27 @@ receipt. The run used `df80272` with Python 3.14.10, MolSysViewer `8fbb17e` and 
 The local receipt and rehearsal driver are in
 `build/phmt-pubchem3d-exercise-rehearsal-20261128/`.
 Original PubChem3D execution and participant observations remain pending.
+
+### Observe the participant session
+
+Record the date, capsule identity, tested revision, provider versions,
+viewer host and prior experience with the screening workflow. Copy the
+following sheet to the private exercise folder. Record the first action
+that required help, the visible label or message, and what enabled recovery.
+Leave observations blank for tasks the participant did not reach.
+
+| Task | Observed result | Help, label or message and recovery |
+| --- | --- | --- |
+| Find and review the prepared run | Run ID, query identity, ordered work and score criterion | |
+| Start with one confirmation | Stopped phase and confirmed/pending counts | |
+| Open a fresh view and resume | Reopened run ID and counts, then final counts | |
+| Find and open a fitted hit | Work item, occurrence, score, status and where the pose opened | |
+| Export and identify the same result | JSONL and receipt paths, and the row identified | |
+
+Keep the participant's observations with the two runs and the scalar
+comparison output. The completed exports verify the final saved outcomes.
+The observations document the stopped pass, fresh-view reopening and
+where the workflow needed assistance.
 
 ## Prepared worker launch feedback — 2026-11-28
 

@@ -406,6 +406,33 @@ The addon delegates capture, execution and saved reading to
 `LocalPreparedScreeningRun`. Use the [same workflow without MolSysViewer](recoverable_prepared_screening.md#run-in-a-bounded-local-process)
 from a script or notebook. Automatic PubChem3D acquisition is a separate increment.
 
+### Practice with a prepared PubChem3D run folder
+
+Start in a fresh MolSysViewer view with the PharmacophoreMT addon enabled.
+Use the run folder and JSONL destination provided by the facilitator.
+Both paths are on the Python host.
+
+1. Open **Studio/Add-ons → Add-ons → PharmacophoreMT → Screening** and
+   expand **Prepared library screening**. Under **Reopen a prepared run**,
+   enter the supplied path in **Run folder on Python host**, check
+   **Allow the bounded local worker** and select **Reopen run**. Select
+   **Review plan**. Note the query identity, ordered conformers, screening
+   method and score criterion.
+2. Set **Confirmations this pass** to `1` and select **Start or resume
+   screening**. Wait for **Stopped** and note the confirmed and pending
+   counts. Open a fresh view, reopen the same folder and check the counts
+   again. Select **Review plan**, leave **Confirmations this pass** blank
+   and resume. Wait for **Complete**.
+3. Select **Inspect saved progress**, then choose **PubChem3D pilot** under
+   **Results → Saved screening runs**. Rank the saved results and open the
+   **Fitted** pose of a hit in an independent view. Record the work item,
+   occurrence, score and status. [Ranking and pose controls](#rank-observed-scores-and-open-a-saved-pose)
+4. Return to **Screening**. Under **Export confirmed results**, keep
+   **JSONL · native reports**, enter the supplied destination and select
+   **Write results**. Select **Download export receipt** and give both
+   files to the facilitator. Find the same work item, occurrence, score
+   and status in the JSONL.
+
 ## Browse saved screening work
 
 Choose an attached run under **Saved screening runs**, then open

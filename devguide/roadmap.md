@@ -35,6 +35,9 @@ resumed the three-conformer run and produced identical JSONL. A fresh Jupyter
 view also recovered the pending work and opened the exact saved aspirin fit.
 The facilitator command now prepares the session and verifies both routes
 against the selected capsule identities. It passed on the December reproduction.
+The participant recipe begins with a prepared folder in an empty view.
+The facilitator uses the same runtime as the notebook and records the
+partial run, recovery, fitted pose and export on the session sheet.
 The exercise on the original capsule awaits authorized access and a first-time
 participant.
 [Resume here](checkpoint.md#resume-here--2026-11-28) ·
@@ -45,6 +48,7 @@ participant.
 [PubChem3D source recovery](pending_proposals/qualify_public_library_workflow.md#recovering-the-original-pubchem3d-sources--2026-12-01) ·
 [Fresh-view PubChem3D rehearsal](pending_proposals/qualify_public_library_workflow.md#fresh-view-pubchem3d-rehearsal--2026-12-01) ·
 [Facilitator command rehearsal](pending_proposals/qualify_public_library_workflow.md#facilitator-command-rehearsal--2026-12-01) ·
+[Session setup rehearsal](pending_proposals/qualify_public_library_workflow.md#participant-session-setup-rehearsal--2026-12-01) ·
 [Library exercise](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28)
 
 The internal Linux/Python 3.14 checkpoint for `4154352` passed the source
