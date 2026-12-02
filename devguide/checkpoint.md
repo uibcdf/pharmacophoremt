@@ -297,6 +297,10 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
+The [proposed internal 0.9.0 plan](plan_0_9_0.md) follows the December 2 audit.
+Start with the ten-site weighted-coverage regression on `37d50d4`. Manual CI
+has been requested for that revision. Its result will serve as the baseline.
+
 The full feature-reuse campaign completed 96 arms and found exact native
 equivalence in all 48 pairs. Reuse lowered work time in all 12 eight-query
 pairs and 11 of 12 two-query pairs. Twelve untimed attribution replays
