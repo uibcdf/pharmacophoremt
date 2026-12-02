@@ -297,13 +297,14 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-The original-input feature-reuse pilot passed on `d408f03`. The later
-standalone pair on `b690ba4` retained equal native reports and charged
-the one-time inventory build. The work wall totals were 1.585 and
-1.579 seconds. The untimed replay captured attribution and all 195
-focused source cases passed. Next implement the ordered campaign and
-incomplete-pair accounting for the planned 48 pairs.
-[Measured pair and next work](feature_reuse_measurement.md#standalone-measurement-result--2026-12-01)
+The feature-reuse campaign driver passed two original-input verification
+pairs in opposite orders on `a70d66a`. After a controlled pause it
+preserved the first arm and ran only the three pending arms. Both pairs
+produced equivalent native reports and all 203 focused tests passed.
+The standalone timing and attribution receipts remain linked. Next
+reserve an Ixtlilton turn and run the complete 48-pair campaign.
+[Campaign verification](feature_reuse_measurement.md#campaign-verification-result--2026-12-01) ·
+[Standalone measurement](feature_reuse_measurement.md#standalone-measurement-result--2026-12-01)
 
 Receive the original Morton et al. L99A assay tables and review the four
 priority aromatic nondetections by identity, endpoint and conditions.

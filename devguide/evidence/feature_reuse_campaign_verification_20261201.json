@@ -1,0 +1,251 @@
+{
+  "affinity": [
+    7
+  ],
+  "backend_threads": 1,
+  "date": "2026-12-01",
+  "first_arm_unchanged_sha256": {
+    "fresh.json": "5d7eb186fa63f6ffb15922e8f3fbf77933bbba7af6e8ef8554cd589538d1f0fe",
+    "process.log": "dfe6d11d03a2eceb6ef6346c3328a3058542cae67c2c6a75b4bb9be118915f4b",
+    "process.time": "cd00c391939f012f4e1ffaa00d0b0cd513dd49a1316f11eaa44760fccf796e3e",
+    "started.json": "7766be793924d4d5ba0ae41c59862ff724bb8d72515d2078a45378abf09910c0",
+    "terminal.json": "00bac42a4bf9c28d8b8e6d57b0df22e7c294f55e8696022a4f9fb0ebe9f12a63"
+  },
+  "guards": {
+    "bytes": 32101,
+    "errors": 0,
+    "failures": 0,
+    "sha256": "7a1edfb70d0dab0155b2e813684abb70fb13f4a91a45f8cabf539b7dc596405a",
+    "skipped": 0,
+    "tests": 203
+  },
+  "input_root": "/fast_data_2/MolI/pharmacophoremt/local_data/phmt-pubchem3d-receiving-20261107-wmmlnn0j/attempt3",
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/44",
+  "limits": {
+    "cpu.max": "100000 100000",
+    "memory.max": "536870912",
+    "memory.oom.group": "1",
+    "memory.swap.max": "0",
+    "pids.max": "32"
+  },
+  "manifest": {
+    "bytes": 5122,
+    "plan_sha256": "50626f60e5bf74205326f8368ed837f67648c4ac869807a09daa8f31a59805e1",
+    "sha256": "8202f3dcbacb7de4fc145f263494034914f241edb2f64d05d40d7b42dc2997ca"
+  },
+  "pause_outcomes": {
+    "incomplete": 1,
+    "pending": 1
+  },
+  "paused_report": {
+    "bytes": 8290,
+    "sha256": "a7fdce320e1909de7d147f6a439b02c7c62eb8b0a22307617356a01c5d054004"
+  },
+  "planned_campaign": {
+    "arms": 96,
+    "native_arms_started": 0,
+    "pairs": 48
+  },
+  "reopened_shared_report_byte_identical": true,
+  "report": {
+    "bytes": 41880,
+    "sha256": "dcf5a9eda70d0de41a855b47fa8f9390dde397e6a6941a990affc9e5b6e11239"
+  },
+  "resumed_new_arms": 3,
+  "runtime": {
+    "architecture": "x86_64",
+    "driver_sha256": {
+      "devtools/feature_reuse_campaign.py": "6beec3178d1c464c1f2f02954ab860bf6948d656b5ce69db846b811b9c3c2ef2",
+      "devtools/feature_reuse_native_qualification.py": "fb308b7c3c335a718489df80aec65d5120eb4b6e31209b186c077eb0ee71b10a",
+      "devtools/feature_reuse_pilot.py": "30091464ab44724f6d03f5011c2395d00d345b8f88e02a5a55b139abfda067c5",
+      "devtools/feature_reuse_plan.py": "62a75e8efb6f366f57351d4ea70e07be1904fe93edccd7a747706de2edee3211",
+      "phmt_test_support/feature_reuse_experiment.py": "dc2056c963cc331854032346d0dda5a54f3a7d63ec3bfc444392cb87e50bda80"
+    },
+    "executable_sha256": "44c265b796b95395d71f67cab3036830e3a267887978ee22806f469f843f6a38",
+    "host": "ixtlilton",
+    "package_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "providers": {
+      "argdigest": {
+        "entrypoint_sha256": "07518ec0f8d53c99d67f40aa76dc1a9f021ab659fc97ee4eb24a2e325e4feaee",
+        "source": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "version": "0.17.1+10.g39e10ff"
+      },
+      "depdigest": {
+        "entrypoint_sha256": "401e1f2b69d68053bdf91b524eb9d876fa2839908ca2dc5df17e77d3a389b6b1",
+        "source": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "version": "0.15.2+7.g60179c1"
+      },
+      "molsysmt": {
+        "entrypoint_sha256": "dc89c5f21ab7ba4bb94b289927a19856d27cb670baf1b03d7f6fcb7fced03f90",
+        "native_sha256": {
+          "_rust.abi3.so": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4"
+        },
+        "source": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "version": "0.23.0+1045.gbe9aadc06"
+      },
+      "networkx": {
+        "entrypoint_sha256": "1bc359b4d01d991c0e61956ea6aff993988b9bcba5063289fd20b09ff036f74a",
+        "version": "3.7"
+      },
+      "numpy": {
+        "entrypoint_sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11",
+        "version": "2.5.5"
+      },
+      "pharmacophoremt": {
+        "entrypoint_sha256": "c74ca9f81936c6bdbe29fbb0f08d6231aa73cf704221b87e0ada097912112fec",
+        "generated_version_sha256": "3b425879191a74da8c0225048b6698d4bdb07702934c5dfe608e2d02cbe25b9f"
+      },
+      "pyunitwizard": {
+        "entrypoint_sha256": "0626585fc22e349385955b0abd97b08e4d6e5f8f809d5e5be86ff7f27883973f",
+        "source": "e26492d6eace02d64307b99e214d533be41fffe6",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "version": "0.29.5+5.g4b68ca4"
+      },
+      "rdkit": {
+        "entrypoint_sha256": "2016bed97c1f271a44e69205e991fcd62bcda82e4dac0aae93cc3727fc6e0a56",
+        "version": "2026.9.2"
+      },
+      "scipy": {
+        "entrypoint_sha256": "39ccae300a4739cc53719bd3b39ce3f8f66e736c6eb672006e338a4c5cc3dc76",
+        "version": "1.18.1"
+      },
+      "smonitor": {
+        "entrypoint_sha256": "70c4f2fe6991bdb52774220bbdba19afc981941884f8330520f28d802a739beb",
+        "source": "39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "version": "0.23.0+7.g0319f65"
+      }
+    },
+    "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+    "source": "a70d66a699dec9d6fc71dd33d30359a62ff23361"
+  },
+  "schema": "pharmacophoremt.dev.feature_reuse_campaign_verification@1",
+  "scope": "two original-input pairs in opposite orders outside the campaign",
+  "second_resume_changed_report": false,
+  "shared_evidence": "/fast_data_2/MolI/pharmacophoremt/local_data/phmt-feature-reuse-campaign-20261201.nEWYo5",
+  "source": "a70d66a699dec9d6fc71dd33d30359a62ff23361",
+  "units_closed": true,
+  "verification_arms": [
+    {
+      "arm": "fresh",
+      "command_resources": "elapsed_seconds=5.32 user_cpu_seconds=4.43 system_cpu_seconds=0.86 max_rss_kib=356260 exit=0",
+      "exit": 0,
+      "native_sha256": "5d7eb186fa63f6ffb15922e8f3fbf77933bbba7af6e8ef8554cd589538d1f0fe",
+      "pair_key": "cid-2244:two-mixed:repeat-0",
+      "unit_peaks_so_far": {
+        "memory.peak": 276877312,
+        "memory.swap.peak": 0,
+        "pids.peak": 20
+      }
+    },
+    {
+      "arm": "reused",
+      "command_resources": "elapsed_seconds=5.13 user_cpu_seconds=4.30 system_cpu_seconds=0.81 max_rss_kib=356468 exit=0",
+      "exit": 0,
+      "native_sha256": "6538264f0b585cd79b44ad4f384341f111a5dd4908406b209917bacb0d825239",
+      "pair_key": "cid-2244:two-mixed:repeat-0",
+      "unit_peaks_so_far": {
+        "memory.peak": 246915072,
+        "memory.swap.peak": 0,
+        "pids.peak": 20
+      }
+    },
+    {
+      "arm": "reused",
+      "command_resources": "elapsed_seconds=5.15 user_cpu_seconds=4.29 system_cpu_seconds=0.84 max_rss_kib=356368 exit=0",
+      "exit": 0,
+      "native_sha256": "0686e8438a190e0d7a90d12b99cfc59ba40f83724dd333fe89f88d62cfb4ed5b",
+      "pair_key": "cid-2244:two-mixed:repeat-1",
+      "unit_peaks_so_far": {
+        "memory.peak": 247492608,
+        "memory.swap.peak": 0,
+        "pids.peak": 20
+      }
+    },
+    {
+      "arm": "fresh",
+      "command_resources": "elapsed_seconds=5.26 user_cpu_seconds=4.38 system_cpu_seconds=0.84 max_rss_kib=356264 exit=0",
+      "exit": 0,
+      "native_sha256": "e141a5161ac198197feefa5cf194a19a73ea4c3b9077fe2edd8b59be53ae940d",
+      "pair_key": "cid-2244:two-mixed:repeat-1",
+      "unit_peaks_so_far": {
+        "memory.peak": 248094720,
+        "memory.swap.peak": 0,
+        "pids.peak": 20
+      }
+    }
+  ],
+  "verified_pairs": [
+    {
+      "arm_order": [
+        "fresh",
+        "reused"
+      ],
+      "native_evidence_equal": true,
+      "pair_key": "cid-2244:two-mixed:repeat-0",
+      "queries": [
+        {
+          "checked_poses": [],
+          "key": "two-mixed:0",
+          "omitted_mappings": 23,
+          "proposal_complete": true,
+          "proposed_mappings": 24,
+          "reference": "caffeine-acceptors",
+          "selected_mappings": 1
+        },
+        {
+          "checked_poses": [
+            {
+              "score": 1.0,
+              "score_method": "checked_pose_coverage@1",
+              "status": "matched"
+            }
+          ],
+          "key": "two-mixed:1",
+          "omitted_mappings": 23,
+          "proposal_complete": true,
+          "proposed_mappings": 24,
+          "reference": "aspirin-acceptors",
+          "selected_mappings": 1
+        }
+      ]
+    },
+    {
+      "arm_order": [
+        "reused",
+        "fresh"
+      ],
+      "native_evidence_equal": true,
+      "pair_key": "cid-2244:two-mixed:repeat-1",
+      "queries": [
+        {
+          "checked_poses": [],
+          "key": "two-mixed:0",
+          "omitted_mappings": 23,
+          "proposal_complete": true,
+          "proposed_mappings": 24,
+          "reference": "caffeine-acceptors",
+          "selected_mappings": 1
+        },
+        {
+          "checked_poses": [
+            {
+              "score": 1.0,
+              "score_method": "checked_pose_coverage@1",
+              "status": "matched"
+            }
+          ],
+          "key": "two-mixed:1",
+          "omitted_mappings": 23,
+          "proposal_complete": true,
+          "proposed_mappings": 24,
+          "reference": "aspirin-acceptors",
+          "selected_mappings": 1
+        }
+      ]
+    }
+  ]
+}

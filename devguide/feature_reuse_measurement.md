@@ -174,10 +174,10 @@ bytes, respectively, with zero unit swap. All owned units closed.
 
 The retained reports and clocks are in
 `/fast_data_2/MolI/pharmacophoremt/local_data/phmt-feature-reuse-measured-20261201.FbAMii/`.
-The comparison reopened byte for byte from the shared arm files. The current
-comparator also reproduced the earlier untimed receipt. Next implement the
-ordered 48-pair campaign and its incomplete-pair accounting, then verify the
-runner before scheduling the measured batch.
+The comparison reopened byte for byte from the shared arm files. The
+comparator also reproduced the earlier untimed receipt. The later
+[campaign verification](#campaign-verification-result--2026-12-01) exercises
+ordered execution and recovery on the same workload.
 [Measured pair receipt](evidence/feature_reuse_measured_pair_20261201.json) ·
 [Forgejo #44](https://git.uibcdf.org/MolI/pharmacophoremt/issues/44)
 
@@ -222,6 +222,34 @@ and maximum work times and paired differences. Completed arms with
 different native reports or inadmissible timing evidence stay in the
 denominator as ineligible pairs.
 
+### Campaign verification result — 2026-12-01
+
+Source `a70d66a`, Python 3.14.10 and MolSysMT `be9aadc06) ran both
+original-input verification pairs on Ixtlilton. The controlled stop
+after the first fresh arm reported one incomplete pair and one pending
+pair. Resumption ran the remaining three arms in the order reused,
+reused, fresh. Each pair produced equivalent native reports and retained
+the aspirin checked pose with score 1. All five saved files of the first
+arm kept their SHA-256 values. A second resume launched zero new arms and
+reproduced the report byte for byte.
+
+All 203 selected tests passed. The offline controls exercised the 48-pair,
+96-position schedule with four pairs per stratum, receipt integrity,
+writer exclusion, incomplete pair accounting and refusal of unequal
+native evidence. The native control used separate managed services for
+the pause and resume, each with 512 MiB, zero swap, a one-CPU quota,
+affinity to CPU 7, one backend thread and 32 tasks. The larger observed
+cgroup peak across those services was 276,877,312 bytes with zero swap.
+All owned services closed.
+
+The full reports, recorded limits, original pause report and hashes are in
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-feature-reuse-campaign-20261201.nEWYo5/`.
+Reopening the shared reports reproduced the final verification report.
+The next increment is to run the 48-pair campaign during a reserved
+Ixtlilton turn and review the paired distributions.
+[Verification receipt](evidence/feature_reuse_campaign_verification_20261201.json) ·
+[Forgejo #44](https://git.uibcdf.org/MolI/pharmacophoremt/issues/44)
+
 ## Equivalent scientific work and timing boundary
 
 The future native driver must reuse the existing public feature extraction,
@@ -263,9 +291,10 @@ amortization threshold. A later representative collection is a separate case.
 ## Execution admission and current disposition
 
 The November declaration left the measurement driver pending. The later
-two-process command admits the untimed pilot and the standalone measured
-pair. The planned timing schedule still requires a driver and admission.
-Verify actual provider, source and native identities for each producer.
+commands qualified the untimed pilot, a standalone measured pair and
+campaign recovery. The full schedule awaits its managed execution and
+site turn. Verify actual provider, source and native identities for each
+producer.
 
 The original equality run enforced 512 MiB aggregate cgroup memory,
 zero swap, 32 tasks, one CPU/quota, one backend thread and low priorities.

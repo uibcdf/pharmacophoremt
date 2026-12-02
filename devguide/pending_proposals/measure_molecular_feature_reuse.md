@@ -56,6 +56,16 @@ reused replay captured 16 Ackredit records and 49 contextual uses.
 The selected suite passed 195 cases. The 48-pair schedule remains planned.
 [Standalone measurement](../feature_reuse_measurement.md#standalone-measurement-result--2026-12-01)
 
+## Campaign verification — 2026-12-01
+
+The local driver on `a70d66a` ran two opposite-order original-input
+pairs and resumed after one arm. The committed first arm retained all
+five file hashes. The three pending arms completed and both pair
+comparisons found equal native reports. The second resume launched zero
+arms. The current suite passed all 203 selected cases, including a
+full-schedule offline control and incomplete-pair accounting.
+[Campaign verification](../feature_reuse_measurement.md#campaign-verification-result--2026-12-01)
+
 ## Acceptance and continuation
 
 An additional [hosted scope probe](../feature_reuse_measurement.md#hosted-scope-probe-declared-2026-11-08-utc)
@@ -70,11 +80,11 @@ payload restrictions remain explicit. Before remote molecular work, qualify its
 provider/input context and authorized exact-input delivery, then the shared arm
 and separate native pilot. No molecular library or input is used by this probe.
 
-Extend the fixed-pair driver to the declared ordered schedule. Preserve
-each started arm, complete or incomplete pair, exact reports and its raw
-work intervals. Check order, workload identity, denominators and resume
-behavior before scheduling the batch. Report descriptive variability and
-the scope of each completed equivalent pair.
+Reserve a managed Ixtlilton turn for the declared 48-pair schedule.
+Retain each started arm, complete or incomplete pair, exact reports and
+its raw work intervals. Review descriptive variability and the scope of
+each completed equivalent pair before making a decision about an inventory
+cache or index.
 
 This issue stays open. Independent #108 public-workflow/source coverage can
 advance while native execution is unavailable. It is not a reason to stop or
