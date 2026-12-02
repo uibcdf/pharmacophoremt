@@ -1,0 +1,117 @@
+{
+  "comparison": {
+    "capsule": "attempt3",
+    "committed_attempts_per_run": 3,
+    "export_bytes": 53289,
+    "export_sha256": "bac507f6a40dab260141ca273801046177fec044abc4525f86d568862bdbdd05",
+    "ordered_work_sha256": "ec49c35424d627ce3930e6d1ddfecce851c844dfeae7de66467ba9b74e0caabe",
+    "panel_run_id": "local:8c30ee0d5095684e8df6a8fc6a774b54da977f99727fef910957e6ad816fd49c",
+    "python_run_id": "local:99ac4f88caad8b7156c80fa4ca30394c8aa53ce11afc932d83c2948a8df34cc8",
+    "query_sha256": "cd0a6a33ca3981429a030a8f96a6ed94825dfece847467a72043b4cda116273d",
+    "scores": [
+      0,
+      1,
+      1
+    ],
+    "source_manifest_sha256": "f1cbd7a82b346f9a5708887152ae8379991e265544a00336b1457226abd565ff"
+  },
+  "date": "2026-12-01",
+  "input_file_identities": {
+    "cid-1983/prepared.h5msm": {
+      "bytes": 132344,
+      "sha256": "2f37262e9d129a193ad68538ba296a1e4f693d334cc932854bec700a4f3c28c3"
+    },
+    "cid-2244/prepared.h5msm": {
+      "bytes": 132328,
+      "sha256": "f85347096774a34bccaeff76d7dd9711edf6376453346339efb570011a6ccc1c"
+    },
+    "cid-2519/prepared.h5msm": {
+      "bytes": 132328,
+      "sha256": "7d750624a78b0f1e9fb2dda3bb583ae32c231695ea7c203152e54f11534e55de"
+    },
+    "query.json": {
+      "bytes": 21959,
+      "sha256": "cd0a6a33ca3981429a030a8f96a6ed94825dfece847467a72043b4cda116273d"
+    },
+    "snapshot-manifest.json": {
+      "bytes": 2797,
+      "sha256": "f1cbd7a82b346f9a5708887152ae8379991e265544a00336b1457226abd565ff"
+    }
+  },
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/38",
+  "panel": {
+    "hit": {
+      "fitted_available": true,
+      "occurrence_key": "selected:1",
+      "score": 1.0,
+      "status": "matched",
+      "work_key": "pubchem:2244:conformer:000008C400000001:structure:0"
+    },
+    "milestones": [
+      {
+        "counts": null,
+        "label": "initial folder attached",
+        "phase": "ready"
+      },
+      {
+        "counts": [
+          1,
+          2
+        ],
+        "label": "first worker closed",
+        "phase": "stopped"
+      },
+      {
+        "counts": [
+          1,
+          2
+        ],
+        "label": "fresh view reopened the same folder and run",
+        "phase": "stopped"
+      },
+      {
+        "counts": [
+          3,
+          0
+        ],
+        "label": "resumed worker closed",
+        "phase": "complete"
+      }
+    ],
+    "run_id": "local:8c30ee0d5095684e8df6a8fc6a774b54da977f99727fef910957e6ad816fd49c"
+  },
+  "participant": {
+    "notebook_kernel_checked": true,
+    "observations": 0,
+    "prepared": true,
+    "run_id": "local:9a5050fa232d52bca1c3bbc771a28a7a6e3e3205ab0f8862d506f7c23f7559d5",
+    "started": false
+  },
+  "reference": {
+    "capsule": "attempt3",
+    "pending_before_resume": [
+      "pubchem:2244:conformer:000008C400000001:structure:0",
+      "pubchem:2519:conformer:000009D700000001:structure:0"
+    ],
+    "run_id": "local:99ac4f88caad8b7156c80fa4ca30394c8aa53ce11afc932d83c2948a8df34cc8"
+  },
+  "resources": {
+    "cpu_affinity": [
+      7
+    ],
+    "elapsed_seconds": 34.97,
+    "numerical_threads": 1,
+    "peak_rss_kib": 356944,
+    "process_address_space_limit_bytes": 3221225472
+  },
+  "runtime": {
+    "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "molsysviewer": "8fbb17ebf67e2bb714e8d75b2f965af0cd999f15",
+    "pharmacophoremt": "41543529b2c60d350d55e8f1a2e7361d7a5748ca",
+    "python": "3.14.10"
+  },
+  "schema": "pharmacophoremt.dev.pubchem3d_attempt3_receiving@1",
+  "shared_session": "/fast_data_2/MolI/pharmacophoremt/local_data/phmt-pubchem3d-attempt3-20261201.9kdOwl",
+  "shared_technical_comparison_verified": true,
+  "technical_scope": "Original capsule; Python panel handlers and independent Python reference."
+}

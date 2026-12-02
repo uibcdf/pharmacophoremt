@@ -38,8 +38,9 @@ against the selected capsule identities. It passed on the December reproduction.
 The participant recipe begins with a prepared folder in an empty view.
 The facilitator uses the same runtime as the notebook and records the
 partial run, recovery, fitted pose and export on the session sheet.
-The exercise on the original capsule awaits authorized access and a first-time
-participant.
+The shared original capsule passed all five identity checks, and the
+technical panel and Python runs produced identical exports. A separate
+prepared run is ready for the first-time participant.
 [Resume here](checkpoint.md#resume-here--2026-11-28) ·
 [Manual qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-receiving-for-080--2026-11-28) ·
 [Candidate handoff](viewer_addon_redesign_plan.md#candidate-qualification-handoff) ·
@@ -49,6 +50,7 @@ participant.
 [Fresh-view PubChem3D rehearsal](pending_proposals/qualify_public_library_workflow.md#fresh-view-pubchem3d-rehearsal--2026-12-01) ·
 [Facilitator command rehearsal](pending_proposals/qualify_public_library_workflow.md#facilitator-command-rehearsal--2026-12-01) ·
 [Session setup rehearsal](pending_proposals/qualify_public_library_workflow.md#participant-session-setup-rehearsal--2026-12-01) ·
+[Original capsule receiving](pending_proposals/qualify_public_library_workflow.md#original-attempt3-receiving--2026-12-01) ·
 [Library exercise](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28)
 
 The internal Linux/Python 3.14 checkpoint for `4154352` passed the source

@@ -18,6 +18,41 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Original attempt3 receiving — 2026-12-01
+
+The authorized shared copy is readable from the development checkout on
+Ixtlilton. The caffeine query, snapshot manifest and three prepared H5MSM
+files matched the historical byte counts and SHA-256 digests. The
+[facilitator command](../../devtools/pubchem3d_exercise.py) admitted them
+as `attempt3` in its default mode.
+
+In a technical run with the original files, the panel handlers confirmed
+one result and reopened the same run in a fresh MolSysViewer view with
+two pending. Resuming confirmed all three. Saved inspection returned the
+fitted pose for CID 2244, occurrence `selected:1`, with score 1. The
+independent Python run reopened with CID 2244 and CID 2519 pending.
+Each run finished with three committed attempts. The ordered scores
+were `0, 1, 1`. Both routes wrote identical 53,289-byte JSONL with
+SHA-256 `bac507f6a40dab260141ca273801046177fec044abc4525f86d568862bdbdd05`.
+The panel receipt matched the native receipt after path normalization.
+
+The technical run used the isolated `4154352` source with Python 3.14.10,
+MolSysViewer `8fbb17e` and MolSysMT `be9aadc06`. The bounded sequence took
+34.97 seconds and peaked at 356,944 KiB RSS, with one logical CPU, one
+numerical thread and a per-process 3 GiB address-space limit. The Viewer
+logged the existing ElastNetMT auto-enable warning.
+
+The group-readable and writable session is in
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-pubchem3d-attempt3-20261201.9kdOwl/`.
+The relocated technical runs passed the same export comparison. The
+separate `participant/panel` directory has no worker progress or results
+database. The notebook startup cell opened a view with the pinned Jupyter
+kernel and closed it without starting the run. The first-time session
+and its observations remain pending.
+[Receiving receipt](../evidence/pubchem3d_attempt3_receiving_20261201.json) ·
+[Participant procedure](#verify-the-capsule-and-compare-the-two-runs) ·
+[Session sheet](#observe-the-participant-session)
+
 ## Participant session setup rehearsal — 2026-12-01
 
 The historical capsule is readable from the shared project data root at
@@ -293,9 +328,9 @@ replay and participant exercise below remain pending.
 Use the conserved caffeine query and the original three prepared PubChem3D
 snapshots in a new run directory. The capsule requires the saved query,
 `snapshot-manifest.json` and the three original `cid-*/prepared.h5msm` files.
-The original custody location is outside this workspace's read access.
-Resume from an authorized readable copy and verify its manifest and snapshot
-identities before running the exercise.
+The original custody location was outside this workspace's read access at
+the time of preparation. The shared copy now passes file identity checks.
+[Original receiving](#original-attempt3-receiving--2026-12-01)
 
 Give the participant the
 [prepared-folder exercise](../../docs/content/cookbook/viewer_addon.md#practice-with-a-prepared-pubchem3d-run-folder)

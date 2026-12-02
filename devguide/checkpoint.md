@@ -24,7 +24,7 @@ Use `phmt-pubchem3d-receiving-20261107-wmmlnn0j/attempt3/` under the data
 root for the historical participant exercise. All five required files were
 opened at the new location and match the original SHA-256 values. The
 December rehearsal and `4154352` wheel still need receiving from their
-producing environment. [Original PubChem3D exercise](pending_proposals/qualify_public_library_workflow.md#participant-session-setup-rehearsal--2026-12-01) ·
+producing environment. [Original PubChem3D exercise](pending_proposals/qualify_public_library_workflow.md#original-attempt3-receiving--2026-12-01) ·
 [Wheel receipt](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-validation-for-4154352--2026-12-01)
 
 ## Resume here — 2026-11-28
@@ -67,6 +67,11 @@ capture and records the stopped pass, recovered counts, fitted pose and
 export on the session sheet. The corrected reproduction passed from
 initial open through fresh-view recovery and native export comparison.
 [Session setup rehearsal](pending_proposals/qualify_public_library_workflow.md#participant-session-setup-rehearsal--2026-12-01)
+The shared `attempt3` capsule has arrived. All five original file identities
+match, and the technical panel and independent Python runs each recovered
+from one confirmation and exported identical JSONL. A separate prepared
+directory and notebook are ready for the first-time participant.
+[Original capsule receiving](pending_proposals/qualify_public_library_workflow.md#original-attempt3-receiving--2026-12-01)
 
 Native prepared-run operations now expose the explicit argument control.
 The 157 selected tests cover plan parity, resumption and saved binding
@@ -296,14 +301,10 @@ Revisit the open indole structures on release.
 [Checkpoint recovery](receptor_ensemble_screening.md#confirmatory-checkpoint-recovery--2026-12-01) ·
 [Confirmatory binding and execution](receptor_ensemble_screening.md#confirmatory-receptor-binding-and-paired-execution--2026-12-01)
 
-Continue the prepared-library workflow under Forgejo #38. Verify an
-authorized readable copy of the original PubChem3D capsule with the
-facilitator command, then run the panel exercise with a first-time
-participant. Record where the participant needs help and compare the saved
-output with the independent Python reference.
-The separately prepared December capsule passed the automated panel and
-Python rehearsal on the same three source conformers, including fresh-view
-recovery and inspection of the saved fitted pose.
+Continue the prepared-library workflow under Forgejo #38 with the
+first-time participant session. Open the separate prepared run from the
+verified `attempt3` capsule. Record where the participant needs help and
+compare the saved output with an independent Python reference.
 [Participant steps](../docs/content/cookbook/viewer_addon.md#practice-with-a-prepared-pubchem3d-run-folder) ·
 [Session sheet](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session) ·
 [Verification procedure](pending_proposals/qualify_public_library_workflow.md#verify-the-capsule-and-compare-the-two-runs) ·
