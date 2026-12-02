@@ -74,6 +74,45 @@ have their own operations. The pilot contributes zero timed samples. Keep
 the full reports with the shared development data and publish their hashes
 and scalar summary.
 
+### Native pilot result — 2026-12-01
+
+The fixed `two-mixed` pilot passed on source `d408f03`, Python 3.14.10
+and MolSysMT `be9aadc06` on Ixtlilton. Both arms used the original
+snapshots and returned equal detached native evidence. The fresh arm
+requested two source extractions, and the reused arm requested one.
+
+| Reference | Proposed mappings | Selected | Omitted | Checked pose |
+| --- | ---: | ---: | ---: | --- |
+| Caffeine | 24 | 1 | 23 | Empty |
+| Aspirin | 24 | 1 | 23 | Matched with `checked_pose_coverage@1` score 1 |
+
+The caffeine result covers one attempted placement and leaves 23 mappings untried.
+Both arms verified snapshot bytes, source coordinates and inventories.
+The current source selection passed 189 cases with zero failures,
+errors or skips. It includes controls for comparing the full reports,
+preserving unscored prefixes and rejecting pairs with mismatched scores,
+missing queries, incomplete proposals or an absent positive fit.
+
+Separate managed user services enforced 512 MiB of cgroup memory, zero
+unit swap, 32 tasks and a 100% CPU quota. The probe and the two native
+processes inherited affinity to CPU 7 and used one numerical thread.
+The user slice did not expose the cpuset controller. Affinity was checked
+in both parent and child. Per-process DATA and address-space limits
+were unlimited. Peak cgroup memory was 238,243,840 bytes for the fresh
+arm and 238,190,592 bytes for the reused arm. Each service reached three
+tasks and recorded zero memory-limit or OOM events. Both services exited
+successfully and their cgroups were removed.
+
+All reports are in
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-feature-reuse-pilot-20261201.VLkG3F/`.
+Reopening both shared arm files reproduced the comparison byte for byte.
+The pilot used explicit disabled attribution and produced zero timed
+samples. Next implement the timing and inventory-build accounting around
+the shared native query operation, then verify a measured pair and capture
+attribution in a separate session before considering the 48-pair schedule.
+[Pilot receipt](evidence/feature_reuse_pilot_20261201.json) ·
+[Forgejo #44](https://git.uibcdf.org/MolI/pharmacophoremt/issues/44)
+
 ## Equivalent scientific work and timing boundary
 
 The future native driver must reuse the existing public feature extraction,
@@ -120,20 +159,20 @@ still requires its own driver and admission. Verify actual provider, source
 and native identities for each producer. Reuse the existing scientific
 operations for both arms.
 
-The old equality run enforced512MiB aggregate cgroup memory, zero swap,32 tasks,
-one CPU/quota, one backend thread and low priorities. The current process lacks
-its own user bus; it must not borrow another user's scope. No container runtime
-is installed. The latest [scheduler observation](https://github.com/uibcdf/uibcdf-infrastructure/issues/1#issuecomment-6716427494)
-found an UP controller but no usable allocation: the local node was invalid
-because configured memory exceeded reported memory; other nodes were unknown.
-This is dated observation, not a permanent scheduler diagnosis or reservation.
+The original equality run enforced 512 MiB aggregate cgroup memory,
+zero swap, 32 tasks, one CPU/quota, one backend thread and low priorities.
+At declaration time the local process lacked its own user bus and
+the [scheduler observation](https://github.com/uibcdf/uibcdf-infrastructure/issues/1#issuecomment-6716427494)
+found no usable allocation. The later pilot used Ixtlilton's own-user
+service in the current development environment.
 
 Source inspection shows placement's public MolSysMT least_rmsd_fit calls rotate
 and translate on coordinate quantities. That reaches the same native form/import
 route implicated in the retained DATA512MiB/OpenMM mapping failure under #146.
 The exhausted original case stays failed. Repeating it with the same limit,
 silently raising that limit, skipping positive fits or using an empty-only
-workload cannot qualify this benchmark. No native pilot or timing is launched.
+workload cannot qualify this benchmark. That failure retains its original
+scope and disposition.
 
 Before the pilot, receive a usable scheduler allocation or owned managed memory
 scope with the declared512MiB/zero-swap/32-task/one-CPU limits. Verify actual
@@ -375,9 +414,6 @@ native geometry-bearing outputs and H5MSM bodies stay local under their original
 publication restrictions; published records contain owned controls and scalar
 projections only.
 
-Next receive a safe native execution route and qualify one shared scientific arm,
-then run the declared pilot before considering the full schedule. While that
-route is unavailable, continue independent public-workflow/source-operation
-coverage work under #108, rather than repeatedly probing an exhausted native
-case. Preserve #147's full-source debt and the source/public/provider, biological
-and supported installed-platform gates of the mature0.x staircase.
+The November receiving record left the native route and pilot pending.
+See the later [local pilot result](#native-pilot-result--2026-12-01)
+for the admitted scope and next timing work.

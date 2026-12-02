@@ -67,6 +67,13 @@ against its producer. The original validation scope remains Linux x86_64
 and Python 3.14.10.
 [Shared receiving inventory](../evidence/shared_development_receiving_20261201.json)
 
+### Subsequent feature-reuse source checkpoint
+
+Source `d408f03` passed the 189-case focused selection and the original-input
+two-process pilot. Complete source and installed qualification for the later
+candidate remain pending.
+[Feature-reuse receipt](../feature_reuse_measurement.md#native-pilot-result--2026-12-01)
+
 ## Manual source and wheel receiving for 0.8.0 — 2026-11-28
 
 The operator-authorized Ixtlilton turn exercised the internal `0.8.0` tag

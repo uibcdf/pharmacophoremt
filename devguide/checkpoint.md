@@ -297,6 +297,14 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
+The original-input feature-reuse pilot passed on `d408f03`. The fresh
+and reused processes agreed on the complete detached reports. The
+aspirin self-query matched with score 1, and outer source extraction
+requests fell from two to one. All 189 focused source cases passed.
+Next implement the timing and inventory-build accounting and verify one
+measured pair under the declared limits.
+[Pilot result and next timing work](feature_reuse_measurement.md#native-pilot-result--2026-12-01)
+
 Receive the original Morton et al. L99A assay tables and review the four
 priority aromatic nondetections by identity, endpoint and conditions.
 Once both assay classes are independently admitted, prepare the frozen
@@ -309,10 +317,10 @@ Revisit the open indole structures on release.
 [Checkpoint recovery](receptor_ensemble_screening.md#confirmatory-checkpoint-recovery--2026-12-01) ·
 [Confirmatory binding and execution](receptor_ensemble_screening.md#confirmatory-receptor-binding-and-paired-execution--2026-12-01)
 
-Continue the prepared-library workflow under Forgejo #38 with the
-first-time participant session. Open the separate prepared run from the
-verified `attempt3` capsule. Record where the participant needs help and
-compare the saved output with an independent Python reference.
+The first-time participant session under Forgejo #38 is on hold at the
+maintainer's direction. Its separate run from the verified `attempt3`
+capsule is ready. On resumption, record where the participant needs help
+and compare the saved output with an independent Python reference.
 [Participant steps](../docs/content/cookbook/viewer_addon.md#practice-with-a-prepared-pubchem3d-run-folder) ·
 [Session sheet](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session) ·
 [Verification procedure](pending_proposals/qualify_public_library_workflow.md#verify-the-capsule-and-compare-the-two-runs) ·
