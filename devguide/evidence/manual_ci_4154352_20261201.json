@@ -1,0 +1,245 @@
+{
+  "base_environment": "MolI_dev@3.14",
+  "collected_preflight": 6057,
+  "coverage": {
+    "branch-rate": 0.8474,
+    "files": 131,
+    "line-rate": 0.9082,
+    "sha256": "33d7cdc12eeca2e00370ce48efba44e51439912c64da4a4f6dbb870a47224e7a"
+  },
+  "development_version": "0.8.0+52.g4154352",
+  "distribution_versions": {
+    "ackredit": "0.12.2+6.g7b4814d",
+    "argdigest": "0.17.1+10.g39e10ff",
+    "beartype": "0.22.9",
+    "bindingmt": "0.2.0+37.g9442a721",
+    "build": "1.6.1",
+    "coverage": "7.17.3",
+    "depdigest": "0.15.2+7.g60179c1",
+    "elastnetmt": "0.2.0",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "pytest-receptor": "1.2.0",
+    "pyunitwizard": "0.29.5+5.g4b68ca4",
+    "rdkit": "2026.9.2",
+    "ruff": "0.16.5",
+    "setuptools": "84.2.1",
+    "smonitor": "0.23.0+7.g0319f65",
+    "versioningit": "2.3.0"
+  },
+  "exit": 0,
+  "finished": "2026-12-01 18:11:19 CST -0600",
+  "fixed_local_provider_versions": {
+    "bindingmt": "0.2.0+37.g9442a721",
+    "elastnetmt": "0.2.0"
+  },
+  "installed": {
+    "elapsed_seconds": 24.427,
+    "errors": 0,
+    "failed_cases": [],
+    "failures": 0,
+    "sha256": "0fc4c440a37c9ff96a7ccd0c009fae3c9e3886fe66c53cd8fc0721f72a8a814a",
+    "skipped": 0,
+    "tests": 7
+  },
+  "installed_dependency_check": {
+    "exit": 0,
+    "sha256": "1f8d738aaff81387be64c484d2ee66a0cc00c9b924d325d468b4fa18c58af7ca"
+  },
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41",
+  "l99a": {
+    "elapsed_seconds": 4.342,
+    "errors": 0,
+    "failed_cases": [],
+    "failures": 0,
+    "passed_cases": 26,
+    "sha256": "5edd784ccb38cab731c0f303b5031906ffd26b5c04f40fd338fbf448892fe4c8",
+    "skipped": 0,
+    "tests": 41
+  },
+  "local_evidence": "build/phmt-ci-4154352.FyYyei/evidence",
+  "molsysmt_native_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+  "pressure_observations": {
+    "highest_memory_full_pressure_avg10": 0.0,
+    "minimum_host_available_kib": 52561528,
+    "samples": 25
+  },
+  "provider_fingerprints_match": true,
+  "provider_fingerprints_sha256": "3dc3772b80a085d10a51eb1cb9b8e5b5d8cf69e501a02c82959aec01ae8bc74d",
+  "provider_revisions": {
+    "ackredit": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+    "argdigest": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+    "depdigest": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+    "molsysmt": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+    "pyunitwizard": "e26492d6eace02d64307b99e214d533be41fffe6",
+    "smonitor": "39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf",
+    "viewer": "8fbb17ebf67e2bb714e8d75b2f965af0cd999f15"
+  },
+  "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]",
+  "schema": "pharmacophoremt.dev.manual_ci@1",
+  "scope": "manual Linux x86_64/Python 3.14 development source and exact owned local wheel",
+  "source": {
+    "elapsed_seconds": 1116.14,
+    "errors": 0,
+    "failed_cases": [],
+    "failures": 0,
+    "sha256": "7a6ff2b1493902578a0bc6c7abb80ec3f1e3f6c6cb7093145507cf7592ec214a",
+    "skipped": 0,
+    "tests": 6301
+  },
+  "source_events": {
+    "call_outcomes": {
+      "passed": 6057
+    },
+    "session_finish": {
+      "artifact_policy": {
+        "dropped_records": 0,
+        "max_bytes": 52428800,
+        "truncated": false
+      },
+      "complete": true,
+      "counts": {
+        "collected": 6057,
+        "deselected": 0,
+        "errors": 0,
+        "executed": 6057,
+        "failed": 0,
+        "not_executed": 0,
+        "passed": 6057,
+        "reruns": 0,
+        "skipped": 0,
+        "subtests": {
+          "passed": 244
+        },
+        "warnings": 44,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "duration": 1116.2208354929971,
+      "exitstatus": 0,
+      "extensions": {
+        "dropped": 0,
+        "incomplete": false,
+        "recorded": 4296
+      },
+      "integrity": {
+        "algorithm": "sha256",
+        "digest": "0ebad3fc939da2169ecc9f55921f84d3f67b11558b681e790547702754f32dd2",
+        "records": 22756
+      },
+      "invalid_selections": [],
+      "note": "",
+      "outcome": "PASS",
+      "root_causes": 0,
+      "run_id": "869789dad775472ab9f3793621bba777",
+      "schema": "pytest-receptor.events@1",
+      "stop_reason": "",
+      "type": "session_finish"
+    },
+    "sha256": "4587d5364c92dac225b6a82b65abff547ba4c977048de96e7123976eb418b9d8"
+  },
+  "source_invocation": "python -B -m pytest -q --receptor=llm --cov-config=.coveragerc --cov --cov-report=xml --junitxml=source-junit.xml",
+  "source_sha": "41543529b2c60d350d55e8f1a2e7361d7a5748ca",
+  "stages": {
+    "build-wheel": {
+      "end": "2026-12-01T18:10:50-06:00",
+      "exit": 0,
+      "start": "2026-12-01T18:10:47-06:00"
+    },
+    "dependency-check": {
+      "end": "2026-12-01T17:51:48-06:00",
+      "exit": 0,
+      "start": "2026-12-01T17:51:48-06:00"
+    },
+    "evidence-archive": {
+      "end": "2026-12-01T17:51:59-06:00",
+      "exit": 0,
+      "start": "2026-12-01T17:51:55-06:00"
+    },
+    "format": {
+      "end": "2026-12-01T17:51:49-06:00",
+      "exit": 0,
+      "start": "2026-12-01T17:51:49-06:00"
+    },
+    "install-wheel": {
+      "end": "2026-12-01T18:10:50-06:00",
+      "exit": 0,
+      "start": "2026-12-01T18:10:50-06:00"
+    },
+    "installed-smoke": {
+      "end": "2026-12-01T18:11:18-06:00",
+      "exit": 0,
+      "start": "2026-12-01T18:10:50-06:00"
+    },
+    "l99a": {
+      "end": "2026-12-01T18:10:47-06:00",
+      "exit": 0,
+      "start": "2026-12-01T18:10:41-06:00"
+    },
+    "lint": {
+      "end": "2026-12-01T17:51:49-06:00",
+      "exit": 0,
+      "start": "2026-12-01T17:51:48-06:00"
+    },
+    "provider-fingerprints": {
+      "end": "2026-12-01T18:11:19-06:00",
+      "exit": 0,
+      "start": "2026-12-01T18:11:19-06:00"
+    },
+    "provider-parity": {
+      "end": "2026-12-01T18:11:19-06:00",
+      "exit": 0,
+      "start": "2026-12-01T18:11:19-06:00"
+    },
+    "report-index": {
+      "end": "2026-12-01T17:51:50-06:00",
+      "exit": 0,
+      "start": "2026-12-01T17:51:49-06:00"
+    },
+    "reporting": {
+      "end": "2026-12-01T17:51:55-06:00",
+      "exit": 0,
+      "start": "2026-12-01T17:51:50-06:00"
+    },
+    "source": {
+      "end": "2026-12-01T18:10:41-06:00",
+      "exit": 0,
+      "start": "2026-12-01T17:51:59-06:00"
+    },
+    "wheel-after-verification": {
+      "end": "2026-12-01T18:11:19-06:00",
+      "exit": 0,
+      "start": "2026-12-01T18:11:18-06:00"
+    }
+  },
+  "started": "2026-12-01 17:51:43 CST -0600",
+  "unit_peak": {
+    "memory.peak": 1735548928,
+    "memory.swap.peak": 0,
+    "pids.peak": 21
+  },
+  "wheel": {
+    "bytes": 4698434,
+    "files": 257,
+    "name": "pharmacophoremt-0.8.0+52.g4154352-py3-none-any.whl",
+    "sha256": "0ee7880ee49beec0b1e89e6eb4fd8e5654b8ef9cd9cb02bbc70d67acb7f33b7f"
+  },
+  "wheel_build_invocation": "python -B -m build --wheel --no-isolation",
+  "window": {
+    "cgroup_cpu_quota_percent": 400,
+    "cpu_affinity": [
+      7
+    ],
+    "host": "Ixtlilton",
+    "memory_high_bytes": 10737418240,
+    "memory_max_bytes": 12884901888,
+    "memory_swap_max_bytes": 0,
+    "numerical_threads": 1,
+    "released": "2026-12-01T18:12:02-06:00",
+    "scratch_allowance_bytes": 5368709120,
+    "start": "2026-12-01T17:51:43-06:00",
+    "stop_by": "2026-12-01T18:26:43-06:00",
+    "tasks_max": 128,
+    "unit": "phmt-4154352-manual-ci.service"
+  }
+}

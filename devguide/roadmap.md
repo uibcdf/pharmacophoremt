@@ -47,6 +47,10 @@ participant.
 [Facilitator command rehearsal](pending_proposals/qualify_public_library_workflow.md#facilitator-command-rehearsal--2026-12-01) ·
 [Library exercise](pending_proposals/qualify_public_library_workflow.md#first-time-user-exercise-preparation--2026-11-28)
 
+The internal Linux/Python 3.14 checkpoint for `4154352` passed the source
+suite, the focused L99A tests and seven controls on the exact owned wheel.
+[Candidate qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-validation-for-4154352--2026-12-01)
+
 The native prepared-run API now exposes explicit argument controls for
 planning, recovery and result inspection. Binding checks and independent
 evaluator admission apply in both modes. The local worker validates its

@@ -15,6 +15,46 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Manual source and wheel validation for 4154352 — 2026-12-01
+
+The operator-authorized Ixtlilton turn tested exact source
+`41543529b2c60d350d55e8f1a2e7361d7a5748ca` in an isolated Linux
+x86_64/Python 3.14.10 checkout using `MolI_dev@3.14`. The complete source
+suite passed 6,057 cases and 244 subtests with 44 warnings. JUnit recorded
+6,301 entries. The 26 additional L99A cases passed. Coverage over 131 files
+was 90.82% of lines and 84.74% of branches. Dependency checks, Ruff, the
+report index, reporting and evidence-archive checks passed.
+
+The local build produced one wheel with 257 files. It was installed
+offline into a fresh target, verified by SHA-256 both before and after
+the installed checks, and passed seven tests covering addon discovery,
+import order, recipe replay, prepared-run recovery, PubChem3D capsule
+receiving and saved fitted-pose inspection. Independent checks verified
+package import origins, installed version and addon registration, the
+canonical JSON configuration and dependency closure.
+
+| Owned artifact | SHA-256 |
+| --- | --- |
+| `pharmacophoremt-0.8.0+52.g4154352-py3-none-any.whl` | `0ee7880ee49beec0b1e89e6eb4fd8e5654b8ef9cd9cb02bbc70d67acb7f33b7f` |
+
+The initial lightweight import probe detected the legacy editable version
+in the base environment. `versioningit --write` generated the correct
+version file in the detached source checkout. The source and installed
+checks used their intended import roots. Before-and-after provider
+fingerprints matched, including the pinned MolSysViewer `8fbb17eb`,
+MolSysMT `be9aadc06` and SMonitor `39b93d4` checkouts and the local
+BindingMT and ElastNetMT copies.
+
+The main unit exited 0 after 19 minutes 36 seconds. It used one logical
+CPU and one numerical thread, reached 1.62 GiB of RAM and 21 tasks, and
+used zero swap. Both validation units had exited and their cgroups were
+gone before the turn was released at 18:12:02 CST. The raw evidence and
+wheel are retained in `build/phmt-ci-4154352.FyYyei/`. This receipt
+qualifies the internal Linux/Python 3.14 source and owned wheel checkpoint.
+[Validation receipt](../evidence/manual_ci_4154352_20261201.json) ·
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) ·
+[Ixtlilton coordination](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
+
 ## Manual source and wheel receiving for 0.8.0 — 2026-11-28
 
 The operator-authorized Ixtlilton turn exercised the internal `0.8.0` tag

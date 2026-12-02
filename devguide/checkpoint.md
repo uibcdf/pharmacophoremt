@@ -70,6 +70,13 @@ subtests passed. The same local `0.8.0+13.gc9c282b` wheel passed five
 installed controls. Provider fingerprints matched and the turn is released.
 [Post-tag validation](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-validation-for-c9c282b--2026-11-29)
 
+The later candidate `4154352` passed 6,057 source tests, 244 subtests and
+26 additional L99A cases in the complete Linux/Python 3.14.10 checkpoint.
+The exact local `0.8.0+52.g4154352` wheel passed seven installed controls
+and the independent dependency check. Provider fingerprints matched and
+the Ixtlilton turn was released.
+[Current candidate receipt](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-validation-for-4154352--2026-12-01)
+
 `io.load()` now exposes its own keyword-only argument control. The selected
 reader or MolSysMT still admits the format options and raises its own
 diagnostics. The 312-case source selection and strict cookbook build passed.
@@ -580,8 +587,9 @@ Free placement and dragging are tracked in
 [MolSysViewer #366](https://git.uibcdf.org/MolI/molsysviewer/issues/366).
 Independent poses use the explicit state projection delivered under
 [MolSysViewer #367](https://git.uibcdf.org/MolI/molsysviewer/issues/367).
-Next, consolidate the addon acceptance evidence and review the exact
-source and installed candidate under [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+The exact source and owned wheel for `4154352` passed the manual checkpoint.
+Consolidate the remaining addon acceptance evidence through the participant
+exercise under [Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38).
 
 ## BindingMT regional recognition handoff — 2026-11-24
 
