@@ -4,7 +4,7 @@ issue: uibcdf/pharmacophoremt#148
 status: partial
 opened: 2026-11-08
 closed:
-verification: asserted
+verification: measured
 area: [screening, performance]
 guard: tests/test_feature_reuse_profile_plan.py
 normative: devguide/feature_reuse_measurement.md
@@ -46,6 +46,16 @@ acquisition limits retain their dispositions. The current pilot uses
 the existing Conda environment and an aggregate cgroup memory limit.
 Resource mechanisms stay with infrastructure#1/MolI#96.
 
+## Standalone measured pair — 2026-12-01
+
+Source `b690ba4` retained equal native reports with the measured work
+intervals. The observed wall totals were 1.584935 s for fresh extraction
+and 1.579311 s for reuse including its 22.337 ms inventory build. The
+whole commands took 5.44 and 5.45 s respectively. The separate untimed
+reused replay captured 16 Ackredit records and 49 contextual uses.
+The selected suite passed 195 cases. The 48-pair schedule remains planned.
+[Standalone measurement](../feature_reuse_measurement.md#standalone-measurement-result--2026-12-01)
+
 ## Acceptance and continuation
 
 An additional [hosted scope probe](../feature_reuse_measurement.md#hosted-scope-probe-declared-2026-11-08-utc)
@@ -60,12 +70,11 @@ payload restrictions remain explicit. Before remote molecular work, qualify its
 provider/input context and authorized exact-input delivery, then the shared arm
 and separate native pilot. No molecular library or input is used by this probe.
 
-Implement the timing driver around the qualified pilot's shared native
-query operation. Charge inventory construction to the reused workload and
-preserve its first and subsequent requests. Verify one measured pair and
-receive actual attribution before considering the full schedule. Retain
-source immutability, full native reports, omissions, failures and the
-uncertainty scope of the measurements.
+Extend the fixed-pair driver to the declared ordered schedule. Preserve
+each started arm, complete or incomplete pair, exact reports and its raw
+work intervals. Check order, workload identity, denominators and resume
+behavior before scheduling the batch. Report descriptive variability and
+the scope of each completed equivalent pair.
 
 This issue stays open. Independent #108 public-workflow/source coverage can
 advance while native execution is unavailable. It is not a reason to stop or

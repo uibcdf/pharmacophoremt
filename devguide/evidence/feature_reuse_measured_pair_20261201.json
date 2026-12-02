@@ -1,0 +1,360 @@
+{
+  "arm_order": [
+    "fresh",
+    "reused"
+  ],
+  "attribution": {
+    "arm_sha256": "fa0b2180033d4df4c2a6766ac3d5bbcb036c417d47bfe4c24b288f122f4df7e6",
+    "bytes": 70585,
+    "native_evidence_equal": true,
+    "provider": {
+      "software": "ackredit",
+      "version": "0.12.2+7.ga95a95b"
+    },
+    "references": 16,
+    "sha256": "602ecd4fffef7262319aa6417df3b4853a86b696d8a6a7ffd27f33152e1af565",
+    "timed": false,
+    "uses": 49
+  },
+  "candidate_version": "0.8.0+60.gb690ba4",
+  "comparison": {
+    "arm_sha256": {
+      "fresh": "79fb8283815b1fcdcd6181fb433f3fe7b44643f0dadfcdf8e1cb48fadef33bcb",
+      "reused": "fa0b2180033d4df4c2a6766ac3d5bbcb036c417d47bfe4c24b288f122f4df7e6"
+    },
+    "binding": {
+      "cid": 2244,
+      "plan_sha256": "50626f60e5bf74205326f8368ed837f67648c4ac869807a09daa8f31a59805e1",
+      "queries": [
+        {
+          "key": "two-mixed:0",
+          "reference": "caffeine-acceptors"
+        },
+        {
+          "key": "two-mixed:1",
+          "reference": "aspirin-acceptors"
+        }
+      ],
+      "snapshots": [
+        {
+          "bytes": 132344,
+          "cid": 1983,
+          "sha256": "2f37262e9d129a193ad68538ba296a1e4f693d334cc932854bec700a4f3c28c3"
+        },
+        {
+          "bytes": 132328,
+          "cid": 2244,
+          "sha256": "f85347096774a34bccaeff76d7dd9711edf6376453346339efb570011a6ccc1c"
+        },
+        {
+          "bytes": 132328,
+          "cid": 2519,
+          "sha256": "7d750624a78b0f1e9fb2dda3bb583ae32c231695ea7c203152e54f11534e55de"
+        }
+      ],
+      "workload": "two-mixed"
+    },
+    "native_evidence_equal": true,
+    "outer_source_extractions": {
+      "fresh": 2,
+      "reused": 1
+    },
+    "queries": [
+      {
+        "checked_poses": [],
+        "key": "two-mixed:0",
+        "omitted_mappings": 23,
+        "proposal_complete": true,
+        "proposed_mappings": 24,
+        "reference": "caffeine-acceptors",
+        "selected_mappings": 1
+      },
+      {
+        "checked_poses": [
+          {
+            "score": 1.0,
+            "score_method": "checked_pose_coverage@1",
+            "status": "matched"
+          }
+        ],
+        "key": "two-mixed:1",
+        "omitted_mappings": 23,
+        "proposal_complete": true,
+        "proposed_mappings": 24,
+        "reference": "aspirin-acceptors",
+        "selected_mappings": 1
+      }
+    ],
+    "runtime": {
+      "pharmacophoremt": "0.8.0+60.gb690ba4",
+      "provider_versions": {
+        "argdigest": "0.17.1+10.g39e10ff",
+        "depdigest": "0.15.2+7.g60179c1",
+        "molsysmt": "0.23.0+1045.gbe9aadc06",
+        "networkx": "3.7",
+        "numpy": "2.5.5",
+        "pyunitwizard": "0.29.5+5.g4b68ca4",
+        "rdkit": "2026.9.2",
+        "scipy": "1.18.1",
+        "smonitor": "0.23.0+7.g0319f65"
+      },
+      "python": "3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]"
+    },
+    "schema": "pharmacophoremt.dev.feature_reuse_pilot_result@1",
+    "timed_samples": 1,
+    "timing": {
+      "fresh": {
+        "first_request": {
+          "cpu_ns": 1400338528,
+          "wall_ns": 1403989068
+        },
+        "inventory_build": null,
+        "preparation": {
+          "imports": {
+            "cpu_ns": 1298848122,
+            "wall_ns": 1300887957
+          },
+          "reference_inventories": {
+            "cpu_ns": 657814162,
+            "wall_ns": 658770456
+          },
+          "snapshots": {
+            "cpu_ns": 743504738,
+            "wall_ns": 749289701
+          }
+        },
+        "queries": [
+          {
+            "complete": {
+              "cpu_ns": 1400338528,
+              "wall_ns": 1403989068
+            },
+            "extraction": {
+              "cpu_ns": 22148078,
+              "wall_ns": 22154130
+            },
+            "key": "two-mixed:0",
+            "native": {
+              "cpu_ns": 1378190450,
+              "wall_ns": 1381834938
+            }
+          },
+          {
+            "complete": {
+              "cpu_ns": 180922370,
+              "wall_ns": 180945877
+            },
+            "extraction": {
+              "cpu_ns": 21843576,
+              "wall_ns": 21848629
+            },
+            "key": "two-mixed:1",
+            "native": {
+              "cpu_ns": 159078794,
+              "wall_ns": 159097248
+            }
+          }
+        ],
+        "subsequent_requests": {
+          "cpu_ns": 180922370,
+          "wall_ns": 180945877
+        },
+        "total": {
+          "cpu_ns": 1581260898,
+          "wall_ns": 1584934945
+        }
+      },
+      "included_in_schedule": false,
+      "reused": {
+        "first_request": {
+          "cpu_ns": 1382193275,
+          "wall_ns": 1387734557
+        },
+        "inventory_build": {
+          "cpu_ns": 22332045,
+          "wall_ns": 22336555
+        },
+        "preparation": {
+          "imports": {
+            "cpu_ns": 1352114834,
+            "wall_ns": 1354127828
+          },
+          "reference_inventories": {
+            "cpu_ns": 643468942,
+            "wall_ns": 644550077
+          },
+          "snapshots": {
+            "cpu_ns": 751438177,
+            "wall_ns": 757772978
+          }
+        },
+        "queries": [
+          {
+            "complete": {
+              "cpu_ns": 1382193275,
+              "wall_ns": 1387734557
+            },
+            "extraction": null,
+            "key": "two-mixed:0",
+            "native": {
+              "cpu_ns": 1382193275,
+              "wall_ns": 1387734557
+            }
+          },
+          {
+            "complete": {
+              "cpu_ns": 169177668,
+              "wall_ns": 169240340
+            },
+            "extraction": null,
+            "key": "two-mixed:1",
+            "native": {
+              "cpu_ns": 169177668,
+              "wall_ns": 169240340
+            }
+          }
+        ],
+        "subsequent_requests": {
+          "cpu_ns": 169177668,
+          "wall_ns": 169240340
+        },
+        "total": {
+          "cpu_ns": 1573702988,
+          "wall_ns": 1579311452
+        }
+      }
+    }
+  },
+  "comparison_file": {
+    "bytes": 5102,
+    "sha256": "97b2144143f619d8a29ed7e9aae33d0889e30f2ecb1eb0264b8dbf6736b60d3a"
+  },
+  "date": "2026-12-01",
+  "guards": {
+    "bytes": 30951,
+    "errors": 0,
+    "failures": 0,
+    "sha256": "a24d501f982779219ab8b32eb61c1c6a80993474498472366f26b55f8024d666",
+    "skipped": 0,
+    "tests": 195
+  },
+  "historical_untimed_comparison_reproduced": true,
+  "input_root": "/fast_data_2/MolI/pharmacophoremt/local_data/phmt-pubchem3d-receiving-20261107-wmmlnn0j/attempt3",
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/44",
+  "managed_scope": {
+    "all_owned_units_closed": true,
+    "cpu_affinity": [
+      7
+    ],
+    "io_priority": "idle",
+    "limits": {
+      "cpu.max": "100000 100000",
+      "cpuset.cpus.effective": null,
+      "memory.max": "536870912",
+      "memory.oom.group": "1",
+      "memory.swap.max": "0",
+      "pids.max": "32"
+    },
+    "maximum_seconds_per_arm": 180,
+    "nice": 19,
+    "numerical_threads": 1,
+    "shared_scope_for_parent_and_child_verified": true,
+    "stages": {
+      "attribution": {
+        "cgroup_memory_peak_bytes": 238473216,
+        "cgroup_swap_peak_bytes": 0,
+        "cgroup_tasks_peak": 4,
+        "command_resources": {
+          "elapsed_seconds": 5.6,
+          "exit": 0,
+          "peak_rss_kib": 356344,
+          "system_cpu_seconds": 0.86,
+          "user_cpu_seconds": 4.66
+        },
+        "exit": 0,
+        "host_available_minimum_kib": 47169600,
+        "resource_observations": 15
+      },
+      "fresh": {
+        "cgroup_memory_peak_bytes": 238473216,
+        "cgroup_swap_peak_bytes": 0,
+        "cgroup_tasks_peak": 4,
+        "command_resources": {
+          "elapsed_seconds": 5.44,
+          "exit": 0,
+          "peak_rss_kib": 356332,
+          "system_cpu_seconds": 0.86,
+          "user_cpu_seconds": 4.5
+        },
+        "exit": 0,
+        "host_available_minimum_kib": 47628564,
+        "resource_observations": 14
+      },
+      "guards": {
+        "cgroup_memory_peak_bytes": 290648064,
+        "cgroup_swap_peak_bytes": 0,
+        "cgroup_tasks_peak": 5,
+        "command_resources": {
+          "elapsed_seconds": 19.14,
+          "exit": 0,
+          "peak_rss_kib": 389500,
+          "system_cpu_seconds": 1.11,
+          "user_cpu_seconds": 17.92
+        },
+        "exit": 0,
+        "host_available_minimum_kib": 48216800,
+        "resource_observations": 42
+      },
+      "reused": {
+        "cgroup_memory_peak_bytes": 238489600,
+        "cgroup_swap_peak_bytes": 0,
+        "cgroup_tasks_peak": 4,
+        "command_resources": {
+          "elapsed_seconds": 5.45,
+          "exit": 0,
+          "peak_rss_kib": 355940,
+          "system_cpu_seconds": 0.88,
+          "user_cpu_seconds": 4.55
+        },
+        "exit": 0,
+        "host_available_minimum_kib": 47553144,
+        "resource_observations": 14
+      }
+    }
+  },
+  "producer_source": "b690ba4b1b52de6954d04fafe77504b3771343df",
+  "provider_provenance": {
+    "molsysmt_native_sha256": "c567789636c5b9d38baf445a05eeb6f41a26575ba26995331efcce001e610ed4",
+    "pharmacophoremt": "0.8.0+60.gb690ba4",
+    "providers": {
+      "ackredit": {
+        "source": "a95a95beece69748e1d5c5d936a7d4e58a1e786a",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "argdigest": {
+        "source": "81f1c55e59a00f5afa3d5469b43cb23fc53833fe",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "depdigest": {
+        "source": "5ef6b22c8dc1ddec99cf33f030d9ec70d693bc4b",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "molsysmt": {
+        "source": "be9aadc06bdb6e5ad2da3dcf35736a24d6ac0b44",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "pyunitwizard": {
+        "source": "e26492d6eace02d64307b99e214d533be41fffe6",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "smonitor": {
+        "source": "39b93d4de8c7ba4aa0f64a20c9c87ac973aebbaf",
+        "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "schema": "pharmacophoremt.dev.feature_reuse_measured_pair_receipt@1",
+  "scope": "one standalone measured pair and an untimed attribution replay",
+  "shared_comparison_reopened": true,
+  "shared_evidence": "/fast_data_2/MolI/pharmacophoremt/local_data/phmt-feature-reuse-measured-20261201.FbAMii"
+}

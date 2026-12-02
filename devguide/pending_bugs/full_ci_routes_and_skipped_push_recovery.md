@@ -69,10 +69,11 @@ and Python 3.14.10.
 
 ### Subsequent feature-reuse source checkpoint
 
-Source `d408f03` passed the 189-case focused selection and the original-input
-two-process pilot. Complete source and installed qualification for the later
-candidate remain pending.
-[Feature-reuse receipt](../feature_reuse_measurement.md#native-pilot-result--2026-12-01)
+Source `d408f03` passed the 189-case focused selection and original-input
+two-process pilot. Source `b690ba4` passed the 195-case focused selection,
+standalone measured pair and untimed attribution replay. Complete source
+and installed qualification for the later candidate remain pending.
+[Feature-reuse receipt](../feature_reuse_measurement.md#standalone-measurement-result--2026-12-01)
 
 ## Manual source and wheel receiving for 0.8.0 — 2026-11-28
 

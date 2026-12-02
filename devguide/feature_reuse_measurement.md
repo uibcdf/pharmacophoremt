@@ -2,10 +2,11 @@
 
 Owners LMMV/dprada; 2026-11-08 UTC;
 [#148](https://github.com/uibcdf/pharmacophoremt/issues/148), within #108/#95.
-This is a prospective computational experiment, **not an executed benchmark**.
-The existing [native equality experiment](feature_inventory_reuse.md) retains
-its original producer, six comparisons and limits. Its request counts and
-whole-command duration do not establish a speed improvement.
+The fixed declaration specifies the prospective 48-pair schedule. The
+[standalone result](#standalone-measurement-result--2026-12-01) records one
+measured pair outside that schedule. The earlier
+[native equality experiment](feature_inventory_reuse.md) retains its six
+comparisons and original limits.
 
 ## Fixed workload and offline control
 
@@ -107,9 +108,8 @@ All reports are in
 `/fast_data_2/MolI/pharmacophoremt/local_data/phmt-feature-reuse-pilot-20261201.VLkG3F/`.
 Reopening both shared arm files reproduced the comparison byte for byte.
 The pilot used explicit disabled attribution and produced zero timed
-samples. Next implement the timing and inventory-build accounting around
-the shared native query operation, then verify a measured pair and capture
-attribution in a separate session before considering the 48-pair schedule.
+samples. The [standalone measurement](#standalone-measurement-result--2026-12-01)
+subsequently instrumented the same workload and received attribution separately.
 [Pilot receipt](evidence/feature_reuse_pilot_20261201.json) ·
 [Forgejo #44](https://git.uibcdf.org/MolI/pharmacophoremt/issues/44)
 
@@ -141,6 +141,45 @@ reports. It checks the ordered queries and extraction records of both arms.
 The separate untimed attribution command opens an application-owned Ackredit
 session, replays the reused arm and verifies its native reports against the
 measured original before saving detached references and uses.
+
+### Standalone measurement result — 2026-12-01
+
+Source `b690ba4` ran the original CID 2244 workload in fresh and reused
+processes, in that order, with Python 3.14.10 and MolSysMT `be9aadc06`.
+The complete native reports matched. The aspirin self-query retained
+its checked pose with score 1. The caffeine cross-query retained an empty
+checked-pose list and 23 omitted mappings.
+
+| Observed cost | Fresh | Reused |
+| --- | ---: | ---: |
+| Outer source extractions | 2 | 1 |
+| First complete query wall time | 1.403989 s | 1.387735 s |
+| Second complete query wall time | 0.180946 s | 0.169240 s |
+| Total work wall time | 1.584935 s | 1.579311 s |
+| Total work process CPU time | 1.581261 s | 1.573703 s |
+| Whole command wall time | 5.44 s | 5.45 s |
+
+The fresh query intervals include both source extractions. The reused total
+adds its 22.337 ms inventory build to its two query intervals. The receipt
+retains preparation intervals and exact integer nanoseconds for both arms.
+The 5.624 ms difference in work wall time describes this one pair. Variation
+across process orders, workloads and repeats remains to be measured.
+
+A separate untimed run matched the measured reused reports. Ackredit
+captured 16 records and 49 contextual uses under the application session.
+All 195 focused tests passed with zero failures, errors or skips. Each
+arm stayed within 512 MiB, a 100% CPU quota, affinity to one logical CPU
+and 32 tasks. The cgroup memory peaks were 238,473,216 and 238,489,600
+bytes, respectively, with zero unit swap. All owned units closed.
+
+The retained reports and clocks are in
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-feature-reuse-measured-20261201.FbAMii/`.
+The comparison reopened byte for byte from the shared arm files. The current
+comparator also reproduced the earlier untimed receipt. Next implement the
+ordered 48-pair campaign and its incomplete-pair accounting, then verify the
+runner before scheduling the measured batch.
+[Measured pair receipt](evidence/feature_reuse_measured_pair_20261201.json) ·
+[Forgejo #44](https://git.uibcdf.org/MolI/pharmacophoremt/issues/44)
 
 ## Equivalent scientific work and timing boundary
 
