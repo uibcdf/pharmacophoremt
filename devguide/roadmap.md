@@ -55,7 +55,10 @@ prepared run is ready for the first-time participant.
 
 The internal Linux/Python 3.14 checkpoint for `4154352` passed the source
 suite, the focused L99A tests and seven controls on the exact owned wheel.
-[Candidate qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-validation-for-4154352--2026-12-01)
+The tested wheel and December PubChem3D rehearsal evidence are available
+to the maintainers in the shared data root.
+[Candidate qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-validation-for-4154352--2026-12-01) ·
+[Shared receiving](checkpoint.md#shared-development-data--2026-12-01)
 
 The native prepared-run API now exposes explicit argument controls for
 planning, recovery and result inspection. Binding checks and independent

@@ -55,6 +55,18 @@ qualifies the internal Linux/Python 3.14 source and owned wheel checkpoint.
 [Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41) ·
 [Ixtlilton coordination](https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1)
 
+### Shared wheel and validation evidence
+
+The group `moli-users` can read the tested wheel at
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-ci-4154352.FyYyei/artifacts/pharmacophoremt-0.8.0+52.g4154352-py3-none-any.whl`.
+The shared wheel retains the exact digest above. The sibling `evidence/`
+directory contains the retained Receptor events, source and installed
+JUnit XML, coverage XML, L99A JUnit XML, dependency check, provider
+fingerprints and stage outcomes. The receipt verifies each published copy
+against its producer. The original validation scope remains Linux x86_64
+and Python 3.14.10.
+[Shared receiving inventory](../evidence/shared_development_receiving_20261201.json)
+
 ## Manual source and wheel receiving for 0.8.0 — 2026-11-28
 
 The operator-authorized Ixtlilton turn exercised the internal `0.8.0` tag

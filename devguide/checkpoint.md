@@ -22,10 +22,18 @@ Two test FIFOs were omitted. The group-readable inventory is
 
 Use `phmt-pubchem3d-receiving-20261107-wmmlnn0j/attempt3/` under the data
 root for the historical participant exercise. All five required files were
-opened at the new location and match the original SHA-256 values. The
-December rehearsal and `4154352` wheel still need receiving from their
-producing environment. [Original PubChem3D exercise](pending_proposals/qualify_public_library_workflow.md#original-attempt3-receiving--2026-12-01) ·
-[Wheel receipt](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#manual-source-and-wheel-validation-for-4154352--2026-12-01)
+opened at the new location and match the original SHA-256 values.
+[Original PubChem3D exercise](pending_proposals/qualify_public_library_workflow.md#original-attempt3-receiving--2026-12-01)
+
+The exact validated `4154352` wheel and selected CI evidence are now in
+`phmt-ci-4154352.FyYyei/` under the shared root. The frozen December
+PubChem3D capsule and the saved browser, facilitator and session setup
+evidence are there under their original workspace names. All 87 copied
+files matched SHA-256, and both saved comparisons reproduced their
+recorded exports from the final shared paths.
+[Shared receiving inventory](evidence/shared_development_receiving_20261201.json) ·
+[Shared wheel](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#shared-wheel-and-validation-evidence) ·
+[Shared rehearsal](pending_proposals/qualify_public_library_workflow.md#shared-december-rehearsal)
 
 ## Resume here — 2026-11-28
 

@@ -53,6 +53,24 @@ and its observations remain pending.
 [Participant procedure](#verify-the-capsule-and-compare-the-two-runs) ·
 [Session sheet](#observe-the-participant-session)
 
+## Shared December rehearsal
+
+The December reproduction and its retained evidence are available to
+`moli-users` under `/fast_data_2/MolI/pharmacophoremt/local_data/`.
+The five capsule files are in
+`phmt-pubchem3d-source-recovery-20261201/recovered-pilot/`.
+The selected browser outputs are in
+`phmt-pubchem3d-fresh-view-20261201/pubchem3d_pilot/`, including the
+probe, measured controls, screenshot, export and saved native run.
+
+The facilitator comparison reopened from
+`phmt-pubchem3d-facilitator-20261201.xpDiHM/pair/` and the session setup
+comparison reopened from `phmt-pubchem3d-session-20261201.2PfhjS/`.
+Both reproduced their saved 69,146-byte JSONL and native receipt
+comparisons from those shared paths using `compare --rehearsal`.
+The `attempt3` participant session remains ready in its own folder.
+[Shared receiving inventory](../evidence/shared_development_receiving_20261201.json)
+
 ## Participant session setup rehearsal — 2026-12-01
 
 The historical capsule is readable from the shared project data root at
