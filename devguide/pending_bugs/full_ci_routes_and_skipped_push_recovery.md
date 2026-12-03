@@ -79,17 +79,26 @@ remain pending.
 [Feature-reuse receipt](../feature_reuse_measurement.md#campaign-verification-result--2026-12-01) ·
 [Read-only review](../feature_reuse_measurement.md#read-only-review-of-a-saved-campaign)
 
-### Internal 0.9.0 candidate
+## Manual source and wheel validation for 0.9.0 — 2026-12-03
 
-The candidate has 329 passing focused source tests and the exact 181L replay
-ledger. The frozen-candidate run will use the ordinary pytest configuration
-for the full source test suite. That selection includes the feature-reuse
-pilot, campaign and confirmation recovery modules. Run the other L99A
-modules as supplemental controls. After source validation, build from the
-private annotated 0.9.0 tag at the same SHA and exercise the corrected
-public operations from an isolated wheel installation. The `37d50d4` baseline
-and the 0.9.0 candidate require separate receipts.
-[Candidate and focused evidence](../plan_0_9_0.md#candidate-changes-and-focused-evidence) ·
+The Ixtlilton Linux/Python 3.14.10 run at `74d564f` passed 6,140 source
+cases, 244 subtests and 23 additional L99A cases. The JUnit comparison
+verified that the ordinary suite executed all 27 feature-reuse and
+confirmation-recovery cases once. Isolated installation verified the
+wheel version and import origins, then passed 64 cases covering the five
+fixes and existing installed entry points. Coverage was 91.24% of lines
+and 85.10% of branches across 131 files.
+
+The scratch move placed execution and the build on `/fast_data_2`. The
+unit used one CPU and one numerical thread, peaked at 1,601,556,480 bytes
+of RAM and 21 tasks, and used zero swap. It exited successfully after
+21 min 26 s and released the turn. Provider hashes matched before and
+after execution. Raw evidence and the exact wheel are in shared project
+data under `phmt-ci-090-20261203.UGB6UU/`.
+
+Forgejo's annotated internal 0.9.0 tag resolves to the tested commit. The
+`37d50d4` baseline retains its own validation record.
+[Validation and tag receipt](../evidence/manual_ci_090_20261203.json) ·
 [Internal Linux validation](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
 
 ## Manual source and wheel receiving for 0.8.0 — 2026-11-28

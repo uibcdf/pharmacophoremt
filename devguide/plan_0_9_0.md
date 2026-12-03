@@ -52,9 +52,11 @@ under new IDs and left the archived parent bytes intact. Raw JUnit, replay
 and compatibility evidence is retained with SHA-256 in the shared project
 data under `phmt-090-focused-20261202/`.
 
-The `0.9.0` candidate needs its own coordinated Linux/Python 3.14 source
-suite and installed-wheel receipt. The December 2 request for `37d50d4`
-remains the baseline. [Manual validation](pending_bugs/full_ci_routes_and_skipped_push_recovery.md)
+The December 3 Linux/Python 3.14 run passed the full candidate source suite
+and the isolated wheel checks. Forgejo's annotated `0.9.0` tag resolves to
+the validated commit `74d564f`. The December 2 request for `37d50d4` remains
+the baseline. [Validation receipt](evidence/manual_ci_090_20261203.json) ·
+[Forgejo tag](https://git.uibcdf.org/MolI/pharmacophoremt/src/tag/0.9.0)
 
 ## Implementation order and acceptance
 

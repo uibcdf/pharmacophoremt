@@ -46,10 +46,10 @@ contracts, issue state and original receipts prove narrower details. Dated old
 controls retain their exact source/provider/native identities. A correct cache,
 geometry, archive or build is not biological validation or public delivery.
 
-The latest internal tag is 0.8.0 at `60d1e01`. Public package delivery was last
-recorded at 0.4.0. The next internal source tag planned is 0.9.0.
+The latest internal tag is 0.9.0 at `74d564f`. Public package delivery was last
+recorded at 0.4.0.
 [0.8.0 validation](evidence/manual_ci_080_20261128.json) ·
-[0.9.0 plan](plan_0_9_0.md) ·
+[0.9.0 validation](evidence/manual_ci_090_20261203.json) ·
 [0.6.0 source-cut archive](release_0_6_0_source_cut.md)
 Both #103
 biological studies remain unfinished. Deliberate destination resumption now

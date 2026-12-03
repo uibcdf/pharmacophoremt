@@ -1,0 +1,116 @@
+{
+  "scope": "Internal Forgejo source tag with local Linux x86_64 / Python 3.14.10 source and wheel qualification",
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41",
+  "milestone_issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/42",
+  "site_coordination": "https://git.uibcdf.org/MolI/MolI-Infraestructura/issues/1",
+  "tag": "https://git.uibcdf.org/MolI/pharmacophoremt/src/tag/0.9.0",
+  "forgejo_tag_object_sha": "edc649c00f8343f9434531070faaf8c805c0ff6e",
+  "forgejo_peeled_tag_sha": "74d564fbe583df67eeaa97cb504c10b2c7278f59",
+  "raw_receipt_sha256": "92119584345d92eefddd219633e6a94e873b703929130c872df30dc6b8d4d878",
+  "version": "0.9.0",
+  "source_sha": "74d564fbe583df67eeaa97cb504c10b2c7278f59",
+  "private_build_tag_object_sha": "dc4d0c366fa6d66a48f2fc1ffdc70c5e164614a4",
+  "started": "2026-12-03 13:13:16 CST -0600",
+  "finished": "2026-12-03 13:34:41 CST -0600",
+  "source": {
+    "collected": 6140,
+    "deselected": 0,
+    "errors": 0,
+    "executed": 6140,
+    "failed": 0,
+    "not_executed": 0,
+    "passed": 6140,
+    "reruns": 0,
+    "skipped": 0,
+    "subtests": {
+      "passed": 244
+    },
+    "warnings": 44,
+    "xfailed": 0,
+    "xpassed": 0
+  },
+  "source_junit": {
+    "cases": 6140,
+    "error": 0,
+    "failure": 0,
+    "skipped": 0
+  },
+  "source_seconds": 1213.0522722940077,
+  "coverage": {
+    "branch-rate": 0.851,
+    "files": 131,
+    "line-rate": 0.9124
+  },
+  "ordinary_selection": {
+    "duplicates": 0,
+    "ordinary_passing_cases": {
+      "test_feature_reuse_campaign": 12,
+      "test_feature_reuse_pilot": 12,
+      "test_l99a_confirmation_resume": 3
+    }
+  },
+  "additional_l99a": {
+    "cases": 23,
+    "error": 0,
+    "failure": 0,
+    "skipped": 0
+  },
+  "installed": {
+    "cases": 64,
+    "error": 0,
+    "failure": 0,
+    "skipped": 0
+  },
+  "wheel": {
+    "bytes": 4700721,
+    "name": "pharmacophoremt-0.9.0-py3-none-any.whl",
+    "sha256": "db01204cf65fe0aa9100bfd2d594d7ce61fc1e8db5d97595a704688605b6adce"
+  },
+  "stages": {
+    "build-wheel": 0,
+    "dependency-check": 0,
+    "evidence-archive": 0,
+    "format": 0,
+    "install-wheel": 0,
+    "installed-dependency-check": 0,
+    "installed-smoke": 0,
+    "l99a": 0,
+    "lint": 0,
+    "ordinary-selection": 0,
+    "provider-fingerprints": 0,
+    "provider-parity": 0,
+    "report-index": 0,
+    "reporting": 0,
+    "source": 0,
+    "wheel-after-verification": 0
+  },
+  "shared_evidence": "/fast_data_2/MolI/pharmacophoremt/local_data/phmt-ci-090-20261203.UGB6UU",
+  "resources": {
+    "python": "3.14.10",
+    "pytest": "9.2.0",
+    "pytest_receptor": "1.2.0",
+    "limits": {
+      "cpu_affinity": [
+        7
+      ],
+      "memory_high_gib": 3,
+      "memory_max_gib": 4,
+      "swap": 0,
+      "tasks_max": 64,
+      "threads": 1
+    },
+    "systemd_unit": "phmt-090-manual-ci-20261203t131243.service",
+    "wall_seconds": 1285.657,
+    "memory_peak_bytes": 1601556480,
+    "swap_peak_bytes": 0,
+    "tasks_peak": 21,
+    "state_at_release": "inactive, cgroup removed"
+  },
+  "focused_181l_replay": {
+    "decisions": 192,
+    "changed_decisions": 0,
+    "static_matches": 16,
+    "ensemble_matches": 14,
+    "ledger_sha256": "34655dafb44dc9c3d16f72ed859983203dde235ce13b8e9fdb667d682f9eafc0"
+  }
+}

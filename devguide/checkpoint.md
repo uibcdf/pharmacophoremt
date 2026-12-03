@@ -297,13 +297,14 @@ older-Viewer compatibility cases, Chromium and the strict cookbook build.
 
 ### Next work
 
-The December 2 candidate implements all five reliability fixes for the
-internal 0.9.0 tag. The BindingMT 0.1 replay reproduced all 192 archived
-181L decisions. The three additional pytest modules now run in the ordinary
-source selection. The next action is the coordinated validation of the
-frozen candidate, followed by an installed wheel check from its private
-0.9.0 tag. The `37d50d4` manual CI request remains the baseline.
-[0.9.0 plan, issues and evidence](plan_0_9_0.md#candidate-changes-and-focused-evidence)
+Forgejo carries the internal 0.9.0 tag at the validated commit `74d564f`.
+The Linux/Python 3.14 run passed 6,140 source cases, 244 subtests, 23
+additional L99A cases and 64 isolated wheel cases. The BindingMT 0.1 replay
+reproduced all 192 archived 181L decisions. The run used the alternate
+scratch filesystem and its unit exited before the turn was released.
+The `37d50d4` baseline retains its separate request.
+[0.9.0 qualification](evidence/manual_ci_090_20261203.json) ·
+[Plan and follow-up](plan_0_9_0.md#other-workstreams)
 
 The full feature-reuse campaign completed 96 arms and found exact native
 equivalence in all 48 pairs. Reuse lowered work time in all 12 eight-query

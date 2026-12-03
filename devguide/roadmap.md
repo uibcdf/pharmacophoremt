@@ -8,9 +8,11 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
-The 0.9.0 candidate implements five fixes for pose decisions, retrospective
-query identity and export fidelity. The next internal tag follows complete
-source and isolated wheel validation. [0.9.0 candidate](plan_0_9_0.md)
+The internal 0.9.0 tag at `74d564f` delivers five fixes for pose decisions,
+retrospective query identity and export fidelity. Full Linux/Python 3.14 source
+and isolated wheel validation passed. The next usability increment is a
+working example from the installed package and an accurate ZINC capability
+diagnostic. [0.9.0 plan and delivery](plan_0_9_0.md)
 
 ## Addon acceptance after 0.7.0
 
