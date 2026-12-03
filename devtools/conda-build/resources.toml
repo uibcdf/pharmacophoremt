@@ -6,8 +6,11 @@ required_paths = [
   "site-packages/molsysviewer_pharmacophoremt/panels/__init__.py",
   "site-packages/molsysviewer_pharmacophoremt/panels/pharmacophore.py",
   "site-packages/molsysviewer_pharmacophoremt/payloads.py",
+  "site-packages/molsysviewer_pharmacophoremt/project.py",
+  "site-packages/molsysviewer_pharmacophoremt/recipes.py",
   "site-packages/molsysviewer_pharmacophoremt/render.py",
   "site-packages/molsysviewer_pharmacophoremt/runtime.py",
+  "site-packages/molsysviewer_pharmacophoremt/source_recipes.py",
   "site-packages/molsysviewer_pharmacophoremt/workspace.py",
   "site-packages/pharmacophoremt/__init__.py",
   "site-packages/pharmacophoremt/comparison.py",
@@ -36,6 +39,7 @@ required_paths = [
   "site-packages/pharmacophoremt/_private/arg_digestion/retrospective_run.py",
   "site-packages/pharmacophoremt/_private/arg_digestion/validation_results.py",
   "site-packages/pharmacophoremt/_private/arg_digestion/viewer_overlay.py",
+  "site-packages/pharmacophoremt/_private/arg_digestion/zinc.py",
   "site-packages/pharmacophoremt/_private/arg_digestion/argument/cation_mapping.py",
   "site-packages/pharmacophoremt/_private/arg_digestion/argument/center.py",
   "site-packages/pharmacophoremt/_private/arg_digestion/argument/description.py",
@@ -212,6 +216,7 @@ required_paths = [
   "site-packages/pharmacophoremt/screening/scoring.py",
   "site-packages/pharmacophoremt/screening/virtual_screening.py",
   "site-packages/pharmacophoremt/validation/__init__.py",
+  "site-packages/pharmacophoremt/validation/evidence.py",
   "site-packages/pharmacophoremt/validation/loo.py",
   "site-packages/pharmacophoremt/validation/metrics.py",
   "site-packages/pharmacophoremt/validation/retrospective.py",
@@ -600,7 +605,7 @@ sha256 = "d9aed488c9610e278b5bfc6b9da3858b476dbf37c8266737f41149703a41d99a"
 [[installed_tests.support.files]]
 source = "phmt_test_support/feature_reuse_experiment.py"
 target = "phmt_test_support/feature_reuse_experiment.py"
-sha256 = "96bba5fcc9a833909760759dcf10b565564e78394da94c9cce3ea613dd0d6f12"
+sha256 = "dc2056c963cc331854032346d0dda5a54f3a7d63ec3bfc444392cb87e50bda80"
 
 [[installed_tests.support.files]]
 source = "phmt_test_support/feature_archive_export.py"

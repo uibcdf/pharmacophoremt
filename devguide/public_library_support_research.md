@@ -122,10 +122,11 @@ it is not an accepted public API or release schedule.
 
 ## Current implementation and ownership limits
 
-Repository inspection finds a real gap: [ZincDownloader](../pharmacophoremt/data/zinc.py)
-currently calculates tranche-bin indices, prints a download message and returns
-a directory. It performs no HTTP acquisition or manifest validation. It must not
-be described as working public-library support.
+The original [ZincDownloader](../pharmacophoremt/data/zinc.py) calculated
+tranche-bin indices, printed a download message and returned an empty
+directory. Current development raises `NotImplementedError` at the same
+entry point and directs the caller to the prepared-input workflow.
+[Chemical-library guide](../docs/content/user/chemical_libraries.md)
 
 [VirtualScreening.run](../pharmacophoremt/screening/virtual_screening.py) materializes
 the complete iterable; prepared-native evaluators exist, but this is not a

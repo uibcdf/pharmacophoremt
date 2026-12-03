@@ -39,3 +39,5 @@ conda create -n pharmacophoremt --strict-channel-priority -c uibcdf -c conda-for
 ```
 
 See [installation and qualification scope](docs/content/about/installation.md).
+For a first exercise from the development installation, try the
+[bundled native query](docs/content/user/index.md#try-the-bundled-query).

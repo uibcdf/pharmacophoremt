@@ -101,6 +101,23 @@ Forgejo's annotated internal 0.9.0 tag resolves to the tested commit. The
 [Validation and tag receipt](../evidence/manual_ci_090_20261203.json) ·
 [Internal Linux validation](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41)
 
+### First-use exercise after 0.9.0
+
+The bundled query round-trips through the native file API in a development
+checkout. The packaged Pharmer sample remains readable. The ZINC entry
+point raises an unavailable-acquisition diagnostic without creating a
+destination directory. Thirty-one focused source cases passed on Python
+3.14.10, including the two ZINC argument-control modes.
+
+The distribution inventory now declares the new ZINC contract and the
+four previously omitted validation and addon modules. Its staged helper
+checksum matches the tracked feature-reuse helper from `b690ba4`.
+Twenty-seven distribution-contract cases and 35 subtests passed with the
+immutable suite SDK `1c248b67`. Seventeen feature-reuse controls passed
+in a separate process. The local installed-wheel check awaits Ixtlilton
+admission. [First-use guide](../../docs/content/user/index.md#try-the-bundled-query) ·
+[Public-library workstream](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38)
+
 ## Manual source and wheel receiving for 0.8.0 — 2026-11-28
 
 The operator-authorized Ixtlilton turn exercised the internal `0.8.0` tag

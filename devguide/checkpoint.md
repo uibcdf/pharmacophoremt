@@ -306,6 +306,15 @@ The `37d50d4` baseline retains its separate request.
 [0.9.0 qualification](evidence/manual_ci_090_20261203.json) ·
 [Plan and follow-up](plan_0_9_0.md#other-workstreams)
 
+Development restores the bundled two-site query and its packaged Pharmer
+sample path. The legacy ZINC entry point reports acquisition as unavailable
+and directs callers to prepared screening. Source and distribution-contract
+checks passed. The next validation runs the two entry points from a freshly
+installed local wheel.
+[First-use example](../docs/content/user/index.md#try-the-bundled-query) ·
+[Chemical-library scope](../docs/content/user/chemical_libraries.md) ·
+[Validation status](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#first-use-exercise-after-090)
+
 The full feature-reuse campaign completed 96 arms and found exact native
 equivalence in all 48 pairs. Reuse lowered work time in all 12 eight-query
 pairs and 11 of 12 two-query pairs. Twelve untimed attribution replays

@@ -5,6 +5,24 @@ Start with [installation](../about/installation.md) and
 explicitly prepared molecular systems or cached pharmacophoric observations.
 Choose the scientific route that matches the inputs you already have.
 
+## Try the bundled query
+
+With a current development installation, save and recover a small query
+without downloading molecular data.
+
+```python
+from pharmacophoremt import demo, io
+
+io.to_json(demo.pharmacophore, "example-query.json")
+query = io.load("example-query.json")
+print([site.features for site in query.interaction_sites])
+# [['hydrophobicity'], ['hb acceptor']]
+```
+
+The query contains two synthetic spheres for inspecting native model fields.
+The [reference-ligand recipe](../cookbook/reference_ligand.md) shows how to
+construct and evaluate a query using a prepared ligand.
+
 ## Choose a modeling route
 
 | Your starting point | Where to begin |

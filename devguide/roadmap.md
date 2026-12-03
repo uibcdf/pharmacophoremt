@@ -10,9 +10,11 @@ The active workspace is `MolI_dev@3.14`.
 
 The internal 0.9.0 tag at `74d564f` delivers five fixes for pose decisions,
 retrospective query identity and export fidelity. Full Linux/Python 3.14 source
-and isolated wheel validation passed. The next usability increment is a
-working example from the installed package and an accurate ZINC capability
-diagnostic. [0.9.0 plan and delivery](plan_0_9_0.md)
+and isolated wheel validation passed. Development now has a bundled native
+query example and an explicit ZINC acquisition diagnostic. The next
+usability check runs both entry points from an isolated wheel.
+[0.9.0 plan and delivery](plan_0_9_0.md) ·
+[Bundled query exercise](../docs/content/user/index.md#try-the-bundled-query)
 
 ## Addon acceptance after 0.7.0
 
@@ -2020,7 +2022,7 @@ The user requests both retrospective validation and new-library screening, with
 powerful and friendly public-library management. The [primary-source provider
 research](public_library_support_research.md) proposes discovery, activity-reference,
 repurposing, natural-product and benchmark support through a common reproducible
-workflow. Current ZINC acquisition is a stub and current batch screening
+workflow. ZINC acquisition is unavailable and current batch screening
 materializes inputs; no functioning multi-provider library service is claimed.
 Prioritize bounded acquisition/import, manifest replay, provider-owned molecular
 collection/preparation and incremental screening before advertising a connector.

@@ -1,8 +1,10 @@
-import os
 import string
+from os import fspath
 
 from argdigest import arg_digest
 from smonitor import signal
+
+from pharmacophoremt._private.arg_digestion.zinc import CONFIG
 
 # ZINC Tranche mapping definitions (Rescued from legacy)
 MW_BINS = [200, 250, 300, 325, 350, 375, 400, 425, 450, 500, 550]
@@ -18,23 +20,16 @@ PREDEFINED_SUBSETS = {
 
 
 class ZincDownloader:
-    """
-    Downloader for ZINC database tranches.
-    """
+    """Legacy ZINC entry point for an unavailable acquisition route."""
 
-    def __init__(self, download_path="./zinc_data"):
+    @arg_digest(config=CONFIG)
+    def __init__(self, download_path="./zinc_data", *, skip_digestion=False):
+        """Remember a destination path without creating a directory."""
+        fspath(download_path)
         self.download_path = download_path
-        if not os.path.exists(self.download_path):
-            os.makedirs(self.download_path)
-
-    def _get_bin_index(self, value, bins):
-        for i, b in enumerate(bins):
-            if value <= b:
-                return i
-        return len(bins) - 1
 
     @signal(tags=["data", "zinc", "download"])
-    @arg_digest(type_check=True)
+    @arg_digest(config=CONFIG)
     def download_subset(
         self,
         mw_range=(200, 500),
@@ -42,21 +37,8 @@ class ZincDownloader:
         file_format="smi",
         skip_digestion=False,
     ):
-        """
-        Download a subset of ZINC molecules based on MW and LogP.
-        """
-        mw_start = self._get_bin_index(mw_range[0], MW_BINS)
-        mw_end = self._get_bin_index(mw_range[1], MW_BINS)
-        logp_start = self._get_bin_index(logp_range[0], LOGP_BINS)
-        logp_end = self._get_bin_index(logp_range[1], LOGP_BINS)
-
-        # This is a simplified version of the rescued logic
-        # In a full implementation, we'd iterate over the exact tranche names
-        # like 'AA', 'BA', etc., as per the legacy dictionaries.
-
-        print(
-            f"Downloading ZINC tranches for MW index {mw_start}-{mw_end} and LogP index {logp_start}-{logp_end}"
+        """Raise `NotImplementedError` for the unavailable ZINC acquisition."""
+        raise NotImplementedError(
+            "ZINC acquisition is unavailable in PharmacophoreMT. "
+            "Supply a prepared collection to the prepared screening API."
         )
-        # (Rest of download logic using requests...)
-
-        return self.download_path
