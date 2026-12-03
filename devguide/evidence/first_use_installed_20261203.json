@@ -1,0 +1,26 @@
+{
+  "source_sha": "ed27a772b9317227500e1ea13cfa82939b769852",
+  "scope": "First-use development wheel on Ixtlilton Linux/Python 3.14.10",
+  "wheel": {
+    "name": "pharmacophoremt-0.9.0+2.ged27a77-py3-none-any.whl",
+    "sha256": "b632ffa7df51b8146a20373da3506c9ecd1d79f9e633a4d0fc8a4be452abb5a4",
+    "version": "0.9.0+2.ged27a77"
+  },
+  "installed_checks": {
+    "module_and_metadata_version_match": true,
+    "modules_and_pharmer_sample_loaded_from_isolated_installation": true,
+    "selector": "tests/test_first_use.py",
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "unit": "phmt-first-use-20261203t143421.service",
+  "runtime_seconds": 7.27,
+  "peak_memory_mib": 150.5,
+  "swap_bytes": 0,
+  "exit_status": 0,
+  "cgroup_state_at_release": "removed",
+  "shared_archive": "/fast_data_2/MolI/pharmacophoremt/local_data/phmt-first-use-20261203.wrqc8u",
+  "archive_manifest_sha256": "cf0c5440a1659844009d443b8d70b827e17e6d9db0f2a692ebfd54546dfbb2e3",
+  "issue": "https://git.uibcdf.org/MolI/pharmacophoremt/issues/41"
+}

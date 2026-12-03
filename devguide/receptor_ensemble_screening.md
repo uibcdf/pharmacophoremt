@@ -1710,6 +1710,12 @@ associated methods can be used to complete the label review.
 [Malmstrom and Watowich, Table 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC3145410/#T4) ·
 [Morton et al., publisher record](https://pubs.acs.org/doi/10.1021/bi00027a006)
 
+On December 3 the publisher still required access to view the PDF. PubMed
+provided the abstract. The original table rows and associated methods remain
+pending for all four compounds.
+[ACS article](https://pubs.acs.org/doi/10.1021/bi00027a006) ·
+[PubMed record](https://pubmed.ncbi.nlm.nih.gov/7612598/)
+
 A single RCSB holdings query returned all ten indole accessions `29NF`–`29NO`
 with `HPUB`, update `2026_47`. The follow-up geometry check remains pending
 their release. The confirmatory phenotype labels remain pending the original

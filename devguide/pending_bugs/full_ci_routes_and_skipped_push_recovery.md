@@ -114,8 +114,13 @@ four previously omitted validation and addon modules. Its staged helper
 checksum matches the tracked feature-reuse helper from `b690ba4`.
 Twenty-seven distribution-contract cases and 35 subtests passed with the
 immutable suite SDK `1c248b67`. Seventeen feature-reuse controls passed
-in a separate process. The local installed-wheel check awaits Ixtlilton
-admission. [First-use guide](../../docs/content/user/index.md#try-the-bundled-query) ·
+in a separate process. The Ixtlilton turn built and installed the exact
+development wheel from `ed27a77`. All three first-use cases passed.
+The modules and Pharmer sample resolved inside the isolated installation,
+and the module and distribution metadata both reported `0.9.0+2.ged27a77`.
+The unit finished in 7.27 seconds and released the turn.
+[Installed-wheel receipt](../evidence/first_use_installed_20261203.json) ·
+[First-use guide](../../docs/content/user/index.md#try-the-bundled-query) ·
 [Public-library workstream](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38)
 
 ## Manual source and wheel receiving for 0.8.0 — 2026-11-28

@@ -11,10 +11,11 @@ The active workspace is `MolI_dev@3.14`.
 The internal 0.9.0 tag at `74d564f` delivers five fixes for pose decisions,
 retrospective query identity and export fidelity. Full Linux/Python 3.14 source
 and isolated wheel validation passed. Development now has a bundled native
-query example and an explicit ZINC acquisition diagnostic. The next
-usability check runs both entry points from an isolated wheel.
+query example and an explicit ZINC acquisition diagnostic. Both entry
+points passed their checks from the isolated development wheel at `ed27a77`.
 [0.9.0 plan and delivery](plan_0_9_0.md) ·
-[Bundled query exercise](../docs/content/user/index.md#try-the-bundled-query)
+[Bundled query exercise](../docs/content/user/index.md#try-the-bundled-query) ·
+[Installed-wheel receipt](evidence/first_use_installed_20261203.json)
 
 ## Addon acceptance after 0.7.0
 

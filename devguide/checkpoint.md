@@ -309,11 +309,12 @@ The `37d50d4` baseline retains its separate request.
 Development restores the bundled two-site query and its packaged Pharmer
 sample path. The legacy ZINC entry point reports acquisition as unavailable
 and directs callers to prepared screening. Source and distribution-contract
-checks passed. The next validation runs the two entry points from a freshly
-installed local wheel.
+checks passed, along with the three first-use cases from the isolated
+development wheel at `ed27a77`. The next scientific action is to receive the
+original Morton assay rows and methods for the four L99A compounds below.
 [First-use example](../docs/content/user/index.md#try-the-bundled-query) ·
 [Chemical-library scope](../docs/content/user/chemical_libraries.md) ·
-[Validation status](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#first-use-exercise-after-090)
+[Installed-wheel receipt](evidence/first_use_installed_20261203.json)
 
 The full feature-reuse campaign completed 96 arms and found exact native
 equivalence in all 48 pairs. Reuse lowered work time in all 12 eight-query
