@@ -310,8 +310,7 @@ Development restores the bundled two-site query and its packaged Pharmer
 sample path. The legacy ZINC entry point reports acquisition as unavailable
 and directs callers to prepared screening. Source and distribution-contract
 checks passed, along with the three first-use cases from the isolated
-development wheel at `ed27a77`. The next scientific action is to receive the
-original Morton assay rows and methods for the four L99A compounds below.
+development wheel at `ed27a77`.
 [First-use example](../docs/content/user/index.md#try-the-bundled-query) ·
 [Chemical-library scope](../docs/content/user/chemical_libraries.md) ·
 [Installed-wheel receipt](evidence/first_use_installed_20261203.json)
@@ -324,17 +323,17 @@ Keep in-memory reuse for repeated queries. Evaluate persistence against a
 representative collection and its complete build and retrieval costs.
 [Campaign result and evidence](feature_reuse_measurement.md#full-campaign-result--2026-12-02)
 
-Receive the original Morton et al. L99A assay tables and review the four
-priority aromatic nondetections by identity, endpoint and conditions.
-Once both assay classes are independently admitted, prepare the frozen
-panel and run the bound comparison on the six receptors. The driver now
-resumes at the compound boundary and retains the original decisions,
-timings and attribution.
-Revisit the open indole structures on release.
-[Independent assay intake](receptor_ensemble_screening.md#independent-l99a-assay-intake--2026-12-01) ·
-[Morton follow-up](receptor_ensemble_screening.md#morton-assay-follow-up--2026-12-01) ·
-[Checkpoint recovery](receptor_ensemble_screening.md#confirmatory-checkpoint-recovery--2026-12-01) ·
-[Confirmatory binding and execution](receptor_ensemble_screening.md#confirmatory-receptor-binding-and-paired-execution--2026-12-01)
+The independent L99A comparison completed 1,344 evaluations of seven
+aromatic compounds across six series. Confinement preserved all three
+binder calls and left all four Morton nondetections positive in each arm.
+The two deposited indole poses from Spiliopoulou et al. fit their own holo,
+apo and `181L` envelopes. Preserve the evaluated panel and use deposited
+ligands with receptor-state assignments when choosing the next challenge.
+Extend the indole geometry challenge to the reported open state when
+RCSB releases `29NF`–`29NO`.
+[Morton primary assay review](receptor_ensemble_screening.md#morton-primary-assay-review--2026-12-04) ·
+[Independent confirmation](receptor_ensemble_screening.md#independent-confirmation-of-ligand-confinement--2026-12-04) ·
+[Crystallographic indole challenge](receptor_ensemble_screening.md#crystallographic-indole-pose-challenge--2026-12-04)
 
 The first-time participant session under Forgejo #38 is on hold at the
 maintainer's direction. Its separate run from the verified `attempt3`

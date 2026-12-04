@@ -123,19 +123,21 @@ ranking estimates with paired intervals that include zero. The envelope
 development trial preserved nine binder hits in both arms and removed one
 positive ensemble nondetection. The independent panel intake and the
 Kamenik thermal identity review reserved nine binders from seven series.
-The Graves supplement corroborates the four priority aromatic
-nondetections. Their original assay conditions still await Morton. The
-confirmatory route can check a reviewed manifest and prepare the matched
-poses and assignments. The native control verified binding all six frozen
-receptors and recording both baseline and confinement decisions. A resumed
-control reproduced all 384 decisions and kept the saved compound's timings
-and attribution.
+The independent aromatic panel combines three binders with four
+nondetections from Morton's original assay. All seven compound-level
+calls remained positive with confinement in both the static and ensemble
+arms. The observed indole poses from two recent complexes fit both the
+holo and apo convex envelopes. The next challenge should compare
+recovery of experimentally observed ligands across receptor states.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
 [Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01) ·
 [Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01) ·
 [Independent assay intake](receptor_ensemble_screening.md#independent-l99a-assay-intake--2026-12-01) ·
 [Thermal identity review](receptor_ensemble_screening.md#kamenik-thermal-identity-review--2026-12-01) ·
 [Nondetection cross-reference](receptor_ensemble_screening.md#graves-nondetection-cross-reference--2026-12-01) ·
+[Morton primary assay review](receptor_ensemble_screening.md#morton-primary-assay-review--2026-12-04) ·
+[Independent confirmation](receptor_ensemble_screening.md#independent-confirmation-of-ligand-confinement--2026-12-04) ·
+[Crystallographic indole challenge](receptor_ensemble_screening.md#crystallographic-indole-pose-challenge--2026-12-04) ·
 [Confirmatory panel preparation](receptor_ensemble_screening.md#confirmatory-panel-preparation--2026-12-01) ·
 [Confirmatory binding and execution](receptor_ensemble_screening.md#confirmatory-receptor-binding-and-paired-execution--2026-12-01) ·
 [Checkpoint recovery](receptor_ensemble_screening.md#confirmatory-checkpoint-recovery--2026-12-01) ·

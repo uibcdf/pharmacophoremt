@@ -167,11 +167,11 @@ preserve existing file contents and leave a new destination uncreated.
 ## Other workstreams
 
 - **L99A selectivity.** The static and six-receptor arms each called four of
-  four binders and fourteen of fifteen assay nondetections positive. Obtain
-  the original Morton assay rows and conditions for the four priority
-  aromatics. Once the labels are defensible, freeze an independent cohort
-  and run the planned comparison. This scientific milestone can progress
-  independently of the internal tag. [Experimental intake](receptor_ensemble_screening.md#morton-assay-follow-up--2026-12-01) · [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+  four binders and fourteen of fifteen assay nondetections positive.
+  The independent seven-compound comparison found the same binary calls
+  with and without the confinement filter. Use deposited complexes with
+  experimentally assigned receptor states to design the next challenge.
+  [Independent confirmation](receptor_ensemble_screening.md#independent-confirmation-of-ligand-confinement--2026-12-04) · [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
 - **First use and scale.** The next usability work is a working installed
   demo and an accurate capability diagnostic for ZINC. The participant
   session with the prepared PubChem3D capsule remains deferred. A persistent

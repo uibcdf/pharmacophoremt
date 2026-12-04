@@ -1721,3 +1721,149 @@ with `HPUB`, update `2026_47`. The follow-up geometry check remains pending
 their release. The confirmatory phenotype labels remain pending the original
 assay evidence.
 [RCSB holdings query](https://data.rcsb.org/rest/v1/holdings/status?ids=29NF,29NG,29NH,29NI,29NJ,29NK,29NL,29NM,29NN,29NO)
+
+## Morton primary assay review — 2026-12-04
+
+The maintainer supplied access to the original 12-page PDF from Nauta.
+The reviewed copy had SHA-256
+`03d4603409fb5cf91af83997bc0c1ee11f5f04e1a2b73bf40b54f04de565ed8f`.
+Table 1(b), printed page 8566, confirms the four priority workbook rows as
+binding nondetections in the L99A thermal-shift assay.
+[Morton, Baase and Matthews, 1995](https://doi.org/10.1021/bi00027a006)
+
+| Workbook row | Name in Morton Table 1(b) | Series |
+| ---: | --- | --- |
+| 89 | Furan | Furan |
+| 100 | 2,5-Dimethylfuran | Furan |
+| 102 | 2,1-Benzisoxazole | 2,1-Benzisoxazole |
+| 115 | Azulene | Azulene |
+
+Workbook row 102 uses *2,1-benzoxazole*. PubChem CID 67498 records both
+names for the workbook InChIKey `FZKCAHQKNJXICB-UHFFFAOYSA-N`. The
+distinct 1,2-benzisoxazole appears in Table 1(a) with a maximum melting
+temperature increase of 0.4 °C.
+[PubChem CID 67498](https://pubchem.ncbi.nlm.nih.gov/compound/67498)
+
+The methods on page 8565 describe monitoring thermal unfolding by
+circular dichroism at 223 nm in 20 mM potassium phosphate and 25 mM KCl
+at pH 3.01. The table leaves ΔTm, test concentrations and detection limits
+unreported for these four compounds. The authors identify optical
+transparency, solubility, weak association and ΔTm measurement error as
+detection constraints. The separate calorimetry experiment at pH 5.5 and
+29 °C quantified 16 selected binders (Table 2, page 8567).
+
+The four rows are eligible for panel review as `binding_not_detected`
+with this assay context. They cover three typed series and share one
+primary assay. The next step is to assemble the confirmatory panel from
+the reviewed positives and nondetections, check the series against the
+frozen protocol and freeze the manifest before pose preparation.
+[Independent intake](#independent-l99a-assay-intake--2026-12-01) ·
+[Panel preparation](#confirmatory-panel-preparation--2026-12-01)
+
+## Independent confirmation of ligand confinement — 2026-12-04
+
+The frozen aromatic panel contains benzofuran (`182L`), indene (`183L`),
+the Kamenik thermal binder `ZINC33947720` and the four Morton
+nondetections. The receptor hypothesis requires an aromatic feature, so
+the six binders without aromatic participants in the intake remain scope
+controls. The checked manifest has seven compound identities in six
+typed series, disjoint from the previously used compound and geometry
+series. The two furans share one series. The panel is a compound-level
+comparison of selected examples under their reported experimental
+conditions.
+[Morton, Table 1(b)](https://doi.org/10.1021/bi00027a006) ·
+[Kamenik et al., Table 1](https://doi.org/10.1073/pnas.2106195118)
+
+Both arms completed all 672 evaluations, 96 per compound and 16 per
+ensemble slot per compound. Each arm called all three binders and all
+four nondetections positive before and after applying confinement. The
+filter removed two poses of `ZINC33947720` in each arm and left one hit
+in each. No nondetection pose was vetoed. The result fails the predefined
+criterion of reducing positive nondetections while preserving binder hits.
+Treat this panel as evaluated when choosing data for the next hypothesis.
+
+| Compound | Static matches, baseline → confined | Ensemble matches, baseline → confined |
+| --- | ---: | ---: |
+| Benzofuran | 7 → 7 | 6 → 6 |
+| Indene | 7 → 7 | 6 → 6 |
+| `ZINC33947720` | 3 → 1 | 3 → 1 |
+| Furan | 6 → 6 | 6 → 6 |
+| 2,5-Dimethylfuran | 3 → 3 | 3 → 3 |
+| 2,1-Benzisoxazole | 6 → 6 | 5 → 5 |
+| Azulene | 5 → 5 | 5 → 5 |
+
+The group-readable run archive is
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-l99a-confirmatory-20261204.jKHOtZPO/`.
+It includes the original frozen receptor bundle, the manifest, generated
+poses, all decisions, timings and attribution. `SHA256SUMS` binds its 71
+files with digest `97438690fcdeec2ecdd6221a7fe5de2150916851dd90fc93d79814c98f806867`.
+The aromatic panel digest is
+`28860c7f5da6d08cc697e6f553df0ebf867f4a2c3b89857d153c7d800bb27159`.
+An independent ledger readback verified the report and input digests,
+compound identities, pose order and receptor slots for all 1,344 decisions.
+
+The source code was `faf2f65ece1f51d64a9b72078966639741059575`, with
+Python 3.14.10 from `MolI_dev@3.14` and editable local providers. Serial
+execution used logical CPU 7, one numerical thread, nice 19, idle I/O
+priority, a 3 GiB address-space limit and a 180 s wall limit. Pose
+preparation took 4.58 s at peak RSS 284,796 KiB. Evaluation took 39.90 s
+at peak RSS 410,172 KiB. The saved execution record includes the driver
+and provider identities.
+
+From the checkout in the development environment, set `archive` to the
+shared run directory and choose a new output directory for replay.
+
+```bash
+python -m devtools.run_l99a_confirmation "$archive/inputs/frozen" \
+  "$archive/panel.json" "$archive/poses" "$archive/plan.json" \
+  confirmatory-replay --panel-sha256 "$(cat "$archive/panel.sha256")"
+```
+
+## Crystallographic indole pose challenge — 2026-12-04
+
+The two indole poses deposited by Spiliopoulou et al. test whether the
+confinement rule retains directly observed ligand geometries. For each
+complex, map the same 35 receptor atoms from `181L` by chain, residue
+number, residue name and atom name. Evaluate the nine deposited indole
+heavy atoms in the hull of the mapped holo structure. Also evaluate the
+same coordinates after fitting 150 common Cα atoms outside residues
+107–115 against the matched apo crystal and the original `181L` receptor.
+The historical `185L` indole geometry provides a reference for the same
+compound. All structures used chain A and alternate location A for the
+protein.
+[Spiliopoulou et al., Figure 6](https://doi.org/10.1038/s42004-025-01784-9) ·
+[9R4F](https://www.rcsb.org/structure/9R4F) ·
+[9R4G](https://www.rcsb.org/structure/9R4G) ·
+[9R4H](https://www.rcsb.org/structure/9R4H)
+
+| Indole structure | Own holo hull | Apo `9R4F` hull | `181L` hull |
+| --- | ---: | ---: | ---: |
+| `9R4G`, 1 s | −0.323 Å | −0.262 Å | −0.240 Å |
+| `9R4H`, 10 s | −0.280 Å | −0.162 Å | −0.141 Å |
+| `185L`, historical | −0.285 Å | −0.221 Å | −0.201 Å |
+
+The cells give the largest signed offset of any heavy-atom center from
+the hull planes. All centers are inside all three hulls for the evaluated
+poses. The measured displacement of the F helix in the two recent
+complexes is compatible with the apo and original receptor hulls under
+this criterion. The challenge evaluates deposited positions and tests
+geometric containment. Its inputs, executable receiver and result are in
+the same archive. `indole.json` has digest
+`e8f9bb8274ee29830d3b7fa43952c48a5c6932793c14f508f8b033e90842843c`.
+It took 5.07 s with peak RSS 424,440 KiB on one logical CPU.
+
+```bash
+PYTHONPATH="$PWD" python "$archive/check_indole_poses.py" \
+  "$archive/inputs/frozen" "$archive/inputs/indole"
+```
+
+On December 4, RCSB still returned `HPUB` for all ten entries
+`29NF`–`29NO` from the room-temperature serial follow-up. When the models
+are available, extend the same deposited-pose test to the reported open
+state and keep all time points grouped under indole. Kamenik's confirmed
+state-specific complexes offer a complementary target for comparing
+ligand recovery across receptor states. Keep the earlier geometry controls
+and compared compounds identified when selecting a new evaluation set.
+[RCSB holdings example](https://data.rcsb.org/rest/v1/holdings/status/29NF) ·
+[Serial crystallography follow-up](https://doi.org/10.64898/2026.03.26.714466) ·
+[Kamenik et al., receptor-state assignments](https://doi.org/10.1073/pnas.2106195118)
