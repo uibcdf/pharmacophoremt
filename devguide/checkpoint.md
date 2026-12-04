@@ -48,9 +48,13 @@ relocated paths and records their checksums. Its SHA-256 is
 
 The checkout retained compatibility symlinks for historical paths. The
 allocated size of `build/` went from 7,250,898,944 to 174,039,040 bytes,
-freeing about 6.6 GiB. The remaining data include 19 private browser profile
-directories. Readback verified 87 existing checksums and reopened the L99A
-pose and the three PubChem3D `attempt3` structures from their shared paths.
+freeing about 6.6 GiB. Readback verified 87 existing checksums and reopened
+the L99A pose and the three PubChem3D `attempt3` structures from their shared
+paths. A follow-up distinguished 11 private browser profile directories
+from eight identical `chrome-local` launchers. The launchers now share one
+file on the shared volume with the original archive paths and SHA-256
+`179643a01db8c1b3f2fc4dd47dcb5c4ff03876e0a5f7332340fb9c334dbac50a`.
+The private profile directories remain in the checkout.
 Use the shared data paths in a fresh clone and create new retained runs
 under the shared root with `moli-users` access.
 [Shared validation data workflow](validation_collection.md#shared-validation-data-on-ixtlilton)
