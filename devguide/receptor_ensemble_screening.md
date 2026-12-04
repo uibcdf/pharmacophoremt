@@ -1867,3 +1867,74 @@ and compared compounds identified when selecting a new evaluation set.
 [RCSB holdings example](https://data.rcsb.org/rest/v1/holdings/status/29NF) ·
 [Serial crystallography follow-up](https://doi.org/10.64898/2026.03.26.714466) ·
 [Kamenik et al., receptor-state assignments](https://doi.org/10.1073/pnas.2106195118)
+
+## Deposited poses across receptor states — 2026-12-04
+
+Test the original aromatic-site hypothesis on one deposited ligand pose
+for each cavity state reported by Kamenik et al. The three controls are
+`7LOD` (closed), `7LOG` (intermediate) and `7LX6` (open). Evaluate each
+pose first against its own crystal receptor, then against the Merski
+references `4W52` (closed), `4W57` (intermediate) and `4W59` (open).
+`7LOD` supported the earlier development panel, `7LOG` appeared in the
+earlier comparison and `7LX6` in upstream geometry checks. Their status
+is diagnostic.
+[Kamenik et al., Table 1 and Figure 4](https://doi.org/10.1073/pnas.2106195118) ·
+[Merski et al., cavity states](https://doi.org/10.1073/pnas.1500806112)
+
+Reconstruct the ligand graph from the wwPDB Chemical Component Dictionary
+and verify its InChIKey. Use the deposited coordinates of each heavy
+atom by exact CCD atom name. Fit all six receptors to `181L` using the
+150 common chain A Cα atoms outside F-helix residues 107–115. Apply the
+same rigid transform to each source pose for all its evaluations. Choose
+the maximum-occupancy protein alternate per residue for Kamenik's
+complexes and alternate A in the references. The `7LOD` F-helix branch
+uses alternate C at occupancy 0.63. The `7LOG` F-helix branch uses
+alternate A at 0.92. Retain alternate choices in the receipt.
+
+All queries share the original essential aromatic disk, with radius
+`0.40 nm` and maximum normal angle 30°. Each query uses 35 protein
+exclusion spheres of radius `0.12 nm`. These use identical atom keys in
+the aligned deposits, with protein atoms selected before query construction.
+Use the native evaluator to record the aromatic assignment and each
+protein–ligand exclusion clash. Independently recompute every sphere
+distance from the saved query and pose coordinates.
+
+| Deposited pose | Own receptor | Closed `4W52` | Intermediate `4W57` | Open `4W59` |
+| --- | --- | --- | --- | --- |
+| `7LOD`, closed | Match | Match | Match | Match |
+| `7LOG`, intermediate | Match | Match | Match | Match |
+| `7LX6`, open | Match | 3 clashes | 4 clashes | Match |
+
+The aromatic site was assigned in all 12 evaluations. Val111 accounts
+for all seven clash pairs, from CB and CG1 in `4W52` and CB, CG1 and
+CG2 in `4W57`. For `7LX6`, the closest ligand-to-exclusion center
+distances are 0.057 nm (closed), 0.094 nm (intermediate) and 0.302 nm
+(open). In its own receptor the closest distance is 0.336 nm. The
+independent coordinate check reproduced all 12 native decisions and
+all seven clash pairs. The previously fixed exclusions can distinguish
+the observed open ligand geometry in this comparison. The smaller
+closed and intermediate poses fit all three references. This establishes
+a pose-level diagnostic for these crystals and this fixed query.
+
+The archive is
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-l99a-state-challenge-20261204/`.
+Its 31 files include the source mmCIF and CCD, native poses, serialized
+queries, reader and the two evaluation records. `SHA256SUMS` has digest
+`c183829f0a88866ad92285eb6f9cf02aa558c25f16ca7f928a082c72fda39161`.
+The result digest is
+`1339e9ebdc33724e805b949b60ffe06daa498e69b6210cb3e74f0b5eb2183770`.
+The run took 9.49 s with peak RSS 423,628 KiB. It used source
+`24c855b8fd9c3e96a9424801e9ef038df3443ce6`, Python 3.14.10 from
+`MolI_dev@3.14`, one logical CPU and one numerical thread, nice 19,
+idle I/O priority, a 3 GiB address-space limit and an 80 s wall limit.
+
+```bash
+PYTHONPATH="$PWD" python "$archive/run_state_challenge.py" \
+  "$archive/inputs" state-challenge-replay
+```
+
+The next diagnostic is to repeat the check for the other two observed
+open-state poses, `7LX7` and `7LOJ`, and test the sensitivity to deposited
+alternate conformations before proposing a state-specific screening rule.
+Reserve unused ligand series for evaluating that rule. The hold on the
+serial indole structures remains tracked in the preceding section.

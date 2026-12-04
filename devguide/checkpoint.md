@@ -327,13 +327,17 @@ The independent L99A comparison completed 1,344 evaluations of seven
 aromatic compounds across six series. Confinement preserved all three
 binder calls and left all four Morton nondetections positive in each arm.
 The two deposited indole poses from Spiliopoulou et al. fit their own holo,
-apo and `181L` envelopes. Preserve the evaluated panel and use deposited
-ligands with receptor-state assignments when choosing the next challenge.
-Extend the indole geometry challenge to the reported open state when
-RCSB releases `29NF`–`29NO`.
+apo and `181L` envelopes. In the receptor-state diagnostic all three Kamenik
+poses match in their own receptors. The observed `7LX6` pose passes the
+open reference and clashes with Val111 in the closed and intermediate
+references. The other two poses match all states. Extend the diagnostic
+to `7LX7` and `7LOJ` and check the deposited alternate conformations.
+Reserve unevaluated series for confirmation. Extend the indole challenge
+when RCSB releases `29NF`–`29NO`.
 [Morton primary assay review](receptor_ensemble_screening.md#morton-primary-assay-review--2026-12-04) ·
 [Independent confirmation](receptor_ensemble_screening.md#independent-confirmation-of-ligand-confinement--2026-12-04) ·
-[Crystallographic indole challenge](receptor_ensemble_screening.md#crystallographic-indole-pose-challenge--2026-12-04)
+[Crystallographic indole challenge](receptor_ensemble_screening.md#crystallographic-indole-pose-challenge--2026-12-04) ·
+[Deposited poses across receptor states](receptor_ensemble_screening.md#deposited-poses-across-receptor-states--2026-12-04)
 
 The first-time participant session under Forgejo #38 is on hold at the
 maintainer's direction. Its separate run from the verified `attempt3`
