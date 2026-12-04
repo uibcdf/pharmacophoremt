@@ -54,10 +54,16 @@ paths. A follow-up distinguished 11 private browser profile directories
 from eight identical `chrome-local` launchers. The launchers now share one
 file on the shared volume with the original archive paths and SHA-256
 `179643a01db8c1b3f2fc4dd47dcb5c4ff03876e0a5f7332340fb9c334dbac50a`.
-The private profile directories remain in the checkout.
+After verifying the shared test results and checking for open files, removed
+the 11 obsolete browser profiles and 23 regenerable cache directories from
+the checkout, releasing 167.30 MiB. A separate shared-storage inventory
+found five historical pytest working trees with 1,436.92 MiB in files and
+20 historical virtual environments with 0.78 MiB in files. The pytest trees
+are candidates for review against their archived validation receipts.
 Use the shared data paths in a fresh clone and create new retained runs
 under the shared root with `moli-users` access.
-[Shared validation data workflow](validation_collection.md#shared-validation-data-on-ixtlilton)
+[Shared validation data workflow](validation_collection.md#shared-validation-data-on-ixtlilton) ·
+[Run scratch and cleanup](validation_collection.md#run-scratch-and-cleanup)
 
 ## Resume here — 2026-11-28
 

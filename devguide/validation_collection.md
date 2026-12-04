@@ -89,6 +89,51 @@ sha256sum "$phmt_run/SHA256SUMS"
 (cd "$phmt_run" && sha256sum --check --quiet SHA256SUMS)
 ```
 
+## Run scratch and cleanup
+
+Give each disposable run a private, task-owned directory in the approved
+site scratch. Put one-off virtual environments, editable source snapshots,
+browser profiles, test work directories, and task-specific caches there.
+Use `tempfile.TemporaryDirectory` in Python. Use a scoped shell cleanup for
+manual runs. The normal `MolI_dev@3.14` development environment has its own
+lifecycle.
+
+Route tools' caches to the task directory. For a disposable check, use
+`PYTHONDONTWRITEBYTECODE=1` or `python -B` to suppress Python bytecode,
+`pytest -o cache_dir=...` for pytest's cache, and `RUFF_CACHE_DIR` or
+`ruff --no-cache` for Ruff. Put disposable browser profiles in private
+scratch and stop their browser and Jupyter processes before cleanup. The
+following is a lightweight local documentation check in the active
+development environment.
+
+```bash
+(
+  set -eu
+  phmt_scratch=$(mktemp -d "${TMPDIR:-/tmp}/phmt-check.XXXXXXXX")
+  trap 'rm -rf -- "$phmt_scratch"' EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  export TMPDIR="$phmt_scratch" PYTHONDONTWRITEBYTECODE=1
+  python -m pytest -q -o "cache_dir=$phmt_scratch/pytest-cache" \
+    tests/test_reporting_protocol.py
+)
+```
+
+At closeout, verify the output needed by the owning record. For installed
+qualification, retain the exact wheel, its digest and the environment and
+provider receipts. For tests and benchmarks, retain the required inputs,
+commands and result evidence, including failures. Store those outputs at
+their recorded destination before removing the task-owned working directory.
+Complete cleanup on success and failure. After an interruption, record any
+remaining task paths and clear disposable resources when the task resumes.
+
+When a task spans sessions, record the exact retained path, owner, reason,
+and review trigger. Review older shared artifacts by run and by the evidence
+that consumes them. For a retired directory covered by an archive inventory,
+record the affected paths and the verification of the retained evidence
+alongside the original inventory. Keep active or owner-managed environments
+and caches on their own lifecycle.
+
 ## Reproducibility and result history
 
 Every case follows the template. It links original data URLs, acquisition dates,

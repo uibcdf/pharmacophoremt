@@ -103,6 +103,12 @@ Use the approved site scratch for transient work. Record paths relative to the
 shared root and their checksums in the owning development record. Follow the
 [shared validation data workflow](devguide/validation_collection.md#shared-validation-data-on-ixtlilton).
 
+Use task-owned scratch for disposable environments, browser profiles, caches,
+and build or test working directories. At task closeout, preserve and verify
+the required evidence, then remove these temporary resources after their last
+use. Record the path, owner, and next review trigger for any resource kept
+between sessions. Follow the [cleanup workflow](devguide/validation_collection.md#run-scratch-and-cleanup).
+
 ## Implementation increments and continuity
 
 At Liliana's instruction (2026-11-07), update `devguide/` with every implementation
