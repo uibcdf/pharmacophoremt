@@ -95,12 +95,13 @@ or use its stale editable registration as the normal development route.
 
 ## Shared development artifacts
 
-Keep retained development inputs, exact package artifacts and run evidence
-that contributors need outside Git under
-`/fast_data_2/MolI/pharmacophoremt/local_data/`. Preserve access for the
-`moli-users` group and record the path and identity of retained inputs in
-the owning record. Use the approved site scratch for transient work.
-See the [shared-data checkpoint](devguide/checkpoint.md#shared-development-data--2026-12-01).
+On Ixtlilton, use `/fast_data_2/MolI/pharmacophoremt/local_data/` as the
+canonical location for retained benchmark and test data outside Git, exact
+package artifacts and run evidence. Read these inputs from the shared location
+and put new retained outputs in a distinct group-readable run directory there.
+Use the approved site scratch for transient work. Record paths relative to the
+shared root and their checksums in the owning development record. Follow the
+[shared validation data workflow](devguide/validation_collection.md#shared-validation-data-on-ixtlilton).
 
 ## Implementation increments and continuity
 

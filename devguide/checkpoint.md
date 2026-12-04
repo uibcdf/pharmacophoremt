@@ -35,6 +35,26 @@ recorded exports from the final shared paths.
 [Shared wheel](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#shared-wheel-and-validation-evidence) ·
 [Shared rehearsal](pending_proposals/qualify_public_library_workflow.md#shared-december-rehearsal)
 
+### Checkout storage consolidation — 2026-12-04
+
+Consolidated the Ixtlilton checkout's retained `build/` workspaces into
+`/fast_data_2/MolI/pharmacophoremt/local_data/`. Before releasing each local
+copy, the transfer verified the shared SHA-256 of 67,937 regular files and
+preserved 1,157 symlink targets and six named test FIFOs. It matched 272
+existing entries and added the missing entries without replacing shared data.
+The `BUILD_RELOCATION_MANIFEST_2026_12_04.json` inventory maps all 260
+relocated paths and records their checksums. Its SHA-256 is
+`9da1685849c93a3c18b9155937da3cff760d63a3634bb474a3b9dbfd518b4456`.
+
+The checkout retained compatibility symlinks for historical paths. The
+allocated size of `build/` went from 7,250,898,944 to 174,039,040 bytes,
+freeing about 6.6 GiB. The remaining data include 19 private browser profile
+directories. Readback verified 87 existing checksums and reopened the L99A
+pose and the three PubChem3D `attempt3` structures from their shared paths.
+Use the shared data paths in a fresh clone and create new retained runs
+under the shared root with `moli-users` access.
+[Shared validation data workflow](validation_collection.md#shared-validation-data-on-ixtlilton)
+
 ## Resume here — 2026-11-28
 
 Resume on Forgejo `main` in `MolI_dev@3.14`. The live analytical screening

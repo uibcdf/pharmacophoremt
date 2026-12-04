@@ -15,3 +15,6 @@ Follow [validation_collection.md](validation_collection.md) and
 [templates/evidence_case.md](templates/evidence_case.md) for new case pages and
 evidence publication. Link original inputs, executable code and measured outputs;
 preserve old run identities when adding results or correcting claims.
+For large inputs and run evidence kept outside Git, record the path relative to
+the [shared data root](validation_collection.md#shared-validation-data-on-ixtlilton)
+and the input or manifest SHA-256. Preserve historical paths in old receipts.

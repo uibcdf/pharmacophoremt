@@ -52,6 +52,43 @@ One case can have multiple records, but a benchmark view cannot promote a
 preparation control into biological evidence. Literature coverage, an algorithm
 adaptation and an implemented complete method remain separate statements.
 
+## Shared validation data on Ixtlilton
+
+Use `/fast_data_2/MolI/pharmacophoremt/local_data/` for retained data outside
+Git. This includes shared benchmark corpora, integration test capsules, exact
+package artifacts, and run bundles with results and attribution. Keep tracked
+test fixtures at their current paths. The MolI site profile defines the mount
+and the `moli-users` access group.
+[UIBCDF shared development data](https://git.uibcdf.org/MolI/MolI-git/src/branch/main/devguide/entornos/uibcdf/README.md#datos-de-desarrollo-compartidos)
+
+Read retained inputs at their shared paths from every clone. Use the approved
+site scratch for generated files during execution, then retain reproducibility
+inputs and evidence in a distinct run directory in the shared data root.
+New shared directories should inherit `moli-users` through the setgid parent
+and grant that group traversal and reading access. Grant group read access to
+data files and execution access to executable files as needed. Keep private
+browser and authentication state in the owning user's scratch.
+
+Record the run directory relative to `local_data/`, the input and output
+identities, and the SHA-256 of the relevant files or checksum manifest in the
+owning devguide record. Before dropping a redundant checkout copy, verify the
+shared bytes and permissions. Pay attention to symlink targets and preserve
+the relative layout of historical runs. The manifest provides the lookup for
+relocated workspaces. Compatibility symlinks in an existing clone support
+historical commands. A fresh clone can use the shared path directly.
+[Shared data checkpoint](checkpoint.md#shared-development-data--2026-12-01)
+
+For a run whose archive includes `SHA256SUMS`, check the manifest digest against
+the owning record and verify the inputs from the run directory. For example,
+the deposited L99A poses can be checked with the following commands.
+
+```bash
+phmt_data=/fast_data_2/MolI/pharmacophoremt/local_data
+phmt_run="$phmt_data/phmt-l99a-state-challenge-20261204"
+sha256sum "$phmt_run/SHA256SUMS"
+(cd "$phmt_run" && sha256sum --check --quiet SHA256SUMS)
+```
+
 ## Reproducibility and result history
 
 Every case follows the template. It links original data URLs, acquisition dates,
