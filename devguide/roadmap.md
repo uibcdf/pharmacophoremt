@@ -128,10 +128,11 @@ nondetections from Morton's original assay. All seven compound-level
 calls remained positive with confinement in both the static and ensemble
 arms. The observed indole poses from two recent complexes fit both the
 holo and apo convex envelopes. In the deposited-pose comparison, Val111
-exclusions veto the open-state `7LX6` pose in the closed and intermediate
-references. The two smaller poses fit every reference. Verify the pattern
-against the remaining open complexes and alternate conformations before
-defining a state-specific screening rule.
+exclusions veto all three Kamenik open poses in the closed and intermediate
+primary references. The open-like `4W57` B alternate admits them and the
+closed-like `4W59` B alternate vetoes them. Compare identical sampled
+poses against explicitly selected receptor structures and alternates before
+evaluating a state-specific screening rule on new series.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
 [Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01) ·
 [Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01) ·
@@ -142,6 +143,7 @@ defining a state-specific screening rule.
 [Independent confirmation](receptor_ensemble_screening.md#independent-confirmation-of-ligand-confinement--2026-12-04) ·
 [Crystallographic indole challenge](receptor_ensemble_screening.md#crystallographic-indole-pose-challenge--2026-12-04) ·
 [Deposited poses across receptor states](receptor_ensemble_screening.md#deposited-poses-across-receptor-states--2026-12-04) ·
+[Open poses and receptor alternates](receptor_ensemble_screening.md#open-crystal-poses-and-receptor-alternates--2026-12-04) ·
 [Confirmatory panel preparation](receptor_ensemble_screening.md#confirmatory-panel-preparation--2026-12-01) ·
 [Confirmatory binding and execution](receptor_ensemble_screening.md#confirmatory-receptor-binding-and-paired-execution--2026-12-01) ·
 [Checkpoint recovery](receptor_ensemble_screening.md#confirmatory-checkpoint-recovery--2026-12-01) ·

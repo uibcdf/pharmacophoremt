@@ -1938,3 +1938,79 @@ open-state poses, `7LX7` and `7LOJ`, and test the sensitivity to deposited
 alternate conformations before proposing a state-specific screening rule.
 Reserve unused ligand series for evaluating that rule. The hold on the
 serial indole structures remains tracked in the preceding section.
+
+## Open crystal poses and receptor alternates — 2026-12-04
+
+Extended the deposited-pose diagnostic to the three Kamenik open-state
+complexes `7LX6`, `7LX7` and `7LOJ`. Verified the CCD graphs and atom names
+before placing the heavy atoms at their deposited coordinates. `7LX7`
+contains one modeled ligand pose with occupancy 0.89. The other two poses
+have occupancy 1.0. The primary hypotheses retain the same aromatic disk
+and 35 exclusion spheres of radius 0.12 nm.
+[Kamenik et al., Table 1 and Figure 4](https://doi.org/10.1073/pnas.2106195118) ·
+[Merski et al., cavity states](https://doi.org/10.1073/pnas.1500806112)
+
+Fit the six primary structures to `181L` using 151 common core Cα atoms
+outside residues 107–115. The different panel contributes one additional
+common Cα compared with the preceding check. For minor branches, apply
+the same rigid transform as for the corresponding primary structure.
+Switch residue 109 in `4W52`, residues 109–113 in `4W57`, and residues
+106–114 in `4W59`, using the deposited labels and occupancies. The matched
+holo control changes Met106 from B to A in each Kamenik structure. Met106
+is outside the 35-atom exclusion map.
+
+All 27 native evaluations assigned the required aromatic site. A zero
+in the table denotes a match. Positive values count exclusion clashes.
+
+| Receptor and selected alternate | `7LX6` | `7LX7` | `7LOJ` |
+| --- | ---: | ---: | ---: |
+| Own holo, dominant branch | 0 | 0 | 0 |
+| Own holo, Met106 A | 0 | 0 | 0 |
+| `4W52` A, closed reference | 3 | 4 | 4 |
+| `4W52` B | 3 | 4 | 4 |
+| `4W57` A, intermediate reference | 4 | 4 | 3 |
+| `4W57` B | 0 | 0 | 0 |
+| `4W57` C | 3 | 5 | 3 |
+| `4W59` A, open reference | 0 | 0 | 0 |
+| `4W59` B | 4 | 2 | 4 |
+
+An independent read of the saved query and pose coordinates reproduced
+12 matches and 15 rejections, including all 54 clash pairs. Every clash
+involved Val111. The four original `7LX6` comparisons retained their
+match and clash identities. The minor `4W57` B backbone is closest to
+the open reference at 0.374 Å F-helix Cα RMSD and admits all three poses.
+The minor `4W59` B backbone is closest to the closed reference at 0.168 Å
+and rejects all three. The different responses support binding each
+query to its selected receptor coordinates and alternate label. The
+three ligands are prior geometric controls and the output measures
+compatibility of the deposited poses.
+
+The evidence is under
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-l99a-open-alternates-20261204/`.
+The 24-file `SHA256SUMS` has digest
+`9f15b7de5a9db7e6c62e48e4f479442131ece6ee487eb9c7f1442da1c631fba0`.
+The decision record digest is
+`193485eead3526cb68a2232ca03f46dbd5a6dabf01f39ecd9a3f4a1902a120b6`.
+The sources remain in the previous state-challenge and Kamenik directories.
+The run took 13.28 s with peak RSS 423,536 KiB. It used Python 3.14.10
+from `MolI_dev@3.14`, source `6759e23a1436d49155f4d02e4545555c174fb7a2`,
+one logical CPU and one numerical thread, nice 19, idle I/O priority,
+a 3 GiB address-space limit and a 100 s wall limit.
+
+From the checkout in the development environment, set `scratch` to a
+private task directory. The existing shared archives supply the inputs.
+
+```bash
+phmt_data=/fast_data_2/MolI/pharmacophoremt/local_data
+baseline="$phmt_data/phmt-l99a-state-challenge-20261204"
+archive="$phmt_data/phmt-l99a-open-alternates-20261204"
+PYTHONPATH="$PWD" python -B "$archive/run_state_alternates.py" \
+  "$baseline/inputs" "$phmt_data/phmt-l99a-kamenik.LcgaaLg2" "$scratch/replay"
+python -B "$archive/verify_state_alternates.py" "$scratch/replay" \
+  "$baseline/run/result.json"
+```
+
+Use these controls to set up a state-resolved comparison in which every
+sampled pose is tested in the same selected receptor coordinates. Keep
+the resulting geometric calls separate from compound-level assay labels,
+and reserve new chemical series for confirmation.

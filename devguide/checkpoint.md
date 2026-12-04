@@ -360,16 +360,17 @@ aromatic compounds across six series. Confinement preserved all three
 binder calls and left all four Morton nondetections positive in each arm.
 The two deposited indole poses from Spiliopoulou et al. fit their own holo,
 apo and `181L` envelopes. In the receptor-state diagnostic all three Kamenik
-poses match in their own receptors. The observed `7LX6` pose passes the
-open reference and clashes with Val111 in the closed and intermediate
-references. The other two poses match all states. Extend the diagnostic
-to `7LX7` and `7LOJ` and check the deposited alternate conformations.
-Reserve unevaluated series for confirmation. Extend the indole challenge
-when RCSB releases `29NF`–`29NO`.
+open poses match the open reference and clash with Val111 in the closed
+and intermediate primary references. All three pass the open-like
+`4W57` B alternate and clash in closed-like `4W59` B. Set up a comparison
+that evaluates the same sampled poses against each selected receptor
+structure and alternate. Reserve unevaluated series for confirmation.
+Extend the indole challenge when RCSB releases `29NF`–`29NO`.
 [Morton primary assay review](receptor_ensemble_screening.md#morton-primary-assay-review--2026-12-04) ·
 [Independent confirmation](receptor_ensemble_screening.md#independent-confirmation-of-ligand-confinement--2026-12-04) ·
 [Crystallographic indole challenge](receptor_ensemble_screening.md#crystallographic-indole-pose-challenge--2026-12-04) ·
-[Deposited poses across receptor states](receptor_ensemble_screening.md#deposited-poses-across-receptor-states--2026-12-04)
+[Deposited poses across receptor states](receptor_ensemble_screening.md#deposited-poses-across-receptor-states--2026-12-04) ·
+[Open poses and receptor alternates](receptor_ensemble_screening.md#open-crystal-poses-and-receptor-alternates--2026-12-04)
 
 The first-time participant session under Forgejo #38 is on hold at the
 maintainer's direction. Its separate run from the verified `attempt3`
