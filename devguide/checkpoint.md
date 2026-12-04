@@ -60,8 +60,10 @@ the checkout, releasing 167.30 MiB. A separate shared-storage inventory
 found five historical pytest working trees with 1,436.92 MiB in files and
 20 historical virtual environments with 0.78 MiB in files. The pytest trees
 are candidates for review against their archived validation receipts.
-Use the shared data paths in a fresh clone and create new retained runs
-under the shared root with `moli-users` access.
+Keep work destined for Forgejo branches in the checkout. Read retained
+development data outside Git at its shared path and create new retained
+runs there with `moli-users` access. Remove disposable checkout files
+and caches when they stop serving a local task.
 [Shared validation data workflow](validation_collection.md#shared-validation-data-on-ixtlilton) ·
 [Run scratch and cleanup](validation_collection.md#run-scratch-and-cleanup)
 

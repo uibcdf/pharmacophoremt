@@ -95,19 +95,24 @@ or use its stale editable registration as the normal development route.
 
 ## Shared development artifacts
 
+Keep files intended for Git in the checkout, including in-progress changes
+destined for Forgejo `main` or a temporary branch. Version source, tests,
+documentation, and fixtures that belong to the source tree in Git.
+
 On Ixtlilton, use `/fast_data_2/MolI/pharmacophoremt/local_data/` as the
-canonical location for retained benchmark and test data outside Git, exact
-package artifacts and run evidence. Read these inputs from the shared location
-and put new retained outputs in a distinct group-readable run directory there.
-Use the approved site scratch for transient work. Record paths relative to the
-shared root and their checksums in the owning development record. Follow the
+canonical location for retained development files outside Git, including
+benchmark and test data, exact package artifacts, and run evidence. Use the
+shared location directly and put new retained outputs in a distinct
+group-readable run directory there. Record paths relative to the shared root
+and their checksums in the owning development record. Follow the
 [shared validation data workflow](devguide/validation_collection.md#shared-validation-data-on-ixtlilton).
 
-Use task-owned scratch for disposable environments, browser profiles, caches,
-and build or test working directories. At task closeout, preserve and verify
-the required evidence, then remove these temporary resources after their last
-use. Record the path, owner, and next review trigger for any resource kept
-between sessions. Follow the [cleanup workflow](devguide/validation_collection.md#run-scratch-and-cleanup).
+Regenerable caches and disposable files may stay in the checkout while they
+serve that clone. Prefer task-owned scratch for isolated environments, browser
+profiles, and one-off build or test runs. At task closeout, verify the required
+evidence and remove temporary resources after their last use. Record the path,
+owner, and next review trigger for task resources kept between sessions.
+Follow the [cleanup workflow](devguide/validation_collection.md#run-scratch-and-cleanup).
 
 ## Implementation increments and continuity
 
