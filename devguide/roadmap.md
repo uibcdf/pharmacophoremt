@@ -4,6 +4,16 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
 [current checkpoint](checkpoint.md) records the next action. The earlier workspace
 transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
+## Applied pilot after the pause — 2026-12-05
+
+Resume with a real molecular system and one decision that the screening
+result should support. Use the [worked cases](../docs/content/showcase/index.md)
+to choose the existing model-building, scoring and inspection operations
+that fit the input. Define the expected outputs and record what the user
+can decide with them, where preparation or analysis fails and which
+changes the workflow needs.
+[Pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
+
 The [final legacy retirement](legacy_retirement_20261120.md) removes the old clone
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
@@ -138,11 +148,12 @@ ligands across primary receptor states. Aligning the aromatic normals
 improved the accepted poses relative to their crystals. One `7LX6`
 pose at 1.98 Å RMSD distinguished the open primary reference. The source
 review found two remaining aromatic binders without an L99A pose reference.
-The reviewed L99A nondetections span previously used series. L99A/M102Q
-provides a separate six-compound pilot with three experimental
-nondetections and three deposited crystal complexes. Verify receptor
-preparation and the cavity mapping before applying the frozen sampling
-method to the new variant.
+The reviewed L99A nondetections span previously used series. The
+L99A/M102Q pilot independently verified 1,152 decisions on six compounds.
+The oriented arm improved the best accepted crystal RMSDs. Both arms
+accepted at least one pose for each nondetection, and orientation
+increased their match counts. Keep this as pose-recovery and
+assay-specific evidence for the applied-pilot phase.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
 [Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01) ·
 [Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01) ·
@@ -159,6 +170,7 @@ method to the new variant.
 [Aromatic ring orientation](receptor_ensemble_screening.md#aromatic-ring-orientation-at-fixed-centers--2026-12-05) ·
 [Assay and crystal coverage](receptor_ensemble_screening.md#assay-and-crystal-coverage-for-new-l99a-series--2026-12-05) ·
 [Independent polar-cavity panel](receptor_ensemble_screening.md#independent-l99am102q-panel--2026-12-05) ·
+[Polar cavity placement results](receptor_ensemble_screening.md#polar-cavity-placement-results--2026-12-05) ·
 [Confirmatory panel preparation](receptor_ensemble_screening.md#confirmatory-panel-preparation--2026-12-01) ·
 [Confirmatory binding and execution](receptor_ensemble_screening.md#confirmatory-receptor-binding-and-paired-execution--2026-12-01) ·
 [Checkpoint recovery](receptor_ensemble_screening.md#confirmatory-checkpoint-recovery--2026-12-01) ·

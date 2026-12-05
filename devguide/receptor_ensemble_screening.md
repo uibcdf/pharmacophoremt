@@ -2320,7 +2320,8 @@ centers as in the L99A control. Bind the query before scoring the
 panel. Use the test crystal coordinates for receptor-aligned,
 symmetry-aware pose recovery, with both deposited `3HUQ` alternatives
 as references. Record the geometric calls on the three reviewed
-nondetections under their assay labels. Pose generation is pending.
+nondetections under their assay labels.
+[Completed comparison](#polar-cavity-placement-results--2026-12-05)
 
 The manifest, five mmCIF files, three CCD files and PubChem identity
 responses are in `phmt-l99a-m102q-intake-20261205.1jTKIhR5/` under the
@@ -2334,3 +2335,63 @@ manuscript XML used for the assay review has SHA-256
 `62b1ea1b80848e60291f0a32c0f9a8fc5780dea1cb0c7a6ff82150625e76a231`.
 [Boyce manuscript at NCBI](https://pmc.ncbi.nlm.nih.gov/articles/PMC2788029/) ·
 [Prior series archive](#assay-and-crystal-coverage-for-new-l99a-series--2026-12-05)
+
+## Polar cavity placement results — 2026-12-05
+
+The cleared `1LGU` protein-only receptor retains the 1,290 deposited
+chain A atom coordinates. The 81-Cα fit of `1LI2` to `1LGU` has RMSD
+0.180 Å, and the transferred phenol pose matches the query. The query
+keeps the 0.40 nm aromatic disk radius and 30° tolerance from the L99A
+controls. It adds a 0.12 nm exclusion for each of the 107 receptor heavy
+atoms within 0.80 nm of the phenol ring center. Verification against the
+whole retained protein found no additional clashes from atoms outside
+that shell for these placements.
+
+| Compound | Centered → oriented matches | Best accepted crystal RMSD (Å) |
+| --- | ---: | ---: |
+| Thieno[3,2-b]thiophene | 10 → 89 | 1.157 → 0.845 |
+| 4,5,6,7-Tetrahydroindole | 9 → 83 | 1.662 → 0.912 |
+| 7-Amino-5-hydroxy-s-triazolo[1,5-a]pyrimidine | 9 → 81 | — |
+| 2-Aminobenzimidazole | 9 → 83 | — |
+| Adenine | 6 → 81 | — |
+| 4-Chloro-1H-pyrazole, single-ligand diagnostic at `3HTF` A:167 | 10 → 94 | 1.986 → 0.747 |
+
+The 960 primary decisions and 192 diagnostic decisions completed. The
+independent check reproduced the ring translations and rotations, the
+geometric calls and receptor-aligned symmetry-aware RMSDs for both
+`3HUQ` alternatives, `3HUA` and the canonical `3HTF` instance. The
+other `3HTF` occurrence stays in the structural record. This diagnostic
+scores one ligand at a time. The orientation improved the best accepted
+pose for each crystal binder and increased matches for every nondetection.
+Both arms yielded a geometric hit on every primary compound. These
+outcomes support pose recovery on these structures. Selectivity remains
+a question for a larger assay-specific applied case.
+[Public case summary](../docs/content/validation/lysozyme_receptor_poses.md#polar-cavity-pilot)
+
+The original run directory keeps its pause-time identity
+`phmt-l99a-m102q-pilot-paused-20261205.VDtoK6kn/`, with `SHA256SUMS`
+digest `a6d7de1421f740b8036e77b4aa228d40d9592355fd7cd9e92552ab7fb5d8f8ac`.
+The original status identifies the moment of archiving. The completed
+independent verification is in `phmt-l99a-m102q-pilot-verification-20261205.Y7nIvKqM/`,
+with `SHA256SUMS` digest
+`4e8044abb95226af35628cbe08993a53187a8daf1dc3ce85d1c7fc8dc4ddca56`.
+Both directories are relative to the shared validation root. The run
+used Python 3.14.10, one logical CPU, one numerical thread, nice 19,
+idle I/O priority and a 3 GiB address-space limit. It completed in
+57.58 s at 409,824 KiB peak RSS. Verification took 6.59 s at
+298,140 KiB peak RSS under the same CPU, thread and memory limits.
+
+From the development checkout, recheck the archived decisions with a
+private task directory for `scratch`.
+
+```bash
+phmt_data=/fast_data_2/MolI/pharmacophoremt/local_data
+run="$phmt_data/phmt-l99a-m102q-pilot-paused-20261205.VDtoK6kn"
+review="$phmt_data/phmt-l99a-m102q-pilot-verification-20261205.Y7nIvKqM"
+PYTHONPATH="$PWD:$run" python -B "$review/verify_polar_pilot.py" \
+  "$phmt_data" "$run" "$scratch/verification.json"
+cmp "$review/verification.json" "$scratch/verification.json"
+```
+
+Use the [applied-pilot checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
+to decide which of these controls belongs in the next case.

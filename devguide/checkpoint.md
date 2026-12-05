@@ -4,6 +4,43 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Pause and applied pilot — 2026-12-05
+
+The active receptor comparison is complete. Independent verification of
+the L99A/M102Q run reproduced all 1,152 decisions and the reference
+RMSDs. Aromatic orientation improved the two primary crystal-pose
+recoveries. The three assay nondetections had a geometric hit in both
+arms, with more accepted placements after orientation. The original
+run and the verification retain distinct manifests in the shared area.
+[Results and replay](receptor_ensemble_screening.md#polar-cavity-placement-results--2026-12-05)
+
+The [capability report](../docs/content/about/what.md), [worked cases](../docs/content/showcase/index.md)
+and [validation index](../docs/content/validation/index.md) record the
+implemented workflows, molecular systems, tests and benchmarks available
+for an applied pilot. Pick a molecular system, a prepared candidate set
+and a decision the analysis should support. Record the input criteria
+and expected outputs, then work from model construction through screening,
+failure review and inspection of the saved results. Use that session to
+prioritize changes to the library.
+
+The closeout passed 67 prepared-workflow, CCD and pose-evaluation tests
+and 24 reporting and archive tests. The HTML build passed with Sphinx
+warnings treated as errors. Local links in the rendered catalog and
+lysozyme case were checked.
+
+The registry, Python policy review and native-dependency work are
+already represented in `main`. The two earlier chemical-domain
+receiving branches remain historical. The corrected receiving was
+integrated and closed in the [chemical-domain record](chemical_domain_receiving.md#source-adoption-integrated--2026-11-03).
+
+The exact-head qualification and publication gates, the
+[first-time addon participant session](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session)
+and [larger receptor studies](receptor_validation_evidence_review.md)
+retain their own conditions. RCSB still listed all ten indole structures
+`29NF`–`29NO` as unreleased (HPUB) on December 5. Continue that extension
+when the source structures are released.
+[RCSB holdings status](https://data.rcsb.org/rest/v1/holdings/status/29NF)
+
 ## Shared development data — 2026-12-01
 
 The project data root for both maintainers is
@@ -374,11 +411,10 @@ Keep the ring orientation method and its 96 placements fixed. The review
 of 28 used series found two remaining aromatic assay binders in the
 workbook. The exact PDB search yielded no L99A pose for either. The
 reviewed aromatic nondetections all fall in used series. The separate
-L99A/M102Q pilot has two quantified crystal binders, three experimental
+L99A/M102Q pilot uses two quantified crystal binders, three experimental
 nondetections and one weak binder with two simultaneous ligands, all in
-unused series. The source structures and ligand identities are verified.
-Next clear the BME in the `1LGU` cavity, verify the phenol-based site
-reference and bind the query before generating placements.
+unused series. Its completed and verified comparison is linked from
+the [pause checkpoint](#pause-and-applied-pilot--2026-12-05).
 Extend the indole challenge when RCSB releases `29NF`–`29NO`.
 [Morton primary assay review](receptor_ensemble_screening.md#morton-primary-assay-review--2026-12-04) ·
 [Independent confirmation](receptor_ensemble_screening.md#independent-confirmation-of-ligand-confinement--2026-12-04) ·

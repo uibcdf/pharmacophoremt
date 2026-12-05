@@ -4,6 +4,18 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
 [current checkpoint](checkpoint.md) records the next action. The earlier workspace
 transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
+## Applied use at the December 5 checkpoint
+
+The [capability report](../docs/content/about/what.md) describes the current
+modeling, evaluation, prepared-library, persistence and Viewer workflows.
+The [worked cases](../docs/content/showcase/index.md) link those workflows
+to specific inputs and recorded outcomes, including ideal CCD ligands,
+observed ERα structures, a Tox21 assay, three prepared PubChem3D records
+and T4 lysozyme variants. They also link analytical controls and measured
+retrieval, feature-reuse and saved-run costs. See the
+[pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
+for the conditions on the next applied case.
+
 ## MolSysViewer addon after 0.7.0 — 2026-11-28
 
 The PharmacophoreMT panel and Python addon support saved model display,

@@ -5,6 +5,13 @@ identifies implemented APIs; the [validation collection](validation_collection.m
 governs evidence. Historical results retain their producer and environment.
 Passing software controls does not establish experimental predictive accuracy.
 
+The [worked cases](../docs/content/showcase/index.md) connect molecular
+inputs to recipes and original evidence. For an applied pilot, start from
+the case with the closest preparation and evaluation requirements and
+record its expected output before choosing which source controls to run.
+The [pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
+links the verified lysozyme results and the transition to applied work.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

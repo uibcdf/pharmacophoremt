@@ -12,18 +12,19 @@ on the selected workflow, you can retain orientation, source atom mappings,
 weights, essential-site requirements and exclusion constraints. Saved models keep
 their scientific definitions and original provenance.
 
-The native classical workflows cover:
+| Task | What the current source provides |
+| --- | --- |
+| Build a query | Start from a prepared ligand, observed ligand–receptor interactions or complementary projections of cached receptor features. Add exclusions and curate site geometry, weights and required assignments. |
+| Build and compare ligand models | Find consensus in prepared aligned or rigid unaligned ligands. Inspect supporting structures, atom correspondences and alternative hypotheses. |
+| Evaluate prepared molecules | Check placed poses, search rigid placements or screen supplied conformers. Inspect geometric matches, missing essential sites, clashes, empty results and failures. |
+| Work with prepared libraries | Capture and reuse feature inventories, run screening incrementally, resume from saved work and inspect resolved rankings. Examine assay-labelled cohorts with explicit treatment of ties and unscored cases. |
+| Save and exchange results | Save native queries, inspections and screening evidence with their provenance. Read or write supported query fields in other formats with explicit interchange reports. |
+| Inspect the result in MolSysViewer | Use the PharmacophoreMT panel under Add-ons to inspect model sites, saved rankings and available poses. |
 
-- Building a query from a prepared reference ligand.
-- Constructing sites from declared ligand–receptor interaction observations.
-- Composing explicit hypotheses from cached receptor features.
-- Building consensus models from prepared aligned or rigid unaligned ligands.
-- Evaluating placed poses and searching caller-supplied prepared conformers.
-- Ranking resolved results and inspecting empty outcomes and calculation failures.
-
-Use the [user guide](../user/index.md) to choose a route and the
-[cookbook](../cookbook/index.md) for its inputs, public tools and worked examples.
-Individual recipes define their supported geometry and method choices.
+The [case catalog](../showcase/index.md) lists the systems and workflows
+that have been exercised. Use the [user guide](../user/index.md) and
+[cookbook](../cookbook/index.md) for the corresponding inputs, tools and steps.
+Check each recipe's version requirements against your installation.
 
 ## Molecular systems belong to MolSysMT
 

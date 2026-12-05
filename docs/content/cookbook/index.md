@@ -12,6 +12,8 @@ development-source additions; each recipe states its version/evidence scope.
 For a library task, start with the [chemical-library guide](../user/chemical_libraries.md)
 to choose the prepared-input lifecycle and understand current source-operation
 coverage before selecting a recipe.
+Use the [worked cases](../showcase/index.md) to choose by molecular system
+or to find the corresponding validation and benchmark records.
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
 Use your own prepared inputs in an application, and retain each recipe's declared
