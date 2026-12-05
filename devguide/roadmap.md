@@ -136,8 +136,11 @@ recovery for the open controls was weak. Ring centering recovered more
 geometric hits at the same budget, with identical hits for the open
 ligands across primary receptor states. Aligning the aromatic normals
 improved the accepted poses relative to their crystals. One `7LX6`
-pose at 1.98 Å RMSD distinguished the open primary reference. Evaluate
-the frozen orientation method on new series for recovery and selectivity.
+pose at 1.98 Å RMSD distinguished the open primary reference. The source
+review found two remaining aromatic binders without an L99A pose reference.
+The reviewed nondetections span previously used series. Evaluate the
+frozen orientation method once the next dataset meets the assay and
+structure requirements for recovery and selectivity.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
 [Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01) ·
 [Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01) ·
@@ -152,6 +155,7 @@ the frozen orientation method on new series for recovery and selectivity.
 [Generated poses across receptor alternates](receptor_ensemble_screening.md#generated-poses-across-fixed-receptor-alternates--2026-12-05) ·
 [Ring-centered placement](receptor_ensemble_screening.md#ring-centered-placement-with-fixed-orientations--2026-12-05) ·
 [Aromatic ring orientation](receptor_ensemble_screening.md#aromatic-ring-orientation-at-fixed-centers--2026-12-05) ·
+[Assay and crystal coverage](receptor_ensemble_screening.md#assay-and-crystal-coverage-for-new-l99a-series--2026-12-05) ·
 [Confirmatory panel preparation](receptor_ensemble_screening.md#confirmatory-panel-preparation--2026-12-01) ·
 [Confirmatory binding and execution](receptor_ensemble_screening.md#confirmatory-receptor-binding-and-paired-execution--2026-12-01) ·
 [Checkpoint recovery](receptor_ensemble_screening.md#confirmatory-checkpoint-recovery--2026-12-01) ·

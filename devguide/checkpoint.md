@@ -370,8 +370,12 @@ pose indices in the closed, intermediate and open primary references.
 Aligning ring normals at the same centers and budget improved the best
 accepted holo RMSD for all five controls. The oriented comparison found
 one `7LX6` pose at 1.98 Å RMSD accepted only by the open primary reference.
-Freeze the sampler for a comparison with previously unevaluated series,
-including crystal binders and reviewed nondetections.
+Keep the ring orientation method and its 96 placements fixed. The review
+of 28 used series found two remaining aromatic assay binders in the
+workbook. The exact PDB search yielded no L99A pose for either. The
+reviewed aromatic nondetections all fall in used series. The next
+comparison awaits a dataset with independent aromatic series, explicit
+assay outcomes and positive crystal poses for the tested receptor variant.
 Extend the indole challenge when RCSB releases `29NF`–`29NO`.
 [Morton primary assay review](receptor_ensemble_screening.md#morton-primary-assay-review--2026-12-04) ·
 [Independent confirmation](receptor_ensemble_screening.md#independent-confirmation-of-ligand-confinement--2026-12-04) ·
@@ -380,7 +384,8 @@ Extend the indole challenge when RCSB releases `29NF`–`29NO`.
 [Open poses and receptor alternates](receptor_ensemble_screening.md#open-crystal-poses-and-receptor-alternates--2026-12-04) ·
 [Generated poses across receptor alternates](receptor_ensemble_screening.md#generated-poses-across-fixed-receptor-alternates--2026-12-05) ·
 [Ring-centered placement](receptor_ensemble_screening.md#ring-centered-placement-with-fixed-orientations--2026-12-05) ·
-[Aromatic ring orientation](receptor_ensemble_screening.md#aromatic-ring-orientation-at-fixed-centers--2026-12-05)
+[Aromatic ring orientation](receptor_ensemble_screening.md#aromatic-ring-orientation-at-fixed-centers--2026-12-05) ·
+[Assay and crystal coverage](receptor_ensemble_screening.md#assay-and-crystal-coverage-for-new-l99a-series--2026-12-05)
 
 The first-time participant session under Forgejo #38 is on hold at the
 maintainer's direction. Its separate run from the verified `attempt3`

@@ -2220,3 +2220,52 @@ PYTHONPATH="$PWD" python -B "$archive/run_ring_oriented_matrix.py" \
 PYTHONPATH="$PWD" python -B "$archive/verify_ring_oriented_matrix.py" \
   "$phmt_data" "$scratch/replay"
 ```
+
+## Assay and crystal coverage for new L99A series — 2026-12-05
+
+Compared the held-out protocol, the independent confinement panel and the
+generated-pose ligands using the existing typed Bemis–Murcko series rule.
+Their union contains 28 series. The remaining workbook candidates contain
+two aromatic binders and zero aromatic nondetections. The 17 nonaromatic
+binders and 16 nonaromatic nondetections in the remaining workbook retain
+their source labels and fall outside the aromatic-query comparison.
+
+| Workbook binder | Primary L99A assay evidence | Exact identity in RCSB PDB |
+| --- | --- | --- |
+| 1,2-Benzisoxazole (row 11) | Morton Table 1(a), maximum ΔTm +0.4 °C | `0R1` in `4EKS` only. Both chains have Ala99 and His102, so the structure is L99A/M102H. |
+| Benzothiophene (thianaphthene, row 68) | Morton Table 2, association constant (13.6 ± 1.2) × 10³ M⁻¹ at pH 5.5 and 29 °C | Both exact queries returned zero component hits. |
+
+The RCSB searches used exact InChIKey and exact molecular graph matching.
+The benzofuran control returned `BZF` in `182L`, whose deposited
+coordinates contain Ala99 and Met102. The two workbook binders add typed
+series but are close analogues of the previously tested 2,1-benzisoxazole
+and benzofuran. Neither contributes an L99A pose reference in this search.
+[Morton et al., Tables 1 and 2](https://doi.org/10.1021/bi00027a006) ·
+[RCSB Search API](https://search.rcsb.org/) ·
+[4EKS](https://www.rcsb.org/structure/4EKS) ·
+[182L](https://www.rcsb.org/structure/182L)
+
+All 23 aromatic nondetections in Morton Table 1(b) map to six series
+already covered by the protocol or the confinement panel. Graves et al.
+2008 reported two further L99A nondetections at 10 mM, both in the
+previously used benzene series. The thieno[2,3-c]pyridine nondetection
+from Mobley et al. is already represented by workbook row 81. The reviewed
+Kamenik supplement still leaves compound-specific outcomes for the 15
+unconfirmed screen entries unresolved.
+[Graves et al., Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2752715/#T1) ·
+[Mobley et al., Table 4](https://doi.org/10.1016/j.jmb.2007.06.002) ·
+[Kamenik thermal identity review](#kamenik-thermal-identity-review--2026-12-01)
+
+Keep the ring orientation method fixed at 96 placements per ligand per
+query. A new selectivity benchmark requires a dataset with compound-level
+detections and nondetections in unused aromatic series, documented assay
+conditions and deposited positive poses for the receptor variant used for
+scoring. Review that evidence before binding a cohort and running placements.
+
+The reproducible series audit and the RCSB query and coordinate review
+records are under the shared validation root in
+`phmt-l99a-series-intake-20261205.J94eldd1/`. The five-file `SHA256SUMS`
+digest is `6d4651d51bad49b60dc9c37c65582c3a0f3642392d414cf0b6ee498f3a83261e`.
+The series audit reproduced byte for byte with Python 3.14.10 and
+RDKit 2026.09.2. The reviewed source and coordinate digests are recorded
+in the archive. This was an evidence review before pose generation.
