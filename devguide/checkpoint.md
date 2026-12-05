@@ -373,9 +373,12 @@ one `7LX6` pose at 1.98 Å RMSD accepted only by the open primary reference.
 Keep the ring orientation method and its 96 placements fixed. The review
 of 28 used series found two remaining aromatic assay binders in the
 workbook. The exact PDB search yielded no L99A pose for either. The
-reviewed aromatic nondetections all fall in used series. The next
-comparison awaits a dataset with independent aromatic series, explicit
-assay outcomes and positive crystal poses for the tested receptor variant.
+reviewed aromatic nondetections all fall in used series. The separate
+L99A/M102Q pilot has two quantified crystal binders, three experimental
+nondetections and one weak binder with two simultaneous ligands, all in
+unused series. The source structures and ligand identities are verified.
+Next clear the BME in the `1LGU` cavity, verify the phenol-based site
+reference and bind the query before generating placements.
 Extend the indole challenge when RCSB releases `29NF`–`29NO`.
 [Morton primary assay review](receptor_ensemble_screening.md#morton-primary-assay-review--2026-12-04) ·
 [Independent confirmation](receptor_ensemble_screening.md#independent-confirmation-of-ligand-confinement--2026-12-04) ·
@@ -385,7 +388,8 @@ Extend the indole challenge when RCSB releases `29NF`–`29NO`.
 [Generated poses across receptor alternates](receptor_ensemble_screening.md#generated-poses-across-fixed-receptor-alternates--2026-12-05) ·
 [Ring-centered placement](receptor_ensemble_screening.md#ring-centered-placement-with-fixed-orientations--2026-12-05) ·
 [Aromatic ring orientation](receptor_ensemble_screening.md#aromatic-ring-orientation-at-fixed-centers--2026-12-05) ·
-[Assay and crystal coverage](receptor_ensemble_screening.md#assay-and-crystal-coverage-for-new-l99a-series--2026-12-05)
+[Assay and crystal coverage](receptor_ensemble_screening.md#assay-and-crystal-coverage-for-new-l99a-series--2026-12-05) ·
+[Independent polar-cavity panel](receptor_ensemble_screening.md#independent-l99am102q-panel--2026-12-05)
 
 The first-time participant session under Forgejo #38 is on hold at the
 maintainer's direction. Its separate run from the verified `attempt3`

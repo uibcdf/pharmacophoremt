@@ -2269,3 +2269,68 @@ digest is `6d4651d51bad49b60dc9c37c65582c3a0f3642392d414cf0b6ee498f3a83261e`.
 The series audit reproduced byte for byte with Python 3.14.10 and
 RDKit 2026.09.2. The reviewed source and coordinate digests are recorded
 in the archive. This was an evidence review before pose generation.
+
+## Independent L99A/M102Q panel — 2026-12-05
+
+The polar L99A/M102Q cavity supplies both experimental labels and deposited
+positive poses. Use it to test transfer of the geometric method. The L99A
+controls retain Met102. All five source structures for the new panel have
+Ala99 and Gln102 in chain A. The six compounds have distinct typed series
+and share none of the 28 series in the earlier L99A audit.
+[Prior series audit](#assay-and-crystal-coverage-for-new-l99a-series--2026-12-05) ·
+[Wei et al., polar cavity](https://doi.org/10.1016/S0022-2836(02)00777-5)
+
+| Compound | Experimental outcome in L99A/M102Q | Pose or assay record |
+| --- | --- | --- |
+| Thieno[3,2-b]thiophene | Binding by ITC, ΔG −4.67 ± 0.17 kcal/mol | [3HUQ](https://www.rcsb.org/structure/3HUQ), J1Z A:164, alternatives A and B |
+| 4,5,6,7-Tetrahydroindole | Binding by ITC, ΔG −4.61 ± 0.09 kcal/mol | [3HUA](https://www.rcsb.org/structure/3HUA), JZ9 A:165 |
+| 4-Chloro-1H-pyrazole | Binding detected by thermal upshift above 1 mM | [3HTF](https://www.rcsb.org/structure/3HTF), JZ6 A:166 and A:167 |
+| 7-Amino-5-hydroxy-s-triazolo[1,5-a]pyrimidine | Binding not detected | Graves Table 5 polar decoy 2, Table S5 row 13 |
+| 2-Aminobenzimidazole | Binding not detected | Graves Table 5 polar decoy 3, Table S5 row 14 |
+| Adenine | Binding not detected | Graves Table 5 polar decoy 5, Table S5 row 16 |
+
+Boyce et al. measured ITC at pH 6.8 and 10 °C. Graves et al. tested the
+three tabled nondetections by thermal upshift at pH 6.8 with 38% ethylene
+glycol. Their methods give a study-wide range of 1–10 mM. Compound-specific
+concentrations and detection limits remain unreported. The primary panel
+has two binders and three nondetections. Report compound-level outcomes
+and reserve broader selectivity estimates for a larger cohort.
+[Boyce et al., Table 1 and Methods](https://doi.org/10.1016/j.jmb.2009.09.049) ·
+[Graves et al., Table 5 and Methods](https://doi.org/10.1021/jm0491187) ·
+[Graves et al., Table S5](https://doi.org/10.1021/jm0491187.s001)
+
+Use the phenol ring in `1LI2` A:400 as the independent site reference.
+Register chain A by Cα author residues 80–160 with a proper rigid
+transformation. The `1LGU` BME A:400 centroid is 0.92 Å from the
+reference ring center. Clear it when preparing the receptor for the
+unoccupied-site comparison. The two `3HUQ` alternatives both lie in
+the canonical cavity, with occupancy 0.25 each. In `3HTF` the two
+instances are simultaneously occupied, at 1.21 Å (A:167) and 6.00 Å
+(A:166) from the ring center. Retain the two instances in the
+structural record and report the weak dual-occupancy binder separately
+from the primary single-ligand comparison.
+[1LI2](https://www.rcsb.org/structure/1LI2) ·
+[1LGU](https://www.rcsb.org/structure/1LGU) ·
+[Boyce et al., crystal structures](https://doi.org/10.1016/j.jmb.2009.09.049)
+
+Prepare and verify the cleared `1LGU` receptor and the site transform
+before pose evaluation. Compare centered and ring-oriented placements
+at the same 96 placements per ligand per query, reusing conformers and
+centers as in the L99A control. Bind the query before scoring the
+panel. Use the test crystal coordinates for receptor-aligned,
+symmetry-aware pose recovery, with both deposited `3HUQ` alternatives
+as references. Record the geometric calls on the three reviewed
+nondetections under their assay labels. Pose generation is pending.
+
+The manifest, five mmCIF files, three CCD files and PubChem identity
+responses are in `phmt-l99a-m102q-intake-20261205.1jTKIhR5/` under the
+shared validation root. The 12-file `SHA256SUMS` digest is
+`14b65f0bc42b1e52375d9c0534e135a53206b64d8a0eece3ba540a31ffd4fb46`.
+The panel digest is
+`57e249079d8e620b17b486e1937d99de4bcef25c35c4630aeb6fd30f781b471b`.
+The replay uses `review_polar_panel.py` in that directory and
+`series-review.json` from the prior series archive. The Boyce author
+manuscript XML used for the assay review has SHA-256
+`62b1ea1b80848e60291f0a32c0f9a8fc5780dea1cb0c7a6ff82150625e76a231`.
+[Boyce manuscript at NCBI](https://pmc.ncbi.nlm.nih.gov/articles/PMC2788029/) ·
+[Prior series archive](#assay-and-crystal-coverage-for-new-l99a-series--2026-12-05)
