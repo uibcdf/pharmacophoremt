@@ -362,15 +362,19 @@ The two deposited indole poses from Spiliopoulou et al. fit their own holo,
 apo and `181L` envelopes. In the receptor-state diagnostic all three Kamenik
 open poses match the open reference and clash with Val111 in the closed
 and intermediate primary references. All three pass the open-like
-`4W57` B alternate and clash in closed-like `4W59` B. Set up a comparison
-that evaluates the same sampled poses against each selected receptor
-structure and alternate. Reserve unevaluated series for confirmation.
+`4W57` B alternate and clash in closed-like `4W59` B. The subsequent
+3,840-call generated-pose comparison found no binary change between
+alternates. The open ligands' deposited centroids lie 3.01–3.39 Å from
+the anchor, outside the 1.5 Å sampling radius. Compare ring-centered
+sampling with the existing sampler using the same frozen references
+and matched evaluation budgets. Reserve unevaluated series for confirmation.
 Extend the indole challenge when RCSB releases `29NF`–`29NO`.
 [Morton primary assay review](receptor_ensemble_screening.md#morton-primary-assay-review--2026-12-04) ·
 [Independent confirmation](receptor_ensemble_screening.md#independent-confirmation-of-ligand-confinement--2026-12-04) ·
 [Crystallographic indole challenge](receptor_ensemble_screening.md#crystallographic-indole-pose-challenge--2026-12-04) ·
 [Deposited poses across receptor states](receptor_ensemble_screening.md#deposited-poses-across-receptor-states--2026-12-04) ·
-[Open poses and receptor alternates](receptor_ensemble_screening.md#open-crystal-poses-and-receptor-alternates--2026-12-04)
+[Open poses and receptor alternates](receptor_ensemble_screening.md#open-crystal-poses-and-receptor-alternates--2026-12-04) ·
+[Generated poses across receptor alternates](receptor_ensemble_screening.md#generated-poses-across-fixed-receptor-alternates--2026-12-05)
 
 The first-time participant session under Forgejo #38 is on hold at the
 maintainer's direction. Its separate run from the verified `attempt3`

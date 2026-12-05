@@ -2014,3 +2014,74 @@ Use these controls to set up a state-resolved comparison in which every
 sampled pose is tested in the same selected receptor coordinates. Keep
 the resulting geometric calls separate from compound-level assay labels,
 and reserve new chemical series for confirmation.
+
+## Generated poses across fixed receptor alternates — 2026-12-05
+
+Froze five known crystal controls and the archived receptor queries in a
+plan before evaluation. The ligand controls were `7LOD` (closed),
+`7LOG` (intermediate), and `7LX6`, `7LX7` and `7LOJ` (open). The plan
+SHA-256 is `b5564fca760204e443d790439713e115ad8055dc962b6e3c277fe3e4a7bc4b6b`.
+[Kamenik et al., Table 1 and Figure 4](https://doi.org/10.1073/pnas.2106195118)
+
+Reused the frozen ETKDGv3 procedure with four conformers, 96 placements
+per ligand, and a 1.5 Å radius for sampling heavy-atom centroids around
+the common `181L` site anchor. The common site transform places each
+ligand's series once. Each identical pose was then evaluated against its
+own holo query and all seven reference queries (`4W52` A/B, `4W57`
+A/B/C, and `4W59` A/B). The comparison uses the same essential aromatic
+disk and the archived 0.12 nm exclusions for each receptor. The deposited
+poses supply a geometry reference. RMSD uses symmetry-aware heavy-atom
+correspondence in the common coordinate system.
+
+| Ligand | Holo hits | `4W52` hits | `4W57` hits | `4W59` hits | Best sampled RMSD (Å) | Best matched holo RMSD (Å) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `7LOD` | 3 | 3 | 6 | 6 | 1.841 | 1.841 |
+| `7LOG` | 3 | 3 | 4 | 4 | 2.216 | 2.216 |
+| `7LX6` | 4 | 4 | 4 | 4 | 2.956 | 4.491 |
+| `7LX7` | 1 | 0 | 0 | 0 | 3.384 | 4.662 |
+| `7LOJ` | 3 | 3 | 3 | 3 | 3.186 | 6.163 |
+
+All 3,840 evaluations completed with 125 matches. Each reference column
+shows the same hit count and pose membership across its tested alternates.
+Across the four primary/alternate pairs and five ligands, 108 paired poses
+had different clash counts and none changed its final geometric call.
+The closed reference admitted fewer poses for `7LOD` and `7LOG` than the
+intermediate and open references. It admitted the same poses for the three
+open controls. The open-state separation observed for the deposited poses
+therefore did not transfer to the generated pose set.
+
+The deposited heavy-atom centroids for the open controls sit 3.01–3.39 Å
+from the sampling anchor, beyond the 1.5 Å placement radius. The closest
+generated poses also missed the required aromatic disk. The best accepted
+holo poses for the open controls were 4.49–6.16 Å RMSD from the deposits.
+These are geometric matches with weak recovery of the observed ligand
+poses. To test receptor-state effects under improved coverage, compare
+the current sampler with a sampler centered on eligible ligand rings,
+holding the receptor queries and matched per-receptor budget fixed.
+Reserve fresh ligand series for the subsequent confirmation.
+
+The run and the independent reconstruction of all sphere and ring calls
+and symmetry-aware RMSDs are in
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-l99a-generated-state-matrix-20261205/`.
+The 22-file `SHA256SUMS` digest is
+`7e8d4d39fa467001b6bb6af0048d4c0eb3f4a20d2aba8cd6d287509a9b6afa7b`.
+The decision record digest is
+`f5a75379c37ebe8db51b51618955d7fe8433d86311b8ca16029b54fbff669934`.
+The queries and deposited poses are read at their original shared paths.
+The run took 85.34 s at peak RSS 402,956 KiB and the independent check
+took 9.38 s at 359,876 KiB. The run used Python 3.14.10 in `MolI_dev@3.14`,
+source `ec1b532d55b19c5145022213d5517e648cdd0333`, one logical CPU and
+one numerical thread, nice 19, idle I/O priority, a 3 GiB address-space
+limit, and a 230 s wall limit.
+
+From the checkout in the development environment, set `scratch` to a
+private task directory covered by the cleanup workflow.
+
+```bash
+phmt_data=/fast_data_2/MolI/pharmacophoremt/local_data
+archive="$phmt_data/phmt-l99a-generated-state-matrix-20261205"
+PYTHONPATH="$PWD" python -B "$archive/run_generated_pose_matrix.py" \
+  "$phmt_data" "$scratch/replay"
+PYTHONPATH="$PWD" python -B "$archive/verify_generated_pose_matrix.py" \
+  "$phmt_data" "$scratch/replay"
+```
