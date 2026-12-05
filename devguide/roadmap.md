@@ -132,8 +132,11 @@ exclusions veto all three Kamenik open poses in the closed and intermediate
 primary references. The open-like `4W57` B alternate admits them and the
 closed-like `4W59` B alternate vetoes them. In the paired generated-pose
 comparison, receptor alternates left the binary calls unchanged and pose
-recovery for the open controls was weak. Test ring-centered sampling with
-the frozen queries and an equal budget before moving to new series.
+recovery for the open controls was weak. Ring centering recovered more
+geometric hits at the same budget, with identical hits for the open
+ligands across primary receptor states. Test ring orientation while
+holding the placement schedule and queries fixed before moving to new
+series.
 [Screening across receptor structures](receptor_ensemble_screening.md) ·
 [Paired L99A result](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01) ·
 [Ligand confinement trial](receptor_ensemble_screening.md#ligand-confinement-development-trial--2026-12-01) ·
@@ -146,6 +149,7 @@ the frozen queries and an equal budget before moving to new series.
 [Deposited poses across receptor states](receptor_ensemble_screening.md#deposited-poses-across-receptor-states--2026-12-04) ·
 [Open poses and receptor alternates](receptor_ensemble_screening.md#open-crystal-poses-and-receptor-alternates--2026-12-04) ·
 [Generated poses across receptor alternates](receptor_ensemble_screening.md#generated-poses-across-fixed-receptor-alternates--2026-12-05) ·
+[Ring-centered placement](receptor_ensemble_screening.md#ring-centered-placement-with-fixed-orientations--2026-12-05) ·
 [Confirmatory panel preparation](receptor_ensemble_screening.md#confirmatory-panel-preparation--2026-12-01) ·
 [Confirmatory binding and execution](receptor_ensemble_screening.md#confirmatory-receptor-binding-and-paired-execution--2026-12-01) ·
 [Checkpoint recovery](receptor_ensemble_screening.md#confirmatory-checkpoint-recovery--2026-12-01) ·

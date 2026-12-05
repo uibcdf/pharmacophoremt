@@ -2085,3 +2085,72 @@ PYTHONPATH="$PWD" python -B "$archive/run_generated_pose_matrix.py" \
 PYTHONPATH="$PWD" python -B "$archive/verify_generated_pose_matrix.py" \
   "$phmt_data" "$scratch/replay"
 ```
+
+## Ring-centered placement with fixed orientations — 2026-12-05
+
+Reused each of the 96 generated poses per ligand from the preceding
+matrix and kept the eight receptor queries per ligand. Translate one
+native aromatic-ring center to the fixed disk center plus the original
+pose's centroid displacement from the site anchor. Sort native rings
+by their atom indices and cycle through them in blocks of four poses.
+The three two-ring controls each receive 48 placements per ring. The
+comparison changes the translation anchor while preserving the four
+conformers, original rotations, 1.5 Å jitter schedule and query budget.
+The deposited poses serve as RMSD references after placement.
+
+| Ligand | Holo hits, previous → ring-centered | Best sampled RMSD (Å) | Best matched holo RMSD (Å) |
+| --- | ---: | ---: | ---: |
+| `7LOD` | 3 → 9 | 1.841 → 1.455 | 1.841 → 1.666 |
+| `7LOG` | 3 → 10 | 2.216 → 2.011 | 2.216 → 2.143 |
+| `7LX6` | 4 → 4 | 2.956 → 2.859 | 4.491 → 5.928 |
+| `7LX7` | 1 → 2 | 3.384 → 3.263 | 4.662 → 6.848 |
+| `7LOJ` | 3 → 10 | 3.186 → 2.914 | 6.163 → 4.535 |
+
+All 3,840 evaluations completed and the geometric hit count rose from
+125 to 279. Comparing identical pose indices at each query gives 195
+gains and 41 losses. The three open ligands yielded the same accepted
+pose indices in the closed, intermediate and open primary references.
+For example, `7LX7` gained two hits in each reference. The only binary
+change across receptor alternate pairs was `7LOG`, which lost one hit
+between `4W59` A and B.
+
+The best sampled RMSD improved for all five ligands. For the three open
+ligands the closest sampled pose still missed the aromatic disk. The
+centered ring in each closest pose was within 1.5 Å of the disk center
+and its axis differed by 56.0–67.7° from the disk normal, above the fixed
+30° tolerance. The best accepted holo pose improved for `7LOJ` and moved
+farther from the deposited pose for `7LX6` and `7LX7`. Ring centering alone
+increased geometric hits while leaving the open-specific pose recovery
+unresolved. The next diagnostic should vary ring orientation under the
+same ring-centered schedule and compare against the unchanged-rotation
+arm, keeping the frozen query and equal evaluation budget.
+
+The independent readback checked each archived pose's rigid translation,
+preserved jitter and ring assignment, and reconstructed all native
+sphere and aromatic calls and symmetry-aware RMSDs. The 18-file archive
+is at
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-l99a-ring-centered-20261205/`.
+Its `SHA256SUMS` digest is
+`270ef0a6aea153fe3f9c500d293b379edd969442cd952a812fa87ba6c9f4645f`.
+The result digest is
+`fef879dcaba348295bb4a30809882d3c3765372fbf9efe842f0e1ac3acffd1f7`.
+The comparison links the original generated-pose archive by its manifest
+digest and reads it in place.
+
+The run used source `81da6aecb3200a72b05f99315dbca4b25c32f87d` and Python
+3.14.10 in `MolI_dev@3.14`. One logical CPU and one numerical thread with
+nice 19, idle I/O priority, a 3 GiB address-space limit and a 230 s wall
+limit gave 90.91 s elapsed and 377,040 KiB peak RSS. The verification
+took 9.87 s and 362,604 KiB peak RSS.
+
+From the checkout in the active development environment, use a private
+task directory for `scratch`.
+
+```bash
+phmt_data=/fast_data_2/MolI/pharmacophoremt/local_data
+archive="$phmt_data/phmt-l99a-ring-centered-20261205"
+PYTHONPATH="$PWD" python -B "$archive/run_ring_centered_matrix.py" \
+  "$phmt_data" "$scratch/replay"
+PYTHONPATH="$PWD" python -B "$archive/verify_ring_centered_matrix.py" \
+  "$phmt_data" "$scratch/replay"
+```
