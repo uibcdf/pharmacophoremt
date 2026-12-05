@@ -2154,3 +2154,69 @@ PYTHONPATH="$PWD" python -B "$archive/run_ring_centered_matrix.py" \
 PYTHONPATH="$PWD" python -B "$archive/verify_ring_centered_matrix.py" \
   "$phmt_data" "$scratch/replay"
 ```
+
+## Aromatic ring orientation at fixed centers — 2026-12-05
+
+Reused the ring-centered archive, its 96 pose indices per ligand and
+the same eight queries per ligand. For each pose, keep the selected
+ring center fixed and apply the shortest proper rotation from its
+least-squares plane normal to the closer sign of the shared disk
+normal. This keeps the conformer, ring assignment and center jitter
+and changes the ring orientation. The deposited coordinates enter
+the RMSD readout after placement.
+
+| Ligand | Holo hits, centered → oriented | Best matched holo RMSD (Å), centered → oriented | Hits only in the open primary reference |
+| --- | ---: | ---: | ---: |
+| `7LOD` | 9 → 92 | 1.666 → 0.851 | 0 |
+| `7LOG` | 10 → 81 | 2.143 → 1.011 | 0 |
+| `7LX6` | 4 → 79 | 5.928 → 1.759 | 1 |
+| `7LX7` | 2 → 81 | 6.848 → 2.835 | 0 |
+| `7LOJ` | 10 → 73 | 4.535 → 3.294 | 2 |
+
+The chosen ring satisfies the aromatic disk in each of the 3,840
+evaluations by construction. Of these, 3,178 pass the full geometric
+query, with 2,915 gains and 16 losses relative to the ring-centered
+arm. The best accepted holo pose moved closer to the deposited pose
+for all five controls. Many poses also passed across different states.
+For `7LX6`, the best holo pose at 1.759 Å RMSD passed all three primary
+references. A different pose at 1.978 Å was accepted only by `4W59`
+among the primary references. It also passed open-like `4W57` B and
+clashed in closed-like `4W59` B. The two open-only `7LOJ` placements
+showed the same alternate pattern and had RMSDs of 6.449 and 6.658 Å.
+The controlled orientation improves pose recovery on the tested
+ligands. Recognition of the experimental receptor state remains a
+limited result in this set.
+
+Freeze the orientation option and its budget for the next comparison
+on unevaluated chemical series. Measure pose recovery in crystal
+binders and geometric hit calls on reviewed nondetections when
+evaluating screening selectivity.
+
+The independent verification reconstructed every proper rotation,
+checked preservation of all ring centers and the minimum angular
+change, and recomputed all aromatic and exclusion calls and
+symmetry-aware RMSDs. The evidence is in
+`/fast_data_2/MolI/pharmacophoremt/local_data/phmt-l99a-ring-oriented-20261205/`.
+The 18-file `SHA256SUMS` digest is
+`472a56a9b72f47c83ca610dfc621a06409dd7b759333781bcdc04fbcb948639a`.
+The decision record digest is
+`f43c55192d148c449f302b34c58d5fc718c482ba80437ee7a12fb27bb8e14b6a`.
+The replay and verification use existing shared inputs in place.
+
+The run used source `b3701ed2a4dd8d4052e3771ba36abcc38b0acdf1`, Python
+3.14.10 from `MolI_dev@3.14`, one logical CPU, one numerical thread,
+nice 19, idle I/O priority, a 3 GiB address-space limit and a 230 s
+wall limit. It took 95.50 s at 377,192 KiB peak RSS. The verification
+took 9.51 s at 284,516 KiB peak RSS.
+
+From the checkout in the active development environment, use a private
+task directory for `scratch`.
+
+```bash
+phmt_data=/fast_data_2/MolI/pharmacophoremt/local_data
+archive="$phmt_data/phmt-l99a-ring-oriented-20261205"
+PYTHONPATH="$PWD" python -B "$archive/run_ring_oriented_matrix.py" \
+  "$phmt_data" "$scratch/replay"
+PYTHONPATH="$PWD" python -B "$archive/verify_ring_oriented_matrix.py" \
+  "$phmt_data" "$scratch/replay"
+```

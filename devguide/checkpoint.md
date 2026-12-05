@@ -367,10 +367,11 @@ and intermediate primary references. All three pass the open-like
 alternates. Ring centering at the same budget raised geometric hits
 from 125 to 279. The three open ligands still gave the same accepted
 pose indices in the closed, intermediate and open primary references.
-The closest sampled open poses miss the aromatic normal criterion.
-Compare ring-oriented sampling with the fixed-orientation ring-centered
-arm while preserving the queries and budgets. Reserve unevaluated series
-for confirmation.
+Aligning ring normals at the same centers and budget improved the best
+accepted holo RMSD for all five controls. The oriented comparison found
+one `7LX6` pose at 1.98 Å RMSD accepted only by the open primary reference.
+Freeze the sampler for a comparison with previously unevaluated series,
+including crystal binders and reviewed nondetections.
 Extend the indole challenge when RCSB releases `29NF`–`29NO`.
 [Morton primary assay review](receptor_ensemble_screening.md#morton-primary-assay-review--2026-12-04) ·
 [Independent confirmation](receptor_ensemble_screening.md#independent-confirmation-of-ligand-confinement--2026-12-04) ·
@@ -378,7 +379,8 @@ Extend the indole challenge when RCSB releases `29NF`–`29NO`.
 [Deposited poses across receptor states](receptor_ensemble_screening.md#deposited-poses-across-receptor-states--2026-12-04) ·
 [Open poses and receptor alternates](receptor_ensemble_screening.md#open-crystal-poses-and-receptor-alternates--2026-12-04) ·
 [Generated poses across receptor alternates](receptor_ensemble_screening.md#generated-poses-across-fixed-receptor-alternates--2026-12-05) ·
-[Ring-centered placement](receptor_ensemble_screening.md#ring-centered-placement-with-fixed-orientations--2026-12-05)
+[Ring-centered placement](receptor_ensemble_screening.md#ring-centered-placement-with-fixed-orientations--2026-12-05) ·
+[Aromatic ring orientation](receptor_ensemble_screening.md#aromatic-ring-orientation-at-fixed-centers--2026-12-05)
 
 The first-time participant session under Forgejo #38 is on hold at the
 maintainer's direction. Its separate run from the verified `attempt3`
