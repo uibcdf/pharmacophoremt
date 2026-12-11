@@ -4,14 +4,17 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
 [current checkpoint](checkpoint.md) records the next action. The earlier workspace
 transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
-## Applied pilot after the pause — 2026-12-05
+## Applied pilot after the pause — 2026-12-11
 
-Resume with a real molecular system and one decision that the screening
-result should support. Use the [worked cases](../docs/content/showcase/index.md)
-to choose the existing model-building, scoring and inspection operations
-that fit the input. Define the expected outputs and record what the user
-can decide with them, where preparation or analysis fails and which
-changes the workflow needs.
+The [first applied notebook](../docs/content/cookbook/lysozyme_pose_selection.ipynb)
+asks which five placed ligand structures to inspect in T4 lysozyme
+L99A/M102Q. The two selection rules miss every close 3HUA placement.
+Review the overlay, then test whether spending the five inspections
+on distinct placements improves recovery. Retain the frozen inputs and
+separate pose recovery from compound selection. A broader ranking API
+or an activity claim needs evidence beyond these exposed compounds.
+[Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
+[Worked cases](../docs/content/showcase/index.md) ·
 [Pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
 
 The [final legacy retirement](legacy_retirement_20261120.md) removes the old clone

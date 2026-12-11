@@ -14,6 +14,10 @@ to choose the prepared-input lifecycle and understand current source-operation
 coverage before selecting a recipe.
 Use the [worked cases](../showcase/index.md) to choose by molecular system
 or to find the corresponding validation and benchmark records.
+
+For an end-to-end exercise with experimental structures, try
+[Five poses to inspect in T4 lysozyme](lysozyme_pose_selection.ipynb).
+It uses two archived input directories and a development installation.
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
 Use your own prepared inputs in an application, and retain each recipe's declared
@@ -56,6 +60,7 @@ observed_est_template
 observed_est_hydrogens
 observed_receptor_coverage
 prepared_eralpha_interface
+lysozyme_pose_selection
 excluded_volumes
 retrospective_validation
 saved_run_analysis

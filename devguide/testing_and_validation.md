@@ -9,8 +9,9 @@ The [worked cases](../docs/content/showcase/index.md) connect molecular
 inputs to recipes and original evidence. For an applied pilot, start from
 the case with the closest preparation and evaluation requirements and
 record its expected output before choosing which source controls to run.
-The [pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
-links the verified lysozyme results and the transition to applied work.
+The [T4 lysozyme exercise](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11)
+connects a predeclared five-pose inspection budget to an executed
+notebook, independent checks and an offline replay.
 
 ## Select the verification scope
 

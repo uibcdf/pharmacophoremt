@@ -55,6 +55,33 @@ describe this small cohort under its reported assay conditions.
 [Graves et al., experimental nondetections](https://doi.org/10.1021/jm0491187) ·
 [Pilot records and replay instructions](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#polar-cavity-placement-results--2026-12-05)
 
+## Which five poses would you inspect?
+
+The [worked notebook](../cookbook/lysozyme_pose_selection.ipynb) rebuilds
+the query with public APIs and evaluates the 480 oriented placements of
+the five primary compounds. All 417 accepted poses have coverage 1.
+The other 63 cover the ring but clash with the receptor. We selected
+five matches per compound by file order and five by distance from the
+assigned aromatic center to the query center. Only then did we read the
+archived crystal errors. This development panel had already been examined.
+
+| Crystal | Accepted within 2 Å | Best of first five | Best of five nearest centers | Best available | Chance of ≥1 within 2 Å in five random picks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3HUQ | 40/89 | 1.048 Å | 1.048 Å | 0.845 Å | 95.4% |
+| 3HUA | 7/83 | 2.633 Å | 2.633 Å | 0.912 Å | 36.4% |
+
+The two rules share four of five choices for each crystal. Both miss
+all seven near-crystal placements of 3HUA. The match closest to the
+crystal has a ring center 1.272 Å from the query center. Its nitrogen
+lies 3.13 Å from Gln102 OE1 in 1LGU, compared with 5.36 Å for the first
+pick and 2.90 Å for the aligned crystal ligand. These distances describe
+one geometry. Assigning a hydrogen bond would require further evidence.
+
+The random comparison samples five distinct accepted indices uniformly.
+The best available RMSD is the smallest error in the accepted sample.
+The three assay nondetections provide no reference pose in this comparison.
+[Protocol and results](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#choosing-five-poses-for-inspection--2026-12-11)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and

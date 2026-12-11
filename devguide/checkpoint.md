@@ -4,6 +4,32 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Applied pilot in T4 lysozyme — 2026-12-11
+
+Start with the [executed notebook](../docs/content/cookbook/lysozyme_pose_selection.ipynb)
+and its 3HUA overlay in section 6.
+The user decision is which five accepted poses to inspect per compound.
+The rebuilt 1LI2/1LGU query reproduced all 480 oriented decisions for
+the five primary compounds. Coverage tied at one on 417 matches and
+63 steric vetoes. Ordering matches by assigned ring distance recovered
+3HUQ within 2 Å and missed 3HUA, just like file order. The results
+use an exposed panel and precomputed placements. The API is unchanged.
+
+The 18 code cells ran in Jupyter. The separate coordinate check verified
+the exclusions, shortlists and reported distances. All 79 targeted
+source tests and 24 reporting and archive tests passed. The executed notebook,
+strict HTML build and shared data checks are documented in the
+[pilot record](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11).
+The tested development wheel avoids the stale editable build stamp.
+Exact-head CI, public distribution and the first-time addon session keep
+their separate scope.
+
+Next, inspect 3HUA indices 0 and 40 together. For a follow-up test,
+choose five spatially diverse accepted poses without using the crystal.
+Freeze the distance definition, symmetry handling and tie rule before
+applying it to the same placements. Keep the current comparison as a
+baseline. The observed Gln102 separation alone cannot establish a bond.
+
 ## Pause and applied pilot — 2026-12-05
 
 The active receptor comparison is complete. Independent verification of

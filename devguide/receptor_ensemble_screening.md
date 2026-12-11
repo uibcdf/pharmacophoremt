@@ -2434,3 +2434,102 @@ decisions stops the comparison.
    counts only. Inspect `3HUA` in the shared coordinates to understand
    what the disk constrains. Retain the full per-pose decisions, query
    and procedure. Use the outcome to choose the next experiment.
+
+### Five-pose results and replay — 2026-12-11
+
+The [executed notebook](../docs/content/cookbook/lysozyme_pose_selection.ipynb)
+implements the [declared comparison](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/631cad1885c8ef1ecd60679af24c956bcd629ecd/devguide/receptor_ensemble_screening.md#choosing-five-poses-for-inspection--2026-12-11).
+It uses the original two shared archives named above. The notebook
+reads the deposited coordinates through MolSysMT, checks the 81
+ordered Cα pairs, fits 1LI2 to 1LGU (0.180 Å) and verifies all 1,290
+retained protein coordinates. The IPH coordinates from mmCIF need a
+complete graph for aromatic recognition. The explicit neutral phenol
+graph uses the deposited O1, C1–C6 mapping. The reconstructed disk
+agrees up to normal sign. The 107 mapped exclusions, saved-query
+readback and transferred phenol control pass. The public triplet search
+requires three non-collinear essential centers. The single-disk exercise
+therefore starts screening with the archived oriented placements.
+
+All 480 decisions match the original archive. Coverage alone gives
+one on all 480, including 63 steric vetoes. Use the native status
+before ordering the 417 matches. No computation failed. Both methods
+select four of the same five indices for both crystal ligands. Their
+best-of-five errors are identical, 1.048 Å for 3HUQ and 2.633 Å for
+3HUA. The four exactly centered 3HUA matches at the declared precision
+have RMSDs of 2.633–3.741 Å. Index 40 has a 1.272 Å ring offset and
+0.912 Å crystal RMSD. The 3HUA ligand nitrogen to 1LGU Gln102 OE1
+distances are 5.36 Å for index 0, 3.13 Å for index 40 and 2.90 Å for
+the aligned crystal ligand. This comparison uses the same receptor
+for each distance. See the [case interpretation](../docs/content/validation/lysozyme_receptor_poses.md#which-five-poses-would-you-inspect)
+for the finite-sample comparison. No new ranking method was added.
+
+#### Retained evidence
+
+Under the [shared root](validation_collection.md#shared-validation-data-on-ixtlilton),
+open `phmt-t4-pose-selection-20261211.OwUvtzjy/lysozyme_pose_selection.html`
+to read the executed notebook without a kernel. The directory's 16 files
+have `SHA256SUMS` digest
+`dbcfa647cda4c3d58c74f3bb904ea254e8e06d06eccfa0324d92782d208789b1`.
+The selections SHA-256 is
+`4ef4b7fcd17961dbafec101fb77946eb0eb7e9c21dbc470a79683fa45f503db9`.
+The checked-in notebook SHA-256 is
+`f26956541b4114fba806736a17545be7249a0584b0229a4d76576814ede84350`.
+The inputs, credits for query construction and screening, per-pose
+ledger, verification script, plot, environment and run logs are archived.
+The ledger preserves each original structure index and the native
+quantity record for its assignment distance. The second check recomputes
+ring centers from assigned atom coordinates, reconstructs both selections,
+checks all exclusion coordinates, uses the archived RMSDs and checks
+the N–O distances directly. The comparison does not regenerate the
+conformers or the earlier symmetry-aware RMSDs.
+
+The 18 code cells ran on Ixtlilton in `MolI_dev@3.14`, Python 3.14.10,
+with the [verified development wheel](evidence/first_use_installed_20261203.json)
+unpacked first on the kernel path. The editable registration reported
+`0.6.0+43.gdbabe6d` and remains unchanged. A temporary, clean MolSysMT
+source copy at `cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09` isolated
+concurrent development. Its local native binary is archived separately
+as `_rust.abi3.so.gz` with uncompressed SHA-256
+`0a0d24ae5f1c15c47eae91b22a089ff2f2f5f25a66762825437786f6e3e4a78a`.
+The binary was reused without a new build. This identifies the executed
+combination without claiming fresh native compilation or public delivery.
+The optional beartype dependency was absent. The run used CPU 7,
+one numerical thread, nice 19, idle I/O priority, a 3 GiB per-process
+address-space limit and a 180 s timeout. Wall time was 30.87 s.
+The strict documentation build used saved outputs. Notebook execution
+was verified separately.
+
+All 79 focused source cases passed in `test_excluded_volume_sites.py`,
+`test_reference_ligand.py`, `test_pose_evaluation.py` and
+`test_public_prepared_screening.py` under `tests/`. The six reporting
+and 18 archive checks passed. The report index and local rendered links
+in the notebook, cookbook, showcase and lysozyme case passed. The full
+source and installed matrix was outside this notebook exercise.
+
+#### Offline replay
+
+Use the development kernel with the versions above and a fresh private
+`scratch` directory. For the archived producer, put the unpacked verified
+wheel and the pinned MolSysMT source root first on `PYTHONPATH`. In
+that isolated source copy use `versioningit --write` and restore the
+verified native file under `molsysmt/`. Check the input manifest
+digests in the notebook and the evidence digest above before use.
+The notebook also runs directly in a compatible development checkout.
+Treat any changed provider as a separate execution.
+
+```bash
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+case_dir="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+original="$PHMT_DATA_ROOT/phmt-l99a-m102q-pilot-paused-20261205.VDtoK6kn"
+(cd "$case_dir" && sha256sum --check --quiet SHA256SUMS)
+export PHMT_PILOT_OUTPUT="${scratch:?}/result"
+cp "$case_dir/input.ipynb" "$scratch/pilot.ipynb"
+(cd "$scratch" && python "$case_dir/execute.py")
+python "$case_dir/verify.py" "$original" "$PHMT_PILOT_OUTPUT"
+cmp "$case_dir/selections.json" "$PHMT_PILOT_OUTPUT/selections.json"
+```
+
+Review the overlay before choosing the next test. A comparison using
+spatial diversity should define the inter-pose metric, symmetry policy,
+initial pose and tie handling before evaluation. Preserve this experiment
+when changing the procedure.
