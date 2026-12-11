@@ -2533,3 +2533,45 @@ Review the overlay before choosing the next test. A comparison using
 spatial diversity should define the inter-pose metric, symmetry policy,
 initial pose and tie handling before evaluation. Preserve this experiment
 when changing the procedure.
+
+## Five diverse poses — 2026-12-11
+
+### Decision fixed before selection
+
+This follow-up to the [five-pose comparison](#five-pose-results-and-replay--2026-12-11)
+under [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+asks whether inspecting diverse placements recovers 3HUA within 2 Å
+while retaining recovery of 3HUQ. Diego and Liliana own the case.
+The outcome of the previous comparison is known. This is a diagnostic
+on the same panel, with no independent prediction or assay claim.
+
+Use the five primary oriented H5MSM files and the exact 480 decisions
+from the first notebook. Keep the 417 whole-query matches. Use no
+crystal, assay, Gln102 or label information in the selections.
+For each ligand compute every pairwise heavy-atom RMSD in the common
+receptor coordinates using MolSysMT `get_pairwise_rmsd` with
+`method="symmetry_corrected"` and the reference chemical state.
+Minimize over the provider's complete declared-graph correspondences.
+No realignment, centering, hydrogen coordinates or periodic imaging.
+Stop on failed chemistry or an incomplete or inconsistent matrix.
+
+Start with the smallest accepted structure index, as in file order.
+Use greedy farthest-first selection. Each subsequent pick maximizes
+its minimum distance to any existing pick. Round pair distances to
+six decimals in Å for selection and resolve ties by smallest unused
+source index. Stop at five distinct indices per molecule. Retain the
+original file and center selections unchanged. For each list report
+the largest, over accepted poses, of the distances to the nearest pick.
+This measures representation of the sample separately from crystal recovery.
+
+For sensitivity, repeat the diversity rule once from every possible
+accepted starting index, without choosing a winner. Freeze all lists
+before reading the archived per-pose errors. Report the first successful
+rank and the best of five for each primary list using the original
+symmetry-aware errors and nearer 3HUQ alternative. Report the fraction
+of starts with a recovery within 2 Å, including the fraction conditional
+on starting outside 2 Å. Compare with drawing five indices uniformly
+without replacement and with drawing four after a miss, respectively.
+These overlapping lists are a finite sensitivity analysis. The three
+assay nondetections have no crystal endpoint. Do not change the panel,
+the query or the selection rule in response to the results.
