@@ -8,12 +8,15 @@ transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHu
 
 The [first applied notebook](../docs/content/cookbook/lysozyme_pose_selection.ipynb)
 asks which five placed ligand structures to inspect in T4 lysozyme
-L99A/M102Q. The two selection rules miss every close 3HUA placement.
-Review the overlay, then test whether spending the five inspections
-on distinct placements improves recovery. Retain the frozen inputs and
-separate pose recovery from compound selection. A broader ranking API
-or an activity claim needs evidence beyond these exposed compounds.
+L99A/M102Q. File order, ring centering and
+[spatial diversity](../docs/content/cookbook/lysozyme_pose_diversity.ipynb)
+all missed the seven close 3HUA placements. Next check Gln102 and
+ligand chemistry before testing an optional directional contact as a
+selection criterion. Retain the same placements and five inspections,
+with 3HUQ as a donor-free control. A broader ranking API or an activity
+claim needs evidence beyond these exposed compounds.
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
+[Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·
 [Worked cases](../docs/content/showcase/index.md) ·
 [Pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
 

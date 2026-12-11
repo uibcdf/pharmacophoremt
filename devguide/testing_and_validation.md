@@ -12,6 +12,10 @@ record its expected output before choosing which source controls to run.
 The [T4 lysozyme exercise](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11)
 connects a predeclared five-pose inspection budget to an executed
 notebook, independent checks and an offline replay.
+The [diversity comparison](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11)
+reuses those decisions to separate coverage of the accepted structures
+from recovery of a crystal pose. It also checks how hydrogen removal
+can change the allowed atom correspondences.
 
 ## Select the verification scope
 

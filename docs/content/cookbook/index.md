@@ -18,6 +18,11 @@ or to find the corresponding validation and benchmark records.
 For an end-to-end exercise with experimental structures, try
 [Five poses to inspect in T4 lysozyme](lysozyme_pose_selection.ipynb).
 It uses two archived input directories and a development installation.
+In the [follow-up on pose diversity](lysozyme_pose_diversity.ipynb),
+use the saved decisions to test whether choosing five different placements
+helps you find a pose close to the crystal. You can run it independently
+with the archived data from the first exercise.
+
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
 Use your own prepared inputs in an application, and retain each recipe's declared
@@ -61,6 +66,7 @@ observed_est_hydrogens
 observed_receptor_coverage
 prepared_eralpha_interface
 lysozyme_pose_selection
+lysozyme_pose_diversity
 excluded_volumes
 retrospective_validation
 saved_run_analysis

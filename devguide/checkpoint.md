@@ -4,6 +4,26 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Diverse pose selection — 2026-12-11
+
+The [second T4 notebook](../docs/content/cookbook/lysozyme_pose_diversity.ipynb)
+uses the same 417 accepted placements and five inspections per compound.
+Greedy farthest-first selection improved representation in four of five
+compounds relative to file order. It retained the first 3HUQ hit and
+still missed 3HUA. Only 8 of 76 distant 3HUA starts led to a close pick
+in the next four positions. Keep diversity for inspecting alternatives.
+These two exposed crystal examples do not justify a new ranking API.
+
+The [results and replay](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11)
+cover both Jupyter runs, the independent check of 17,202 distances
+and all 417 lists, and a chemical symmetry control. The first notebook
+and its archive remain unchanged.
+
+Next, verify the Gln102 assignment and donor chemistry in the existing
+preparations. Specify a directional compatibility rule before evaluating
+any new lists. Keep the five-pose budget and retain 3HUQ as a control
+without a ligand donor. A short separation alone cannot establish a bond.
+
 ## Applied pilot in T4 lysozyme — 2026-12-11
 
 Start with the [executed notebook](../docs/content/cookbook/lysozyme_pose_selection.ipynb)
@@ -24,11 +44,8 @@ The tested development wheel avoids the stale editable build stamp.
 Exact-head CI, public distribution and the first-time addon session keep
 their separate scope.
 
-Next, inspect 3HUA indices 0 and 40 together. For a follow-up test,
-choose five spatially diverse accepted poses without using the crystal.
-Freeze the distance definition, symmetry handling and tie rule before
-applying it to the same placements. Keep the current comparison as a
-baseline. The observed Gln102 separation alone cannot establish a bond.
+The [diversity protocol](receptor_ensemble_screening.md#five-diverse-poses--2026-12-11)
+preserves this comparison as the baseline.
 
 ## Pause and applied pilot — 2026-12-05
 

@@ -82,6 +82,34 @@ The best available RMSD is the smallest error in the accepted sample.
 The three assay nondetections provide no reference pose in this comparison.
 [Protocol and results](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#choosing-five-poses-for-inspection--2026-12-11)
 
+## Five diverse poses
+
+The [second notebook](../cookbook/lysozyme_pose_diversity.ipynb) starts
+with the first accepted pose. Each new pick is as far as possible from
+its nearest previous pick. We compare heavy atoms in the receptor
+coordinates, accounting for molecular symmetry without superposing
+the ligands. The five picks reduce the largest distance from any
+accepted pose to its nearest representative in four of five compounds
+compared with file order.
+
+Does that help recover either crystal? The first pick already recovered
+3HUQ. The five diverse picks still missed all seven close poses of 3HUA.
+We repeated the rule from every accepted starting pose to see how often
+the next four picks recovered a pose within 2 Å after an initial miss.
+
+| Crystal | Best of five from the first accepted pose | Recoveries after an initial miss | Chance with four uniform picks after a miss |
+| --- | ---: | ---: | ---: |
+| 3HUQ | 1.132 Å | 40/49 (81.6%) | 91.7% |
+| 3HUA | 2.633 Å | 8/76 (10.5%) | 30.5% |
+
+The closest 3HUA pose (structure index 40, 0.912 Å) appeared only
+when chosen first. The uniform comparison draws from the remaining
+accepted indices without replacement. These lists overlap and cover
+only two known crystal examples. We would use diversity to explore
+alternative placements here. It gave us no reason to prioritize a
+pose as more likely to match the crystal.
+[Diversity protocol and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#five-diverse-poses--2026-12-11)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and

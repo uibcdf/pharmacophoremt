@@ -2575,3 +2575,114 @@ without replacement and with drawing four after a miss, respectively.
 These overlapping lists are a finite sensitivity analysis. The three
 assay nondetections have no crystal endpoint. Do not change the panel,
 the query or the selection rule in response to the results.
+
+### Diversity results and replay — 2026-12-11
+
+The [executed notebook](../docs/content/cookbook/lysozyme_pose_diversity.ipynb)
+applies the rule recorded at `f408a4b357c7d0eb0b74ed101f1b785510a515b9`.
+It reads the original screening decisions and retains both comparison
+lists from the first notebook. MolSysMT measures distances. RDKit
+`MaxMinPicker.Pick` selects from the rounded lower triangle in source
+index order. The lists for all 417 starts were serialized before the
+crystal comparison. The SHA-256 of `starts.json` is
+`00c0f09e53186d10ba7f79b8e4dc352b711d58e3d11cb0d83136a27a8e31f541`.
+
+| Compound | Matches | Primary diverse indices | File radius (Å) | Center radius (Å) | Diverse radius (Å) |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Thienothiophene (3HUQ) | 89 | 0, 55, 7, 82, 63 | 2.982 | 3.010 | 2.768 |
+| Tetrahydroindole (3HUA) | 83 | 0, 30, 5, 17, 14 | 3.570 | 3.187 | 2.880 |
+| Triazolopyrimidine derivative | 81 | 0, 45, 64, 52, 44 | 3.766 | 4.262 | 3.408 |
+| 2-Aminobenzimidazole | 83 | 0, 43, 55, 63, 6 | 3.885 | 3.820 | 3.677 |
+| Adenine | 81 | 0, 11, 30, 91, 23 | 3.326 | 3.386 | 3.340 |
+
+The covering radius uses the full precision distances. Four compounds
+have a smaller radius than in file order. Neither crystal improves.
+The first 3HUQ pick is within 2 Å and the best of five is 1.132 Å
+(file order 1.048 Å). All five 3HUA picks miss, with the same best
+error of 2.633 Å as file order.
+
+| Crystal | Successful starts | Uniform five | Recovered after first miss | Uniform four after miss |
+| --- | ---: | ---: | ---: | ---: |
+| 3HUQ | 80/89 (89.9%) | 95.4% | 40/49 (81.6%) | 91.7% |
+| 3HUA | 15/83 (18.1%) | 36.4% | 8/76 (10.5%) | 30.5% |
+
+Uniform probabilities are exact for sampling without replacement.
+The overlapping starts give no independent replicates. A subsequent
+inspection of selection counts shows why 3HUA is difficult here.
+Only three of seven close placements ever appear after the initial
+pick, taking eight of 332 later slots. Index 16 (3.551 Å) recurs
+45 times. The best available index 40 (0.912 Å) never recurs. Use
+diversity for inspecting alternatives on this panel. This exercise
+does not support using it as a general pose ranking criterion.
+
+#### Independent distance and selection checks
+
+The checker uses RDKit to enumerate full-graph correspondences with
+chirality and projects them onto the heavy atoms. It measures each
+pair with `CalcRMS` and explicit maps, then recomputes the greedy
+choices without the picker. All 17,202 pairs agree with MolSysMT
+within 1.8 × 10⁻¹⁵ Å. All 417 lists, radii, first hits and conditional
+comparisons agree. The pairwise Ackredit record reopens with four
+items and eight uses.
+
+Removing hydrogens before finding the maps in the independent check
+allowed a swap of nitrogens 2 and 9 in 2-aminobenzimidazole with
+different attached hydrogen counts. This changed 1,714 distances by
+more than 10⁻⁸ Å. For structures 36 and 51 it gave 0.399 Å instead of
+1.850 Å. Section 7 preserves the discrepancy as a control. MolSysMT
+already used the complete graph. No selection or source change was needed.
+
+#### Retained evidence and reproduction
+
+Use the [shared data root](validation_collection.md#shared-validation-data-on-ixtlilton).
+The notebook checks both input manifests and the files it reads.
+The independent checker verifies every listed input file.
+
+| Directory relative to the root | Contents | SHA-256 of `SHA256SUMS` |
+| --- | --- | --- |
+| `phmt-l99a-m102q-pilot-paused-20261205.VDtoK6kn` | Original placed structures and reference errors | `a6d7de1421f740b8036e77b4aa228d40d9592355fd7cd9e92552ab7fb5d8f8ac` |
+| `phmt-t4-pose-selection-20261211.OwUvtzjy` | Decisions, comparison lists and execution driver | `dbcfa647cda4c3d58c74f3bb904ea254e8e06d06eccfa0324d92782d208789b1` |
+| `phmt-t4-diversity-20261211.kIBSpAYM` | Twelve files including notebook input, standalone HTML, matrices, selections, figure, summary, environment and independent check | `6ff9839017733622da094760f36e3e48ee83b9bea3a2d5fd1b9ab6f919e31cbc` |
+
+The executed notebook in Git has SHA-256
+`f4475b57df800f63d0f5e0f2d6fcbf63cabff770c42e8b702622349f60555b60`.
+Both Jupyter executions used the [first exercise environment](#offline-replay)
+including MolSysMT `cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09`, the
+same native binary, Python 3.14.10 and RDKit 2026.09.2 on Ixtlilton.
+The first run took 8.22 s under the same CPU 7 affinity, one thread,
+nice 19, idle I/O priority, 3 GiB per-process address-space limit
+and 180 s timeout. The 12 code cells ran again from the shared input
+in fresh scratch. Both runs produced byte-identical lists, distances,
+summaries and independent check output.
+
+The strict Sphinx HTML build used the saved outputs. All 170 local
+references in both notebooks, the cookbook and showcase indexes and
+the validation page resolved in the rendered articles. The report
+index, six reporting tests and 18 evidence archive tests passed.
+This documentation experiment leaves package source and the separate
+full validation and release gates unchanged.
+
+Prepare a fresh private `scratch` directory and the pinned development
+kernel as in the first exercise. Verify the three manifest digests
+against the table before replaying.
+
+```bash
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+pilot="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+study="$PHMT_DATA_ROOT/phmt-t4-diversity-20261211.kIBSpAYM"
+(cd "$study" && sha256sum --check --quiet SHA256SUMS)
+export PHMT_DIVERSITY_OUTPUT="${scratch:?}/result"
+cp "$study/input.ipynb" "$scratch/pilot.ipynb"
+(cd "$scratch" && python "$pilot/execute.py")
+python "$study/verify.py" "$PHMT_DATA_ROOT" "$PHMT_DIVERSITY_OUTPUT"
+for file in starts.json pairwise.json summary.json; do
+    cmp "$study/$file" "$PHMT_DIVERSITY_OUTPUT/$file"
+done
+```
+
+Next, check the prepared Gln102 side chain and ligand donor states.
+If the chemistry supports a directional contact, predefine the
+distance, angular criterion and treatment of missing geometry before
+testing it as an optional preference. Keep the five-pose budget and
+the donor-free 3HUQ control. Retain these exposed results separately
+from any future independent test.
