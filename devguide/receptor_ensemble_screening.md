@@ -2395,3 +2395,42 @@ cmp "$review/verification.json" "$scratch/verification.json"
 
 Use the [applied-pilot checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
 to decide which of these controls belongs in the next case.
+
+## Choosing five poses for inspection — 2026-12-11
+
+Diego and Liliana own this applied development exercise under
+[Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The December 5 inputs, decisions and reference errors have already been
+examined. In particular, only seven of the 83 accepted oriented `3HUA`
+structures lie within 2 Å of the crystal. This is a test of what a user
+can decide with public tools on an exposed panel. It cannot qualify a
+predictor or an independent selectivity study.
+
+### Question and comparison fixed before the new screen
+
+If a user can inspect five accepted poses per compound, does prioritizing
+the assigned aromatic center nearest the query center recover a pose within
+2 Å of each available crystal reference? Use the [polar panel](#independent-l99am102q-panel--2026-12-05)
+and the [original run](#polar-cavity-placement-results--2026-12-05).
+Rebuild the cleared `1LGU` receptor and the `1LI2` phenol query with the
+public MolSysMT and PharmacophoreMT tools. Check the mapped ring, the
+107 exclusions and the phenol control. Reuse the 96 preplaced oriented
+structures of each of the five primary molecules, excluding the separate
+dual-occupancy diagnostic. Keep every failure distinct from a completed
+negative. A missing input, incomplete evaluation or drift in the original
+decisions stops the comparison.
+
+1. Retain only whole-query matches. The control takes the first five in
+   structure index order. The alternative takes the five smallest distances
+   reported for the assigned ring, rounded to six decimal places in Å to
+   group numerical ties, then uses the same index order. Preserve both
+   selections before reading assay labels or reference RMSDs.
+2. Compare the first and best-of-five receptor-aligned heavy-atom RMSDs
+   with the best available accepted pose. Use the verified per-index
+   symmetry-aware RMSDs, taking the nearer of the two `3HUQ` alternatives
+   for each pose. Give the exact probability of at least one recovery
+   under uniform sampling of five accepted indices without replacement.
+3. Report the other three compounds as assay nondetections with geometric
+   counts only. Inspect `3HUA` in the shared coordinates to understand
+   what the disk constrains. Retain the full per-pose decisions, query
+   and procedure. Use the outcome to choose the next experiment.
