@@ -4,7 +4,7 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
 [current checkpoint](checkpoint.md) records the next action. The earlier workspace
 transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
-## Applied pilot after the pause — 2026-12-11
+## Applied pilot after the pause — 2026-12-12
 
 The [first applied notebook](../docs/content/cookbook/lysozyme_pose_selection.ipynb)
 asks which five placed ligand structures to inspect in T4 lysozyme
@@ -17,16 +17,20 @@ the angle removes it. Substituting the [aligned 1LI2 oxygen](../docs/content/coo
 brings two other close poses into the directional list.
 [Rebuilding H11](../docs/content/cookbook/lysozyme_h11.ipynb) has no
 effect on that selection. The [paired protein screen](../docs/content/cookbook/lysozyme_paired_receptors.ipynb)
-retains both placements, although index 26 brings two carbons within
-1.915 Å. Next compare these contacts with the deposited 3HUA complex
-before deciding how to assess packing. A broader ranking API or an activity
-claim needs evidence beyond these exposed compounds.
+retains both placements. The [short-contact comparison](../docs/content/cookbook/lysozyme_short_contacts.ipynb)
+traces the 1.915 Å separation at index 26 to a carbon pair 3.542 Å
+apart in the deposited 3HUA complex. Index 51 also brings two carbons
+closer together. Next inspect the distribution of carbon contacts across
+all 96 tetrahydroindole placements per screening protein and locate the
+existing five-pose choices within it. Keep selection fixed. A broader
+ranking API or an activity claim needs evidence beyond these exposed compounds.
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·
 [Contact geometry](receptor_ensemble_screening.md#gln102-results-and-replay--2026-12-11) ·
 [OE1 position](receptor_ensemble_screening.md#oe1-position-results-and-replay--2026-12-11) ·
 [Ligand hydrogen](receptor_ensemble_screening.md#h11-results-and-replay--2026-12-11) ·
 [Paired exclusions](receptor_ensemble_screening.md#paired-exclusion-results-and-replay--2026-12-11) ·
+[Short contacts](receptor_ensemble_screening.md#short-contact-results-and-replay--2026-12-12) ·
 [Worked cases](../docs/content/showcase/index.md) ·
 [Pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
 

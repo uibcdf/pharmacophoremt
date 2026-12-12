@@ -3352,3 +3352,129 @@ Verify all distances independently from the deposits, including the
 untransformed JZ9 contacts in its own protein. Distinguish these
 deposited distances from transfers into another protein. No activity,
 energy, occupancy assignment or new rejection threshold follows.
+
+### Short contact results and replay — 2026-12-12
+
+The [seventh notebook](../docs/content/cookbook/lysozyme_short_contacts.ipynb)
+applies the protocol at `1517eb5ebf0678b5c387791c141a3675305c81e3`.
+All three original placements remained matched in both archived
+ledgers. The six closest pairs and distances reproduced. Reading
+the prepared graph against JZ9 gives a single heavy-atom mapping.
+Ligand indices 3, 4 and 6 correspond to CAI, NAG and CAD respectively.
+The 3HUA reference rebuilt from the deposit agrees with the archived
+coordinates within 10⁻⁶ Å under the original alignment.
+
+#### Same atoms, different placements
+
+The table follows the three original nearest pairs. Each entry gives
+the separation in ångströms for the crystal ligand followed by the
+separation for the indicated pose in the **same protein**. Only the
+first value in the 3HUA column comes from a deposited complex.
+
+| Ligand and protein atoms | Pose | 3HUA A and B | 1LGU | 1LI2 |
+| --- | ---: | ---: | ---: | ---: |
+| CAD and Val103 CG2 | 26 | 3.542 → 1.828 | 3.601 → 1.876 | 3.635 → 1.915 |
+| CAD and Ile78 CG1 | 40 | 3.832 → 2.929 | 3.712 → 2.817 | 3.679 → 2.776 |
+| CAI and Ala99 CB | 51 | 3.509 → 2.558 | 3.406 → 2.442 | 3.566 → 2.592 |
+
+In the deposited complex the closest carbon pair is CAD and Leu84
+CD2 at 3.216 Å. Transferring JZ9 changes that pair to CAF and Val111
+CG1 in 1LGU (3.082 Å) and CAA and Leu121 CD1 in 1LI2 (3.149 Å).
+The [case table](../docs/content/validation/lysozyme_receptor_poses.md#does-the-crystal-show-the-same-short-carbon-contacts)
+reports these minima separately from the fixed pairs. The closest
+pair at index 40 in 3HUA is CAF and Val103 CG2 (2.845 Å). This
+placement has the smallest RMSD (0.912 Å) and the largest minimum
+carbon separation among these three poses in each protein.
+
+The short CAD–Val103 CG2 contact follows index 26 across all three
+proteins. The Val103 atom has full occupancy and no alternate label.
+At index 51 a second short contact follows the ligand to Ala99.
+Both poses occur in the 1LI2 directional five. The
+closest heavy-atom pair for JZ9 is NAG and Gln102 OE1 in every
+protein. Their separation is 2.935 Å in 3HUA A and 3.003 Å in B,
+2.900 Å after transfer to 1LGU and 2.593 Å in 1LI2. Retain the
+element identities when interpreting a short distance.
+
+The 3HUA label sets share 1,139 sites and each contains 161 additional
+positions. Fitting with B at the 16 split Cα sites changes the
+alignment RMSD from 0.497 to 0.481 Å. The closest pair identities
+stay the same in all 16 combinations for both measures. The largest
+change in the nearest heavy-atom distance is 0.0301 Å, at index 26
+in 3HUA. That distance becomes 1.859 Å. The two 3HUA views describe
+possible positions with a half-occupied JZ9. The data here do not
+resolve correlated occupancies, physical packing or binding.
+
+#### Independent contact verification
+
+The notebook uses MolSysMT for the fits and all intersystem
+distances. The verifier reads the original mmCIF atom rows, checks
+occupancies, matches the CCD and prepared graphs with NetworkX,
+and repeats the alignments and distances with SciPy. It compares
+all JZ9–protein distances in untransformed 3HUA with each fitted copy and
+checks the archived reference, both screening proteins and the six
+previous matches. Across two alignments, four protein coordinate
+sets, four ligand placements and nine heavy atoms, it checked
+372,960 separations, 64 minima with atom identities and 128 tracked
+pair distances. The maximum difference was 7.46 × 10⁻¹⁴ Å.
+
+#### Shared evidence and offline replay
+
+Use the [shared root](validation_collection.md#shared-validation-data-on-ixtlilton)
+and the [first exercise environment](#offline-replay). The notebook
+and verifier pin the original intake, placement and paired screen
+manifests. The new run contains the input notebook, standalone HTML,
+figure, summary, matrices with units, verifier, verification text,
+environment and execution logs. The replay from shared storage
+reproduced the executed notebook, figure, both JSON files and
+verification text byte for byte.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `phmt-t4-contacts-20261212.047qHpWh/SHA256SUMS` (10 files) | `e613bb70779cfd2ecadea86dc6da1bd190b2a164d78b344d1860a4259c640aa2` |
+| Executed notebook in Git | `60991590ac17d9c22451bcd88f7bbef4c3af16d38a3a65f8caf48b4c0824b013` |
+| `summary.json` | `fb43c5b9abcf28bc9a7eb028a86678900138cc1ab0bc9d501e93db7334eef238` |
+| `distances.json` | `fcfb650683df1a7c230d49736f9fa8da577949d8b2a613e042d2d8cdd55f7d89` |
+
+Use a fresh private `scratch` directory. Verify the shared manifest
+against the table above before running the archived code. The local
+Jupyter kernel needs loopback access.
+
+```bash
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+pilot="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+study="$PHMT_DATA_ROOT/phmt-t4-contacts-20261212.047qHpWh"
+(cd "$study" && sha256sum --check --quiet SHA256SUMS)
+export PHMT_CONTACT_OUTPUT="${scratch:?}/result"
+cp "$study/input.ipynb" "$scratch/pilot.ipynb"
+(cd "$scratch" && python "$pilot/execute.py")
+python "$study/verify.py" "$PHMT_DATA_ROOT" "$PHMT_CONTACT_OUTPUT" > "$scratch/check.txt"
+cmp "$study/verification.txt" "$scratch/check.txt"
+for file in summary.json distances.json contacts.png; do
+    cmp "$study/$file" "$PHMT_CONTACT_OUTPUT/$file"
+done
+cmp docs/content/cookbook/lysozyme_short_contacts.ipynb "$scratch/executed.ipynb"
+```
+
+The 11 code cells ran in 19.32 s on Ixtlilton in `MolI_dev@3.14`
+with the verified unpacked development wheel, pinned MolSysMT source
+and original native binary. Execution used CPU 7, one numerical
+thread, nice 19, idle I/O, a 3 GiB address-space limit per process
+and a 180 s timeout per heavy command.
+
+For source checks, putting the whole provider checkout on the Python
+path initially let its `tests` package hide this repository's test
+helpers. Exposing just the pinned `molsysmt` package through a
+temporary import directory restored collection. All 140 cases in
+the [six focused modules](#paired-receptor-evidence) passed with
+Pytest Receptor `1.2.3+6.g4687c72`. The report index, six reporting
+tests and 18 archive tests passed. The strict Sphinx build used
+saved outputs. All 264 local references checked in the seven
+notebooks, two indexes and case article resolved. Both HTML views
+include the figure with alternative text. Optional beartype checks
+were unavailable. Full qualification and public delivery remain
+pending.
+
+Next, measure the minimum carbon separations across all 96 original
+oriented tetrahydroindole placements per screening protein. Keep
+rejected placements visible and locate the existing five-pose choices
+and transferred JZ9 in those distributions without changing selection.

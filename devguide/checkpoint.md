@@ -4,6 +4,26 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Short contacts in T4 lysozyme — 2026-12-12
+
+The [seventh notebook](../docs/content/cookbook/lysozyme_short_contacts.ipynb)
+traces ligand atom 6 to JZ9 CAD. Its distance to Val103 CG2 in 3HUA
+falls from 3.542 Å in the deposited complex to 1.828 Å at index 26.
+At index 51 the CAI–Ala99 CB distance falls from 3.509 to 2.558 Å.
+Index 40 has the largest minimum carbon separation of the three in
+each protein. The original screening decisions and API are unchanged.
+
+The [independent check and replay](receptor_ensemble_screening.md#short-contact-results-and-replay--2026-12-12)
+cover 372,960 distances under two Cα alignments. Both preserve the
+nearest atom identities. JZ9 has occupancy 0.50. Neither protein
+alternate label specifies a unique partner for this ligand.
+
+Next place these three examples in context. For each screening protein
+measure the shortest carbon contact across all 96 original oriented
+tetrahydroindole placements, including rejected ones. Locate the fixed
+five-pose lists and the transferred JZ9 control in those distributions
+before considering any change to exclusions.
+
 ## Two T4 receptor exclusion sets — 2026-12-11
 
 The [sixth notebook](../docs/content/cookbook/lysozyme_paired_receptors.ipynb)
@@ -19,12 +39,9 @@ all 1,290 observed heavy atoms in each protein. Both deposits lack
 residues 163 and 164. No activity or physical packing claim follows.
 The package API is unchanged.
 
-Next, inspect short contacts before using a geometric match to
-recommend a pose. At 3HUA index 26, ligand carbon 6 lies only 1.915 Å
-from 1LI2 Val103 CG2. Compare the closest atom pairs for 26, 40 and
-51 to those of the deposited ligand in its own 3HUA protein and in
-the two aligned receptors. Keep these measurements separate from
-selection and retain the original 1.2 Å veto for reproduction.
+At 3HUA index 26, ligand carbon 6 lies only 1.915 Å from 1LI2 Val103
+CG2. The [contact comparison](#short-contacts-in-t4-lysozyme--2026-12-12)
+keeps the original 1.2 Å veto for reproduction.
 
 ## Ligand hydrogen sensitivity — 2026-12-11
 

@@ -29,6 +29,10 @@ chemical state.
 The [paired exclusion check](receptor_ensemble_screening.md#paired-exclusion-results-and-replay--2026-12-11)
 rebuilds the exclusion sets separately, verifies the original ledger
 and compares every clash against the entire observed protein.
+The [3HUA contact check](receptor_ensemble_screening.md#short-contact-results-and-replay--2026-12-12)
+compares the same atom pairs and the nearest neighbours across ligand
+placements. It verifies the chemical component mapping, both protein
+alternate labels and the effect of changing the alignment atoms.
 
 ## Select the verification scope
 

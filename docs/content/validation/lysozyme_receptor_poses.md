@@ -217,6 +217,43 @@ the 1.2 Å exclusion rule. Assessing physical packing requires a
 separate check of the atoms in contact.
 [Paired exclusions and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#paired-receptor-exclusions--2026-12-11)
 
+## Does the crystal show the same short carbon contacts?
+
+**No.** In the [contact notebook](../cookbook/lysozyme_short_contacts.ipynb)
+we followed the same ligand carbon, CAD, and the same Val103 carbon,
+CG2. In 3HUA they are 3.542 Å apart in the deposited complex and
+1.828 Å apart with pose 26. With that pose the distance stays below
+2 Å in both screening proteins. Val103 CG2 has one fully occupied
+position in 3HUA.
+
+The table gives the shortest **carbon–carbon** distance in each
+combination. The nearest atoms can change between columns. Only JZ9
+in 3HUA is the observed complex. The other cells measure transferred
+or generated ligand coordinates.
+
+| Ligand placement | 3HUA A and B (Å) | 1LGU (Å) | 1LI2 (Å) |
+| --- | ---: | ---: | ---: |
+| Deposited JZ9 | 3.216 | 3.082 | 3.149 |
+| 26 | 1.828 | 1.876 | 1.915 |
+| 40 | 2.845 | 2.817 | 2.776 |
+| 51 | 2.558 | 2.442 | 2.592 |
+
+At index 51 the closest pair is CAI and Ala99 CB. Those atoms are
+3.509 Å apart in the original complex. Index 40 has the largest
+minimum carbon separation among the three poses and the lowest
+crystal RMSD (0.912 Å). Even here the nearest protein carbon changes
+from Val103 in 3HUA to Ile78 in the screening proteins.
+
+The nine JZ9 atoms have occupancy 0.50 with no alternate label.
+Combining shared protein positions with A or B gives the same carbon
+minima. The closest heavy atoms in the deposited complex are JZ9 NAG
+and Gln102 OE1, at 2.935 Å with A and 3.003 Å with B. The table uses
+the original Cα alignment. Repeating the alignment with B preserves
+the closest atom identities. These examples justify inspecting local
+contacts before recommending a pose. They leave the original 1.2 Å
+screen and the five-pose choices unchanged.
+[Contact measurements and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#short-contact-results-and-replay--2026-12-12)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and
