@@ -3311,3 +3311,44 @@ Next, compare short contacts at 3HUA indices 26, 40 and 51 with the
 deposited ligand in its own protein and in the aligned 1LGU and 1LI2
 proteins. Check occupancy and alternate positions in 3HUA first.
 Retain the distinction between a small crystal RMSD and local packing.
+
+## Comparing short contacts with 3HUA — 2026-12-12
+
+### Decision before measuring the deposited contacts
+
+Continue [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+with the [paired screen](#paired-exclusion-results-and-replay--2026-12-11)
+unchanged. Compare the deposited JZ9 ligand and the original oriented
+tetrahydroindole placements 26, 40 and 51 in each protein. These indices
+were chosen after inspecting their crystal errors and closest contacts.
+Use the comparison for diagnosis only. Keep the 1.2 Å exclusions, match
+decisions and inspection lists fixed. Do not relax or refit a ligand.
+
+In 3HUA the nine JZ9 heavy atoms at author chain A residue 165 have
+occupancy 0.50 and no alternate label. The observed protein spans
+residues 1–163. Of 1,461 protein positions, 1,139 have no alternate
+label and 161 each carry A and B across 26 residues. Keep the blank
+positions and add one label at a time. Include partial occupancies.
+Verify the same 1,300 atom identities in both sets. These two views
+sample the deposited coordinates without asserting correlated motion,
+a unique ligand partner or occupancy weights. Exclude solvent, other
+hetero groups, hydrogens and unobserved atoms.
+
+Use the original 81 Cα pairs (author residues 80–160, blank or A) to
+align 3HUA to 1LGU. Apply one proper rigid transform to JZ9 and both
+protein views. Check the archived JZ9 reference and the two aligned
+proteins from the paired screen. Repeat with blank or B for the 16
+split Cα positions to measure alignment sensitivity. Preserve the
+original 1LGU and 1LI2 coordinates and the three placements throughout.
+Require a unique element and connectivity mapping to the JZ9 atom
+names. Stop on an ambiguous mapping or failure to reproduce the six
+previous nearest pairs and distances.
+
+For every ligand and protein combination, report the minimum distance
+and both atom identities among all heavy atoms and among carbon pairs.
+Also compare the same atom pairs across placements at Val103 CG2
+(ligand index 6), Ile78 CG1 (6), Ala99 CB (3) and Gln102 OE1 (N4).
+Verify all distances independently from the deposits, including the
+untransformed JZ9 contacts in its own protein. Distinguish these
+deposited distances from transfers into another protein. No activity,
+energy, occupancy assignment or new rejection threshold follows.
