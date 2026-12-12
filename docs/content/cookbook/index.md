@@ -27,6 +27,8 @@ run each notebook with the development installation and its archived inputs.
    distance alone with a directional preference.
 4. [Change the position of one oxygen](lysozyme_oe1_position.ipynb)
    and follow the same ligand poses across the two deposited structures.
+5. [Trace and rebuild the ligand hydrogen](lysozyme_h11.ipynb)
+   to test whether its placement explains a missed pose.
 
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
@@ -74,6 +76,7 @@ lysozyme_pose_selection
 lysozyme_pose_diversity
 lysozyme_gln102
 lysozyme_oe1_position
+lysozyme_h11
 excluded_volumes
 retrospective_validation
 saved_run_analysis

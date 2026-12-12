@@ -164,6 +164,30 @@ checks. The two structures are insufficient to establish which
 orientation is more common or to predict affinity.
 [Comparison protocol and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#sensitivity-to-the-position-of-oe1--2026-12-11)
 
+## Does the modeled hydrogen explain the missed pose?
+
+The [fifth notebook](../cookbook/lysozyme_h11.ipynb) traces H11 on
+the aromatic nitrogen of tetrahydroindole. Each of four conformers
+supplied 24 placements. Fitting only the nine heavy atoms reproduced
+H11 throughout placement to within 10⁻⁶ Å. We then rebuilt H11 from
+the same chemical state using MolSysMT with RDKit local placement.
+The hydrogen moved 0.031–0.040 Å. All heavy atoms stayed fixed.
+
+Index 40 has the smallest 3HUA error (0.912 Å). Its angle improved
+with both oxygen positions, but remained below 130°.
+
+| Gln102 OE1 source | Original N–H–O | Rebuilt direction at original length | Rebuilt N–H–O |
+| --- | ---: | ---: | ---: |
+| 1LGU | 123.99° | 125.34° | 125.85° |
+| Aligned 1LI2 | 121.16° | 122.52° | 123.13° |
+
+None of the 83 accepted poses crossed the angular threshold with
+either oxygen position. All five inspection slots stayed the same.
+This comparison tests two modeled hydrogen placements for one
+chemical state. The crystal reference measures heavy-atom agreement
+and provides no experimental check of H11 here.
+[Hydrogen audit and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#tetrahydroindole-donor-geometry--2026-12-11)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and

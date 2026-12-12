@@ -3036,3 +3036,118 @@ directional lists, retain the donor-free 3HUQ control and freeze the
 new lists before scoring. Report all changes of preference, angular
 margins for indices 26, 40 and 51, first hit, best RMSD and close
 count in five. Do not tune a cutoff or infer an experimental H position.
+
+### H11 results and replay — 2026-12-11
+
+The [fifth notebook](../docs/content/cookbook/lysozyme_h11.ipynb)
+applies the protocol at `79e140263514e565734f33c76203a7a7185215f3`.
+The original neutral SMILES `c1cc2c([nH]1)CCCC2` declares one hydrogen
+on aromatic N4. RDKit added indexed H atoms before embedding. The
+[preparation implementation](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/508e403aa677f34078524685883f19f5d1b59915/devtools/prepare_l99a_candidate_poses.py)
+used ETKDGv3 with seed 2075248739, one thread, 100 iterations,
+chirality enforcement and no RMS pruning. Each of the four original
+conformers supplies 24 placements, assigned by structure index modulo
+four. The 96 poses therefore represent only four initial N–H geometries.
+
+The replay used the archived quaternions, translations and ring
+rotations. The largest H11 deviation from the archived site-relative,
+centered and oriented structures was 7.13 × 10⁻¹⁵ Å. The independent
+checker used SciPy to fit the nine heavy atoms for each of the 288
+structures, leaving H11 out of every fit. Its largest H11 discrepancy
+was 1.08 × 10⁻¹⁴ Å. The original placements preserve the hydrogen.
+
+MolSysMT `build.add_missing_hydrogens` supplied a second local placement
+from the fixed state on each heavy-atom conformer, using RDKit
+with `pH=None` and no optimization. PharmacophoreMT identified the
+same N4–H11 donor. Only the rebuilt H11 entered the comparison.
+Applying the original transformations to that H and rebuilding
+directly on each placed structure with the same RDKit engine agreed
+within 1.5 × 10⁻¹⁴ Å. This checks the order of operations.
+
+| Conformer | Original N–H (Å) | Rebuilt N–H (Å) | H displacement (Å) | Direction change (°) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 1.0563 | 1.0300 | 0.0328 | 1.079 |
+| 1 | 1.0576 | 1.0300 | 0.0326 | 0.951 |
+| 2 | 1.0588 | 1.0300 | 0.0307 | 0.588 |
+| 3 | 1.0599 | 1.0300 | 0.0397 | 1.435 |
+
+For the 83 accepted poses the largest change in N–H–OE1 angle from
+the original to the rebuilt H was 1.877° with 1LGU and 1.962° with
+aligned 1LI2. No angle crossed 130°. Index 40 remained below the
+threshold. Its shortfall changed from 6.007° to 4.153° with 1LGU and
+from 8.836° to 6.874° with 1LI2. Using the rebuilt direction at the
+original length left shortfalls of 4.661° and 7.476° respectively.
+
+All three variants reproduced the [previous five-pose lists](#oe1-position-results-and-replay--2026-12-11).
+With 1LGU the directional preference remains empty and the five
+default choices miss 3HUA (best 2.633 Å). With aligned 1LI2 the
+preferred indices remain 26 and 51. The first succeeds, two of five
+are close and the best error is 1.173 Å. Distance alone still recovers
+one and four poses respectively with best error 0.912 Å in both.
+The donor-free 3HUQ control keeps indices 0–4. These modeled H
+positions do not account for the loss of index 40 under the angular
+criterion. The experiment cannot establish an actual hydrogen position
+or the effect of a different chemical state.
+
+#### H11 evidence and reproduction
+
+The checker used RDKit geometry on all 498 triplets (83 matches,
+two oxygen positions, three H variants) and recomputed 96 heavy-atom
+crystal RMSDs without fitting. Distance and angular differences
+were at most 4.44 × 10⁻¹⁵ Å and 5.77 × 10⁻¹³ degrees. The feature
+capture reopens with nine items and eleven uses. The independent
+checker verifies the three input manifests and all their files.
+
+The [shared root](validation_collection.md#shared-validation-data-on-ixtlilton)
+holds the [placements and first exercise](#retained-evidence-and-reproduction)
+and the [paired OE1 measurements](#checks-and-retained-evidence).
+The new notebook and checker include their exact paths and digests.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `phmt-t4-h11-20261211.RK91lA86/SHA256SUMS` (12 files) | `f168783c4c6286a077d3f6c6b47d0e2a7f0d54e655b9a505fa28cd8165be5f04` |
+| Executed notebook in Git | `433630eca3a0dcfbf33ba084e9df4ddaf4a91d71b12fd7e739bcf129577baaa1` |
+| Frozen directional lists in `selections.json` | `f0f3b93f59253c2be0baf1d701b5df320fddf05c7fc88e6f7ae45cc02dee19de` |
+
+The [pilot environment](#offline-replay) retained RDKit 2026.09.2
+and SciPy 1.18.1. The recorded execution took 9.86 s on Ixtlilton
+with CPU 7, one numerical thread, nice 19, idle I/O, a 3 GiB address
+space limit per process and 180 s timeout. All 13 code cells ran again
+from shared storage. Geometry, selections, summary and verification
+text matched byte for byte. The strict Sphinx build used saved
+outputs. All 224 local references checked across the five notebooks,
+two indexes and validation page resolved. The standalone HTML includes
+its plot and links to the preceding comparison.
+
+The six reporting tests, 18 evidence archive tests and report index
+passed. All 41 focused source cases in `test_molsysmt_feature_routes.py`,
+`test_interaction_donor_geometry.py` and `test_eralpha_hydrogens.py`
+passed under the same provider and local Pytest Receptor development
+build as the preceding exercise. Four warnings reported the removal of
+`b_factor` and `occupancy` when adding hydrogens in the EST tests.
+Those tests check attribute loss under the intersection policy. The
+H11 exercise emitted no such warning. The optional beartype checks
+remain unavailable. Full qualification and release gates are separate.
+
+Verify the retained manifest digest above and use a fresh private
+`scratch` directory with the original development wheel and pinned
+MolSysMT provider as in the first exercise.
+
+```bash
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+pilot="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+study="$PHMT_DATA_ROOT/phmt-t4-h11-20261211.RK91lA86"
+(cd "$study" && sha256sum --check --quiet SHA256SUMS)
+export PHMT_H11_OUTPUT="${scratch:?}/result"
+cp "$study/input.ipynb" "$scratch/pilot.ipynb"
+(cd "$scratch" && python "$pilot/execute.py")
+python "$study/verify.py" "$PHMT_DATA_ROOT" "$PHMT_H11_OUTPUT"
+for file in selections.json geometry.json summary.json; do
+    cmp "$study/$file" "$PHMT_H11_OUTPUT/$file"
+done
+```
+
+Next, check whether 3HUA indices 26 and 51 survive the aligned
+1LI2 protein exclusions. Verify that receptor and its atom inventory
+before repeating the 480 decisions. Preserve the original 1LGU
+replay as the control and use the original H coordinates.

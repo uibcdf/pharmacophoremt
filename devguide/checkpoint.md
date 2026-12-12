@@ -4,6 +4,27 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Ligand hydrogen sensitivity — 2026-12-11
+
+The [fifth T4 notebook](../docs/content/cookbook/lysozyme_h11.ipynb)
+reproduces the four tetrahydroindole conformers and all 96 placements.
+N4–H11 moved rigidly with the ligand. Rebuilding H11 in the same
+chemical state changed its position by 0.031–0.040 Å. None of the 83
+matches crossed the angular threshold with either OE1 position. Index
+40 remains below 130°. All directional lists retain their original five
+indices. This result concerns two modeled hydrogen placements.
+
+The [audit and replay](receptor_ensemble_screening.md#h11-results-and-replay--2026-12-11)
+cover 288 independent heavy-atom fits, 498 angles, 96 crystal errors
+and both placement controls. The 1LI2 oxygen comparison still uses
+1LGU steric vetoes. No public API or package behavior changed.
+
+Next, test whether the two 3HUA poses selected with the aligned 1LI2
+oxygen survive its own receptor exclusions. Verify the full aligned
+protein, eligibility of the cavity atoms and the deposited alternatives
+before building a second exclusion set. Keep the phenol disk, 480
+placements and original H coordinates fixed. Replay 1LGU as the control.
+
 ## Gln102 position sensitivity — 2026-12-11
 
 The [fourth T4 notebook](../docs/content/cookbook/lysozyme_oe1_position.ipynb)
@@ -19,11 +40,8 @@ include an independent alignment, 1,636 triplets, 20 lists and 288
 crystal comparisons. The result measures sensitivity to one coordinate.
 It cannot establish a preferred receptor or a general ranking rule.
 
-Next, inspect how N4–H11 was placed for tetrahydroindole and verify
-its geometry across the original conformers and rigid placements.
-Before changing any H coordinates, specify a chemically justified
-alternative and an independent control. Keep both OE1 positions, ligand
-heavy atoms, original vetoes and cutoffs fixed for this separate test.
+The [hydrogen audit](receptor_ensemble_screening.md#tetrahydroindole-donor-geometry--2026-12-11)
+keeps these two OE1 positions fixed.
 
 ## Gln102 contact preference — 2026-12-11
 

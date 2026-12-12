@@ -14,14 +14,17 @@ all missed the seven close 3HUA placements. In the
 [Gln102 experiment](../docs/content/cookbook/lysozyme_gln102.ipynb),
 the distance preference recovers the closest placement. Requiring
 the angle removes it. Substituting the [aligned 1LI2 oxygen](../docs/content/cookbook/lysozyme_oe1_position.ipynb)
-brings two other close poses into the directional list. Next audit
-the original ligand N–H geometry before testing sensitivity to hydrogen
-placement at both oxygen positions. A broader ranking API or an activity
+brings two other close poses into the directional list.
+[Rebuilding H11](../docs/content/cookbook/lysozyme_h11.ipynb) has no
+effect on that selection. Next compare the steric exclusions of the
+two aligned proteins on the original 480 poses, with 1LGU as the
+reproduction control. A broader ranking API or an activity
 claim needs evidence beyond these exposed compounds.
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·
 [Contact geometry](receptor_ensemble_screening.md#gln102-results-and-replay--2026-12-11) ·
 [OE1 position](receptor_ensemble_screening.md#oe1-position-results-and-replay--2026-12-11) ·
+[Ligand hydrogen](receptor_ensemble_screening.md#h11-results-and-replay--2026-12-11) ·
 [Worked cases](../docs/content/showcase/index.md) ·
 [Pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
 

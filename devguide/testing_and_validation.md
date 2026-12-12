@@ -22,6 +22,10 @@ the sensitivity of five-pose selection to a directional requirement.
 The [paired OE1 comparison](receptor_ensemble_screening.md#oe1-position-results-and-replay--2026-12-11)
 then varies one receptor coordinate while holding all screening
 decisions fixed. Its checker reconstructs the alignment independently.
+The [H11 exercise](receptor_ensemble_screening.md#h11-results-and-replay--2026-12-11)
+then checks the original ligand hydrogen by fitting only the heavy
+atoms and compares two modeled hydrogen placements at the same
+chemical state.
 
 ## Select the verification scope
 
