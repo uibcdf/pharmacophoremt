@@ -19,6 +19,9 @@ can change the allowed atom correspondences.
 The [Gln102 contact exercise](receptor_ensemble_screening.md#gln102-results-and-replay--2026-12-11)
 checks a specified local acceptor and prepared ligand donors. It reports
 the sensitivity of five-pose selection to a directional requirement.
+The [paired OE1 comparison](receptor_ensemble_screening.md#oe1-position-results-and-replay--2026-12-11)
+then varies one receptor coordinate while holding all screening
+decisions fixed. Its checker reconstructs the alignment independently.
 
 ## Select the verification scope
 

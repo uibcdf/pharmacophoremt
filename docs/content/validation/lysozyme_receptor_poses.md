@@ -138,6 +138,32 @@ neither a hydrogen bond nor activity. The two crystal examples had
 already been examined when the comparison was designed.
 [Gln102 protocol and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#optional-gln102-contact--2026-12-11)
 
+## What changes when the oxygen moves?
+
+The [fourth notebook](../cookbook/lysozyme_oe1_position.ipynb)
+compares the deposited Gln102 OE1 positions after aligning the 81
+Cα atoms of residues 80–160. The oxygen in 1LI2 lies 0.327 Å from
+its counterpart in 1LGU. Only this point changes. We keep all 417
+accepted ligand placements, their hydrogen coordinates, the original
+steric vetoes and the same thresholds.
+
+| Preference for 3HUA | Within 2 Å in five with 1LGU OE1 | Within 2 Å in five with 1LI2 OE1 | Best RMSD with 1LGU → 1LI2 |
+| --- | ---: | ---: | ---: |
+| Distance | 1 | 4 | 0.912 → 0.912 Å |
+| Distance and angle | 0 | 2 | 2.633 → 1.173 Å |
+
+Indices 26 and 51 already met the angular requirement. With the aligned
+1LI2 oxygen, both distances fall below 3.5 Å. Index 40 still misses
+the angle despite its small crystal error. The donor-free 3HUQ list
+stays unchanged with four close poses. All three assay nondetections
+retain preferred poses with both oxygen positions.
+
+These results show how one coordinate can change a short list. A full
+screen with 1LI2 would also need its own prepared receptor and steric
+checks. The two structures are insufficient to establish which
+orientation is more common or to predict affinity.
+[Comparison protocol and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#sensitivity-to-the-position-of-oe1--2026-12-11)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and

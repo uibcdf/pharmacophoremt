@@ -2885,3 +2885,116 @@ pool the lists, adjust thresholds or recalculate exclusions. Holding
 the original steric decisions fixed isolates one geometric effect.
 A complete comparison of two prepared receptors would require a
 separate experiment.
+
+### OE1 position results and replay — 2026-12-11
+
+The [executed notebook](../docs/content/cookbook/lysozyme_oe1_position.ipynb)
+applies the protocol at `0a465ef8c20fcb9a4c9cae8bf96463c89c2e1bf5`.
+The original 1LGU and 1LI2 files each have a unique chain A Gln102
+with nine full-occupancy atoms, no alternate sites and the expected
+CD–OE1 and CD–NE2 component orders. MolSysMT aligned the 81 Cα pairs
+with RMSD 0.180059 Å. The nine aligned 1LI2 positions agree with
+the archived transformation within 10⁻⁶ Å. The shifts of CA, CD, OE1
+and NE2 were 0.1061, 0.3293, 0.3272 and 0.3304 Å respectively.
+The amide assignments are conditional on the deposited labels.
+
+PharmacophoreMT reproduced all prior donor–H pairs. The original
+1LGU geometry and selections matched the third exercise. The following
+counts compare 1LGU with aligned 1LI2. Gains and losses count distinct
+preferred structure indices. Overlap counts shared indices in the
+five inspections after filling from file order.
+
+| Ligand | Distance count | Gained / lost | Overlap | Directional count | Gained / lost | Overlap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Thienothiophene | 0 → 0 | 0 / 0 | 5 | 0 → 0 | 0 / 0 | 5 |
+| Tetrahydroindole | 2 → 7 | 5 / 0 | 1 | 0 → 2 | 2 / 0 | 3 |
+| Triazolopyrimidine derivative | 13 → 16 | 4 / 1 | 4 | 6 → 6 | 1 / 1 | 4 |
+| 2-Aminobenzimidazole | 16 → 18 | 4 / 2 | 3 | 4 → 5 | 1 / 0 | 4 |
+| Adenine | 19 → 18 | 4 / 5 | 3 | 11 → 11 | 2 / 2 | 4 |
+
+3HUQ retains indices 0–4 in both comparisons. Four are within 2 Å,
+the first is close and the best RMSD is 1.048 Å. For 3HUA the two
+distance lists share only index 40.
+
+| 3HUA preference | OE1 source | Indices | First hit | Within 2 Å | Best RMSD |
+| --- | --- | --- | ---: | ---: | ---: |
+| Distance | 1LGU | 40, 63, 0, 1, 2 | 1 | 1/5 | 0.912 Å |
+| Distance | 1LI2 | 26, 34, 40, 51, 56 | 1 | 4/5 | 0.912 Å |
+| Directional | 1LGU | 0, 1, 2, 3, 4 | — | 0/5 | 2.633 Å |
+| Directional | 1LI2 | 26, 51, 0, 1, 2 | 1 | 2/5 | 1.173 Å |
+
+The distances at indices 26 and 51 change from 3.576 to 3.274 Å
+and from 3.512 to 3.197 Å. Both angles already met the 130° minimum.
+Index 40 remains below it at 123.993° and 121.164°. Index 63 passes
+distance in both cases but earlier indices displace it. Equal counts
+can also hide changes. The directional count for adenine stays at
+11 while two indices enter and two leave. All three nondetections
+retain preferred poses. These results concern a single point with
+frozen 1LGU vetoes. No second receptor screen or activity assessment
+was performed.
+
+#### Checks and retained evidence
+
+The checker reads both deposits with Gemmi, fits the 81 Cα pairs
+independently with SciPy `Rotation.align_vectors` and obtains an
+OE1 separation of 0.32723902 Å. It reads the five RDKit ligand graphs,
+checks their explicit heteroatom–H bonds, measures distances and
+angles with vector arithmetic, sorts each list and recomputes the
+aligned reference errors with RDKit `CalcRMS`. It verified 480
+decisions, 417 accepted placements, 1,636 triplets, 20 lists and
+288 reference comparisons. Maximum differences were 1.02 × 10⁻¹⁴ Å
+for distance, 7.53 × 10⁻¹³ degrees for angle and 8.88 × 10⁻¹⁶ Å for
+RMSD. The donor capture reopens with eight items and eight uses.
+
+Use the [shared root](validation_collection.md#shared-validation-data-on-ixtlilton).
+The four verified input runs are the original
+[intake and Gln102 experiment](#verification-and-retained-files)
+and the [placed structures and first exercise](#retained-evidence-and-reproduction).
+Their exact paths and manifest digests are also in the notebook and
+the independent checker.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `phmt-t4-oe1-20261211.y6SlGiK2/SHA256SUMS` (12 files) | `ec80d386be7d4dd76c999361d03fedc0ebbf5f5accfadd2bb3d591b992f2e15f` |
+| Executed notebook in Git | `8adf0a3788325f87c2863a7bfea786439943b13b38b6223dc029a5d3088ea751` |
+| `selections.json` before crystal readback | `c7eb89d8660f534d58e269882d9035cb03a4a06443bdcf1446b454120969f3d0` |
+
+The [first pilot environment](#offline-replay) was reused with
+Gemmi 0.7.5 and SciPy 1.18.1. On Ixtlilton the recorded run took
+12.86 s with CPU 7, one numerical thread, nice 19, idle I/O,
+3 GiB address space per process and a 180 s timeout. Replaying the
+11 code cells from the shared copy reproduced the geometry, lists,
+summary and verification text byte for byte. The strict Sphinx build
+used saved outputs. All 205 local references in the four notebooks,
+two indexes and the validation article resolved. The standalone HTML
+contains its plot and links to the preceding exercises.
+
+The report index, six reporting tests and 18 evidence archive tests
+passed. All 29 source tests in `tests/test_molsysmt_feature_routes.py`
+and `tests/test_interaction_donor_geometry.py` passed with the pinned
+MolSysMT source and the same local Pytest Receptor development build
+as in the preceding experiment. Full source, installed and release
+qualification retain their separate scope.
+
+Check the retained manifest digest above. Use the pinned kernel,
+unpacked development wheel and provider in a fresh private `scratch`
+directory as in the first exercise.
+
+```bash
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+pilot="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+study="$PHMT_DATA_ROOT/phmt-t4-oe1-20261211.y6SlGiK2"
+(cd "$study" && sha256sum --check --quiet SHA256SUMS)
+export PHMT_OE1_OUTPUT="${scratch:?}/result"
+cp "$study/input.ipynb" "$scratch/pilot.ipynb"
+(cd "$scratch" && python "$pilot/execute.py")
+python "$study/verify.py" "$PHMT_DATA_ROOT" "$PHMT_OE1_OUTPUT"
+for file in selections.json geometry.json summary.json; do
+    cmp "$study/$file" "$PHMT_OE1_OUTPUT/$file"
+done
+```
+
+Next, audit the N4–H11 geometry of tetrahydroindole from the original
+prepared conformers through the placement transforms. Keep the two
+OE1 positions and the original heavy atoms fixed when assessing the
+effect of the ligand hydrogen.

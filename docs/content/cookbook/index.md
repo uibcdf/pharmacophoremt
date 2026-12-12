@@ -15,16 +15,18 @@ coverage before selecting a recipe.
 Use the [worked cases](../showcase/index.md) to choose by molecular system
 or to find the corresponding validation and benchmark records.
 
-For an end-to-end exercise with experimental structures, try
-[Five poses to inspect in T4 lysozyme](lysozyme_pose_selection.ipynb).
-It uses two archived input directories and a development installation.
-In the [follow-up on pose diversity](lysozyme_pose_diversity.ipynb),
-use the saved decisions to test whether choosing five different placements
-helps you find a pose close to the crystal. You can run it independently
-with the archived data from the first exercise.
-Then [test a contact with Gln102](lysozyme_gln102.ipynb) and compare
-two ways to prioritize the same poses. The plot shows how a small change
-in distance or angle can put a near-crystal pose outside a cutoff.
+The T4 lysozyme exercises follow one practical decision. Which five
+poses should you inspect for each ligand? Read the saved results or
+run each notebook with the development installation and its archived inputs.
+
+1. [Build the query and choose five poses](lysozyme_pose_selection.ipynb)
+   using an experimental receptor and the phenol from a second structure.
+2. [Select diverse poses](lysozyme_pose_diversity.ipynb) and check
+   whether they bring you closer to the crystal.
+3. [Test a contact with Gln102](lysozyme_gln102.ipynb) by comparing
+   distance alone with a directional preference.
+4. [Change the position of one oxygen](lysozyme_oe1_position.ipynb)
+   and follow the same ligand poses across the two deposited structures.
 
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
@@ -71,6 +73,7 @@ prepared_eralpha_interface
 lysozyme_pose_selection
 lysozyme_pose_diversity
 lysozyme_gln102
+lysozyme_oe1_position
 excluded_volumes
 retrospective_validation
 saved_run_analysis

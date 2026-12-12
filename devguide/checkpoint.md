@@ -4,6 +4,27 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Gln102 position sensitivity — 2026-12-11
+
+The [fourth T4 notebook](../docs/content/cookbook/lysozyme_oe1_position.ipynb)
+changes only the Gln102 OE1 position. The aligned oxygen from 1LI2
+lies 0.327 Å from the one in 1LGU. In the five directional choices
+for 3HUA the number within 2 Å rises from zero to two. For distance
+alone it rises from one to four. The donor-free 3HUQ control keeps
+the same five indices. The three assay nondetections retain preferred
+placements. The original receptor vetoes still apply throughout.
+
+The [paired comparison and replay](receptor_ensemble_screening.md#oe1-position-results-and-replay--2026-12-11)
+include an independent alignment, 1,636 triplets, 20 lists and 288
+crystal comparisons. The result measures sensitivity to one coordinate.
+It cannot establish a preferred receptor or a general ranking rule.
+
+Next, inspect how N4–H11 was placed for tetrahydroindole and verify
+its geometry across the original conformers and rigid placements.
+Before changing any H coordinates, specify a chemically justified
+alternative and an independent control. Keep both OE1 positions, ligand
+heavy atoms, original vetoes and cutoffs fixed for this separate test.
+
 ## Gln102 contact preference — 2026-12-11
 
 The [third T4 notebook](../docs/content/cookbook/lysozyme_gln102.ipynb)
@@ -20,11 +41,8 @@ The receptor lacks a declaration of complete connectivity. This local
 test uses the deposited amide assignment and ligand H coordinates.
 It does not establish a physical bond, a ranking default or activity.
 
-Next, isolate the effect of receptor coordinates. Verify Gln102 in
-1LI2, reuse the original Cα alignment to 1LGU and compare the two OE1
-positions at fixed ligand coordinates and cutoffs. Keep the original
-vetoes and distinguish this sensitivity test from a new screen. Review
-ligand H geometry separately. Keep the package API unchanged.
+The [position comparison](receptor_ensemble_screening.md#sensitivity-to-the-position-of-oe1--2026-12-11)
+keeps these measurements as its baseline.
 
 ## Diverse pose selection — 2026-12-11
 
