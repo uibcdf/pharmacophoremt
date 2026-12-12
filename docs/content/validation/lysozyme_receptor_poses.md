@@ -254,6 +254,42 @@ contacts before recommending a pose. They leave the original 1.2 Å
 screen and the five-pose choices unchanged.
 [Contact measurements and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#short-contact-results-and-replay--2026-12-12)
 
+## How common are short carbon contacts among the matches?
+
+**About one in three matches** have a ligand carbon within 2 Å of
+a protein carbon in this tetrahydroindole exercise. We measured the
+shortest carbon–carbon distance for each of the same 96 placements
+in each protein. The [distribution notebook](../cookbook/lysozyme_carbon_distribution.ipynb)
+keeps the original 1.2 Å exclusions and every decision. The 2 Å
+comparison describes contacts like the one at index 26.
+
+| Protein | Matches below 2 Å | Rejected poses below 2 Å | Median among matches | Largest minimum in 96 | JZ9 transfer |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1LGU | 30/83 | 13/13 | 2.157 Å | 2.952 Å | 3.082 Å |
+| 1LI2 | 30/84 | 11/12 | 2.202 Å | 3.094 Å | 3.149 Å |
+
+Of 82 placements accepted in both proteins, **27 have a carbon pair
+below 2 Å in both**. Seven placements have a crystal RMSD at most
+2 Å. All seven are accepted in both proteins. Only index 26 also
+has a carbon minimum below 2 Å. A small overall coordinate error
+can coexist with an unusually short local contact.
+
+This matters when choosing five poses to inspect. In 1LI2 the
+distance preference selects four low-RMSD poses and includes two
+short carbon contacts (26 and 34). The directional preference
+selects two low-RMSD poses and includes one short contact (26).
+The lists overlap. A carbon-only check also misses other close
+approaches. For example, 1LI2 rejects index 64 because a ligand
+carbon is 1.060 Å from Gln102 OE1, even though the nearest carbon
+pair is 2.262 Å apart.
+
+Every generated placement has a shorter carbon minimum than JZ9
+transferred into the same protein. Using the transferred distance
+as a hard lower bound would discard all 96 poses in each protein.
+This single ligand offers a way to investigate the placement method
+before choosing a physical packing criterion.
+[Distribution checks and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#carbon-distribution-results-and-replay--2026-12-12)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and

@@ -4,6 +4,27 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Carbon contacts across all 96 placements — 2026-12-12
+
+The [eighth notebook](../docs/content/cookbook/lysozyme_carbon_distribution.ipynb)
+finds a carbon pair below 2 Å in 30 of 83 accepted tetrahydroindole
+placements in 1LGU and 30 of 84 in 1LI2. Of 82 accepted in both, 27
+have such a contact in both. Only index 26 combines this contact with
+a crystal RMSD at most 2 Å. Each protein's transferred JZ9 has a
+longer minimum carbon distance than all 96 generated placements.
+
+The [verification and replay](receptor_ensemble_screening.md#carbon-distribution-results-and-replay--2026-12-12)
+reproduce the 192 decisions, all seven five-pose lists and the
+measured distributions. The sub-2 Å comparison is descriptive.
+The original 1.2 Å exclusions, ranking rules and API are unchanged.
+
+Next separate ligand conformation from rigid placement. Using the
+verified JZ9 atom mapping, fit each of the four generated conformers
+to the crystal ligand, then fit the crystal geometry to the original
+placements. Compare both sets of carbon contacts with the originals
+in each protein. Keep these reference-assisted diagnostics separate
+from pose selection.
+
 ## Short contacts in T4 lysozyme — 2026-12-12
 
 The [seventh notebook](../docs/content/cookbook/lysozyme_short_contacts.ipynb)
@@ -18,11 +39,9 @@ cover 372,960 distances under two Cα alignments. Both preserve the
 nearest atom identities. JZ9 has occupancy 0.50. Neither protein
 alternate label specifies a unique partner for this ligand.
 
-Next place these three examples in context. For each screening protein
-measure the shortest carbon contact across all 96 original oriented
-tetrahydroindole placements, including rejected ones. Locate the fixed
-five-pose lists and the transferred JZ9 control in those distributions
-before considering any change to exclusions.
+The [full distributions](#carbon-contacts-across-all-96-placements--2026-12-12)
+place these examples alongside the rejected placements and the
+transferred control.
 
 ## Two T4 receptor exclusion sets — 2026-12-11
 

@@ -33,6 +33,11 @@ The [3HUA contact check](receptor_ensemble_screening.md#short-contact-results-an
 compares the same atom pairs and the nearest neighbours across ligand
 placements. It verifies the chemical component mapping, both protein
 alternate labels and the effect of changing the alignment atoms.
+The [carbon distributions](receptor_ensemble_screening.md#carbon-distribution-results-and-replay--2026-12-12)
+place those examples among all 96 original tetrahydroindole placements
+per screening protein. The check reproduces vetoes involving any
+heavy atom, identifies the closest carbon pairs and keeps each
+five-pose list in its original order.
 
 ## Select the verification scope
 

@@ -33,6 +33,8 @@ run each notebook with the development installation and its archived inputs.
    to see which poses survive when all observed protein atoms are considered.
 7. [Inspect short contacts against the crystal](lysozyme_short_contacts.ipynb)
    to see how a pose with low RMSD can bring two carbons unusually close.
+8. [Compare carbon contacts across all 96 placements](lysozyme_carbon_distribution.ipynb)
+   to see how often the same issue occurs among matches and in each five-pose list.
 
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
@@ -83,6 +85,7 @@ lysozyme_oe1_position
 lysozyme_h11
 lysozyme_paired_receptors
 lysozyme_short_contacts
+lysozyme_carbon_distribution
 excluded_volumes
 retrospective_validation
 saved_run_analysis

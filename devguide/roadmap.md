@@ -19,11 +19,13 @@ brings two other close poses into the directional list.
 effect on that selection. The [paired protein screen](../docs/content/cookbook/lysozyme_paired_receptors.ipynb)
 retains both placements. The [short-contact comparison](../docs/content/cookbook/lysozyme_short_contacts.ipynb)
 traces the 1.915 Å separation at index 26 to a carbon pair 3.542 Å
-apart in the deposited 3HUA complex. Index 51 also brings two carbons
-closer together. Next inspect the distribution of carbon contacts across
-all 96 tetrahydroindole placements per screening protein and locate the
-existing five-pose choices within it. Keep selection fixed. A broader
-ranking API or an activity claim needs evidence beyond these exposed compounds.
+apart in the deposited 3HUA complex. The [full comparison](../docs/content/cookbook/lysozyme_carbon_distribution.ipynb)
+finds a shorter carbon minimum than transferred JZ9 in all 96 original
+placements in each receptor. Next compare the generated conformers
+at the crystal position with the crystal geometry at the generated
+positions. This tests the contributions of internal shape and rigid
+placement before reconsidering the exclusions. A broader ranking API
+or an activity claim needs evidence beyond these exposed compounds.
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·
 [Contact geometry](receptor_ensemble_screening.md#gln102-results-and-replay--2026-12-11) ·
@@ -31,6 +33,7 @@ ranking API or an activity claim needs evidence beyond these exposed compounds.
 [Ligand hydrogen](receptor_ensemble_screening.md#h11-results-and-replay--2026-12-11) ·
 [Paired exclusions](receptor_ensemble_screening.md#paired-exclusion-results-and-replay--2026-12-11) ·
 [Short contacts](receptor_ensemble_screening.md#short-contact-results-and-replay--2026-12-12) ·
+[Carbon distributions](receptor_ensemble_screening.md#carbon-distribution-results-and-replay--2026-12-12) ·
 [Worked cases](../docs/content/showcase/index.md) ·
 [Pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
 

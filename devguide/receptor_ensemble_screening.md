@@ -3519,3 +3519,127 @@ individual minima, positions in the distribution and counts for each
 list in its original order. Do not pool overlapping lists. Compare
 with an independent calculation from the deposited proteins, archived
 placements and CCD graph before drawing conclusions.
+
+### Carbon distribution results and replay — 2026-12-12
+
+The [eighth notebook](../docs/content/cookbook/lysozyme_carbon_distribution.ipynb)
+follows the decision at `1266a96e161065dd2f01585e113c88651b0bc27f`.
+Each row describes the minimum across the eight ligand carbons and
+810 protein carbons per placement. The JZ9 transfer is separate.
+Distances are in ångströms. Low RMSD means at most 2 Å from the
+3HUA heavy-atom reference using the original alignment.
+
+| Protein | Group | Count | Minimum | Median | Maximum | Below 2 Å | Below JZ9 | Low RMSD |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1LGU | All | 96 | 0.797 | 2.055 | 2.952 | 43 | 96 | 7 |
+| 1LGU | Accepted | 83 | 1.222 | 2.157 | 2.952 | 30 | 83 | 7 |
+| 1LGU | Rejected | 13 | 0.797 | 0.903 | 1.700 | 13 | 13 | 0 |
+| 1LI2 | All | 96 | 0.846 | 2.121 | 3.094 | 41 | 96 | 7 |
+| 1LI2 | Accepted | 84 | 1.265 | 2.202 | 3.094 | 30 | 84 | 7 |
+| 1LI2 | Rejected | 12 | 0.846 | 0.946 | 2.262 | 11 | 12 | 0 |
+
+The transferred JZ9 minima are 3.082 Å in 1LGU and 3.149 Å in 1LI2.
+All 96 minima fall below the respective control in each protein.
+Using that geometry as a minimum admissible separation would remove
+every placement, including the seven near-crystal examples. Neither
+these transfers nor the descriptive 2 Å comparison defines a physical
+threshold.
+
+Forty placements have a carbon contact below 2 Å in both proteins.
+Only indices 31, 38, 48 and 90 change sides of this comparison.
+Among the 82 accepted in both, 27 fall below 2 Å in both. Other
+elements matter too. Four rejections have no carbon–carbon veto.
+In 1LGU they involve Leu84 O at index 71 and Tyr88 N at index 77.
+In 1LI2 they involve Gln102 OE1 at index 64 and Tyr88 N at index 77.
+At index 64 the nearest carbons are 2.262 Å apart while the ligand
+CAD and Gln102 OE1 are 1.060 Å apart.
+
+#### The fixed inspection lists
+
+The seven lists retain their original order. Shared placements count
+once per list. Each of the five entries in every list has a carbon
+minimum below the transferred control.
+
+| Protein | Choice | Structure indices | Carbon minimum below 2 Å | Low RMSD |
+| --- | --- | --- | ---: | ---: |
+| 1LGU | File order | 0, 1, 2, 3, 4 | 0 | 0 |
+| 1LGU | Ring center | 0, 1, 2, 3, 10 | 0 | 0 |
+| 1LGU | Diversity | 0, 30, 5, 17, 14 | 3 | 0 |
+| 1LGU | Distance | 40, 63, 0, 1, 2 | 0 | 1 |
+| 1LGU | Directional | 0, 1, 2, 3, 4 | 0 | 0 |
+| 1LI2 | Distance | 26, 34, 40, 51, 56 | 2 | 4 |
+| 1LI2 | Directional | 26, 51, 0, 1, 2 | 1 | 2 |
+
+All seven low-RMSD indices (23, 26, 40, 47, 51, 56 and 57) passed
+both screens. Only 26 has a carbon pair below 2 Å. In 1LGU, 40
+of the 96 minima are shorter than the one at index 26. For indices
+40 and 51 the counts are 93 and 74. In 1LI2 the corresponding
+counts are 34, 87 and 77. There are no ties within 10⁻⁸ Å. The
+notebook shows the distances and counts for every inspection slot.
+
+#### Verification and files
+
+MolSysMT measured the full intersystem distances. An independent
+checker reconstructed the JZ9 correspondence from CCD and RDKit
+graphs with NetworkX. It fitted the original deposits with SciPy,
+recomputed the 96 RMSDs and checked all 192 ring assignments and
+decisions, 32 exclusion pairs, 194 carbon minima with atom identities,
+their distribution counts and all seven lists. It evaluated 2,252,340
+heavy-atom separations including 1,257,120 carbon pairs. The largest
+discrepancy in a minimum was 1.29 × 10⁻¹⁴ Å.
+
+The notebook and verifier pin the original intake, polar pilot,
+Gln102 lists, paired screen and three-pose measurement manifests.
+See the [shared data workflow](validation_collection.md#shared-validation-data-on-ixtlilton).
+The new directory contains the input notebook, standalone HTML,
+figure, unit-bearing summary, verifier and its output, environment
+and execution logs. Repeating the calculation from shared storage
+reproduced the notebook, summary, figure and check output byte for byte.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `phmt-t4-carbon-20261212.2dY4dJDn/SHA256SUMS` (9 files) | `a76fe422e389d7935dcc7385356eb1431140d2eafe97de6958f361dd18203143` |
+| Executed notebook in Git | `ef44a19331b2440c6e019d11c77d51bd6ecbfb433d1ad88c0331c9dbae7fc62d` |
+| `summary.json` | `c8c83c25c546a2f1561b6c7b6298602ef23b459f0189e71b59e60a28143f627f` |
+
+Use the [original environment](#offline-replay) and a fresh private
+`scratch` directory. Verify the manifest digest above before running
+the shared inputs. The Jupyter kernel needs local loopback access.
+
+```bash
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+pilot="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+study="$PHMT_DATA_ROOT/phmt-t4-carbon-20261212.2dY4dJDn"
+(cd "$study" && sha256sum --check --quiet SHA256SUMS)
+export PHMT_CARBON_OUTPUT="${scratch:?}/result"
+cp "$study/input.ipynb" "$scratch/pilot.ipynb"
+(cd "$scratch" && python "$pilot/execute.py")
+python "$study/verify.py" "$PHMT_DATA_ROOT" "$PHMT_CARBON_OUTPUT" > "$scratch/check.txt"
+cmp "$study/verification.txt" "$scratch/check.txt"
+for file in summary.json distribution.png; do
+    cmp "$study/$file" "$PHMT_CARBON_OUTPUT/$file"
+done
+cmp docs/content/cookbook/lysozyme_carbon_distribution.ipynb "$scratch/executed.ipynb"
+```
+
+All 12 code cells ran in 11.80 s in `MolI_dev@3.14` on Ixtlilton
+with the verified development wheel, pinned MolSysMT source and
+original native binary. The notebook and checker used CPU 7. Source,
+documentation and reporting checks used CPU 16. Heavy commands ran
+serially with one numerical thread, nice 19, idle I/O, 3 GiB per
+process address space and a 180 s timeout.
+
+The [six focused modules](#paired-receptor-evidence) passed all
+140 cases with Pytest Receptor `1.2.3+6.g4687c72`. The report index,
+six reporting tests and 18 archive tests passed. The strict Sphinx
+build used saved outputs. All 282 local references checked across
+eight notebooks, two indexes and the case article resolved. Both
+HTML views include the plot and alternative text. Optional beartype
+checks were unavailable. Full qualification and release gates remain
+separate.
+
+Next, compare the four [original conformers](#tetrahydroindole-donor-geometry--2026-12-11)
+fitted to JZ9 with JZ9 fitted to each original placement. Use the
+verified heavy-atom mapping and keep both proteins fixed. This
+reference-assisted comparison can probe the roles of internal
+geometry and placement before any change to the screening rule.
