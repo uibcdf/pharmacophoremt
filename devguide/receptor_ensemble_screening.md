@@ -3478,3 +3478,44 @@ Next, measure the minimum carbon separations across all 96 original
 oriented tetrahydroindole placements per screening protein. Keep
 rejected placements visible and locate the existing five-pose choices
 and transferred JZ9 in those distributions without changing selection.
+
+## Carbon contacts across the oriented placements — 2026-12-12
+
+### Decision before measuring the full distributions
+
+For [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194),
+put the [three inspected placements](#short-contact-results-and-replay--2026-12-12)
+in the context of all 96 original oriented tetrahydroindole structures.
+Keep each paired-screen decision, assignment, exclusion, protein
+coordinate and ligand placement fixed. Use the original A alignment
+for the transferred JZ9 control. Keep that control outside the 96.
+No fit, relaxation, new veto or reranking is part of this exercise.
+
+For each screening protein measure the shortest carbon–carbon
+distance over the complete observed protein for every placement.
+Record the atom identities using the prepared atom index and the JZ9
+name. Reproduce the earlier minima and identities for JZ9 and indices
+26, 40 and 51. Verify the full ledgers against all heavy-atom distances
+and the existing 1.2 Å exclusions. Keep non-carbon vetoes visible.
+Stop on missing or duplicate placements, incomplete decisions,
+ambiguous mappings or a failed replay.
+
+For all, accepted and rejected placements report the range and
+median, the number strictly below the transferred JZ9 minimum and
+the number below 2 Å. This second comparison follows the previously
+observed sub-2 Å carbon contact at index 26. It is descriptive and
+distinct from the existing crystal RMSD endpoint of **at most** 2 Å.
+Report both measures jointly for the near-crystal placements. Count
+how often a sub-2 Å carbon contact persists in both proteins, joining
+by original structure index. These are paired placements of a single
+compound. Do not treat them as independent experimental observations.
+
+Locate each inspected pose by counting how many of the 96 have a
+strictly shorter minimum. Use full precision and check ties and
+boundary values within 10⁻⁸ Å. Keep the five original 1LGU lists
+(file order, center, diversity, distance and directional) and the
+two paired-screen 1LI2 lists (distance and directional). Report the
+individual minima, positions in the distribution and counts for each
+list in its original order. Do not pool overlapping lists. Compare
+with an independent calculation from the deposited proteins, archived
+placements and CCD graph before drawing conclusions.
