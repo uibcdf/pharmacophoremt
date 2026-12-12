@@ -4,6 +4,28 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Gln102 contact preference — 2026-12-11
+
+The [third T4 notebook](../docs/content/cookbook/lysozyme_gln102.ipynb)
+keeps the 417 matches and five inspections per compound. The 2.5–3.5 Å
+donor distance preference puts the closest 3HUA pose first (index 40,
+0.912 Å crystal RMSD). Adding the 130° minimum removes both preferred
+poses. Index 40 measures 123.99° and index 51 misses the distance window
+by 0.012 Å. The donor-free 3HUQ control keeps its original four hits.
+The three assay nondetections all have geometrically compatible poses.
+
+The [measurements and replay](receptor_ensemble_screening.md#gln102-results-and-replay--2026-12-11)
+cover an independent check of 818 triplets and 288 crystal comparisons.
+The receptor lacks a declaration of complete connectivity. This local
+test uses the deposited amide assignment and ligand H coordinates.
+It does not establish a physical bond, a ranking default or activity.
+
+Next, isolate the effect of receptor coordinates. Verify Gln102 in
+1LI2, reuse the original Cα alignment to 1LGU and compare the two OE1
+positions at fixed ligand coordinates and cutoffs. Keep the original
+vetoes and distinguish this sensitivity test from a new screen. Review
+ligand H geometry separately. Keep the package API unchanged.
+
 ## Diverse pose selection — 2026-12-11
 
 The [second T4 notebook](../docs/content/cookbook/lysozyme_pose_diversity.ipynb)
@@ -19,10 +41,8 @@ cover both Jupyter runs, the independent check of 17,202 distances
 and all 417 lists, and a chemical symmetry control. The first notebook
 and its archive remain unchanged.
 
-Next, verify the Gln102 assignment and donor chemistry in the existing
-preparations. Specify a directional compatibility rule before evaluating
-any new lists. Keep the five-pose budget and retain 3HUQ as a control
-without a ligand donor. A short separation alone cannot establish a bond.
+The [contact protocol](receptor_ensemble_screening.md#optional-gln102-contact--2026-12-11)
+retains these lists for comparison.
 
 ## Applied pilot in T4 lysozyme — 2026-12-11
 

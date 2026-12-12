@@ -2730,3 +2730,121 @@ Compare against file order, ring centering and diversity. The primary
 question is whether the directional list recovers 3HUA while preserving
 3HUQ. Do not adjust the thresholds, preparation or ranking after seeing
 the outcome. No activity, binding or generalization claim follows.
+
+### Gln102 results and replay — 2026-12-11
+
+The [third notebook](../docs/content/cookbook/lysozyme_gln102.ipynb)
+implements the comparison specified at
+`a2a22dd3ab1b9b27ef216e67315bf73cf6a42c1f`. The archived protein has
+1,290 atoms and 1,310 bonds. MolSysMT rejected automatic recognition
+because completeness was undeclared. The targeted check found a
+single deposited 1LGU A GLN102 with nine full-occupancy atoms, no
+alternate sites and coordinates matching the prepared residue within
+10⁻⁶ Å. CD, OE1 and NE2 have receptor indices 794, 795 and 796.
+The deposited GLN component orders and the local receptor neighbors
+support a specified carbonyl oxygen at 795. This check does not
+resolve amide orientation or qualify the entire receptor graph.
+
+PharmacophoreMT `get_features` identified the explicit donor–H pairs
+on the one reference state of each ligand. MolSysMT `get_distances`
+and `get_angles` measured the coordinates of each D, H and fixed OE1
+triplet. No receptor or ligand coordinates were optimized. Counts
+below refer to distinct accepted poses. A short contact is any
+donor–OE1 separation below 2.5 Å. A different donor in that pose
+can still meet the preference.
+
+| Compound | Matches | Donor–H pairs | Short | Distance | Directional |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Thienothiophene (3HUQ) | 89 | 0 | 0 | 0 | 0 |
+| Tetrahydroindole (3HUA) | 83 | 1 | 0 | 2 | 0 |
+| Triazolopyrimidine derivative | 81 | 3 | 10 | 13 | 6 |
+| 2-Aminobenzimidazole | 83 | 3 | 8 | 16 | 4 |
+| Adenine | 81 | 3 | 11 | 19 | 11 |
+
+Both preferences return 3HUQ indices 0–4 with four close poses, the
+first already within 2 Å and best error 1.048 Å. For 3HUA the distance
+list is 40, 63, 0, 1, 2. Only the first is close. The directional
+preference returns 0–4 with zero hits and best error 2.633 Å.
+The [baseline](#five-pose-results-and-replay--2026-12-11) and
+[diverse](#diversity-results-and-replay--2026-12-11) lists also missed
+3HUA. The exported comparison includes all 25 lists and the number
+of close placements among the preferred indices before filling to five.
+
+For tetrahydroindole the sole pair is N4–H11 (zero-based atom indices).
+Index 40 gives 3.132 Å and 123.993°, with crystal error 0.912 Å.
+Index 63 gives 3.182 Å and 117.541°, with crystal error 2.584 Å.
+Index 51 has crystal error 1.173 Å and angle 166.100° but lies
+0.012 Å beyond the upper distance limit. These are post-selection
+diagnostics. Neither threshold was moved. Among the three assay
+nondetections, 21 placements meet both criteria. The geometry can
+guide inspection within this panel. A physical interaction and
+screening selectivity remain unestablished.
+
+#### Verification and retained files
+
+The independent checker enumerates explicit heteroatom–H bonds in
+the five RDKit graphs. All such pairs here are N–H. It reads OE1
+from 1LGU, measures distances and angles from RDKit conformers with
+an independent vector calculation, and sorts the indices by preference
+and original position. It recomputes symmetry-aware RMSDs from the
+archived aligned crystal structures with RDKit `CalcRMS` without fitting.
+All 480 decisions, 417 matches, 818 triplets, 288 reference comparisons
+and 25 lists passed. Maximum discrepancies were 3.55 × 10⁻¹⁵ Å for
+distance, 4.58 × 10⁻¹³ degrees for angle and 8.88 × 10⁻¹⁶ Å for RMSD.
+The donor feature credit reopens with eight items and eight uses.
+The archive verifier checks every listed file of all four input runs.
+
+Paths are relative to the [shared root](validation_collection.md#shared-validation-data-on-ixtlilton).
+The [preceding table](#retained-evidence-and-reproduction) identifies
+the three inputs for placements, decisions and diversity. The fourth
+input is `phmt-l99a-m102q-intake-20261205.1jTKIhR5`, with manifest
+SHA-256 `14b65f0bc42b1e52375d9c0534e135a53206b64d8a0eece3ba540a31ffd4fb46`.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `phmt-t4-gln102-20261211.FNR5ePub/SHA256SUMS` (12 files) | `c4d29126bf3c41386e590fbb4c8449c46afcd872c814750e6cf22f82b5f40fc8` |
+| Executed notebook in Git | `1ba34a1b76d3d80a848d5d83ece0a5dd6203917b426843180a4afe731d681c7e` |
+| `selections.json` before crystal readback | `758a776ad1a31938940f8760dc8c8e81cee944e2fec7efce124d3eaecd1f780b` |
+
+Use the [first exercise environment](#offline-replay) with its
+unpacked PharmacophoreMT development wheel, pinned MolSysMT source
+and native file. Gemmi was 0.7.5. The saved Jupyter run on Ixtlilton
+took 8.70 s with CPU 7, one numerical thread, nice 19, idle I/O,
+a 3 GiB address-space limit per process and 180 s timeout.
+All 11 code cells ran again from the shared input. Both runs produced
+identical selection, geometry and summary bytes and verification text.
+The strict HTML build used the saved cell outputs. All 188 local
+references checked in the three notebooks, indexes and validation
+article resolved. The standalone HTML includes the plot and links to
+its two predecessors.
+
+The report index, six reporting tests and 18 evidence archive tests
+passed. All 29 focused source tests in `tests/test_molsysmt_feature_routes.py`
+and `tests/test_interaction_donor_geometry.py` passed with the pinned
+MolSysMT source. Local pytest used the installed development build of
+Pytest Receptor `1.2.3+6.g4687c72` in LLM mode. These source checks
+are separate from the notebook's verified wheel and the pending full
+validation and public delivery gates.
+
+Use a new private `scratch` directory with the verified environment
+above. Check the retained manifest digest before running the driver.
+
+```bash
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+pilot="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+study="$PHMT_DATA_ROOT/phmt-t4-gln102-20261211.FNR5ePub"
+(cd "$study" && sha256sum --check --quiet SHA256SUMS)
+export PHMT_GLN_OUTPUT="${scratch:?}/result"
+cp "$study/input.ipynb" "$scratch/pilot.ipynb"
+(cd "$scratch" && python "$pilot/execute.py")
+python "$study/verify.py" "$PHMT_DATA_ROOT" "$PHMT_GLN_OUTPUT"
+for file in selections.json geometry.json summary.json; do
+    cmp "$study/$file" "$PHMT_GLN_OUTPUT/$file"
+done
+```
+
+Next, verify 1LI2 Gln102 and compare its aligned OE1 position with
+1LGU using the same 81 Cα pairs as the original query. Hold the
+417 placements, vetoes, donor–H pairs and thresholds fixed. Record
+preference changes and check the donor-free control. Evaluate
+uncertainty in hydrogen placement separately.

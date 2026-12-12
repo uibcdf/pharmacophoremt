@@ -10,13 +10,16 @@ The [first applied notebook](../docs/content/cookbook/lysozyme_pose_selection.ip
 asks which five placed ligand structures to inspect in T4 lysozyme
 L99A/M102Q. File order, ring centering and
 [spatial diversity](../docs/content/cookbook/lysozyme_pose_diversity.ipynb)
-all missed the seven close 3HUA placements. Next check Gln102 and
-ligand chemistry before testing an optional directional contact as a
-selection criterion. Retain the same placements and five inspections,
-with 3HUQ as a donor-free control. A broader ranking API or an activity
+all missed the seven close 3HUA placements. In the
+[Gln102 experiment](../docs/content/cookbook/lysozyme_gln102.ipynb),
+the distance preference recovers the closest placement. Requiring
+the angle removes it. Next compare the deposited 1LGU and aligned 1LI2
+OE1 positions at fixed thresholds and ligand coordinates. Evaluate
+ligand H sensitivity separately. A broader ranking API or an activity
 claim needs evidence beyond these exposed compounds.
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·
+[Contact geometry](receptor_ensemble_screening.md#gln102-results-and-replay--2026-12-11) ·
 [Worked cases](../docs/content/showcase/index.md) ·
 [Pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
 

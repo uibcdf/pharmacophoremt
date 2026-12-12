@@ -110,6 +110,34 @@ alternative placements here. It gave us no reason to prioritize a
 pose as more likely to match the crystal.
 [Diversity protocol and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#five-diverse-poses--2026-12-11)
 
+## Does the donor point toward Gln102?
+
+The [third notebook](../cookbook/lysozyme_gln102.ipynb) keeps the same
+417 matches. It gives priority to poses with a donor 2.5–3.5 Å from
+Gln102 OE1, then tests the effect of also requiring a donor–H–OE1
+angle of at least 130°. Each list keeps file order within the preferred
+and remaining groups. Each ligand still gets five inspections.
+
+| 3HUA structure index | N–OE1 distance | N–H–OE1 angle | Crystal RMSD | Why inspect it? |
+| ---: | ---: | ---: | ---: | --- |
+| 40 | 3.132 Å | 123.99° | 0.912 Å | Closest available pose, first by distance preference |
+| 51 | 3.512 Å | 166.10° | 1.173 Å | Passes the angle check, just outside the distance window |
+| 63 | 3.182 Å | 117.54° | 2.584 Å | Similar separation to index 40, different crystal error |
+
+Only indices 40 and 63 pass the distance check for 3HUA. Adding the
+angle leaves no preferred pose, so file order fills all five slots
+and misses the crystal. The donor-free 3HUQ control keeps its original
+five poses, four within 2 Å. All three assay nondetections also have
+poses satisfying both conditions.
+
+The archived receptor lacks a declaration of complete connectivity.
+We checked the deposited residue, coordinates and carbonyl assignment
+and specified OE1 as a putative acceptor. Results depend on that
+amide orientation and the modeled ligand hydrogens. They establish
+neither a hydrogen bond nor activity. The two crystal examples had
+already been examined when the comparison was designed.
+[Gln102 protocol and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#optional-gln102-contact--2026-12-11)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and
