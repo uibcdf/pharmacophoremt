@@ -2998,3 +2998,41 @@ Next, audit the N4–H11 geometry of tetrahydroindole from the original
 prepared conformers through the placement transforms. Keep the two
 OE1 positions and the original heavy atoms fixed when assessing the
 effect of the ligand hydrogen.
+
+## Tetrahydroindole donor geometry — 2026-12-11
+
+### Decision fixed before rebuilding H11
+
+Under [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194),
+Diego and Liliana are following up the [OE1 comparison](#oe1-position-results-and-replay--2026-12-11).
+Could the position of N4's hydrogen explain why index 40 passes
+distance but misses the 130° requirement? The earlier crystal errors
+are known. Treat this as a sensitivity check on one ligand and state.
+
+First trace N4–H11 through the exact source SMILES, implicit and
+explicit hydrogen inventory, four seeded RDKit ETKDGv3 conformers
+and all 96 placements. Reconstruct the archived site-relative,
+ring-centered and oriented coordinates including the 13 vetoed poses.
+Require coordinate agreement within 10⁻⁶ Å, proper rotations and the
+same atom correspondence. Stop on a discrepancy. Check the hydrogen
+separately by fitting heavy atoms only.
+
+For a second placement method use MolSysMT fixed-state hydrogen
+addition with RDKit local coordinates on each original heavy-atom
+conformer. Require the same neutral aromatic [nH] state and one
+explicit donor on N4. Use only the H bonded to N4. Keep every
+other original coordinate. Rebuild separately on the placed heavy
+atoms as a control for the order of placement and reconstruction.
+Report N–H lengths, H displacements and direction changes. Include a
+geometric control using the rebuilt direction at the original length
+to separate direction from bond length. Do not optimize toward OE1,
+choose a protonation state or move the ring.
+
+For the 83 accepted indices use both previously measured OE1 positions
+and the original 2.5–3.5 Å and ≥130° criteria. Keep the five inspection
+slots, stable file order, original 1LGU vetoes, and ≤2 Å crystal
+endpoint. Distance lists must remain unchanged. Reproduce the previous
+directional lists, retain the donor-free 3HUQ control and freeze the
+new lists before scoring. Report all changes of preference, angular
+margins for indices 26, 40 and 51, first hit, best RMSD and close
+count in five. Do not tune a cutoff or infer an experimental H position.
