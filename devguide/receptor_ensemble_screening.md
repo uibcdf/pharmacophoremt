@@ -2848,3 +2848,40 @@ Next, verify 1LI2 Gln102 and compare its aligned OE1 position with
 417 placements, vetoes, donor–H pairs and thresholds fixed. Record
 preference changes and check the donor-free control. Evaluate
 uncertainty in hydrogen placement separately.
+
+## Sensitivity to the position of OE1 — 2026-12-11
+
+### Decision fixed before moving the acceptor
+
+Diego and Liliana are following up the [contact comparison](#gln102-results-and-replay--2026-12-11)
+under [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+Does substituting the aligned 1LI2 Gln102 OE1 position for the deposited
+1LGU position change which of the five selected poses are close to the
+crystal? Both structures were already used to build the query. These
+are two coordinate choices on an exposed panel, with no independent
+validation or evidence of the frequency of either state.
+
+Check the chain A Gln102 residue, unique atom assignments, occupancy
+and deposited GLN carbonyl definition in both original files. Reproduce
+the 81 ordered Cα pairs at residues 80–160. Require the aligned 1LI2
+residue to match the original transformation. Use the deposited OE1
+labels without flipping either amide. Stop on ambiguous mapping,
+inconsistent baseline or missing geometry.
+
+Keep the 480 archived decisions, 63 vetoes, 417 matches, ligand
+coordinates including H, donor pairs and five inspection slots fixed.
+Change only the position of the putative acceptor. Keep both preference
+rules, full precision, stable file order and the ≤2 Å crystal endpoint.
+Reproduce the original distance and angle matrices and both lists
+before interpreting any change. Freeze the paired lists before reading
+the reference errors. Require identical lists for donor-free 3HUQ.
+
+Report the aligned OE1 displacement, preference gains and losses by
+compound and overlap in the first five choices. For both crystals
+report best error, first successful rank and recovery count in five.
+Inspect 3HUA indices 40, 51 and 63 from the preceding exercise, and
+identify the boundaries crossed. Do not choose a winning receptor,
+pool the lists, adjust thresholds or recalculate exclusions. Holding
+the original steric decisions fixed isolates one geometric effect.
+A complete comparison of two prepared receptors would require a
+separate experiment.
