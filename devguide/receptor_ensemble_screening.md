@@ -3151,3 +3151,43 @@ Next, check whether 3HUA indices 26 and 51 survive the aligned
 1LI2 protein exclusions. Verify that receptor and its atom inventory
 before repeating the 480 decisions. Preserve the original 1LGU
 replay as the control and use the original H coordinates.
+
+## Paired receptor exclusions — 2026-12-11
+
+### Decision fixed before screening the second protein
+
+Under [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194),
+Diego and Liliana are testing whether 3HUA indices 26 and 51 survive
+the steric exclusions of the protein that supplied the 1LI2 oxygen.
+The [single-point comparison](#oe1-position-results-and-replay--2026-12-11)
+retained the original 1LGU vetoes. Keep it as the baseline for the
+effect of changing the remaining protein coordinates. The crystal
+examples are known and this comparison is exploratory.
+
+Both deposits contain 1,290 protein heavy atoms in chain A residues
+1–162, with unique full-occupancy positions. Both list ASN163 and
+LEU164 as unobserved. Check identity by residue number, residue name,
+atom name and element. Use the observed protein only, with no waters,
+ions, BME or phenol and no added atoms. Verify the original alignment
+of 81 Cα atoms and the archived positions of both Gln102 oxygens.
+
+For each protein independently build 1.2 Å exclusion spheres at all
+observed protein atoms within 8 Å of the same phenol disk center.
+Retain the original 4 Å aromatic disk and 30° tolerance. Check the
+phenol control and replay the 480 original oriented placements with
+their original hydrogens for each receptor. Require the full 1LGU
+decision ledger to reproduce. Compare every clash with a separate
+all-protein heavy-atom calculation, including atoms outside the shell.
+Stop on incomplete evaluation, unaccounted clashes or an ambiguous
+correspondence. Do not change either shell in response to the results.
+
+Report matched in both, gained, lost and vetoed in both by compound.
+For indices 26, 40 and 51 record the nearest protein–ligand heavy-atom
+pair and distance in each protein. For each receptor apply the original
+distance and directional preferences using its own OE1 and its own
+accepted placements, including newly eligible poses. Keep file order
+within each group, five inspections and the 2 Å reference endpoint.
+Check the donor-free control against each receptor's own file order.
+Freeze the lists before comparing crystal errors. Distinguish survival
+of an individual pose from inclusion in five and from recovery of the
+crystal. Do not pool receptors or infer binding from geometric matches.
