@@ -29,6 +29,8 @@ run each notebook with the development installation and its archived inputs.
    and follow the same ligand poses across the two deposited structures.
 5. [Trace and rebuild the ligand hydrogen](lysozyme_h11.ipynb)
    to test whether its placement explains a missed pose.
+6. [Compare the two receptor exclusion sets](lysozyme_paired_receptors.ipynb)
+   to see which poses survive when all observed protein atoms are considered.
 
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
@@ -77,6 +79,7 @@ lysozyme_pose_diversity
 lysozyme_gln102
 lysozyme_oe1_position
 lysozyme_h11
+lysozyme_paired_receptors
 excluded_volumes
 retrospective_validation
 saved_run_analysis

@@ -4,6 +4,28 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Two T4 receptor exclusion sets — 2026-12-11
+
+The [sixth notebook](../docs/content/cookbook/lysozyme_paired_receptors.ipynb)
+replays 480 placements on each observed protein. Both 3HUA indices
+26 and 51 pass the 1LI2 exclusions and retain the first two directional
+slots. The two crystal ligands keep their five choices from the
+oxygen-only baseline. Across all five compounds nine placements gain a
+match and twelve lose one. Eight losses involve Gln102 OE1.
+
+The [paired check](receptor_ensemble_screening.md#paired-exclusion-results-and-replay--2026-12-11)
+reproduces the 1LGU ledger and verifies every reported clash against
+all 1,290 observed heavy atoms in each protein. Both deposits lack
+residues 163 and 164. No activity or physical packing claim follows.
+The package API is unchanged.
+
+Next, inspect short contacts before using a geometric match to
+recommend a pose. At 3HUA index 26, ligand carbon 6 lies only 1.915 Å
+from 1LI2 Val103 CG2. Compare the closest atom pairs for 26, 40 and
+51 to those of the deposited ligand in its own 3HUA protein and in
+the two aligned receptors. Keep these measurements separate from
+selection and retain the original 1.2 Å veto for reproduction.
+
 ## Ligand hydrogen sensitivity — 2026-12-11
 
 The [fifth T4 notebook](../docs/content/cookbook/lysozyme_h11.ipynb)
@@ -19,11 +41,8 @@ cover 288 independent heavy-atom fits, 498 angles, 96 crystal errors
 and both placement controls. The 1LI2 oxygen comparison still uses
 1LGU steric vetoes. No public API or package behavior changed.
 
-Next, test whether the two 3HUA poses selected with the aligned 1LI2
-oxygen survive its own receptor exclusions. Verify the full aligned
-protein, eligibility of the cavity atoms and the deposited alternatives
-before building a second exclusion set. Keep the phenol disk, 480
-placements and original H coordinates fixed. Replay 1LGU as the control.
+The [paired receptor protocol](receptor_ensemble_screening.md#paired-receptor-exclusions--2026-12-11)
+keeps the original H positions fixed.
 
 ## Gln102 position sensitivity — 2026-12-11
 

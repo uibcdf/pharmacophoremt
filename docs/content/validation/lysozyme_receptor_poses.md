@@ -188,6 +188,35 @@ chemical state. The crystal reference measures heavy-atom agreement
 and provides no experimental check of H11 here.
 [Hydrogen audit and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#tetrahydroindole-donor-geometry--2026-12-11)
 
+## Do poses 26 and 51 survive the 1LI2 exclusions?
+
+**Yes.** The [paired receptor notebook](../cookbook/lysozyme_paired_receptors.ipynb)
+uses each protein's own coordinates for both the Gln102 contact and
+the exclusion spheres. Both deposits contain the same 1,290 protein
+heavy atoms in chain A residues 1–162. Residues 163 and 164 are
+unobserved. We kept the same phenol disk and 480 ligand placements.
+
+| Protein | Exclusions within 8 Å | Accepted placements | 3HUA directional choices | Within 2 Å in five |
+| --- | ---: | ---: | --- | ---: |
+| 1LGU | 107 | 417 | 0, 1, 2, 3, 4 | 0 |
+| Aligned 1LI2 | 101 | 414 | 26, 51, 0, 1, 2 | 2 |
+
+Indices 26 and 51 pass the steric check in both proteins. The oxygen
+position explains why they gain priority with 1LI2. Its remaining
+exclusions leave the two crystal ligands' five-pose lists unchanged
+from the oxygen-only comparison.
+
+Across all five compounds, nine poses gain a match and twelve lose
+one. Eight losses involve Gln102 OE1, including a near-crystal 3HUQ
+pose at index 23. Checking every ligand heavy atom against all observed
+protein atoms found no extra clashes outside either shell.
+
+One limit matters for interpretation. At index 26 the closest
+ligand carbon lies only 1.915 Å from Val103 CG2 in 1LI2. It passes
+the 1.2 Å exclusion rule. Assessing physical packing requires a
+separate check of the atoms in contact.
+[Paired exclusions and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#paired-receptor-exclusions--2026-12-11)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and

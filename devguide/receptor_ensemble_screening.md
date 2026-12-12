@@ -3191,3 +3191,123 @@ Check the donor-free control against each receptor's own file order.
 Freeze the lists before comparing crystal errors. Distinguish survival
 of an individual pose from inclusion in five and from recovery of the
 crystal. Do not pool receptors or infer binding from geometric matches.
+
+### Paired exclusion results and replay — 2026-12-11
+
+The [sixth notebook](../docs/content/cookbook/lysozyme_paired_receptors.ipynb)
+applies the decision at `15091913839d2465cfd702e7d862bd219915c17e`.
+All 1,290 observed protein atoms in each chain A map uniquely by
+residue number and name, atom name and element. No protein positions
+have alternate sites or partial occupancy. Both deposits lack
+coordinates for ASN163 and LEU164. The 1LI2 alignment on the original
+81 Cα pairs reproduced every protein position under the archived
+transform within 10⁻⁶ Å. No missing residues, waters, ions, phenol
+or BME entered the protein exclusions.
+
+The same 4 Å phenol disk and 30° tolerance were used for both queries.
+The 8 Å shell in 1LGU contains 107 atoms. The 101 atoms in the 1LI2
+shell are a subset by identity. Both queries passed the transferred
+phenol control after JSON readback. All 480 original 1LGU ledger
+rows were reproduced, including aromatic assignments and clashes.
+All 480 aromatic assignments remained identical with 1LI2.
+
+| Compound | Matches 1LGU → 1LI2 | Both | Gained | Lost | Neither |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Thienothiophene | 89 → 87 | 86 | 1 | 3 | 6 |
+| Tetrahydroindole | 83 → 84 | 82 | 2 | 1 | 11 |
+| Triazolopyrimidine derivative | 81 → 79 | 78 | 1 | 3 | 14 |
+| 2-Aminobenzimidazole | 83 → 82 | 81 | 1 | 2 | 12 |
+| Adenine | 81 → 82 | 78 | 4 | 3 | 11 |
+| **All** | **417 → 414** | **405** | **9** | **12** | **54** |
+
+All 21 changes involve a single vetoing atom on the rejected side.
+All those atoms belong to both shells. A follow-up examination found
+eight losses at Gln102 OE1, three at Ile78 CG1 or CG2 and one at
+Val103 CG2. Gains remove clashes at Leu84 O, Val87 CG1 and Tyr88 N
+or CB. 3HUQ index 23 (crystal RMSD 1.628 Å) changes from a 1.250 Å
+separation to 1.045 Å at OE1 and loses its match. Its five-pose
+control still retains indices 0–4, four close poses and best RMSD
+1.048 Å. All three assay nondetections have matches in both proteins.
+
+| 3HUA index | Nearest ligand and protein atoms | 1LGU (Å) | Aligned 1LI2 (Å) | Crystal RMSD (Å) |
+| ---: | --- | ---: | ---: | ---: |
+| 26 | C6 and Val103 CG2 | 1.876 | 1.915 | 1.729 |
+| 40 | C6 and Ile78 CG1 | 2.817 | 2.776 | 0.912 |
+| 51 | C3 and Ala99 CB | 2.442 | 2.592 | 1.173 |
+
+Ligand labels use zero-based atom indices. All three placements pass
+both 1.2 Å steric checks. The directional 1LGU list has no close pose.
+With 1LI2, indices 26 and 51 are the first two picks and both recover
+3HUA. The best error in five is 1.173 Å. Distance alone recovers one
+and four poses respectively, best 0.912 Å in both. Both crystal
+ligands retain their lists from the [oxygen-only comparison](#oe1-position-results-and-replay--2026-12-11).
+The separation at index 26 illustrates why surviving the pilot spheres
+is insufficient evidence for physical packing.
+
+#### Paired receptor evidence
+
+The notebook measured all heavy-atom distances with MolSysMT and
+explicitly selected the entire second system. The checker independently
+read the two deposits with Gemmi, refitted their Cα atoms with SciPy,
+and used RDKit ligand coordinates and SciPy pairwise distances. It
+verified 11,888,640 separations and all 960 decisions, including 79
+clashing pairs for 1LGU and 78 for 1LI2. The minimum distances to
+protein atoms outside the shells were 2.815 and 2.699 Å. No additional
+veto was found. The checker also reproduced 1,920 donor angles, 288
+crystal errors and 20 five-pose lists. All four attribution records
+reopened successfully.
+
+Use the [shared root](validation_collection.md#shared-validation-data-on-ixtlilton).
+The archived inputs are the [original deposits](#verification-and-retained-files),
+[placements and first notebook](#retained-evidence-and-reproduction)
+and [OE1 comparison](#checks-and-retained-evidence). The notebook and
+checker pin all four input paths and manifest digests. The shared
+run keeps both native queries, decision ledgers, site maps, geometry,
+comparisons, figure, standalone HTML, execution input and verifier.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `phmt-t4-receptors-20261211.WKLzxsqE/SHA256SUMS` (19 files) | `8542bf5f3a834d33fbaf47e8bdac15d40729d83e9cb6ceff8ee00904bb6554b7` |
+| Executed notebook in Git | `27647d65c1831452269e42227d89c79ff2584b86c999c7641ca0c8fa0cc8ff42` |
+| Selection lists before reading errors | `9af341795199e435f15e9f1674bb093b90f306d11599ad4a9acfe32bca0a4c49` |
+
+The recorded run used the [first exercise environment](#offline-replay)
+on Ixtlilton with Gemmi 0.7.5, CPU 7, one numerical thread, nice 19,
+idle I/O, a 3 GiB per-process address-space limit and 180 s timeout.
+Wall time was 54.70 s. The shared input reproduced all 16 code cells,
+with byte-identical ledgers, geometry, selections, summary and
+verification text.
+
+All 140 focused source cases in `test_curation.py`,
+`test_excluded_volume_sites.py`, `test_reference_ligand.py`,
+`test_pose_evaluation.py`, `test_public_prepared_screening.py` and
+`test_molsysmt_feature_routes.py` passed under the pinned provider
+with local Pytest Receptor `1.2.3+6.g4687c72`. The report index,
+six reporting tests and 18 evidence archive tests passed. The strict
+Sphinx build used saved outputs. All 245 local references checked
+in the six notebooks, two indexes and validation article resolved.
+The standalone HTML includes its figure and links to earlier exercises.
+Optional beartype checks were unavailable. Full validation and public
+delivery retain their separate gates.
+
+Verify the shared manifest against the table before replay. Use a new
+private `scratch` directory with the pinned environment above.
+
+```bash
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+pilot="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+study="$PHMT_DATA_ROOT/phmt-t4-receptors-20261211.WKLzxsqE"
+(cd "$study" && sha256sum --check --quiet SHA256SUMS)
+export PHMT_PAIRED_OUTPUT="${scratch:?}/result"
+cp "$study/input.ipynb" "$scratch/pilot.ipynb"
+(cd "$scratch" && python "$pilot/execute.py")
+python "$study/verify.py" "$PHMT_DATA_ROOT" "$PHMT_PAIRED_OUTPUT"
+for file in selections.json geometry.json summary.json 1LGU-decisions.jsonl 1LI2-decisions.jsonl; do
+    cmp "$study/$file" "$PHMT_PAIRED_OUTPUT/$file"
+done
+```
+
+Next, compare short contacts at 3HUA indices 26, 40 and 51 with the
+deposited ligand in its own protein and in the aligned 1LGU and 1LI2
+proteins. Check occupancy and alternate positions in 3HUA first.
+Retain the distinction between a small crystal RMSD and local packing.

@@ -26,6 +26,9 @@ The [H11 exercise](receptor_ensemble_screening.md#h11-results-and-replay--2026-1
 then checks the original ligand hydrogen by fitting only the heavy
 atoms and compares two modeled hydrogen placements at the same
 chemical state.
+The [paired exclusion check](receptor_ensemble_screening.md#paired-exclusion-results-and-replay--2026-12-11)
+rebuilds the exclusion sets separately, verifies the original ledger
+and compares every clash against the entire observed protein.
 
 ## Select the verification scope
 
