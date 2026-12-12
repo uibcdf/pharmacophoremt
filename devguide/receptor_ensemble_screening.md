@@ -2686,3 +2686,47 @@ distance, angular criterion and treatment of missing geometry before
 testing it as an optional preference. Keep the five-pose budget and
 the donor-free 3HUQ control. Retain these exposed results separately
 from any future independent test.
+
+## Optional Gln102 contact — 2026-12-11
+
+### Decision fixed before the contact comparison
+
+Under [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194),
+Diego and Liliana are testing whether a ligand donor pointing toward
+1LGU Gln102 OE1 helps choose five placements to inspect. The baseline
+3HUA overlay and the two reported nitrogen distances motivated this
+question. This is an exploratory comparison on exposed compounds.
+
+The archived heavy-atom receptor has incomplete connectivity evidence.
+Automatic feature recognition on it failed the MolSysMT completeness
+check. Keep the original receptor unchanged. Verify the deposited
+chain A residue 102, side-chain atom names, elements, occupancies,
+coordinates and GLN component CD–OE1 double and CD–NE2 single bonds.
+Declare only OE1 as the putative acceptor, conditional on that amide
+orientation. Do not override the graph check or infer a hydrogen bond.
+Use PharmacophoreMT `get_features` for donor–hydrogen pairs in the
+reference state of each prepared ligand. Require explicit H coordinates.
+Stop on ambiguous mapping, missing data or degenerate geometry.
+
+Keep all 480 oriented decisions, every original veto and the five
+primary compounds. For each of the 417 matches, give priority if
+any one donor–H pair has D–OE1 distance in [2.5, 3.5] Å and D–H–OE1
+angle at H of at least 130°. Use full precision in receptor coordinates
+without imaging or fitting. The upper distance and minimum angle follow
+the [ERα exercise](../docs/content/cookbook/prepared_eralpha_interface.md#diagnose-evaluated-empty-interaction-families).
+The lower distance is a pilot safeguard against prioritizing very short
+contacts. Count those separately. This choice is not a physical cutoff
+calibration.
+
+Use a stable partition of file order, preferred poses first, filling
+to five from all remaining matches. Count each pose once. Repeat with
+distance alone to isolate the effect of direction. A molecule with no
+donor must retain file order, including 3HUQ. Freeze both sets of lists
+before opening the per-pose crystal errors. Report preference counts
+for all five compounds, first successful rank, best error, number of
+recoveries in five and close poses inside each preferred set for each
+crystal. Use the original ≤2 Å endpoint and nearer 3HUQ alternative.
+Compare against file order, ring centering and diversity. The primary
+question is whether the directional list recovers 3HUA while preserving
+3HUQ. Do not adjust the thresholds, preparation or ranking after seeing
+the outcome. No activity, binding or generalization claim follows.
