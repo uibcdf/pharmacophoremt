@@ -3832,3 +3832,47 @@ Next isolate the imposed ring center. Verify the phenol and JZ9
 ring centers, translate the 96 placements to the JZ9 center without
 rotation, and translate JZ9 to the phenol center for a reciprocal
 control. Keep both proteins and the original decisions fixed.
+
+## Translating the T4 aromatic center — 2026-12-14
+
+### Decision before measuring the center exchange
+
+Continue [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+from the [shape and placement controls](#shape-and-placement-results-and-replay--2026-12-14).
+Does the imposed phenol center account for the short carbon distances?
+Use both original proteins in 1LGU coordinates. Reconstruct the
+six-carbon centroid of IPH A400 in aligned 1LI2 and check it against
+the disk center of both queries. Use the unweighted centroid of
+CAA, CAB, NAG, CAH and CAI in the original 3HUA A transfer for JZ9.
+Verify the atom mapping, both transfers and every starting center.
+
+Apply one translation from the phenol center to the JZ9 center to
+all 96 oriented tetrahydroindole placements, including rejections.
+Apply its negative to transferred JZ9. Keep every orientation and
+internal geometry fixed. Also translate the previous 96 ring-fitted
+copies of JZ9. This control compares the generated orientations with
+the crystal orientation at each center using identical JZ9 geometry.
+Retain the original ring fits without fitting to the new center.
+
+Verify translation vectors, preservation of all relative coordinates
+and return to the starting positions. Stop on a missing or ambiguous
+mapping, coordinate disagreement above 10⁻⁶ Å, a different original
+nearest carbon pair or an unreproduced archived minimum. Use all
+eight ligand and 810 protein carbons. Check ties, threshold and
+reference comparisons within 10⁻⁸ Å before counting.
+
+For each protein report the center displacement, the two reciprocal
+control minima and their identities, and the minimum, median and
+maximum by center for both sets of 96. Count placements reaching
+the transferred JZ9 minimum and compare the fixed-geometry control
+with JZ9 in its crystal orientation at the **same** center. Report
+paired changes, longer and shorter minima, pair switches, retention,
+loss and appearance of contacts below 2 Å for all placements and
+the originally accepted subsets. Follow the seven original low-RMSD
+indices, especially 26, 40 and 51. Independently repeat from the
+deposits and check the translated positions by moving the protein
+in the opposite direction.
+
+Keep the original decisions, 1.2 Å exclusions, crystal errors and
+inspection lists fixed. These translations use the known ligand.
+No translated pose is a new screening result or an activity prediction.
