@@ -23,8 +23,12 @@ apart in the deposited 3HUA complex. The [full comparison](../docs/content/cookb
 finds a shorter carbon minimum than transferred JZ9 in all 96 original
 placements in each receptor. The [geometry exchange](../docs/content/cookbook/lysozyme_shape_and_placement.ipynb)
 preserves that gap even when the crystal ligand takes the generated
-positions. Next test the effect of the imposed phenol ring center
-while retaining the original orientations. A broader ranking API
+positions. The [center comparison](../docs/content/cookbook/lysozyme_ring_centers.ipynb)
+separates the reference center from the original per-pose offsets.
+Centering on JZ9 lengthens the minimum for all seven low-RMSD
+placements while increasing the number of short contacts across
+the full set. Next isolate rotation about the aromatic normal at
+both exact centers and track the Gln102 contact. A broader ranking API
 or an activity claim needs evidence beyond these exposed compounds.
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·
@@ -35,6 +39,7 @@ or an activity claim needs evidence beyond these exposed compounds.
 [Short contacts](receptor_ensemble_screening.md#short-contact-results-and-replay--2026-12-12) ·
 [Carbon distributions](receptor_ensemble_screening.md#carbon-distribution-results-and-replay--2026-12-12) ·
 [Shape and placement](receptor_ensemble_screening.md#shape-and-placement-results-and-replay--2026-12-14) ·
+[Ring centers](receptor_ensemble_screening.md#ring-center-results-and-replay--2026-12-14) ·
 [Worked cases](../docs/content/showcase/index.md) ·
 [Pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
 

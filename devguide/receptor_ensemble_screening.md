@@ -3910,3 +3910,153 @@ measures for each contrast. Distinguish unchanged distances within
 10⁻⁸ Å, including the four zero-offset placements. Check closure
 by translating to J directly and through each intermediate arm.
 This amendment precedes the first translated distance calculation.
+
+### Ring center results and replay — 2026-12-14
+
+The [tenth notebook](../docs/content/cookbook/lysozyme_ring_centers.ipynb)
+uses the corrected protocol at `9fbe2fd2c72f3bfbc96c0d31efffe136690f0cc6`.
+The initial stop and correction above preserve the distinction
+between the intended center and the sampled positions. The original
+pilot calls `ring_centered` in
+`phmt-l99a-ring-centered-20261205/run_ring_centered_matrix.py`
+under the shared root. Its manifest digest is
+`270ef0a6aea153fe3f9c500d293b379edd969442cd952a812fa87ba6c9f4645f`.
+The driver adds the relative heavy-atom centroid to the disk center.
+The 96 oriented placements still carry those offsets.
+
+#### Reference centers and reciprocal control
+
+In 1LGU coordinates the phenol center P is (26.70504, 5.92641,
+4.52326) Å. The transferred JZ9 center J is (27.59878, 6.27763,
+2.92045) Å. Their difference J − P is (0.89374, 0.35122,
+−1.60281) Å, length 1.86845 Å. Both query disks agree with P.
+The five JZ9 ring atoms include NAG. The six phenol ring atoms
+exclude the hydroxyl oxygen.
+
+Moving JZ9 in its crystal orientation from J to P changes the closest
+carbon pair to CAC and Ile78 CG2 in both proteins. In 1LGU the
+minimum drops from 3.082 Å (CAF and Val111 CG1) to 2.098 Å.
+In 1LI2 it drops from 3.149 Å (CAA and Leu121 CD1) to 2.140 Å.
+
+#### Original conformers and fixed JZ9 geometry
+
+Each row uses 96 orientations. The generated set retains the original
+conformers. The fixed set uses JZ9 geometry with the previous ring
+fits. Adding s retains the sampled displacement of each index.
+The last column counts minima at least as long as the original JZ9
+transfer into the same screening protein, always at J. Distances
+are in Å. The [case table](../docs/content/validation/lysozyme_receptor_poses.md#does-moving-the-ring-to-the-crystal-center-help)
+also reports short contacts among original matches.
+
+| Protein | Shape | Center | Minimum | Median | Maximum | Below 2 Å | Reach transfer |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1LGU | Generated | P + s | 0.797 | 2.055 | 2.952 | 43 | 0 |
+| 1LGU | Generated | J + s | 0.523 | 1.924 | 2.998 | 54 | 0 |
+| 1LGU | Generated | P | 1.465 | 2.089 | 2.875 | 40 | 0 |
+| 1LGU | Generated | J | 0.731 | 1.958 | 3.201 | 48 | 3 |
+| 1LGU | Fixed | P + s | 0.736 | 2.023 | 2.904 | 45 | 0 |
+| 1LGU | Fixed | J + s | 0.359 | 1.854 | 3.021 | 56 | 0 |
+| 1LGU | Fixed | P | 1.410 | 2.130 | 2.871 | 37 | 0 |
+| 1LGU | Fixed | J | 0.754 | 1.943 | 3.220 | 54 | 7 |
+| 1LI2 | Generated | P + s | 0.846 | 2.121 | 3.094 | 41 | 0 |
+| 1LI2 | Generated | J + s | 0.344 | 1.959 | 3.069 | 50 | 0 |
+| 1LI2 | Generated | P | 1.638 | 2.133 | 3.039 | 36 | 0 |
+| 1LI2 | Generated | J | 0.632 | 1.914 | 3.240 | 51 | 2 |
+| 1LI2 | Fixed | P + s | 0.749 | 2.054 | 3.076 | 39 | 0 |
+| 1LI2 | Fixed | J + s | 0.339 | 1.875 | 2.944 | 56 | 0 |
+| 1LI2 | Fixed | P | 1.624 | 2.194 | 3.062 | 32 | 0 |
+| 1LI2 | Fixed | J | 0.603 | 1.897 | 3.253 | 53 | 4 |
+
+Holding both shape and center fixed isolates orientation. At P, 50
+of the 96 fixed copies in 1LGU and 52 in 1LI2 reach the minimum of
+JZ9 translated to P in its crystal orientation. At J the counts are
+seven and four. The reference distance itself changes with center.
+Neither control is a physical cutoff.
+
+#### Paired effects
+
+For the generated poses, shifting the reference from P to J while
+keeping s shortens the minimum for 59 placements in 1LGU and 62 in
+1LI2. Removing s at P lengthens it for 55 in each, shortens it for
+37 and leaves the first four unchanged. Moving directly from P + s
+to J lengthens 50 minima in 1LGU and 45 in 1LI2. The nearest pair
+changes in 87 and 89 placements respectively. The notebook reports
+all four contrasts and the original accepted subsets for both shapes.
+
+Moving from P + s to J lengthens the minimum in both proteins for
+each of the seven original low-RMSD indices. Their median rises
+from 2.439 to 3.026 Å in 1LGU and from 2.508 to 2.970 Å in 1LI2.
+At index 26 the same CAD–Val103 CG2 contact changes from 1.876
+to 2.587 Å and from 1.915 to 2.660 Å respectively. At index 51 the
+minimum reaches 3.026 and 2.970 Å. Only indices 40 and 56 reach
+the JZ9 transfer in both proteins with their generated geometries
+at J. Index 12 also reaches it in 1LGU. The comparison uses the
+known crystal pose and a subset defined by its proximity. Original
+screening decisions, inspection lists and RMSDs remain unchanged.
+
+#### Verification and shared files
+
+MolSysMT translated the ligand coordinates and measured distances.
+The independent checker recovered the centroids from the two deposits
+after fitting each protein to 1LGU. It reconstructed s from the
+relative ligand structures, refitted the JZ9 rings and calculated
+distances by shifting the protein in the opposite direction. Across
+9,979,200 carbon pairs the 1,540 minima agreed in both atom identities.
+Maximum coordinate and distance differences were 2.54 × 10⁻¹⁴ and
+2.84 × 10⁻¹⁴ Å respectively. No ambiguous nearest pairs or threshold
+comparisons occurred within 10⁻⁸ Å.
+
+The notebook and verifier pin the original intake, polar pilot,
+paired screen, JZ9 contact, carbon distribution and geometry exchange
+manifests. The [shared evidence](validation_collection.md#shared-validation-data-on-ixtlilton)
+includes the execution input, standalone HTML, figure, coordinates
+and distances with units, verifier, verification text, environment
+and logs. A replay from the shared directory reproduced the notebook,
+summary, plot and verification text byte for byte.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `phmt-t4-center-20261214.r3qM99w8/SHA256SUMS` (9 files) | `3687281f1e2774e4d144897a5e94bfb7741820700ca885d919b9cb2b9c28c98e` |
+| Executed notebook in Git | `7e98e6ffd63cf0530d8767816261e60d2124bbd14ef2602ceaa3deba78b922a0` |
+| `summary.json` | `2753c510c61073e98f677dd27398710e3eb6221c01b21fa284ba16c40c4aeadd` |
+
+Use the [original environment](#offline-replay), a fresh private
+`scratch` directory and local Jupyter loopback access. Verify the
+shared manifest digest above before executing the archived code.
+
+```bash
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+pilot="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+study="$PHMT_DATA_ROOT/phmt-t4-center-20261214.r3qM99w8"
+(cd "$study" && sha256sum --check --quiet SHA256SUMS)
+export PHMT_CENTER_OUTPUT="${scratch:?}/result"
+cp "$study/input.ipynb" "$scratch/pilot.ipynb"
+(cd "$scratch" && python "$pilot/execute.py")
+python "$study/verify.py" "$PHMT_DATA_ROOT" "$PHMT_CENTER_OUTPUT" > "$scratch/check.txt"
+cmp "$study/verification.txt" "$scratch/check.txt"
+for file in summary.json ring_centers.png; do
+    cmp "$study/$file" "$PHMT_CENTER_OUTPUT/$file"
+done
+cmp docs/content/cookbook/lysozyme_ring_centers.ipynb "$scratch/executed.ipynb"
+```
+
+All 13 code cells ran in 15.33 s on Ixtlilton in `MolI_dev@3.14`
+with the original PharmacophoreMT wheel `0.9.0+2.ged27a77`, MolSysMT
+at `cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09` and the verified
+native binary. Setup and the initial center check used CPU 9. The
+final notebook, verifier and tests used CPU 8. Heavy commands ran
+serially with one numerical thread, nice 19, idle I/O, a 3 GiB
+per-process address-space limit and a 180 s timeout.
+
+All 140 source tests in the [six focused modules](#paired-receptor-evidence)
+passed with Pytest Receptor `1.2.3+6.g4687c72`. The report index,
+six reporting tests and 18 archive tests passed. The strict Sphinx
+build used saved outputs. All 319 local references checked in the
+ten notebooks, two indexes and case article resolved. Optional
+beartype checks were unavailable. Full qualification and release
+checks remain separate.
+
+Next rotate JZ9 about the aromatic ring normal at each exact center.
+Hold its internal geometry and ring plane fixed. Compare the shortest
+carbon distance and the distance from NAG to Gln102 OE1 with the
+unrotated controls. Keep the original screening decisions fixed.

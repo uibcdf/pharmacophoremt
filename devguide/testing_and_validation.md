@@ -43,6 +43,10 @@ exchanges the crystal and generated ligand geometries. The verifier
 fits the crystal ligand directly to all 96 original placements, using
 both the nine heavy atoms and the five aromatic ring atoms, and checks
 the contacts against the original protein deposits.
+The [ring center comparison](receptor_ensemble_screening.md#ring-center-results-and-replay--2026-12-14)
+recovers the sampled displacements and tests two reference centers
+with and without those displacements. The checker reproduces the
+distances by translating the protein in the opposite direction.
 
 ## Select the verification scope
 

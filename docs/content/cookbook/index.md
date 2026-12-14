@@ -37,6 +37,8 @@ run each notebook with the development installation and its archived inputs.
    to see how often the same issue occurs among matches and in each five-pose list.
 9. [Separate ligand shape from placement](lysozyme_shape_and_placement.ipynb)
    by fitting the generated conformers to the crystal ligand and the crystal ligand to the generated poses.
+10. [Move the aromatic center without rotating the ligand](lysozyme_ring_centers.ipynb)
+    and separate the choice of center from the sampled displacement of each pose.
 
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
@@ -89,6 +91,7 @@ lysozyme_paired_receptors
 lysozyme_short_contacts
 lysozyme_carbon_distribution
 lysozyme_shape_and_placement
+lysozyme_ring_centers
 excluded_volumes
 retrospective_validation
 saved_run_analysis

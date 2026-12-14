@@ -4,6 +4,28 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## T4 ring centers and sampled offsets — 2026-12-14
+
+The [tenth notebook](../docs/content/cookbook/lysozyme_ring_centers.ipynb)
+found that only indices 0–3 start at the phenol center. The other
+92 retain their scheduled displacements. The
+[corrected comparison](receptor_ensemble_screening.md#correction-after-checking-the-original-centers)
+tests the phenol and JZ9 centers both with and without these offsets.
+
+Moving to the exact JZ9 center lengthens the shortest carbon distance
+in both proteins for all seven original low-RMSD poses. Across all 96
+generated poses, counts below 2 Å rise from 43 to 48 in 1LGU and
+from 41 to 51 in 1LI2. Only generated indices 40 and 56 reach the
+JZ9 reference minimum in both proteins at that center. The
+[independent check and replay](receptor_ensemble_screening.md#ring-center-results-and-replay--2026-12-14)
+cover 1,540 minima. No screening decisions, exclusions or API changed.
+
+Next isolate rotation around the aromatic ring normal. Rotate JZ9
+about that axis at each exact center with the crystal shape and
+ring plane fixed. Compare shortest carbon distances and the NAG to
+Gln102 OE1 distance against the unrotated controls. Keep use of the
+known crystal orientation separate from selection.
+
 ## Ligand shape and placement — 2026-12-14
 
 The [ninth notebook](../docs/content/cookbook/lysozyme_shape_and_placement.ipynb)
@@ -21,10 +43,8 @@ Individual contacts depend on the fitting atoms. The known crystal
 ligand has occupancy 0.50. The exercise leaves the API, exclusions,
 screening decisions and inspection lists unchanged.
 
-Next isolate the ring center from orientation. Translate the original
-96 placements to the transferred JZ9 aromatic center without rotating
-them. Move JZ9 to the phenol center as a reciprocal control. Keep
-these reference-assisted checks separate from ranking.
+The [center comparison](#t4-ring-centers-and-sampled-offsets--2026-12-14)
+holds each orientation fixed during translation.
 
 ## Carbon contacts across all 96 placements — 2026-12-12
 

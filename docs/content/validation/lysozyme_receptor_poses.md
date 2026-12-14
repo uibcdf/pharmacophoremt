@@ -326,6 +326,44 @@ The fits use the known structure of one partially occupied ligand.
 They leave all original decisions and inspection lists unchanged.
 [Fit controls and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#shape-and-placement-results-and-replay--2026-12-14)
 
+## Does moving the ring to the crystal center help?
+
+**It lengthens the shortest carbon distance for all seven poses
+originally within 2 Å RMSD of the crystal.** Across all 96 poses
+the number of very short contacts increases. The
+[ring center notebook](../cookbook/lysozyme_ring_centers.ipynb)
+explains why these results can coexist.
+
+The phenol center and the transferred JZ9 center are 1.86845 Å
+apart. Only indices 0–3 start exactly at the phenol center. The
+other 92 ring centers are displaced by 0.193–1.498 Å. We translated
+each ligand without rotating it, keeping or removing its original
+displacement at each reference center.
+
+The table counts poses with a carbon pair below 2 Å. Each row
+uses the same 96 generated poses. The last two columns restrict
+the count to the original matches.
+
+| Ring positions | 1LGU, all 96 | 1LI2, all 96 | 1LGU, 83 matches | 1LI2, 84 matches |
+| --- | ---: | ---: | ---: | ---: |
+| Phenol with original offsets | 43 | 41 | 30 | 30 |
+| JZ9 with original offsets | 54 | 50 | 46 | 43 |
+| Exactly at phenol | 40 | 36 | 30 | 26 |
+| Exactly at JZ9 | 48 | 51 | 42 | 45 |
+
+At index 26 the CAD–Val103 CG2 distance increases from 1.876 to
+2.587 Å in 1LGU and from 1.915 to 2.660 Å in 1LI2 when centered
+exactly on JZ9. In the reverse control, moving JZ9 in its crystal
+orientation to the phenol center shortens its minimum from 3.082
+to 2.098 Å in 1LGU and from 3.149 to 2.140 Å in 1LI2.
+
+Orientation matters even when the center and molecular shape are
+fixed. At the exact JZ9 center only seven of the 96 ring-fitted
+copies of JZ9 in 1LGU and four in 1LI2 reach the carbon minimum of
+the crystal orientation. These controls use known ligand coordinates.
+All matches and RMSDs above refer to the original screening run.
+[Center checks and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#ring-center-results-and-replay--2026-12-14)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and
