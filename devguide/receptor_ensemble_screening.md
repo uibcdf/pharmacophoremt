@@ -3876,3 +3876,37 @@ in the opposite direction.
 Keep the original decisions, 1.2 Å exclusions, crystal errors and
 inspection lists fixed. These translations use the known ligand.
 No translated pose is a new screening result or an activity prediction.
+
+### Correction after checking the original centers
+
+The initial center check in `2af3cb75bb45395390fd8f01bfbfc34250292386`
+stopped before any translated contact measurements. Only structures
+0–3 start exactly at the phenol center. The original
+[`_pose_schedule`](../devtools/prepare_l99a_candidate_poses.py)
+supplies a displacement for each index. The centering driver keeps
+it when placing the ligand ring. For indices 4–95 these displacements
+have lengths 0.193–1.498 Å. The archived rotation pivots reproduce
+the phenol center plus the recorded vectors within 10⁻⁶ Å.
+This corrects the premise of the proposed translation. The original
+screen and preceding measurements used the saved coordinates.
+
+Let P and J denote the phenol and transferred JZ9 ring centroids
+and let s be the recorded displacement at each structure index.
+Use both comparisons below for the original ligand and the fixed
+JZ9 geometry, keeping every orientation unchanged.
+
+| Question | Start | End | Translation |
+| --- | --- | --- | --- |
+| What happens on moving each original pose exactly to J? | P + s | J | J − P − s |
+| What does the reference center alone change? | P + s | J + s | J − P |
+| What does the center change without sampled offsets? | P | J | J − P |
+| What does removing the original offset change? | P + s | P | −s |
+
+Keep the reciprocal JZ9 control from J to P. Use the exact P and J
+arms to compare orientations at the same center. For both arms
+with sampled offsets compare to the original JZ9 transfer and
+label the different centers explicitly. Report the same paired
+measures for each contrast. Distinguish unchanged distances within
+10⁻⁸ Å, including the four zero-offset placements. Check closure
+by translating to J directly and through each intermediate arm.
+This amendment precedes the first translated distance calculation.
