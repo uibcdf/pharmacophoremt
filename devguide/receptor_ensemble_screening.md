@@ -3643,3 +3643,49 @@ fitted to JZ9 with JZ9 fitted to each original placement. Use the
 verified heavy-atom mapping and keep both proteins fixed. This
 reference-assisted comparison can probe the roles of internal
 geometry and placement before any change to the screening rule.
+
+## Ligand shape and placement in T4 lysozyme — 2026-12-14
+
+### Decision before exchanging the ligand geometries
+
+Continue [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+with the [96-placement comparison](#carbon-distribution-results-and-replay--2026-12-12)
+as the fixed baseline. In each screening protein compare four
+combinations of ligand geometry and position.
+
+| Internal geometry | Transferred crystal position | Original generated positions |
+| --- | --- | --- |
+| Deposited JZ9 | Original transfer | Fit JZ9 onto each of the 96 placements |
+| Four generated conformers | Fit each conformer onto JZ9 | Original 96 placements |
+
+Keep both proteins fixed in the 1LGU coordinate system. Use the
+original 3HUA A alignment, the verified JZ9 correspondence and
+equal weights on all nine heavy atoms. Allow only proper rotations
+and translations. Repeat using the five aromatic ring atoms
+(prepared indices 0–4) to check sensitivity to the definition of
+position. Move all nine heavy atoms in either fit. Do not minimize
+or change molecular geometry.
+
+Reconstruct the four conformers and verify their 24 placements each
+against the recorded schedule. Align JZ9 to the four initial shapes
+and apply their original rigid transforms. Check the results against
+direct fits to each placed structure. Stop on ambiguous correspondence,
+coordinate disagreement above 10⁻⁶ Å, a failed reproduction of the
+two controls or any of the 192 original carbon minima and identities.
+
+Measure the closest of the eight ligand and 810 protein carbon atoms
+on opposing sides. Keep the identities of both atoms. For each fit
+report the four conformer RMSDs and minima at the crystal position,
+the minimum, median and maximum over placements, and how many reach
+the transferred JZ9 minimum. Compare paired changes in minimum
+distance, retention, removal and appearance of sub-2 Å contacts
+across all 96 and among the original matches. Locate indices 26,
+40 and 51 and the seven original low-RMSD placements. Check changes
+in the closest pair and sensitivity to the alignment atoms. Inspect
+ties or boundary values within 10⁻⁸ Å before reporting counts.
+
+These fits use a known crystal structure. Keep the original 1.2 Å
+exclusions, decisions, RMSDs and inspection lists unchanged. A
+minimum can switch atom pairs and the two effects need not add.
+Do not interpret the comparisons as a decomposition of energy,
+a new ranking method or evidence of activity.
