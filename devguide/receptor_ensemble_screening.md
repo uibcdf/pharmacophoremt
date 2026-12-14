@@ -3689,3 +3689,146 @@ exclusions, decisions, RMSDs and inspection lists unchanged. A
 minimum can switch atom pairs and the two effects need not add.
 Do not interpret the comparisons as a decomposition of energy,
 a new ranking method or evidence of activity.
+
+### Shape and placement results and replay — 2026-12-14
+
+The [ninth notebook](../docs/content/cookbook/lysozyme_shape_and_placement.ipynb)
+implements the comparison at `b1af7af05377a6c0cd8e7b04b7fa6480a31afd97`.
+The [case summary](../docs/content/validation/lysozyme_receptor_poses.md#does-the-crystal-geometry-resolve-the-short-contacts)
+compares both directions of the exchange. The original transfers
+have minimum carbon separations of 3.082 Å in 1LGU and 3.149 Å in
+1LI2. Only JZ9 in its own 3HUA deposit is an observed ligand pose.
+
+#### Generated conformers at the transferred crystal position
+
+Replaying ETKDGv3 with seed 2075248739 reproduced the four original
+conformers. Each supplies 24 placements. The largest positional error
+after applying the original schedule, centering and ring orientation
+to all 20 atoms was 8.74 × 10⁻¹⁵ Å. Both directions use the unique
+JZ9 correspondence. The ring fit uses CAA, CAB, NAG, CAH and CAI.
+Each table cell lists conformers 0–3 in order. RMSD covers all nine
+heavy atoms after fitting. The last two columns give minimum
+carbon–carbon distances in Å.
+
+| Fit | RMSD to JZ9 (Å) | 1LGU | 1LI2 |
+| --- | --- | --- | --- |
+| Nine heavy atoms | 0.342, 0.371, 0.371, 0.228 | 3.212, 3.147, 3.120, 2.940 | 3.130, 3.124, 3.117, 3.129 |
+| Five ring atoms | 0.478, 0.434, 0.418, 0.353 | 2.774, 2.847, 2.901, 2.543 | 2.971, 3.048, 3.100, 2.777 |
+
+The nine-atom fit reaches the transferred minimum for three shapes
+in 1LGU. All four in 1LI2 fall short by 0.019–0.032 Å. The ring
+fit shortens each minimum and none reaches the corresponding
+transfer. All minima at this position exceed 2 Å under either fit.
+
+#### Crystal geometry at the generated positions
+
+Fitting JZ9 onto the initial conformers and applying their archived
+transforms preserves the gap to the transferred reference. None
+of the 96 positions reaches it in either protein under either fit.
+
+| Protein | Geometry | Minimum (Å) | Median (Å) | Maximum (Å) | Below 2 Å |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1LGU | Original | 0.797 | 2.055 | 2.952 | 43 |
+| 1LGU | JZ9, nine atoms | 0.808 | 2.037 | 2.851 | 44 |
+| 1LGU | JZ9, ring | 0.736 | 2.023 | 2.904 | 45 |
+| 1LI2 | Original | 0.846 | 2.121 | 3.094 | 41 |
+| 1LI2 | JZ9, nine atoms | 0.801 | 2.142 | 3.036 | 40 |
+| 1LI2 | JZ9, ring | 0.749 | 2.054 | 3.076 | 39 |
+
+Subtract the original minimum at each index from its JZ9 replacement.
+The two medians summarize paired changes and their absolute values.
+Stay, lost and new count placements with a minimum below 2 Å in
+both, only the original or only the replacement. The last column
+counts changes in the nearest pair. Accepted subsets retain their
+original membership throughout.
+
+| Protein | Fit | Subset | Median Δ (Å) | Median absolute Δ (Å) | Stay | Lost | New | Pair changed |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1LGU | Nine | All 96 | −0.008 | 0.118 | 40 | 3 | 4 | 42 |
+| 1LGU | Nine | Accepted 83 | −0.019 | 0.112 | 27 | 3 | 4 | 37 |
+| 1LGU | Ring | All 96 | −0.010 | 0.148 | 39 | 4 | 6 | 45 |
+| 1LGU | Ring | Accepted 83 | −0.017 | 0.159 | 26 | 4 | 6 | 43 |
+| 1LI2 | Nine | All 96 | −0.011 | 0.119 | 35 | 6 | 5 | 32 |
+| 1LI2 | Nine | Accepted 84 | −0.040 | 0.118 | 24 | 6 | 5 | 28 |
+| 1LI2 | Ring | All 96 | −0.025 | 0.151 | 35 | 6 | 4 | 42 |
+| 1LI2 | Ring | Accepted 84 | −0.041 | 0.157 | 24 | 6 | 4 | 40 |
+
+Changing the fit changes the side of the 2 Å comparison for nine
+placements in 1LGU and seven in 1LI2. The maximum absolute changes
+are 0.464 and 0.456 Å. Among the seven original low-RMSD placements,
+only index 26 remains below 2 Å throughout. Its CAD–Val103 CG2
+minimum with JZ9 geometry is 1.960 Å in 1LGU and 1.972 Å in 1LI2
+with the nine-atom fit, or 1.892 and 1.912 Å with the ring fit.
+At index 40 the nearest protein carbon switches from Ile78 CG1
+to Val103 CG2 under the nine-atom fit in both proteins. At index
+51 it switches from Ala99 CB to Ile78 CD1 in 1LI2 under both fits.
+
+The persistent gap with crystal geometry motivates inspecting rigid
+placement. Individual distances depend on internal geometry and
+the fitting convention. This diagnostic uses a ligand at occupancy
+0.50 and the original control transfers. It cannot establish a new
+exclusion radius, a physical cause or a preference for a receptor.
+
+#### Independent verification and files
+
+MolSysMT fitted the ligand coordinates and measured the distances.
+The checker read the original deposits, resolved the atom mapping
+with NetworkX, reconstructed the protein fits and fitted JZ9 directly
+to each archived placement with SciPy. It checked both sets of
+fit residuals, all four initial conformers, both original controls,
+the 192 original minima and all exchanged geometries. The maximum
+coordinate difference was 2.46 × 10⁻¹⁴ Å. Across 3,849,120 carbon
+pairs the 594 minima agreed in identity and within 2.40 × 10⁻¹⁴ Å.
+No ties or ambiguous comparisons occurred within 10⁻⁸ Å.
+
+The notebook and verifier pin the intake, original polar pilot,
+hydrogen audit, paired screen, JZ9 contact and carbon distribution
+manifests. The new [shared run](validation_collection.md#shared-validation-data-on-ixtlilton)
+contains the input notebook, standalone HTML, figure, unit-bearing
+coordinates and measurements, verifier, verification text, environment
+and logs. Replaying from shared storage reproduced the notebook,
+summary, figure and verification text byte for byte.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `phmt-t4-shape-20261214.cinBpDwZ/SHA256SUMS` (9 files) | `554f72891252f441cb9d429f9159e2da4e3ad34b667263bf8b181a1916807199` |
+| Executed notebook in Git | `3faf17e24f01a9c68a2c86792dd362b87cf8f08ef8cb06fe4f43a0b533619ecf` |
+| `summary.json` | `1b27638989b74156d6e1776f89c693aa13b5822d026154af20e682517ca6e37e` |
+
+Use the [pilot environment](#offline-replay), a fresh private
+`scratch` directory and a Jupyter kernel with loopback access.
+Verify the manifest digest above before running the shared inputs.
+
+```bash
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+pilot="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+study="$PHMT_DATA_ROOT/phmt-t4-shape-20261214.cinBpDwZ"
+(cd "$study" && sha256sum --check --quiet SHA256SUMS)
+export PHMT_SHAPE_OUTPUT="${scratch:?}/result"
+cp "$study/input.ipynb" "$scratch/pilot.ipynb"
+(cd "$scratch" && python "$pilot/execute.py")
+python "$study/verify.py" "$PHMT_DATA_ROOT" "$PHMT_SHAPE_OUTPUT" > "$scratch/check.txt"
+cmp "$study/verification.txt" "$scratch/check.txt"
+for file in summary.json shape_and_placement.png; do
+    cmp "$study/$file" "$PHMT_SHAPE_OUTPUT/$file"
+done
+cmp docs/content/cookbook/lysozyme_shape_and_placement.ipynb "$scratch/executed.ipynb"
+```
+
+All 13 cells of code ran in 13.98 s on Ixtlilton in `MolI_dev@3.14`
+using the verified wheel, pinned MolSysMT source and original native
+binary. Setup used CPU 7 and the notebook, verifier and checks used
+CPU 9. Heavy commands ran serially with one numerical thread, nice
+19, idle I/O, a 3 GiB per-process address-space limit and a 180 s
+timeout. The [six focused modules](#paired-receptor-evidence) passed
+all 140 cases with Pytest Receptor `1.2.3+6.g4687c72`. The report
+index, six reporting tests and 18 archive tests passed. The strict
+Sphinx build used saved outputs. All 300 local references checked
+in the nine notebooks, two indexes and case article resolved.
+Optional beartype checks were unavailable. Full qualification and
+release gates remain separate.
+
+Next isolate the imposed ring center. Verify the phenol and JZ9
+ring centers, translate the 96 placements to the JZ9 center without
+rotation, and translate JZ9 to the phenol center for a reciprocal
+control. Keep both proteins and the original decisions fixed.

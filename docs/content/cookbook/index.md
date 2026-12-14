@@ -35,6 +35,8 @@ run each notebook with the development installation and its archived inputs.
    to see how a pose with low RMSD can bring two carbons unusually close.
 8. [Compare carbon contacts across all 96 placements](lysozyme_carbon_distribution.ipynb)
    to see how often the same issue occurs among matches and in each five-pose list.
+9. [Separate ligand shape from placement](lysozyme_shape_and_placement.ipynb)
+   by fitting the generated conformers to the crystal ligand and the crystal ligand to the generated poses.
 
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
@@ -86,6 +88,7 @@ lysozyme_h11
 lysozyme_paired_receptors
 lysozyme_short_contacts
 lysozyme_carbon_distribution
+lysozyme_shape_and_placement
 excluded_volumes
 retrospective_validation
 saved_run_analysis

@@ -4,7 +4,7 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
 [current checkpoint](checkpoint.md) records the next action. The earlier workspace
 transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
-## Applied pilot after the pause — 2026-12-12
+## Applied pilot after the pause — 2026-12-14
 
 The [first applied notebook](../docs/content/cookbook/lysozyme_pose_selection.ipynb)
 asks which five placed ligand structures to inspect in T4 lysozyme
@@ -21,10 +21,10 @@ retains both placements. The [short-contact comparison](../docs/content/cookbook
 traces the 1.915 Å separation at index 26 to a carbon pair 3.542 Å
 apart in the deposited 3HUA complex. The [full comparison](../docs/content/cookbook/lysozyme_carbon_distribution.ipynb)
 finds a shorter carbon minimum than transferred JZ9 in all 96 original
-placements in each receptor. Next compare the generated conformers
-at the crystal position with the crystal geometry at the generated
-positions. This tests the contributions of internal shape and rigid
-placement before reconsidering the exclusions. A broader ranking API
+placements in each receptor. The [geometry exchange](../docs/content/cookbook/lysozyme_shape_and_placement.ipynb)
+preserves that gap even when the crystal ligand takes the generated
+positions. Next test the effect of the imposed phenol ring center
+while retaining the original orientations. A broader ranking API
 or an activity claim needs evidence beyond these exposed compounds.
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·
@@ -34,6 +34,7 @@ or an activity claim needs evidence beyond these exposed compounds.
 [Paired exclusions](receptor_ensemble_screening.md#paired-exclusion-results-and-replay--2026-12-11) ·
 [Short contacts](receptor_ensemble_screening.md#short-contact-results-and-replay--2026-12-12) ·
 [Carbon distributions](receptor_ensemble_screening.md#carbon-distribution-results-and-replay--2026-12-12) ·
+[Shape and placement](receptor_ensemble_screening.md#shape-and-placement-results-and-replay--2026-12-14) ·
 [Worked cases](../docs/content/showcase/index.md) ·
 [Pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
 

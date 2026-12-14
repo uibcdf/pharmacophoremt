@@ -38,6 +38,11 @@ place those examples among all 96 original tetrahydroindole placements
 per screening protein. The check reproduces vetoes involving any
 heavy atom, identifies the closest carbon pairs and keeps each
 five-pose list in its original order.
+The [shape and placement comparison](receptor_ensemble_screening.md#shape-and-placement-results-and-replay--2026-12-14)
+exchanges the crystal and generated ligand geometries. The verifier
+fits the crystal ligand directly to all 96 original placements, using
+both the nine heavy atoms and the five aromatic ring atoms, and checks
+the contacts against the original protein deposits.
 
 ## Select the verification scope
 

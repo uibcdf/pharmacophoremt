@@ -290,6 +290,42 @@ This single ligand offers a way to investigate the placement method
 before choosing a physical packing criterion.
 [Distribution checks and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#carbon-distribution-results-and-replay--2026-12-12)
 
+## Does the crystal geometry resolve the short contacts?
+
+**Most short contacts persist when we change the ligand shape.**
+The [shape and placement notebook](../cookbook/lysozyme_shape_and_placement.ipynb)
+fits the deposited JZ9 geometry onto each of the 96 generated poses.
+It also tests the reverse exchange by fitting each of the four
+generated conformers onto JZ9 in the crystal position. Both proteins
+stay fixed. A fit uses all nine heavy atoms with equal weights.
+
+Each cell below gives the shortest carbon–carbon distance in Å, or
+the range of those minima across the specified set of placements.
+
+| Ligand geometry and position | 1LGU | 1LI2 |
+| --- | ---: | ---: |
+| Transferred crystal ligand | 3.082 | 3.149 |
+| Four generated shapes at the crystal position | 2.940–3.212 | 3.117–3.130 |
+| Original 96 generated poses | 0.797–2.952 | 0.846–3.094 |
+| Crystal geometry at those 96 positions | 0.808–2.851 | 0.801–3.036 |
+
+With JZ9 geometry, 40 of the 43 poses with a carbon pair below 2 Å
+in 1LGU still have one. In 1LI2 the count is 35 of 41. At index 26,
+the same CAD–Val103 CG2 distance changes from 1.876 to 1.960 Å
+in 1LGU and from 1.915 to 1.972 Å in 1LI2.
+
+Defining the position by just the five aromatic ring atoms changes
+some individual results. For example, in 1LGU three of the four
+generated conformers reach the transferred minimum with the nine-atom
+fit and none do with the ring fit. With either fit, **all 96 generated
+positions give a shorter minimum than the transferred crystal ligand**
+even when they carry the crystal geometry.
+
+These observations make rigid placement a priority for investigation.
+The fits use the known structure of one partially occupied ligand.
+They leave all original decisions and inspection lists unchanged.
+[Fit controls and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#shape-and-placement-results-and-replay--2026-12-14)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and

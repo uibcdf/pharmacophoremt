@@ -4,6 +4,28 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Ligand shape and placement — 2026-12-14
+
+The [ninth notebook](../docs/content/cookbook/lysozyme_shape_and_placement.ipynb)
+places the JZ9 crystal geometry at each original tetrahydroindole
+position. All 96 carbon minima in each protein remain below that
+protein's transferred JZ9 minimum. With a nine-atom fit, 40 of 43
+originally short placements in 1LGU and 35 of 41 in 1LI2 still
+have a carbon pair below 2 Å. For the reverse exchange, fitting
+the four generated shapes at the crystal position gives minima of
+2.940–3.212 Å in 1LGU and 3.117–3.130 Å in 1LI2.
+
+The [fit checks and replay](receptor_ensemble_screening.md#shape-and-placement-results-and-replay--2026-12-14)
+cover both the nine-atom and five-atom fits and 594 minima.
+Individual contacts depend on the fitting atoms. The known crystal
+ligand has occupancy 0.50. The exercise leaves the API, exclusions,
+screening decisions and inspection lists unchanged.
+
+Next isolate the ring center from orientation. Translate the original
+96 placements to the transferred JZ9 aromatic center without rotating
+them. Move JZ9 to the phenol center as a reciprocal control. Keep
+these reference-assisted checks separate from ranking.
+
 ## Carbon contacts across all 96 placements — 2026-12-12
 
 The [eighth notebook](../docs/content/cookbook/lysozyme_carbon_distribution.ipynb)
@@ -18,12 +40,8 @@ reproduce the 192 decisions, all seven five-pose lists and the
 measured distributions. The sub-2 Å comparison is descriptive.
 The original 1.2 Å exclusions, ranking rules and API are unchanged.
 
-Next separate ligand conformation from rigid placement. Using the
-verified JZ9 atom mapping, fit each of the four generated conformers
-to the crystal ligand, then fit the crystal geometry to the original
-placements. Compare both sets of carbon contacts with the originals
-in each protein. Keep these reference-assisted diagnostics separate
-from pose selection.
+The [geometry exchange](#ligand-shape-and-placement--2026-12-14)
+uses the same JZ9 mapping and both original proteins.
 
 ## Short contacts in T4 lysozyme — 2026-12-12
 
