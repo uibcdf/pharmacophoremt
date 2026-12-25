@@ -194,7 +194,7 @@ def test_fresh_process_import_order_preserves_discovery(first):
 
 
 def test_lifecycle_records_runtime_on_view():
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
 
     on_enable(view)
     runtime = view._pharmacophoremt_addon_runtime
@@ -217,7 +217,7 @@ def test_lifecycle_info_reports_all_handlers():
 
 
 def test_ensure_runtime_creates_and_reuses_instance():
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
 
     r1 = ensure_runtime(view)
     r2 = ensure_runtime(view)
@@ -282,7 +282,7 @@ def test_render_pharmacophore_elements_marks_a_point_with_visible_radius():
 def test_pharmacophore_panel_widget_class_is_resolvable():
     molsysviewer.addons.clear()
     molsysviewer.addons.register(get_addon())
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
 
     try:
         for panel in get_addon().panels:
@@ -303,7 +303,7 @@ def test_pharmacophore_panel_widget_class_is_resolvable():
 def test_pharmacophore_panel_on_mount_pushes_initial_state():
     molsysviewer.addons.clear()
     molsysviewer.addons.register(get_addon())
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
 
     widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
     sent = []
@@ -323,7 +323,7 @@ def test_pharmacophore_panel_on_mount_pushes_initial_state():
 def test_pharmacophore_panel_on_mount_with_pharmacophore_shows_counts():
     molsysviewer.addons.clear()
     molsysviewer.addons.register(get_addon())
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
 
     runtime = ensure_runtime(view)
     runtime.pharmacophore = _make_pharmacophore()
@@ -344,7 +344,7 @@ def test_pharmacophore_panel_on_mount_with_pharmacophore_shows_counts():
 def test_pharmacophore_panel_render_action_with_no_pharmacophore_pushes_error():
     molsysviewer.addons.clear()
     molsysviewer.addons.register(get_addon())
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
 
     widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
     sent = []
@@ -361,7 +361,7 @@ def test_pharmacophore_panel_render_action_with_no_pharmacophore_pushes_error():
 def test_pharmacophore_panel_render_action_renders_elements():
     molsysviewer.addons.clear()
     molsysviewer.addons.register(get_addon())
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
 
     runtime = ensure_runtime(view)
     runtime.pharmacophore = _make_pharmacophore()
@@ -434,7 +434,7 @@ def test_repeated_render_and_clear_preserve_unrelated_shapes():
 
 @pytest.mark.parametrize("empty_model", [False, True])
 def test_failed_clear_is_reported_and_remains_retryable(monkeypatch, empty_model):
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
     runtime = ensure_runtime(view)
     runtime.pharmacophore = _make_pharmacophore()
     render_pharmacophore_elements(view, runtime.pharmacophore)
@@ -475,7 +475,7 @@ def test_panel_refresh_reads_current_model_and_preserves_payload_errors():
     from molsysviewer_pharmacophoremt import PharmacophMTPharmacophorePanel
 
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
     runtime = ensure_runtime(view)
     widget = PharmacophMTPharmacophorePanel()
     sent = []
@@ -508,7 +508,7 @@ def test_panel_refresh_reads_current_model_and_preserves_payload_errors():
 
 def test_native_revision_reopens_once_and_keeps_caller_owned_shapes(tmp_path):
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
     view.shapes.add_sphere(tag="unrelated")
     workspace = view.addons.pharmacophoremt
     original = workspace.models.add(_make_pharmacophore())
@@ -533,6 +533,7 @@ def test_native_revision_reopens_once_and_keeps_caller_owned_shapes(tmp_path):
 def test_show_draws_cached_sites_with_the_requested_palette(linked):
     import molsysmt as msm
 
+    from pharmacophoremt._depdigest import MAPPING
     from phmt_test_support.absence_inputs import system
 
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
@@ -543,6 +544,10 @@ def test_show_draws_cached_sites_with_the_requested_palette(linked):
     palette = {"hb acceptor": "#112233", "hydrophobicity": "#abcdef"}
 
     with model.show(palette) as view:
+        assert isinstance(view, molsysviewer.View)
+        form = msm.get_form(view)
+        assert form == "molsysviewer.View"
+        assert MAPPING[form.replace(".", "_")] == "molsysviewer"
         records = view.shapes.info()
         assert [record["color"] for record in records] == ["#112233", "#abcdef"]
         np.testing.assert_allclose(
@@ -566,6 +571,18 @@ def test_show_draws_cached_sites_with_the_requested_palette(linked):
             puw.get_value(msm.get(source, coordinates=True), to_unit="nm"),
             coordinates,
         )
+
+
+def test_existing_view_receives_overlay_even_when_another_member_is_active():
+    with (
+        molsysviewer.View() as active,
+        molsysviewer.View() as target,
+        molsysviewer.Viewer(active, target) as viewer,
+    ):
+        _make_pharmacophore().add_to_molsysviewer(target, tag="cached-query")
+        assert target.shapes.info("cached-query")["tag"] == "cached-query"
+        assert active.shapes.info() == []
+        assert viewer.active_view is active
 
 
 def test_linked_show_and_native_ligand_workflow():
@@ -612,7 +629,7 @@ def test_binding_site_import_retains_detached_evidence_without_display(monkeypat
 
     monkeypatch.setattr(workspace_module, "_read_binding_site", reader)
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         workspace = view.addons.pharmacophoremt
         view.shapes.add_sphere(tag="caller")
         widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
@@ -654,7 +671,7 @@ def test_reopen_a_saved_variant_reuses_the_original_revision_and_glyphs(
     tmp_path, export_route
 ):
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         ph = view.addons.pharmacophoremt
         original = ph.models.add(_make_pharmacophore())
         variant = ph.models.edit(original, site_indices=0, radius="0.2 nm")
@@ -791,7 +808,7 @@ def test_studio_placement_then_review_and_evaluate(tmp_path, monkeypatch):
     widget.handle_action(view, "refresh_pharmacophore", {})
     assert portable["query"]["sha256"] in replies[-1]["last_placed"]
     assert "structure 0" in replies[-1]["last_placed"]
-    with molsysviewer.MolSysView() as receiver:
+    with molsysviewer.View() as receiver:
         other = receiver.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
         result = []
         other.send = result.append
@@ -873,7 +890,7 @@ def test_molecular_center_and_distinct_geometry_reach_provider():
 
 def test_focus_site_uses_the_current_visible_primary_shape(monkeypatch):
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         ph = view.addons.pharmacophoremt
         marker = view.shapes.add_sphere(
             center="[0,0,0] nm", radius="0.1 nm", tag="caller-marker"
@@ -941,7 +958,7 @@ def test_focus_site_uses_the_current_visible_primary_shape(monkeypatch):
 
 def test_overlay_actions_follow_scene_history_with_provider_references(monkeypatch):
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         ph = view.addons.pharmacophoremt
         first, second = (
             ph.models.add_site(
@@ -1032,7 +1049,7 @@ def test_overlay_actions_follow_scene_history_with_provider_references(monkeypat
 
 def test_site_center_picks_keep_the_registered_revision_and_reject_stale_glyphs():
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         view.addons.enable("pharmacophoremt")
         ph = view.addons.pharmacophoremt
         key = ph.models.add_site(
@@ -1126,12 +1143,56 @@ def test_site_center_picks_keep_the_registered_revision_and_reject_stale_glyphs(
         assert view.shapes.tags() == ["caller"]
 
 
+def _confirm_placement(view, identifier, *, structure_index=None):
+    view._handle_frontend_event(
+        {
+            "event": "point_placement_confirmed",
+            "placement_id": identifier,
+            "structure_index": structure_index,
+            "position": [3.0, -4.0, 2.0],
+            "unit": "angstrom",
+        }
+    )
+
+
+def test_canvas_placement_cannot_commit_on_another_view():
+    molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
+    with (
+        molsysviewer.View() as first,
+        molsysviewer.View() as second,
+        molsysviewer.Viewer(first, second) as viewer,
+    ):
+        for view in viewer.views:
+            view.addons.enable("pharmacophoremt")
+            view._handle_frontend_event(
+                {"event": "ready", "capabilities": {"point_placement": [1]}}
+            )
+        source = first.addons.pharmacophoremt
+        target = second.addons.pharmacophoremt
+        plane = {"plane_point": "[0, 0, 2] angstrom", "plane_normal": [0, 0, 1]}
+        commits = []
+        draft = source.models.place_site(
+            "point", "hb donor", on_commit=commits.append, **plane
+        )
+        viewer.activate_view(second)
+        other = target.models.place_site(
+            "point", "hb donor", on_commit=commits.append, **plane
+        )
+
+        _confirm_placement(second, draft)
+        first.addons.manager.point_placement.cancel(draft)
+        _confirm_placement(first, draft)
+        assert not commits and not source._models and not target._models
+
+        _confirm_placement(second, other)
+        assert len(commits) == 1 and list(target._models) == commits
+        assert not source._models
+
+
 @pytest.mark.parametrize("loaded", [False, True], ids=["empty", "loaded"])
 def test_canvas_placement_commits_one_native_revision(loaded):
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with (
-        molsysviewer.demo["pentalanine"] if loaded else molsysviewer.MolSysView()
-    ) as view:
+    with molsysviewer.demo["pentalanine"] if loaded else molsysviewer.View() as view:
         view.addons.enable("pharmacophoremt")
         ph = view.addons.pharmacophoremt
         placement = getattr(view.addons.manager, "point_placement", None)
@@ -1147,17 +1208,9 @@ def test_canvas_placement_commits_one_native_revision(loaded):
         )
         commits = []
 
-        def confirm(identifier, **overrides):
-            view._handle_frontend_event(
-                {
-                    "event": "point_placement_confirmed",
-                    "placement_id": identifier,
-                    "structure_index": view.current_structure_index if loaded else None,
-                    "position": [3.0, -4.0, 2.0],
-                    "unit": "angstrom",
-                    **overrides,
-                }
-            )
+        def confirm(identifier):
+            index = view.current_structure_index if loaded else None
+            _confirm_placement(view, identifier, structure_index=index)
 
         def start(direction):
             return ph.models.place_site(
@@ -1212,7 +1265,7 @@ def test_canvas_placement_commits_one_native_revision(loaded):
         identifier = start(direction)
         if loaded:
             view.player.go_to_structure(1)
-            confirm(identifier, structure_index=0)
+            _confirm_placement(view, identifier, structure_index=0)
         else:
             placement.cancel(identifier)
             confirm(identifier)
@@ -1224,7 +1277,7 @@ def test_studio_reads_confirmed_snapshot_and_writer_can_resume(prepared_run):
     from tests.test_public_prepared_runs import create, reopen
 
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    view = molsysviewer.MolSysView()
+    view = molsysviewer.View()
     widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
     sent = []
     widget.send = sent.append
@@ -1265,7 +1318,7 @@ def test_addon_compares_attached_runs_through_the_native_api(paired):
         expected = compare_screening_runs(paired.cohort, *native, ef_fractions=(0.5,))
 
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         screening = view.addons.pharmacophoremt.screening
         attachments = [
             screening.inspect_saved(run.path)["attachment_id"] for run in arms
@@ -1376,7 +1429,7 @@ def test_addon_compares_attached_runs_through_the_native_api(paired):
         assert "Comparison · input 30" in detail
         assert " · v" in detail and "Score 0 · seeded_hit@1" in detail
         assert " · alpha" in select("baseline", "30")
-        with molsysviewer.MolSysView() as receiver:
+        with molsysviewer.View() as receiver:
             ph = receiver.addons.pharmacophoremt
             locations = {"baseline": paired.left.path, "comparison": paired.right.path}
             replayed = ph.recipes.replay(json.dumps(recipe), paths=locations)
@@ -1413,7 +1466,7 @@ def test_replayed_comparison_reads_only_the_verified_relocated_run(
     from contextlib import closing
 
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as author, molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as author, molsysviewer.View() as view:
         ph = author.addons.pharmacophoremt
         arms = [
             {
@@ -1496,7 +1549,7 @@ def test_compared_sample_read_requires_the_captured_run_bytes(paired, tmp_path):
         },
     }
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         screening = view.addons.pharmacophoremt.screening
         widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
         replies = []
@@ -1823,7 +1876,7 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatc
         assert native["inspection"]["query"].n_interaction_sites > 0
         assert native["inspection"]["fitted"] is None
         loo_json = ph.validation.export_panel_evidence()
-        with molsysviewer.MolSysView() as receiver:
+        with molsysviewer.View() as receiver:
             receiving = receiver.addons.pharmacophoremt
             open_widget = receiver.addons.resolve_panel_widget(
                 "pharmacophoremt", "pharmacophore"
@@ -2016,7 +2069,7 @@ def test_addon_validation_runs_native_retrospective_and_leave_one_out(monkeypatc
 def test_addon_pages_saved_work_and_reads_original_item_evidence(saved):
     original = saved.path.read_bytes()
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         screening = view.addons.pharmacophoremt.screening
         handle = screening.inspect_saved(saved.path)["attachment_id"]
         first = screening.page_saved_work(handle, limit=2)
@@ -2122,7 +2175,7 @@ def test_ranked_chart_refuses_a_changed_saved_run_until_ranked_again(saved, tmp_
     original = saved.path.read_bytes()
     copied.write_bytes(original)
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         screening = view.addons.pharmacophoremt.screening
         handle = screening.inspect_saved(copied)["attachment_id"]
         widget = view.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
@@ -2167,7 +2220,7 @@ def test_floating_saved_ranking_keeps_scalar_evidence_and_verifies_run(
     path = tmp_path / "ranking.sqlite3"
     path.write_bytes(saved.path.read_bytes())
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         view.addons.enable("pharmacophoremt")
         plot = view.addons.pharmacophoremt.screening.plot_saved_work
         options = {"score_method": "seeded_hit@1", "pose": "fitted"}
@@ -2228,7 +2281,7 @@ def test_saved_recipe_replays_exact_bytes_and_resolves_relocated_assets(
     saved, tmp_path, monkeypatch
 ):
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as source, molsysviewer.MolSysView() as receiver:
+    with molsysviewer.View() as source, molsysviewer.View() as receiver:
         ph = source.addons.pharmacophoremt
         target = receiver.addons.pharmacophoremt
         attachment = ph.screening.inspect_saved(saved.path)["attachment_id"]
@@ -2368,7 +2421,7 @@ def test_source_recipe_publishes_only_a_successful_new_native_snapshot(tmp_path)
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
     with (
         msm.view(benzene(), viewer="MolSysViewer") as view,
-        molsysviewer.MolSysView() as receiver,
+        molsysviewer.View() as receiver,
     ):
         ph = view.addons.pharmacophoremt
         path = tmp_path / "molecule.h5msm"
@@ -2443,7 +2496,7 @@ def test_project_reopens_exact_native_query_and_closed_result(tmp_path, prepared
     original_run = run.read_bytes()
     manifest = tmp_path / "project.json"
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as creating:
+    with molsysviewer.View() as creating:
         ph = creating.addons.pharmacophoremt
         record = ph.project.save(manifest, query_path=query, run_path=run)
         assert record["query"]["sha256"] == sha256(bindings["query_bytes"]).hexdigest()
@@ -2458,7 +2511,7 @@ def test_project_reopens_exact_native_query_and_closed_result(tmp_path, prepared
             )
         assert not (tmp_path / "mismatched.json").exists()
 
-    with molsysviewer.MolSysView() as reopened:
+    with molsysviewer.View() as reopened:
         reopened.load(prepared_run["source"])
         ph = reopened.addons.pharmacophoremt
         source = reopened.molsys
@@ -2645,7 +2698,7 @@ def test_linked_session_verifies_exact_bytes_before_opening(tmp_path, prepared_r
     session = tmp_path / "scene.msv"
     project = tmp_path / "linked.json"
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as capture:
+    with molsysviewer.View() as capture:
         capture.load(prepared_run["source"])
         capture.shapes.add_sphere(
             center="[0, 0.8, 0] nm", radius="0.15 nm", tag="saved-marker"
@@ -2664,7 +2717,7 @@ def test_linked_session_verifies_exact_bytes_before_opening(tmp_path, prepared_r
         assert manifest["format"] == "pharmacophoremt.viewer-project@2"
         assert manifest["session"]["sha256"] == sha256(session.read_bytes()).hexdigest()
 
-    with molsysviewer.MolSysView() as source:
+    with molsysviewer.View() as source:
         source.shapes.add_sphere(
             center="[0, 0.8, 0] nm", radius="0.15 nm", tag="current-marker"
         )
@@ -2725,7 +2778,7 @@ def test_project_rebinds_exact_query_shapes_including_renamed_glyphs(
     empty_session = tmp_path / "before-query.msv"
     project = tmp_path / "bound-overlay.json"
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as capture:
+    with molsysviewer.View() as capture:
         capture.load(prepared_run["source"])
         capture.shapes.add_sphere(
             center="[0, 0.8, 0] nm", radius="0.15 nm", tag="caller-marker"
@@ -2804,7 +2857,7 @@ def test_project_rebinds_exact_query_shapes_including_renamed_glyphs(
             (1, "filled aromatic disk" if fill_aromatic_disks else "disk outline"),
         }
 
-    with molsysviewer.MolSysView() as source:
+    with molsysviewer.View() as source:
         ph = source.addons.pharmacophoremt
         altered = tmp_path / "changed-binding.json"
         bad = json.loads(json.dumps(manifest))
@@ -2878,7 +2931,7 @@ def test_project_rebinds_exact_query_shapes_including_renamed_glyphs(
 
 def test_show_model_routes_aromatic_disk_appearance_through_native_glyphs():
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         ph = view.addons.pharmacophoremt
         model = ph.models.add_site(
             "disk",
@@ -2952,7 +3005,7 @@ def test_show_model_routes_aromatic_disk_appearance_through_native_glyphs():
 
 def test_panel_model_comparison_pages_and_focus_keeps_compared_revisions(monkeypatch):
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         ph = view.addons.pharmacophoremt
         marker = view.shapes.add_sphere(
             center="[0,1,0] nm", radius="0.1 nm", tag="caller-marker"
@@ -3646,7 +3699,7 @@ def test_complex_model_from_stored_native_observations(tmp_path):
     recipe = next(
         state["source_recipe"] for state in reversed(sent) if state.get("source_recipe")
     )
-    with molsysviewer.MolSysView() as receiver:
+    with molsysviewer.View() as receiver:
         portable = receiver.addons.pharmacophoremt.recipes.replay(
             recipe, base_dir=tmp_path
         )
@@ -3704,7 +3757,7 @@ def test_studio_consensus_uses_distinct_ligands_and_returns_native_models(
                 for reply in reversed(replies)
                 if reply.get("source_recipe")
             )
-            with molsysviewer.MolSysView() as receiver:
+            with molsysviewer.View() as receiver:
                 portable = receiver.addons.pharmacophoremt.recipes.replay(
                     recipe, base_dir=tmp_path
                 )
@@ -3802,7 +3855,7 @@ def test_rigid_pose_views_capture_the_source_selection_and_own_their_lifetime(tm
                 "evaluator_options": {"max_trials": 1000},
             },
         )
-        with molsysviewer.MolSysView() as receiver:
+        with molsysviewer.View() as receiver:
             result = receiver.addons.pharmacophoremt.recipes.replay(
                 recipe, base_dir=tmp_path
             )["result"]
@@ -3841,7 +3894,7 @@ def test_pose_presentation_rejects_chemistry_the_host_cannot_render(monkeypatch)
     assert list(msm.get(source, formal_charge=True)) == [0, 0]
 
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         original = {"original": source, "query": _make_pharmacophore()}
         scene = view.addons.pharmacophoremt.scene
         host = view.addons.manager.presentations
@@ -4028,7 +4081,7 @@ def test_prepared_studio_worker_resumes_the_same_saved_job(prepared_run, tmp_pat
     ]
     directory = tmp_path / "studio-run"
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         ph = view.addons.pharmacophoremt
         native = ph.models.open(prepared_run["query_path"], show=False)
         plan = ph.screening.plan_prepared(
@@ -4098,7 +4151,7 @@ def test_prepared_studio_worker_resumes_the_same_saved_job(prepared_run, tmp_pat
         assert first["worker_limits"]["address_space_bytes"] <= 2 * 1024**3
         assert first["worker_limits"]["file_bytes"] <= 128 * 1024**2
 
-    with molsysviewer.MolSysView() as fresh:
+    with molsysviewer.View() as fresh:
         screen = fresh.addons.pharmacophoremt.screening
         receiver = fresh.addons.resolve_panel_widget("pharmacophoremt", "pharmacophore")
         received = []
@@ -4208,7 +4261,7 @@ def test_reopening_a_ranked_rigid_pose_uses_exact_snapshot_and_saved_fit(
 
     monkeypatch.setattr(screening.RigidPoseSearch, "evaluate", forbidden)
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         addon = view.addons.pharmacophoremt
         assert addon.screening.attach_prepared(directory) == job.id
         attachment = addon.screening.inspect_prepared(job.id)["attachment_id"]
@@ -4311,7 +4364,7 @@ def test_reopening_a_ranked_rigid_pose_uses_exact_snapshot_and_saved_fit(
             in messages[-1]["compared_pose_error"]
         )
         widget.on_unmount(view)
-        with molsysviewer.MolSysView() as receiver:
+        with molsysviewer.View() as receiver:
             recipes = receiver.addons.pharmacophoremt.recipes
             reopened = recipes.replay(recipe, paths={"prepared": relocated})
             assert reopened["status"] == "replayed"
@@ -4570,7 +4623,7 @@ def test_older_prepared_run_still_opens_and_ranks_without_geometry_binding(
             )
         )
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         screen = view.addons.pharmacophoremt.screening
         screen.attach_prepared(directory)
         attachment = screen.inspect_prepared(job.id)["attachment_id"]
@@ -4623,7 +4676,7 @@ def test_studio_receives_the_ordered_pubchem3d_pilot_from_a_moved_capsule(tmp_pa
     }
     directory = tmp_path / "screening"
     molsysviewer.addons.register(get_addon(), lifecycle=lifecycle)
-    with molsysviewer.MolSysView() as view:
+    with molsysviewer.View() as view:
         screen = view.addons.pharmacophoremt.screening
         manifest.write_text(json.dumps({**header, "records": rows[:-1]}))
         with pytest.raises(ValueError, match="all three"):

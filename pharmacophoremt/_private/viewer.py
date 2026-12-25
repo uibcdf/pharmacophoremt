@@ -10,6 +10,6 @@ def new_view(molecular_system=None):
 
         return view(molecular_system, viewer="MolSysViewer")
 
-    from molsysviewer import MolSysView
+    from molsysviewer import View
 
-    return MolSysView()
+    return View()

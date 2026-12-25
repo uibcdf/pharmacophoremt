@@ -421,16 +421,17 @@ run** to open the folder before its first launch and again after the
 first confirmation. Save their downloaded receipt as
 `exercise/panel-receipt.json`.
 
-The facilitator can start each notebook view with the following cell.
+On the [current View sources](../viewer_addon_workflow.md#receiving-the-view-class--2026-12-25),
+the facilitator can start each notebook view with the following cell.
 Close the first view after the worker has stopped, then run the cell
 again for the fresh view. Leave the prepared folder unselected for the
 participant to open.
 
 ```python
 from IPython.display import display
-from molsysviewer import MolSysView
+from molsysviewer import View
 
-view = MolSysView()
+view = View()
 view.addons.enable("pharmacophoremt")
 display(view)
 ```

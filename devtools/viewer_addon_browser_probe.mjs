@@ -164,7 +164,7 @@ async function reopenPreparedInFreshView(folder, runId){
  assert.equal(await cell([
   'previous_view = view',
   'view.close()',
-  'view = mv.MolSysView()',
+  'view = mv.View()',
   'view.addons.enable("pharmacophoremt")',
   'ph = view.addons.pharmacophoremt',
   'view.set_workspace_panel(workspace="pharmacophoremt", panel="pharmacophore")',
@@ -571,7 +571,7 @@ async function compareSavedRuns(){
  assert.equal(recipe.options.baseline.input_mapping.length,4);
  assert.equal(recipe.runs.baseline.file,'baseline.sqlite3');
  const replayed = await cell([
-  'with mv.MolSysView() as receiver:',
+  'with mv.View() as receiver:',
   '    report = receiver.addons.pharmacophoremt.recipes.replay_file("paired-recipe.json")',
  ].join('\n'), '[report["status"], report["result"]["common_subset"]["delta_comparison_minus_baseline"]["AUC"]]');
  assert.deepEqual(replayed,['replayed',-1]);
@@ -2254,7 +2254,7 @@ async function inspectSavedWorkPages(){
  assert.equal(scalar.operation,'inspect');
  assert.equal(scalar.options.work_key,'work:01');
  const replayed = await cell([
-  'with mv.MolSysView() as receiver:',
+  'with mv.View() as receiver:',
   '    report = receiver.addons.pharmacophoremt.recipes.replay_file("rank-recipe.json")',
  ].join('\n'), '[report["status"], [row["outcome"]["ranking_score"] for row in report["result"]["records"]]]');
  assert.deepEqual(replayed,['replayed',[1,0]]);
@@ -2395,7 +2395,7 @@ async function inspectFloatingReplayedRanking(){
  const ready = await cell([
   'import json, sqlite3',
   'from contextlib import closing',
-  'with mv.MolSysView() as producer:',
+  'with mv.View() as producer:',
   '    producer_ph = producer.addons.pharmacophoremt',
   '    job = producer_ph.screening.attach_prepared("ranked-rigid")',
   '    attachment = producer_ph.screening.inspect_prepared(job)["attachment_id"]',

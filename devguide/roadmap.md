@@ -58,6 +58,11 @@ points passed their checks from the isolated development wheel at `ed27a77`.
 
 ## Addon acceptance after 0.7.0
 
+The [View migration](viewer_addon_workflow.md#receiving-the-view-class--2026-12-25)
+passed focused source checks with MolSysViewer `f91a6164` and MolSysMT
+`4c120436`. Verify placement during a live tab switch and qualify the
+installed pair before updating public compatibility claims.
+
 PharmacophoreMT has registered Models, Build, Evaluate, Screening and Results
 under the native Add-ons header. The shared panel styling follows Studio's
 compact controls and row-level inspection. [Presentation redesign](viewer_addon_redesign_plan.md#studio-presentation-redesign--2026-11-30)

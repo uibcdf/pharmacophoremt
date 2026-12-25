@@ -10,6 +10,11 @@ when superposing them. The panel opens native model JSON files up to 4 MiB.
 Reopening the same downloaded file in the same view selects its original
 revision and reuses its overlay.
 
+The Python examples require a MolSysViewer build that exports `View` and
+a MolSysMT build that recognizes `molsysviewer.View`. A `Viewer` can hold
+several views. Pass the individual `View` to `model.add_to_molsysviewer(view)`
+to draw on that member, even when a different tab is active.
+
 The panel-only window and the external canvas can stay open together. Each
 window keeps its own model selection and site inspection. Rendering and
 clearing addon figures affect the shared molecular view. You can close
@@ -113,8 +118,9 @@ draft = ph.models.place_site(
 )
 ```
 
-Use `view.addons.manager.point_placement.cancel(draft)` for programmatic
-cancellation. The work-plane controls require a MolSysViewer build with
+Only the originating view can confirm the draft. To cancel it from
+Python, call `view.addons.manager.point_placement.cancel(draft)` on that
+view. The work-plane controls require a MolSysViewer build with
 the placement service. [MolSysViewer work-plane contract](https://git.uibcdf.org/MolI/molsysviewer/src/commit/8fbb17ebf67e2bb714e8d75b2f965af0cd999f15/docs/content/developer/addons.md#placing-a-point-on-a-work-plane)
 
 ## Open a saved BindingSite association
@@ -248,9 +254,9 @@ recipe, model = ph.recipes.capture_source(
 ```
 
 ```python
-from molsysviewer import MolSysView
+from molsysviewer import View
 
-view = MolSysView()
+view = View()
 ph = view.addons.pharmacophoremt
 site = ph.models.add_site(
     "disk", "aromatic ring",
@@ -549,9 +555,9 @@ files, prepared directories or molecular snapshot to use the default
 asset locations. Use the same API from a fresh workspace:
 
 ```python
-from molsysviewer import MolSysView
+from molsysviewer import View
 
-with MolSysView() as receiving_view:
+with View() as receiving_view:
     ph = receiving_view.addons.pharmacophoremt
     replay = ph.recipes.replay_file("pharmacophoremt-work.json")
     if replay["status"] == "replayed":

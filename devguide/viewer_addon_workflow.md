@@ -1,5 +1,59 @@
 # MolSysViewer addon workflow
 
+## Receiving the View class — 2026-12-25
+
+Starting from PharmacophoreMT `1afc18c5a08e0e78744c8a91280f2a1b1d623531`,
+the [optional constructor](../pharmacophoremt/_private/viewer.py) now
+imports `View` lazily for an empty canvas. Linked models still use
+`msm.view(..., viewer="MolSysViewer")`. Both paths return a `View` with
+MolSysMT form `molsysviewer.View` and DepDigest key `molsysviewer_View`.
+The old class and mapping have no compatibility aliases. A `Viewer` owns
+the collection. The [cookbook](../docs/content/cookbook/viewer_addon.md)
+and browser inputs use the new constructor.
+
+The focused run used these editable sources on Ixtlilton.
+
+| Provider | Tested revision |
+| --- | --- |
+| MolSysViewer | `f91a6164a9f23205e59bba85f8cd427e498fc652` |
+| MolSysMT | `4c120436103b1086668e751b2431c5b71cadd73a` |
+
+The [addon tests](../tests/test_molsysviewer_pharmacophoremt_addon.py)
+exercise both construction paths, the palette, ligand modeling, lifecycle,
+discovery in both import orders and drawing on a supplied inactive member.
+In a two-member collection, the second view ignores the first view's
+placement ID while holding its own draft. Explicit cancellation on the
+first view rejects a late confirmation. Confirming the second draft
+creates exactly one revision there. These Python controls inject canvas
+events. They leave automatic cancellation during a live tab switch and
+browser rendering for the next frontend check.
+
+All 13 selected cases passed in `MolI_dev@3.14` with Python 3.14.10 and
+Pytest Receptor `1.2.3+6.g4687c72`, including two missing-provider checks.
+The run used CPU 8, one numerical thread, nice 19, idle I/O, a 3 GiB
+per-process address-space limit and a 180 s timeout. Optional beartype
+checks were unavailable. Node checked the browser probe syntax and Python
+compiled the fixture cell. Ruff, the strict documentation build, the report
+index, six reporting tests and 18 archive tests passed. Repeat the addon
+selection from the checkout root.
+
+```bash
+python -B -m pytest --receptor=llm \
+  tests/test_molsysviewer_pharmacophoremt_addon.py tests/test_contracts.py \
+  -k "show_draws_cached_sites or linked_show_and_native_ligand or \
+      existing_view_receives_overlay or canvas_placement or \
+      lifecycle_records_runtime_on_view or installed_entry_point_discovers or \
+      fresh_process_import_order or show_reports_missing_optional_viewer or \
+      show_with_unavailable_viewer"
+```
+
+Retain the historical public test pin `0.24.0` and controlled source pin
+`ca7ebea60d530a7a0c65cb4d0ccea7b4288f3352` for their original runs.
+Those inputs predate the rename. The proposed 1.0.0 floors for the
+integrated pair depend on both releases carrying the verified contract.
+MolSysViewer remains optional. Verify the installed pair and review the
+active dependency routes before a new public compatibility claim.
+
 ## Open saved results in a floating chart
 
 For an attached run, choose the criterion and pose type under **Browse saved
@@ -2177,8 +2231,9 @@ a retained failure is not a passing result. It uses no mocked widget transport
 or external molecular downloads. Do not enable the provider's explicit skip flag
 when collecting qualification evidence.
 
-For the shape-only reproduction, change only the view construction in a temporary
-notebook copy to `mv.MolSysView()` and set `PHMT_BROWSER_NOTEBOOK` to that copy's
+For the shape-only reproduction on current sources, change only the view
+construction in a temporary notebook copy to `mv.View()` and set
+`PHMT_BROWSER_NOTEBOOK` to that copy's
 basename. Preserve both runs independently. The fixture's model and molecule are
 analytical scene controls, not extracted or biologically validated pharmacophores.
 The nine controls do not execute save/restore, every platform or public providers.

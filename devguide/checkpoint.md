@@ -4,6 +4,17 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## MolSysViewer View migration — 2026-12-25
+
+The optional constructor and DepDigest now use `View` and
+`molsysviewer_View` without aliases. The [receiving record](viewer_addon_workflow.md#receiving-the-view-class--2026-12-25)
+lists the tested source pair and 13 passing cases, including placement
+isolation between views. Historical pins and receipts remain unchanged.
+Next check a live tab switch with a pending placement. Installed and
+full CI coverage remain pending under the existing qualification and
+[CI recovery](pending_bugs/full_ci_routes_and_skipped_push_recovery.md)
+work. The T4 rotation study remains the next scientific step.
+
 ## T4 ring centers and sampled offsets — 2026-12-14
 
 The [tenth notebook](../docs/content/cookbook/lysozyme_ring_centers.ipynb)

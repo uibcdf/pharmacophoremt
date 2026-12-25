@@ -26,7 +26,7 @@ LIBRARIES = {
 
 MAPPING = {
     "nglview_NGLWidget": "nglview",
-    "molsysviewer_MolSysView": "molsysviewer",
+    "molsysviewer_View": "molsysviewer",
 }
 
 SHOW_ALL_CAPABILITIES = True
