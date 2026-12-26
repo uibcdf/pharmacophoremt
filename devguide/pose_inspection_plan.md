@@ -257,3 +257,64 @@ RMSD, first recovery rank and number within 2 Å at each budget.
 Keep the independent compound or complex as the unit of comparison.
 Treat the order permutations as a sensitivity check only. No
 independent recovery or activity claim follows from the T4 results.
+
+## CDK2 panel before placement — 2026-12-26
+
+Use human CDK2 (P24941) as a second protein for the
+[inspection comparison](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The local pose studies exposed the T4 outcomes. The repository search
+found no previous CDK2 recovery results. This is a convenience sample
+of published complexes. Intake checked identities, chain and residue
+numbers, occupancies, alternate locations and heavy-atom names before
+any comparison with a placed ligand. The four ligands include close
+chemical relatives and share one protein pair.
+
+| Role | Deposit and author chain | Component and residue | Heavy atoms |
+| --- | --- | --- | ---: |
+| Primary and query | [1HCK](https://www.rcsb.org/structure/1HCK) A | ATP 400 defines the site before clearing | 2366 protein |
+| Secondary | [1HCL](https://www.rcsb.org/structure/1HCL) A | Protein only | 2366 protein |
+| Reference | [1E1V](https://www.rcsb.org/structure/1E1V) A | CMG 401 | 18 |
+| Reference | [1E1X](https://www.rcsb.org/structure/1E1X) A | NW1 401 | 18 |
+| Reference | [2EXM](https://www.rcsb.org/structure/2EXM) A | ZIP 400 | 15 |
+| Reference | [1W0X](https://www.rcsb.org/structure/1W0X) C | OLO 1299 | 22 |
+
+The [acquisition list](../tests/data/cdk2_inspection/sources.tsv)
+records UTC, RCSB URL, SHA-256 and path. Exclude the fifth candidate
+[1H0W](https://www.rcsb.org/structure/1H0W). The title describes an
+aminopurine with a cyclohexene group. The [207 graph](https://www.rcsb.org/ligand/207)
+has four nitrogen atoms in total and a saturated six-carbon ring.
+A reconciled identity is missing. Keep both files. All four retained
+components have a complete, unique, full-occupancy heavy-atom mapping by
+CCD atom ID and element. Discard the three deposited OLO hydrogens for
+the comparison. Use the neutral CCD graph with its stated bond orders
+and hydrogen counts. Verify InChIKeys, add explicit hydrogens and draw
+fresh coordinates without either CCD or complex coordinates. Preserve
+CCD heavy-atom order. Leave alternative protonation and tautomers open.
+
+1. Fit the 31 Cα atoms at author positions 70–100 in sequence order to
+   1HCK with a proper least-RMSD fit. All six chains have the same
+   sequence there and one Cα per position. Select blank or A alternatives
+   for protein heavy atoms. Clear water, ATP, Mg and other hetero groups.
+   Fix the **backbone O** of Glu81 in each receptor. Both oxygens are
+   unambiguous. Exclude side-chain OE1/OE2 from the donor rule.
+2. Use the center and least-squares plane of 1HCK ATP N1, C2, N3, C4,
+   C5, C6 for the 4 Å aromatic disk with 30° tolerance. Reuse the
+   [T4 oriented schedule](receptor_ensemble_screening.md#polar-cavity-placement-results--2026-12-05)
+   with seed 20261129, four ETKDGv3 conformers per InChIKey,
+   96 placements per compound and offsets up to 1.5 Å. Cycle through
+   the sorted native aromatic rings in blocks of four. Keep original
+   structure indices 0–95. Fail on any missing preparation or decision.
+3. For each receptor require a native disk match and veto any ligand
+   heavy atom strictly within 1.2 Å of any retained protein heavy atom.
+   Use only primary matches. Apply the inclusive 2.5–3.5 Å donor window
+   above, with a veto contributing no donors. Freeze the full shared
+   and either orders, including fallback poses, and both prefixes of
+   length one and five before opening the reference coordinates for
+   evaluation. Preserve all four compounds even with no eligible poses.
+4. After checking the selection digest, transfer each crystal ligand
+   by the protein fit alone. Use symmetry-aware RDKit CalcRMS on heavy
+   atoms without fitting the ligand. Report the first RMSD, rank of
+   first recovery, indices and count at ≤2 Å per prefix. Also check all
+   generated and all eligible poses so sampling and rejection can be
+   distinguished from ordering. Count one comparison per compound.
+   Keep file order fixed. No activity endpoints or score changes.
