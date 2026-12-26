@@ -1,11 +1,12 @@
 # Choosing five placed poses for inspection
 
-Design for the next [T4 exercise](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
-as of 2026-12-26. The small ordering control below has run. The
-molecular comparison remains open. Build the next notebook with
-the existing public tools and without a viewer dependency.
-Keep the [prepared screening work](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38)
-and the native score contracts unchanged.
+The [T4 exercise](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+ran on 2026-12-26. The [executed notebook](../docs/content/cookbook/lysozyme_paired_donors.ipynb)
+uses the existing public tools without a viewer dependency. The
+[prepared screening work](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38)
+and native score contracts are unchanged. The original plan and
+[choices before readback](#choices-before-reference-readback--2026-12-26)
+are followed by the [outcome](#outcome-and-next-control).
 
 ## Question
 
@@ -178,3 +179,22 @@ It records all orders, donor sets, reasons, file positions and the
 16 input digests. The notebook stops before the original
 `run/result.json` is opened. Require this digest before evaluating
 the lists. Retain these choices even if they fail to improve recovery.
+
+## Outcome and next control
+
+The [independent reconstruction and replay](receptor_ensemble_screening.md#paired-donor-results-and-replay--2026-12-26)
+confirm all 15 lists. For 3HUA the paired list adds two close
+placements to the one already found with 1LGU. Both enter through
+1LI2 alone. The first hit and best RMSD are unchanged. All three
+3HUQ lists are identical. The three remaining compounds contribute
+only geometry and inspection counts.
+
+The next question concerns the first priority group. Does putting
+shared donors first change recovery compared with giving the same
+priority to any eligible contact in either protein? Use the same 417
+primary matches, the per-protein vetoes and the saved donor sets.
+As a separate control, put the union of the two sets of preferred
+poses first in file order and then fill from the remainder. Compare
+the first hit, identities and number within 2 Å at budgets one and
+five. Keep the original three lists intact. This follow-up is open.
+Results on these known examples cannot qualify a default.

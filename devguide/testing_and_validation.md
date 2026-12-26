@@ -52,6 +52,11 @@ keeps both centers fixed in separate scans. The independent check
 reconstructs the two controls from the deposits and rotates the
 proteins backwards. It checks every nearest carbon pair, NAG–OE1
 distance and joint angle range, including the one crossing 0°.
+The [paired donor comparison](receptor_ensemble_screening.md#paired-donor-results-and-replay--2026-12-26)
+fixes the original 1LGU matches as the common inspection pool. It
+checks the saved choices before reading crystal errors. A separate
+verifier reconstructs the proteins, donor sets, exclusions and ranks,
+then recomputes symmetry-aware RMSDs without fitting the ligands.
 
 ## Select the verification scope
 

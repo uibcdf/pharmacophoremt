@@ -398,6 +398,42 @@ direction. The 96 original poses, their exclusions and their inspection
 lists are unchanged.
 [Rotation checks and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#ring-rotation-results-and-replay--2026-12-26)
 
+## Does a second protein change the five choices?
+
+**For 3HUA the paired list recovers three poses within 2 Å of the
+crystal. The 1LGU list recovers one. Both start with the same best
+pose.** The [paired donor notebook](../cookbook/lysozyme_paired_donors.ipynb)
+shows what happens to the remaining four places.
+
+Keep the 417 original 1LGU matches across the five compounds. In
+each protein, consider only donors 2.5–3.5 Å from Gln102 OE1 in a
+pose that passed that protein's exclusions. First take poses with
+the same donor atom in range in both proteins. Then take the other
+poses with a donor in range in either protein. Fill any open places
+from the remaining matches. Keep file order within each group.
+
+| Crystal | Rule | Structure indices in inspection order | Within 2 Å | First recovery | Best RMSD |
+| --- | --- | --- | ---: | ---: | ---: |
+| 3HUA | File order | 0, 1, 2, 3, 4 | 0/5 | — | 2.633 Å |
+| 3HUA | 1LGU distance | 40, 63, 0, 1, 2 | 1/5 | 1 | 0.912 Å |
+| 3HUA | Paired | 40, 63, 26, 34, 51 | 3/5 | 1 | 0.912 Å |
+| 3HUQ | All three | 0, 1, 2, 3, 4 | 4/5 | 1 | 1.048 Å |
+
+Indices 40 and 63 have the same donor in range in both proteins.
+Only 40 is close to the crystal. The two extra recoveries, **26 and
+51**, enter through 1LI2 alone. Their donor distances change from
+3.576 to 3.274 Å and from 3.512 to 3.197 Å, respectively. Index 34
+also enters through 1LI2 and has an RMSD of 3.456 Å. At index 26
+the closest carbon pair is still only 1.876 Å apart in 1LGU and
+1.915 Å apart in 1LI2.
+
+The extra recoveries show the value of inspecting a second protein
+in this example. They leave open whether prioritizing a shared donor
+helps. The prepared 3HUQ ligand has no donor and retains file order.
+The remaining compounds have no crystal reference in this comparison.
+These development examples do not establish a general ranking rule.
+[Selection record, independent check and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#paired-donor-results-and-replay--2026-12-26)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and

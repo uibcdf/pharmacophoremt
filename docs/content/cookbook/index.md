@@ -41,6 +41,8 @@ run each notebook with the development installation and its archived inputs.
     and separate the choice of center from the sampled displacement of each pose.
 11. [Turn JZ9 around its ring normal](lysozyme_ring_rotation.ipynb)
     at each fixed center and follow two contacts through a full turn in both proteins.
+12. [Compare five choices using both receptors](lysozyme_paired_donors.ipynb)
+    and trace which donor, protein and inspection rank account for each recovery.
 
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
@@ -95,6 +97,7 @@ lysozyme_carbon_distribution
 lysozyme_shape_and_placement
 lysozyme_ring_centers
 lysozyme_ring_rotation
+lysozyme_paired_donors
 excluded_volumes
 retrospective_validation
 saved_run_analysis

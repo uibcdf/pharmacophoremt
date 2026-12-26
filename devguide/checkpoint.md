@@ -4,6 +4,26 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Five poses from paired donor contacts — 2026-12-26
+
+The [twelfth notebook](../docs/content/cookbook/lysozyme_paired_donors.ipynb)
+compares three inspection rules on the same 417 primary matches.
+For 3HUA, file order recovers 0/5 poses within 2 Å, the 1LGU donor
+window recovers 1/5 and the paired list recovers 3/5. Both donor
+rules start with index 40 at 0.912 Å. The two extra recoveries,
+26 and 51, qualify only through 1LI2. The three 3HUQ lists coincide.
+
+The [selection record](pose_inspection_plan.md#choices-before-reference-readback--2026-12-26)
+precedes crystal readback. The [independent check](receptor_ensemble_screening.md#paired-donor-results-and-replay--2026-12-26)
+covers 960 decisions, all 15 lists and 288 crystal errors. The same
+155 focused source tests passed under both MolSysMT providers.
+No score, exclusion, public API or default changed. Full validation
+of this head remains pending under [#9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+Next [isolate the shared donor preference](pose_inspection_plan.md#outcome-and-next-control)
+by comparing with a single group for any contact in either protein.
+Keep this exposed panel separate from independent validation.
+
 ## T4 ring rotation and pose inspection — 2026-12-26
 
 The [eleventh notebook](../docs/content/cookbook/lysozyme_ring_rotation.ipynb)
@@ -20,11 +40,7 @@ both the pilot and active MolSysMT providers. Full validation of
 this head remains pending under [#9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
 The [seven-row inspection control](pose_inspection_plan.md#first-control-and-acceptance-criteria)
-checks an ordering rule with known donor sets. Next compare five
-choices per compound from file order, the original
-1LGU distance preference and a shared donor across both proteins.
-Freeze choices before reviewing reference errors. This is a design
-for the next experiment on an exposed panel.
+checks the ordering rule used in the paired donor comparison above.
 
 ## MolSysViewer View migration — 2026-12-25
 

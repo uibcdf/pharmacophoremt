@@ -4237,3 +4237,163 @@ The [pose inspection design](pose_inspection_plan.md) includes a
 small ordering control. Next compare the lists on the fixed paired
 inputs. Use the donor window for ordering, carbon measurements for
 inspection and crystal errors only for the subsequent evaluation.
+
+## Paired donor results and replay — 2026-12-26
+
+The [twelfth notebook](../docs/content/cookbook/lysozyme_paired_donors.ipynb)
+implements the [five-pose plan](pose_inspection_plan.md) for
+[Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The protocol is at `43187df4d1ad5603442605291520797d8cfeb6f6`.
+The [choices and digest](pose_inspection_plan.md#choices-before-reference-readback--2026-12-26)
+were committed at `b7cb47170e7a3bef44d516ae84cc9a27fae58a6b`
+before reading the archived per-pose errors in this comparison.
+The compounds and previous outcomes were already known.
+
+### What enters each list
+
+Join the [paired decisions](#paired-exclusion-results-and-replay--2026-12-11)
+by compound and structure index in the original preparation. Preserve
+the 417 primary matches and 63 primary vetoes. The 414 secondary
+matches include 405 primary matches. The nine secondary-only matches
+remain outside all three lists. A donor qualifies for a receptor
+when the pose matched there and the donor–OE1 distance is in
+[2.5, 3.5] Å. Donor identity uses the prepared heavy atom index.
+Each hydrogen retains its own angle. Multiple hydrogens on a donor
+do not multiply the number of qualifying poses.
+
+All 15 lists have five distinct choices. The paired rule puts a
+shared donor first, any other qualifying contact second and the
+remaining primary matches last. Each group preserves file order.
+The common pool contains 40, 27 and 350 poses in those groups.
+All ten file and 1LGU distance lists reproduce the
+[earlier comparison](#gln102-results-and-replay--2026-12-11).
+The last two columns count shared indices among the five choices.
+
+| Compound | Primary matches | Same donor | 1LGU only | 1LI2 only | Paired ∩ file | Paired ∩ 1LGU distance |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Thienothiophene | 89 | 0 | 0 | 0 | 5 | 5 |
+| Tetrahydroindole | 83 | 2 | 0 | 5 | 0 | 2 |
+| Triazolopyrimidine derivative | 81 | 11 | 2 | 4 | 0 | 4 |
+| 2-Aminobenzimidazole | 83 | 13 | 3 | 4 | 0 | 3 |
+| Adenine | 81 | 14 | 5 | 4 | 2 | 3 |
+
+### Recovery within five choices
+
+For 3HUA, file order gives 0/5 within 2 Å and best RMSD 2.633 Å.
+The 1LGU preference gives 1/5 and the paired rule 3/5. Both place
+index 40 first at the best available 0.912 Å. Index 63 also shares
+the donor contact but has an error of 2.584 Å. Indices 26, 34 and
+51 replace 0, 1 and 2 in the last three places. They enter through
+1LI2 alone with errors of 1.729, 3.456 and 1.173 Å. Indices 56 and
+57 finish sixth and seventh at 1.260 and 1.848 Å. The 1.876 and
+1.915 Å carbon contacts at index 26 remain visible in the
+[case discussion](../docs/content/validation/lysozyme_receptor_poses.md#does-a-second-protein-change-the-five-choices).
+
+For 3HUQ all three lists retain indices 0–4 with a first recovery
+at rank one, 4/5 recoveries and best RMSD 1.048 Å. The best available
+match is 0.845 Å. Take the nearer deposited alternative per pose.
+Uniform sampling without replacement gives at least one recovery
+in 10,559,556 of 29,034,396 five-element subsets for 3HUA (7/83
+close, 36.4%) and 39,600,758 of 41,507,642 for 3HUQ (40/89 close,
+95.4%). The remaining three compounds have no crystal endpoint.
+
+### Verification
+
+The notebook checks inclusive endpoints, repeated donor atoms,
+empty and short lists, reordered records, duplicate or missing
+keys and failed work. Changing the annotated 1LGU carbon minima
+for tetrahydroindole leaves all choices and reasons unchanged.
+The independent verifier aligns 1LI2 to 1LGU from both deposits
+using Cα atoms 80–160 and enumerates donor–H bonds in the prepared
+graphs. It reconstructs the decisions from heavy-atom separations
+and the original 1.2 Å exclusions. A stable sort on independently
+derived sets reproduces the reasons, ranks and 15 lists. RDKit
+`CalcRMS` checks all 288 symmetry-aware reference errors without
+fitting the ligands. An exact product of conditional miss
+probabilities verifies the two uniform baselines.
+
+All 960 decisions, 11,888,640 heavy-atom distances including
+4,821,120 carbon pairs and 1,920 donor triplets were examined.
+The maximum discrepancies for the distance diagnostics, angles
+and RMSDs were 1.87 × 10⁻¹⁴ Å, 8.53 × 10⁻¹³ degrees and
+8.88 × 10⁻¹⁶ Å. The smallest gap to a carbon-pair tie or contact
+boundary was 4.005 × 10⁻⁵ Å.
+
+### Saved inputs and replay
+
+The [shared evidence](validation_collection.md#shared-validation-data-on-ixtlilton)
+includes both execution inputs, the full HTML, figure, verifier,
+measurements with units, choices, environment and logs. The donor
+capture has eight items and eight uses. The earlier query construction
+and screening credits remain with the paired screen. The verifier
+pins the original intake, oriented placements, initial inspection,
+Gln102 and paired receptor manifests.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `phmt-t4-paired-donors-20261226.12OBIZUA/SHA256SUMS` (16 files) | `5ed5e47531f4bfac596f82237a5e22e0b5af995dccc7d6d4dc791f1f8900a7d0` |
+| Executed notebook in Git | `fb087ac410e137a738ba195bdd2fab88373a5f2aa3bdcf1c877d4b3d6d47db42` |
+| `choices.json` | `9c898476e0a448d30cd2fa143095d8e70ba404525872eb50183fc25933db6e77` |
+| `summary.json` | `de58727636ddd281e0b9955f7a2c230d2312ac9389a61dd8d399a5ef4bb003ae` |
+
+Follow the [offline replay](#offline-replay) for the verified
+PharmacophoreMT wheel `0.9.0+2.ged27a77`, MolSysMT at
+`cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09`, native file and
+notebook runner. Use that isolated import path, local Jupyter
+loopback, the limits below and a fresh absolute `scratch` directory.
+
+```bash
+set -eu
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+export MALLOC_ARENA_MAX=2
+pilot="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+study="$PHMT_DATA_ROOT/phmt-t4-paired-donors-20261226.12OBIZUA"
+(
+    cd "$study"
+    echo "5ed5e47531f4bfac596f82237a5e22e0b5af995dccc7d6d4dc791f1f8900a7d0  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+for stage in selection-only input; do
+    mkdir "${scratch:?}/$stage"
+    cp "$study/$stage.ipynb" "$scratch/$stage/pilot.ipynb"
+    export PHMT_INSPECTION_OUTPUT="$scratch/$stage/result"
+    (cd "$scratch/$stage" && python -B "$pilot/execute.py")
+    for file in choices.json donor-credit.json; do
+        cmp "$study/$file" "$PHMT_INSPECTION_OUTPUT/$file"
+    done
+done
+for file in summary.json inspection.png; do
+    cmp "$study/$file" "$PHMT_INSPECTION_OUTPUT/$file"
+done
+python -B "$study/verify.py" "$PHMT_DATA_ROOT" "$PHMT_INSPECTION_OUTPUT" > "$scratch/check.txt"
+cmp "$study/verification.txt" "$scratch/check.txt"
+```
+
+The two stages ran nine and fourteen code cells in 12.01 and
+16.05 s on Ixtlilton in `MolI_dev@3.14`. The shared replay reproduced
+the choices, attribution, summary, PNG, verification text and full
+notebook byte for byte. In the selection-only notebook Jupyter
+grouped adjacent stdout lines differently. The text log was identical
+and the notebook matched after merging adjacent stdout records.
+
+Heavy commands ran serially on CPU 8 with one numerical thread,
+nice 19, idle I/O, 3 GiB address space per process, CPU limits of
+150/165 s, core dumps disabled and a 180 s timeout with 5 s grace.
+Swap was unused and memory pressure was zero at start. The
+[six focused modules](#paired-receptor-evidence) plus
+`tests/test_interaction_donor_geometry.py` passed all 155 cases
+with Pytest Receptor `1.2.3+6.g4687c72` under both the pinned and
+active MolSysMT providers. The latter checkout was at
+`942c8483cfcd63ad5dc864c6caf76323359f27c1` with the older reported
+label `0.23.0+1045.gbe9aadc06`. The source checks and native file
+identity are in `source-checks.txt`. Optional beartype was absent.
+The strict Sphinx build used saved outputs and locally cached
+documentation dependencies. All 364 references checked across the
+twelve notebooks, two indexes and case article resolved. The report
+index, six reporting tests, 18 archive tests and Ruff checks passed.
+Full source, installed and release validation remain separate.
+
+Next [compare shared priority with a single group for either protein](pose_inspection_plan.md#outcome-and-next-control)
+on the same primary pool. Preserve the original decisions and all
+three inspection lists. Independent evidence remains necessary for
+generalization.

@@ -32,12 +32,13 @@ finds 110 of 360 angles at the JZ9 center and none at the phenol
 center meeting both distance conditions in both proteins. At JZ9,
 the 2 Å carbon comparison removes no angles in the shared window.
 
-The [five-pose inspection plan](pose_inspection_plan.md) includes a
-small ordering control. Next reuse the fixed paired decisions. Compare
-file order and the 1LGU distance preference with giving priority to
-the same donor near Gln102 in both proteins. Keep carbon minima and
-angles visible for interpretation. A broader ranking API or an
-activity claim needs evidence beyond these exposed compounds.
+The [paired donor comparison](../docs/content/cookbook/lysozyme_paired_donors.ipynb)
+recovers three close 3HUA placements in five choices. The 1LGU
+preference recovers one. Both start with the closest pose. The two
+extra recoveries enter through 1LI2 alone. Next [test whether a
+separate shared donor group helps](pose_inspection_plan.md#outcome-and-next-control)
+at the same budget. A broader ranking API or an activity claim
+needs evidence beyond these exposed compounds.
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·
 [Contact geometry](receptor_ensemble_screening.md#gln102-results-and-replay--2026-12-11) ·
@@ -49,6 +50,7 @@ activity claim needs evidence beyond these exposed compounds.
 [Shape and placement](receptor_ensemble_screening.md#shape-and-placement-results-and-replay--2026-12-14) ·
 [Ring centers](receptor_ensemble_screening.md#ring-center-results-and-replay--2026-12-14) ·
 [Ring rotation](receptor_ensemble_screening.md#ring-rotation-results-and-replay--2026-12-26) ·
+[Paired donor results](receptor_ensemble_screening.md#paired-donor-results-and-replay--2026-12-26) ·
 [Worked cases](../docs/content/showcase/index.md) ·
 [Pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
 
