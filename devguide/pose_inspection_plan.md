@@ -318,3 +318,29 @@ CCD heavy-atom order. Leave alternative protonation and tautomers open.
    generated and all eligible poses so sampling and rejection can be
    distinguished from ordering. Count one comparison per compound.
    Keep file order fixed. No activity endpoints or score changes.
+
+## CDK2 choices before reference readback — 2026-12-26
+
+The [driver](../devtools/run_cdk2_pose_inspection.py) follows
+`ad6a2b159e28532c3097f133b317d13f19f19db3`. The 1HCL fit has
+Cα RMSD 0.272 Å. All 384 placements matched the disk. Primary
+exclusions leave 154 eligible poses. Of these, 35 have a contact
+in either protein and 27 have at least one donor atom in common.
+Donors below are CCD atom IDs in prepared atom order.
+
+| Compound | Donors | Eligible | Shared | Either | Shared first | Either protein |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| CMG | N9, N2 | 41 | 10 | 11 | 0, 2, 9, 10, 11 | 0, 2, 9, 10, 11 |
+| NW1 | N9, N2 | 37 | 5 | 8 | 7, 47, 85, 87, 93 | 7, 11, 47, 52, 76 |
+| ZIP | N10, N7 | 56 | 7 | 9 | 3, 9, 18, 26, 30 | 3, 9, 18, 19, 26 |
+| OLO | N4, O, N5 | 20 | 5 | 7 | 30, 36, 42, 53, 67 | 30, 36, 42, 53, 67 |
+
+The first entry in each list is its one-pose choice. Both selection
+passes gave byte-identical orders and diagnostics. Require
+`orders.json` SHA-256
+`2547e6379c8bdacdfd8c20995d84a914516f61eb210780214d6ac387e8992efd`
+before reading any crystal coordinates for evaluation. It binds
+the [source list](../tests/data/cdk2_inspection/sources.tsv),
+ordered pose coordinate digests, atom maps, disk results, contacts
+and vetoes, full orders and prefixes. The diagnostics SHA-256 is
+`934cd03bd892d72a82a4550504e2d0a146faf7894a0ad2ee65a69cc58c234e2f`.
