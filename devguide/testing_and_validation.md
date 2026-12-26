@@ -57,6 +57,10 @@ fixes the original 1LGU matches as the common inspection pool. It
 checks the saved choices before reading crystal errors. A separate
 verifier reconstructs the proteins, donor sets, exclusions and ranks,
 then recomputes symmetry-aware RMSDs without fitting the ligands.
+The [shared donor priority control](receptor_ensemble_screening.md#shared-donor-priority-results-and-replay--2026-12-26)
+isolates the ordering step at budgets one and five. It checks sensitivity
+to file order by enumeration and verifies the counts independently by
+grouping orders that start with the same set of indices.
 
 ## Select the verification scope
 

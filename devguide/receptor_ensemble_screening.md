@@ -4393,7 +4393,144 @@ twelve notebooks, two indexes and case article resolved. The report
 index, six reporting tests, 18 archive tests and Ruff checks passed.
 Full source, installed and release validation remain separate.
 
-Next [compare shared priority with a single group for either protein](pose_inspection_plan.md#outcome-and-next-control)
-on the same primary pool. Preserve the original decisions and all
-three inspection lists. Independent evidence remains necessary for
-generalization.
+The [shared donor priority control](#shared-donor-priority-results-and-replay--2026-12-26)
+keeps the same primary pool, decisions and original inspection lists.
+
+## Shared donor priority results and replay — 2026-12-26
+
+The [thirteenth notebook](../docs/content/cookbook/lysozyme_donor_priority.ipynb)
+continues [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The question was recorded at `f641763297f7ebfd951f741813a906a4995559d5`.
+The [orders and sensitivity check](pose_inspection_plan.md#shared-priority-control-before-reference-readback--2026-12-26)
+were fixed at `82cfbc12f28ff3cf5bf5782fca856ec745aa5a0d` before
+reading the reference errors for this comparison. These are previously
+examined examples.
+
+Both rules use all 417 primary matches. Of the 67 poses qualifying
+in at least one protein, 40 have the same donor in range in both.
+Shared priority orders those 40 first within each compound. The
+other rule gives all qualifying poses equal priority. Both use file
+order within groups, the same fallback and the same per-protein
+vetoes. The selection pass reproduced all 15 earlier lists. The
+linked record gives the two new orders through rank five for all
+five compounds. Only two have reference poses.
+
+### Recovery by inspection budget
+
+All first choices meet the 2 Å endpoint. For 3HUQ both rules
+retain file order and use the nearer crystal alternative per pose.
+
+| Crystal | Priority | First index | First RMSD | Indices within 2 Å in five, in order | Best of five |
+| --- | --- | ---: | ---: | --- | ---: |
+| 3HUA | Shared first | 40 | 0.912 Å | 40, 26, 51 | 0.912 Å |
+| 3HUA | Either protein | 26 | 1.729 Å | 26, 40, 51, 56 | 0.912 Å |
+| 3HUQ | Both rules | 0 | 1.132 Å | 0, 1, 3, 4 | 1.048 Å |
+
+In 3HUA index 40 moves from first to third. Pooling the contacts
+replaces index 63 at 2.584 Å with 56 at 1.260 Å. The first error
+and number of recoveries in five favor different choices in the
+original order. See the [case discussion](../docs/content/validation/lysozyme_receptor_poses.md#should-a-shared-donor-come-first).
+
+### Dependence on file order
+
+One of the two shared 3HUA poses and four of the five remaining
+qualifying poses are within 2 Å. Give both rules each of the 7!
+orders of this group. No other pose can reach the first five.
+The comparison counts orders by the number of close poses in
+the inspected prefix. Equal counts can include different poses.
+
+| Budget | More with shared first | Equal | More with either protein | Mean shared first | Mean either protein |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 360 | 3,240 | 1,440 | 0.500 | 0.714 |
+| 5 | 240 | 3,696 | 1,104 | 3.400 | 3.571 |
+
+This check reorders a fixed group within one ligand. It supplies
+no independent estimates of performance across compounds. Next
+[inventory independent systems](pose_inspection_plan.md#what-an-independent-test-needs)
+before testing whether the priority generalizes. No screening or
+ranking default changed.
+
+### Independent check and shared evidence
+
+The verifier reads the earlier aligned proteins and prepared
+ligands. It reconstructs donor identities from the N–H bonds
+in this panel, measures donor–OE1 distances once per heavy donor,
+checks the per-receptor vetoes against the saved ledgers and derives
+both orders by stable sorting. The [previous reconstruction](#paired-donor-results-and-replay--2026-12-26)
+owns the protein alignment and full exclusion calculation.
+All 960 decisions, 1,344 distances and 20 one- or five-pose lists
+agreed. The smallest gap to a donor window boundary was 0.000159 Å.
+RDKit `CalcRMS` reproduced 288 symmetry-aware heavy-atom RMSDs
+without fitting ligands, with a maximum difference of 8.88 × 10⁻¹⁶ Å.
+
+For the independent order check, condition on an unordered set of
+one or five leading indices. Each such set represents b! × (7−b)!
+orders at budget b. At one place a shared leading pose stays first.
+Otherwise each shared pose can come first equally often. At five
+places both shared poses enter, with every subset of three other
+leading poses equally represented. This calculation reproduces
+the complete joint counts without enumerating permutations.
+
+The [shared run](validation_collection.md#shared-validation-data-on-ixtlilton)
+contains the two notebook inputs, HTML, plot, orders, summary,
+verifier, verification text, environment and logs. The previous
+donor recognition and screening credits remain with their runs.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `phmt-t4-donor-priority-20261226.ovcK67LJ/SHA256SUMS` (15 files) | `e25d24b7f92d9c8b18208554bf0de469c4e797bf026f97357c01fd5d15a54515` |
+| Executed notebook in Git | `27391df85432ab03698cab83769e32ef99be8767b94dd26ec5b183ac879fe3d5` |
+| `orders.json` | `63bf23fe4fd95326a8d6aed563885b062962ee5f8196f25b6797e6f70934a02e` |
+| `summary.json` | `7c69d609f08ef409525aa8f40c8023ecd9c31bc97ddd601cfb6f18db835060d6` |
+
+Use the [offline replay](#offline-replay) with PharmacophoreMT
+`0.9.0+2.ged27a77`, MolSysMT at
+`cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09`, the verified native
+file and pilot runner. Use a fresh absolute `scratch` directory,
+local Jupyter loopback and the limits below.
+
+```bash
+set -eu
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+export MALLOC_ARENA_MAX=2
+pilot="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+study="$PHMT_DATA_ROOT/phmt-t4-donor-priority-20261226.ovcK67LJ"
+(
+    cd "$study"
+    echo "e25d24b7f92d9c8b18208554bf0de469c4e797bf026f97357c01fd5d15a54515  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+for stage in selection-only input; do
+    mkdir "${scratch:?}/$stage"
+    cp "$study/$stage.ipynb" "$scratch/$stage/pilot.ipynb"
+    export PHMT_PRIORITY_OUTPUT="$scratch/$stage/result"
+    (cd "$scratch/$stage" && python -B "$pilot/execute.py")
+    cmp "$study/orders.json" "$PHMT_PRIORITY_OUTPUT/orders.json"
+done
+for file in summary.json priority.png; do
+    cmp "$study/$file" "$PHMT_PRIORITY_OUTPUT/$file"
+done
+python -B "$study/verify.py" "$PHMT_DATA_ROOT" "$PHMT_PRIORITY_OUTPUT" > "$scratch/check.txt"
+cmp "$study/verification.txt" "$scratch/check.txt"
+```
+
+The selection and full notebook ran six and ten code cells in
+4.34 and 13.26 s in `MolI_dev@3.14` on Ixtlilton. Replay reproduced
+the selection notebook, orders, summary, chart and verification
+text byte for byte. The full notebook matched after combining
+adjacent stdout records. One line in the runner log differed in
+leading spaces because the runner strips each output block.
+
+Heavy commands ran serially on CPU 8 with one numerical thread,
+nice 19, idle I/O, 3 GiB address space per process, CPU limits of
+150/165 s, core dumps disabled and a 180 s timeout with 5 s grace.
+Swap was unused and memory pressure was zero at the start.
+All 155 [focused cases](#saved-inputs-and-replay) passed under
+both the pinned and active MolSysMT providers with Pytest Receptor
+`1.2.3+6.g4687c72`. The source and provider identities are in
+`source-checks.txt`. The strict Sphinx build used saved outputs and
+locally cached dependencies. All 382 local references checked across
+13 notebooks, two indexes and the case article resolved. The report
+index, six reporting tests, 18 archive tests and Ruff checks passed.
+Optional beartype was unavailable. Full source, installed and release
+qualification remain separate.

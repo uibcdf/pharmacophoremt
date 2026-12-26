@@ -434,6 +434,34 @@ The remaining compounds have no crystal reference in this comparison.
 These development examples do not establish a general ranking rule.
 [Selection record, independent check and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#paired-donor-results-and-replay--2026-12-26)
 
+## Should a shared donor come first?
+
+**For 3HUA, giving shared donors priority puts the closest pose
+first. Giving all qualifying contacts equal priority recovers one
+more close pose in five.** The [priority notebook](../cookbook/lysozyme_donor_priority.ipynb)
+keeps the same 417 primary matches, contact window and receptor
+vetoes. Both rules use file order within each priority group.
+
+| Priority for 3HUA | First choice and RMSD | Five indices in order | Within 2 Å | Best of five |
+| --- | --- | --- | ---: | ---: |
+| Shared donor first | 40 at 0.912 Å | 40, 63, 26, 34, 51 | 3/5 | 0.912 Å |
+| Contact in either protein | 26 at 1.729 Å | 26, 34, 40, 51, 56 | 4/5 | 0.912 Å |
+
+Both first choices are within 2 Å. Pooling the contacts moves 40 to
+third place and replaces 63 (2.584 Å) with 56 (1.260 Å). Index 26
+still has the short carbon contacts described above. For 3HUQ,
+both rules keep indices 0–4, recover the first pose at 1.132 Å and
+recover four in five. The best of five is 1.048 Å.
+
+How much depends on the order in the file? We gave both rules the
+same 5,040 possible orders of the seven qualifying 3HUA poses. With
+five places, the recovery counts tie in 3,696 orders. Pooling the
+contacts recovers more poses in 1,104 orders and fewer in 240.
+These permutations reuse the same seven poses. Only one of the two
+crystal controls has a qualifying donor, so an independent panel is
+needed to assess whether either ordering generalizes.
+[Fixed choices and verification](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#shared-donor-priority-results-and-replay--2026-12-26)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and

@@ -35,10 +35,13 @@ the 2 Å carbon comparison removes no angles in the shared window.
 The [paired donor comparison](../docs/content/cookbook/lysozyme_paired_donors.ipynb)
 recovers three close 3HUA placements in five choices. The 1LGU
 preference recovers one. Both start with the closest pose. The two
-extra recoveries enter through 1LI2 alone. Next [test whether a
-separate shared donor group helps](pose_inspection_plan.md#outcome-and-next-control)
-at the same budget. A broader ranking API or an activity claim
-needs evidence beyond these exposed compounds.
+extra recoveries enter through 1LI2 alone. In the
+[priority control](../docs/content/cookbook/lysozyme_donor_priority.ipynb)
+giving all qualifying contacts equal priority recovers four close
+3HUA placements in five choices. Shared priority gives a lower first
+RMSD in the original order. Only 3HUA has both a donor contact and
+a crystal endpoint. Next [assess independent cases](pose_inspection_plan.md#what-an-independent-test-needs)
+before drawing a broader ranking conclusion.
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·
 [Contact geometry](receptor_ensemble_screening.md#gln102-results-and-replay--2026-12-11) ·
@@ -51,6 +54,7 @@ needs evidence beyond these exposed compounds.
 [Ring centers](receptor_ensemble_screening.md#ring-center-results-and-replay--2026-12-14) ·
 [Ring rotation](receptor_ensemble_screening.md#ring-rotation-results-and-replay--2026-12-26) ·
 [Paired donor results](receptor_ensemble_screening.md#paired-donor-results-and-replay--2026-12-26) ·
+[Donor priority](receptor_ensemble_screening.md#shared-donor-priority-results-and-replay--2026-12-26) ·
 [Worked cases](../docs/content/showcase/index.md) ·
 [Pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
 

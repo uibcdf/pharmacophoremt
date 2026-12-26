@@ -43,6 +43,8 @@ run each notebook with the development installation and its archived inputs.
     at each fixed center and follow two contacts through a full turn in both proteins.
 12. [Compare five choices using both receptors](lysozyme_paired_donors.ipynb)
     and trace which donor, protein and inspection rank account for each recovery.
+13. [Test whether shared donors should come first](lysozyme_donor_priority.ipynb)
+    when inspecting one pose or five, and check how file order affects the answer.
 
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
@@ -98,6 +100,7 @@ lysozyme_shape_and_placement
 lysozyme_ring_centers
 lysozyme_ring_rotation
 lysozyme_paired_donors
+lysozyme_donor_priority
 excluded_volumes
 retrospective_validation
 saved_run_analysis

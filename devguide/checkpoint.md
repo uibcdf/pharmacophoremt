@@ -4,6 +4,26 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Shared donor priority — 2026-12-26
+
+The [thirteenth notebook](../docs/content/cookbook/lysozyme_donor_priority.ipynb)
+compares two orderings of the same 417 primary matches. In 3HUA,
+shared priority puts index 40 first (0.912 Å). A single group for
+contacts in either protein starts with 26 (1.729 Å) and replaces
+63 with 56 in the first five. Recoveries rise from 3/5 to 4/5
+with the same best RMSD. The two 3HUQ lists coincide.
+
+The [independent check](receptor_ensemble_screening.md#shared-donor-priority-results-and-replay--2026-12-26)
+reproduces the one- and five-pose choices and the counts across all
+5,040 orders of seven qualifying 3HUA poses. At five places the
+counts tie in 3,696 orders. All 155 focused tests passed with each
+MolSysMT provider. The original screens and public APIs are unchanged.
+Full validation remains pending under [#9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+Next [assess independent cases](pose_inspection_plan.md#what-an-independent-test-needs)
+with a donor-bearing ligand, two comparable receptors and a separate
+reference pose. Keep both rules exploratory.
+
 ## Five poses from paired donor contacts — 2026-12-26
 
 The [twelfth notebook](../docs/content/cookbook/lysozyme_paired_donors.ipynb)
@@ -20,9 +40,8 @@ covers 960 decisions, all 15 lists and 288 crystal errors. The same
 No score, exclusion, public API or default changed. Full validation
 of this head remains pending under [#9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
-Next [isolate the shared donor preference](pose_inspection_plan.md#outcome-and-next-control)
-by comparing with a single group for any contact in either protein.
-Keep this exposed panel separate from independent validation.
+The [shared donor control](pose_inspection_plan.md#shared-priority-control-before-reference-readback--2026-12-26)
+continues this comparison on the same primary pool.
 
 ## T4 ring rotation and pose inspection — 2026-12-26
 

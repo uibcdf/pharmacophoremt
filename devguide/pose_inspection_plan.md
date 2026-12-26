@@ -196,7 +196,8 @@ primary matches, the per-protein vetoes and the saved donor sets.
 As a separate control, put the union of the two sets of preferred
 poses first in file order and then fill from the remainder. Compare
 the first hit, identities and number within 2 Å at budgets one and
-five. Keep the original three lists intact. This follow-up is open.
+five. Keep the original three lists intact. The [priority control](../docs/content/cookbook/lysozyme_donor_priority.ipynb)
+now reports this comparison.
 Results on these known examples cannot qualify a default.
 
 ## Shared priority control before reference readback — 2026-12-26
@@ -232,3 +233,27 @@ recovers more close poses or ties and report mean counts at each
 budget. The fallback group cannot enter either prefix. This checks
 dependence on file order in a known example. It leaves the primary
 lists above intact.
+
+## What an independent test needs
+
+The [priority results](receptor_ensemble_screening.md#shared-donor-priority-results-and-replay--2026-12-26)
+show why the inspection budget matters. In 3HUA the closest pose
+comes first under shared priority. The other rule recovers one more
+pose in five. Only one crystal case has any qualifying donor and
+reordering its seven poses cannot expand that evidence.
+
+Next inventory candidate systems outside the exposed development
+panel. For each, check for a prepared donor-bearing ligand, two
+alignable receptor structures with the same identifiable acceptor
+and a separate reference complex. Record input provenance, chemical
+states, atom mapping and any earlier use of the outcomes. Keep an
+explicit record of missing inputs and ambiguous acceptor assignments.
+
+Before opening the reference errors, fix the cohort, alignment
+atoms, contact window, primary eligibility rule, original file order
+and budgets one and five. Save both selections for every compound,
+including those with no qualifying contact. Evaluate first-choice
+RMSD, first recovery rank and number within 2 Å at each budget.
+Keep the independent compound or complex as the unit of comparison.
+Treat the order permutations as a sensitivity check only. No
+independent recovery or activity claim follows from the T4 results.
