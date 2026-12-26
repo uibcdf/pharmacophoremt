@@ -4,6 +4,28 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## T4 ring rotation and pose inspection — 2026-12-26
+
+The [eleventh notebook](../docs/content/cookbook/lysozyme_ring_rotation.ipynb)
+turns rigid JZ9 at two exact ring centers in 1LGU and aligned 1LI2.
+At the JZ9 center, 110 of 360 angles put NAG within 2.5–3.5 Å of
+Gln102 OE1 and keep the nearest carbons at least 2 Å apart in both
+proteins. At the phenol center none do. Only 19 at JZ9 also reach
+both unrotated carbon minima. That comparison uses the known crystal
+orientation. No screening decisions, scores or APIs changed.
+
+The [independent reconstruction and replay](receptor_ensemble_screening.md#ring-rotation-results-and-replay--2026-12-26)
+cover 1,440 combinations. All 140 focused source tests passed with
+both the pilot and active MolSysMT providers. Full validation of
+this head remains pending under [#9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+The [seven-row inspection control](pose_inspection_plan.md#first-control-and-acceptance-criteria)
+checks an ordering rule with known donor sets. Next compare five
+choices per compound from file order, the original
+1LGU distance preference and a shared donor across both proteins.
+Freeze choices before reviewing reference errors. This is a design
+for the next experiment on an exposed panel.
+
 ## MolSysViewer View migration — 2026-12-25
 
 The optional constructor and DepDigest now use `View` and
@@ -13,7 +35,7 @@ isolation between views. Historical pins and receipts remain unchanged.
 Next check a live tab switch with a pending placement. Installed and
 full CI coverage remain pending under the existing qualification and
 [CI recovery](pending_bugs/full_ci_routes_and_skipped_push_recovery.md)
-work. The T4 rotation study remains the next scientific step.
+work. The T4 rotation results are recorded above.
 
 ## T4 ring centers and sampled offsets — 2026-12-14
 
@@ -31,11 +53,8 @@ JZ9 reference minimum in both proteins at that center. The
 [independent check and replay](receptor_ensemble_screening.md#ring-center-results-and-replay--2026-12-14)
 cover 1,540 minima. No screening decisions, exclusions or API changed.
 
-Next isolate rotation around the aromatic ring normal. Rotate JZ9
-about that axis at each exact center with the crystal shape and
-ring plane fixed. Compare shortest carbon distances and the NAG to
-Gln102 OE1 distance against the unrotated controls. Keep use of the
-known crystal orientation separate from selection.
+The [rotation protocol](receptor_ensemble_screening.md#decision-before-measuring-the-rotations)
+continues this study with the crystal shape and ring plane fixed.
 
 ## Ligand shape and placement — 2026-12-14
 

@@ -4100,3 +4100,140 @@ orientation. The window alone cannot establish a hydrogen bond.
 Do not retune the windows, infer continuous boundaries, select a
 preferred orientation, rerank the 96 placements or change screening
 decisions, exclusion radii or defaults.
+
+### Ring rotation results and replay — 2026-12-26
+
+The [eleventh notebook](../docs/content/cookbook/lysozyme_ring_rotation.ipynb)
+implements the [decision](#decision-before-measuring-the-rotations) at
+`4dbe63c91729fc570bc16f9b273be7f371634b53`. The 3HUA A165 JZ9 heavy
+atoms have occupancy 0.5. The transfer uses protein alternate A and
+the same 81 Cα pairs at residues 80–160 as the earlier studies.
+The centers are 1.868453 Å apart. The fitted unit normal in 1LGU
+coordinates is (0.7251947, −0.5616268, 0.3983315). Each scan keeps
+the ring plane at its own center. The 360° closure passed at both.
+
+Distances in the table are in ångströms. Each row counts 360 integer
+angles. The last two columns apply the inclusive NAG–OE1 window and
+then compare the carbon minimum with either 2 Å or the row's own
+unrotated minimum.
+
+| Center | Protein | C–C at 0° | NAG–OE1 at 0° | C–C < 2 | NAG–OE1 in [2.5, 3.5] | In window and C–C ≥ 2 | In window and C–C ≥ control |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| J | 1LGU | 3.082 | 2.900 | 164 | 110 | 110 | 19 |
+| J | 1LI2 | 3.149 | 2.593 | 182 | 139 | 139 | 19 |
+| P | 1LGU | 2.098 | 4.304 | 132 | 0 | 0 | 0 |
+| P | 1LI2 | 2.140 | 3.981 | 104 | 0 | 0 | 0 |
+
+At J the shared window covers 298°–359° and 0°–47°. All 110 angles
+also keep the nearest carbons at least 2 Å apart in each protein.
+Within that window the carbon comparison at 2 Å cannot distinguish
+orientations. Reaching both unrotated carbon minima leaves 0°–18°,
+19 samples including the control. The largest sampled carbon minima
+occur at different angles, 11° in 1LGU and 9° in 1LI2. Neither the
+control nor these extrema provide a transferable selection criterion.
+
+At P fewer orientations have very short carbon contacts. The shortest
+NAG–OE1 distances are 4.175 Å in 1LGU and 3.851 Å in 1LI2, both at
+336°. No sampled rotation recovers the window in either protein.
+The [case discussion](../docs/content/validation/lysozyme_receptor_poses.md#can-rotation-compensate-for-moving-the-ring)
+separates this one-plane diagnostic from inspection of generated poses.
+The original 480 decisions, all exclusions and the lists remain intact.
+
+#### Independent reconstruction
+
+MolSysMT fitted the plane, built and applied the rotations and
+measured the distances. The verifier reads 1LGU, 1LI2 and 3HUA
+directly with Gemmi and identifies the aromatic atoms in the JZ9
+component. It uses the previously verified mapping for the prepared
+index labels. The SciPy fits give Cα RMSDs of 0.180059 Å for 1LI2
+and 0.497449 Å for 3HUA A. The verifier reconstructs both centers
+and the normal, checks every ligand position and applies the inverse
+rotations to the proteins for the distance calculations.
+
+Across 9,331,200 carbon pairs, all 1,440 nearest pairs, NAG–OE1
+distances, classifications and circular ranges agreed. The maximum
+absolute discrepancies in coordinates, carbon minima and NAG–OE1
+distances were 1.42 × 10⁻¹⁴, 1.91 × 10⁻¹⁴ and 1.69 × 10⁻¹⁴ Å.
+The smallest gap to the second nearest pair was 0.000936 Å and the
+smallest nontrivial gap to a decision boundary was 0.000493 Å.
+
+#### Retained rotation evidence
+
+Use the [shared root](validation_collection.md#shared-validation-data-on-ixtlilton).
+The [intake](#independent-l99am102q-panel--2026-12-05),
+[paired proteins](#paired-exclusion-results-and-replay--2026-12-11)
+and [centers](#ring-center-results-and-replay--2026-12-14) retain
+their original manifests. The verifier pins and checks all three.
+The run includes the execution input, environment, logs, HTML and
+figure template, PNG, quantity records, verifier and verification text.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `phmt-t4-rotation-20261226.pjFOUEBL/SHA256SUMS` (11 files) | `2dfe11d61a486fa37dd0252f8178c2b21303cad48eb9454c5104628a16945516` |
+| Executed notebook in Git | `0215cc5424226159ae9660ba0b576c41713942fc3a2f1ef46b4c1684aa187c33` |
+| `summary.json` | `f40997835e692b469eecc87914e4a9851a91b3d636334452e210035e9315226b` |
+| Initial run and control logs, `phmt-t4-rotation-20261226.jqdAap61/SHA256SUMS` (13 files) | `321b934ffad2d3249fbf25fe9782667e96d3f5d31c71e0e8379b47b6e7c273f5` |
+
+Follow the [offline replay](#offline-replay) for the verified
+PharmacophoreMT wheel `0.9.0+2.ged27a77`, MolSysMT source
+`cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09`, native file and pilot
+runner. Use that isolated import path, local Jupyter loopback and
+a fresh private `scratch` directory. Apply the limits below to
+the execution and verification commands.
+
+```bash
+set -eu
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+pilot="$PHMT_DATA_ROOT/phmt-t4-pose-selection-20261211.OwUvtzjy"
+study="$PHMT_DATA_ROOT/phmt-t4-rotation-20261226.pjFOUEBL"
+(
+    cd "$study"
+    echo "2dfe11d61a486fa37dd0252f8178c2b21303cad48eb9454c5104628a16945516  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+export PHMT_ROTATION_OUTPUT="${scratch:?}/result" MALLOC_ARENA_MAX=2
+cp "$study/input.ipynb" "$scratch/pilot.ipynb"
+(cd "$scratch" && python -B "$pilot/execute.py")
+python -B "$study/verify.py" "$PHMT_DATA_ROOT" "$PHMT_ROTATION_OUTPUT" > "$scratch/check.txt"
+cmp "$study/verification.txt" "$scratch/check.txt"
+for file in summary.json ring_rotation.png; do
+    cmp "$study/$file" "$PHMT_ROTATION_OUTPUT/$file"
+done
+cmp docs/content/cookbook/lysozyme_ring_rotation.ipynb "$scratch/executed.ipynb"
+```
+
+The first control tried to convert all carbon distances at once and
+hit the address-space limit. Its input, log and timing are retained
+under `control*` in the initial run. Batches of 30 angles and two
+allocator arenas kept the same limits and grid. All nine code cells
+ran in 15.79 s in `MolI_dev@3.14` on Ixtlilton. After formatting
+the notebook and grouping imports in the verifier, the summary,
+figure and verification text matched the initial run byte for byte.
+Replay from the final shared directory
+reproduced all four comparisons byte for byte. Heavy commands ran
+serially on CPU 8 with one numerical thread, nice 19, idle I/O,
+3 GiB per process, CPU limits of 150/165 s, core dumps disabled and
+a 180 s timeout with a 5 s grace period. Swap was unused and memory
+pressure was zero at the start.
+
+The six [focused source modules](#paired-receptor-evidence) passed
+all 140 cases with Pytest Receptor `1.2.3+6.g4687c72` under both the
+pinned MolSysMT and the active editable checkout. On the first attempt
+the pilot provider's own `tests` package shadowed two local test
+imports. Exposing only its `molsysmt` directory on a clean import path
+resolved collection. The active checkout was at
+`942c8483cfcd63ad5dc864c6caf76323359f27c1` and reported the older
+version string `0.23.0+1045.gbe9aadc06`. The notebook used the
+verified pilot combination throughout. The final `source-checks.txt`
+retains the commands and results. The strict Sphinx build used
+the saved outputs and locally cached documentation dependencies.
+All 342 local links and images checked in eleven notebooks, the
+cookbook and showcase indexes and the case article resolved.
+The report index, six reporting tests, 18 archive tests and Ruff
+checks passed. Optional beartype checks were unavailable. Full
+source, installed and release qualification remain separate.
+
+The [pose inspection design](pose_inspection_plan.md) includes a
+small ordering control. Next compare the lists on the fixed paired
+inputs. Use the donor window for ordering, carbon measurements for
+inspection and crystal errors only for the subsequent evaluation.

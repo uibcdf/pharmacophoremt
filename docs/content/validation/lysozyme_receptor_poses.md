@@ -364,6 +364,40 @@ the crystal orientation. These controls use known ligand coordinates.
 All matches and RMSDs above refer to the original screening run.
 [Center checks and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#ring-center-results-and-replay--2026-12-14)
 
+## Can rotation compensate for moving the ring?
+
+**At the phenol center, none of the 360 turns bring the JZ9 nitrogen
+within 3.5 Å of Gln102 OE1 in either protein.** The shortest sampled
+distances are 4.175 Å in 1LGU and 3.851 Å in 1LI2. Yet this center
+has fewer turns with a carbon pair closer than 2 Å in each protein.
+Looking at the carbon distances alone would miss that trade-off.
+
+The [rotation notebook](../cookbook/lysozyme_ring_rotation.ipynb)
+turns the nine heavy atoms of the crystal ligand together in steps
+of 1°. Both centers use the same starting orientation, the same ring
+plane orientation and the same fixed proteins. Each row counts 360
+angles including the original orientation at 0°.
+
+| Center | Protein | Shortest C–C below 2 Å | NAG–OE1 in 2.5–3.5 Å | In window and shortest C–C at least 2 Å |
+| --- | --- | ---: | ---: | ---: |
+| JZ9 | 1LGU | 164 | 110 | 110 |
+| JZ9 | 1LI2 | 182 | 139 | 139 |
+| Phenol | 1LGU | 132 | 0 | 0 |
+| Phenol | 1LI2 | 104 | 0 | 0 |
+
+At the JZ9 center **110 angles** meet both conditions in both
+proteins, from 298° through 0° to 47° inclusive. Within the shared
+window the 2 Å comparison removes no angles. Only **19 angles**,
+0° through 18°, also preserve or increase both unrotated carbon
+minima of 3.082 and 3.149 Å. That stricter comparison needs the
+known crystal orientation.
+
+These counts describe one rigid ligand on a discrete grid. The
+distance window leaves many orientations and gives no hydrogen-bond
+direction. The 96 original poses, their exclusions and their inspection
+lists are unchanged.
+[Rotation checks and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#ring-rotation-results-and-replay--2026-12-26)
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and

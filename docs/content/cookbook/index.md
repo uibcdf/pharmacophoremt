@@ -39,6 +39,8 @@ run each notebook with the development installation and its archived inputs.
    by fitting the generated conformers to the crystal ligand and the crystal ligand to the generated poses.
 10. [Move the aromatic center without rotating the ligand](lysozyme_ring_centers.ipynb)
     and separate the choice of center from the sampled displacement of each pose.
+11. [Turn JZ9 around its ring normal](lysozyme_ring_rotation.ipynb)
+    at each fixed center and follow two contacts through a full turn in both proteins.
 
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
@@ -92,6 +94,7 @@ lysozyme_short_contacts
 lysozyme_carbon_distribution
 lysozyme_shape_and_placement
 lysozyme_ring_centers
+lysozyme_ring_rotation
 excluded_volumes
 retrospective_validation
 saved_run_analysis

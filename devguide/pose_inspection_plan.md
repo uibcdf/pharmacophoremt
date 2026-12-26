@@ -1,0 +1,154 @@
+# Choosing five placed poses for inspection
+
+Design for the next [T4 exercise](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+as of 2026-12-26. The small ordering control below has run. The
+molecular comparison remains open. Build the next notebook with
+the existing public tools and without a viewer dependency.
+Keep the [prepared screening work](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38)
+and the native score contracts unchanged.
+
+## Question
+
+Does prioritizing a donor contact seen in two receptor structures help
+someone who can inspect only five accepted poses per compound? Compare
+the choices with file order and the existing 1LGU distance preference
+on exactly the same candidates.
+
+Three observations constrain the design.
+
+- All 417 [original matches](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11)
+  have full coverage. File order, nearest ring center and diversity
+  each miss all seven near-crystal 3HUA poses.
+- The [1LGU distance list](receptor_ensemble_screening.md#gln102-results-and-replay--2026-12-11)
+  includes both 40 (0.912 Å RMSD) and 63 (2.584 Å). The 130° requirement
+  drops 40. The position of OE1 changes which other poses qualify.
+- In the [rigid rotation scan](receptor_ensemble_screening.md#ring-rotation-results-and-replay--2026-12-26)
+  the same 110 angles at J pass the shared distance window with or
+  without the 2 Å carbon comparison. None do at P. A carbon minimum
+  relative to the unrotated crystal would require knowing the answer.
+
+## Keep eligibility, ordering and diagnostics separate
+
+1. Verify the [paired ledgers](receptor_ensemble_screening.md#paired-exclusion-results-and-replay--2026-12-11)
+   and the original placement identities. Join by the declared compound
+   and `structure_index` within this matched preparation. Require exactly
+   one row per receptor per placement. Retain all 480 outcomes per
+   protein. Use the original 417 1LGU whole-query matches as the common
+   pool. Keep the 63 vetoes visible. A 1LI2 match cannot rescue a 1LGU
+   rejection. Treat missing or conflicting input as a failed comparison.
+2. For each eligible pose, list the prepared donor atom indices meeting
+   the inclusive 2.5–3.5 Å distance to the specified Gln102 OE1 in each
+   receptor where that pose matched. Use the [existing donor definition](receptor_ensemble_screening.md#decision-fixed-before-the-contact-comparison)
+   and unrounded distances in aligned coordinates. Count a donor once
+   even with multiple hydrogens. An empty donor set after successful
+   recognition is valid. Missing coordinates or a failed mapping stop
+   the comparison.
+3. Place poses with a **common donor atom** in both sets first, then
+   those with a nonempty union but no common donor, then the remainder.
+   Preserve original file order within each group. Take the first
+   `min(5, number of matches)` distinct indices per compound. A compound
+   with no donor retains its original order. Record the reason and
+   position of every eligible pose, including those outside the budget.
+4. Show receptor-specific matches, vetoes, donor identities, distances,
+   donor–H–OE1 angles, ring offsets and nearest carbon pairs with units
+   beside the list. Mark a measurement unavailable when the corresponding
+   atoms do not exist. These annotations never change eligibility or
+   ordering. Do not use JZ9 coordinates, transfer distances, crystal
+   orientations, RMSDs or assay labels in the selection step.
+
+For later use with a [saved run](../docs/content/cookbook/recoverable_prepared_screening.md#inspect-and-export-the-saved-view),
+preserve run identity, work keys, manifest order and the explicit
+mapping to compounds and poses. Repeated source keys do not establish
+chemical identity. `ScreeningRunView.top_results()` orders observed
+scores globally and can include valid zero scores. Truncating that
+list before grouping can discard an entire compound. Read the work
+and outcomes separately. Pending work, failed work, completed
+nonmatches and matches need distinct counts.
+
+## First control and acceptance criteria
+
+The control uses one compound in file order. Each set holds
+donor atom indices. A dash means the receptor vetoed the pose.
+
+| Structure index | 1LGU | 1LI2 | Reason |
+| ---: | --- | --- | --- |
+| 0 | ∅ | ∅ | Fallback |
+| 1 | — | {4} | Ineligible |
+| 2 | ∅ | {4} | One receptor |
+| 3 | {4} | {4} | Same donor |
+| 4 | {4} | — | One receptor |
+| 5 | {4} | {6} | Different donors |
+| 6 | {6} | {6} | Same donor |
+
+The example takes already verified donor sets keyed by structure index.
+`None` means a confirmed veto. Missing measurements and failed work
+must be handled before this step. Each dictionary has one entry per
+index. Check for duplicate rows before building the dictionaries.
+
+```python
+from itertools import permutations
+
+
+def inspect_five(order, primary, secondary):
+    keys = set(order)
+    if len(order) != len(keys) or keys != primary.keys() or keys != secondary.keys():
+        raise ValueError("Expected one paired result per structure index")
+    shared, other, fallback = [], [], []
+    for index in order:
+        left, right = primary[index], secondary[index]
+        if left is None:
+            continue
+        if right is None:
+            right = set()
+        if left & right:
+            shared.append(index)
+        elif left or right:
+            other.append(index)
+        else:
+            fallback.append(index)
+    return (shared + other + fallback)[:5]
+
+
+order = list(range(7))
+primary = dict(enumerate([set(), None, set(), {4}, {4}, {4}, {6}]))
+secondary = dict(enumerate([set(), {4}, {4}, {4}, None, {6}, {6}]))
+assert inspect_five(order, primary, secondary) == [3, 6, 2, 4, 5]
+assert inspect_five(order, primary, dict(reversed(secondary.items()))) == [3, 6, 2, 4, 5]
+assert inspect_five([], {}, {}) == []
+assert inspect_five([8, 2], {8: set(), 2: set()}, {8: set(), 2: set()}) == [8, 2]
+assert inspect_five([1], {1: None}, {1: {4}}) == []
+
+# Expected groups from the table. Structure 1 has a primary veto.
+priority = {3: 0, 6: 0, 2: 1, 4: 1, 5: 1, 0: 2}
+for positions in permutations(order):
+    eligible = [i for i in positions if i in priority]
+    expected = sorted(eligible, key=priority.__getitem__)[:5]
+    assert inspect_five(positions, primary, secondary) == expected
+```
+
+The seven-row example returns **3, 6, 2, 4, 5**. Row 5 stays behind
+both shared donors even though it meets the window in both proteins.
+Reversing the secondary mapping leaves the list unchanged. All 5,040
+file orders agree with a stable sort using the groups in the table.
+The empty, vetoed and two-pose examples return only available matches.
+
+For the molecular comparison, test multiple hydrogens, exact window
+endpoints, shuffled join inputs and duplicate or missing keys. Changing
+a diagnostic alone must leave the list unchanged. Keep the 1LGU file
+order as an explicit field.
+
+Reproduce the baseline and 1LGU distance lists for all five compounds.
+Freeze the new ordered choices, reasons and input digests before a
+separate step reads the archived reference errors. Verify the lists
+independently from the per-receptor donor sets. Report overlap, first
+recovery rank, best RMSD in five and best available RMSD per crystal.
+Use the original ≤2 Å endpoint and the nearer 3HUQ alternative. Include
+the exact chance of at least one recovery under uniform sampling without
+replacement at the same budget. For the three compounds without a
+reference, report only geometry and selection counts.
+
+The two crystals are exposed development examples. Retain unchanged,
+worse and better outcomes. Any claim that the rule generalizes needs
+a separate panel with the protocol and selections fixed before reference
+review. Defer a ranking API or default change until that comparison and
+an independent use case establish the need.

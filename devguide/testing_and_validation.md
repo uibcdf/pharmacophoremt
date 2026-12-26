@@ -47,6 +47,11 @@ The [ring center comparison](receptor_ensemble_screening.md#ring-center-results-
 recovers the sampled displacements and tests two reference centers
 with and without those displacements. The checker reproduces the
 distances by translating the protein in the opposite direction.
+The [ring rotation comparison](receptor_ensemble_screening.md#ring-rotation-results-and-replay--2026-12-26)
+keeps both centers fixed in separate scans. The independent check
+reconstructs the two controls from the deposits and rotates the
+proteins backwards. It checks every nearest carbon pair, NAG–OE1
+distance and joint angle range, including the one crossing 0°.
 
 ## Select the verification scope
 

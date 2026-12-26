@@ -4,7 +4,7 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
 [current checkpoint](checkpoint.md) records the next action. The earlier workspace
 transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
-## Applied pilot after the pause — 2026-12-14
+## Applied pilot after the pause — 2026-12-26
 
 The [first applied notebook](../docs/content/cookbook/lysozyme_pose_selection.ipynb)
 asks which five placed ligand structures to inspect in T4 lysozyme
@@ -27,9 +27,17 @@ positions. The [center comparison](../docs/content/cookbook/lysozyme_ring_center
 separates the reference center from the original per-pose offsets.
 Centering on JZ9 lengthens the minimum for all seven low-RMSD
 placements while increasing the number of short contacts across
-the full set. Next isolate rotation about the aromatic normal at
-both exact centers and track the Gln102 contact. A broader ranking API
-or an activity claim needs evidence beyond these exposed compounds.
+the full set. The [ring rotation scan](../docs/content/cookbook/lysozyme_ring_rotation.ipynb)
+finds 110 of 360 angles at the JZ9 center and none at the phenol
+center meeting both distance conditions in both proteins. At JZ9,
+the 2 Å carbon comparison removes no angles in the shared window.
+
+The [five-pose inspection plan](pose_inspection_plan.md) includes a
+small ordering control. Next reuse the fixed paired decisions. Compare
+file order and the 1LGU distance preference with giving priority to
+the same donor near Gln102 in both proteins. Keep carbon minima and
+angles visible for interpretation. A broader ranking API or an
+activity claim needs evidence beyond these exposed compounds.
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·
 [Contact geometry](receptor_ensemble_screening.md#gln102-results-and-replay--2026-12-11) ·
@@ -40,6 +48,7 @@ or an activity claim needs evidence beyond these exposed compounds.
 [Carbon distributions](receptor_ensemble_screening.md#carbon-distribution-results-and-replay--2026-12-12) ·
 [Shape and placement](receptor_ensemble_screening.md#shape-and-placement-results-and-replay--2026-12-14) ·
 [Ring centers](receptor_ensemble_screening.md#ring-center-results-and-replay--2026-12-14) ·
+[Ring rotation](receptor_ensemble_screening.md#ring-rotation-results-and-replay--2026-12-26) ·
 [Worked cases](../docs/content/showcase/index.md) ·
 [Pause checkpoint](checkpoint.md#pause-and-applied-pilot--2026-12-05)
 
