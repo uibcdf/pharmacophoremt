@@ -198,3 +198,37 @@ poses first in file order and then fill from the remainder. Compare
 the first hit, identities and number within 2 Å at budgets one and
 five. Keep the original three lists intact. This follow-up is open.
 Results on these known examples cannot qualify a default.
+
+## Shared priority control before reference readback — 2026-12-26
+
+The [planned comparison](#outcome-and-next-control) at
+`f641763297f7ebfd951f741813a906a4995559d5` uses the saved donor
+sets and both paired ledgers. The selection pass recovered the
+original three orders and all 15 lists. Of 417 eligible poses, 67
+have a qualifying contact and 40 have a common donor. Both rules
+preserve every primary veto and the same fallback order.
+
+| Compound | Shared first | Either protein | Common indices in five |
+| --- | --- | --- | ---: |
+| Thienothiophene | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 4 | 5 |
+| Tetrahydroindole | 40, 63, 26, 34, 51 | 26, 34, 40, 51, 56 | 4 |
+| Triazolopyrimidine derivative | 19, 20, 26, 29, 37 | 6, 7, 19, 20, 26 | 3 |
+| 2-Aminobenzimidazole | 10, 34, 36, 40, 42 | 0, 10, 11, 26, 28 | 1 |
+| Adenine | 0, 4, 9, 10, 15 | 0, 1, 3, 4, 9 | 3 |
+
+The first index is the one-pose choice. The selection-only input
+SHA-256 is `4053256fabbe98502f4d3f25c8058ec79bf20567b771d9ce008da7a4cc9aadc8`.
+Require the resulting `orders.json` digest
+`63bf23fe4fd95326a8d6aed563885b062962ee5f8196f25b6797e6f70934a02e`
+before reading the reference errors for this comparison.
+Keep the 2 Å endpoint, nearer 3HUQ alternative and budgets one and
+five. Compare the first recovery, recovered indices, count and
+best RMSD in each prefix.
+
+As a separate sensitivity check for 3HUA, apply each of the 5,040
+orders of the seven qualifying indices to both rules. Preserve that
+order within each priority group. Count how often either rule
+recovers more close poses or ties and report mean counts at each
+budget. The fallback group cannot enter either prefix. This checks
+dependence on file order in a known example. It leaves the primary
+lists above intact.
