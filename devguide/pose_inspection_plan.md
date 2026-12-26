@@ -152,3 +152,29 @@ worse and better outcomes. Any claim that the rule generalizes needs
 a separate panel with the protocol and selections fixed before reference
 review. Defer a ranking API or default change until that comparison and
 an independent use case establish the need.
+
+## Choices before reference readback — 2026-12-26
+
+The first pass followed the plan at
+`43187df4d1ad5603442605291520797d8cfeb6f6`. Both ledgers contain
+the same 480 keys. The common pool has 417 primary matches, of which
+405 also match 1LI2. The original file and 1LGU distance choices
+were reproduced for all five compounds. No row in this panel has
+two nonempty but disjoint donor sets.
+
+| Compound | Same donor | Other contact | Fallback | Paired choices in order |
+| --- | ---: | ---: | ---: | --- |
+| Thienothiophene | 0 | 0 | 89 | 0, 1, 2, 3, 4 |
+| Tetrahydroindole | 2 | 5 | 76 | 40, 63, 26, 34, 51 |
+| Triazolopyrimidine derivative | 11 | 6 | 64 | 19, 20, 26, 29, 37 |
+| 2-Aminobenzimidazole | 13 | 7 | 63 | 10, 34, 36, 40, 42 |
+| Adenine | 14 | 9 | 58 | 0, 4, 9, 10, 15 |
+
+The selection-only notebook SHA-256 is
+`1140201adaec3a5701067c50e5aee171073b4d971e1dbd6f72356e3d34506b86`.
+Its `choices.json` SHA-256 is
+`9c898476e0a448d30cd2fa143095d8e70ba404525872eb50183fc25933db6e77`.
+It records all orders, donor sets, reasons, file positions and the
+16 input digests. The notebook stops before the original
+`run/result.json` is opened. Require this digest before evaluating
+the lists. Retain these choices even if they fail to improve recovery.
