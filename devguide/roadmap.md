@@ -40,8 +40,15 @@ extra recoveries enter through 1LI2 alone. In the
 giving all qualifying contacts equal priority recovers four close
 3HUA placements in five choices. Shared priority gives a lower first
 RMSD in the original order. Only 3HUA has both a donor contact and
-a crystal endpoint. Next [assess independent cases](pose_inspection_plan.md#what-an-independent-test-needs)
-before drawing a broader ranking conclusion.
+a crystal endpoint in that panel.
+
+The [CDK2 transfer study](receptor_ensemble_screening.md#cdk2-results-and-replay--2026-12-26)
+uses four further compounds and separate crystal structures. At one
+and five choices the two orders recover the same compounds. Shared
+priority moves the first NW1 recovery up one place and adds a pose
+at 1.9993 Å. Next [separate the effect of secondary exclusions](pose_inspection_plan.md#separating-secondary-acceptance-from-donor-geometry)
+from agreement on the donor atom. Keep the native score unchanged.
+
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·
 [Contact geometry](receptor_ensemble_screening.md#gln102-results-and-replay--2026-12-11) ·

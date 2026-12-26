@@ -4534,3 +4534,170 @@ locally cached dependencies. All 382 local references checked across
 index, six reporting tests, 18 archive tests and Ruff checks passed.
 Optional beartype was unavailable. Full source, installed and release
 qualification remain separate.
+
+## CDK2 results and replay — 2026-12-26
+
+The [case page](../docs/content/validation/cdk2_pose_inspection.md)
+reports the first-pose and five-pose results for
+[Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+LMMV and dprada own this exploratory comparison. The
+[panel and method](pose_inspection_plan.md#cdk2-panel-before-placement--2026-12-26)
+were fixed at `ad6a2b159e28532c3097f133b317d13f19f19db3` and the
+[selections](pose_inspection_plan.md#cdk2-choices-before-reference-readback--2026-12-26)
+at `237183bf1cb0495ff86ec84b839eece57affd6fc` before crystal errors
+were calculated. Use those records for inclusion, atom mapping and
+file order. The [original downloads](../tests/data/cdk2_inspection/sources.tsv)
+include the excluded 1H0W and 207 files. The
+[PDB archive policy](https://www.rcsb.org/pages/policies) identifies
+the data files as CC0. The intake probe initially compared all OLO
+atoms to a hydrogen-stripped graph. Restricting both sides to heavy
+atoms resolved the three extra hydrogen names. No reference geometry
+entered generation or selection.
+
+### Recovery and exclusion accounting
+
+All 384 placements met the disk condition. Apply the 1.2 Å heavy-atom
+test to all 2,366 selected atoms per receptor. Of 154 primary matches,
+118 also passed 1HCL. All remaining primary matches stayed eligible.
+A veto, a match with no qualifying donor and a failed evaluation have
+different meanings. There were no failed or missing results. Positions
+in the lists below are original zero-based structure indices. Recovery
+means a symmetry-aware heavy-atom RMSD ≤2 Å in the receptor coordinates.
+
+| Ligand | Cα fit (Å) | Within 2 Å before exclusions | Lost at 1HCK | Recovered in five, shared / either | Best eligible / best in either five (Å) |
+| --- | ---: | --- | --- | --- | ---: |
+| CMG | 0.495 | 0, 36 | — | 0 / 0 | 1.180 / 1.180 |
+| NW1 | 0.609 | 45, 47, 85 | 45 | 47, 85 / 47 | 1.962 / 1.962 |
+| ZIP | 0.198 | 9, 18, 35, 40, 44, 86 | 40 | 9, 18 / 9, 18 | 0.892 / 0.892 |
+| OLO | 0.307 | — | — | — / — | 2.174 / 4.704 |
+
+Only CMG recovers at the first choice. Both lists recover three
+compounds in five choices. NW1 index 85 has RMSD 1.999295 Å.
+Its N9 is 3.163 and 3.205 Å from the two Glu81 backbone oxygens.
+The other three NW1 contacts outside the shared group fail the
+secondary exclusion test. The [next control](pose_inspection_plan.md#separating-secondary-acceptance-from-donor-geometry)
+separates this effect from donor agreement. The four published
+complexes share one target. The compound is the comparison unit.
+There is no activity endpoint, time comparison or change to the
+public ranking or score.
+
+### Independent checks and file order
+
+The archived `verify.py` reads the original mmCIF atom tables and
+fits the Cα atoms with SciPy `Rotation.align_vectors`. It checks
+the CCD atom order, element identities, graph connectivity and
+explicit N–H and O–H pairs. It reconstructs ring planes by covariance
+eigenvectors, checks each scheduled center and obtains whole-protein
+minima by a nearest-neighbor tree. All 768 veto or match decisions,
+contact sets, full orders and prefixes agree. Explicitly evaluating
+both graph mappings per ligand reproduces all 384 RDKit RMSDs
+within 5.78 × 10⁻¹⁴ Å. The comparison tolerance was 10⁻⁸ Å.
+Classification uses the unrounded values.
+
+As a **post-readback sensitivity check**, condition on the unordered
+first b qualifying contacts, for b = 1 or 5. All four compounds have
+at least five shared contacts. For n total contacts, each leading set
+represents b! × (n−b)! orders. Keep its shared poses and distribute
+the remaining slots uniformly over subsets of the other shared poses.
+This gives paired counts under exactly the same order for both rules.
+The probability of at least one recovery was checked separately using
+sampling without replacement. Fallback poses cannot enter either prefix.
+
+| Ligand | Orders of qualifying contacts | More recoveries with shared priority at one | More at five | Ties at five |
+| --- | ---: | ---: | ---: | ---: |
+| CMG | 39,916,800 | 725,760 | 3,628,800 | 36,288,000 |
+| NW1 | 40,320 | 6,048 | 25,920 | 14,400 |
+| ZIP | 362,880 | 23,040 | 110,400 | 252,480 |
+| OLO | 5,040 | 0 | 0 | 5,040 |
+
+Every qualifying close pose belongs to the shared group here. This
+explains why the pooled rule never recovers more poses under these
+permutations. For NW1 both shared recoveries always enter in five
+choices. Pooling misses **both** in 4,320 of 40,320 orders. The
+[3HUA control](#shared-donor-priority-results-and-replay--2026-12-26)
+includes recoveries contributed by only one receptor. Permuting
+orders adds no independent compounds to either comparison.
+
+### CDK2 inputs, environment and replay
+
+The [shared directory](validation_collection.md#shared-validation-data-on-ixtlilton)
+includes raw data, three hash-checked T4 preparation scripts, relative
+and oriented H5MSM files, query, schedule, full decisions and distances,
+reference coordinates, all errors, verifier, attributions and logs.
+The [driver](../devtools/run_cdk2_pose_inspection.py) reuses the
+existing [schedule and conformer preparation](../devtools/prepare_l99a_candidate_poses.py).
+The initial selection in `first/` and the one in `freeze/` with the
+explicit bond check have identical orders and diagnostics. The
+`evaluation/` directory holds the primary readback. Selection captured
+11 Ackredit items and 15 uses. Readback captured an empty payload.
+Consult `environment.txt` for the directly used libraries, including
+RDKit 2026.09.2 and Gemmi 0.7.5. Input data references are separate.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-inspection-20261226.f8u7BnUm/SHA256SUMS` (90 files) | `b63abbba54362f73920ac4996e245cadbe77ebe124c4766f218d50cfa69a1b4f` |
+| `freeze/orders.json` | `2547e6379c8bdacdfd8c20995d84a914516f61eb210780214d6ac387e8992efd` |
+| `evaluation/results.json` | `8427d90234717fd194c7b41e7deabac14e2e2bc006b05a5004a41db7d14c51f0` |
+| `verification.json` | `c4addc2908609b8a9a6c641bd0f333f274346d275570a4587b16bbf471414e9d` |
+
+Use the repository at `237183bf1cb0495ff86ec84b839eece57affd6fc`
+and the [T4 offline environment](#offline-replay) in `MolI_dev@3.14`,
+Python 3.14.10. Start at the checkout root. Set `scratch` to a fresh
+absolute private directory with the unpacked verified PharmacophoreMT
+wheel `0.9.0+2.ged27a77` in `wheel/` and the isolated MolSysMT checkout
+at `cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09` in `provider/` with its
+verified native extension. The wheel and extension SHA-256 values
+and original locations are recorded in `environment.txt` and the
+[T4 producer record](#five-pose-results-and-replay--2026-12-11).
+Run serially after checking CPU availability and memory pressure.
+
+```bash
+set -eu
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 RAYON_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+export MALLOC_ARENA_MAX=2 PYTHONDONTWRITEBYTECODE=1
+run_cdk2_stage() {
+    timeout -k 5s 180s taskset -c 8 nice -n 19 ionice -c 3 \
+        prlimit --as=3221225472:3221225472 --cpu=150:165 --core=0:0 -- "$@"
+}
+repo="$PWD"
+study="$PHMT_DATA_ROOT/phmt-cdk2-inspection-20261226.f8u7BnUm"
+(
+    cd "$study"
+    echo "b63abbba54362f73920ac4996e245cadbe77ebe124c4766f218d50cfa69a1b4f  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+export PYTHONPATH="${scratch:?}/wheel:$scratch/provider:$repo"
+cd "$scratch"
+run_cdk2_stage python -B -m devtools.run_cdk2_pose_inspection select "$study" selection
+cmp selection/orders.json "$study/freeze/orders.json"
+cmp selection/diagnostics.json "$study/freeze/diagnostics.json"
+run_cdk2_stage python -B -m devtools.run_cdk2_pose_inspection readback "$study" readback \
+    --selection selection --digest 2547e6379c8bdacdfd8c20995d84a914516f61eb210780214d6ac387e8992efd
+cmp readback/results.json "$study/evaluation/results.json"
+run_cdk2_stage python -B "$study/verify.py" "$study" selection readback > checked.json
+cmp checked.json "$study/verification.json"
+```
+
+Replay from the shared inputs reproduced the orders, diagnostics,
+results and independent check byte for byte. The separate `active/`
+and `active-eval/` run with the PHMT checkout and local MolSysMT
+`942c8483cfcd63ad5dc864c6caf76323359f27c1` reproduced those four
+files as well. Provider metadata in the query and selection credits
+differs. See the source identities and import paths in `environment.txt`,
+`pinned.env` and `editable.env`. The editable version labels lagged
+the source revisions. The native binaries were reused. Optional
+beartype was unavailable.
+
+On Ixtlilton, memory pressure was zero on the monitored averages and
+swap was unused. Heavy tasks ran in sequence on CPU 8, one numerical
+thread, nice 19 and idle I/O priority. Each process had 3 GiB of
+address space, CPU limits of 150/165 s, no core dumps and a 180 s
+timeout with 5 s grace. All 159 focused tests passed with each
+MolSysMT provider, including the four [CDK2 controls](../devtools/tests/scientific/test_cdk2_pose_inspection.py).
+The exact test selection is in `source-checks.txt`. The strict Sphinx
+build passed. All 266 local article links checked across the five
+affected pages resolved. Ruff, the report index, six reporting tests
+and 18 archive tests passed. Full source and installed coverage of
+the batch remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-pose-inspection--2026-12-26).

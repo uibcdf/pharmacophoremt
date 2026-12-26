@@ -18,6 +18,7 @@ index, and the [cookbook](../cookbook/index.md) has the task-specific recipes.
 
 | System | What was exercised | Case |
 | --- | --- | --- |
+| Human CDK2 with four donor-bearing ligands | Compare the first pose and the first five using two receptors. Trace missed crystal poses to sampling, exclusions or ordering. | [CDK2 pose inspection](../validation/cdk2_pose_inspection.md) |
 | ERα with deposited estradiol (1QKU) | Explicit preparation, observed interactions, receptor projections, excluded volumes, model curation and displaced-pose controls | [Prepared ERα interface](../cookbook/prepared_eralpha_interface.md) · [Receptor and contact evidence](../validation/prepared_receptor_workflow.md) · [Receptor contribution](../validation/receptor_contribution.md) |
 | Tox21 ERα signaling, PubChem AID 743075 | Reference ligand and frozen consensus evaluated on common scored inputs, with ties and missing inputs visible | [Ligand-reference pilot](../validation/esr1_activity_pilot.md) · [Paired reference and consensus](../validation/esr1_consensus_comparison.md) |
 | T4 lysozyme L99A, starting from benzene-bound 181L | Mapped BindingMT handoff, native exclusions and paired static and ensemble evaluation. Crystal structures also probe cavity-state and ligand-pose recovery. | [Lysozyme receptor and pose studies](../validation/lysozyme_receptor_poses.md) |

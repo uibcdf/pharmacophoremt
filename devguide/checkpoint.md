@@ -4,6 +4,26 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Donor priority in CDK2 — 2026-12-26
+
+In the [CDK2 case](../docs/content/validation/cdk2_pose_inspection.md)
+both rules recover one of four compounds on the first choice and
+three in five choices. Shared priority moves NW1's first recovery
+from third to second and adds a pose at 1.9993 Å. OLO has no
+generated pose within 2 Å. The four compounds share a protein pair.
+Scores and public APIs are unchanged.
+
+The [protocol](pose_inspection_plan.md#cdk2-panel-before-placement--2026-12-26)
+and [choices](pose_inspection_plan.md#cdk2-choices-before-reference-readback--2026-12-26)
+precede the corresponding measurements. The
+[verification and replay](receptor_ensemble_screening.md#cdk2-results-and-replay--2026-12-26)
+cover 384 poses in two receptors. All 159 focused cases passed with
+each MolSysMT provider. Full validation of this head remains pending
+under [#9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+Next [isolate the secondary exclusion effect](pose_inspection_plan.md#separating-secondary-acceptance-from-donor-geometry)
+on both exposed panels before attributing a gain to donor agreement.
+
 ## Shared donor priority — 2026-12-26
 
 The [thirteenth notebook](../docs/content/cookbook/lysozyme_donor_priority.ipynb)
@@ -20,9 +40,8 @@ counts tie in 3,696 orders. All 155 focused tests passed with each
 MolSysMT provider. The original screens and public APIs are unchanged.
 Full validation remains pending under [#9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
-Next [assess independent cases](pose_inspection_plan.md#what-an-independent-test-needs)
-with a donor-bearing ligand, two comparable receptors and a separate
-reference pose. Keep both rules exploratory.
+The [CDK2 comparison](#donor-priority-in-cdk2--2026-12-26) follows
+this control with a separate receptor pair and four reference poses.
 
 ## Five poses from paired donor contacts — 2026-12-26
 

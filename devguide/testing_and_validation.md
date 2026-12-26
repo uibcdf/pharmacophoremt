@@ -62,6 +62,15 @@ isolates the ordering step at budgets one and five. It checks sensitivity
 to file order by enumeration and verifies the counts independently by
 grouping orders that start with the same set of indices.
 
+The [CDK2 control](receptor_ensemble_screening.md#cdk2-results-and-replay--2026-12-26)
+fixes the panel before placement and both orders before measuring
+recovery. The independent verifier reads the original atom tables,
+fits Cα atoms, recomputes all 768 receptor decisions and enumerates
+the graph correspondences for 384 heavy-atom RMSDs. Run the
+[focused tests](../devtools/tests/scientific/test_cdk2_pose_inspection.py)
+for vetoes, inclusive cutoffs, tie order, empty pools and the digest
+guard. The molecular replay requires the shared data bundle.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

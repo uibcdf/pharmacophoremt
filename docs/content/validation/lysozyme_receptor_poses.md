@@ -458,8 +458,9 @@ same 5,040 possible orders of the seven qualifying 3HUA poses. With
 five places, the recovery counts tie in 3,696 orders. Pooling the
 contacts recovers more poses in 1,104 orders and fewer in 240.
 These permutations reuse the same seven poses. Only one of the two
-crystal controls has a qualifying donor, so an independent panel is
-needed to assess whether either ordering generalizes.
+crystal controls has a qualifying donor. The [CDK2 comparison](cdk2_pose_inspection.md)
+applies the two orders to four further compounds with separate crystal
+references.
 [Fixed choices and verification](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#shared-donor-priority-results-and-replay--2026-12-26)
 
 For the public entry points behind these studies, see

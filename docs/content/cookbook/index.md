@@ -46,6 +46,10 @@ run each notebook with the development installation and its archived inputs.
 13. [Test whether shared donors should come first](lysozyme_donor_priority.ipynb)
     when inspecting one pose or five, and check how file order affects the answer.
 
+The [CDK2 validation case](../validation/cdk2_pose_inspection.md)
+applies the last comparison to four other compounds and shows how to
+distinguish a sampling miss from an exclusion or a ranking decision.
+
 Start with the [qualified installation context](../about/installation.md). Recipes that import
 `devtools` use source-checkout fixtures, which are not installed runtime modules.
 Use your own prepared inputs in an application, and retain each recipe's declared

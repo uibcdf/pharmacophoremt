@@ -242,7 +242,7 @@ comes first under shared priority. The other rule recovers one more
 pose in five. Only one crystal case has any qualifying donor and
 reordering its seven poses cannot expand that evidence.
 
-Next inventory candidate systems outside the exposed development
+Inventory candidate systems outside the exposed development
 panel. For each, check for a prepared donor-bearing ligand, two
 alignable receptor structures with the same identifiable acceptor
 and a separate reference complex. Record input provenance, chemical
@@ -344,3 +344,23 @@ the [source list](../tests/data/cdk2_inspection/sources.tsv),
 ordered pose coordinate digests, atom maps, disk results, contacts
 and vetoes, full orders and prefixes. The diagnostics SHA-256 is
 `934cd03bd892d72a82a4550504e2d0a146faf7894a0ad2ee65a69cc58c234e2f`.
+
+## Separating secondary acceptance from donor geometry
+
+In the [CDK2 comparison](receptor_ensemble_screening.md#cdk2-results-and-replay--2026-12-26),
+the extra close pose for NW1 enters when indices 11, 52 and 76 drop
+behind shared contacts. All three fail the secondary exclusion test.
+This leaves two possible reasons for the change. The second receptor
+can veto a clash or it can accept the pose but disagree about a donor.
+
+Next compare a third order on the frozen T4 and CDK2 pools. Among
+poses with any qualifying donor, put those accepted by both proteins
+first. Follow with the other contacts and then the original fallback
+group. Keep file order within each group. This intermediate rule
+uses both exclusion decisions and only asks for a contact in one
+protein. Keep all primary vetoes, original thresholds, RMSD references
+and budgets. Check the resulting orders against the two existing ones
+before joining errors. Report which indices move at each step, the
+reason, and the change per compound in first recovery rank and number
+within 2 Å. Both panels are now exposed development cases. A broader
+claim still needs fresh systems.

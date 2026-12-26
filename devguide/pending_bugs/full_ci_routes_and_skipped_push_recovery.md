@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## CDK2 pose inspection — 2026-12-26
+
+The [CDK2 receipt](../receptor_ensemble_screening.md#cdk2-results-and-replay--2026-12-26)
+records the molecular replay and 159 focused source tests per provider
+for driver revision `237183bf1cb0495ff86ec84b839eece57affd6fc`.
+The skipped Forgejo batch including its documentation still lacks
+full source and installed coverage of the final revision. Use the
+authorized manual validation route on the exact candidate or the
+tracked CI recovery after explicit resumption. GitHub remains paused.
+
 ## Manual source and wheel validation for 4154352 — 2026-12-01
 
 The operator-authorized Ixtlilton turn tested exact source
