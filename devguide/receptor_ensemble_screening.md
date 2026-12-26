@@ -4060,3 +4060,43 @@ Next rotate JZ9 about the aromatic ring normal at each exact center.
 Hold its internal geometry and ring plane fixed. Compare the shortest
 carbon distance and the distance from NAG to Gln102 OE1 with the
 unrotated controls. Keep the original screening decisions fixed.
+
+## Rotating JZ9 at two fixed centers — 2026-12-26
+
+### Decision before measuring the rotations
+
+Use the [center study](#ring-center-results-and-replay--2026-12-14)
+transfer at the 3HUA ring center J and its reciprocal translation at
+the 1LI2 phenol center P. Omit the sampled displacements. Hold all nine
+heavy atoms of the transferred JZ9 rigid. Fit the unweighted least
+squares plane to CAA, CAB, NAG, CAH and CAI. Give its unit normal a
+positive largest absolute component. Rotate about this normal through
+the ring centroid using positive right-handed angles in the 1LGU
+coordinate system. Use the same angles and ligand orientation at
+both centers in the same two fixed proteins, 1LGU and aligned 1LI2.
+
+Sample 0° through 359° in 1° steps. Use 0° as the control at each
+center and 360° only to check closure. For all 1,440 combinations
+report the shortest of 8 × 810 ligand–protein carbon distances, both
+atom identities and the distance from NAG to Gln102 OE1. Report
+minima, medians, maxima, angles at the extremes and changes from 0°.
+Count carbon minima below 2 Å and NAG–OE1 distances in the inclusive
+[2.5, 3.5] Å window from the [Gln102 comparison](#optional-gln102-contact--2026-12-11).
+Count angles in the window with a carbon minimum of at least 2 Å
+and, separately, those in the window reaching the corresponding
+0° carbon minimum. Intersect each joint condition across proteins
+at the same angle. Report contiguous runs on the circular grid.
+
+Check rigidity, centroids, normal, closure and the archived 0°
+carbon distances and pairs. Independently recover the controls
+from the deposits, fit the proteins and recompute the full scan.
+Require the same nearest atoms and classifications and agreement
+within 10⁻⁷ Å. Investigate any nearest-pair tie or nontrivial
+threshold ambiguity within 10⁻⁸ Å before interpreting the results.
+The controls equal their own reference by construction.
+
+These are descriptive geometric comparisons using a known crystal
+orientation. The window alone cannot establish a hydrogen bond.
+Do not retune the windows, infer continuous boundaries, select a
+preferred orientation, rerank the 96 placements or change screening
+decisions, exclusion radii or defaults.
