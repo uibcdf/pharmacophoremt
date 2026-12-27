@@ -1567,3 +1567,52 @@ incomplete comparison open. Record a null or adverse result as such. Take an
 added-site rule to an independent panel only if it improves on both the
 practical reference and the geometry control across more than one compound.
 A gain on this panel alone cannot justify a new public score.
+
+### Fixed CDK2 rules before comparison — 2026-12-27
+
+The [input replay](../devtools/check_cdk2_fixed_inputs.py) verifies the
+original transfer manifest and plan, each H5MSM, chemical graph and
+ordered conformer assignment, all disk decisions, both receptors' minima
+and donor sets, the entire contact order and both original selections.
+Keep all 48 files. The four archived eligible counts in scheme order are
+332, 338, 353 and 349. Require these 1,372 poses for every new order.
+
+The raw 1HCK mmCIF supplied the expected Glu81 backbone O but lacked
+complete chemical connectivity for recognition. Prepare only the contiguous
+observed chain A fragment 41–298 with MolSysMT. Use the charged termini,
+HIE histidines, standard GLU, no disulfides and stored hydrogen counts in
+the explicit peptide template. These are local model assumptions. Require
+its graph definition SHA-256
+`5ee7b54b865e2aa15565cc4d66d4b4bd2ae270f8cd7ae4bb513c8361b8daec2c`.
+The name-for-name ARG map conflicts with the observed bond orders. Use
+the [reviewed NH1/NH2 exchange](../tests/data/eralpha_interface/manifest.json)
+and require complete one-to-one agreement on 2,079 atoms, including all
+coordinates after preparation. Preserve the original 2,366 protein atoms
+per receptor for clearance. The fragment only supplies a local direction.
+
+Select Glu81 O (source index 611, fragment index 324) with support C and CA.
+The preflight gave two supported carbonyl directions in 1HCK. Use both
+separately with the experimental cached carbonyl profile. Project the donor
+heavy atom 3 Å along each direction, the midpoint of the original contact
+window. A 1 Å sphere permits a transverse displacement about the projected
+point. This is an explicit geometric choice without calibration. Use the
+opposite unit vector for D→H and the shared 30° tolerance. The positional
+control removes just that vector. Keep the disk essential, donor optional,
+unit weights and zero minimum coverage. Preserve all four native queries.
+
+Use the minimum of the larger normalized center and angle errors over
+qualifying rings as specified above. Apply the evaluator's numerical
+slacks at the boundaries. Use the full precision key, then ascending
+structure index. For each added-site order, prefer a complete match in
+either direction, with no extra credit for both. Then use the same ring
+key and index. Record ties before the final index and the possible range
+of recovery at the fifth position. Count file order as a deterministic
+control. The disk-only decision ties the entire eligible set.
+
+Save assignments and complete orders before joining previously measured
+reference errors. Independently reconstruct the geometry and choices,
+using 1e-8 Å for length agreement and 1e-5 degrees for the angle near
+parallel planes. Require exact agreement on admissions, complete orders,
+tie groups and results. An increase over both references must occur in
+at least two distinct compounds, with positive net file gains against
+each comparator, to support another panel.

@@ -4,6 +4,14 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Fixed CDK2 input verification — 2026-12-27
+
+The [rules for the fixed comparison](pose_inspection_plan.md#fixed-cdk2-rules-before-comparison--2026-12-27)
+use two Glu81 projection directions from a mapped MolSysMT fragment.
+The archive passed its full hash check and the archived orders yielded
+1,372 eligible poses. Next complete the [input replay](../devtools/check_cdk2_fixed_inputs.py)
+and freeze every new choice before joining the original errors.
+
 ## Scientific design review — 2026-12-27
 
 The [review](pharmacophore_strategy.md) and [inventory](capability_inventory.md#capability-review--2026-12-27)
