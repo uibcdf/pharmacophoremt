@@ -6,12 +6,14 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## CDK2 turns at frozen centers — 2026-12-27
 
-The [turn diagnostic](pose_inspection_plan.md#turn-comparison-protocol--2026-12-27)
-and eight controls are ready. All 22 focused tests passed with
-the editable provider, including the earlier fit and parallel
-screens. The 48 files still need measurement, independent replay
-and a second provider. Keep the inspection choices unchanged.
-Full validation remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+All 4,608 [turns](pose_inspection_plan.md#turn-comparison-protocol--2026-12-27)
+agree with the independent calculation. Of 273 close minima,
+208 clear both proteins. The 247 selected tests passed with each
+provider. The [additional check](pose_inspection_plan.md#another-angle-after-a-veto--2026-12-27)
+for the other 65 passed its five controls with the editable provider.
+Next run that check with both providers and verify the outcomes.
+Keep the original inspection choices. Full validation remains
+[pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
 ## CDK2 tilt at 96 placements — 2026-12-26
 

@@ -1292,3 +1292,34 @@ nearest distances within 1e-8 Å, and require exact agreement on
 cutoff membership and group indices. Keep this retrospective
 diagnostic separate from pose generation, contact order and the
 public score.
+
+### Another angle after a veto — 2026-12-27
+
+The [first calculation](../devtools/compare_cdk2_turns.py) at
+`86a3f317c10f9db83e13d87673f9fcac260ee140` found
+[273 close minima](evidence/cdk2_turn_minima_20261227.csv) in
+[48 files](evidence/cdk2_turns_20261227.csv). The two providers
+agreed on results SHA-256
+`26ca5245392a108fbbfe415f50584e45467c4fb69a3c28f06ba70513cceb9365`.
+All 273 matched the ATP disk. Of these, 208 passed both proteins.
+After seeing those counts, add a [control](../devtools/compare_cdk2_turn_clearance.py)
+for the other 65. Ask whether a **single turn** at the same center
+can reach 2 Å and clear **both** proteins by at least 1.2 Å.
+This extra test leaves the primary-only inspection rule unchanged.
+
+Start with 16 equal arcs in increasing order from −π to π.
+At each midpoint, try all heavy-atom mappings. For half-width
+`h` and maximum heavy-atom distance `r` from the center, every atom
+moves at most `2 r sin(h/2)` from its midpoint position. This
+bounds the change in RMSD under every permutation and in every
+pair distance. Drop a whole arc only if even that allowance
+plus 1e-8 Å cannot satisfy a threshold. Protein atoms farther
+than `r + 1.2 Å + 1e-8 Å` from the center cannot veto any turn.
+
+Keep the first passing midpoint, then recheck the original disk
+and each full protein separately. Otherwise bisect the remaining
+arcs. An empty set excludes the whole circle. Stop with an
+unresolved result after 17 levels or before a level with more
+than 128 arcs. Independently check witnesses and exclusions using
+the angles where a squared RMSD or squared pair distance reaches
+its threshold. No alternate angle enters the five choices.
