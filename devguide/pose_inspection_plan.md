@@ -891,3 +891,34 @@ five-choice lists within each file. Report all 48 pairs, with
 twelve compounds per scheme and no pooled independence assumption.
 Keep the aromatic disk, protein fits, exclusions, distance window,
 angle schedule, sorting and inclusive 2 Å endpoint fixed.
+
+## Second CDK2 choices before readback — 2026-12-26
+
+The [driver](../devtools/compare_cdk2_transfer.py) used the [fixed
+panel](#second-cdk2-panel-before-placement--2026-12-26) at
+`d956025bdd6b1a34face59ed5cc19b93272d017f`. The [48 paired lists](evidence/cdk2_transfer_choices_20261226.csv)
+fix both selections before joining reference errors. SHA-256 for
+`plan.json` is `7665b2c5d0158108a93abdf270be8af3cc8ac3266e5428d11da3fa99279b5676`
+and the choice table has SHA-256
+`dc67cbda18116a192209f9926d5d1dfff4f3b2c876404eef4e1b9c97e4abf881`.
+
+All 4,608 poses match the disk. In each file sort shared contacts,
+then other contacts, then poses without a contact. Within each
+group sort by decreasing minimum heavy-atom separation across both
+receptors, with structure index for exact ties. Retain the 1HCL
+minimum even when 1HCL vetoes a pose. Take up to five in that order,
+or reserve one place for the leading pose without a contact.
+Only the fifth place changes, and only with at least five contacts
+and one pose without a contact. A short list contributes every
+eligible pose in both arms. All files here fill five places.
+
+| Placement | Primary matches | With contacts | Changed files | Fifth choice, outgoing → incoming |
+| --- | ---: | ---: | ---: | --- |
+| Original | 332 | 38 | 3 | 2A6 1 → 68, N69 75 → 53, LZ7 72 → 46 |
+| Turn | 338 | 26 | 1 | N20 32 → 53 |
+| Shift | 353 | 27 | 3 | N20 42 → 81, N69 75 → 78, LZ5 62 → 43 |
+| Combined | 349 | 23 | 1 | N20 85 → 59 |
+
+Eight files across five compounds can change recovery. Retain the
+40 unchanged files in their original denominators. In particular,
+LZM has no donors and gives the same five choices in each pair.

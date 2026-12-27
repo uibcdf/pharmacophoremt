@@ -52,10 +52,10 @@ def _checked(path, expected):
     return path
 
 
-def _input(root, relative):
+def _input(root, relative, sources=_SOURCES):
     (digest,) = [
         line.split()[2]
-        for line in _SOURCES.read_text().splitlines()
+        for line in sources.read_text().splitlines()
         if line.split()[3] == relative
     ]
     return _checked(root / relative, digest)
@@ -63,7 +63,12 @@ def _input(root, relative):
 
 def _helper(root, name, operation):
     path = _checked(root / "helpers" / name, _HELPERS[name])
-    return runpy.run_path(str(path))[operation]
+    namespace = runpy.run_path(str(path))
+    if operation == "ccd_graph":
+        # Extend the lookup in this private execution of the pinned reader.
+        # LZM has a nitrile. Keep its original bond order and identity check.
+        namespace["_BOND_ORDERS"]["TRIP"] = Chem.BondType.TRIPLE
+    return namespace[operation]
 
 
 def _write(path, result):
@@ -89,8 +94,8 @@ def _record(values, field):
     ).to_dict()
 
 
-def _chain(root, pdb, chain="A"):
-    path = _input(root, f"pdb/{pdb}.cif")
+def _chain(root, pdb, chain="A", *, sources=_SOURCES):
+    path = _input(root, f"pdb/{pdb}.cif", sources)
     (model,) = gemmi.read_structure(str(path))
     return model[chain]
 
@@ -134,8 +139,8 @@ def _transfer(chain, target, points):
     return fitted[len(target) :], _record(float(error), "rmsd")
 
 
-def _graph(root, code, ccd_graph):
-    path = _input(root, f"ccd/{code}.cif")
+def _graph(root, code, ccd_graph, *, sources=_SOURCES):
+    path = _input(root, f"ccd/{code}.cif", sources)
     block = gemmi.cif.read(str(path)).sole_block()
     descriptors = block.find("_pdbx_chem_comp_descriptor.", ["type", "descriptor"])
     (key,) = [r.str(1) for r in descriptors if r.str(0) == "InChIKey"]
@@ -203,13 +208,13 @@ def _contacts(matched, donors, distances):
     ]
 
 
-def _screen(system, evaluator, receptors):
+def _screen(system, evaluator, receptors, *, donorless=False):
     xyz = _values(msm.get(system, coordinates=True))
     heavy = msm.select(system, selection='atom_type != "H"')
     features = get_features(system, chemical_state="reference", features=["hb donor"])
     pairs = [list(map(int, f["atom_indices"])) for f in features["features"]]
     donors = sorted({d for d, _ in pairs})
-    if not donors or any(
+    if (not donors) != donorless or any(
         d not in heavy
         or h in heavy
         or d not in msm.get(system, element="atom", selection=[h], bonded_atoms=True)[0]
@@ -226,7 +231,11 @@ def _screen(system, evaluator, receptors):
     for pdb, (protein, oxygen) in receptors.items():
         minimum = _distances(xyz[:, heavy], protein).min(axis=(1, 2))
         matched = (np.asarray(disk) == "matched") & (minimum >= 1.2)
-        distance = _distances(xyz[:, donors], protein[[oxygen]])[:, :, 0]
+        distance = (
+            _distances(xyz[:, donors], protein[[oxygen]])[:, :, 0]
+            if donors
+            else np.empty((_COUNT, 0))
+        )
         sets[pdb] = _contacts(matched, donors, distance)
         metrics[pdb] = {
             "minimum": _record(minimum, "minimum"),
@@ -248,13 +257,13 @@ def _screen(system, evaluator, receptors):
     }, metrics
 
 
-def _select(root, output):
-    primary = _chain(root, "1HCK")
+def _select(root, output, *, panel=_PANEL, sources=_SOURCES, donorless=()):
+    primary = _chain(root, "1HCK", sources=sources)
     target = _core(primary)
     evaluator, center_nm, normal = _query(primary, output)
     receptors, diagnostics = {}, {}
     for pdb in ("1HCK", "1HCL"):
-        chain = _chain(root, pdb)
+        chain = _chain(root, pdb, sources=sources)
         atoms = _atoms(chain)
         if len(atoms) != 2366 or len({tuple(a[:3]) for a in atoms}) != len(atoms):
             raise ValueError(f"Unexpected heavy atoms in {pdb}")
@@ -273,9 +282,9 @@ def _select(root, output):
     orient = _helper(root, "run_ring_oriented_matrix.py", "orient_around_ring")
     rotations, offsets, schedule = preparation._pose_schedule()
     (output / "schedule.json").write_text(schedule)
-    orders = {"sources_sha256": sha256(_SOURCES.read_bytes()).hexdigest(), "panel": {}}
-    for code in _PANEL:
-        graph, key = _graph(root, code, ccd_graph)
+    orders = {"sources_sha256": sha256(sources.read_bytes()).hexdigest(), "panel": {}}
+    for code in panel:
+        graph, key = _graph(root, code, ccd_graph, sources=sources)
         prepared = preparation._prepare({}, graph, key, rotations, offsets, output)
         if (
             prepared["embedded_conformer_count"] != 4
@@ -290,7 +299,9 @@ def _select(root, output):
         system = msm.h5msm.read(path)
         if list(msm.get(system, structure_id=True)) != list(map(str, range(_COUNT))):
             raise ValueError("Unexpected pose order")
-        row, metrics = _screen(system, evaluator, receptors)
+        row, metrics = _screen(
+            system, evaluator, receptors, donorless=code in donorless
+        )
         orders["panel"][code] = {
             "inchikey": key,
             "smiles": Chem.MolToSmiles(graph),
@@ -319,6 +330,47 @@ def _prefix(order, rmsds):
     }
 
 
+def _reference(
+    root, selection, code, position, row, target, ccd_graph, *, sources=_SOURCES
+):
+    """Check pose identity, then transfer the crystal ligand with its protein."""
+    pdb, chain_id, number = position
+    system = msm.h5msm.read(selection / f"{code}.h5msm")
+    xyz = _values(msm.get(system, coordinates=True))
+    if pose_coordinate_digest(xyz) != row["coordinates_sha256"]:
+        raise ValueError(f"Unexpected placements for {code}")
+    generated = Chem.RemoveHs(msm.convert(system, to_form="rdkit.Mol"))
+    graph, key = _graph(root, code, ccd_graph, sources=sources)
+    names = [a.GetProp("ccd_atom_id") for a in graph.GetAtoms()]
+    if (
+        key != row["inchikey"]
+        or Chem.MolToInchiKey(generated) != key
+        or names != row["ccd_atoms"]
+        or [c.GetId() for c in generated.GetConformers()] != list(range(_COUNT))
+    ):
+        raise ValueError(f"Changed ligand identity or structure order for {code}")
+    chain = _chain(root, pdb, chain_id, sources=sources)
+    (residue,) = [r for r in chain if r.name == code and r.seqid.num == number]
+    heavy = [a for a in residue if not a.is_hydrogen()]
+    atoms = {a.name: a for a in heavy}
+    if (
+        len(heavy) != len(atoms)
+        or set(atoms) != set(names)
+        or any(a.altloc != "\0" or a.occ != 1 for a in heavy)
+        or [atoms[n].element.name for n in names]
+        != [a.GetSymbol() for a in graph.GetAtoms()]
+    ):
+        raise ValueError(f"Ambiguous crystal atom correspondence for {code}")
+    aligned, fit = _transfer(chain, target, [list(atoms[n].pos) for n in names])
+    ref = Chem.Conformer(len(names))
+    ref.SetPositions(np.ascontiguousarray(aligned))
+    graph.AddConformer(ref)
+    rmsds = [CalcRMS(generated, graph, prbId=i) for i in range(_COUNT)]
+    if not np.isfinite(rmsds).all():
+        raise ValueError(f"Incomplete RMSDs for {code}")
+    return aligned, fit, rmsds
+
+
 def _readback(root, selection, digest, output):
     frozen = json.loads(_checked(selection / "orders.json", digest).read_bytes())
     if frozen["sources_sha256"] != sha256(_SOURCES.read_bytes()).hexdigest() or set(
@@ -330,39 +382,9 @@ def _readback(root, selection, digest, output):
     results = {}
     for code, (pdb, chain_id, number) in _PANEL.items():
         row = frozen["panel"][code]
-        system = msm.h5msm.read(selection / f"{code}.h5msm")
-        xyz = _values(msm.get(system, coordinates=True))
-        if pose_coordinate_digest(xyz) != row["coordinates_sha256"]:
-            raise ValueError(f"Unexpected placements for {code}")
-        generated = Chem.RemoveHs(msm.convert(system, to_form="rdkit.Mol"))
-        graph, key = _graph(root, code, ccd_graph)
-        names = [a.GetProp("ccd_atom_id") for a in graph.GetAtoms()]
-        if (
-            key != row["inchikey"]
-            or Chem.MolToInchiKey(generated) != key
-            or names != row["ccd_atoms"]
-            or [c.GetId() for c in generated.GetConformers()] != list(range(_COUNT))
-        ):
-            raise ValueError(f"Changed ligand identity or structure order for {code}")
-        chain = _chain(root, pdb, chain_id)
-        (residue,) = [r for r in chain if r.name == code and r.seqid.num == number]
-        heavy = [a for a in residue if not a.is_hydrogen()]
-        atoms = {a.name: a for a in heavy}
-        if (
-            len(heavy) != len(atoms)
-            or set(atoms) != set(names)
-            or any(a.altloc != "\0" or a.occ != 1 for a in heavy)
-            or [atoms[n].element.name for n in names]
-            != [a.GetSymbol() for a in graph.GetAtoms()]
-        ):
-            raise ValueError(f"Ambiguous crystal atom correspondence for {code}")
-        aligned, fit = _transfer(chain, target, [list(atoms[n].pos) for n in names])
-        ref = Chem.Conformer(len(names))
-        ref.SetPositions(np.ascontiguousarray(aligned))
-        graph.AddConformer(ref)
-        rmsds = [CalcRMS(generated, graph, prbId=i) for i in range(_COUNT)]
-        if not np.isfinite(rmsds).all():
-            raise ValueError(f"Incomplete RMSDs for {code}")
+        aligned, fit, rmsds = _reference(
+            root, selection, code, (pdb, chain_id, number), row, target, ccd_graph
+        )
         eligible = sorted(row["orders"]["shared"])
         if (
             sorted(row["orders"]["either"]) != eligible
