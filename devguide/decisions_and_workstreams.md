@@ -8,6 +8,19 @@ The [final legacy retirement](legacy_retirement_20261120.md) removes the old clo
 and reconstructible temporary source dependencies under explicit authorization.
 The active workspace is `MolI_dev@3.14`.
 
+## Pharmacophore alignment and docking — 2026-12-27
+
+Keep correspondence, rigid feature alignment and evaluation of supplied
+poses in PharmacophoreMT. BindingMT owns the search for bound configurations
+and any docking use of a pharmacophore. The [design review](pharmacophore_strategy.md)
+records the current handoffs and the evidence needed for annotation,
+filtering and scoring.
+
+The CDK2 crystal-guided fits establish geometric possibilities. Changing how
+we sample would also change which poses a hypothesis can select. Defer the
+proposed sampling change and [compare hypotheses on the same poses](pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses).
+Preserve the original inputs, orders and outcomes.
+
 ## Cached MolSysViewer overlay contract — 2026-11-24
 
 The [overlay adapter](archive/molsysviewer_cached_overlay_contract.md) hands
@@ -1443,10 +1456,11 @@ retain their cost/scope. [Checkpoint](checkpoint.md) owns the next concrete acti
 | #6/#41/#74 ecosystem debt | Partial support adoption; bounded old-provider donor compatibility and SDF container migration remain | Receive owning provider contracts; annotated-SDF delegation is MolSysMT#215 |
 | #43 historical resources | Some `/tmp` producers/papers are absent; tracked support is intact | [Migration inventory](machine_migration.md): distinguish reconstruction from original recovery |
 
-TopoMT pockets are optional to current cached hypotheses. DockingMT integration,
-dynamics/MSM/AI and accelerated/distributed methods are future lanes, not hidden
-prerequisites or delivered functionality. Support libraries follow their canonical
-guides; [support boundaries](support_library_boundaries.md) tracks actual adoption.
+TopoMT pockets are optional for cached hypotheses. See the [BindingMT
+integration review](pharmacophore_strategy.md#order-of-work-and-acceptance)
+for existing handoffs and future work. Dynamics, MSM, AI and accelerated or
+distributed methods retain their own prerequisites. The [support boundaries](support_library_boundaries.md)
+record adoption of the canonical library guides.
 
 ## Resume science deliberately
 

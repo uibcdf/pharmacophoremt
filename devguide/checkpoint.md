@@ -4,6 +4,26 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Scientific design review — 2026-12-27
+
+The [review](pharmacophore_strategy.md) and [inventory](capability_inventory.md#capability-review--2026-12-27)
+compare PharmacophoreMT `3436eff` with BindingMT `e4bba9a4`. Keep feature
+alignment and hypothesis evaluation here. BindingMT owns docking. This
+increment changes developer documentation only. The [roadmap](roadmap.md#priorities-after-the-scientific-review--2026-12-27)
+keeps guided and expert use and future pose annotation distinct from the
+research question.
+
+The [focused checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#scientific-design-review--2026-12-27)
+passed 50 tests. Local review verified the new links, both transfer table
+hashes, the paired choices and the counts below. Full source and installed
+coverage remain pending.
+
+Next verify the [archived CDK2 transfer poses and orders](pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses)
+and freeze the comparison rules before any new selection. The existing
+orders recovered ten of the 17 files with an eligible close pose, out of
+48 files in total. Preserve all files and the original score. No experiment
+has run under the new plan.
+
 ## CDK2 combined motions — 2026-12-27
 
 With the existing tilts and a 1.5 Å center limit, [all twelve
@@ -11,9 +31,8 @@ compounds](../docs/content/validation/cdk2_inspection_transfer.md#can-the-sample
 can reach 2 Å and clear both proteins. N20 needs a different
 turn at its fitted center. These fits used the crystal. The
 original five choices recovered zero compounds in this arm.
-Next [vary the allocation of centers and turns](pose_inspection_plan.md#next-test-at-96-placements)
-with 96 placements and no reference ligand during generation
-or selection. Keep the native score.
+The [proposal to vary centers and turns](pose_inspection_plan.md#next-test-at-96-placements)
+at 96 placements is deferred pending the fixed-pose comparison.
 
 The [independent replay](receptor_ensemble_screening.md#cdk2-combined-motions--2026-12-27)
 checked all 4,608 positions and 258 alternate angle searches.

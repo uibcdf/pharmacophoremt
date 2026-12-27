@@ -45,7 +45,9 @@ and transforms, including PDBQT/SDF and sequence/construct interpretation. Reuse
 its supported tools or report a concrete gap there. Existing #41/#74 migration
 debt is not permission to add another molecular implementation here.
 
-TopoMT owns pockets/surfaces, DockingMT docking and MolSysViewer rendering.
+TopoMT owns pockets and surfaces, BindingMT owns docking and MolSysViewer
+owns rendering. Consult the [scientific review](pharmacophore_strategy.md)
+to distinguish pharmacophore alignment from receptor-relative pose sampling.
 Read the registered root guides for ArgDigest, DepDigest, SMonitor, PyUnitWizard
 and optional Ackredit before changing their integration boundaries.
 

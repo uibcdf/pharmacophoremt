@@ -15,6 +15,24 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Scientific design review — 2026-12-27
+
+The [review](../pharmacophore_strategy.md) and [fixed-pose plan](../pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses)
+change developer documentation only, starting from `3436effc859f19837f3b8d53614911e430b987c0`.
+Local checks used Python 3.14.10 in `MolI_dev@3.14` with the checkout import.
+The index check, reporting tests (6), evidence archive tests (18) and
+pytest selection (26 across `tests/test_ci_backlog.py` and the five
+`devtools/tests/scientific/test_cdk2_*_tables.py` modules) passed. The
+[transfer tables](../receptor_ensemble_screening.md#second-cdk2-panel-results-and-replay--2026-12-26)
+matched their SHA-256 values and all 48 pairs agreed on the frozen choices.
+No molecular calculation or browser check was required for this review.
+
+Checks ran serially on logical CPU 8 with one backend thread, nice 19,
+idle I/O, 3 GiB address space, 150/165 s CPU, 180 s timeout and core dumps
+disabled. Full source and installed coverage of the final skipped Forgejo
+revision remains pending through authorized manual validation or tracked
+recovery after explicit resumption of GitHub access.
+
 ## CDK2 combined motions — 2026-12-27
 
 The [combined motion study](../pose_inspection_plan.md#combined-motion-protocol--2026-12-27)

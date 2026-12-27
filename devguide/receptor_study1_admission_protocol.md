@@ -33,7 +33,13 @@ Freeze a dated eligible source pool, original source occurrence IDs, exposure ex
 
 The construction contract must identify receptor region/state/structure, admitted donor/acceptor/aromatic families, exact explicit profile, distances, radii, directions, essentiality/weights, exclusions and deterministic alternatives. Define how alternatives become an evaluated method, with any selection or aggregation decided before holdout outcomes. Keep incomplete generation distinct from an exhausted negative. A position-only or ligand/complex-derived comparator may be declared as a comparator; it cannot silently replace the requested receptor method.
 
-Reuse native PHMT generation, saved-model replay, matching and search. Molecular recognition/directions/coordinates, fitting and transformations remain MolSysMT-owned; docking/poses belong to DockingMT when actually required. Freeze ligand preparation/conformer input policy and source correspondence, all finite generation/search/conformer budgets and termination meanings. No default or copied example tolerance is a calibrated physical uncertainty; 1e-12nm identity checks are numerical controls.
+Reuse native PHMT generation, saved-model replay, matching and search.
+MolSysMT owns molecular recognition, directions, coordinates, fitting and
+transformations. If required, [BindingMT owns docking](pharmacophore_strategy.md#where-a-new-operation-belongs).
+Freeze the ligand preparation and conformer policy, source correspondence,
+all finite budgets and termination meanings. Default or example tolerances
+have no automatic calibration. The 1e-12 nm identity checks are numerical
+controls.
 
 Declare fixed ligand-reference/consensus or other simple comparisons with immutable query/method identities and the same eligible inputs/preparation/evaluation accounting. Existing seeded_hit@1 is a defined binary fitted-seed criterion, not affinity or generic continuous pose coverage; any changed scoring definition requires its own contract and controls before use. Do not tune query radii or methods on already observed evaluation outcomes.
 

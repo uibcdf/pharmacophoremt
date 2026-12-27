@@ -24,7 +24,13 @@ The maintainer accepted this longer-term objective on 2026-11-06: construct expl
 2. Qualify the complete prepared-receptor, explicit-hypothesis, saved-model and ligand-evaluation workflow using current native operations and disclosed experimental profiles.
 3. Extend the ERalpha evidence into a declared receptor-based retrospective study and qualify a scientifically informative second receptor. Review source data, provenance/redistribution and preparation feasibility before selecting that receptor.
 
-MolSysMT owns molecular forms/formats, inspection, preparation, atom/state maps, transformations and reusable molecular geometry/calculations. PharmacophoreMT owns pharmacophore hypotheses, constraints, comparison, matching/ranking and study orchestration. Use the registered support libraries at their reviewed boundaries; optional pocket/docking needs belong to TopoMT/DockingMT when needed. Review provider code/contracts and report any missing general operation in its owning repository with consuming evidence; no consumer molecular fallback or unauthorized sibling implementation.
+MolSysMT owns molecular forms and formats, inspection, preparation, atom and
+state maps, transformations and reusable molecular geometry and calculations.
+PharmacophoreMT owns hypotheses, constraints, comparison, matching, ranking and
+study orchestration. Use the registered support libraries at their reviewed
+boundaries. TopoMT owns pocket analysis and BindingMT owns docking when a
+study needs it. Follow the [ownership review](../pharmacophore_strategy.md#where-a-new-operation-belongs)
+and report missing general operations to their provider with consuming evidence.
 
 ## What is measured and what remains
 

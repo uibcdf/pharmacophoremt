@@ -23,7 +23,8 @@ use Spanish. Repository/suite instructions retain their authority.
 | Review final old-clone retirement | [Retirement record](legacy_retirement_20261120.md), [custody/recovery receipt](evidence/legacy_retirement_20261120.json) |
 | Join the team / build a fresh context | [Onboarding](onboarding.md), [machine migration](machine_migration.md) |
 | Understand current work and next action | [Checkpoint](checkpoint.md), [decisions/workstreams](decisions_and_workstreams.md), [roadmap](roadmap.md) |
-| Know what actually works | [Capability inventory](capability_inventory.md), [core architecture](core_architecture.md), [vision/scope](vision_and_scope.md) |
+| Choose the next scientific question | [Scientific direction](pharmacophore_strategy.md), [fixed CDK2 comparison](pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses) |
+| Know what actually works | [Capability review](capability_inventory.md#capability-review--2026-12-27), [core architecture](core_architecture.md), [vision/scope](vision_and_scope.md) |
 | Change an API or integration | [API standards](api_design_standards.md), [support boundaries](support_library_boundaries.md), registered root guides |
 | Reproduce independent saved-result reading | [Public run contract](public_prepared_runs.md), [released-support receiving](reader_public_provider_receiving.md) |
 | Compare guided/expert run usage and recovery | [Public journey receiving](guided_expert_journey_receiving.md), [recoverable recipe](../docs/content/cookbook/recoverable_prepared_screening.md) |
@@ -84,9 +85,11 @@ public libraries for both retrospective validation and new screening. The
 separate discovery catalogs, activity references, drugs, natural products and
 benchmarks, with explicit access/3D/readiness boundaries.
 
-All general molecular formats/inspection/preparation/analysis belong to MolSysMT.
-PharmacophoreMT owns the pharmacophore and its evaluation. Proposed TopoMT,
-DockingMT, dynamics/MSM/AI and accelerated integrations are not delivered APIs.
+MolSysMT owns reusable molecular operations and TopoMT owns pocket analysis.
+PharmacophoreMT owns pharmacophore construction, alignment and evaluation.
+BindingMT owns docking, including any future pharmacophore-guided sampler.
+The [scientific review](pharmacophore_strategy.md#order-of-work-and-acceptance)
+distinguishes existing handoffs from planned integration.
 The detailed [classical catalogue](classical_workflow.md), [I/O planning](io_and_formats.md),
 [modeling strategies](modeling_strategies.md), [dynamics](dynamics_and_msm.md),
 [specialized modeling](specialized_modeling.md), [AI](ai_and_data_science.md) and

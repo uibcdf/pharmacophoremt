@@ -6590,11 +6590,13 @@ index 79 went from 1.860301 Å RMSD and 1.134717 Å separation in
 became 1.449093 Å and 1.280041 Å. At 4 Å another −5.625° also
 rescued N20 index 35 at 1.796702 Å RMSD.
 
-Both calculations depend on crystal information. The [next
-comparison](pose_inspection_plan.md#next-test-at-96-placements)
-keeps the 96-placement budget and withholds ligand references
-during generation and selection. The public score, primary
-eligibility rule and five inspection choices remain unchanged.
+Both calculations depend on crystal information. The [proposed
+schedule comparison](pose_inspection_plan.md#next-test-at-96-placements)
+would keep the 96-placement budget and withhold ligand references
+during generation and selection. The [design review](pharmacophore_strategy.md)
+deferred it in favor of evaluating the existing transfer poses.
+The public score, primary eligibility rule and archived five
+inspection choices remain unchanged.
 
 ### Verification of both searches
 

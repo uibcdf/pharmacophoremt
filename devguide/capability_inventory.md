@@ -4,6 +4,35 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
 [current checkpoint](checkpoint.md) records the next action. The earlier workspace
 transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
+## Capability review — 2026-12-27
+
+This map covers development source `3436eff`. **Established** means a reusable
+operation with controls for the stated inputs. **Partial** identifies a usable
+subset with a known gap. **Experimental** identifies a study or handoff with
+limited evidence. **Pending** identifies a goal. **Delegate** identifies where
+a general capability would belong. [Installed and public versions](../README.md)
+have separate evidence. The dated entries below describe their own revisions.
+
+| User task | Status and entry point | Limit that affects the answer |
+| --- | --- | --- |
+| Define, curate, save and reopen a hypothesis | Established · [native sites](native_constraint_semantics.md), [curation](pharmacophore_curation_workflow.md), [schema](native_schema.md) | Check evaluator support for each shape and the [fidelity report](persistence_fidelity.md) for exchange. |
+| Describe a prepared ligand or observed contacts | Established · [model builders](../pharmacophoremt/modeler/__init__.py) including `from_ligand`, `from_interactions` and `from_interaction_collection` | Preserve the selected participant, recognized chemistry, source atoms and observation identity. |
+| Infer common features from ligands | Partial · [aligned consensus](aligned_consensus_workflow.md), [cliques](aligned_clique_consensus_workflow.md), [rigid consensus](rigid_consensus_workflow.md) | Support depends on alignment, conformer set and finite search. Evaluate competing models separately. |
+| Propose complementary sites from a receptor | Partial · [explicit projections](structure_based_workflow.md), [cached generation](public_receptor_generation.md), [exclusions](receptor_generation_exclusions.md) | A supplied projection and a direction supported by a generator have different provenance. Selection of a useful hypothesis remains open. |
+| Explain a supplied pose | Established · [`PoseEvaluator`](placed_pose_workflow.md) | Coordinates stay fixed. Inspect assignments, missing essential sites and vetoes separately from coverage. |
+| Align features or screen supplied conformers | Partial · [rigid search](rigid_search_workflow.md), [refinement](rigid_refinement_workflow.md), [molecular ranking](seeded_ranking_workflow.md) | The triplet route requires three non-collinear essential centers. Exhaustion without a proved result leaves the score unresolved. |
+| Run, interrupt, resume and read prepared work | Established · [`PreparedInput` and `screen_prepared`](public_prepared_screening.md), [plans and runs](public_prepared_runs.md) | Work records can repeat a compound. Preserve identities and denominators when grouping or interpreting ranks. |
+| Reuse features or start from a public library | Partial · [retained features](prepared_feature_screening_journey.md), [local prepared inputs](../docs/content/user/chemical_libraries.md) | Three prepared PubChem3D records support a bounded example. General acquisition and index selection remain open. |
+| Inspect and edit with Python and MolSysViewer | Partial · [PharmacophoreMT panel under Add-ons](viewer_addon_workflow.md), [guided and expert runs](guided_expert_journey_receiving.md) | Technical replay covers selected paths. First-time use and broad installed coverage remain open. |
+| Evaluate a labelled cohort | Established · [metrics and validators](testing_and_validation.md#current-scientific-evaluation-apis) | Ties, failure handling, selection and exposure determine what can be inferred. |
+| Validate receptor-based screening on ERα and BRD4 BD1 | Pending · [study admission](pending_proposals/qualify_receptor_screening_studies.md) | Resolve source, assay and cohort eligibility before testing a frozen method. |
+| Compare receptor occurrences or prioritize placed structures | Experimental · [181L receiving](receptor_ensemble_screening.md#bindingmt-01-consumer-receiving--2026-11-30), [CDK2 transfer](../docs/content/validation/cdk2_inspection_transfer.md) | The archived ledgers and five-choice rules are study evidence. No general binding score follows. |
+| Generalize receptor-relative pose generation or physical refinement | Delegate to BindingMT · [ownership and interfaces](pharmacophore_strategy.md#where-a-new-operation-belongs) | Keep retrospective controls reproducible here. Route new docking methods to their owner. |
+
+The [scientific review](pharmacophore_strategy.md) sets priorities across these
+tasks. The [accepted 0.x plan](roadmap.md#accepted-destination-a-mature-pre-10-0x)
+retains the product and delivery criteria.
+
 ## Applied use at the December 5 checkpoint
 
 The [capability report](../docs/content/about/what.md) describes the current
@@ -268,8 +297,8 @@ MolSysMT owns molecular preparation, chemistry, inspection and general molecular
 calculations. Its missing capabilities go to its issue board (#323 and other
 bounded receiving gates retain their original scope); PHMT must not fill them
 with local molecular routines. Pocket analysis belongs to TopoMT, docking to
-DockingMT and molecular rendering to MolSysViewer. Their ownership is not a claim
-that the required provider API already exists.
+BindingMT and molecular rendering to MolSysViewer. Check the specific provider
+contract and evidence for each integration.
 
 ## Dispatcher contract and next checks
 

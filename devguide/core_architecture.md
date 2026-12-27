@@ -1,6 +1,6 @@
 # Core architecture
 
-Reviewed 2026-11-06 for onboarding. PHMT owns pharmacophore representation,
+Reviewed 2026-12-27 for onboarding. PHMT owns pharmacophore representation,
 construction, constraints, matching/ranking and scientific interpretation. The
 [capability inventory](capability_inventory.md) separates implemented source
 routes, partial delivery and planned methods. The
@@ -37,8 +37,8 @@ correspondence and score interpretation.
 | --- | --- |
 | MolSysMT | Molecular forms/formats, inspection, selection, chemistry, preparation, state/atom maps, general calculations, geometry and transforms. Request unmet reusable capabilities there; no molecular fallback here. |
 | TopoMT | Cavities, pockets, tunnels and topography. Optional pocket receiving is separate; the cached receptor builder does not discover pockets. |
-| DockingMT | Docking workflows. PHMT rigid search is not a docking implementation. |
-| MolSysViewer | Molecular rendering and interaction. Follow the [addon redesign plan](viewer_addon_redesign_plan.md) for integrating the shared addon panel and Python workflows and qualifying browser behavior. |
+| BindingMT | Binding sites and interfaces, docking protocols, search for bound configurations, pose identity, refinement and binding scores. PHMT can evaluate supplied poses and align features to a hypothesis. See [ownership examples](pharmacophore_strategy.md#where-a-new-operation-belongs). |
+| MolSysViewer | Molecular rendering, interaction, Studio and the shared Add-ons card. PHMT owns the [PharmacophoreMT panel](viewer_addon_redesign_plan.md#ownership-and-shared-operations) and the scientific operations it shares with Python. |
 | ElastNetMT | Elastic-network analysis. Flexibility-informed PHMT methods are a future direction, not a qualified scoring path. |
 | MolSysSuite | Common engineering policy, workspace/dependency tooling, platform and release/publication contracts. |
 
@@ -59,7 +59,7 @@ quantities/conversions. Registered root guides govern integration. The
 [API standards](api_design_standards.md) retain scoped adoption and remaining work;
 a general rule does not prove every historical caller has migrated.
 
-Declare units, frames, selections, source/index maps and quantity authority.
+Declare units, coordinate systems, selections, source/index maps and quantity authority.
 Internal numerical arrays and dimensionless axes/scores are valid within their
 contracts; not every number is dimensional. Preserve units and use qualified
 conversion. Molecular inspection remains provider-owned.
@@ -70,16 +70,19 @@ identities. Imports, saved-result reading and bibliography rendering do not
 credit new science. The [attribution recipe](../docs/content/cookbook/attribution.md)
 records activation, absence/failure and delivery limits.
 
-## Proposed interoperability and extensions
+## Interoperability and extensions
 
-The [public-library architecture proposal](public_library_architecture.md)
-extends the reviewed lifecycle from source/received/prepared artifacts to optional
-PHMT search assets, frozen queries/plans, run outcomes and grouped hits. It keeps
-guided and expert operations scientifically equivalent and distinguishes a bounded
-reference route from reusable indexing. [Worked native contracts](public_library_contract_examples.md)
-identify existing status/score/coverage behavior and unimplemented journal/recovery
-requirements. These documents do not introduce executable collection APIs or
-change existing model, facade or native evaluator semantics.
+The [prepared-input iterator](public_prepared_screening.md) and
+[recoverable runs](public_prepared_runs.md) implement bounded parts of the
+[public-library design](public_library_architecture.md). Guided and expert
+routes have [paired technical evidence](guided_expert_journey_receiving.md).
+Keep molecular collections with MolSysMT. General acquisition, scalable
+indexing and broader usability retain separate acceptance criteria.
+
+For BindingMT, distinguish a saved site association, a hypothesis built from
+observations and a score on a supplied pose. The [integration plan](pharmacophore_strategy.md#order-of-work-and-acceptance)
+identifies existing consumers and the checks required before filtering or
+ranking. BindingMT owns any use of the query to guide docking.
 
 A generalized native MolSysMT form for `Pharmacophore` is an interoperability
 proposal, not an executable getter/conversion contract promised here. Future

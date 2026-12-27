@@ -18,13 +18,13 @@ classical controls or implementing speculative infrastructure first.
 MolSysMT owns molecular input, topology/chemical states, recognition, coordinate
 access, preparation, molecular geometry and transformations. PharmacophoreMT
 owns pharmacophoric hypotheses, constraints, correspondence, matching and scores.
-TopOMT supplies pocket analysis, DockingMT supplies docking workflows and
+TopoMT supplies pocket analysis, BindingMT supplies docking workflows and
 MolSysViewer displays the resulting molecular scene and model. Provider gaps
 belong in the owning library instead of a second local implementation.
 
 `Feature + Shape` remains a useful site representation, but is not the whole
 scientific model. Growth needs stable site identities, explicit source mappings,
-relations and joint/logical constraints, reference frames, uncertainty and
+relations and joint/logical constraints, coordinate systems, uncertainty and
 provenance. Ensembles and temporal models should reference these objects instead
 of requiring incompatible replacements. These are design requirements; the
 current site lists and hardcoded serializer branches do not implement them all.

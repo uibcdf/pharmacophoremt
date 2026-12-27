@@ -4,6 +4,23 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
 [current checkpoint](checkpoint.md) records the next action. The earlier workspace
 transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
+## Priorities after the scientific review — 2026-12-27
+
+The [review](pharmacophore_strategy.md) and [capability map](capability_inventory.md#capability-review--2026-12-27)
+apply the [accepted 0.x milestones](#accepted-destination-a-mature-pre-10-0x)
+to the current source. PharmacophoreMT develops testable hypotheses,
+feature alignment and interpretable screening. BindingMT owns docking.
+
+| Priority | Next decision | Evidence needed |
+| --- | --- | --- |
+| 1. Classical modeling and validation | Does an extra site improve selection on [fixed CDK2 poses](pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses)? | Recover the original choices and denominators, isolate position and direction, report paired gains and losses. Require independent evidence before changing a public score. |
+| 2. Guided and expert workflows | Can a newcomer build, revise, screen and validate a query and explain the result? | Equivalent settings and outcomes after resume, complete accounting for failures, inspection in Python and the PharmacophoreMT panel under Add-ons, and separate first-time observations. |
+| 3. BindingMT interoperability | Can we [annotate existing poses](pharmacophore_strategy.md#order-of-work-and-acceptance) without moving them? | Verify coordinate and atom identities, replay assignments and keep original ranks and missing records before testing filters or rescoring. |
+
+Continue assay qualification, provider-owned collections, measured reuse and
+installed delivery under their existing criteria. These priorities reserve
+no version or release date.
+
 ## Applied pilot after the pause — 2026-12-26
 
 The [first applied notebook](../docs/content/cookbook/lysozyme_pose_selection.ipynb)
@@ -83,9 +100,9 @@ with either orientation at 1.5 Å. [Allowing both motions](receptor_ensemble_scr
 reaches 2 Å at 1,297 indices, including 869 beyond either
 motion alone. With the current tilts, all twelve
 compounds can clear both proteins within 2 Å at a 1.5 Å center
-limit. This required crystal information. Next [compare center
-and turn schedules](pose_inspection_plan.md#next-test-at-96-placements)
-without the reference ligand during generation or selection.
+limit. This required crystal information. The [proposed center
+and turn comparison](pose_inspection_plan.md#next-test-at-96-placements)
+is deferred while we evaluate hypotheses on the archived poses.
 Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·

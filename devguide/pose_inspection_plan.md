@@ -8,6 +8,9 @@ and native score contracts are unchanged. The original plan and
 [choices before readback](#choices-before-reference-readback--2026-12-26)
 are followed by the [outcome](#outcome-and-next-control).
 
+The current proposal [compares hypotheses on fixed CDK2 poses](#comparing-hypotheses-on-fixed-cdk2-poses).
+Earlier plans and readbacks below retain their original order.
+
 ## Question
 
 Does prioritizing a donor contact seen in two receptor structures help
@@ -1444,6 +1447,10 @@ at 32 fitted centers. Other translations remain open there.
 
 ### Next test at 96 placements
 
+**Deferred on 2026-12-27.** This proposal changes the population of poses.
+The [fixed comparison](#comparing-hypotheses-on-fixed-cdk2-poses) comes first.
+Review any future site sampling with BindingMT. The original design follows.
+
 Start with the 1.5 Å tilted arm, where the five frozen choices
 miss every compound despite the geometric result. For each of the
 96 indices keep the conformer, ring and tilt unchanged. Compare
@@ -1462,3 +1469,101 @@ five. Retain short lists, gains and losses. Report both index
 counts and compounds. Keep the joint protein check separate.
 Prior results informed the design, so even without crystal
 access during generation this remains a retrospective panel.
+
+## Comparing hypotheses on fixed CDK2 poses
+
+Proposed on 2026-12-27 after the [design review](pharmacophore_strategy.md).
+Does a more specific pharmacophore move a close pose into the first five
+when the input structures and eligibility are identical? This is a
+retrospective test. We have seen the outcomes. No new order or reference
+measurement has been produced.
+
+### Recover the comparison population
+
+Start from the [transfer archive and hashes](receptor_ensemble_screening.md#second-cdk2-panel-results-and-replay--2026-12-26),
+[original choices](evidence/cdk2_transfer_choices_20261226.csv) and
+[paired outcomes](evidence/cdk2_transfer_20261226.csv). Verify the manifest,
+plan and coordinate digests before use. Keep all twelve compounds and all
+four placement schemes (original, turn, shift and combined), with 96
+structures in each file. Join by compound, scheme and `structure_index`.
+Check each structure ID, chemical state, conformer, atom map and coordinate
+system against its source. Keep the earlier four compounds, the tilt panel
+and the crystal-guided positions out of this population.
+
+Reproduce the native ATP disk decisions and 1HCK heavy-atom clearance
+of at least 1.2 Å. Keep the same eligible indices in every comparison.
+A 1HCL veto only affects secondary evidence. Reproduce the complete
+[contacts-first order](#second-cdk2-choices-before-readback--2026-12-26)
+and both archived prefixes. Stop on any disagreement. No pose generation,
+ligand fitting, change of protonation, new exclusion or docking is needed.
+
+### Separate site information from tie breaking
+
+Commit the exact queries, numerical tolerances, provider identities, score
+directions and tie rules before evaluating any new order. Keep one rule
+for all compounds. Use the same eligible structures in each file.
+
+1. **References.** Keep the original contacts-first order as the practical
+   reference. Include file order and the essential 1HCK ATP disk alone.
+   All 4,608 structures matched the disk. With structure index as the
+   final tie breaker its binary decision must reproduce eligible file order.
+2. **Geometry control.** For each matching ring compute the larger of its
+   center distance divided by 4 Å and its plane angle divided by 30°.
+   Use the smaller angle over both signs of the normal. Take the minimum
+   of these per-ring maxima. Sort ascending, then by structure index.
+   Both measurements must come from the same ring. Save all qualifying
+   ring identities, raw values and ties. The native evaluator can choose
+   another valid assignment. Preserve its record separately. This proposed
+   order tests how much information the binary disk decision discards.
+   It leaves native coverage unchanged.
+3. **Added site.** Test the disk with one optional donor–H site facing the
+   backbone O of Glu81 in **1HCK**. Require a verified recognition context
+   and [carbonyl directions](public_cached_carbonyl_generation.md) before
+   constructing complementary sites. Freeze projection distance, radius
+   and target direction from the receptor and stated assumptions. Use unit
+   weights and `min_fit_value=0`. The [evaluator](../pharmacophoremt/screening/pose_evaluation.py)
+   shares one angular tolerance across sites. Keep it at 30° to preserve
+   the disk test. Keep the two supported directions as separate complete
+   hypotheses. Give priority to poses satisfying both sites in at
+   least one hypothesis, then apply the geometry control order. Record each
+   hypothesis and the actual donor–H and ring assignments. Never combine
+   partial matches across hypotheses or proteins.
+4. **Orientation control.** Repeat step 3 with a donor sphere at each
+   corresponding center with the same radius. Compare the two to isolate
+   the effect of orientation. The original 2.5–3.5 Å oxygen distance window
+   remains a distinct contact heuristic. A verified donorless ligand such
+   as LZM gives no donor support and must retain the geometry control order.
+   Missing maps, unsupported geometry or missing required hydrogens leave
+   the affected comparison unresolved. Preserve the independent controls.
+
+### Decide what the evidence supports
+
+Freeze full orders, tied groups, explanations, failures and the first five
+eligible indices per file by digest before joining the known reference
+errors. Retain every available choice in a short list. Use the original
+symmetry-aware heavy-atom RMSD of at most 2 Å in protein-aligned coordinates.
+Check the following [baseline](../docs/content/validation/cdk2_inspection_transfer.md#where-did-the-other-38-files-lose-coverage)
+before interpreting any difference.
+
+| Stage | Files with a close pose | Close poses |
+| --- | ---: | ---: |
+| Supplied | 20 / 48 | 62 |
+| Eligible | 17 / 48 | 55 |
+| Contacts first, up to five | 10 / 48 | 11 |
+
+The primary comparison is the number of files recovered in five choices
+using the directed query versus contacts first. Also compare each successive
+control to isolate the source of a change. List every gain and loss, including
+losses among the ten current successes. Report the first close rank, the
+conditional result among the 17 recoverable files, the effect of ties at the
+cutoff and all missing decisions. Distinguish the 28 files without a close
+pose from the three that lost every close pose at clearance.
+
+Summarize by placement scheme and by compound. The four schemes reuse input
+structures. N5B accounts for four of seven recoverable misses and LZM for 35
+of 55 eligible close poses. Show results with each compound omitted in turn.
+Require independent replay of identities, orders and outcomes. Leave an
+incomplete comparison open. Record a null or adverse result as such. Take an
+added-site rule to an independent panel only if it improves on both the
+practical reference and the geometry control across more than one compound.
+A gain on this panel alone cannot justify a new public score.
