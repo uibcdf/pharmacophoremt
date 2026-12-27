@@ -1146,3 +1146,38 @@ before loading any crystal. The [offline controls](../devtools/tests/scientific/
 cover the cone and tangent convention, unit changes, matched
 transformations, empty pools and altered schedules, decisions
 and coordinates.
+
+### Tilt choices before crystal readback — 2026-12-26
+
+The [schedule](#does-tilt-help-at-96-placements) at
+`aa3baf199e89b8eee56b95a65065f5f758d3a3c1` and the driver at
+`c47cf5dfd84dea8835ebab6c79f59d1cd7b9c96f` preceded generation. For the
+first execution, the [48 lists](evidence/cdk2_tilt_choices_20261226.csv)
+are fixed before opening the reference complexes. The original
+lists agree with the [prior choices](evidence/cdk2_transfer_choices_20261226.csv)
+for all twelve compounds. Each file has 96 disk matches and at
+least five primary matches. LZ9 has exactly five in `wide_tilt`.
+
+| Placement | 1HCK eligible | With contact | Same donor in both | Unfilled places |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 332 | 38 | 23 | 0 |
+| Tilt | 289 | 24 | 14 | 0 |
+| Wide | 222 | 13 | 10 | 0 |
+| Wide and tilted | 187 | 14 | 9 | 0 |
+
+Each row covers 1,152 placements and 60 choices. The two donor
+columns count positions in the primary pool. Only the last one
+requires the same donor to qualify in both proteins.
+
+| Frozen record | SHA-256 |
+| --- | --- |
+| Transfer input manifest | `c99a0b3e49716de1022b6e522a22afb14d162bcb4f5c4e2b09a31b60453a2fdd` |
+| `freeze/plan.json` | `fcee306de17915514c2cc733f14ef8cb015583d45ca48d014de8b000af75dc3c` |
+| `original/orders.json` | `d7aca81a40912b6891b4a73efd36b61ed2a6850c4a55e1594aa9c3d70d0efb8a` |
+| `tilt/orders.json` | `a0f9516ddaf12fbc3e64030d897d27af76b21ce742b8fdd946516e04f23f20e5` |
+| `wide/orders.json` | `ec1e13121d999ae6e9f330631fb026adbd8c67cfd8010a6a964ff4b8b616fab5` |
+| `wide_tilt/orders.json` | `b5939efcdef00c89e1407fa33e382d4b272cba0ce70e3ba692e4008edcd30884` |
+| `choices.csv` | `500a2389fab2a9f676bbb6651f775cb960da7341ab916d49ae770107fcbc4b72` |
+
+For the second provider require the same plan digest and
+complete choices before measuring either set of RMSDs.
