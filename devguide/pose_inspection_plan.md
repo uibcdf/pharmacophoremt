@@ -1643,3 +1643,24 @@ orders, ties and the choices CSV with SHA-256
 `1ad9760c1e782506749d49f5ff3d225c0a1dc54bcf5356d9838d9a98478c1fca`. Use the
 [readback](../devtools/read_cdk2_fixed_sites.py) and [independent checks](../devtools/verify_cdk2_fixed_sites.py)
 only after recording the selection. Keep the retrospective interpretation.
+
+#### Numerical sensitivity after readback — 2026-12-27
+
+At `9dc7256`, [strict replay](../devtools/verify_cdk2_fixed_sites.py)
+first stopped on the original LZ5 geometry order. Its first two
+structures by ring error exchange ranks. Native arccos and an independent
+covariance-plane calculation using atan2 disagree near a perfectly
+parallel plane. The archived orders fail the exact agreement criterion.
+Keep the original comparison, its failure and its thresholds.
+
+For a separate sensitivity check, reconstruct all orders from the
+saved distances and angles, independently verify the geometry, and
+count changes in orders, ties, top-five membership, first close rank
+and coverage. Repeat ordering with a ring error of zero **only when**
+both the center distance is at most 1e-8 Å and the angle is at most
+1e-5 degrees, the numerical agreement limits declared above. Compare
+the two calculations independently under this rule. Retain ties and
+explicitly bound recovery when they span the fifth place. Report every
+disagreement at full precision. Keep the activation of this check
+separate from strict replay. This diagnostic was designed after seeing
+the results. It cannot qualify a new score.

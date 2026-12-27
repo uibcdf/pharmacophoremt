@@ -4,6 +4,13 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## CDK2 numerical check — 2026-12-27
+
+The independent plane calculation stopped at the original LZ5 order.
+The [sensitivity plan](pose_inspection_plan.md#numerical-sensitivity-after-readback--2026-12-27)
+keeps that failure visible. Next verify the frozen orders from their
+stored measurements and quantify the effect of nearly coincident rings.
+
 ## Frozen CDK2 choices — 2026-12-27
 
 All six [inspection orders](pose_inspection_plan.md#fixed-choices-before-readback--2026-12-27)
