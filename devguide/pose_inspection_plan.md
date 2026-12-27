@@ -582,3 +582,37 @@ source placement and the coordinates can change. Record best RMSD
 and first recovery rank even when the counts tie. Use symmetry-aware
 heavy-atom RMSD with the original protein fit and no ligand fit.
 Check the geometry, exclusions, orders and crystal errors independently.
+
+## Fixed budget choices before crystal readback — 2026-12-26
+
+The [driver](../devtools/compare_cdk2_placement.py) applied schedule
+`9443e80025b0d0619c82c4de8be62078712bfbaa`. Require SHA-256
+`e20ed6f6aaf303b24d0d1dacc0dd400d01682ab4213525cd85518b0d7aa36bf3`
+for `freeze/plan.json` before opening the reference complexes. This
+binds the schedule and all four order files with their ordered
+coordinate digests, contact decisions, complete orders and prefixes.
+
+All 1,536 placements match the disk. Of these, 611 pass 1HCK.
+No primary pool is empty. No pose has two nonempty disjoint donor
+sets. The full **each** and **same** orders coincide with **shared**
+in all 16 files. Below, Same in the final column repeats the five
+structure indices to its left. Read the first index for budget one.
+
+| Compound | File | Accepted | Shared | Either |
+| --- | --- | ---: | --- | --- |
+| CMG | Original | 41 | 0, 2, 9, 10, 11 | Same |
+| NW1 | Original | 37 | 7, 47, 85, 87, 93 | 7, 11, 47, 52, 76 |
+| ZIP | Original | 56 | 3, 9, 18, 26, 30 | 3, 9, 18, 19, 26 |
+| OLO | Original | 20 | 30, 36, 42, 53, 67 | Same |
+| CMG | Turn | 41 | 0, 15, 33, 42, 73 | 0, 15, 30, 33, 36 |
+| NW1 | Turn | 36 | 7, 19, 24, 35, 53 | 7, 19, 24, 32, 35 |
+| ZIP | Turn | 49 | 1, 16, 32, 43, 54 | 1, 13, 16, 32, 43 |
+| OLO | Turn | 23 | 54, 87, 89, 3, 15 | Same |
+| CMG | Shift | 43 | 0, 2, 9, 10, 11 | Same |
+| NW1 | Shift | 41 | 11, 25, 40, 45, 47 | 7, 11, 25, 40, 45 |
+| ZIP | Shift | 59 | 3, 18, 19, 29, 36 | 3, 18, 19, 29, 32 |
+| OLO | Shift | 15 | 43, 67, 6, 8, 9 | Same |
+| CMG | Combined | 43 | 0, 16, 17, 36, 46 | 0, 16, 17, 24, 27 |
+| NW1 | Combined | 37 | 14, 19, 22, 66, 50 | 14, 19, 22, 50, 66 |
+| ZIP | Combined | 53 | 1, 6, 16, 19, 24 | 1, 6, 13, 16, 19 |
+| OLO | Combined | 17 | 27, 51, 3, 12, 18 | Same |
