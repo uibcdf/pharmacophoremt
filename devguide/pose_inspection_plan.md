@@ -949,3 +949,23 @@ and protein, so a low bound alone cannot establish feasibility
 in the pocket. Keep fitted coordinates out of selection and
 the original recovery endpoint. This diagnostic uses known
 reference outcomes.
+
+### Conformer identities before the free fit — 2026-12-26
+
+The [driver](../devtools/compare_cdk2_conformers.py) uses the
+[second panel archive](receptor_ensemble_screening.md#second-cdk2-panel-results-and-replay--2026-12-26)
+under manifest SHA-256 `c99a0b3e49716de1022b6e522a22afb14d162bcb4f5c4e2b09a31b60453a2fdd`.
+For each accepted compound, use structure indices 0 through 3
+of the original InChIKey-named file in `prepared/` as the four
+conformer representatives. Compare each of its 96 structures
+and all 384 placements to its representative at index modulo
+four. Require ordered all-atom RMSD after proper rigid fitting
+at most 10⁻⁸ Å, including hydrogens.
+
+For the heavy-atom comparison, take the minimum over every
+graph automorphism, with one proper rigid fit per mapping.
+Use unrounded RMSD ≤2 Å for compatibility and original recovery.
+Use 10⁻⁸ Å absolute tolerance to check the bounds and independent
+fits. Retain the first structure index for an exact tie. Verify
+each observation against the earlier readback. Keep every
+conformer even when other indices give similar shapes.
