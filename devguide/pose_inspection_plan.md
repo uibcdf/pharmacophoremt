@@ -1047,3 +1047,30 @@ Verify against all original generated errors and both free and
 rigid fit controls. Test the disk and receptor minima at each
 retained position. A failed clearance there cannot exclude other
 placements. Preserve all search outcomes and inspection choices.
+
+### Parallel ring checks before measurement — 2026-12-26
+
+Use the [panel and conformer inputs](receptor_ensemble_screening.md#replaying-the-fitted-positions).
+The [driver](../devtools/compare_cdk2_parallel.py) uses the same
+MolSysMT rotation convention as the original placements. For the
+second direction first turn 180° about the cross product of the
+disk normal and its least aligned Cartesian axis. Positive azimuth
+follows the right hand rule about the stored disk normal.
+
+Project the difference of heavy-atom means onto the closed ball
+about the disk center. Add the squared projection residual to
+the centered mean squared error. Keep both exact grid minima
+and the coordinates of each winning placement. Limit the latter
+to 10⁻¹⁰ Å inside the radius at the boundary to absorb unit
+conversion roundoff. Require agreement between the two errors
+within 10⁻⁸ Å. Use the actual coordinates for the upper bound,
+disk, RMSD and protein decisions. Use the full radius for the
+lower bound. Take the minimum over all rings after subtracting
+each ring's own angular allowance.
+
+Keep every grid minimum and index in conformer, ring, direction,
+mapping and radius order. Resolve exact ties by the first index
+along those axes, then by the first angle. Keep the winning
+coordinates in conformer and radius order. Check both proteins
+even for positions outside the cutoff. The [local controls](../devtools/tests/scientific/test_cdk2_parallel.py)
+include a known optimum halfway between two angles across 360°.
