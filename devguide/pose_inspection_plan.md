@@ -843,3 +843,51 @@ scheme, with individual compound results. Record substitutions,
 counts and best RMSDs as secondary outcomes. Treat the four schemes
 as repeated observations per ligand. The comparison tests whether
 the observed coverage gain transfers without retuning the split.
+
+## Second CDK2 panel before placement — 2026-12-26
+
+The [comparison at c12282e](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/c12282ea28491dea9ec81bc26a496e655533c11a/devguide/pose_inspection_plan.md#testing-one-reserved-place-on-a-separate-cdk2-panel)
+fixes the two rules and the endpoint. The [source manifest](../tests/data/cdk2_transfer/sources.tsv)
+records UTC, URL, SHA-256 and path. It includes the two original receptors
+and the four earlier CCD entries for the identity check. The [intake
+table](../tests/data/cdk2_transfer/intake.tsv) records every candidate
+in acquisition order. The SHA-256 values are
+`ac6be9a899b752df1aad2cd990a95c96dd4457362473451f93d92996b861b075`
+and `fac05f59a34e02ff621f50140fe8e8cb3a21a7a890cf76c47acc8e77d3219cbf`
+respectively.
+
+This convenience sample from RCSB PDB uses author chain A. An initial
+14 complexes left few usable ligands, so intake added ten before
+generating any poses. Retain all twelve qualifying ligands in table
+order. Require the same 31 Cα positions and sequence, an unambiguous
+full-occupancy correspondence for every heavy atom by name and element,
+and distinct neutral aromatic graphs matching the CCD InChIKey.
+The archived bond reader omits stereochemistry. Exclude entries
+with assigned atom or bond stereochemistry, including 106 whose
+C3–N12 bond specifies Z despite an uninformative standard key.
+Keep the triple bond of LZM. It has no donor and should give
+identical lists. Seven deposits have partial occupancy or alternate
+positions, four more have assigned stereochemistry and 1H1P repeats
+CMG. Keep rejected inputs and all reasons.
+
+| PDB | CCD | Residue | PDB | CCD | Residue |
+| --- | --- | ---: | --- | --- | ---: |
+| 1DI8 | DTQ | 500 | 2VTL | LZ5 | 1299 |
+| 1H1Q | 2A6 | 1298 | 2VTM | LZM | 1299 |
+| 1VYZ | N5B | 300 | 2VTN | LZ7 | 1299 |
+| 1OI9 | N20 | 1298 | 2VTO | LZ8 | 1299 |
+| 1VYW | 292 | 2300 | 2VTP | LZ9 | 1299 |
+| 1W8C | N69 | 1301 | 4FKI | 09K | 301 |
+
+RDKit radius-two Morgan bit fingerprints (2,048 bits) give
+Tanimoto similarities of 0.5962 for N20 and 0.5918 for N69
+against CMG. N69 shares its Murcko scaffold with CMG. Within
+this panel LZ8 and LZ9 share a scaffold and score 0.7174. LZ5
+and LZ7 also share a scaffold. New identities do not imply
+independent series.
+
+Use 96 placements per compound per scheme. Compare the two
+five-choice lists within each file. Report all 48 pairs, with
+twelve compounds per scheme and no pooled independence assumption.
+Keep the aromatic disk, protein fits, exclusions, distance window,
+angle schedule, sorting and inclusive 2 Å endpoint fixed.
