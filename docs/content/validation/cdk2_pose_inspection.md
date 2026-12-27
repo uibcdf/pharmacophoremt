@@ -154,9 +154,60 @@ primary screen and fell within 2 Å. With 1HCL as the second receptor,
 14 of the 360 lists recovered one in five choices. All 14 recoveries
 came from the group with no qualifying contact in either receptor.
 The closest was index 1 at 209° (1.801 Å), fourth under both rules.
-This larger search leaves open what can be recovered with only 96
-placements. The [rotation record and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#donor-identity-results-and-replay--2026-12-26)
+The [rotation record and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#donor-identity-results-and-replay--2026-12-26)
 give the full counts and independent checks.
+
+## What changes with only 96 placements?
+
+**Turning OLO around its own ring center produced two poses within
+2 Å. Both passed the clash tests. Neither reached the first five.**
+Across the four compounds the original files still recovered the
+most close poses in five choices with shared donor priority.
+
+We gave each original structure index one [predetermined angle](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/9443e80025b0d0619c82c4de8be62078712bfbaa/devguide/pose_inspection_plan.md#cdk2-angle-schedule-before-placement--2026-12-26).
+**Turn** rotates the ligand in place about the selected ring center.
+**Shift** moves that center around the query axis without changing
+the ligand's orientation. **Combined** does both. Each row represents
+a separate search with the same 96 starting poses per compound,
+1HCK and 1HCL. We kept five choices per compound in each search.
+
+| Search | Within 2 Å out of 384 | Within 2 Å after 1HCK | Within 2 Å in 20 choices, shared / either | Compounds recovered in five, both rules |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 11 | 9 | 5 / 4 | 3 of 4 |
+| Turn | 12 | 12 | 2 / 2 | 2 of 4 |
+| Shift | 10 | 10 | 4 / 3 | 3 of 4 |
+| Combined | 14 | 14 | 1 / 1 | 1 of 4 |
+
+CMG was the only first-choice recovery in every search. With both
+motions, all four compounds had a close pose available. For NW1,
+ZIP and OLO the first close poses ranked eighth, tenth and eighth
+with shared donor priority. For NW1 the shift alone brought index 45
+back through the primary screen. It ranked fourth at 0.974 Å.
+
+### Why the close OLO poses were missed
+
+| Search | Best generated RMSD (Å) | Accepted by 1HCK | Close structure indices and ranks |
+| --- | ---: | ---: | --- |
+| Original | 2.174 | 20 | None |
+| Turn | 1.955 | 23 | 38 at rank 11, 62 at rank 17 |
+| Shift | 2.276 | 15 | None |
+| Combined | 1.929 | 17 | 38 at rank 8 |
+
+After the turn, three qualifying contacts took the first three
+places. Indices 38 and 62 lacked a contact in either protein and
+came eighth and fourteenth among the remaining 20 poses. With both
+motions, two contacts came first and index 38 ranked sixth among
+the remaining 15 poses. Index 62 passed
+both clash tests again, but its RMSD moved from 1.997 to 2.020 Å.
+This distinction matters when deciding whether to change generation,
+exclusions or inspection order.
+
+These four compounds and the earlier rotation results were already
+known. One schedule cannot establish a general sampling advantage.
+The [selection record](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/44a004dbe52b8601caa7295fa678e2f43d1b9df5/devguide/pose_inspection_plan.md#fixed-budget-choices-before-crystal-readback--2026-12-26),
+[compound results](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_placement_20261226.csv)
+and [independent check and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#fixed-budget-results-and-replay--2026-12-26)
+include all losses as well as gains.
 
 ## Evidence and replay
 

@@ -1,5 +1,20 @@
 # Local scientific evidence
 
+## CDK2 placement at a fixed budget — 2026-12-26
+
+The [64 comparisons](cdk2_placement_20261226.csv) use compound,
+placement and inspection order together. Each file has 96 poses.
+Generated and eligible counts repeat across the four orders. Count
+each file once when summarizing those stages. Contacts count eligible
+poses with at least one qualifying donor. The four sets of hit columns
+cover generation, primary acceptance and inspection at one and five.
+
+Structure indices start at zero. Gains and losses compare the indices
+within 2 Å against the original file under the same order and budget.
+A dash means an empty set. Ranks start at one and `none` means no
+eligible recovery. The [replay](../receptor_ensemble_screening.md#fixed-budget-results-and-replay--2026-12-26)
+rebuilds this table from the shared archive.
+
 ## Contacts made by different donors — 2026-12-26
 
 The [95 occurrences](disjoint_donors_20261226.csv) include every pose

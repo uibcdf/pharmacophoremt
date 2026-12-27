@@ -4,6 +4,24 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## CDK2 at 96 placements per compound — 2026-12-26
+
+In the [fixed-budget comparison](../docs/content/validation/cdk2_pose_inspection.md#what-changes-with-only-96-placements),
+turning OLO at fixed ring centers gives two close poses at ranks 11
+and 17. Combining the turn with a shift gives one at rank 8. Across
+all four compounds the combined change raises eligible recoveries
+from 9 to 14 but reduces recoveries in five choices per compound
+from 5 to 1 with shared priority. This is one schedule on known
+ligands. Public scoring and APIs are unchanged.
+
+The [independent verification](receptor_ensemble_screening.md#fixed-budget-results-and-replay--2026-12-26)
+covers 1,536 RMSDs and [all 64 lists](evidence/cdk2_placement_20261226.csv).
+All 176 focused tests passed under each provider. Full validation
+remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+Next [test how ties are broken](pose_inspection_plan.md#breaking-ties-within-contact-groups)
+within each contact group, holding all poses and exclusions fixed.
+
 ## Donor identity and sampling — 2026-12-26
 
 The [rotation experiment](../docs/content/validation/cdk2_pose_inspection.md#do-both-contacts-need-the-same-donor)
@@ -18,9 +36,9 @@ cover 898,560 receptor decisions and 138,240 CDK2 RMSDs. All 170 focused
 tests passed under each MolSysMT provider. Full validation remains
 [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
-Next [compare orientation schedules at 96 placements per compound](pose_inspection_plan.md#orientation-at-a-fixed-placement-budget).
 OLO reached 1.801 Å in the larger search. Its original 96 placements
-all missed 2 Å.
+all missed 2 Å. The [fixed-budget comparison](#cdk2-at-96-placements-per-compound--2026-12-26)
+uses one angle per structure index.
 
 ## Secondary receptor acceptance — 2026-12-26
 

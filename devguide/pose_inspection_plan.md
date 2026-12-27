@@ -616,3 +616,27 @@ structure indices to its left. Read the first index for budget one.
 | NW1 | Combined | 37 | 14, 19, 22, 66, 50 | 14, 19, 22, 50, 66 |
 | ZIP | Combined | 53 | 1, 6, 16, 19, 24 | 1, 6, 13, 16, 19 |
 | OLO | Combined | 17 | 27, 51, 3, 12, 18 | Same |
+
+The [results](receptor_ensemble_screening.md#fixed-budget-results-and-replay--2026-12-26)
+separate generation losses from inspection losses. Turning the ligand
+recovered OLO at fixed ring centers. Its two close poses came eighth
+and fourteenth among the poses with no qualifying donor.
+
+## Breaking ties within contact groups
+
+Next test whether the order within a priority group explains missed
+recoveries. Keep the 16 files, 611 primary matches and the original
+**shared** and **either** priority groups fixed. Compare file order
+with decreasing minimum heavy-atom separation from the protein. For
+each pose take the smaller of the two receptor minima already saved
+in angstroms. Use structure index for exact ties. Keep the contact
+groups separate and preserve all original vetoes and cutoffs.
+
+Before joining errors, freeze the resulting orders and the number
+of places left for each group at budgets one and five. For each
+compound report gains, losses, best RMSD, first recovery rank and
+the range of recoveries possible by permuting only ties in the
+original groups. Include cases where even the most favorable order
+cannot help. Higher separation could favor positions outside the
+pocket. Treat this as a diagnostic on known outcomes, with no change
+to the public score or defaults.

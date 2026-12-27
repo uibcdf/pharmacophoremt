@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Fixed CDK2 placement budget — 2026-12-26
+
+The [comparison receipt](../receptor_ensemble_screening.md#fixed-budget-results-and-replay--2026-12-26)
+records the molecular replay and 176 selected tests per provider
+for driver revision `44a004dbe52b8601caa7295fa678e2f43d1b9df5`.
+The final skipped Forgejo batch including documentation still needs
+full source and installed coverage through authorized manual validation
+of the exact candidate or tracked recovery after explicit resumption
+of GitHub access.
+
 ## Donor identity scan — 2026-12-26
 
 The [molecular replay](../receptor_ensemble_screening.md#donor-identity-results-and-replay--2026-12-26)

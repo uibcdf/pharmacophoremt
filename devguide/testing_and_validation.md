@@ -85,6 +85,14 @@ exercise the order split under all 5,040 permutations, empty pools,
 the difference between order and membership, contact and recovery
 boundaries, rotation in alternate units and the selection digest.
 
+The [fixed-budget replay](receptor_ensemble_screening.md#fixed-budget-results-and-replay--2026-12-26)
+reconstructs turns and shifts for all 1,536 CDK2 poses and checks
+3,072 receptor decisions, 64 orders and 128 inspection prefixes.
+The [local controls](../devtools/tests/scientific/test_cdk2_placement.py)
+cover the angular schedule, transformations in alternate units,
+ring assignment, common primary pool and rejection of altered plans
+and prefixes before reference access.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

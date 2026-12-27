@@ -51,8 +51,11 @@ reproduces the NW1 change with the clash tests alone. In 3HUA only
 donor priority changes the choices. The [rotation scan](receptor_ensemble_screening.md#donor-identity-results-and-replay--2026-12-26)
 finds 95 cases with different donors in the two proteins. Preferring
 a shared atom leaves recovery unchanged in all four CDK2 compounds.
-The larger search recovers OLO. Next [compare orientations at a fixed budget](pose_inspection_plan.md#orientation-at-a-fixed-placement-budget)
-of 96 placements per compound. Keep the native score unchanged.
+The larger search recovers OLO. At [96 placements per compound](receptor_ensemble_screening.md#fixed-budget-results-and-replay--2026-12-26),
+turning the ligands at fixed ring centers recovers OLO twice, outside
+the five choices. Combining both motions improves coverage before
+inspection but recovers only CMG within five. Next [test tie breaking](pose_inspection_plan.md#breaking-ties-within-contact-groups)
+within the existing contact groups. Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·

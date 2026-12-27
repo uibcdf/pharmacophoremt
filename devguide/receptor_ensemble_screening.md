@@ -5015,3 +5015,165 @@ optional beartype was absent. Checks ran serially on CPU 8 with one
 backend thread, nice 19, idle I/O and the limits above. Swap was unused
 and observed pressure averages were zero. No timing comparison was
 made. Full qualification remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#donor-identity-scan--2026-12-26).
+
+## Fixed budget results and replay — 2026-12-26
+
+LMMV and dprada maintain this geometric control under
+[Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The [schedule](pose_inspection_plan.md#cdk2-angle-schedule-before-placement--2026-12-26)
+at `9443e80025b0d0619c82c4de8be62078712bfbaa` precedes generation.
+The [frozen choices](pose_inspection_plan.md#fixed-budget-choices-before-crystal-readback--2026-12-26)
+and [driver](../devtools/compare_cdk2_placement.py) at
+`44a004dbe52b8601caa7295fa678e2f43d1b9df5` precede evaluation of
+the alternatives. The earlier outcomes were known. This is an
+exploratory comparison on four compounds at one target.
+
+### Which stage loses close poses?
+
+Each row uses 96 placements. Generated counts poses within 2 Å of
+the protein-aligned crystal. Eligible counts those recoveries among
+all primary matches. Best is the lowest eligible RMSD. The rank and
+five-choice columns give **shared / either**. A dash means no eligible
+recovery. Both methods have the same first-choice recovery count.
+The [complete table](evidence/cdk2_placement_20261226.csv) includes
+best indices, changes relative to the original file and both
+additional contact orders. Each and same agree with shared throughout.
+
+| Compound | File | Generated | Eligible | Best (Å) | First recovery rank | In one | In five |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| CMG | Original | 2 | 2 of 41 | 1.180 | 1 / 1 | 1 | 1 / 1 |
+| CMG | Turn | 2 | 2 of 41 | 1.146 | 1 / 1 | 1 | 1 / 1 |
+| CMG | Shift | 1 | 1 of 43 | 1.180 | 1 / 1 | 1 | 1 / 1 |
+| CMG | Combined | 3 | 3 of 43 | 1.146 | 1 / 1 | 1 | 1 / 1 |
+| NW1 | Original | 3 | 2 of 37 | 1.962 | 2 / 3 | 0 | 2 / 1 |
+| NW1 | Turn | 3 | 3 of 36 | 1.383 | 10 / 6 | 0 | 0 / 0 |
+| NW1 | Shift | 2 | 2 of 41 | 0.974 | 4 / 5 | 0 | 2 / 1 |
+| NW1 | Combined | 4 | 4 of 37 | 1.371 | 8 / 8 | 0 | 0 / 0 |
+| ZIP | Original | 6 | 5 of 56 | 0.892 | 2 / 2 | 0 | 2 / 2 |
+| ZIP | Turn | 5 | 5 of 49 | 1.150 | 3 / 4 | 0 | 1 / 1 |
+| ZIP | Shift | 7 | 7 of 59 | 0.884 | 2 / 2 | 0 | 1 / 1 |
+| ZIP | Combined | 6 | 6 of 53 | 1.216 | 10 / 13 | 0 | 0 / 0 |
+| OLO | Original | 0 | 0 of 20 | 2.174 | — / — | 0 | 0 / 0 |
+| OLO | Turn | 2 | 2 of 23 | 1.955 | 11 / 11 | 0 | 0 / 0 |
+| OLO | Shift | 0 | 0 of 15 | 2.276 | — / — | 0 | 0 / 0 |
+| OLO | Combined | 1 | 1 of 17 | 1.929 | 8 / 8 | 0 | 0 / 0 |
+
+All files matched the disk throughout. Only the original files
+lost close poses to the 1HCK veto, NW1 index 45 and ZIP index 40.
+With the shift both pass. For NW1, 45 replaces 85 among eligible
+recoveries. For ZIP, 35 leaves and 40, 43 and 46 enter. Yet ZIP
+index 9 now has no contact and drops to rank 21. With shared priority
+the next close poses after 18 are 43 and 46 at ranks six and seven.
+
+With both motions the four eligible NW1 recoveries have no donor
+contact and six contacts fill the first six places. For ZIP, 13
+poses have a shared donor. The first close one among them ranks
+tenth. For OLO the [worked case](../docs/content/validation/cdk2_pose_inspection.md#what-changes-with-only-96-placements)
+shows a different limitation. After the turn, indices 38 and 62
+(234.375° and 324.375°) recover at 1.954965 and 1.997085 Å without
+qualifying donors. With both motions 38 improves to 1.929030 Å and
+62 moves just outside the cutoff at 2.020291 Å.
+
+A descriptive check **after readback** keeps the OLO contact prefix
+fixed. The turn leaves two slots among 20 poses without contacts.
+Exactly 37 of the 190 possible pairs include a recovery. With both
+motions, 91 of 455 possible triples from 15 poses include one.
+Enumeration and the complementary count of sets with no recoveries
+agree. These are alternative choices on the same files. No inspection
+list was replaced. The [next comparison](pose_inspection_plan.md#breaking-ties-within-contact-groups)
+tests a tie break without using the reference ligand.
+
+### Placement evidence and reproduction
+
+Use the [CDK2 inputs](#cdk2-inputs-environment-and-replay) with
+their original mapping, signed disk normal, selected ring indices
+and four conformers. The driver pins the source manifest and verifies
+the individual inputs it reads. MolSysMT computes centroids, turns
+and translations. It checks the combined positions against a direct
+turn around the query axis to 10⁻⁸ Å. The native disk and original
+receptor checks run on each saved file. All 16 files and their
+prefixes are checked against the frozen plan before crystal readback.
+The original choices and RMSDs reproduce the earlier study.
+
+The separate `verify.py` verifies the source manifest and all files.
+It reconstructs the query from ATP and the protein alignments from
+the mmCIF atom tables, derives ring centers from the selected atoms
+and uses SciPy rotation vectors to check all positions. It checks
+contacts against explicit hydrogens, heavy-atom minima with a separate
+tree search, full orders by stable sorting and crystal RMSDs over
+both allowed atom mappings without ligand fitting. It verifies 3,072
+receptor decisions, 64 lists, 128 prefixes and 1,536 RMSDs. Maximum
+absolute differences in coordinates, minima and RMSDs are all below
+2 × 10⁻¹³ Å at a tolerance of 10⁻⁸ Å. No compounds failed.
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-placement-20261226.OE656XVP/SHA256SUMS` (78 files) | `ae6cdb730651ff2113f2f1574f442ce382ee570e5802d63a081693a066041d58` |
+| `freeze/plan.json` | `e20ed6f6aaf303b24d0d1dacc0dd400d01682ab4213525cd85518b0d7aa36bf3` |
+| `readback/original/results.json` | `969d22ca84ed0a16734f6a414384fec43efba191db90ed44e7f550d82dd9f3e9` |
+| `readback/turn/results.json` | `1d91c613ea2868904d554ee8e7778330c1926d820e29b24187ce4d00de3d4977` |
+| `readback/shift/results.json` | `7678ba95e73b96fc2ac5fecce8e1abb7d4540c99c7c6bc28d2896a475e3d2772` |
+| `readback/combined/results.json` | `1a3470b498a07ce535c0d5da45615532c58b7f22a2949d5bf127ddf98ec2264e` |
+| `recovery.csv` | `e03b7d40ff655f60961e610f31fc702efc6a5ed5280a77e929da3475f4ed7224` |
+
+Start at the checkout root in `MolI_dev@3.14` with a fresh absolute
+directory in `scratch`. Check CPU availability and memory pressure on
+Ixtlilton first. Replay reproduced the plan, orders, results,
+verification text and CSV byte for byte.
+
+```bash
+set -eu
+data=/fast_data_2/MolI/pharmacophoremt/local_data
+study="$data/phmt-cdk2-placement-20261226.OE656XVP"
+(
+    cd "$study"
+    echo "ae6cdb730651ff2113f2f1574f442ce382ee570e5802d63a081693a066041d58  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export BLIS_NUM_THREADS=1 RAYON_NUM_THREADS=1 NUMBA_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export MALLOC_ARENA_MAX=2 PYTHONDONTWRITEBYTECODE=1
+run_inspection() {
+    timeout -k 5s 180s taskset -c 8 nice -n 19 ionice -c 3 \
+        prlimit --as=3221225472:3221225472 --cpu=150:165 --core=0:0 -- "$@"
+}
+run_selection() {
+    timeout -k 5s 250s taskset -c 8 nice -n 19 ionice -c 3 \
+        prlimit --as=3221225472:3221225472 --cpu=210:225 --core=0:0 -- "$@"
+}
+out="${scratch:?}/placement"
+mkdir "$out"
+run_selection python -B -m devtools.compare_cdk2_placement select "$data" "$out/freeze"
+cmp "$out/freeze/plan.json" "$study/freeze/plan.json"
+run_inspection python -B -m devtools.compare_cdk2_placement readback "$data" "$out/readback" \
+    --selection "$out/freeze" --digest e20ed6f6aaf303b24d0d1dacc0dd400d01682ab4213525cd85518b0d7aa36bf3
+for arm in original turn shift combined; do
+    cmp "$out/freeze/$arm/orders.json" "$study/freeze/$arm/orders.json"
+    cmp "$out/readback/$arm/results.json" "$study/readback/$arm/results.json"
+done
+run_inspection python -B "$study/verify.py" "$data" "$out" > "$out/verification.txt"
+cmp "$out/verification.txt" "$study/verification.txt"
+cmp "$out/recovery.csv" "$study/recovery.csv"
+cmp "$out/recovery.csv" devguide/evidence/cdk2_placement_20261226.csv
+```
+
+The initial active selection passed on molecular systems. A synthetic
+XYZ test then exposed a missing atom selection in the geometry check.
+Explicit atom access fixed it. See `trial-tests.log` and `local-tests.log`.
+The isolated provider produced identical choices with the corrected
+driver before readback. The active replay above used the corrected
+driver too. Both selections captured 11 Ackredit items and 15 uses
+in `freeze/attribution.json` under the respective run directories.
+Each `readback/attribution.json` records the direct RDKit CalcRMS use.
+
+All 176 focused tests including [six placement controls](../devtools/tests/scientific/test_cdk2_placement.py)
+passed under active MolSysMT `942c8483cfcd63ad5dc864c6caf76323359f27c1`
+and isolated `cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09`. Both gave
+identical results. See `environment.txt`, `source-checks.txt` and
+the provider logs for import origins, native hashes and selectors.
+Editable labels predate the sources. Python was 3.14.10 and optional
+beartype was unavailable. Heavy checks ran serially with one backend
+thread on CPU 8 at nice 19, idle I/O and the limits above. Observed
+memory pressure averages and swap use were zero. No benchmark,
+predictive or installed-package qualification follows. Full checks
+remain [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fixed-cdk2-placement-budget--2026-12-26).
