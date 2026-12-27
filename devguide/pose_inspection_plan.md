@@ -640,3 +640,53 @@ original groups. Include cases where even the most favorable order
 cannot help. Higher separation could favor positions outside the
 pocket. Treat this as a diagnostic on known outcomes, with no change
 to the public score or defaults.
+
+## Contact groups and choices before readback — 2026-12-26
+
+Use the [16 fixed files](receptor_ensemble_screening.md#fixed-budget-results-and-replay--2026-12-26)
+under the protocol at `cf487c762ca5b28324c0d44c4875b0482fe11976`.
+The [driver](../devtools/compare_cdk2_ties.py) preserves primary
+eligibility. Even a secondary veto contributes its actual minimum
+distance to the tie break. Compare full precision in angstroms.
+No two minima tie within a group here.
+
+Both MolSysMT environments gave the same `orders.json`. Require
+SHA-256 `552ba10464b41b6b1002e1817019cce412ba3bc95e8d6be82985d995ac1ae2e0`
+before joining the archived crystal errors. The file contains both
+full orders and both allocations at budgets one and five for each
+method. Of 32 comparisons, 28 change first choice. All change the
+ordered first five and 29 change membership.
+
+The table shows the five slots and structure indices after breaking
+ties by separation. **Shared** allocates places to common donors,
+other contacts and the remaining matches. **Either** allocates them
+to contacts and remaining matches. The first available group takes
+the single slot at budget one. The earlier [file order](#fixed-budget-choices-before-crystal-readback--2026-12-26)
+uses identical allocations.
+
+| Compound | File | Shared slots | Shared indices | Either slots | Either indices |
+| --- | --- | --- | --- | --- | --- |
+| CMG | Original | 5/0/0 | 9, 25, 0, 36, 76 | 5/0 | 9, 25, 0, 36, 76 |
+| NW1 | Original | 5/0/0 | 85, 7, 87, 93, 47 | 5/0 | 85, 7, 87, 93, 47 |
+| ZIP | Original | 5/0/0 | 18, 9, 36, 30, 33 | 5/0 | 18, 9, 36, 30, 33 |
+| OLO | Original | 5/0/0 | 53, 67, 30, 36, 42 | 5/0 | 53, 67, 30, 36, 42 |
+| CMG | Turn | 5/0/0 | 91, 0, 42, 33, 15 | 5/0 | 91, 0, 42, 33, 15 |
+| NW1 | Turn | 5/0/0 | 81, 64, 19, 7, 24 | 5/0 | 81, 37, 64, 19, 7 |
+| ZIP | Turn | 5/0/0 | 82, 32, 65, 16, 1 | 5/0 | 82, 32, 65, 16, 1 |
+| OLO | Turn | 3/0/2 | 54, 87, 89, 25, 74 | 3/2 | 54, 87, 89, 25, 74 |
+| CMG | Shift | 5/0/0 | 9, 27, 64, 0, 63 | 5/0 | 75, 9, 27, 64, 51 |
+| NW1 | Shift | 5/0/0 | 85, 25, 75, 40, 93 | 5/0 | 85, 25, 75, 40, 93 |
+| ZIP | Shift | 5/0/0 | 18, 56, 43, 36, 46 | 5/0 | 18, 56, 43, 36, 46 |
+| OLO | Shift | 2/0/3 | 43, 67, 30, 55, 90 | 2/3 | 43, 67, 30, 55, 90 |
+| CMG | Combined | 5/0/0 | 64, 16, 88, 36, 0 | 5/0 | 64, 16, 88, 36, 0 |
+| NW1 | Combined | 4/1/0 | 66, 22, 19, 14, 89 | 5/0 | 66, 22, 19, 14, 89 |
+| ZIP | Combined | 5/0/0 | 65, 48, 24, 64, 1 | 5/0 | 65, 48, 24, 58, 82 |
+| OLO | Combined | 0/2/3 | 51, 27, 25, 44, 40 | 2/3 | 51, 27, 25, 44, 40 |
+
+For a group of size `n` with `h` recoveries and `s` inspection slots,
+the count ranges from `max(0, s − (n − h))` to `min(s, h)`. Sum these
+bounds across the fixed groups. In the first group with a recovery,
+the first possible rank is one plus the size of all earlier groups.
+The latest adds the number of misses in that group. Leave the rank
+absent if no eligible pose recovers. Gains and losses refer to the
+indices within 2 Å that enter or leave each inspection prefix.
