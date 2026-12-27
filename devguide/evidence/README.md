@@ -1,5 +1,36 @@
 # Local scientific evidence
 
+## CDK2 turns at frozen centers — 2026-12-27
+
+Join the [turn comparison](cdk2_turns_20261227.csv) to the
+[original errors](cdk2_tilt_20261226.csv) and [translation
+bounds](cdk2_tilt_centers_20261226.csv) by compound and placement.
+Each row covers 96 starting positions. The four disjoint counts
+give the positions within 2 Å by a turn alone, by a translation
+alone, by either separately or by neither. The first two counts
+exclude indices in `both`. No protein filter enters this partition.
+The best index minimizes the error after a turn. Disk, primary
+(1HCK), secondary (1HCL) and joint indices refer to that minimum
+at each position. A dash denotes an empty list.
+
+Add the zero-based `structure_index` to join the [273 close
+minima](cdk2_turn_minima_20261227.csv). The conformer, rotation
+ring and mapping indices refer to the four original conformers,
+the prepared ring list and the archived graph permutations.
+The matched ring can differ. Turns use radians about the signed
+MolSysMT plane normal. All RMSDs and minimum distances use Å.
+A clearance flag of 1 means a minimum separation of at least
+1.2 Å. Classification uses unrounded measurements.
+
+The [65 alternate checks](cdk2_turn_clearance_20261227.csv)
+cover each minimum failing one or both clearances exactly once.
+`tested` counts evaluated arc midpoints. A witness gives a
+single turn relative to the original position that passes all
+checks. An exclusion covers the whole circle. A dash denotes
+an unavailable witness measurement. The [replay](../receptor_ensemble_screening.md#cdk2-turns-at-frozen-centers--2026-12-27)
+retains coordinates, nearest pairs, all turn minima and detached
+attribution. These diagnostic positions never enter inspection.
+
 ## CDK2 tilt at 96 placements — 2026-12-26
 
 Join the [choices fixed before readback](cdk2_tilt_choices_20261226.csv),

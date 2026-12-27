@@ -1323,3 +1323,43 @@ unresolved result after 17 levels or before a level with more
 than 128 arcs. Independently check witnesses and exclusions using
 the angles where a squared RMSD or squared pair distance reaches
 its threshold. No alternate angle enters the five choices.
+
+### What the turns establish
+
+At 1.5 Å both orientations at 292 index 86 admit a close turn
+that clears both proteins. LZ9 needs a different center for
+the known parallel translation at index 7. For 2A6 and N20
+neither motion alone reaches 2 Å. A failed clearance at the
+best angle excluded 65 minima from the joint check, yet 36
+of those starting positions admit another common angle. The
+[verified tables](receptor_ensemble_screening.md#cdk2-turns-at-frozen-centers--2026-12-27)
+keep every outcome. Keep the existing score and inspection
+budget. A crystal-guided angle cannot be used in selection.
+
+## Do the sampled planes permit a turn and a translation together?
+
+The 4,180 starting positions where neither motion suffices
+on its own still admit both motions together as a test. First
+resolve whether any sampled planes work for 2A6 and N20.
+Use 292 and LZ9 as controls, then report the whole panel.
+Keep each scheduled ring, normal direction, conformer, mapping
+set and center limit. The original six degrees of freedom of a
+rigid ligand are restricted here to one turn and a translation
+inside the center ball.
+
+Use a full-circle angular grid and project the ideal center
+onto the ball at each angle as in the [parallel comparison](receptor_ensemble_screening.md#cdk2-parallel-ring-limits--2026-12-26).
+Bound the gaps with the heavy-atom displacement to the nearest
+grid angle at unchanged translation. Include the zero turn
+and the [best fixed-center turn](#turn-comparison-protocol--2026-12-27)
+as controls. The combined minimum must be no worse than either
+separate minimum and no better than the free fit. Deduplicate
+equivalent parallel scans only after checking conformer, ring
+and direction. Preserve per-index counts and any unresolved cases.
+
+Independently reconstruct the bounds and screen the attaining
+positions. A clash there leaves clearance elsewhere open. Keep
+this test separate from the five choices. If the sampled planes
+exclude 2A6 or N20 even with both motions, revisit the direction
+schedule. If they work, test a finite allocation of centers and
+turns with the original budget and no crystal access.

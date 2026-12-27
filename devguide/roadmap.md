@@ -77,8 +77,11 @@ At [96 placements](receptor_ensemble_screening.md#cdk2-tilt-at-96-placements--20
 the sampled tilts lose three compounds in five choices at 1.5 Å
 and change none at 4 Å. Moving only the center cannot reach 2 Å
 for 2A6, N20 or 292 with these orientations. The [turn diagnostic](pose_inspection_plan.md#turn-comparison-protocol--2026-12-27)
-finds 273 close minima. Check the [65 vetoes](pose_inspection_plan.md#another-angle-after-a-veto--2026-12-27)
-for a common angle that clears both proteins.
+finds 273 close minima. A [common angle for both proteins](receptor_ensemble_screening.md#cdk2-turns-at-frozen-centers--2026-12-27)
+exists for 244 of these positions, including 292 at index 86
+with either orientation at 1.5 Å. Next [test both motions
+together](pose_inspection_plan.md#do-the-sampled-planes-permit-a-turn-and-a-translation-together)
+to distinguish the sampled planes from the choice of centers and turns.
 Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·

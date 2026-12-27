@@ -160,6 +160,18 @@ attributions. The [five table tests](../devtools/tests/scientific/test_cdk2_tilt
 check the unchanged arm, eligibility, ranks, gains and losses,
 translation limits and reported counts without the shared files.
 
+The [turn replay](receptor_ensemble_screening.md#cdk2-turns-at-frozen-centers--2026-12-27)
+uses projected correlations to check 21,504 mapping minima.
+The [eight controls](../devtools/tests/scientific/test_cdk2_turns.py)
+cover mapping changes, tilted axes, zero turns, constant errors,
+cutoffs, non-default units, selected indices and archive integrity.
+The [five clearance controls](../devtools/tests/scientific/test_cdk2_turn_clearance.py)
+cover a narrow angular interval, a tangency, inconsistent
+clearances, full witness checks and source pairing. The
+[five table checks](../devtools/tests/scientific/test_cdk2_turn_tables.py)
+reconcile the two motions, every close minimum and all alternate
+outcomes with the frozen tables using only the standard library.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

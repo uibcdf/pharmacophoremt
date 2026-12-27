@@ -6332,3 +6332,163 @@ not measure performance, binding or activity.
 The active replay from the shared selection reproduced the
 choices, measured errors, bounds, tables, verification report
 and three bibliographies byte for byte.
+
+## CDK2 turns at frozen centers — 2026-12-27
+
+LMMV and dprada maintain this [geometric control](../docs/content/validation/cdk2_inspection_transfer.md#can-a-turn-alone-recover-a-missed-pose)
+under [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The [transfer panel](#second-cdk2-panel-results-and-replay--2026-12-26)
+provides the prepared structures and the [original deposits](../tests/data/cdk2_transfer/sources.tsv).
+The [free fits](#cdk2-conformer-results-and-replay--2026-12-26)
+provide graph permutations and lower bounds. Both providers read
+the identical set of 48 files from the editable branch of the
+[tilt comparison](#cdk2-tilt-at-96-placements--2026-12-26).
+We checked all three input manifests and their contents first.
+Keep their original run identities and review changes to inputs,
+geometry, thresholds or providers under a new run identity.
+
+### Separating two motions
+
+The [turn protocol](pose_inspection_plan.md#turn-comparison-protocol--2026-12-27)
+and [driver](../devtools/compare_cdk2_turns.py) at
+`86a3f317c10f9db83e13d87673f9fcac260ee140`
+preceded this calculation. The crystal coordinates and translation
+results were already known. No inspection list changed.
+
+Of 4,608 [starting positions](evidence/cdk2_turns_20261227.csv),
+29 were within 2 Å. A turn reached this threshold at 273 indices
+and a translation at 216. Before protein checks, only a turn
+worked at 212 indices, only a translation at 155, either
+independently at 61 and neither at 4,180. All 29 original
+recoveries belong to the 61. Only 292 among the four earlier
+misses reached the cutoff by turning. Its two qualifying positions
+share structure index 86 and conformer index 2.
+
+All [273 turn minima](evidence/cdk2_turn_minima_20261227.csv)
+met the disk condition. At 90 positions the assignment used
+another ring. The rotation still used the original scheduled ring.
+Of the 273, 226 cleared 1HCK, 213 cleared 1HCL and 208 cleared both.
+After seeing the vetoes we specified a [separate check](pose_inspection_plan.md#another-angle-after-a-veto--2026-12-27)
+and committed the [alternate turn driver](../devtools/compare_cdk2_turn_clearance.py)
+at `6e0b4451a3158ae1bf396d3779600e5989962d32` before measuring it.
+
+Of the [65 vetoed minima](evidence/cdk2_turn_clearance_20261227.csv),
+36 starting positions admit another angle within 2 Å and clear of
+both proteins. The other 29 admit no such angle. No case exhausted
+the budget. Across 2,354 evaluated midpoints the largest individual
+search used 82. The only added compound within a search was LZ8 at
+wide parallel index 4. The new joint count of 244 describes possible
+positions with crystal information. The original 1HCK eligibility
+and five choices remain frozen. Binding, activity, performance and
+the result of changing both center and angle remain unmeasured.
+
+### Independent verification of the turns
+
+`verify.py` rereads the CCD and structure deposits, aligns the
+protein cores and derives the ATP disk from the adenine ring.
+It reconstructs the graph symmetries, checks the zero angles and
+projects each ideal center onto the appropriate ball. For turns,
+it projects the heavy-atom coordinates onto a complex plane
+perpendicular to the scheduled ring axis. The argument of the
+complex correlation gives the optimum for each mapping. It
+checks 21,504 mapped minima, verifies the winning turns, rechecks
+the disk rings and locates both nearest pairs by spatial trees.
+The largest differences in RMSD, coordinates and minimum
+separations were below 2.1 × 10⁻¹³ Å.
+
+`verify_clearance.py` checks the 65 alternate outcomes by an
+independent calculation. For every mapping and every potentially
+blocking pair, the squared error or distance is a constant plus
+a cosine and a sine term. The verifier relaxes the inequalities
+by 1e-9 Å² for an exclusion check, evaluates the 15,878 roots,
+the circle boundary and an interior point in every interval,
+and confirms all 29 exclusions. It reconstructs all 36 passing
+angles and checks each against the original thresholds, all
+4,732 protein atoms, both closest pairs and the disk.
+Differences were below 8 × 10⁻¹⁴ Å. Both verifiers met the
+1e-8 Å tolerance and agreed exactly on the classifications.
+
+Ackredit retained nine items and 15 uses per calculation per
+provider in the corresponding `attribution.json`. These include
+the direct MolSysMT plane, rotation and distance calls and the
+software and assignment criterion used by the pose evaluator.
+Separate readers verified the detached references and rendered
+the bibliographies without changing session credit. The original
+preparation and alignment attributions remain with their inputs.
+
+### Turn artifacts and checks
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-turn-20261227.cXSn31O4/SHA256SUMS` (62 files) | `eafb03855ba0733426d0b4c42cdb2bbd3751ffaa9dc07d6650e7e73641204af1` |
+| `editable/results.json` and `pinned/results.json` | `26ca5245392a108fbbfe415f50584e45467c4fb69a3c28f06ba70513cceb9365` |
+| `alternate-editable/results.json` and `alternate-pinned/results.json` | `e29a9b63647900e1bc842f40519b262044ecf93aaa80673c2493f3f2f583bba4` |
+| `verify-editable/turns.csv` and `verify-pinned/turns.csv` | `bb383811508d20a265e4327c2c6b411b0032b4dbecbe66c45536d3ed1d3b3f5d` |
+| `verify-editable/minima.csv` and `verify-pinned/minima.csv` | `612510b311d1011eb507d7830993007c4f21ae962d1542969e7ef0515ae761d9` |
+| `verify-editable/clearance.csv` and `verify-pinned/clearance.csv` | `2533bf50d4a13150345f5f6fa3a54f559c94f12e2f8b481f0ddf8bdaca1290fd` |
+| `verify.py` | `42c87c9307483b7c6a2639c457077ca26ce9f75b3272d9f113efb961231e2291` |
+| `verify_clearance.py` | `3c79e544f744a74ffc713bb3fe98d8da92e33e45e69103c09391c4ef54740bc7` |
+
+In `MolI_dev@3.14`, Python 3.14.10 imported the checkout.
+Editable MolSysMT `942c8483cfcd63ad5dc864c6caf76323359f27c1`
+and isolated `cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09`
+produced identical scientific result files, CSVs and verification
+reports. The editable labels predate the sources. See
+`environment.txt` for source revisions, native hashes and
+resource settings, and `editable.env` and `pinned.env` for origins.
+The serial checks used CPU 8, one backend thread, nice 19, idle
+I/O, a 3 GiB address-space limit and disabled core dumps.
+The alternate driver used 440/475 CPU seconds and 540 wall
+seconds as limits. The other checks used 150/165 CPU seconds
+and 180 wall seconds. Observed memory pressure averages and
+swap use were zero.
+
+All 247 selected tests including the [turn controls](../devtools/tests/scientific/test_cdk2_turns.py)
+passed per provider, followed by the [five alternate checks](../devtools/tests/scientific/test_cdk2_turn_clearance.py)
+and [five offline table checks](../devtools/tests/scientific/test_cdk2_turn_tables.py).
+See `source-checks.txt` for the commands and test selectors.
+Optional beartype was absent. The existing profile's `pip check`
+reported missing `openff-forcefields`, `openff-nagl` and
+`openff-nagl-models` for `openff-toolkit` 0.19.1. This control
+uses none of those routes. Dependency closure and [full validation](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-turns-at-frozen-centers--2026-12-27)
+remain open.
+
+### Replaying the frozen-center turns
+
+Use fresh scratch, the environment, thread limits, `run_inspection`
+and `run_panel` from the [second panel setup](#replaying-the-second-panel).
+Verify the three input archives as in `source-checks.txt`.
+The following editable replay from the shared archive reproduced
+both results, all three tables, both reports and both detached
+bibliographies byte for byte. For both providers use the complete
+`source-checks.txt` with `receipt` set to the checked run directory.
+Follow the [cleanup workflow](validation_collection.md#run-scratch-and-cleanup).
+
+```bash
+study="$PHMT_DATA_ROOT/phmt-cdk2-transfer-20261226.Pkb6jSRn"
+fits="$PHMT_DATA_ROOT/phmt-cdk2-conformers-20261226.UzC3Fzb6"
+tilt="$PHMT_DATA_ROOT/phmt-cdk2-tilt-20261226.qn1eujxB"
+receipt="$PHMT_DATA_ROOT/phmt-cdk2-turn-20261227.cXSn31O4"
+(
+    cd "$receipt"
+    echo "eafb03855ba0733426d0b4c42cdb2bbd3751ffaa9dc07d6650e7e73641204af1  SHA256SUMS" | sha256sum --check
+    run_inspection sha256sum --check --quiet SHA256SUMS
+)
+out="$S/turns"
+mkdir "$out"
+run_inspection python -B -m devtools.compare_cdk2_turns "$study" "$fits" "$tilt" "$out/minimum"
+cmp "$out/minimum/results.json" "$receipt/editable/results.json"
+run_inspection python -B "$receipt/verify.py" "$study" "$fits" "$tilt" "$out/minimum" "$out" > "$out/verification.txt"
+run_panel python -B -m devtools.compare_cdk2_turn_clearance "$study" "$fits" "$tilt" \
+    "$out/minimum/results.json" "$out/alternate"
+cmp "$out/alternate/results.json" "$receipt/alternate-editable/results.json"
+run_inspection python -B "$receipt/verify_clearance.py" "$study" "$fits" "$tilt" \
+    "$out/minimum" "$out/alternate" "$out" > "$out/alternates.txt"
+for name in turns.csv minima.csv clearance.csv verification.txt alternates.txt turns.bib clearance.bib
+do
+    cmp "$out/$name" "$receipt/verify-editable/$name"
+done
+cmp "$out/turns.csv" devguide/evidence/cdk2_turns_20261227.csv
+cmp "$out/minima.csv" devguide/evidence/cdk2_turn_minima_20261227.csv
+cmp "$out/clearance.csv" devguide/evidence/cdk2_turn_clearance_20261227.csv
+```

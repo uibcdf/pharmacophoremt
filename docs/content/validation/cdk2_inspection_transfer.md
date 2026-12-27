@@ -291,6 +291,86 @@ apply to this panel and this deterministic schedule. The results
 give no reason to replace all parallel placements with these
 tilted ones. Other angular schedules remain untested.
 
+## Can a turn alone recover a missed pose?
+
+**Of the four earlier misses, only 292 reached 2 Å by turning at a
+fixed center.** At structure index 86, a 100.74° turn about the
+parallel ring normal reduced its RMSD from 8.224 to 1.978 Å.
+With the tilted ring at the same center, a 97.84° turn reduced it
+from 8.132 to 1.955 Å. Both positions matched the ATP disk and
+cleared both proteins.
+
+For each of the 4,608 placements in the tilt comparison, we
+held the selected ring center and plane fixed and tried the
+full circle about its normal. We used the crystal to find the
+best turn across all equivalent heavy-atom mappings. **These
+angles are diagnostic.** They were unavailable when we chose
+the five poses for inspection.
+
+| Compound | 1.5 Å, parallel | 1.5 Å, tilted | 4 Å, parallel | 4 Å, tilted |
+| --- | ---: | ---: | ---: | ---: |
+| 2A6 | 2.340 | 2.101 | 2.762 | 2.421 |
+| N20 | 2.445 | 2.777 | 2.596 | 3.165 |
+| 292 | 1.978 | 1.955 | 2.327 | 2.252 |
+| LZ9 | 2.207 | 2.631 | 2.393 | 2.403 |
+
+The table shows the best RMSD in Å across each set of 96
+starting positions. For **LZ9** a different center can reach
+the threshold with a parallel ring at index 7, before checking
+clearance. For **2A6 and N20**, neither motion alone reached
+the threshold anywhere in these four searches.
+
+### Turning or moving the center
+
+Each row partitions 1,152 starting positions before protein
+checks. The [two independent calculations](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_turns_20261227.csv)
+keep the center fixed for a turn and the orientation fixed for
+a translation. “Either” means that each motion by itself can
+reach 2 Å from the same starting position.
+
+| Center limit and orientation | Turn only | Translation only | Either | Neither |
+| --- | ---: | ---: | ---: | ---: |
+| 1.5 Å, parallel | 96 | 22 | 29 | 1,005 |
+| 1.5 Å, tilted | 76 | 18 | 24 | 1,034 |
+| 4 Å, parallel | 22 | 63 | 4 | 1,063 |
+| 4 Å, tilted | 18 | 52 | 4 | 1,078 |
+
+With the smaller limit, more positions benefited from turning.
+With the wider limit, more benefited from translating. The
+wide searches also start farther from the disk center.
+
+### Does the closest turn clear both proteins?
+
+All [273 close minima](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_turn_minima_20261227.csv)
+matched the disk. At the minimum RMSD, 226 cleared 1HCK, 213
+cleared 1HCL and 208 cleared both. We revisited the other 65
+positions to ask whether one angle could meet the 2 Å cutoff
+and keep every heavy-atom pair at least 1.2 Å apart in both
+proteins. This additional check leaves the original 1HCK
+eligibility rule unchanged.
+
+| Center limit and orientation | Within 2 Å | Clear both at minimum | Additional positions at another angle | Clear both at some angle |
+| --- | ---: | ---: | ---: | ---: |
+| 1.5 Å, parallel | 125 | 97 | 19 | 116 |
+| 1.5 Å, tilted | 100 | 77 | 11 | 88 |
+| 4 Å, parallel | 26 | 19 | 4 | 23 |
+| 4 Å, tilted | 22 | 15 | 2 | 17 |
+
+[Another angle worked](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_turn_clearance_20261227.csv)
+in 36 cases, bringing the total to **244 starting positions**.
+The other 29 admit no common angle under these constraints.
+Only one additional compound in one search gained a joint
+match. For **LZ8** at parallel index 4 with the 4 Å center
+limit, the closest turn gave 1.861 Å RMSD but left a 0.662 Å
+separation in 1HCL. Another turn gave 1.983 Å RMSD and
+separations of 1.419 Å in 1HCK and 1.321 Å in 1HCL.
+
+The [December 27 replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#cdk2-turns-at-frozen-centers--2026-12-27)
+checks both calculations independently. These results describe
+what is geometrically possible with these centers and planes.
+They do not measure the chance of finding such angles without
+the crystal.
+
 ## How to interpret this comparison
 
 We retained twelve of 24 candidates from the [PDB archive](https://www.rcsb.org/pages/policies).
@@ -305,7 +385,8 @@ We generated four conformers with explicit hydrogens per ligand from
 the Chemical Component Dictionary. We reused the [ATP disk, protein
 fits and Glu81 distance test](cdk2_pose_inspection.md#how-the-test-was-set-up)
 and the [four placement schemes](cdk2_pose_inspection.md#what-changes-with-only-96-placements).
-All 4,608 poses matched the disk. Of these, 1,372 passed the 1HCK
+All 4,608 poses in the original transfer panel matched the disk.
+Of these, 1,372 passed the 1HCK
 exclusion test. Either receptor can contribute a donor contact after
 its own exclusion test. We kept both minimum distances for ordering.
 

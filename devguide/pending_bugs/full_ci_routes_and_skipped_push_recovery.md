@@ -18,8 +18,11 @@ supersedes: []
 ## CDK2 turns at frozen centers — 2026-12-27
 
 The [turn comparison](../pose_inspection_plan.md#turn-comparison-protocol--2026-12-27)
-uses focused tests and retrospective measurements. The skipped
-Forgejo revisions require full source and installed checks through
+and [alternate turns](../receptor_ensemble_screening.md#cdk2-turns-at-frozen-centers--2026-12-27)
+have focused validation on drivers `86a3f317c10f9db83e13d87673f9fcac260ee140`
+and `6e0b4451a3158ae1bf396d3779600e5989962d32`.
+The final skipped Forgejo revision, including tables and guards,
+still requires full source and installed checks through
 authorized manual validation or tracked recovery after explicit
 resumption of GitHub access.
 

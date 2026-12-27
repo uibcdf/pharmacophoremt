@@ -6,14 +6,18 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## CDK2 turns at frozen centers — 2026-12-27
 
-All 4,608 [turns](pose_inspection_plan.md#turn-comparison-protocol--2026-12-27)
-agree with the independent calculation. Of 273 close minima,
-208 clear both proteins. The 247 selected tests passed with each
-provider. The [additional check](pose_inspection_plan.md#another-angle-after-a-veto--2026-12-27)
-for the other 65 passed its five controls with the editable provider.
-Next run that check with both providers and verify the outcomes.
-Keep the original inspection choices. Full validation remains
-[pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+Among four earlier misses only 292 reaches 2 Å with a [turn
+alone](../docs/content/validation/cdk2_inspection_transfer.md#can-a-turn-alone-recover-a-missed-pose).
+Of 273 close minima, 208 clear both proteins. Another angle works
+for 36 more starting positions. All 29 remaining vetoes hold over
+the whole circle. The crystal determined these turns. Keep the
+original choices and score.
+
+The [independent replay](receptor_ensemble_screening.md#cdk2-turns-at-frozen-centers--2026-12-27)
+checks all 4,608 placements. All 257 selected tests passed per
+provider. OpenFF dependencies remain incomplete and [full coverage](pending_bugs/full_ci_routes_and_skipped_push_recovery.md)
+is pending. Next [combine a turn and a translation](pose_inspection_plan.md#do-the-sampled-planes-permit-a-turn-and-a-translation-together)
+at the sampled ring planes, starting with 2A6 and N20.
 
 ## CDK2 tilt at 96 placements — 2026-12-26
 
