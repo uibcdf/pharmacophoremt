@@ -6492,3 +6492,220 @@ cmp "$out/turns.csv" devguide/evidence/cdk2_turns_20261227.csv
 cmp "$out/minima.csv" devguide/evidence/cdk2_turn_minima_20261227.csv
 cmp "$out/clearance.csv" devguide/evidence/cdk2_turn_clearance_20261227.csv
 ```
+
+## CDK2 combined motions — 2026-12-27
+
+LMMV and dprada maintain this [study](../docs/content/validation/cdk2_inspection_transfer.md#can-the-sampled-tilts-work-if-we-change-both-the-center-and-the-turn)
+under [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+We verified the complete manifests and contents of the
+[transfer panel](#second-cdk2-panel-results-and-replay--2026-12-26),
+[free fits](#cdk2-conformer-results-and-replay--2026-12-26),
+[tilt panel](#cdk2-tilt-at-96-placements--2026-12-26) and
+[turns](#cdk2-turns-at-frozen-centers--2026-12-27).
+Both providers used the same prepared systems, graph permutations,
+48 frozen files and single-motion controls. Keep those runs intact.
+Changes to inputs, geometry, thresholds or providers require a
+new run identity.
+
+### What changes when the center can move during a turn?
+
+The [protocol](pose_inspection_plan.md#combined-motion-protocol--2026-12-27)
+and [driver](../devtools/compare_cdk2_combined.py) at
+`495fa7a9027932c7866d1e70f74c09eaa3813b54`
+preceded the comparison. We already knew the crystal positions.
+For each index we kept the conformer, ring and signed plane
+normal, rotated about that normal and projected the ideal
+center onto the allowed ball. The [48 summaries](evidence/cdk2_combined_20261227.csv)
+keep the same 96 indices per file, including repeated planes.
+Each position in this table must reach 2 Å. Protein columns
+refer to the fit with the smallest sampled error at that index.
+
+| Center limit and plane | Either motion alone | Require both | Reachable | Clear 1HCK | Clear 1HCL | Clear both | Require both motions and clear both |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1.5 Å parallel | 147 | 136 | 283 | 249 | 244 | 244 | 120 |
+| 1.5 Å tilted | 118 | 132 | 250 | 222 | 204 | 199 | 106 |
+| 4 Å parallel | 89 | 317 | 406 | 363 | 336 | 336 | 260 |
+| 4 Å tilted | 74 | 284 | 358 | 311 | 272 | 260 | 200 |
+| All indices | 428 | 869 | 1,297 | 1,145 | 1,056 | 1,039 | 686 |
+
+The 428 include 273 successes by turning and 216 by translation,
+with 61 in common. These 61 include all 29 original recoveries.
+A lower bound above 2 Å excludes 3,311 indices. No bracket was
+unresolved. The first grid of 3,600 intervals sufficed at 4,603
+indices. Three needed 7,200 intervals, one 14,400 and one 57,600.
+The extra fixed-center angle won twice. All 4,608 positions
+matched the ATP disk. The evaluator assigned a different ring
+from the rotation ring at 1,218 indices.
+
+The [best sampled positions](evidence/cdk2_combined_best_20261227.csv)
+give these upper bounds on RMSD in Å. The file lower bound
+can come from a different index.
+
+| Earlier miss | 1.5 Å parallel | 1.5 Å tilted | 4 Å parallel | 4 Å tilted |
+| --- | ---: | ---: | ---: | ---: |
+| 2A6 | 2.132 | 1.818 | 2.104 | 1.739 |
+| N20 | 2.167 | 1.860 | 2.027 | 1.717 |
+| 292 | 1.922 | 1.892 | 1.922 | 1.892 |
+| LZ9 | 1.168 | 0.982 | 1.001 | 0.882 |
+
+Even at 4 Å the parallel lower bounds are 2.0997 Å for 2A6
+and 2.0218 Å for N20. All [14 close positions for these two
+compounds](evidence/cdk2_combined_tilt_20261227.csv) use tilted
+planes and pass 1HCK. At both radii, 2A6 uses conformer index 1
+at structure indices 5, 13, 65 and 73 and clears 1HCL too.
+N20 uses conformer index 3. At 1.5 Å only index 79 is close.
+At 4 Å indices 35, 43, 51, 79 and 87 are close. The closest
+fit for N20 at each radius fails 1HCL.
+
+### Does another angle work at the new center?
+
+The [overlap table](evidence/cdk2_combined_clearance_20261227.csv)
+tracks the previous 244 joint successes. At the selected fits
+214 still pass. Counting the other 30 alongside the 1,039 passing
+fits gives 1,069 distinct indices across the files. We then
+specified a [second calculation](pose_inspection_plan.md#another-turn-at-the-fitted-center--2026-12-27)
+at `e7aea5c74cf5b211eb82b39d80399631d94ac276`.
+The [driver](../devtools/compare_cdk2_turn_clearance.py) with
+`--combined` starts at the new coordinates and changes only the
+angle. It tests every close fit that failed either clearance,
+including those 30. Both protein checks must pass simultaneously.
+
+| Center limit and plane | Rechecked | Another angle passes | Excluded at this center | Joint total | Joint requiring both motions | Compounds with a joint position |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1.5 Å parallel | 39 | 39 | 0 | 283 | 136 | 10 |
+| 1.5 Å tilted | 51 | 44 | 7 | 243 | 126 | 12 |
+| 4 Å parallel | 70 | 66 | 4 | 402 | 313 | 10 |
+| 4 Å tilted | 98 | 77 | 21 | 337 | 264 | 12 |
+| All indices | 258 | 226 | 32 | 1,265 | 839 | 12 distinct |
+
+The [alternate angles](evidence/cdk2_combined_alternates_20261227.csv)
+include solutions for all 30 earlier successes lost at the new
+fits. Count each index once per file. The 32 exclusions concern
+only the new centers. Other centers could work. Two files gained
+their first joint success relative to the best sampled fits.
+All 29 close DTQ indices in the 1.5 Å parallel arm gained
+clearance at another angle. In the 1.5 Å tilted arm, N20 at
+index 79 went from 1.860301 Å RMSD and 1.134717 Å separation in
+1HCL to 1.998690 Å RMSD after a further −8.4375°. Separations
+became 1.449093 Å and 1.280041 Å. At 4 Å another −5.625° also
+rescued N20 index 35 at 1.796702 Å RMSD.
+
+Both calculations depend on crystal information. The [next
+comparison](pose_inspection_plan.md#next-test-at-96-placements)
+keeps the 96-placement budget and withholds ligand references
+during generation and selection. The public score, primary
+eligibility rule and five inspection choices remain unchanged.
+
+### Verification of both searches
+
+The archived `verify.py` rereads the mmCIF and CCD records,
+rebuilds the Cα alignments, checks the ordered graph mappings
+and aromatic rings and uses covariance eigenvectors for the axes.
+It rotates with SciPy and evaluates RMSDs from cross moments,
+independently of the four quarter turns in the driver. The
+21,504 index and mapping pairs gave 77,810,330 angle trials
+including extra controls and refinement levels. The verifier
+checks the grid and lower bounds, actual upper bounds, centers,
+all atom coordinates and disk assignments. Spatial trees check
+both nearest atom pairs. Maximum absolute differences in grid
+and lower bounds, coordinates, upper bounds and separations
+were below 1.8 × 10⁻¹³ Å. All classifications agreed.
+
+The second driver tested 6,050 angular midpoints. The independent
+`verify_clearance.py` uses the [previous angular inequalities](#cdk2-turns-at-frozen-centers--2026-12-27)
+at the fitted centers. It considered 61,826 roots, the circle
+boundary and intervening intervals, allowing an extra 1e-9 Å²
+in the exclusion check. It confirmed the 32 exclusions, with
+no unresolved cases. It checked all 226 witnesses at the original
+thresholds against every mapping, the ATP disk and all 4,732
+protein atoms. Differences in positions, RMSDs and distances
+were below 3 × 10⁻¹⁴ Å. Both checks met the 1e-8 Å tolerance.
+
+Ackredit recorded nine items and 15 uses for each calculation
+per provider, including the MolSysMT plane, rotation and distance
+operations. Both readers rendered the detached bibliographies
+without changing session attribution. Original preparation and
+alignment credits remain in the input archives.
+
+### Combined motion artifacts and checks
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-combined-20261227.ahko5Cko/SHA256SUMS` (82 files) | `98ffc4cca3af61a5c61faa5f7a19d6f579ef2b0ed25521e7d9fd6109bc7c5800` |
+| `editable/results.json` and `pinned/results.json` | `ab77ed149cfbe39eadf67176c6340291ae96ced2ad150e35aaa64ff0c12eb414` |
+| `alternate-editable/results.json` and `alternate-pinned/results.json` | `28e75013d6f1012d2db50bb13e21aaa54398131cbae810a3d1ba9d126c57247b` |
+| `verify-editable/combined.csv` and `verify-pinned/combined.csv` | `6e379584ddb97e5265691312aced3cc2bd6c9bd5b9d762c1a1c6d3db8c3a4372` |
+| `verify-editable/best.csv` and `verify-pinned/best.csv` | `769946e306c3840c22814d67a0be229444c6390211051b3e2af581c2f0aede04` |
+| `verify-editable/tilt.csv` and `verify-pinned/tilt.csv` | `b9b28aeddeee55c87743ea40445bdf681a553bb8a2eb7b54762d5807712a9e41` |
+| `verify-editable/clearance.csv` and `verify-pinned/clearance.csv` | `e5d53a7ccef8d5333f1cbb6ecea5f89a9fea50026fc0e61ffe9e7a59aae633d4` |
+| `verify-editable/alternates.csv` and `verify-pinned/alternates.csv` | `70533cf6a3b41f828c559f232c1b4b081c43fe96ee9d46b33b85cd1f0df79e12` |
+| `verify-editable/indices.csv` and `verify-pinned/indices.csv` | `8006b9b7c75c1b509900c4cf8d77a3ea0ec90abba6b1aea1da3f5c48dd5cf03f` |
+| `verify.py` | `f9bb57690cac77b32b7aca2e60b3fa354f01327f027971c3aad10f87dda571b1` |
+| `verify_clearance.py` | `2775b234199d6b83da03057a334341b39ce4f17ab3ff190961a8f05b3131ea68` |
+
+Python 3.14.10 in `MolI_dev@3.14` imported this checkout.
+Editable MolSysMT `942c8483cfcd63ad5dc864c6caf76323359f27c1`
+and isolated `cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09`
+gave byte-identical scientific results, tables and verification
+reports. After sharing the code we also reproduced the earlier
+turn and alternate results and bibliographies with each provider.
+The editable version labels predate the sources. See
+`environment.txt`, `editable.env` and `pinned.env` for source
+identities, native library digests, limits and import origins.
+
+Serial checks used CPU 8, one thread per backend, nice 19,
+idle I/O, 3 GiB of address space and disabled core dumps.
+The two scientific drivers had CPU limits of 440/475 seconds
+and a 540 second timeout. Other checks used 150/165 CPU seconds
+and 180 wall seconds. Recorded pressure averages and swap use
+were zero.
+
+Per provider, all 266 selected tests and [seven offline table
+checks](../devtools/tests/scientific/test_cdk2_combined_tables.py)
+passed. Optional beartype was absent. The existing `pip check`
+reported missing `openff-forcefields`, `openff-nagl` and
+`openff-nagl-models` for `openff-toolkit` 0.19.1. Neither
+calculation uses those dependencies. Dependency closure and
+[full source and installed checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-combined-motions--2026-12-27)
+remain pending.
+
+### Replaying the combined motions
+
+Use fresh scratch and the [second panel environment](#replaying-the-second-panel)
+including `run_inspection` and the thread limits. Check the four
+input manifests and contents as in `source-checks.txt`. This
+replay from the shared results reproduced the six CSV files,
+two reports and two bibliographies for the editable provider
+byte for byte. For full regeneration with both providers,
+run `receipt="$receipt" bash "$receipt/source-checks.txt"`
+from the delivery checkout after checking the archive.
+Follow the [scratch cleanup workflow](validation_collection.md#run-scratch-and-cleanup).
+
+```bash
+study="$PHMT_DATA_ROOT/phmt-cdk2-transfer-20261226.Pkb6jSRn"
+fits="$PHMT_DATA_ROOT/phmt-cdk2-conformers-20261226.UzC3Fzb6"
+tilt="$PHMT_DATA_ROOT/phmt-cdk2-tilt-20261226.qn1eujxB"
+turns="$PHMT_DATA_ROOT/phmt-cdk2-turn-20261227.cXSn31O4"
+receipt="$PHMT_DATA_ROOT/phmt-cdk2-combined-20261227.ahko5Cko"
+(
+    cd "$receipt"
+    echo "98ffc4cca3af61a5c61faa5f7a19d6f579ef2b0ed25521e7d9fd6109bc7c5800  SHA256SUMS" | sha256sum --check
+    run_inspection sha256sum --check --quiet SHA256SUMS
+)
+out="$S/replay"
+mkdir "$out"
+run_inspection python -B "$receipt/verify.py" "$study" "$fits" "$tilt" "$turns" \
+    "$receipt/editable" "$out" > "$out/verification.txt"
+run_inspection python -B "$receipt/verify_clearance.py" "$study" "$fits" "$tilt" \
+    "$receipt/editable" "$receipt/alternate-editable" "$out" > "$out/alternates.txt"
+for name in combined.csv best.csv tilt.csv clearance.csv indices.csv alternates.csv \
+    verification.txt alternates.txt combined.bib alternates.bib
+do
+    cmp "$out/$name" "$receipt/verify-editable/$name"
+done
+cmp "$out/combined.csv" devguide/evidence/cdk2_combined_20261227.csv
+cmp "$out/best.csv" devguide/evidence/cdk2_combined_best_20261227.csv
+cmp "$out/tilt.csv" devguide/evidence/cdk2_combined_tilt_20261227.csv
+cmp "$out/clearance.csv" devguide/evidence/cdk2_combined_clearance_20261227.csv
+cmp "$out/alternates.csv" devguide/evidence/cdk2_combined_alternates_20261227.csv
+```

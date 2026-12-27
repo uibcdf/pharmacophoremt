@@ -1429,3 +1429,36 @@ these centers separately. Count the union with the earlier
 fixed-center witnesses by file and structure index. Failure
 at one or both centers leaves clearance at other centers open.
 Neither the placement budget nor the five choices change.
+
+### What the sampled planes allow — 2026-12-27
+
+The [combined results](receptor_ensemble_screening.md#cdk2-combined-motions--2026-12-27)
+settle the question for this panel. A parallel ring still
+excludes 2A6 and N20 even at 4 Å. At 1.5 Å, the existing tilted
+planes admit at least one close position per compound passing
+both proteins, including N20 after an additional turn. Of 4,608
+indices, 869 require both motions to reach 2 Å and 839 of those
+have a position clearing both proteins. The best sampled fit can
+clash when another turn at the same center works. No angle works
+at 32 fitted centers. Other translations remain open there.
+
+### Next test at 96 placements
+
+Start with the 1.5 Å tilted arm, where the five frozen choices
+miss every compound despite the geometric result. For each of the
+96 indices keep the conformer, ring and tilt unchanged. Compare
+the existing schedule with a different allocation of centers,
+a change of in-plane turns and both changes together. Retain
+the parallel search as a reference. Use one deterministic rule
+across all compounds. Specify it and the paired comparisons before
+generation. Never select angles or offsets from the fitted
+positions, their indices or the reference ligand.
+
+Reproduce the original orders. Keep the ATP disk, 1HCK eligibility
+and contacts-first ordering. Freeze the new coordinates, checks,
+orders and choices by digest before reading ligand references.
+Compare coverage before exclusion, after 1HCK and in the first
+five. Retain short lists, gains and losses. Report both index
+counts and compounds. Keep the joint protein check separate.
+Prior results informed the design, so even without crystal
+access during generation this remains a retrospective panel.

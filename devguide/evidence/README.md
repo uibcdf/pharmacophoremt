@@ -41,8 +41,21 @@ retains the fixed-center witnesses, including the earlier alternate
 angles. `combined_joint` requires both proteins to pass at the
 best sampled position after allowing both motions. `known_joint`
 counts the union. A dash denotes an empty index list.
-The [combined calculation](../pose_inspection_plan.md#combined-motion-protocol--2026-12-27)
-retains both bounds and the coordinates for every index.
+
+The [alternative angles](cdk2_combined_alternates_20261227.csv)
+cover exactly the 258 reachable indices outside `joint_indices`.
+Join by compound, placement and structure index. `extra_turn` is a
+signed **increment** from the combined position in radians about
+the same scheduled ring normal, holding the fitted center fixed.
+`tested` counts midpoints. A witness passes both proteins at one
+angle and stays within 2 Å. Exclusion holds only for this center.
+A dash in the measurement fields means there is no witness.
+
+To count all demonstrated positions, take the union of
+`known_indices` with the alternative witnesses in each file.
+The earlier fixed-center checks add no further indices after
+this last step. The [run archive](../receptor_ensemble_screening.md#cdk2-combined-motions--2026-12-27)
+retains all coordinates and both independent verification scripts.
 
 ## CDK2 turns at frozen centers — 2026-12-27
 

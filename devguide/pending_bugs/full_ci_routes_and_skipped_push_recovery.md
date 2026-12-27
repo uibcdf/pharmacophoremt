@@ -19,7 +19,10 @@ supersedes: []
 
 The [combined motion study](../pose_inspection_plan.md#combined-motion-protocol--2026-12-27)
 and [alternate turns](../pose_inspection_plan.md#another-turn-at-the-fitted-center--2026-12-27)
-use focused source checks. Full source and installed validation
+have [focused evidence](../receptor_ensemble_screening.md#cdk2-combined-motions--2026-12-27)
+on drivers `495fa7a9027932c7866d1e70f74c09eaa3813b54`
+and `e7aea5c74cf5b211eb82b39d80399631d94ac276`.
+Full source and installed validation
 of the final skipped Forgejo revision remains pending through
 authorized manual validation or tracked recovery after explicit
 resumption of GitHub access.

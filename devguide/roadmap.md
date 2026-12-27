@@ -79,10 +79,13 @@ and change none at 4 Å. Moving only the center cannot reach 2 Å
 for 2A6, N20 or 292 with these orientations. The [turn diagnostic](pose_inspection_plan.md#turn-comparison-protocol--2026-12-27)
 finds 273 close minima. A [common angle for both proteins](receptor_ensemble_screening.md#cdk2-turns-at-frozen-centers--2026-12-27)
 exists for 244 of these positions, including 292 at index 86
-with either orientation at 1.5 Å. The [combined calculation](pose_inspection_plan.md#combined-motion-protocol--2026-12-27)
-reaches 2 Å for 2A6 and N20 with the sampled tilts. Check
-[alternate turns at the fitted centers](pose_inspection_plan.md#another-turn-at-the-fitted-center--2026-12-27)
-before testing a new allocation of 96 placements.
+with either orientation at 1.5 Å. [Allowing both motions](receptor_ensemble_screening.md#cdk2-combined-motions--2026-12-27)
+reaches 2 Å at 1,297 indices, including 869 beyond either
+motion alone. With the current tilts, all twelve
+compounds can clear both proteins within 2 Å at a 1.5 Å center
+limit. This required crystal information. Next [compare center
+and turn schedules](pose_inspection_plan.md#next-test-at-96-placements)
+without the reference ligand during generation or selection.
 Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·

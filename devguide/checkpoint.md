@@ -6,13 +6,20 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## CDK2 combined motions — 2026-12-27
 
-Both providers and the independent replay agree on 1,297
-positions within 2 Å, including 869 requiring both motions.
-The sampled tilts work for 2A6 and N20. Check [another
-angle at the fitted centers](pose_inspection_plan.md#another-turn-at-the-fitted-center--2026-12-27)
-for the 258 close positions that failed at least one clearance.
-All 19 focused checks passed with the editable provider.
-Keep full validation [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+With the existing tilts and a 1.5 Å center limit, [all twelve
+compounds](../docs/content/validation/cdk2_inspection_transfer.md#can-the-sampled-tilts-work-if-we-change-both-the-center-and-the-turn)
+can reach 2 Å and clear both proteins. N20 needs a different
+turn at its fitted center. These fits used the crystal. The
+original five choices recovered zero compounds in this arm.
+Next [vary the allocation of centers and turns](pose_inspection_plan.md#next-test-at-96-placements)
+with 96 placements and no reference ligand during generation
+or selection. Keep the native score.
+
+The [independent replay](receptor_ensemble_screening.md#cdk2-combined-motions--2026-12-27)
+checked all 4,608 positions and 258 alternate angle searches.
+All 273 selected tests passed per provider. OpenFF dependencies
+remain incomplete and [full coverage](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-combined-motions--2026-12-27)
+is pending.
 
 ## CDK2 turns at frozen centers — 2026-12-27
 

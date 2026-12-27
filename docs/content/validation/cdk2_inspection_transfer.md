@@ -371,6 +371,48 @@ what is geometrically possible with these centers and planes.
 They do not measure the chance of finding such angles without
 the crystal.
 
+## Can the sampled tilts work if we change both the center and the turn?
+
+**All twelve compounds have a close position that clears both
+proteins with the existing tilts and a 1.5 Å center limit.**
+The parallel planes still rule out [2A6 and N20](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_combined_tilt_20261227.csv)
+even at 4 Å. This calculation used the crystal to choose each
+turn and center. The earlier search with 96 placements and five
+choices still recovered **zero** compounds with the smaller
+limit and tilted rings.
+
+We kept the conformer, ring and direction of its normal at each
+[starting position](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_combined_20261227.csv).
+At each turn we moved the ring center to the best allowed position
+for the crystal. A bound on the error between sampled angles let us
+classify every index. Of 4,608 starting indices, 428 could reach
+2 Å with at least one motion alone. **869 more needed both.**
+Repeated planes count separately, once per index in each file.
+
+| Center limit and orientation | Within 2 Å | Need both motions | Clear both at best sampled fit | More at another angle | Compounds clearing both |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1.5 Å, parallel | 283 | 136 | 244 | 39 | 10 / 12 |
+| 1.5 Å, tilted | 250 | 132 | 199 | 44 | 12 / 12 |
+| 4 Å, parallel | 406 | 317 | 336 | 66 | 10 / 12 |
+| 4 Å, tilted | 358 | 284 | 260 | 77 | 12 / 12 |
+
+For **2A6** at 1.5 Å, four tilted positions cleared both proteins.
+The [closest sampled fit](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_combined_best_20261227.csv)
+gave 1.818 Å RMSD. **N20** had just one close starting index, 79.
+Its best fit gave 1.860 Å RMSD but left only 1.135 Å to the nearest
+heavy atom in 1HCL. Keeping that center and turning another
+−8.4375° gave **1.9987 Å RMSD**. The new separations were 1.449 Å
+in 1HCK and 1.280 Å in 1HCL, both above the 1.2 Å threshold.
+
+We checked [all 258 clashes](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_combined_alternates_20261227.csv)
+this way. Another angle worked for 226, bringing the total to
+**1,265 positions**. No angle works at the fitted centers for
+the remaining 32. Other centers could still work. The
+[independent replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#cdk2-combined-motions--2026-12-27)
+checks the geometry and both clearances. The next test is whether
+a different allocation of the same 96 placements can find these
+positions without using the crystal.
+
 ## How to interpret this comparison
 
 We retained twelve of 24 candidates from the [PDB archive](https://www.rcsb.org/pages/policies).

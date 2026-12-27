@@ -172,6 +172,19 @@ clearances, full witness checks and source pairing. The
 reconcile the two motions, every close minimum and all alternate
 outcomes with the frozen tables using only the standard library.
 
+The [combined replay](receptor_ensemble_screening.md#cdk2-combined-motions--2026-12-27)
+checks every grid resolution, mapped error, selected position,
+assignment and nearest pair at all 4,608 starting indices. It
+solves the angular inequalities separately at 258 fitted centers.
+The [six placement controls](../devtools/tests/scientific/test_cdk2_combined.py)
+cover coupled motion, rotation-dependent offsets, refinement,
+a symmetry change, bounds and source pairing. The [clearance
+tests](../devtools/tests/scientific/test_cdk2_turn_clearance.py)
+also cover absolute indices in the full panel, immutable inputs
+and the separate result digest. The [seven offline tests](../devtools/tests/scientific/test_cdk2_combined_tables.py)
+reconcile the five new tables with both single-motion controls,
+the full set of vetoes and the union of passing positions.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

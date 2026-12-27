@@ -181,3 +181,67 @@ def test_panel_counts_keep_indices_separate_from_compound_coverage():
         assert tuple(totals) == counts
     assert sum(int(r["initial_hits"]) for r in files.values()) == 29
     assert sum(int(r["only_fixed"]) for r in clearance.values()) == 30
+
+
+def test_alternates_revisit_exactly_the_joint_vetoes_at_the_fitted_centers():
+    files = _table("combined")
+    alternatives = _table("combined_alternates", indexed=True)
+    failed = {
+        (*key, str(i))
+        for key, row in files.items()
+        for i in _ids(row["reachable_indices"]) - _ids(row["joint_indices"])
+    }
+    assert alternatives.keys() == failed and len(failed) == 258
+    assert sum(int(r["tested"]) for r in alternatives.values()) == 6050
+    for (code, arm, _), row in alternatives.items():
+        original = files[code, arm]
+        assert row["reference"] == original["reference"]
+        assert 16 <= int(row["tested"]) <= 17 * 128
+        if row["status"] == "witness":
+            _quantity(row["extra_turn"], "radian")
+            assert _quantity(original["lower_rmsd"]) <= _quantity(row["rmsd"]) <= 2
+            assert min(_quantity(row[p + "_minimum"]) for p in ("1HCK", "1HCL")) >= 1.2
+        else:
+            assert row["status"] == "excluded"
+            assert all(
+                row[k] == "-"
+                for k in ("extra_turn", "rmsd", "1HCK_minimum", "1HCL_minimum")
+            )
+
+
+def test_count_each_witness_once_including_other_turns_and_earlier_centers():
+    files = _table("combined")
+    clearance = _table("combined_clearance")
+    alternatives = _table("combined_alternates", indexed=True)
+    expected = {
+        "original": (39, 283, 136, 10),
+        "tilt": (44, 243, 126, 12),
+        "wide": (66, 402, 313, 10),
+        "wide_tilt": (77, 337, 264, 12),
+    }
+    for arm, counts in expected.items():
+        new_turns = total = additional = compounds = 0
+        for (code, a), row in files.items():
+            if arm != a:
+                continue
+            extra = {
+                int(i)
+                for (c, p, i), alt in alternatives.items()
+                if (c, p) == (code, arm) and alt["status"] == "witness"
+            }
+            joint = _ids(row["joint_indices"]) | extra
+            assert (
+                _ids(clearance[code, arm]["known_indices"])
+                <= joint
+                <= _ids(row["reachable_indices"])
+            )
+            new_turns += len(extra)
+            total += len(joint)
+            additional += len(joint & _ids(row["additional_indices"]))
+            compounds += bool(joint)
+        assert (new_turns, total, additional, compounds) == counts
+
+    n20 = alternatives["N20", "tilt", "79"]
+    assert n20["status"] == "witness"
+    assert 1.998 < _quantity(n20["rmsd"]) < 2.0
+    assert _ids(files["N20", "tilt"]["joint_indices"]) == set()

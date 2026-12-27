@@ -1,0 +1,259 @@
+compound,reference,placement,structure_index,tested,status,extra_turn,rmsd,1HCK_minimum,1HCL_minimum
+DTQ,1DI8,original,0,16,witness,-0.196349540849 radian,1.76247371 angstrom,1.40236218 angstrom,1.22424751 angstrom
+DTQ,1DI8,original,1,16,witness,-0.196349540849 radian,1.09780825 angstrom,1.52153638 angstrom,1.51503001 angstrom
+DTQ,1DI8,original,5,16,witness,-0.196349540849 radian,1.19060877 angstrom,1.35220864 angstrom,1.23175033 angstrom
+DTQ,1DI8,original,6,16,witness,-0.196349540849 radian,1.17474699 angstrom,1.31927040 angstrom,1.20523736 angstrom
+DTQ,1DI8,original,12,16,witness,-0.196349540849 radian,1.76414307 angstrom,1.39797636 angstrom,1.22003496 angstrom
+DTQ,1DI8,original,13,16,witness,-0.196349540849 radian,1.10036076 angstrom,1.52473362 angstrom,1.51256823 angstrom
+DTQ,1DI8,original,16,24,witness,-0.098174770425 radian,1.67341016 angstrom,1.31416172 angstrom,1.25141691 angstrom
+DTQ,1DI8,original,18,16,witness,-0.196349540849 radian,1.17456351 angstrom,1.31946616 angstrom,1.20542643 angstrom
+DTQ,1DI8,original,26,16,witness,-0.196349540849 radian,1.08205864 angstrom,1.55815548 angstrom,1.56942089 angstrom
+DTQ,1DI8,original,28,24,witness,-0.098174770425 radian,1.67320601 angstrom,1.31277476 angstrom,1.25219671 angstrom
+DTQ,1DI8,original,29,16,witness,-0.196349540849 radian,1.19257252 angstrom,1.34995203 angstrom,1.22954007 angstrom
+DTQ,1DI8,original,36,16,witness,-0.196349540849 radian,1.76290800 angstrom,1.40121795 angstrom,1.22314814 angstrom
+DTQ,1DI8,original,40,24,witness,-0.098174770425 radian,1.67342054 angstrom,1.31423220 angstrom,1.25137733 angstrom
+DTQ,1DI8,original,41,16,witness,-0.196349540849 radian,1.19292685 angstrom,1.34954688 angstrom,1.22914348 angstrom
+DTQ,1DI8,original,42,16,witness,-0.196349540849 radian,1.17636189 angstrom,1.31755444 angstrom,1.20358094 angstrom
+DTQ,1DI8,original,50,16,witness,-0.196349540849 radian,1.08210424 angstrom,1.55821278 angstrom,1.56948537 angstrom
+DTQ,1DI8,original,53,16,witness,-0.196349540849 radian,1.19067828 angstrom,1.35212844 angstrom,1.23167175 angstrom
+DTQ,1DI8,original,54,16,witness,-0.196349540849 radian,1.17348325 angstrom,1.32062213 angstrom,1.20654333 angstrom
+DTQ,1DI8,original,60,16,witness,-0.196349540849 radian,1.76319442 angstrom,1.40046456 angstrom,1.22242442 angstrom
+DTQ,1DI8,original,62,16,witness,-0.196349540849 radian,1.08230562 angstrom,1.55846589 angstrom,1.56977018 angstrom
+DTQ,1DI8,original,64,24,witness,-0.098174770425 radian,1.67381200 angstrom,1.31688479 angstrom,1.24989077 angstrom
+DTQ,1DI8,original,65,16,witness,-0.196349540849 radian,1.19123077 angstrom,1.35149182 angstrom,1.23104800 angstrom
+DTQ,1DI8,original,73,16,witness,-0.196349540849 radian,1.10075903 angstrom,1.52523294 angstrom,1.51218526 angstrom
+DTQ,1DI8,original,74,16,witness,-0.196349540849 radian,1.07912309 angstrom,1.55446933 angstrom,1.56527039 angstrom
+DTQ,1DI8,original,77,16,witness,-0.196349540849 radian,1.19366446 angstrom,1.34870548 angstrom,1.22832006 angstrom
+DTQ,1DI8,original,78,16,witness,-0.196349540849 radian,1.17200969 angstrom,1.32220817 angstrom,1.20807693 angstrom
+DTQ,1DI8,original,86,16,witness,-0.196349540849 radian,1.08095624 angstrom,1.55677051 angstrom,1.56786202 angstrom
+DTQ,1DI8,original,88,24,witness,-0.098174770425 radian,1.67240192 angstrom,1.30728826 angstrom,1.25529781 angstrom
+DTQ,1DI8,original,90,16,witness,-0.196349540849 radian,1.17699345 angstrom,1.31688683 angstrom,1.20293694 angstrom
+LZ7,2VTN,original,2,16,witness,-0.196349540849 radian,1.43229363 angstrom,2.33374392 angstrom,2.04415659 angstrom
+LZ7,2VTN,original,26,16,witness,-0.196349540849 radian,1.43169749 angstrom,2.33415854 angstrom,2.04295293 angstrom
+LZ7,2VTN,original,34,16,witness,-0.196349540849 radian,1.43278801 angstrom,2.33340147 angstrom,2.04515415 angstrom
+LZ7,2VTN,original,58,16,witness,-0.196349540849 radian,1.43289641 angstrom,2.33332655 angstrom,2.04537279 angstrom
+LZ7,2VTN,original,90,16,witness,-0.196349540849 radian,1.43416772 angstrom,2.33245238 angstrom,2.04793489 angstrom
+LZ8,2VTO,original,41,16,witness,-0.196349540849 radian,1.31253416 angstrom,1.64302161 angstrom,1.28852112 angstrom
+LZ8,2VTO,original,53,16,witness,-0.196349540849 radian,1.31285390 angstrom,1.64275618 angstrom,1.28832212 angstrom
+LZ8,2VTO,original,77,16,witness,-0.196349540849 radian,1.31306669 angstrom,1.64257966 angstrom,1.28818983 angstrom
+LZ9,2VTP,original,17,16,witness,-0.196349540849 radian,1.57411868 angstrom,1.81472996 angstrom,1.66326893 angstrom
+LZ9,2VTP,original,89,16,witness,-0.196349540849 radian,1.57094129 angstrom,1.80998971 angstrom,1.66367555 angstrom
+09K,4FKI,tilt,69,16,witness,-0.196349540849 radian,1.55382351 angstrom,1.91014993 angstrom,1.61195815 angstrom
+292,1VYW,tilt,86,24,witness,-0.098174770425 radian,1.96354899 angstrom,1.41932972 angstrom,1.66572643 angstrom
+DTQ,1DI8,tilt,0,16,witness,-0.196349540849 radian,1.74496551 angstrom,1.42499598 angstrom,1.24630580 angstrom
+DTQ,1DI8,tilt,1,58,excluded,-,-,-,-
+DTQ,1DI8,tilt,6,36,witness,-0.147262155637 radian,1.02476948 angstrom,1.32539846 angstrom,1.29567637 angstrom
+DTQ,1DI8,tilt,13,16,witness,-0.196349540849 radian,1.10798197 angstrom,1.45609900 angstrom,1.44659674 angstrom
+DTQ,1DI8,tilt,16,48,excluded,-,-,-,-
+DTQ,1DI8,tilt,26,16,witness,-0.196349540849 radian,1.23716296 angstrom,1.55355244 angstrom,1.54198156 angstrom
+DTQ,1DI8,tilt,29,16,witness,-0.196349540849 radian,1.13137606 angstrom,1.36398330 angstrom,1.24652750 angstrom
+DTQ,1DI8,tilt,40,24,witness,-0.098174770425 radian,1.61984892 angstrom,1.53658243 angstrom,1.22245618 angstrom
+DTQ,1DI8,tilt,42,48,witness,-0.417242774305 radian,1.97596608 angstrom,1.56259719 angstrom,1.27302730 angstrom
+DTQ,1DI8,tilt,50,44,witness,0.417242774305 radian,1.92558526 angstrom,1.42272736 angstrom,1.40079779 angstrom
+DTQ,1DI8,tilt,53,36,witness,-0.147262155637 radian,1.00494388 angstrom,1.51701716 angstrom,1.24531708 angstrom
+DTQ,1DI8,tilt,60,16,witness,-0.196349540849 radian,1.79354122 angstrom,1.48433849 angstrom,1.30446852 angstrom
+DTQ,1DI8,tilt,64,48,witness,-0.073631077819 radian,1.71897726 angstrom,1.31801875 angstrom,1.31256777 angstrom
+DTQ,1DI8,tilt,74,36,witness,0.343611696486 radian,1.84562447 angstrom,1.64178783 angstrom,1.27119048 angstrom
+DTQ,1DI8,tilt,77,34,witness,-0.147262155637 radian,1.10587018 angstrom,1.43486802 angstrom,1.40219242 angstrom
+DTQ,1DI8,tilt,78,16,witness,-0.196349540849 radian,1.40773378 angstrom,1.24747878 angstrom,1.27747331 angstrom
+DTQ,1DI8,tilt,90,60,witness,-0.184077694546 radian,1.26867670 angstrom,1.23696993 angstrom,1.22612661 angstrom
+LZ7,2VTN,tilt,1,16,witness,-0.196349540849 radian,1.39267780 angstrom,1.95352874 angstrom,1.74022622 angstrom
+LZ7,2VTN,tilt,3,16,witness,-0.196349540849 radian,1.41726986 angstrom,1.97897951 angstrom,1.62827335 angstrom
+LZ7,2VTN,tilt,8,16,witness,-0.196349540849 radian,1.54927050 angstrom,1.96967018 angstrom,1.66989740 angstrom
+LZ7,2VTN,tilt,34,16,witness,0.196349540849 radian,1.42674625 angstrom,1.58099258 angstrom,1.32742023 angstrom
+LZ7,2VTN,tilt,57,16,witness,-0.196349540849 radian,1.95384043 angstrom,1.69869502 angstrom,1.92721665 angstrom
+LZ7,2VTN,tilt,91,32,witness,-0.049087385212 radian,1.96893094 angstrom,1.41240437 angstrom,1.67433256 angstrom
+LZ8,2VTO,tilt,7,24,witness,-0.098174770425 radian,1.99558342 angstrom,1.27011450 angstrom,1.52453228 angstrom
+LZ8,2VTO,tilt,53,38,witness,-0.171805848243 radian,1.14873231 angstrom,1.61289870 angstrom,1.20523169 angstrom
+LZ8,2VTO,tilt,77,16,witness,-0.196349540849 radian,1.45573226 angstrom,1.80907569 angstrom,1.40286926 angstrom
+LZ8,2VTO,tilt,79,34,excluded,-,-,-,-
+LZ9,2VTP,tilt,7,44,excluded,-,-,-,-
+LZ9,2VTP,tilt,16,56,excluded,-,-,-,-
+LZ9,2VTP,tilt,28,16,witness,-0.196349540849 radian,1.79651942 angstrom,1.94143204 angstrom,1.54423034 angstrom
+LZ9,2VTP,tilt,79,34,excluded,-,-,-,-
+LZ9,2VTP,tilt,89,16,witness,-0.196349540849 radian,1.47328013 angstrom,1.69622298 angstrom,1.58052651 angstrom
+LZ9,2VTP,tilt,91,16,witness,-0.196349540849 radian,1.53093000 angstrom,1.98386091 angstrom,1.89208419 angstrom
+N20,1OI9,tilt,79,32,witness,-0.147262155637 radian,1.99868962 angstrom,1.44909303 angstrom,1.28004133 angstrom
+N5B,1VYZ,tilt,3,32,witness,0.049087385212 radian,1.48484454 angstrom,1.54497037 angstrom,1.21964979 angstrom
+N5B,1VYZ,tilt,8,24,witness,0.098174770425 radian,1.21101622 angstrom,1.86294818 angstrom,1.29530474 angstrom
+N5B,1VYZ,tilt,16,32,witness,0.049087385212 radian,1.45554805 angstrom,1.54985845 angstrom,1.26499085 angstrom
+N5B,1VYZ,tilt,19,16,witness,0.196349540849 radian,1.52068636 angstrom,1.97331028 angstrom,1.72674157 angstrom
+N5B,1VYZ,tilt,24,16,witness,0.196349540849 radian,1.82081756 angstrom,2.00230247 angstrom,1.55210470 angstrom
+N5B,1VYZ,tilt,27,16,witness,0.196349540849 radian,1.53239086 angstrom,1.98847650 angstrom,1.81610651 angstrom
+N5B,1VYZ,tilt,32,16,witness,0.196349540849 radian,1.48825093 angstrom,1.92176224 angstrom,1.34167040 angstrom
+N5B,1VYZ,tilt,35,16,witness,0.196349540849 radian,1.59713220 angstrom,1.87237123 angstrom,1.80213432 angstrom
+N5B,1VYZ,tilt,43,16,witness,0.196349540849 radian,1.81663983 angstrom,1.38789651 angstrom,1.76696423 angstrom
+N5B,1VYZ,tilt,48,16,witness,0.196349540849 radian,1.41125474 angstrom,1.91829967 angstrom,1.74898062 angstrom
+N5B,1VYZ,tilt,56,16,witness,0.196349540849 radian,1.99040482 angstrom,1.78310638 angstrom,2.05179307 angstrom
+N69,1W8C,tilt,41,16,witness,-0.196349540849 radian,1.62731528 angstrom,1.56466106 angstrom,1.29671463 angstrom
+N69,1W8C,tilt,54,66,excluded,-,-,-,-
+N69,1W8C,tilt,63,24,witness,0.098174770425 radian,1.89766566 angstrom,1.43999442 angstrom,1.43103768 angstrom
+N69,1W8C,tilt,86,46,witness,-0.122718463031 radian,1.96825408 angstrom,1.39008511 angstrom,1.20187050 angstrom
+DTQ,1DI8,wide,0,16,witness,-0.196349540849 radian,1.76247371 angstrom,1.40236218 angstrom,1.22424751 angstrom
+DTQ,1DI8,wide,1,16,witness,-0.196349540849 radian,1.09780825 angstrom,1.52153638 angstrom,1.51503001 angstrom
+DTQ,1DI8,wide,5,16,witness,-0.196349540849 radian,1.13798576 angstrom,1.41444026 angstrom,1.32540168 angstrom
+DTQ,1DI8,wide,6,16,witness,-0.196349540849 radian,1.12132424 angstrom,1.38923127 angstrom,1.30696274 angstrom
+DTQ,1DI8,wide,12,16,witness,-0.196349540849 radian,1.76414307 angstrom,1.39797636 angstrom,1.22003496 angstrom
+DTQ,1DI8,wide,13,16,witness,-0.196349540849 radian,1.10036076 angstrom,1.52473362 angstrom,1.51256823 angstrom
+DTQ,1DI8,wide,16,16,witness,0.196349540849 radian,1.79441487 angstrom,1.49212240 angstrom,1.41083318 angstrom
+DTQ,1DI8,wide,18,16,witness,-0.196349540849 radian,1.12116406 angstrom,1.38938153 angstrom,1.30710869 angstrom
+DTQ,1DI8,wide,26,16,witness,-0.196349540849 radian,1.08205864 angstrom,1.55815548 angstrom,1.56942089 angstrom
+DTQ,1DI8,wide,28,16,witness,0.196349540849 radian,1.79472826 angstrom,1.49210178 angstrom,1.41069794 angstrom
+DTQ,1DI8,wide,29,16,witness,-0.196349540849 radian,1.13970349 angstrom,1.41272282 angstrom,1.32371587 angstrom
+DTQ,1DI8,wide,36,16,witness,-0.196349540849 radian,1.76290800 angstrom,1.40121795 angstrom,1.22314814 angstrom
+DTQ,1DI8,wide,40,16,witness,0.196349540849 radian,1.79439895 angstrom,1.49212347 angstrom,1.41084007 angstrom
+DTQ,1DI8,wide,41,16,witness,-0.196349540849 radian,1.14001346 angstrom,1.41241422 angstrom,1.32341306 angstrom
+DTQ,1DI8,wide,42,16,witness,-0.196349540849 radian,1.12273423 angstrom,1.38791326 angstrom,1.30568284 angstrom
+DTQ,1DI8,wide,50,16,witness,-0.196349540849 radian,1.08210424 angstrom,1.55821278 angstrom,1.56948537 angstrom
+DTQ,1DI8,wide,53,16,witness,-0.196349540849 radian,1.13804655 angstrom,1.41437927 angstrom,1.32534179 angstrom
+DTQ,1DI8,wide,54,16,witness,-0.196349540849 radian,1.12487054 angstrom,1.38593193 angstrom,1.30376016 angstrom
+DTQ,1DI8,wide,60,16,witness,-0.196349540849 radian,1.76319442 angstrom,1.40046456 angstrom,1.22242442 angstrom
+DTQ,1DI8,wide,62,16,witness,-0.196349540849 radian,1.08230562 angstrom,1.55846589 angstrom,1.56977018 angstrom
+DTQ,1DI8,wide,64,16,witness,0.196349540849 radian,1.79649108 angstrom,1.49200307 angstrom,1.40995673 angstrom
+DTQ,1DI8,wide,65,16,witness,-0.196349540849 radian,1.13852980 angstrom,1.41389496 angstrom,1.32486632 angstrom
+DTQ,1DI8,wide,73,16,witness,-0.196349540849 radian,1.10075903 angstrom,1.52523294 angstrom,1.51218526 angstrom
+DTQ,1DI8,wide,74,16,witness,-0.196349540849 radian,1.07912309 angstrom,1.55446933 angstrom,1.56527039 angstrom
+DTQ,1DI8,wide,77,16,witness,-0.196349540849 radian,1.14065876 angstrom,1.41177309 angstrom,1.32278405 angstrom
+DTQ,1DI8,wide,78,16,witness,-0.196349540849 radian,1.12357830 angstrom,1.38712817 angstrom,1.30492080 angstrom
+DTQ,1DI8,wide,86,16,witness,-0.196349540849 radian,1.08095624 angstrom,1.55677051 angstrom,1.56786202 angstrom
+DTQ,1DI8,wide,88,16,witness,0.196349540849 radian,1.79597119 angstrom,1.49202915 angstrom,1.41017189 angstrom
+DTQ,1DI8,wide,90,16,witness,-0.196349540849 radian,1.12328571 angstrom,1.38739999 angstrom,1.30518460 angstrom
+LZ5,2VTL,wide,2,16,witness,0.196349540849 radian,1.87150004 angstrom,1.55587139 angstrom,1.88358303 angstrom
+LZ5,2VTL,wide,10,16,witness,0.196349540849 radian,1.87218966 angstrom,1.55533080 angstrom,1.88227863 angstrom
+LZ5,2VTL,wide,50,16,witness,0.196349540849 radian,1.87169354 angstrom,1.55571903 angstrom,1.88321553 angstrom
+LZ5,2VTL,wide,58,16,witness,0.196349540849 radian,1.87195332 angstrom,1.55551531 angstrom,1.88272399 angstrom
+LZ5,2VTL,wide,66,16,witness,0.196349540849 radian,1.87177003 angstrom,1.55565895 angstrom,1.88307059 angstrom
+LZ7,2VTN,wide,2,16,witness,-0.196349540849 radian,1.24839564 angstrom,1.92057681 angstrom,1.55205798 angstrom
+LZ7,2VTN,wide,14,16,witness,-0.196349540849 radian,1.32098179 angstrom,2.44231900 angstrom,1.33777176 angstrom
+LZ7,2VTN,wide,26,16,witness,-0.196349540849 radian,1.24775906 angstrom,1.92155821 angstrom,1.55125958 angstrom
+LZ7,2VTN,wide,34,16,witness,-0.196349540849 radian,1.24892352 angstrom,1.91976395 angstrom,1.55272025 angstrom
+LZ7,2VTN,wide,58,16,witness,-0.196349540849 radian,1.24903926 angstrom,1.91958584 angstrom,1.55286548 angstrom
+LZ7,2VTN,wide,70,16,witness,-0.196349540849 radian,1.32149868 angstrom,2.44167660 angstrom,1.33822099 angstrom
+LZ7,2VTN,wide,90,16,witness,-0.196349540849 radian,1.25039644 angstrom,1.91750036 angstrom,1.55456920 angstrom
+LZ8,2VTO,wide,2,16,witness,-0.196349540849 radian,1.59173400 angstrom,2.10103217 angstrom,1.69773940 angstrom
+LZ8,2VTO,wide,3,16,witness,-0.196349540849 radian,1.58698369 angstrom,2.12034611 angstrom,1.71736404 angstrom
+LZ8,2VTO,wide,15,16,witness,-0.196349540849 radian,1.58737505 angstrom,2.11988718 angstrom,1.71772468 angstrom
+LZ8,2VTO,wide,26,16,witness,-0.196349540849 radian,1.59460003 angstrom,2.09768673 angstrom,1.70033732 angstrom
+LZ8,2VTO,wide,41,16,witness,-0.196349540849 radian,1.31189818 angstrom,1.62426123 angstrom,1.28367793 angstrom
+LZ8,2VTO,wide,50,16,witness,-0.196349540849 radian,1.59399087 angstrom,2.09839668 angstrom,1.69978493 angstrom
+LZ8,2VTO,wide,51,16,witness,-0.196349540849 radian,1.58670558 angstrom,2.12067239 angstrom,1.71710778 angstrom
+LZ8,2VTO,wide,53,16,witness,-0.196349540849 radian,1.31219216 angstrom,1.62402402 angstrom,1.28353549 angstrom
+LZ8,2VTO,wide,63,16,witness,-0.196349540849 radian,1.58747680 angstrom,2.11976791 angstrom,1.71781845 angstrom
+LZ8,2VTO,wide,75,16,witness,-0.196349540849 radian,1.58825984 angstrom,2.11885055 angstrom,1.71854017 angstrom
+LZ8,2VTO,wide,77,16,witness,-0.196349540849 radian,1.31238780 angstrom,1.62386634 angstrom,1.28344092 angstrom
+LZ8,2VTO,wide,87,16,witness,-0.196349540849 radian,1.58744989 angstrom,2.11979946 angstrom,1.71779365 angstrom
+LZ9,2VTP,wide,0,16,witness,-0.196349540849 radian,1.64552091 angstrom,1.42811285 angstrom,1.80564432 angstrom
+LZ9,2VTP,wide,3,16,witness,-0.196349540849 radian,1.65848750 angstrom,1.46720097 angstrom,1.76463990 angstrom
+LZ9,2VTP,wide,15,16,witness,-0.196349540849 radian,1.65853442 angstrom,1.46712224 angstrom,1.76468885 angstrom
+LZ9,2VTP,wide,17,16,witness,-0.196349540849 radian,1.56907871 angstrom,1.74170135 angstrom,1.71268419 angstrom
+LZ9,2VTP,wide,36,16,witness,-0.196349540849 radian,1.64551015 angstrom,1.42813105 angstrom,1.80563424 angstrom
+LZ9,2VTP,wide,37,40,excluded,-,-,-,-
+LZ9,2VTP,wide,48,16,witness,-0.196349540849 radian,1.64590018 angstrom,1.42747149 angstrom,1.80599948 angstrom
+LZ9,2VTP,wide,49,38,excluded,-,-,-,-
+LZ9,2VTP,wide,51,16,witness,-0.196349540849 radian,1.66006290 angstrom,1.46456207 angstrom,1.76628317 angstrom
+LZ9,2VTP,wide,60,16,witness,-0.196349540849 radian,1.64815212 angstrom,1.42367446 angstrom,1.80810835 angstrom
+LZ9,2VTP,wide,61,40,excluded,-,-,-,-
+LZ9,2VTP,wide,63,16,witness,-0.196349540849 radian,1.65968493 angstrom,1.46519435 angstrom,1.76588896 angstrom
+LZ9,2VTP,wide,72,16,witness,-0.196349540849 radian,1.64773654 angstrom,1.42437377 angstrom,1.80771916 angstrom
+LZ9,2VTP,wide,75,16,witness,-0.196349540849 radian,1.65784542 angstrom,1.46827917 angstrom,1.76396999 angstrom
+LZ9,2VTP,wide,85,40,excluded,-,-,-,-
+LZ9,2VTP,wide,87,16,witness,-0.196349540849 radian,1.65849680 angstrom,1.46718537 angstrom,1.76464960 angstrom
+LZ9,2VTP,wide,89,16,witness,-0.196349540849 radian,1.57016374 angstrom,1.74285674 angstrom,1.71277924 angstrom
+09K,4FKI,wide_tilt,69,16,witness,-0.196349540849 radian,1.55382351 angstrom,1.91014993 angstrom,1.61195815 angstrom
+292,1VYW,wide_tilt,2,88,excluded,-,-,-,-
+292,1VYW,wide_tilt,86,24,witness,-0.098174770425 radian,1.96354899 angstrom,1.41932972 angstrom,1.66572643 angstrom
+DTQ,1DI8,wide_tilt,0,16,witness,-0.196349540849 radian,1.74496551 angstrom,1.42499598 angstrom,1.24630580 angstrom
+DTQ,1DI8,wide_tilt,1,58,excluded,-,-,-,-
+DTQ,1DI8,wide_tilt,6,24,witness,-0.098174770425 radian,0.71906952 angstrom,1.32828220 angstrom,1.20999410 angstrom
+DTQ,1DI8,wide_tilt,9,34,excluded,-,-,-,-
+DTQ,1DI8,wide_tilt,13,16,witness,-0.196349540849 radian,1.10798197 angstrom,1.45609900 angstrom,1.44659674 angstrom
+DTQ,1DI8,wide_tilt,16,48,excluded,-,-,-,-
+DTQ,1DI8,wide_tilt,21,108,witness,0.284553436153 radian,1.99711589 angstrom,1.48538995 angstrom,1.20048418 angstrom
+DTQ,1DI8,wide_tilt,26,16,witness,-0.196349540849 radian,1.23716296 angstrom,1.55355244 angstrom,1.54198156 angstrom
+DTQ,1DI8,wide_tilt,29,16,witness,-0.196349540849 radian,1.06375834 angstrom,1.50710630 angstrom,1.28114700 angstrom
+DTQ,1DI8,wide_tilt,40,16,witness,0.196349540849 radian,1.72997485 angstrom,1.49062128 angstrom,1.24136736 angstrom
+DTQ,1DI8,wide_tilt,42,36,witness,-0.343611696486 radian,1.63136371 angstrom,1.39211617 angstrom,1.24354244 angstrom
+DTQ,1DI8,wide_tilt,50,44,witness,0.417242774305 radian,1.92558526 angstrom,1.42272736 angstrom,1.40079779 angstrom
+DTQ,1DI8,wide_tilt,53,24,witness,-0.098174770425 radian,0.69347855 angstrom,1.55796483 angstrom,1.26817173 angstrom
+DTQ,1DI8,wide_tilt,60,16,witness,-0.196349540849 radian,1.79354122 angstrom,1.48433849 angstrom,1.30446852 angstrom
+DTQ,1DI8,wide_tilt,64,16,witness,0.196349540849 radian,1.86392226 angstrom,1.46418555 angstrom,1.29394104 angstrom
+DTQ,1DI8,wide_tilt,74,36,witness,0.343611696486 radian,1.84562447 angstrom,1.64178783 angstrom,1.27119048 angstrom
+DTQ,1DI8,wide_tilt,77,24,witness,-0.098174770425 radian,0.89333870 angstrom,1.27348566 angstrom,1.24490342 angstrom
+DTQ,1DI8,wide_tilt,78,16,witness,-0.196349540849 radian,1.37202764 angstrom,1.34714272 angstrom,1.41957345 angstrom
+DTQ,1DI8,wide_tilt,82,40,excluded,-,-,-,-
+DTQ,1DI8,wide_tilt,90,36,witness,-0.147262155637 radian,1.04401563 angstrom,1.24316023 angstrom,1.22989747 angstrom
+LZ5,2VTL,wide_tilt,35,16,witness,-0.196349540849 radian,1.88944865 angstrom,1.68309026 angstrom,1.76519677 angstrom
+LZ5,2VTL,wide_tilt,36,24,witness,-0.098174770425 radian,1.91752270 angstrom,1.43066607 angstrom,1.59521023 angstrom
+LZ5,2VTL,wide_tilt,51,58,excluded,-,-,-,-
+LZ5,2VTL,wide_tilt,67,16,witness,0.196349540849 radian,1.86676742 angstrom,1.43923103 angstrom,1.99124422 angstrom
+LZ5,2VTL,wide_tilt,80,78,excluded,-,-,-,-
+LZ7,2VTN,wide_tilt,1,16,witness,-0.196349540849 radian,1.22843855 angstrom,1.84621217 angstrom,1.53743754 angstrom
+LZ7,2VTN,wide_tilt,3,16,witness,-0.196349540849 radian,1.35896539 angstrom,1.89388325 angstrom,1.55696834 angstrom
+LZ7,2VTN,wide_tilt,7,16,witness,0.196349540849 radian,1.99139123 angstrom,1.61332720 angstrom,1.65054449 angstrom
+LZ7,2VTN,wide_tilt,9,16,witness,-0.196349540849 radian,1.57689859 angstrom,1.76128310 angstrom,1.61630069 angstrom
+LZ7,2VTN,wide_tilt,14,16,witness,-0.196349540849 radian,1.59346590 angstrom,1.90997053 angstrom,1.34969299 angstrom
+LZ7,2VTN,wide_tilt,19,16,witness,-0.196349540849 radian,1.19285389 angstrom,2.00071721 angstrom,1.64540184 angstrom
+LZ7,2VTN,wide_tilt,27,16,witness,-0.196349540849 radian,1.20007616 angstrom,1.99143081 angstrom,1.67679165 angstrom
+LZ7,2VTN,wide_tilt,34,16,witness,0.196349540849 radian,1.34889392 angstrom,1.71619281 angstrom,1.34857889 angstrom
+LZ7,2VTN,wide_tilt,47,56,excluded,-,-,-,-
+LZ7,2VTN,wide_tilt,57,16,witness,-0.196349540849 radian,1.88694218 angstrom,1.56699214 angstrom,1.94328280 angstrom
+LZ7,2VTN,wide_tilt,58,16,witness,-0.196349540849 radian,1.23274650 angstrom,1.75146926 angstrom,1.57686719 angstrom
+LZ7,2VTN,wide_tilt,60,24,witness,0.098174770425 radian,1.91509517 angstrom,1.27314781 angstrom,1.32622390 angstrom
+LZ7,2VTN,wide_tilt,90,16,witness,-0.196349540849 radian,1.51392545 angstrom,1.37115546 angstrom,1.20227966 angstrom
+LZ7,2VTN,wide_tilt,91,24,witness,-0.098174770425 radian,1.90545852 angstrom,1.64932870 angstrom,1.59757756 angstrom
+LZ8,2VTO,wide_tilt,2,16,witness,-0.196349540849 radian,1.58476132 angstrom,2.40515550 angstrom,1.62148076 angstrom
+LZ8,2VTO,wide_tilt,3,70,excluded,-,-,-,-
+LZ8,2VTO,wide_tilt,7,24,witness,-0.098174770425 radian,1.90316597 angstrom,1.51907125 angstrom,1.48954326 angstrom
+LZ8,2VTO,wide_tilt,15,16,witness,-0.196349540849 radian,1.72129125 angstrom,1.95632318 angstrom,1.61263947 angstrom
+LZ8,2VTO,wide_tilt,24,16,witness,-0.196349540849 radian,1.60954010 angstrom,2.12943612 angstrom,1.93420094 angstrom
+LZ8,2VTO,wide_tilt,26,16,witness,-0.196349540849 radian,1.50904240 angstrom,2.39874193 angstrom,1.72943633 angstrom
+LZ8,2VTO,wide_tilt,31,16,witness,-0.196349540849 radian,1.28559769 angstrom,2.24063531 angstrom,1.98567530 angstrom
+LZ8,2VTO,wide_tilt,43,24,witness,-0.098174770425 radian,1.73892263 angstrom,1.27504469 angstrom,1.26725106 angstrom
+LZ8,2VTO,wide_tilt,48,16,witness,-0.196349540849 radian,1.60498924 angstrom,1.99696279 angstrom,1.83079678 angstrom
+LZ8,2VTO,wide_tilt,51,16,witness,-0.196349540849 radian,1.74578627 angstrom,1.90025756 angstrom,1.67046328 angstrom
+LZ8,2VTO,wide_tilt,53,42,excluded,-,-,-,-
+LZ8,2VTO,wide_tilt,75,16,witness,-0.196349540849 radian,1.86770533 angstrom,1.66338113 angstrom,1.66689245 angstrom
+LZ8,2VTO,wide_tilt,76,114,excluded,-,-,-,-
+LZ8,2VTO,wide_tilt,77,16,witness,-0.196349540849 radian,1.39816784 angstrom,1.62561825 angstrom,1.25091661 angstrom
+LZ8,2VTO,wide_tilt,78,16,witness,-0.196349540849 radian,1.31156390 angstrom,2.15583574 angstrom,1.90548256 angstrom
+LZ8,2VTO,wide_tilt,79,34,excluded,-,-,-,-
+LZ8,2VTO,wide_tilt,87,16,witness,-0.196349540849 radian,1.69071041 angstrom,1.74394070 angstrom,1.72143124 angstrom
+LZ8,2VTO,wide_tilt,91,16,witness,-0.196349540849 radian,1.45787899 angstrom,2.24772709 angstrom,1.94432056 angstrom
+LZ9,2VTP,wide_tilt,0,16,witness,-0.196349540849 radian,1.63181778 angstrom,1.38106498 angstrom,1.82226677 angstrom
+LZ9,2VTP,wide_tilt,7,40,excluded,-,-,-,-
+LZ9,2VTP,wide_tilt,15,16,witness,-0.196349540849 radian,1.75635101 angstrom,2.03239188 angstrom,1.59248415 angstrom
+LZ9,2VTP,wide_tilt,17,16,witness,-0.196349540849 radian,1.88566978 angstrom,1.81584059 angstrom,1.57561278 angstrom
+LZ9,2VTP,wide_tilt,28,16,witness,-0.196349540849 radian,1.70772352 angstrom,1.92432265 angstrom,1.31799650 angstrom
+LZ9,2VTP,wide_tilt,30,24,witness,-0.098174770425 radian,1.62335033 angstrom,1.34063290 angstrom,1.42784387 angstrom
+LZ9,2VTP,wide_tilt,31,16,witness,-0.196349540849 radian,1.32486644 angstrom,1.89227121 angstrom,1.94747735 angstrom
+LZ9,2VTP,wide_tilt,36,32,witness,-0.147262155637 radian,1.92321345 angstrom,1.37008371 angstrom,1.22205212 angstrom
+LZ9,2VTP,wide_tilt,37,38,excluded,-,-,-,-
+LZ9,2VTP,wide_tilt,43,50,excluded,-,-,-,-
+LZ9,2VTP,wide_tilt,49,44,excluded,-,-,-,-
+LZ9,2VTP,wide_tilt,51,16,witness,-0.196349540849 radian,1.82331012 angstrom,1.73657762 angstrom,1.69831392 angstrom
+LZ9,2VTP,wide_tilt,60,16,witness,-0.196349540849 radian,1.52875752 angstrom,1.76502582 angstrom,1.76969646 angstrom
+LZ9,2VTP,wide_tilt,61,42,excluded,-,-,-,-
+LZ9,2VTP,wide_tilt,63,56,excluded,-,-,-,-
+LZ9,2VTP,wide_tilt,72,50,excluded,-,-,-,-
+LZ9,2VTP,wide_tilt,75,16,witness,-0.196349540849 radian,1.89592089 angstrom,1.76766758 angstrom,1.55591279 angstrom
+LZ9,2VTP,wide_tilt,79,42,excluded,-,-,-,-
+LZ9,2VTP,wide_tilt,85,48,witness,-0.110446616728 radian,1.98923859 angstrom,1.30151065 angstrom,1.26008031 angstrom
+LZ9,2VTP,wide_tilt,87,24,witness,-0.098174770425 radian,1.44867120 angstrom,1.69466676 angstrom,1.41643247 angstrom
+LZ9,2VTP,wide_tilt,89,16,witness,-0.196349540849 radian,1.47169387 angstrom,1.68936641 angstrom,1.58210756 angstrom
+LZ9,2VTP,wide_tilt,91,16,witness,-0.196349540849 radian,1.47798919 angstrom,2.18259383 angstrom,1.64750249 angstrom
+N20,1OI9,wide_tilt,35,24,witness,-0.098174770425 radian,1.79670225 angstrom,1.79555840 angstrom,1.31584127 angstrom
+N5B,1VYZ,wide_tilt,3,32,witness,0.049087385212 radian,1.48484454 angstrom,1.54497037 angstrom,1.21964979 angstrom
+N5B,1VYZ,wide_tilt,8,24,witness,0.098174770425 radian,1.21101622 angstrom,1.86294818 angstrom,1.29530474 angstrom
+N5B,1VYZ,wide_tilt,16,32,witness,0.049087385212 radian,1.45554805 angstrom,1.54985845 angstrom,1.26499085 angstrom
+N5B,1VYZ,wide_tilt,19,16,witness,0.196349540849 radian,1.52068636 angstrom,1.97331028 angstrom,1.72674157 angstrom
+N5B,1VYZ,wide_tilt,24,16,witness,0.196349540849 radian,1.82081756 angstrom,2.00230247 angstrom,1.55210470 angstrom
+N5B,1VYZ,wide_tilt,27,16,witness,0.196349540849 radian,1.53239086 angstrom,1.98847650 angstrom,1.81610651 angstrom
+N5B,1VYZ,wide_tilt,29,24,witness,-0.098174770425 radian,1.93948739 angstrom,1.67738622 angstrom,1.70025205 angstrom
+N5B,1VYZ,wide_tilt,32,16,witness,0.196349540849 radian,1.48825093 angstrom,1.92176224 angstrom,1.34167040 angstrom
+N5B,1VYZ,wide_tilt,35,16,witness,0.196349540849 radian,1.59713220 angstrom,1.87237123 angstrom,1.80213432 angstrom
+N5B,1VYZ,wide_tilt,43,16,witness,0.196349540849 radian,1.81663983 angstrom,1.38789651 angstrom,1.76696423 angstrom
+N5B,1VYZ,wide_tilt,48,16,witness,0.196349540849 radian,1.41125474 angstrom,1.91829967 angstrom,1.74898062 angstrom
+N5B,1VYZ,wide_tilt,56,16,witness,0.196349540849 radian,1.99040482 angstrom,1.78310638 angstrom,2.05179307 angstrom
+N69,1W8C,wide_tilt,41,16,witness,-0.196349540849 radian,1.62731528 angstrom,1.56466106 angstrom,1.29671463 angstrom
+N69,1W8C,wide_tilt,54,64,excluded,-,-,-,-
+N69,1W8C,wide_tilt,86,24,witness,-0.098174770425 radian,1.90047373 angstrom,1.38172508 angstrom,1.27453943 angstrom
