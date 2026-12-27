@@ -539,3 +539,46 @@ across files. Freeze each order before evaluating crystal errors.
 Report generated, primary-accepted and inspected recoveries separately
 for every compound, including losses relative to the original file.
 Keep this an exploratory control with no public ranking change.
+
+## CDK2 angle schedule before placement — 2026-12-26
+
+Use the [original CDK2 files](receptor_ensemble_screening.md#cdk2-inputs-environment-and-replay)
+and the protocol above at `6da874d7935c79274697f01b2801cc6a8defa709`.
+For zero-based structure index `i` in 0–95 take the positive angle
+`((37 * i) % 96 + 0.5) * 3.75` degrees about the **signed** normal
+in the archived disk. This visits the midpoint of every equal sector
+once. Stride 37 is coprime to 96. Within each combination of conformer
+and selected ring the indices recur every 4, 8 or 12 positions, so
+the corresponding angles are also equally spaced around the circle.
+These are increments to the prepared orientations. No phase search,
+repeated draws or selection among schedules.
+
+For each of CMG, NW1, ZIP and OLO keep four separate files in source
+order. Let `c` be the selected ring centroid, `q` the disk center and
+`R` the rotation for this index. Use the same transform for every atom
+of the ligand, including explicit hydrogens.
+
+| File | Position of atom x |
+| --- | --- |
+| Original | x |
+| Turn | c + R(x − c) |
+| Shift | x + R(c − q) − (c − q) |
+| Combined | Turn followed by Shift, checked against q + R(x − q) |
+
+Use the [original screen](#cdk2-panel-before-placement--2026-12-26)
+with the archived disk, 1HCK and 1HCL. Retain primary matches after
+the 1.2 Å veto. Use Glu81 backbone O and the inclusive 2.5–3.5 Å
+window. Keep the original **shared** and **either** orders as the
+main comparison. Also check the [each and same orders](#donor-identity-choices-before-readback--2026-12-26)
+for continuity. Require the original file to reproduce its earlier
+choices. Fix all four files and their full orders and prefixes by
+digest before evaluating any alternative against a crystal ligand.
+
+Report each compound separately. Count recoveries at or below 2 Å
+before exclusions, after primary acceptance, first and within five.
+Keep missing ranks and empty lists explicit. Compare gains and losses
+by original structure index, remembering that an index traces the
+source placement and the coordinates can change. Record best RMSD
+and first recovery rank even when the counts tie. Use symmetry-aware
+heavy-atom RMSD with the original protein fit and no ligand fit.
+Check the geometry, exclusions, orders and crystal errors independently.
