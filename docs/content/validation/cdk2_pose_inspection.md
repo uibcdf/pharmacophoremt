@@ -209,6 +209,53 @@ The [selection record](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/44
 and [independent check and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#fixed-budget-results-and-replay--2026-12-26)
 include all losses as well as gains.
 
+## Can a different tie break rescue missed poses?
+
+**The distance tie break put more close poses in the first five.
+Coverage stayed at nine of the 16 files.** A file here means one
+compound under one placement scheme. The four schemes reuse the
+same four compounds.
+
+We kept all 611 primary matches and the original contact priorities.
+Within a group, we compared file order with putting poses farther
+from their nearest protein atom first. For each pose we took the
+shortest heavy-atom separation in each protein and used the smaller
+value, even when 1HCL rejected the pose. Each list still had five
+places. A recovery means a heavy-atom RMSD of at most 2 Å.
+
+| Priority | Close poses in 80 choices, file → distance | Files with a recovery, file → distance | Most files recoverable within these groups |
+| --- | ---: | ---: | ---: |
+| Shared donor first | 12 → 18 | 9 → 9 | 12 of 16 |
+| Contact in either protein | 10 → 17 | 9 → 9 | 13 of 16 |
+
+The last column asks what a perfect ordering **within** each contact
+group could achieve if we already knew the crystal errors. It helps
+distinguish a missed opportunity from a limit of the priority rule.
+
+- **ZIP with both motions** gains two recoveries with shared priority.
+  Index 65 moves from eleventh to first at 1.569 Å and 64 moves
+  from tenth to fourth at 1.778 Å.
+- **NW1 after the shift** loses two recoveries with shared priority.
+  Indices 45 and 47 move from fourth and fifth to ninth and sixth.
+  The best RMSD in five rises from 0.974 to 2.657 Å.
+- **NW1 with both motions** has four close poses. All lack contacts.
+  Six contacts come first under either rule, so the earliest
+  possible recovery is seventh.
+- **OLO after the turn** has room for two poses without contacts.
+  Distance moves index 38 from eleventh to sixth. The fifth choice
+  is 74 at 2.062 Å. With both motions, 38 drops from eighth to
+  fourteenth.
+
+With just one choice, both methods go from four to five successful
+files. ZIP gains all four and CMG loses all four. The extra success
+is original NW1 index 85 at 1.9993 Å. These tradeoffs on known
+compounds leave the default ordering unchanged.
+
+The [frozen choices](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/83cad10b03502e33b14000c7d7ba68ef9f156474/devguide/pose_inspection_plan.md#contact-groups-and-choices-before-readback--2026-12-26),
+[paired results](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_contact_ties_20261226.csv)
+and [verification and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#contact-tie-results-and-replay--2026-12-26)
+give both inspection budgets, substitutions and attainable ranges.
+
 ## Evidence and replay
 
 The CDK2 control of 2026-12-26 belongs to

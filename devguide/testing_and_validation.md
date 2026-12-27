@@ -93,6 +93,14 @@ cover the angular schedule, transformations in alternate units,
 ring assignment, common primary pool and rejection of altered plans
 and prefixes before reference access.
 
+The [contact tie replay](receptor_ensemble_screening.md#contact-tie-results-and-replay--2026-12-26)
+rechecks the placement archive, computes heavy-atom distances directly
+and constructs the best and worst orders allowed within each priority
+group. The [six offline tests](../devtools/tests/scientific/test_cdk2_ties.py)
+cover exact ties, secondary vetoes, alternate units, empty groups,
+short lists, substitutions with equal counts and altered inputs.
+They compare achievable count and rank bounds with explicit permutations.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

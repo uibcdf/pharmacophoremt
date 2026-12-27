@@ -4,6 +4,24 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## CDK2 contact ties — 2026-12-26
+
+In the [tie-break study](../docs/content/validation/cdk2_pose_inspection.md#can-a-different-tie-break-rescue-missed-poses),
+putting the largest minimum separations first raises recoveries
+within five choices from 12 to 18 with shared priority and from
+10 to 17 with either contact. Each still covers nine of the 16
+files from four placement schemes per compound. Neither rule can reach a
+close NW1 pose in five with both motions. Public scoring is unchanged.
+
+The [independent check](receptor_ensemble_screening.md#contact-tie-results-and-replay--2026-12-26)
+recomputes all 3,072 minima and [64 paired comparisons](evidence/cdk2_contact_ties_20261226.csv).
+All 182 focused tests passed with each provider. Full qualification
+is [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+Next [isolate contact priority](pose_inspection_plan.md#isolating-contact-priority)
+by comparing both orderings on the same primary matches without
+grouping them by contact.
+
 ## CDK2 at 96 placements per compound — 2026-12-26
 
 In the [fixed-budget comparison](../docs/content/validation/cdk2_pose_inspection.md#what-changes-with-only-96-placements),
@@ -19,7 +37,7 @@ covers 1,536 RMSDs and [all 64 lists](evidence/cdk2_placement_20261226.csv).
 All 176 focused tests passed under each provider. Full validation
 remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
-Next [test how ties are broken](pose_inspection_plan.md#breaking-ties-within-contact-groups)
+The [tie-break study](#cdk2-contact-ties--2026-12-26) varies the order
 within each contact group, holding all poses and exclusions fixed.
 
 ## Donor identity and sampling — 2026-12-26

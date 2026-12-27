@@ -5177,3 +5177,159 @@ thread on CPU 8 at nice 19, idle I/O and the limits above. Observed
 memory pressure averages and swap use were zero. No benchmark,
 predictive or installed-package qualification follows. Full checks
 remain [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fixed-cdk2-placement-budget--2026-12-26).
+
+## Contact tie results and replay — 2026-12-26
+
+LMMV and dprada maintain this control under
+[Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The [protocol](pose_inspection_plan.md#breaking-ties-within-contact-groups)
+at `cf487c762ca5b28324c0d44c4875b0482fe11976` fixes the comparison.
+The [allocations and choices](pose_inspection_plan.md#contact-groups-and-choices-before-readback--2026-12-26)
+and [driver](../devtools/compare_cdk2_ties.py) at
+`83cad10b03502e33b14000c7d7ba68ef9f156474` precede joining the
+distance orders to the known crystal errors. No molecules were
+regenerated or excluded.
+
+### Counts and attainable ranges
+
+Within each contact group take the smaller of the 1HCK and 1HCL
+minimum heavy-atom distances and order from largest to smallest.
+Arrows below compare **file order → separation**. In each row four
+compounds contribute one choice each or five choices each. Ranges
+count poses within 2 Å that could be inspected by permuting the
+existing groups internally. The final column counts compounds
+with at least one recovery among five.
+
+| Placement | Priority | In four first choices | Possible | In 20 choices | Possible | Compounds in five |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Original | Shared | 1 → 2 | 0–3 | 5 → 6 | 2–6 | 3 → 3 |
+| Original | Either | 1 → 2 | 0–3 | 4 → 6 | 0–6 | 3 → 3 |
+| Turn | Shared | 1 → 1 | 0–2 | 2 → 4 | 0–6 | 2 → 2 |
+| Turn | Either | 1 → 1 | 0–3 | 2 → 5 | 0–8 | 2 → 3 |
+| Shift | Shared | 1 → 1 | 0–3 | 4 → 4 | 0–6 | 3 → 2 |
+| Shift | Either | 1 → 1 | 0–3 | 3 → 3 | 0–6 | 3 → 1 |
+| Combined | Shared | 1 → 1 | 0–2 | 1 → 4 | 0–7 | 1 → 2 |
+| Combined | Either | 1 → 1 | 0–2 | 1 → 3 | 0–7 | 1 → 2 |
+
+At five choices per file, shared priority gains eight recoveries and
+loses two. Pooling all contacts gains nine and loses two. Both still
+cover nine of the 16 files. With shared priority the combined ZIP
+file gains coverage and shifted NW1 loses it. Pooling contacts also
+gains turned NW1 and loses shifted CMG. At one choice each rule
+gains ZIP in all four files and NW1 in the original, while losing
+CMG in all four. The [paired rows](evidence/cdk2_contact_ties_20261226.csv)
+give every substitution, both best RMSDs, the first recovery ranks
+and the attainable counts and ranks for each file.
+
+### Which misses are forced?
+
+Of 16 files, two have no close primary matches, original and shifted
+OLO. Of the remaining 14, only 12 can recover under shared priority
+in five choices and 13 with pooled contacts. The sums of achievable
+five-choice counts range from 2 to 25 and from 0 to 27 respectively.
+These are bounds that use the known reference errors.
+
+- After turning NW1, the eight poses with a common donor all miss.
+  A recovery under shared priority can first occur at ranks 9–12.
+  Index 37 has a contact in 1HCK alone. Pooling contacts lets it rise
+  from sixth to second at 1.813 Å.
+- With both motions, NW1 has six contacts and four recoveries among
+  31 poses without contacts. The first recovery can rank from 7 to
+  34 under either priority. Changing the tie break cannot reach five.
+- For turned OLO two of the five slots remain available. Index 38
+  (1.955 Å RMSD) has a minimum separation of 1.820 Å. Indices 25
+  and 74 take the two slots at 2.196 and 2.154 Å separation. With
+  both motions the minimum for index 38 falls to 1.354 Å, moving
+  it from eighth to fourteenth under the new ordering.
+
+The [worked case](../docs/content/validation/cdk2_pose_inspection.md#can-a-different-tie-break-rescue-missed-poses)
+contrasts the gains in ZIP with the losses in NW1. These repeated
+placements of four known compounds cannot establish predictive
+performance or a better default. Next [isolate contact priority](pose_inspection_plan.md#isolating-contact-priority)
+without changing the pool or the two ordering criteria.
+
+### Checks and retained evidence
+
+Selection verifies the [fixed-budget archive](#fixed-budget-results-and-replay--2026-12-26)
+manifest and reads only the pinned plan and four order files.
+It reconstructs both original priorities, checks the old prefixes
+and saves all group sizes through their index lists and allocations.
+Readback verifies the selection digest, regenerates the orders,
+checks pairing with the four reference files and reproduces the
+old recovery counts, ranks and best errors. This reanalysis retains
+the original molecular attributions in the placement archive.
+
+The previous verifier reproduced its coordinate, receptor and
+symmetry-aware RMSD checks and table. The separate tie verifier
+computes 3,072 heavy-atom minima by direct pair distances. The
+largest discrepancy in the smaller of the two minima is below
+2 × 10⁻¹⁴ Å (tolerance 10⁻⁸ Å). It rebuilds every contact group,
+64 orders and 128 prefixes. Sorting recoveries first and last inside
+each group independently verifies the analytical bounds. The
+[six local controls](../devtools/tests/scientific/test_cdk2_ties.py)
+also check all 256 hit patterns across 96 allowed orders of an
+eight-pose example, exact ties, alternate units and changed inputs.
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-ties-20261226.fBS8KRnc/SHA256SUMS` (28 files) | `f4c1b82c3c6b1fe8ff190074afbff51a38d4ca546c51a62b6ada82ceb10dc944` |
+| `orders.json` | `552ba10464b41b6b1002e1817019cce412ba3bc95e8d6be82985d995ac1ae2e0` |
+| `results.json` | `bd1b37f56ff8c433b6366fc8d7ff33b027a4d754f54cf1de13f87439db3ac5ce` |
+| `ties.csv` | `da40c6d6cf3e423e7a5c28f83edbe00775dd08451c285d2b3f9a84cbc9bd30ee` |
+| `verify.py` | `f47dd2e5523af0e471c91a89f334bde051312b558caf3ce39fbdcae3a4d26370` |
+
+Start at the checkout root in `MolI_dev@3.14` on Ixtlilton. Check
+memory pressure and CPU availability before starting. Set `scratch`
+to a fresh absolute directory. Both verification reports and CSVs,
+orders and results replayed byte for byte.
+
+```bash
+set -eu
+data=/fast_data_2/MolI/pharmacophoremt/local_data
+study="$data/phmt-cdk2-ties-20261226.fBS8KRnc"
+(
+    cd "$study"
+    echo "f4c1b82c3c6b1fe8ff190074afbff51a38d4ca546c51a62b6ada82ceb10dc944  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export BLIS_NUM_THREADS=1 RAYON_NUM_THREADS=1 NUMBA_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export MALLOC_ARENA_MAX=2 PYTHONDONTWRITEBYTECODE=1
+run_inspection() {
+    timeout -k 5s 180s taskset -c 8 nice -n 19 ionice -c 3 \
+        prlimit --as=3221225472:3221225472 --cpu=150:165 --core=0:0 -- "$@"
+}
+out="${scratch:?}/ties"
+mkdir "$out"
+run_inspection python -B -m devtools.compare_cdk2_ties select "$data" "$out/orders.json"
+cmp "$out/orders.json" "$study/orders.json"
+run_inspection python -B -m devtools.compare_cdk2_ties readback "$data" "$out/results.json" \
+    --selection "$out/orders.json" --digest 552ba10464b41b6b1002e1817019cce412ba3bc95e8d6be82985d995ac1ae2e0
+cmp "$out/results.json" "$study/results.json"
+prior="$data/phmt-cdk2-placement-20261226.OE656XVP"
+(
+    cd "$prior"
+    echo "ae6cdb730651ff2113f2f1574f442ce382ee570e5802d63a081693a066041d58  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+mkdir "$out/placement"
+ln -s "$prior/freeze" "$prior/readback" "$out/placement/"
+run_inspection python -B "$prior/verify.py" "$data" "$out/placement" > "$out/placement/verification.txt"
+cmp "$out/placement/recovery.csv" "$prior/recovery.csv"
+cmp "$out/placement/verification.txt" "$prior/verification.txt"
+run_inspection python -B "$study/verify.py" "$data" "$out" > "$out/verification.txt"
+cmp "$out/verification.txt" "$study/verification.txt"
+cmp "$out/ties.csv" "$study/ties.csv"
+cmp "$out/ties.csv" devguide/evidence/cdk2_contact_ties_20261226.csv
+```
+
+Active MolSysMT `942c8483cfcd63ad5dc864c6caf76323359f27c1` and
+isolated `cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09` gave identical
+orders and recovery files. All 182 selected source tests passed under
+each. See `environment.txt`, `source-checks.txt` and the provider logs
+for import origins, native hashes, selectors and limits. Editable
+labels predate the sources. Python was 3.14.10. Optional beartype
+was absent. Heavy tasks ran serially on CPU 8 with one backend thread,
+nice 19, idle I/O and the limits above. Observed pressure averages
+and swap use were zero. Full source and installed coverage remain
+[pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-contact-ties--2026-12-26).

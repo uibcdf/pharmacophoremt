@@ -690,3 +690,26 @@ the first possible rank is one plus the size of all earlier groups.
 The latest adds the number of misses in that group. Leave the rank
 absent if no eligible pose recovers. Gains and losses refer to the
 indices within 2 Å that enter or leave each inspection prefix.
+
+The [tie-break results](receptor_ensemble_screening.md#contact-tie-results-and-replay--2026-12-26)
+show more close poses in five choices under both contact rules.
+Each still covers nine of the 16 files. For NW1 with both motions,
+all four recoveries lie behind six contacts under either rule.
+
+## Isolating contact priority
+
+Next remove the contact priority while keeping the same 611 primary
+matches in the same 16 files. Create two complete orders per file,
+one by structure index and one by decreasing minimum separation
+across both proteins with structure index for exact ties. Use the
+same stored minima, including secondary vetoes. No new placements,
+cutoffs or donor rules are needed.
+
+Freeze both orders and inspection prefixes before joining crystal
+errors. For each ordering compare no priority, either contact and
+shared donor priority at one and five choices. Report changes in
+covered files separately from gains and losses in close poses, best
+RMSD and first recovery rank. Track which incoming and outgoing
+poses have contacts. Check whether removing priority recovers NW1
+or OLO at the expense of another compound. Keep all results paired
+by file and treat this as an exploratory control on known outcomes.

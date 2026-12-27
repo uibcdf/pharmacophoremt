@@ -1,5 +1,20 @@
 # Local scientific evidence
 
+## CDK2 tie breaks within contact groups — 2026-12-26
+
+The [paired results](cdk2_contact_ties_20261226.csv) have one row
+per placement, compound, contact priority and inspection budget.
+Group names, sizes and occupied slots use the same order. Indices
+start at zero. The first recovery ranks count from one in the full
+order. Hit counts, best RMSDs and changes use only the inspected
+prefix. Gains and losses list recovered indices entering and leaving
+that prefix under the distance tie break.
+
+A dash means an empty set. A rank of `none` means no eligible
+recovery. The count and rank bounds allow arbitrary permutations
+within each fixed contact group. The [verification and replay](../receptor_ensemble_screening.md#contact-tie-results-and-replay--2026-12-26)
+recreate the table from both inspection orders.
+
 ## CDK2 placement at a fixed budget — 2026-12-26
 
 The [64 comparisons](cdk2_placement_20261226.csv) use compound,

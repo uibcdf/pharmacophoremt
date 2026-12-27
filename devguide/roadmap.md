@@ -54,8 +54,11 @@ a shared atom leaves recovery unchanged in all four CDK2 compounds.
 The larger search recovers OLO. At [96 placements per compound](receptor_ensemble_screening.md#fixed-budget-results-and-replay--2026-12-26),
 turning the ligands at fixed ring centers recovers OLO twice, outside
 the five choices. Combining both motions improves coverage before
-inspection but recovers only CMG within five. Next [test tie breaking](pose_inspection_plan.md#breaking-ties-within-contact-groups)
-within the existing contact groups. Keep the native score unchanged.
+inspection but recovers only CMG within five. [Breaking ties by distance](receptor_ensemble_screening.md#contact-tie-results-and-replay--2026-12-26)
+increases the number of close poses inspected. Coverage stays at
+nine of 16 files. Next [isolate contact priority](pose_inspection_plan.md#isolating-contact-priority)
+by comparing the same file and distance orders without contact groups.
+Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·

@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## CDK2 contact ties — 2026-12-26
+
+The [tie-break comparison](../receptor_ensemble_screening.md#contact-tie-results-and-replay--2026-12-26)
+records the replay and 182 focused tests per provider for driver
+revision `83cad10b03502e33b14000c7d7ba68ef9f156474`. The skipped
+Forgejo batch including documentation still needs full source and
+installed validation of the final revision. Use the authorized manual
+route on the exact candidate or tracked recovery after explicit
+resumption of GitHub access.
+
 ## Fixed CDK2 placement budget — 2026-12-26
 
 The [comparison receipt](../receptor_ensemble_screening.md#fixed-budget-results-and-replay--2026-12-26)
