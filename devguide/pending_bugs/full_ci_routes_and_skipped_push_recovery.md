@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Secondary receptor acceptance — 2026-12-26
+
+The [three-order replay](../receptor_ensemble_screening.md#secondary-acceptance-results-and-replay--2026-12-26)
+and 164 selected tests per provider cover driver revision
+`dded0652ae2bdd024866d30e3f897b96c39decc5`. Full source and installed
+checks of the final skipped Forgejo batch remain pending through
+authorized manual validation of the exact candidate or tracked
+recovery after explicit resumption of GitHub access.
+
 ## CDK2 pose inspection — 2026-12-26
 
 The [CDK2 receipt](../receptor_ensemble_screening.md#cdk2-results-and-replay--2026-12-26)

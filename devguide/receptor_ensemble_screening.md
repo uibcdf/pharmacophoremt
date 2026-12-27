@@ -4701,3 +4701,155 @@ build passed. All 266 local article links checked across the five
 affected pages resolved. Ruff, the report index, six reporting tests
 and 18 archive tests passed. Full source and installed coverage of
 the batch remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-pose-inspection--2026-12-26).
+
+## Secondary acceptance results and replay — 2026-12-26
+
+The [three-order comparison](../docs/content/validation/cdk2_pose_inspection.md#what-does-the-second-receptor-contribute)
+continues [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+under LMMV and dprada. The [fixed choices](pose_inspection_plan.md#secondary-acceptance-choices-before-readback--2026-12-26)
+at `dded0652ae2bdd024866d30e3f897b96c39decc5` precede this readback.
+The crystal results were already known. The analysis reorders
+unchanged primary matches from T4 (1LGU, 1LI2) and CDK2 (1HCK, 1HCL).
+It preserves the original donor assignments, 2.5–3.5 Å window,
+1.2 Å exclusions, prepared states, file order within each group
+and reference mapping. It changes no score or public API.
+
+### Which poses moved?
+
+Among 571 primary matches, 102 have contacts. Of those, 93 passed
+both receptors and 67 also share a donor. All 469 fallback poses
+kept their ranks. All 293 primary vetoes remained outside every
+order. No inputs or decisions were missing.
+
+The [rank changes](evidence/secondary_acceptance_moves_20261226.csv)
+give every moved index and its one-based rank under the three rules.
+`same_donor` means a nonempty intersection. `primary_only` and
+`secondary_only` mean the pose passes both receptors but only one
+has a contact. `secondary_veto` identifies a primary contact
+rejected by the secondary screen. No row has contacts on different
+donors without a common atom. These groups refer to heavy atoms,
+so two hydrogens on a donor do not produce two votes.
+
+Moving from **either** to **both** changes 25 ranks and from
+**both** to **shared** changes 68. Twelve positions change at
+both steps, leaving 81 distinct moved poses. The table shows changes
+in membership within the first five as outgoing → incoming indices.
+
+| Compound | Either to both | Both to shared |
+| --- | --- | --- |
+| T4 thienothiophene | Unchanged | Unchanged |
+| T4 tetrahydroindole | Unchanged | 56 → 63 |
+| T4 triazolopyrimidine derivative | Unchanged | 6, 7 → 29, 37 |
+| T4 2-aminobenzimidazole | Unchanged | 0, 11, 26, 28 → 34, 36, 40, 42 |
+| T4 adenine | Unchanged | 1, 3 → 10, 15 |
+| CDK2 CMG | Unchanged | Unchanged |
+| CDK2 NW1 | 11, 52, 76 → 85, 87, 93 | Unchanged |
+| CDK2 ZIP | 19 → 30 | Unchanged |
+| CDK2 OLO | Unchanged | Unchanged |
+
+No first choice changes at the first step. At the second step
+tetrahydroindole changes from 26 to 40, the triazolopyrimidine
+derivative from 6 to 19 and 2-aminobenzimidazole from 0 to 10.
+Only tetrahydroindole has a crystal reference among those three.
+At deeper ranks the original shared rule merges secondary vetoes
+with other contacts lacking a common donor. This changes their
+relative order for the triazolopyrimidine derivative and
+2-aminobenzimidazole, both without a reference.
+
+### What accounts for the recovery changes?
+
+NW1 index 47 moves from rank three to two and 85 from six to
+three solely from giving priority to contacts passing both screens.
+All five such contacts share a donor. The two priority groups
+therefore coincide for NW1 under any file order. The extra recovery
+at 1.999295 Å remains sensitive to the cutoff. ZIP also has identical
+priority groups, with no change in count or first recovery rank.
+
+For 3HUA every contact passes both screens. The middle rule gives
+the pooled order for any file order. Only 40 and 63 meet the
+window in both proteins. Shared priority replaces 56 (1.260 Å)
+with 63 (2.584 Å) in the first five and promotes 40 (0.912 Å)
+above 26 (1.729 Å). All three first choices recover. No other
+reference changes first recovery rank or count at either budget.
+See the [compound-level results](../docs/content/validation/cdk2_pose_inspection.md#what-does-the-second-receptor-contribute)
+and [remaining donor question](pose_inspection_plan.md#what-remains-unresolved-about-donor-identity).
+None of these observations establishes activity or a general ranking
+advantage.
+
+### Inputs and checks
+
+The [driver](../devtools/compare_secondary_acceptance.py) verifies
+the [paired T4 choices](#saved-inputs-and-replay), [T4 priority orders](#shared-donor-priority-results-and-replay--2026-12-26)
+and [CDK2 orders](#cdk2-inputs-environment-and-replay) by SHA-256.
+It checks all 18 earlier full orders and 36 earlier prefixes before
+saving the three orders. The second command verifies the digest and
+reconstructs the selection before opening the two error files.
+The historical T4 oriented-arm RMSDs in angstroms use the nearer
+3HUQ alternative per placement. CDK2 uses verified RMSD quantity
+records in angstroms. The three missing T4 endpoints remain null.
+OLO has measured errors and zero recoveries.
+
+Both original verifiers reproduced their saved reports byte for
+byte. The separate `verify.py` checks all 27 full orders by sorting
+the original indices with independent priorities. It checks all
+54 prefixes, 36 with reference errors, and derives the CSV from the
+reconstructed ranks. The [five local controls](../devtools/tests/scientific/test_secondary_acceptance.py)
+include a disjoint-donor example. This offline analysis uses the
+original molecular inputs and attribution records through the
+studies linked above. No new molecular recognition or timing study
+was performed.
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-secondary-acceptance-20261226.Cd7pXEg5/SHA256SUMS` (30 files) | `1d6655efe89c176a6a3850d8cd5da562ce41d7771954b9bb8ec59e0bba65ce77` |
+| `orders.json` | `12b9798890a09642d7a51f6aa6da13c0aee556d1433b1c06d121996a307e658b` |
+| `results.json` | `1c38e9db39fba1506405c3168d9344e99e657ccfd7a2afd40454060ce7017b61` |
+| `moves.csv` | `4ad18398a4ee1ed3651f9e675362a2755f5cc971f30646f43c12100680878f79` |
+
+Start at the checkout root with `MolI_dev@3.14` on Ixtlilton and
+`scratch` set to a fresh absolute directory. Check memory pressure
+and CPU availability first. The commands use the active source
+installation and the immutable shared inputs.
+
+```bash
+set -eu
+data=/fast_data_2/MolI/pharmacophoremt/local_data
+study="$data/phmt-secondary-acceptance-20261226.Cd7pXEg5"
+(
+    cd "$study"
+    echo "1d6655efe89c176a6a3850d8cd5da562ce41d7771954b9bb8ec59e0bba65ce77  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export BLIS_NUM_THREADS=1 RAYON_NUM_THREADS=1 NUMBA_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export MALLOC_ARENA_MAX=2 PYTHONDONTWRITEBYTECODE=1
+run_inspection() {
+    timeout -k 5s 180s taskset -c 8 nice -n 19 ionice -c 3 \
+        prlimit --as=3221225472:3221225472 --cpu=150:165 --core=0:0 -- "$@"
+}
+out="${scratch:?}/inspection"
+mkdir "$out"
+run_inspection python -B -m devtools.compare_secondary_acceptance select "$data" "$out/orders.json"
+cmp "$out/orders.json" "$study/orders.json"
+run_inspection python -B -m devtools.compare_secondary_acceptance readback "$data" "$out/results.json" \
+    --selection "$out/orders.json" --digest 12b9798890a09642d7a51f6aa6da13c0aee556d1433b1c06d121996a307e658b
+run_inspection python -B "$study/verify.py" "$data" "$out" > "$out/verification.txt"
+for file in results.json moves.csv verification.txt; do
+    cmp "$out/$file" "$study/$file"
+done
+cmp "$out/moves.csv" devguide/evidence/secondary_acceptance_moves_20261226.csv
+```
+
+Both the active MolSysMT source at `942c8483cfcd63ad5dc864c6caf76323359f27c1`
+and the pinned provider at `cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09`
+gave identical orders and recovery files. Replay from shared data
+also reproduced the verification text and CSV. The editable version
+labels predate the source revisions. See `environment.txt`, both
+provider logs and `source-checks.txt` for the source and native binary
+identities, imports, test selectors and process limits. Python was
+3.14.10. Optional beartype was unavailable. Heavy tasks used one
+numerical thread on CPU 8, nice 19, idle I/O and the limits above.
+Swap was unused and monitored pressure averages were zero.
+
+All 164 focused tests passed under each provider. Full source
+and installed coverage remain [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#secondary-receptor-acceptance--2026-12-26).

@@ -73,6 +73,48 @@ related compounds. This exploratory geometric comparison supplies no
 activity measurements, performance benchmark or justification for a
 default ranking change.
 
+## What does the second receptor contribute?
+
+**For NW1, the second receptor's clash test alone accounts for the
+improvement.** The [T4 example](lysozyme_receptor_poses.md#should-a-shared-donor-come-first)
+shows a different effect. There the shared donor moves a closer pose
+to first place at the cost of one recovery in five.
+
+To distinguish these effects we tried a third order on the same
+571 primary matches. Start with the contacts in **either** protein.
+Give first priority to contacts on poses that pass **both** clash
+tests, even if only one protein has a qualifying donor. Then compare
+this list with the original **shared** donor order. All three keep
+the remaining poses and use the same file order to break ties.
+
+Each triplet below follows **either / both / shared**. The first
+recovery rank starts at one. The counts in the last two columns
+refer to poses within 2 Å of the crystal.
+
+| Reference | First recovery rank | In one choice | In five choices |
+| --- | ---: | ---: | ---: |
+| T4 tetrahydroindole (3HUA) | 1 / 1 / 1 | 1 / 1 / 1 | 4 / 4 / 3 |
+| T4 thienothiophene (3HUQ) | 1 / 1 / 1 | 1 / 1 / 1 | 4 / 4 / 4 |
+| CDK2 CMG | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 |
+| CDK2 NW1 | 3 / 2 / 2 | 0 / 0 / 0 | 1 / 2 / 2 |
+| CDK2 ZIP | 2 / 2 / 2 | 0 / 0 / 0 | 2 / 2 / 2 |
+| CDK2 OLO | No recovery | 0 / 0 / 0 | 0 / 0 / 0 |
+
+For NW1, the five contacts that survive both screens all have a shared
+donor. Moving 11, 52 and 76 behind them brings 85, 87 and 93 into
+the list. Only 85 adds a recovery. For ZIP, 30 replaces 19 without
+changing recovery. In 3HUA, all seven contacts pass both screens.
+Only the donor preference changes the list. It moves 40 ahead of 26
+(first RMSD 0.912 instead of 1.729 Å) and replaces 56 with 63.
+
+The three other T4 compounds have no crystal reference in this test.
+Across both panels, every pose with a contact in each protein uses at
+least one common donor. We still need examples where different atoms
+make the two contacts to test whether donor identity matters.
+[All changed ranks](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/secondary_acceptance_moves_20261226.csv)
+and the [comparison record](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#secondary-acceptance-results-and-replay--2026-12-26)
+include the compound identities and the verification procedure.
+
 ## Evidence and replay
 
 The CDK2 control of 2026-12-26 belongs to

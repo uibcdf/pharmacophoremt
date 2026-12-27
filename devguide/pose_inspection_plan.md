@@ -353,7 +353,7 @@ behind shared contacts. All three fail the secondary exclusion test.
 This leaves two possible reasons for the change. The second receptor
 can veto a clash or it can accept the pose but disagree about a donor.
 
-Next compare a third order on the frozen T4 and CDK2 pools. Among
+Compare a third order on the frozen T4 and CDK2 pools. Among
 poses with any qualifying donor, put those accepted by both proteins
 first. Follow with the other contacts and then the original fallback
 group. Keep file order within each group. This intermediate rule
@@ -409,3 +409,23 @@ The file records every changed structure index, its reason and all
 three ranks. Both passes gave identical bytes. Keep the nearer 3HUQ
 alternative per pose, the inclusive 2 Å threshold and the six compounds
 with references. Report only ordering for the other three.
+
+## What remains unresolved about donor identity
+
+The [secondary acceptance control](receptor_ensemble_screening.md#secondary-acceptance-results-and-replay--2026-12-26)
+reproduces the NW1 improvement without asking for a common donor.
+All seven preferred 3HUA placements pass both receptors. There the
+first choice changes only with the contact preference. Among the
+571 primary matches, 67 have contacts in both proteins and all 67
+share at least one donor atom. Row 5 in the [seven-row control](#first-control-and-acceptance-criteria)
+exercises the missing case synthetically.
+
+Next check whether available multi-donor ligands and comparable
+receptor structures supply **nonempty, disjoint donor sets** under
+the same window. Count the cases and the effect on one and five
+choices before inspecting crystal errors. Use the same accepted
+pool and file order. Compare requiring a contact in each protein
+with requiring the same atom in both, keeping every other priority
+group identical. If no lists differ, report that limitation. Any
+panel selected for this diagnostic is enriched for disagreement
+and cannot estimate its prevalence. Keep the public score unchanged.

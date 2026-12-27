@@ -71,6 +71,13 @@ the graph correspondences for 384 heavy-atom RMSDs. Run the
 for vetoes, inclusive cutoffs, tie order, empty pools and the digest
 guard. The molecular replay requires the shared data bundle.
 
+The [secondary acceptance replay](receptor_ensemble_screening.md#secondary-acceptance-results-and-replay--2026-12-26)
+checks all 27 full orders, 54 prefixes and 36 scored prefixes on the
+two panels. The [local controls](../devtools/tests/scientific/test_secondary_acceptance.py)
+include all 5,040 permutations of the seven-row example, secondary
+vetoes, different donors, incomplete panels, altered orders and
+the 2 Å threshold under a picometer application policy.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

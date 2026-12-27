@@ -1,5 +1,14 @@
 # Local scientific evidence
 
+## Secondary receptor acceptance — 2026-12-26
+
+The [changed positions](secondary_acceptance_moves_20261226.csv) list
+only poses whose rank changes in at least one of the three orders.
+Use panel, compound and zero-based structure index together. Ranks
+start at one. The [comparison record](../receptor_ensemble_screening.md#secondary-acceptance-results-and-replay--2026-12-26)
+defines contact classes and reproduces this projection from the
+shared archive.
+
 ## Carbonyl acceptor source receiving — 2026-11-05
 
 [Receipt](carbonyl_acceptor_receiving_20261105_summary.json) links untouched main

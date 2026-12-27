@@ -4,6 +4,22 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Secondary receptor acceptance — 2026-12-26
+
+The [three-order comparison](../docs/content/validation/cdk2_pose_inspection.md#what-does-the-second-receptor-contribute)
+isolates the second receptor's clash test across 571 primary matches.
+It accounts for the NW1 gain, moving the first recovery from third
+to second. All seven 3HUA contacts pass both screens. Shared priority
+improves the first RMSD there but drops one recovery in five.
+The [81 rank changes](evidence/secondary_acceptance_moves_20261226.csv)
+and [independent checks](receptor_ensemble_screening.md#secondary-acceptance-results-and-replay--2026-12-26)
+cover all nine compounds. Six have reference structures. All 164
+focused tests passed under each MolSysMT provider. Public APIs and
+scoring are unchanged. Full coverage remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+Next [look for contacts made by different donors](pose_inspection_plan.md#what-remains-unresolved-about-donor-identity).
+All 67 poses with contacts in both proteins share a donor here.
+
 ## Donor priority in CDK2 — 2026-12-26
 
 In the [CDK2 case](../docs/content/validation/cdk2_pose_inspection.md)
@@ -21,8 +37,8 @@ cover 384 poses in two receptors. All 159 focused cases passed with
 each MolSysMT provider. Full validation of this head remains pending
 under [#9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
-Next [isolate the secondary exclusion effect](pose_inspection_plan.md#separating-secondary-acceptance-from-donor-geometry)
-on both exposed panels before attributing a gain to donor agreement.
+The [secondary receptor comparison](#secondary-receptor-acceptance--2026-12-26)
+follows this study on both exposed panels.
 
 ## Shared donor priority — 2026-12-26
 

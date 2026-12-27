@@ -46,8 +46,10 @@ The [CDK2 transfer study](receptor_ensemble_screening.md#cdk2-results-and-replay
 uses four further compounds and separate crystal structures. At one
 and five choices the two orders recover the same compounds. Shared
 priority moves the first NW1 recovery up one place and adds a pose
-at 1.9993 Å. Next [separate the effect of secondary exclusions](pose_inspection_plan.md#separating-secondary-acceptance-from-donor-geometry)
-from agreement on the donor atom. Keep the native score unchanged.
+at 1.9993 Å. The [secondary acceptance control](receptor_ensemble_screening.md#secondary-acceptance-results-and-replay--2026-12-26)
+reproduces the NW1 change with the clash tests alone. In 3HUA only
+donor priority changes the choices. Next [assess whether donor identity can be distinguished](pose_inspection_plan.md#what-remains-unresolved-about-donor-identity)
+from having a contact in each receptor. Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·

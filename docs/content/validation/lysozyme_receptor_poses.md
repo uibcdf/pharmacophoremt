@@ -463,6 +463,11 @@ applies the two orders to four further compounds with separate crystal
 references.
 [Fixed choices and verification](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#shared-donor-priority-results-and-replay--2026-12-26)
 
+All seven 3HUA contacts pass the clash tests in both proteins. Giving
+those poses priority therefore preserves the pooled order. The
+[comparison with CDK2](cdk2_pose_inspection.md#what-does-the-second-receptor-contribute)
+shows why the same step changes the NW1 list.
+
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),
 [excluded volumes](../cookbook/excluded_volumes.md) and
