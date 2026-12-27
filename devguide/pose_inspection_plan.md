@@ -473,3 +473,36 @@ hydrogens and count each donor once.
   2 Å endpoint. Retain unchanged and empty outcomes. Angles and
   secondary receptors reuse the same compounds. Do not use these
   repetitions as independent evidence of prevalence or prediction.
+
+## Donor identity choices before readback — 2026-12-26
+
+The [driver](../devtools/compare_donor_identity.py) follows
+`c960cdee24a090f5f2eb1a129d088e98547011b0`. Two selection passes
+gave the same `orders.json`. Require SHA-256
+`f26eaf19155aed579bdc941519ff7b61179df320e2666c2f10241e36efe9012a`
+before reading the aligned CDK2 references. Each comparison is
+identified by compound, receptor pair and angle. Each occurrence
+adds a structure index. The order called `each` requires a contact
+in each protein for first priority. The order called `same` gives
+precedence to poses with an atom in common within that group.
+
+| Comparison | Lists | Disjoint occurrences | Lists containing one or more | Changed first | Changed order in five | Changed members in five |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| T4 original pair | 1,080 | 72 | 65 | 1 | 25 | 25 |
+| CDK2 original pair | 1,440 | 3 | 3 | 0 | 1 | 0 |
+| CDK2 other secondary structures | 4,320 | 20 | 20 | 3 | 13 | 1 |
+
+No zero-angle list contained disjoint sets. The 95 occurrences
+represent 92 distinct rotated placements from 32 distinct compound
+and structure-index pairs. The 39 changed five-pose lists include
+13 with unchanged membership. Across the full orders, 74 lists
+change. The following are all changes of first choice and the only
+change of membership among CDK2 five-pose lists.
+
+| Ligand | Secondary | Angle | Each, in order | Same atom, in order |
+| --- | --- | ---: | --- | --- |
+| 2-Aminobenzimidazole | 1LI2 | 247° | 6, 13, 18, 25, 30 | 13, 18, 25, 30, 32 |
+| OLO | 1E1X | 247° | 16, 28, 51, 54, 66 | 28, 51, 54, 16, 66 |
+| OLO | 2EXM | 113° | 41, 52, 79, 13, 0 | 52, 79, 41, 13, 0 |
+| ZIP | 1W0X | 67° | 26, 50, 72, 16, 0 | 50, 72, 26, 16, 0 |
+| CMG | 1W0X | 169° | 25, 56, 57, 65, 83 | 25, 56, 57, 65, 84 |
