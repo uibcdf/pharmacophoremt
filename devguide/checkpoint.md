@@ -4,6 +4,12 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Frozen CDK2 choices — 2026-12-27
+
+All six [inspection orders](pose_inspection_plan.md#fixed-choices-before-readback--2026-12-27)
+are frozen. Next join the original reference errors and independently
+verify the assignments, ties and outcomes across all 48 files.
+
 ## Fixed CDK2 site selection — 2026-12-27
 
 The [input replay](../devtools/check_cdk2_fixed_inputs.py) reproduced the

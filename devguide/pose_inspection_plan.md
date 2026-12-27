@@ -1630,3 +1630,16 @@ checks this ledger against the archived files and reloads the four native
 queries before applying them. Keep the six orders for every file. The
 `contacts` reference uses the original priorities, decreasing separation
 and index. The `file` and `disk` controls differ only in their tie groups.
+
+#### Fixed choices before readback — 2026-12-27
+
+At `62b3368` the [selection driver](../devtools/compare_cdk2_fixed_sites.py)
+completed 5,488 native evaluations on 1,372 eligible poses. The
+[choices](evidence/cdk2_fixed_choices_20261227.csv) cover all 48 files.
+The digest of `selection/freeze.json` is
+`15ce19ed69b77a24420d7e3e93d058e53550346247c8c2f6512bb4077f6944b9`. It binds the
+input ledger, receptor map, four native queries, explanations, complete
+orders, ties and the choices CSV with SHA-256
+`1ad9760c1e782506749d49f5ff3d225c0a1dc54bcf5356d9838d9a98478c1fca`. Use the
+[readback](../devtools/read_cdk2_fixed_sites.py) and [independent checks](../devtools/verify_cdk2_fixed_sites.py)
+only after recording the selection. Keep the retrospective interpretation.
