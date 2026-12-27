@@ -992,3 +992,28 @@ under those checks. Failure at an optimal alignment leaves other
 orientations and translations untested. These crystal-guided
 coordinates must stay outside the original inspection lists,
 generation counts and scoring.
+
+### Fit checks before measuring the pocket — 2026-12-26
+
+Use the [two saved panels](receptor_ensemble_screening.md#cdk2-conformer-results-and-replay--2026-12-26)
+and the [constraint driver](../devtools/compare_cdk2_fit_constraints.py).
+Within each compound keep the four conformers in order, then the
+saved permutations within each conformer. Permutation entry j
+identifies the ligand atom corresponding to reference atom j.
+Move all atoms using the heavy-atom fit. Require agreement with
+every mapped error within 10⁻⁸ Å. At the resulting coordinates
+minimize over the same permutations again without moving any atom.
+Use that unrounded symmetry-aware RMSD for the inclusive 2 Å test.
+
+Evaluate every fit with the original aromatic disk and each
+2,366-atom protein, including fits above the error cutoff.
+A single aromatic ring must meet both the 4 Å center and 30°
+unoriented plane conditions. Record each nearest heavy-atom pair.
+Require a minimum separation of at least 1.2 Å in 1HCK. Check
+1HCL independently. Count a conformer once if any one mapping
+passes all three conditions together. Count compounds by the
+same rule over their four conformers. Keep 2A6, N20, 292 and LZ9
+visible as the four without a close pose in any original search.
+The [local tests](../devtools/tests/scientific/test_cdk2_fit_constraints.py)
+cover the mapping direction, unused hydrogens in the fit, unit
+changes, independent vetoes, disk geometry and corrupted inputs.
