@@ -1181,3 +1181,30 @@ requires the same donor to qualify in both proteins.
 
 For the second provider require the same plan digest and
 complete choices before measuring either set of RMSDs.
+
+### Additional translation diagnostic before readback — 2026-12-26
+
+Once the [fixed choices](#tilt-choices-before-crystal-readback--2026-12-26)
+have been evaluated, ask whether each of those 96 orientations
+can reach 2 Å with the best translation alone. This secondary
+question was added after seeing the numbers of primary matches.
+Keep the original results, the selected ring, orientation and
+radius fixed. Use the crystal only in this separate calculation.
+
+For each placement subtract the squared separation of the
+heavy-atom centroids from the measured squared RMSD. This
+contribution is identical for every mapping. Find where the
+selected ring center would be with coincident centroids. Add
+back the squared distance of that point from the closed ball
+of allowed centers. Take the square root to obtain the minimum
+error over translations. Check by directly translating each
+ligand and enumerating its mappings. Count positions within
+2 Å before protein exclusion. A passing minimum leaves protein
+clearance and selection unresolved. A failure excludes that
+fixed orientation and ring at the corresponding center limit.
+
+The [calculation](../devtools/compare_cdk2_tilt_centers.py) reads
+a separate digest for the evaluated results and checks the
+selection again. The [three local controls](../devtools/tests/scientific/test_cdk2_tilt_centers.py)
+check the direction of the shift, mapping invariance, equality
+at the cutoff, impossible errors and mismatched inputs.
