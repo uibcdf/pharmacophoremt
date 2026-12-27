@@ -1363,3 +1363,49 @@ this test separate from the five choices. If the sampled planes
 exclude 2A6 or N20 even with both motions, revisit the direction
 schedule. If they work, test a finite allocation of centers and
 turns with the original budget and no crystal access.
+
+### Combined motion protocol — 2026-12-27
+
+The [combined driver](../devtools/compare_cdk2_combined.py)
+reads the four checked archives for the transfer panel, free fits,
+tilt and [fixed centers](receptor_ensemble_screening.md#cdk2-turns-at-frozen-centers--2026-12-27).
+Use the same 48 files and all 4,608 indices. Process 2A6 and N20
+first, then 292 and LZ9 and the other eight compounds. Keep
+repeated parallel planes as distinct starting indices. Every
+sample rotates in the original direction family about its own
+signed least-squares normal. No plane flips or ring changes.
+
+Use the [same four quarter turns](../devtools/compare_cdk2_turns.py)
+to recover the centered squared error per mapping and the ideal
+ring offset in each dimension. Both are a constant plus a cosine
+and a sine term. The ideal offset aligns the heavy-atom means.
+At each angle project it onto the ball of radius 1.5 or 4 Å
+about the ATP disk center. Add the squared projection residual
+to each centered error. Measure the original angle with its
+optimal translation and reproduce the earlier translation bound.
+
+Start with 3,600 equal intervals. Include angle zero and append
+the best fixed-center angle as one extra trial at each resolution.
+Break exact ties by angle index, then mapping index. Subtract
+`2 r sin(π / (2 m))` and 1e-8 Å from the regular grid minimum
+and clamp at zero. Here `m` is the number of intervals and `r`
+is the RMS heavy-atom distance to the scheduled ring center.
+This lower bound covers any intervening turn at its optimal
+translation. If the sampled minimum exceeds 2 Å but the bound
+does not, double the grid up to 115,200 intervals.
+
+Rebuild the winning position in original atom order, including
+hydrogens, with the [parallel control's](../devtools/compare_cdk2_parallel.py)
+1e-10 Å boundary inset. Use its measured error as the upper
+bound. Require agreement with the prediction within 1e-8 Å.
+Keep unresolved brackets explicit. No index previously within
+2 Å by one motion may be lost. Check the ATP disk and both
+protein clearances at every retained position, even outside
+2 Å. Always distinguish those passing at the measured position
+from geometric reachability. These positions depend on the crystal.
+
+Independently reconstruct the bounds using the deposited complexes
+and another rotation calculation. Require agreement within 1e-8 Å
+for positions, RMSDs and distances and exact classification and
+index agreement. Compare all four searches per compound and keep
+the earlier controls separate from indices requiring both motions.

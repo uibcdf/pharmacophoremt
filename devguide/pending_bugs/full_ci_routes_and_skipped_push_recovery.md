@@ -15,6 +15,14 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## CDK2 combined motions — 2026-12-27
+
+The [combined motion study](../pose_inspection_plan.md#combined-motion-protocol--2026-12-27)
+uses focused source checks. Full source and installed validation
+of the final skipped Forgejo revision remains pending through
+authorized manual validation or tracked recovery after explicit
+resumption of GitHub access.
+
 ## CDK2 turns at frozen centers — 2026-12-27
 
 The [turn comparison](../pose_inspection_plan.md#turn-comparison-protocol--2026-12-27)

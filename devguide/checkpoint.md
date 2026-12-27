@@ -4,6 +4,16 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## CDK2 combined motions — 2026-12-27
+
+The [combined calculation](pose_inspection_plan.md#combined-motion-protocol--2026-12-27)
+is ready for the panel. After sharing the input and rotation
+code, both providers reproduced the earlier fixed-center results
+and bibliographies. All 33 focused tests passed with the editable
+provider. Next run both providers and independently check the
+bounds, disk and protein measurements for all 4,608 indices.
+Keep full validation [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
 ## CDK2 turns at frozen centers — 2026-12-27
 
 Among four earlier misses only 292 reaches 2 Å with a [turn
@@ -16,8 +26,7 @@ original choices and score.
 The [independent replay](receptor_ensemble_screening.md#cdk2-turns-at-frozen-centers--2026-12-27)
 checks all 4,608 placements. All 257 selected tests passed per
 provider. OpenFF dependencies remain incomplete and [full coverage](pending_bugs/full_ci_routes_and_skipped_push_recovery.md)
-is pending. Next [combine a turn and a translation](pose_inspection_plan.md#do-the-sampled-planes-permit-a-turn-and-a-translation-together)
-at the sampled ring planes, starting with 2A6 and N20.
+is pending.
 
 ## CDK2 tilt at 96 placements — 2026-12-26
 

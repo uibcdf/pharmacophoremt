@@ -49,8 +49,29 @@ def _matrices(axes, angles):
     )
 
 
-def _minimum(xyz, centers, axes, target, maps, observed):
-    """Minimize over the full circle and all probe-to-reference mappings."""
+def _quarter_turns(xyz, centers, axes):
+    """Yield all atoms at 0, 90, 180 and 270 degrees about each ring normal."""
+    yield xyz
+    quarter = _matrices(axes, np.full(len(xyz), np.pi / 2)).swapaxes(1, 2)
+    rotated = xyz - centers
+    for _ in range(3):
+        rotated = rotated @ quarter
+        yield centers + rotated
+
+
+def _squared(points, target, maps):
+    """Entry j of a mapping selects the probe atom paired to target atom j."""
+    diff = points[:, maps] - target
+    return np.einsum("...ij,...ij->...", diff, diff) / len(target)
+
+
+def _coefficients(samples):
+    """Constant, cosine and sine terms from four quarter turns."""
+    zero, right, half, left = samples
+    return (zero + half) / 2, (zero - half) / 2, (right - left) / 2
+
+
+def _validate(xyz, centers, axes, target, maps, observed):
     count = len(xyz)
     n = len(target)
     if not maps or any(sorted(p) != list(range(n)) for p in maps):
@@ -70,27 +91,23 @@ def _minimum(xyz, centers, axes, target, maps, observed):
     ):
         raise ValueError("Incomplete CDK2 turn inputs")
 
-    # Entry j of a mapping selects the probe atom paired to target atom j.
-    # Compare each mapping separately until after angular minimization.
-    def squared(points):
-        diff = points[:, maps] - target
-        return np.einsum("...ij,...ij->...", diff, diff) / n
-
-    base = xyz - centers
-    quarter = _matrices(axes, np.full(count, np.pi / 2)).swapaxes(1, 2)
-    rotated = base
-    samples = [squared(xyz)]
     if not np.allclose(
-        np.sqrt(samples[0].min(axis=1)), observed, rtol=0, atol=conformers._ATOL
+        np.sqrt(_squared(xyz, target, maps).min(axis=1)),
+        observed,
+        rtol=0,
+        atol=conformers._ATOL,
     ):
         raise ValueError("Zero turn disagrees with the frozen RMSD")
-    for _ in range(3):
-        rotated = rotated @ quarter
-        samples.append(squared(centers + rotated))
-    zero, right, half, left = samples
-    constant = (zero + half) / 2
-    cosine = (zero - half) / 2
-    sine = (right - left) / 2
+
+
+def _minimum(xyz, centers, axes, target, maps, observed):
+    """Minimize over the full circle and all probe-to-reference mappings."""
+    _validate(xyz, centers, axes, target, maps, observed)
+    count = len(xyz)
+    base = xyz - centers
+    constant, cosine, sine = _coefficients(
+        _squared(points, target, maps) for points in _quarter_turns(xyz, centers, axes)
+    )
     amplitude = np.hypot(cosine, sine)
     optimal = constant - amplitude
     rows = np.arange(count)
@@ -100,7 +117,7 @@ def _minimum(xyz, centers, axes, target, maps, observed):
     # Rebuild in original atom order, including H. Measure RMSD directly to
     # avoid cancellation near an exact fit in the squared error expression.
     moved = centers + base @ _matrices(axes, angles).swapaxes(1, 2)
-    measured = squared(moved)
+    measured = _squared(moved, target, maps)
     minimum = np.sqrt(measured.min(axis=1))
     if (
         not np.allclose(
@@ -189,7 +206,8 @@ def _compound(system, schedule, row, fit, shifts, proteins, evaluator):
     }
 
 
-def _diagnose(study, diagnostic, archive):
+def _cases(study, diagnostic, archive, *, first=()):
+    """Yield verified tilt placements with the matching controls and receptors."""
     source = fixed._pins(study, conformers._MANIFEST)
     fits = fixed._pins(diagnostic, fixed._FITS)
     pins = fixed._pins(archive, _TILT)
@@ -223,16 +241,16 @@ def _diagnose(study, diagnostic, archive):
     }
     disk = cdk._checked(study / "prepared/disk.json", source["prepared/disk.json"])
     evaluator = PoseEvaluator(phmt.io.load_json(disk))
-    files = {}
     for arm, rows in records.items():
         results = positions["files"][arm]
         bounds = shifts["minimum"][arm]
         if rows.keys() != results.keys() or rows.keys() != bounds.keys():
             raise ValueError("Incomplete CDK2 panel")
-        files[arm] = {}
-        for code, (pdb, _, _) in panel.items():
+    for code in dict.fromkeys((*first, *panel)):
+        pdb = panel[code][0]
+        for arm in records:
             fit = saved["panel"][code]
-            row = results[code]
+            row = positions["files"][arm][code]
             if (
                 fit["reference"] != pdb
                 or row["reference"] != pdb
@@ -241,15 +259,25 @@ def _diagnose(study, diagnostic, archive):
                 raise ValueError(f"Changed reference or ligand for {code}")
             name = f"editable/freeze/{arm}/{code}.h5msm"
             system = msm.h5msm.read(cdk._checked(archive / name, pins[name]))
-            files[arm][code] = _compound(
-                system,
-                data[code]["placement"],
-                row,
-                fit,
-                bounds[code],
-                proteins,
-                evaluator,
+            yield (
+                arm,
+                code,
+                dict(
+                    system=system,
+                    schedule=data[code]["placement"],
+                    row=row,
+                    fit=fit,
+                    shifts=shifts["minimum"][arm][code],
+                    proteins=proteins,
+                    evaluator=evaluator,
+                ),
             )
+
+
+def _diagnose(study, diagnostic, archive):
+    files = {arm: {} for arm in tilt._ARMS}
+    for arm, code, inputs in _cases(study, diagnostic, archive):
+        files[arm][code] = _compound(**inputs)
     return {
         "transfer_manifest": conformers._MANIFEST,
         "fit_manifest": fixed._FITS,
