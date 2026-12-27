@@ -351,6 +351,10 @@ score unchanged. The [frozen selections](https://git.uibcdf.org/MolI/pharmacopho
 and [verification and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#contact-split-results-and-replay--2026-12-26)
 show the actual allocations and all gains and losses.
 
+On [twelve additional CDK2 compounds](cdk2_inspection_transfer.md),
+the same four plus one allocation changed eight lists. Both rules
+recovered the same poses in all 48 files.
+
 ## Evidence and replay
 
 The CDK2 control of 2026-12-26 belongs to

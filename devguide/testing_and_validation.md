@@ -117,6 +117,15 @@ transfers in both directions, order preservation, repeated indices,
 the inclusive cutoff in alternate units, coverage changes and
 selection or reference mismatches.
 
+The [second CDK2 panel](receptor_ensemble_screening.md#second-cdk2-panel-results-and-replay--2026-12-26)
+checks all 48 paired choices and 4,608 pose errors against the molecular
+files. The [driver controls](../devtools/tests/scientific/test_cdk2_transfer.py)
+exercise intake, the nitrile bond, a donorless ligand, vetoes, short
+lists, units, ties and rejection of changed selections. The [table
+checks](../devtools/tests/scientific/test_cdk2_transfer_tables.py)
+use the standard library to reconcile the two CSVs against the twelve
+accepted compounds without loading a molecular file.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

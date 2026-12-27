@@ -4,6 +4,23 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Second CDK2 panel — 2026-12-26
+
+On [twelve new compounds](../docs/content/validation/cdk2_inspection_transfer.md),
+reserving one of five places changed eight choices and recovered
+exactly the same 11 poses in ten of 48 files as taking contacts
+first. The four searches per ligand reuse conformers and some
+ligands share scaffolds. Public scoring is unchanged.
+
+The [independent replay](receptor_ensemble_screening.md#second-cdk2-panel-results-and-replay--2026-12-26)
+checks all [48 pairs](evidence/cdk2_transfer_20261226.csv) and
+4,608 pose errors. All 200 selected tests passed with each provider.
+Full qualification remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+In 28 files no generated pose reached 2 Å. Next [check the best
+rigid fit of each starting conformer](pose_inspection_plan.md#can-the-generated-cdk2-conformers-reach-the-reference-geometry)
+to separate incompatible internal geometry from missed placements.
+
 ## Sharing five CDK2 inspection places — 2026-12-26
 
 With shared donor priority and decreasing minimum separation,
@@ -19,9 +36,8 @@ verified [384 lists](evidence/cdk2_contact_splits_20261226.csv).
 All 194 selected tests passed with each provider. Full qualification
 remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
-Next [freeze a separate CDK2 panel](pose_inspection_plan.md#testing-one-reserved-place-on-a-separate-cdk2-panel)
-and compare the same four plus one split against taking contacts
-first, without adjusting it to the new compounds.
+The [second CDK2 panel](#second-cdk2-panel--2026-12-26) tests the
+same four plus one split without adjusting it to the new compounds.
 
 ## CDK2 contact priority — 2026-12-26
 

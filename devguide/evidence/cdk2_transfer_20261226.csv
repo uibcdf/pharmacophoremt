@@ -1,0 +1,49 @@
+compound,reference,placement,generated,eligible,contacts,common,shortfall,contact_first_indices,reserved_indices,incoming,outgoing,generated_hits,generated_recovered,generated_best_index,generated_best_rmsd,eligible_hits,eligible_recovered,eligible_best_index,eligible_best_rmsd,contact_first_hits,contact_first_recovered,contact_first_best_index,contact_first_best_rmsd,reserved_hits,reserved_recovered,reserved_best_index,reserved_best_rmsd,coverage_delta,gained,lost
+DTQ,1DI8,original,96,21,2,1,0,81 82 8 44 84,81 82 8 44 84,-,-,1,74,74,1.674650 angstrom,0,-,39,3.106586 angstrom,0,-,8,4.924683 angstrom,0,-,8,4.924683 angstrom,0,-,-
+DTQ,1DI8,turn,96,24,2,1,0,87 33 25 32 44,87 33 25 32 44,-,-,1,42,42,1.814633 angstrom,0,-,1,2.880627 angstrom,0,-,32,6.189251 angstrom,0,-,32,6.189251 angstrom,0,-,-
+DTQ,1DI8,shift,96,19,2,2,0,58 82 81 8 44,58 82 81 8 44,-,-,1,74,74,1.468099 angstrom,1,74,74,1.468099 angstrom,0,-,8,4.805398 angstrom,0,-,8,4.805398 angstrom,0,-,-
+DTQ,1DI8,combined,96,29,2,1,0,51 87 9 32 20,51 87 9 32 20,-,-,0,-,65,2.246895 angstrom,0,-,1,2.880627 angstrom,0,-,9,5.653546 angstrom,0,-,9,5.653546 angstrom,0,-,-
+2A6,1H1Q,original,96,25,5,2,0,30 40 44 13 1,30 40 44 13 68,68,1,0,-,87,2.887238 angstrom,0,-,87,2.887238 angstrom,0,-,30,4.766941 angstrom,0,-,30,4.766941 angstrom,0,-,-
+2A6,1H1Q,turn,96,11,0,0,0,56 39 94 46 14,56 39 94 46 14,-,-,0,-,14,2.512987 angstrom,0,-,14,2.512987 angstrom,0,-,14,2.512987 angstrom,0,-,14,2.512987 angstrom,0,-,-
+2A6,1H1Q,shift,96,20,3,1,0,38 13 1 68 58,38 13 1 68 58,-,-,0,-,87,2.878787 angstrom,0,-,87,2.878787 angstrom,0,-,1,4.833331 angstrom,0,-,1,4.833331 angstrom,0,-,-
+2A6,1H1Q,combined,96,11,1,0,0,13 56 39 68 94,13 56 39 68 94,-,-,0,-,38,2.864361 angstrom,0,-,39,2.954081 angstrom,0,-,39,2.954081 angstrom,0,-,39,2.954081 angstrom,0,-,-
+N5B,1VYZ,original,96,45,3,2,0,58 76 32 68 47,58 76 32 68 47,-,-,1,41,41,1.858726 angstrom,1,41,41,1.858726 angstrom,0,-,58,2.717504 angstrom,0,-,58,2.717504 angstrom,0,-,-
+N5B,1VYZ,turn,96,37,1,1,0,59 15 76 12 71,59 15 76 12 71,-,-,3,3 8 48,8,1.433552 angstrom,3,3 8 48,8,1.433552 angstrom,0,-,15,6.778214 angstrom,0,-,15,6.778214 angstrom,0,-,-
+N5B,1VYZ,shift,96,48,1,1,0,32 6 68 61 58,32 6 68 61 58,-,-,3,9 11 67,9,1.801713 angstrom,2,9 67,9,1.801713 angstrom,0,-,58,2.473327 angstrom,0,-,58,2.473327 angstrom,0,-,-
+N5B,1VYZ,combined,96,41,3,2,0,54 74 20 34 48,54 74 20 34 48,-,-,3,3 8 82,8,1.468076 angstrom,3,3 8 82,8,1.468076 angstrom,0,-,34,2.257376 angstrom,0,-,34,2.257376 angstrom,0,-,-
+N20,1OI9,original,96,14,4,4,0,80 33 27 40 69,80 33 27 40 69,-,-,0,-,60,3.400420 angstrom,0,-,60,3.400420 angstrom,0,-,33,5.622664 angstrom,0,-,33,5.622664 angstrom,0,-,-
+N20,1OI9,turn,96,25,7,6,0,8 44 20 92 32,8 44 20 92 53,53,32,0,-,14,3.028497 angstrom,0,-,4,3.041713 angstrom,0,-,44,6.440607 angstrom,0,-,44,6.440607 angstrom,0,-,-
+N20,1OI9,shift,96,20,5,5,0,80 72 60 95 42,80 72 60 95 81,81,42,0,-,0,3.977134 angstrom,0,-,60,3.988934 angstrom,0,-,60,3.988934 angstrom,0,-,60,3.988934 angstrom,0,-,-
+N20,1OI9,combined,96,27,6,3,0,44 32 48 20 85,44 32 48 20 59,59,85,0,-,38,3.378763 angstrom,0,-,4,3.921799 angstrom,0,-,44,6.396633 angstrom,0,-,59,5.868259 angstrom,0,-,-
+292,1VYW,original,96,7,0,0,0,75 63 65 31 62,75 63 65 31 62,-,-,0,-,13,3.021090 angstrom,0,-,75,4.589553 angstrom,0,-,75,4.589553 angstrom,0,-,75,4.589553 angstrom,0,-,-
+292,1VYW,turn,96,8,0,0,0,26 73 37 61 75,26 73 37 61 75,-,-,0,-,13,2.979120 angstrom,0,-,73,3.015917 angstrom,0,-,73,3.015917 angstrom,0,-,73,3.015917 angstrom,0,-,-
+292,1VYW,shift,96,10,0,0,0,94 63 75 20 31,94 63 75 20 31,-,-,0,-,13,3.034239 angstrom,0,-,38,3.059879 angstrom,0,-,75,4.490230 angstrom,0,-,75,4.490230 angstrom,0,-,-
+292,1VYW,combined,96,6,0,0,0,61 37 26 15 73,61 37 26 15 73,-,-,0,-,61,2.627906 angstrom,0,-,61,2.627906 angstrom,0,-,61,2.627906 angstrom,0,-,61,2.627906 angstrom,0,-,-
+N69,1W8C,original,96,33,11,5,0,28 9 50 21 75,28 9 50 21 53,53,75,2,9 76,76,1.948220 angstrom,2,9 76,76,1.948220 angstrom,1,9,9,1.983536 angstrom,1,9,9,1.983536 angstrom,0,-,-
+N69,1W8C,turn,96,32,4,4,0,66 75 25 91 76,66 75 25 91 76,-,-,0,-,33,2.350151 angstrom,0,-,26,2.548552 angstrom,0,-,91,3.033029 angstrom,0,-,91,3.033029 angstrom,0,-,-
+N69,1W8C,shift,96,32,7,5,0,32 29 50 36 75,32 29 50 36 78,78,75,0,-,59,2.020796 angstrom,0,-,59,2.020796 angstrom,0,-,75,3.246997 angstrom,0,-,32,3.974016 angstrom,0,-,-
+N69,1W8C,combined,96,33,3,2,0,94 75 91 48 66,94 75 91 48 66,-,-,1,94,94,1.680692 angstrom,1,94,94,1.680692 angstrom,1,94,94,1.680692 angstrom,1,94,94,1.680692 angstrom,0,-,-
+LZ5,2VTL,original,96,42,3,2,0,6 15 62 68 0,6 15 62 68 0,-,-,0,-,15,2.190939 angstrom,0,-,15,2.190939 angstrom,0,-,15,2.190939 angstrom,0,-,15,2.190939 angstrom,0,-,-
+LZ5,2VTL,turn,96,42,2,2,0,15 12 0 88 50,15 12 0 88 50,-,-,0,-,21,2.190429 angstrom,0,-,21,2.190429 angstrom,0,-,15,4.337285 angstrom,0,-,15,4.337285 angstrom,0,-,-
+LZ5,2VTL,shift,96,49,5,5,0,29 37 84 63 62,29 37 84 63 43,43,62,1,29,29,1.615092 angstrom,1,29,29,1.615092 angstrom,1,29,29,1.615092 angstrom,1,29,29,1.615092 angstrom,0,-,-
+LZ5,2VTL,combined,96,45,1,0,0,75 0 50 32 88,75 0 50 32 88,-,-,1,46,46,1.960618 angstrom,1,46,46,1.960618 angstrom,0,-,75,4.813653 angstrom,0,-,75,4.813653 angstrom,0,-,-
+LZM,2VTM,original,96,74,0,0,0,60 83 48 86 94,60 83 48 86 94,-,-,7,5 29 38 48 65 70 92,48,0.383359 angstrom,7,5 29 38 48 65 70 92,48,0.383359 angstrom,1,48,48,0.383359 angstrom,1,48,48,0.383359 angstrom,0,-,-
+LZM,2VTM,turn,96,77,0,0,0,83 25 8 46 86,83 25 8 46 86,-,-,10,1 22 46 47 50 65 66 70 71 72,71,1.064800 angstrom,10,1 22 46 47 50 65 66 70 71 72,71,1.064800 angstrom,1,46,46,1.260301 angstrom,1,46,46,1.260301 angstrom,0,-,-
+LZM,2VTM,shift,96,77,0,0,0,40 83 46 30 55,40 83 46 30 55,-,-,7,5 21 29 38 65 70 92,70,1.499952 angstrom,7,5 21 29 38 65 70 92,70,1.499952 angstrom,0,-,46,3.249748 angstrom,0,-,46,3.249748 angstrom,0,-,-
+LZM,2VTM,combined,96,82,0,0,0,20 25 61 83 4,20 25 61 83 4,-,-,11,1 22 25 28 30 42 46 47 50 66 70,66,1.311573 angstrom,11,1 22 25 28 30 42 46 47 50 66 70,66,1.311573 angstrom,1,25,25,1.839418 angstrom,1,25,25,1.839418 angstrom,0,-,-
+LZ7,2VTN,original,96,32,5,3,0,64 8 56 58 72,64 8 56 58 46,46,72,0,-,58,2.061379 angstrom,0,-,58,2.061379 angstrom,0,-,58,2.061379 angstrom,0,-,58,2.061379 angstrom,0,-,-
+LZ7,2VTN,turn,96,32,4,3,0,8 64 50 2 1,8 64 50 2 1,-,-,1,8,8,1.706447 angstrom,1,8,8,1.706447 angstrom,1,8,8,1.706447 angstrom,1,8,8,1.706447 angstrom,0,-,-
+LZ7,2VTN,shift,96,32,1,1,0,8 82 33 30 40,8 82 33 30 40,-,-,0,-,57,2.463315 angstrom,0,-,57,2.463315 angstrom,0,-,8,3.699849 angstrom,0,-,8,3.699849 angstrom,0,-,-
+LZ7,2VTN,combined,96,31,3,1,0,74 2 73 1 43,74 2 73 1 43,-,-,1,8,8,1.924474 angstrom,0,-,57,2.306322 angstrom,0,-,43,4.379700 angstrom,0,-,43,4.379700 angstrom,0,-,-
+LZ8,2VTO,original,96,17,1,1,0,66 75 89 76 77,66 75 89 76 77,-,-,0,-,77,2.827319 angstrom,0,-,77,2.827319 angstrom,0,-,77,2.827319 angstrom,0,-,77,2.827319 angstrom,0,-,-
+LZ8,2VTO,turn,96,17,4,3,0,4 40 19 29 69,4 40 19 29 69,-,-,0,-,4,2.275043 angstrom,0,-,4,2.275043 angstrom,0,-,4,2.275043 angstrom,0,-,4,2.275043 angstrom,0,-,-
+LZ8,2VTO,shift,96,13,1,0,0,89 2 15 76 77,89 2 15 76 77,-,-,1,77,77,1.596613 angstrom,1,77,77,1.596613 angstrom,1,77,77,1.596613 angstrom,1,77,77,1.596613 angstrom,0,-,-
+LZ8,2VTO,combined,96,13,3,3,0,19 6 29 69 4,19 6 29 69 4,-,-,0,-,4,3.633506 angstrom,0,-,4,3.633506 angstrom,0,-,4,3.633506 angstrom,0,-,4,3.633506 angstrom,0,-,-
+LZ9,2VTP,original,96,13,2,1,0,21 4 75 93 9,21 4 75 93 9,-,-,0,-,30,2.694831 angstrom,0,-,1,6.285736 angstrom,0,-,93,6.644246 angstrom,0,-,93,6.644246 angstrom,0,-,-
+LZ9,2VTP,turn,96,18,1,1,0,19 93 1 25 69,19 93 1 25 69,-,-,0,-,17,2.900828 angstrom,0,-,79,3.858505 angstrom,0,-,69,5.481456 angstrom,0,-,69,5.481456 angstrom,0,-,-
+LZ9,2VTP,shift,96,16,1,1,0,21 61 93 75 37,21 61 93 75 37,-,-,0,-,7,2.424398 angstrom,0,-,36,5.667230 angstrom,0,-,93,6.486066 angstrom,0,-,93,6.486066 angstrom,0,-,-
+LZ9,2VTP,combined,96,19,1,1,0,19 93 49 1 25,19 93 49 1 25,-,-,0,-,17,2.560184 angstrom,0,-,17,2.560184 angstrom,0,-,93,6.102522 angstrom,0,-,93,6.102522 angstrom,0,-,-
+09K,4FKI,original,96,9,2,2,0,54 22 5 55 38,54 22 5 55 38,-,-,3,5 21 29,5,1.675008 angstrom,1,5,5,1.675008 angstrom,1,5,5,1.675008 angstrom,1,5,5,1.675008 angstrom,0,-,-
+09K,4FKI,turn,96,15,1,1,0,90 78 22 30 46,90 78 22 30 46,-,-,0,-,78,2.420790 angstrom,0,-,78,2.420790 angstrom,0,-,78,2.420790 angstrom,0,-,78,2.420790 angstrom,0,-,-
+09K,4FKI,shift,96,17,1,0,0,56 5 21 68 38,56 5 21 68 38,-,-,3,5 21 29,29,1.365537 angstrom,2,5 21,5,1.684665 angstrom,2,5 21,5,1.684665 angstrom,2,5 21,5,1.684665 angstrom,0,-,-
+09K,4FKI,combined,96,12,0,0,0,78 22 46 30 5,78 22 46 30 5,-,-,0,-,78,2.584030 angstrom,0,-,78,2.584030 angstrom,0,-,78,2.584030 angstrom,0,-,78,2.584030 angstrom,0,-,-

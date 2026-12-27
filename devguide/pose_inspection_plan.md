@@ -922,3 +922,30 @@ eligible pose in both arms. All files here fill five places.
 Eight files across five compounds can change recovery. Retain the
 40 unchanged files in their original denominators. In particular,
 LZM has no donors and gives the same five choices in each pair.
+
+The [paired readback](receptor_ensemble_screening.md#second-cdk2-panel-results-and-replay--2026-12-26)
+found no gains or losses. Six of the eight changed files had no
+close generated pose. The other two already had a recovery in the
+first four choices. In the seven files where both lists missed
+every eligible recovery, fewer than five contacts qualified.
+
+## Can the generated CDK2 conformers reach the reference geometry?
+
+Next diagnose the 28 files without a generated pose within 2 Å.
+Use all twelve compounds and all four searches as controls. Pin
+the original four conformer identities per compound and verify
+that each structure index retains its assigned internal geometry
+across the searches. Keep repeats in the accounting. Use the
+[existing mapping and reference errors](#second-cdk2-choices-before-readback--2026-12-26).
+
+For each conformer, compute the smallest heavy-atom RMSD to the
+reference over graph symmetries, translations and proper rotations.
+Verify each minimum independently and check that it bounds every
+observed pose error from below. Report how many conformers can
+reach 2 Å per ligand and the best actual placement for each.
+Separate misses where all four lower bounds exceed 2 Å from
+those with a compatible conformer. A free fit ignores the disk
+and protein, so a low bound alone cannot establish feasibility
+in the pocket. Keep fitted coordinates out of selection and
+the original recovery endpoint. This diagnostic uses known
+reference outcomes.

@@ -5555,8 +5555,8 @@ shows why no split covers turned OLO and all four CMG files.
 Turned OLO needs three places for poses without contacts in
 separation order. Shifted CMG requires four contact places with
 shared priority. With pooled contacts it misses at every split
-in this order. The next [separate panel](pose_inspection_plan.md#testing-one-reserved-place-on-a-separate-cdk2-panel)
-will test one reserved place without retuning the request. Public
+in this order. The [separate panel](#second-cdk2-panel-results-and-replay--2026-12-26)
+tests one reserved place without retuning the request. Public
 scoring is unchanged.
 
 ### Verification and replay
@@ -5619,3 +5619,209 @@ nice 19, idle I/O, 3 GiB address space, 150/165 CPU seconds, 180
 wall seconds and core dumps disabled. Observed pressure averages
 and swap use were zero. Full source and installed coverage remain
 [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-contact-splits--2026-12-26).
+
+## Second CDK2 panel results and replay — 2026-12-26
+
+LMMV and dprada maintain this [geometric control](../docs/content/validation/cdk2_inspection_transfer.md)
+under [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The [earlier comparison](#contact-split-results-and-replay--2026-12-26)
+motivated a fixed choice between four requested contacts plus one
+other pose and taking contacts first. The [test plan](pose_inspection_plan.md#testing-one-reserved-place-on-a-separate-cdk2-panel)
+at `c12282ea28491dea9ec81bc26a496e655533c11a` preceded intake.
+The [panel](pose_inspection_plan.md#second-cdk2-panel-before-placement--2026-12-26)
+at `d956025bdd6b1a34face59ed5cc19b93272d017f` preceded placement.
+The [48 paired choices](evidence/cdk2_transfer_choices_20261226.csv)
+and [driver](../devtools/compare_cdk2_transfer.py) at
+`1a186350b3fb8b438180270ce1678bac4524ae2e` preceded measurement
+against the crystal ligands.
+
+### What was held fixed
+
+The [source manifest](../tests/data/cdk2_transfer/sources.tsv) preserves
+UTC acquisition times and checksums for 53 [PDB archive files](https://www.rcsb.org/pages/policies)
+under CC0, including the rejected cases and reference data for the
+identity check. The [intake ledger](../tests/data/cdk2_transfer/intake.tsv)
+records 24 candidates, twelve retained and the overlap with the
+earlier compounds. Intake inspected mappings and occupancy.
+Generation used CCD graphs without crystal ligand coordinates.
+The archived reader's private bond lookup includes the triple bond
+in LZM. Only LZM was expected to have no donor pairs. Its empty
+distance arrays have shape (96, 0). A veto remains distinct from
+an accepted pose with no qualifying donor.
+
+The [preparation](../devtools/prepare_l99a_candidate_poses.py) uses
+RDKit ETKDGv3 with explicit hydrogens, four conformers, seeds derived
+from 20261129 and the InChIKey, 100 embedding iterations and no
+pruning. Structure index modulo four selects the conformer. The
+PCG64 placement seed is 20261129 with a 1.5 Å offset radius.
+MolSysMT writes and reopens H5MSM structures. We check structure
+IDs, coordinate digests, heavy atoms, graph identity and donors.
+The [placement schemes](pose_inspection_plan.md#cdk2-angle-schedule-before-placement--2026-12-26)
+reuse the same 96 structures per compound. Every pose matched the
+1HCK ATP ring disk. Each protein contributes 2,366 heavy atoms.
+Apply the [same two receptor tests](#cdk2-results-and-replay--2026-12-26)
+and [prespecified choices](pose_inspection_plan.md#second-cdk2-choices-before-readback--2026-12-26).
+The readback verifies all four orders, both lists and every pose file
+before opening crystal references. Transfer the ligand with the
+protein fit on Cα positions 70–100. Count heavy-atom RMSD ≤2 Å
+using graph symmetries and no ligand fit.
+
+### Paired outcomes
+
+Each row below covers twelve files. Entries give **files covered /
+poses recovered**. The [paired table](evidence/cdk2_transfer_20261226.csv)
+reports every substitution, structure index, count and best RMSD
+by compound and search. Each rule filled 240 places with no missing
+calculations. No search gained or lost a file or a close pose.
+
+| Placement | All 96 per file | Primary matches | Contacts first | One reserved | Lists changed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 5 / 14 | 4 / 11 | 3 / 3 | 3 / 3 | 3 |
+| Turn | 4 / 15 | 3 / 14 | 2 / 2 | 2 / 2 | 1 |
+| Shift | 6 / 16 | 6 / 14 | 3 / 4 | 3 / 4 | 3 |
+| Combined | 5 / 17 | 4 / 16 | 2 / 2 | 2 / 2 | 1 |
+| Total | 20 / 62 | 17 / 55 | 10 / 11 | 10 / 11 | 8 |
+
+Of the eight changed files, six had no close pose and two already
+had one among the first four choices. Neither replacement direction
+involved a close pose. The best RMSD changed only for shifted N69
+(3.246997 to 3.974016 Å) and combined N20 (6.396633 to 5.868259 Å).
+Six compounds had a recovery in at least one search. These are
+repeated observations. The earlier gain did not recur and this
+sample offers little opportunity to detect one. Related ligands
+occur across and within panels. Public scores remain unchanged.
+
+The post-readback breakdown in `misses.txt` uses the complete
+contact-first order. Generation missed 28 files, 1HCK removed all
+close poses in three others and inspection missed seven with a
+recovery available. All seven had at most three qualifying contact
+poses. See the [compound counts and ranks](../docs/content/validation/cdk2_inspection_transfer.md#where-did-the-other-38-files-lose-coverage)
+and [next conformer diagnostic](pose_inspection_plan.md#can-the-generated-cdk2-conformers-reach-the-reference-geometry).
+
+### Independent verification and retained evidence
+
+Starting with the saved original structures, `verify.py` checks
+the input hashes, mmCIF atom correspondence, aromatic rings,
+explicit donors and all placement transformations. It fits the
+proteins with SciPy, verifies each disk match, uses nearest-neighbor
+trees for 9,216 minima and rebuilds both contact sets, all orders
+and both choices. Enumerating one to 24 graph mappings per compound
+reproduced all 4,608 RMSDs. Maximum absolute deviations in Å were
+9.95 × 10⁻¹⁴ for coordinates, 1.69 × 10⁻¹³ for minima and
+1.15 × 10⁻¹³ for RMSDs at an absolute tolerance of 10⁻⁸ Å.
+All comparisons use unrounded values.
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-transfer-20261226.Pkb6jSRn/SHA256SUMS` (271 files) | `c99a0b3e49716de1022b6e522a22afb14d162bcb4f5c4e2b09a31b60453a2fdd` |
+| `intake.py` | `e86ecea9975a55b5943bf60e395f43c7e82867a09ee8c2bf06933cc486c9eb0d` |
+| `prepared/orders.json` | `0a94d75f740d4d181831c78c2e3c45359cac07ca1fc9ddd88af991e954d06104` |
+| `freeze/plan.json` | `7665b2c5d0158108a93abdf270be8af3cc8ac3266e5428d11da3fa99279b5676` |
+| `readback/results.json` | `f014f2e7105b85874fd24238c9f5cae76882222477c3735ee882edbb46735efb` |
+| `transfer.csv` | `b728b8108f4a9581bf15ab3252bdf0e49ede039b4a43e84a6454ef326fd1038c` |
+| `verify.py` | `60cc4e39135477b3d2d8e2156bdf9d1d474e306a9f4daa50848b9ba12beb881f` |
+
+The archive retains the active run and a full repeat in `pinned/`.
+Each stage stores its actual Ackredit `attribution.json`. Preparation
+and selection each captured 12 items and 16 uses. Readback captured
+one RDKit item and use. `bibliography.py` checks each use against the
+saved items and renders BibTeX offline. The separate input manifest
+records data provenance. The capture covers only the tracked paths.
+
+The active preparation and selection preceded the driver commit.
+After preparation the code restricted the zero-donor allowance to
+LZM. The intermediate working copies have no separate source hashes.
+The readback and complete repeat use the committed driver. Active
+MolSysMT `942c8483cfcd63ad5dc864c6caf76323359f27c1` and isolated
+`cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09` produced byte-identical
+disk, schedule, diagnostics, preparation orders, all four inspection
+orders, plan and results. The earlier four-compound replay also
+reproduced its orders, diagnostics, schedule and results. Its
+disk file differed only in the editable PHMT version string
+(`0.9.0+2.ged27a77` versus `0.9.0+38.gfbbf1a8`). The initial byte
+comparison stopped there. The follow-up checked those strings and
+equality of every other field before completing the replay.
+
+### Replaying the second panel
+
+Use the checkout root in `MolI_dev@3.14` on Ixtlilton. Check the
+available CPU, RAM and pressure first. Confirm the import paths,
+native library hashes and versions in `environment.txt`, `editable.env`
+and `pinned.env`. The editable labels predate the sources. The
+recorded Python was 3.14.10 with RDKit 2026.09.2, Gemmi 0.7.5,
+NumPy 2.5.5 and SciPy 1.18.1. Optional beartype was absent.
+`source-checks.txt` records the isolated provider setup and test
+selectors. Both providers passed all 200 selected tests including
+the [six transfer tests](../devtools/tests/scientific/test_cdk2_transfer.py).
+The [two separate CSV checks](../devtools/tests/scientific/test_cdk2_transfer_tables.py)
+passed without the shared files. Replay from the shared copy
+reproduced the intake, results, verification report, paired CSV,
+missed ranks and offline bibliography byte for byte. We checked
+the 48 cells of the compound table against the CSV and all 192
+stage counts and best errors against the readback. The strict
+Sphinx HTML build used cached documentation dependencies.
+Full source and installed checks
+remain [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#second-cdk2-panel--2026-12-26).
+
+The following fast replay uses the archived poses and recomputes
+the intake, crystal errors, verification report, paired table,
+missed ranks and offline bibliography. Use fresh scratch for each
+run and follow the [cleanup workflow](validation_collection.md#run-scratch-and-cleanup).
+
+```bash
+set -eu
+S=$(mktemp -d /tmp/phmt-cdk2-replay.XXXXXXXX)
+export PHMT_DATA_ROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+mkdir -p "$S"/{cache,mpl,ipython,jupyter,temp,numba,ruff}
+unset PYTHONPATH
+export XDG_CACHE_HOME=$S/cache MPLCONFIGDIR=$S/mpl IPYTHONDIR=$S/ipython JUPYTER_RUNTIME_DIR=$S/jupyter TMPDIR=$S/temp NUMBA_CACHE_DIR=$S/numba PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 RAYON_NUM_THREADS=1 NUMBA_NUM_THREADS=1 RUFF_CACHE_DIR=$S/ruff
+run_inspection() { timeout -k 5s 180s taskset -c 8 nice -n 19 ionice -c 3 prlimit --as=3221225472:3221225472 --cpu=150:165 --core=0:0 -- "$@"; }
+export MALLOC_ARENA_MAX=2
+
+free -h
+cat /proc/pressure/memory
+study="$PHMT_DATA_ROOT/phmt-cdk2-transfer-20261226.Pkb6jSRn"
+(
+    cd "$study"
+    echo "c99a0b3e49716de1022b6e522a22afb14d162bcb4f5c4e2b09a31b60453a2fdd  SHA256SUMS" | sha256sum --check
+    run_inspection sha256sum --check --quiet SHA256SUMS
+)
+out="$S/replay"
+mkdir "$out"
+PYTHONPATH="$PWD" run_inspection python -B "$study/intake.py" "$study" "$out/intake.tsv"
+cmp "$out/intake.tsv" tests/data/cdk2_transfer/intake.tsv
+cmp "$study/sources.tsv" tests/data/cdk2_transfer/sources.tsv
+ln -s "$study/prepared" "$study/freeze" "$out/"
+run_inspection python -B -m devtools.compare_cdk2_transfer readback "$study" "$out/readback" \
+    --selection "$out/freeze" --digest 7665b2c5d0158108a93abdf270be8af3cc8ac3266e5428d11da3fa99279b5676
+cmp "$out/readback/results.json" "$study/readback/results.json"
+run_inspection python -B "$study/verify.py" "$study" "$out" > "$out/verification.txt"
+cmp "$out/verification.txt" "$study/verification.txt"
+cmp "$out/transfer.csv" "$study/transfer.csv"
+cmp "$out/transfer.csv" devguide/evidence/cdk2_transfer_20261226.csv
+cmp "$study/cdk2_transfer_choices_20261226.csv" devguide/evidence/cdk2_transfer_choices_20261226.csv
+run_inspection python -B "$study/misses.py" "$out" > "$out/misses.txt"
+cmp "$out/misses.txt" "$study/misses.txt"
+run_inspection python -B "$study/bibliography.py" "$study" > "$out/bibliography.txt"
+cmp "$out/bibliography.txt" "$study/bibliography.txt"
+```
+
+For complete generation replace the `ln -s` line above with the
+following commands. The plan includes the digest of the serialized
+disk, including the software version. A changed label requires a
+separate comparison and run identity. Preserve the frozen digest.
+
+```bash
+run_panel() { timeout -k 5s 540s taskset -c 8 nice -n 19 ionice -c 3 prlimit --as=3221225472:3221225472 --cpu=440:475 --core=0:0 -- "$@"; }
+run_panel python -B -m devtools.compare_cdk2_transfer prepare "$study" "$out/prepared"
+run_panel python -B -m devtools.compare_cdk2_transfer select "$out/prepared" "$out/freeze"
+cmp "$out/freeze/plan.json" "$study/freeze/plan.json"
+```
+
+All heavy checks ran serially on CPU 8 with one backend thread,
+nice 19, idle I/O, 3 GiB address space and core dumps disabled.
+Preparation and selection had limits of 440/475 CPU seconds
+and 540 wall seconds. Other stages had limits of 150/165 CPU
+seconds and 180 wall seconds. Observed pressure averages and
+swap use were zero. Performance was outside the comparison.

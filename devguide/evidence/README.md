@@ -1,5 +1,26 @@
 # Local scientific evidence
 
+## Second CDK2 panel — 2026-12-26
+
+Join the [choices before readback](cdk2_transfer_choices_20261226.csv)
+to the [paired outcomes](cdk2_transfer_20261226.csv) on compound and
+placement. Row order differs. Each compound has four searches.
+Structure indices start at zero within each file of 96 poses.
+Spaces separate indices and a dash denotes an empty list.
+The [intake table](../../tests/data/cdk2_transfer/intake.tsv) maps
+the compound to its crystal reference.
+
+`eligible` counts primary matches. `contacts` counts eligible poses
+with at least one qualifying contact and `common` counts the subset
+with a shared donor. `shortfall` counts unfilled places out of five.
+`outgoing` leaves the contact-first list and `incoming` enters the
+reserved list. Each stage gives the number and indices of poses
+within 2 Å and the best structure index and RMSD. Classification
+precedes rounding. `coverage_delta` compares presence of any recovery
+with and without the reservation. `gained` and `lost` list individual
+recoveries. The [replay](../receptor_ensemble_screening.md#second-cdk2-panel-results-and-replay--2026-12-26)
+retains full orders and unrounded measurements.
+
 ## Sharing five CDK2 inspection places — 2026-12-26
 
 The [384 lists](cdk2_contact_splits_20261226.csv) have one row per

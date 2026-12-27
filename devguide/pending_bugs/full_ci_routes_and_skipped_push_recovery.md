@@ -15,6 +15,17 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Second CDK2 panel — 2026-12-26
+
+The [transfer comparison](../receptor_ensemble_screening.md#second-cdk2-panel-results-and-replay--2026-12-26)
+records the replay and 200 selected tests per provider for driver
+`1a186350b3fb8b438180270ce1678bac4524ae2e`. Two separate guards reconcile
+the published tables. The final skipped Forgejo batch including
+those guards, the earlier panel reader changes and documentation
+still needs full source and installed checks at the delivered
+revision. Use authorized manual validation or tracked recovery
+after explicit resumption of GitHub access.
+
 ## CDK2 contact splits — 2026-12-26
 
 The [allocation comparison](../receptor_ensemble_screening.md#contact-split-results-and-replay--2026-12-26)

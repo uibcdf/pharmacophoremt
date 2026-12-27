@@ -63,7 +63,10 @@ missing CMG in every search. In the [six allocations](receptor_ensemble_screenin
 reserving one place for a pose without a contact under shared
 priority and separation adds NW1 with both motions while retaining
 all four CMG files. Coverage rises to ten files and close poses
-fall from 18 to 16. Next [test this split on a separate panel](pose_inspection_plan.md#testing-one-reserved-place-on-a-separate-cdk2-panel).
+fall from 18 to 16. On [twelve additional compounds](../docs/content/validation/cdk2_inspection_transfer.md)
+both rules recover the same 11 poses in ten of 48 files. Generation
+misses the 2 Å cutoff in 28 files. Next [test whether the starting
+conformers can reach the reference geometry](pose_inspection_plan.md#can-the-generated-cdk2-conformers-reach-the-reference-geometry).
 Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
