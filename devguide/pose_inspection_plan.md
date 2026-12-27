@@ -969,3 +969,26 @@ Use 10⁻⁸ Å absolute tolerance to check the bounds and independent
 fits. Retain the first structure index for an exact tie. Verify
 each observation against the earlier readback. Keep every
 conformer even when other indices give similar shapes.
+
+The [free fit results](receptor_ensemble_screening.md#cdk2-conformer-results-and-replay--2026-12-26)
+show that every compound has at least two compatible conformers.
+For LZ9 all four fit within 1 Å but all 384 generated placements
+miss the 2 Å cutoff.
+
+## Checking the disk and protein at the free fits
+
+Next reconstruct the proper rigid fit for each of the 224 mappings.
+Apply the motion to the original ordered ligand, including hydrogens.
+Check the mapped heavy-atom error against the saved value and
+retain the complete symmetry-aware error separately. Compare
+the existing ATP disk and 1HCK heavy-atom exclusion at the same
+coordinates. Record the 1HCL outcome separately as before.
+
+Report the number of compounds and conformers with at least one
+fit within 2 Å that passes both primary checks. Show the four
+compounds that missed every search separately and keep all
+rejected fits. A passing fit demonstrates an allowed placement
+under those checks. Failure at an optimal alignment leaves other
+orientations and translations untested. These crystal-guided
+coordinates must stay outside the original inspection lists,
+generation counts and scoring.

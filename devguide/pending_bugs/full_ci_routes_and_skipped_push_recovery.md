@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## CDK2 conformer diagnostic — 2026-12-26
+
+The [free fit comparison](../receptor_ensemble_screening.md#cdk2-conformer-results-and-replay--2026-12-26)
+and 208 selected tests per provider cover driver revision
+`e5439a9e277a509acfa9809bde85700dea492470`, including the two
+panel table guards. The final skipped Forgejo batch with the
+results and documentation still needs full source and installed
+checks on the delivered revision. Use authorized manual validation
+or tracked recovery after explicit resumption of GitHub access.
+
 ## Second CDK2 panel — 2026-12-26
 
 The [transfer comparison](../receptor_ensemble_screening.md#second-cdk2-panel-results-and-replay--2026-12-26)

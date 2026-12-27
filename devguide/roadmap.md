@@ -65,8 +65,9 @@ priority and separation adds NW1 with both motions while retaining
 all four CMG files. Coverage rises to ten files and close poses
 fall from 18 to 16. On [twelve additional compounds](../docs/content/validation/cdk2_inspection_transfer.md)
 both rules recover the same 11 poses in ten of 48 files. Generation
-misses the 2 Å cutoff in 28 files. Next [test whether the starting
-conformers can reach the reference geometry](pose_inspection_plan.md#can-the-generated-cdk2-conformers-reach-the-reference-geometry).
+misses the 2 Å cutoff in 28 files. The [free fits](receptor_ensemble_screening.md#cdk2-conformer-results-and-replay--2026-12-26)
+find at least two compatible conformers per compound. Next [test
+the disk and protein at those fits](pose_inspection_plan.md#checking-the-disk-and-protein-at-the-free-fits).
 Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·

@@ -1,5 +1,18 @@
 # Local scientific evidence
 
+## CDK2 conformer geometry — 2026-12-26
+
+The [48 conformer rows](cdk2_conformers_20261226.csv) use the
+compound and the zero-based index of its starting conformer.
+Each search contributes 24 placements of that conformer.
+`free_rmsd` is the lowest heavy-atom RMSD under proper rotation,
+translation and graph symmetry. `compatible` indicates a free
+fit within 2 Å. For each search the best zero-based structure
+index, best RMSD and hit count describe the original poses
+before exclusions. `total_hits` sums the four counts. The
+[replay](../receptor_ensemble_screening.md#cdk2-conformer-results-and-replay--2026-12-26)
+retains unrounded measurements for every mapping.
+
 ## Second CDK2 panel — 2026-12-26
 
 Join the [choices before readback](cdk2_transfer_choices_20261226.csv)

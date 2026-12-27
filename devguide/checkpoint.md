@@ -4,6 +4,20 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## CDK2 conformations and placement — 2026-12-26
+
+In the [free fit diagnostic](../docs/content/validation/cdk2_inspection_transfer.md#how-close-could-the-starting-conformers-get),
+43 of 48 conformers can reach 2 Å. Only 17 did so in the original
+searches. All twelve ligands have at least two compatible conformers.
+The [independent replay](receptor_ensemble_screening.md#cdk2-conformer-results-and-replay--2026-12-26)
+verified 224 fits and all 4,608 pose errors. All 208 selected
+tests passed with each provider. Full qualification remains
+[pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+The free fits use the reference without enforcing pocket constraints.
+Next [check which fits satisfy the disk and primary exclusion](pose_inspection_plan.md#checking-the-disk-and-protein-at-the-free-fits).
+Keep these diagnostics separate from the five choices and public score.
+
 ## Second CDK2 panel — 2026-12-26
 
 On [twelve new compounds](../docs/content/validation/cdk2_inspection_transfer.md),
@@ -17,9 +31,9 @@ checks all [48 pairs](evidence/cdk2_transfer_20261226.csv) and
 4,608 pose errors. All 200 selected tests passed with each provider.
 Full qualification remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
-In 28 files no generated pose reached 2 Å. Next [check the best
-rigid fit of each starting conformer](pose_inspection_plan.md#can-the-generated-cdk2-conformers-reach-the-reference-geometry)
-to separate incompatible internal geometry from missed placements.
+In 28 files no generated pose reached 2 Å. The [conformer
+diagnostic](#cdk2-conformations-and-placement--2026-12-26) tests
+whether any rigid placement could have reached that threshold.
 
 ## Sharing five CDK2 inspection places — 2026-12-26
 

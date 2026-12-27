@@ -126,6 +126,13 @@ checks](../devtools/tests/scientific/test_cdk2_transfer_tables.py)
 use the standard library to reconcile the two CSVs against the twelve
 accepted compounds without loading a molecular file.
 
+The [conformer diagnostic](receptor_ensemble_screening.md#cdk2-conformer-results-and-replay--2026-12-26)
+checks all 5,760 assignments, 224 mapping fits and 4,608 placement
+errors. Its [six local controls](../devtools/tests/scientific/test_cdk2_conformers.py)
+cover reflection, equivalent atoms, conformer order, alternative
+units, bounds, the inclusive cutoff, incomplete input and a
+changed manifest.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

@@ -74,6 +74,45 @@ LZM has no donor. It contributes 35 of the 55 eligible close poses.
 Counting poses alone would give this single compound considerable
 weight. The four searches also reuse the same starting structures.
 
+## How close could the starting conformers get?
+
+**Every compound had at least two conformers that could reach
+2 Å under a free rigid fit.** This includes all 28 files in which
+generation missed the cutoff. Internal geometry alone cannot
+explain any of those complete misses.
+
+After evaluating the two rules, we let each starting conformer
+translate and rotate freely onto the crystal ligand. We allowed
+equivalent heavy atoms to exchange places and kept all internal
+distances fixed. This gives a lower bound on placement error.
+The fit uses the answer and ignores both the ATP disk and the
+protein. Only the original placements count toward recovery.
+
+Of 48 starting conformers, 43 had a lower bound at or below 2 Å.
+Only 17 produced a pose that close in the four searches. Four
+compounds missed in every search. Indices start at zero. The
+last column gives the best actual placement over all conformers
+and searches, before exclusions.
+
+| Compound | Conformers able to reach 2 Å | Best free fit (Å) | Best placement (Å) |
+| --- | --- | ---: | ---: |
+| 2A6 | 1, 3 | 1.728 | 2.513 |
+| N20 | 2, 3 | 1.585 | 3.028 |
+| 292 | 0, 2, 3 | 1.365 | 2.628 |
+| LZ9 | 0, 1, 2, 3 | 0.810 | 2.424 |
+
+For **LZ9**, even the least favorable free fit was 0.943 Å.
+For **2A6**, the closest actual placement came from conformer 2.
+Its best free fit was 2.163 Å, so improving its rigid placement
+alone cannot recover 2A6. Conformers 1 and 3 could reach the
+cutoff in free space. Whether the pocket and disk permit such
+a placement remains open.
+
+The [fixed conformer identities](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/e5439a9e277a509acfa9809bde85700dea492470/devguide/pose_inspection_plan.md#conformer-identities-before-the-free-fit--2026-12-26),
+[per-conformer results](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_conformers_20261226.csv)
+and [independent check](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#cdk2-conformer-results-and-replay--2026-12-26)
+keep this diagnostic separate from the original comparison.
+
 ## How to interpret this comparison
 
 We retained twelve of 24 candidates from the [PDB archive](https://www.rcsb.org/pages/policies).

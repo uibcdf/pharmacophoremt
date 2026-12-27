@@ -5696,7 +5696,7 @@ contact-first order. Generation missed 28 files, 1HCK removed all
 close poses in three others and inspection missed seven with a
 recovery available. All seven had at most three qualifying contact
 poses. See the [compound counts and ranks](../docs/content/validation/cdk2_inspection_transfer.md#where-did-the-other-38-files-lose-coverage)
-and [next conformer diagnostic](pose_inspection_plan.md#can-the-generated-cdk2-conformers-reach-the-reference-geometry).
+and [conformer diagnostic](#cdk2-conformer-results-and-replay--2026-12-26).
 
 ### Independent verification and retained evidence
 
@@ -5825,3 +5825,126 @@ Preparation and selection had limits of 440/475 CPU seconds
 and 540 wall seconds. Other stages had limits of 150/165 CPU
 seconds and 180 wall seconds. Observed pressure averages and
 swap use were zero. Performance was outside the comparison.
+
+## CDK2 conformer results and replay — 2026-12-26
+
+LMMV and dprada maintain this [diagnostic](../docs/content/validation/cdk2_inspection_transfer.md#how-close-could-the-starting-conformers-get)
+under [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The [preceding panel](#second-cdk2-panel-results-and-replay--2026-12-26)
+supplies all inputs and observed errors. Its results were known.
+The [diagnostic plan](pose_inspection_plan.md#can-the-generated-cdk2-conformers-reach-the-reference-geometry)
+at `9512c9cd87a2531877e6e521f1372bbe87b9d363` and [conformer identities](pose_inspection_plan.md#conformer-identities-before-the-free-fit--2026-12-26)
+and [driver](../devtools/compare_cdk2_conformers.py) at
+`e5439a9e277a509acfa9809bde85700dea492470` preceded the free fits.
+
+### How much can a rigid motion improve the error?
+
+All twelve compounds have at least two starting conformers whose
+heavy atoms can fit within 2 Å of the crystal under a proper rigid
+motion. Internal geometry alone rules out five of 48 conformers
+and zero of the 28 files that missed during generation. Of the 43
+compatible conformers, 17 produced at least one close placement.
+All 62 original close poses are accounted for. No inputs or
+calculations failed. Each compound supplied the same conformers
+in all four searches. These observations share one target and
+include related compounds.
+
+The [48 rows](evidence/cdk2_conformers_20261226.csv) show the
+lower bound and the best actual placement and hit count in each
+search. The following compounds missed every search. Each pair
+of indices refers to the best free fit and best observed pose
+respectively. Structure indices count from zero within a file.
+
+| Compound | Conformers within 2 Å under free fitting | Best free fit / best observed RMSD (Å) | Conformer indices, free / observed |
+| --- | ---: | ---: | ---: |
+| 2A6 | 2 | 1.728320 / 2.512987 | 1 / 2 |
+| N20 | 2 | 1.585216 / 3.028497 | 3 / 2 |
+| 292 | 3 | 1.365288 / 2.627906 | 0 / 1 |
+| LZ9 | 4 | 0.810039 / 2.424398 | 0 / 3 |
+
+For 2A6 and 292, the conformer giving the closest actual pose
+cannot reach 2 Å even under free alignment. For LZ9 all four
+conformers can reach 1 Å. The free fits use the crystal ligand
+and ignore the disk and both proteins. The [next control](pose_inspection_plan.md#checking-the-disk-and-protein-at-the-free-fits)
+tests whether those positions meet the original primary checks.
+All inspection results, scoring and public APIs remain unchanged.
+
+### Inputs and verification
+
+For every molecule use the 96 initial placements before ring
+centering and the original, turned, shifted and combined files.
+The 60 H5MSM files, preparation metadata and readback come from
+the pinned transfer manifest. Check the manifest and the digest
+of each file consumed. Require all structure IDs in order, the
+same InChIKey and the same reference coordinates across searches.
+
+MolSysMT `structure.least_rmsd_fit` checks all 5,760 assignments
+including hydrogens against the four starting representatives per
+compound. RDKit supplies the heavy-atom graph symmetries. Run the
+proper rigid fit separately for all 224 conformer and mapping
+pairs, with equal weights and translations allowed. Keep every
+RMSD and permutation. Compare the minimum for each conformer with
+each of its 96 observed errors. No fitted coordinate enters the
+original recovery calculation.
+
+The separate verifier reads the original graphs from the oriented
+files. It uses SciPy `Rotation.align_vectors` on centered coordinates
+with the inverse atom correspondence on the reference. It checks
+the rotation determinant, every assignment and mapping, and
+recomputes each original error from the saved positions without
+ligand alignment. The largest fit disagreement was 5.89 × 10⁻¹⁵ Å
+or less. All-atom assignment errors stayed below 8.34 × 10⁻¹⁴ Å.
+All 4,608 pose errors met the lower bounds and matched the original
+readback to 10⁻⁸ Å absolute tolerance. The verifier also checks
+every best structure index, count and unrounded classification.
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-conformers-20261226.UzC3Fzb6/SHA256SUMS` (31 files) | `9c13860d35eafcd83ed464e737b9b0b434d07dbc4e758ef3df7a427a3a476538` |
+| `editable/results.json` and `pinned/results.json` | `40e79410cc6676ff1ff751b11da5b087b9f3337b7dbef6d39e13eb51c5c459bb` |
+| `verify-editable/conformers.csv` and `verify-pinned/conformers.csv` | `7b46c88379932c23e9152960c18ff9cebfd35f8cbe3d0c223e776e698f6074ef` |
+| `verify.py` | `cdcab98d9731a11289693aac26521880747c745bc89ebc9dbd26566559d53051` |
+
+### Replaying the conformer diagnostic
+
+Use the [second panel replay](#replaying-the-second-panel) setup in
+`MolI_dev@3.14` with the same `study`, fresh scratch `S`, CPU limits
+and verified transfer manifest. The retained inputs suffice.
+The active replay from shared storage reproduced the raw results,
+CSV, report and bibliography byte for byte.
+
+```bash
+diagnostic="$PHMT_DATA_ROOT/phmt-cdk2-conformers-20261226.UzC3Fzb6"
+(
+    cd "$diagnostic"
+    echo "9c13860d35eafcd83ed464e737b9b0b434d07dbc4e758ef3df7a427a3a476538  SHA256SUMS" | sha256sum --check
+    run_inspection sha256sum --check --quiet SHA256SUMS
+)
+fit="$S/fit"
+run_inspection python -B -m devtools.compare_cdk2_conformers "$study" "$fit"
+cmp "$fit/results.json" "$diagnostic/editable/results.json"
+run_inspection python -B "$diagnostic/verify.py" "$study" "$fit" "$fit" > "$fit/verification.txt"
+for file in conformers.csv verification.txt attribution.bib
+do
+    cmp "$fit/$file" "$diagnostic/verify-editable/$file"
+done
+cmp "$fit/conformers.csv" devguide/evidence/cdk2_conformers_20261226.csv
+```
+
+Both MolSysMT revisions from the preceding comparison produced
+identical results, tables and verification reports. The two
+`attribution.json` records each contain two Ackredit items with
+one use each for RDKit and MolSysMT. The offline bibliographies
+preserve their respective version labels. The actual source and
+native library hashes, versions, imports and test selections are in
+`environment.txt`, `editable.env`, `pinned.env` and `source-checks.txt`.
+Python was 3.14.10. The older editable labels and absence of optional
+beartype still apply. The serial checks used CPU 8, one backend
+thread, nice 19, idle I/O, 3 GiB address space, limits of 150/165
+CPU seconds and 180 wall seconds, and disabled core dumps. Observed
+memory pressure averages and swap use were zero. This was a geometry
+check without performance or activity endpoints.
+
+All 208 selected tests passed per provider, including [six fit
+controls](../devtools/tests/scientific/test_cdk2_conformers.py).
+Full source and installed coverage remain [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-conformer-diagnostic--2026-12-26).
