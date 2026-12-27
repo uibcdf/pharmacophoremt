@@ -713,3 +713,41 @@ RMSD and first recovery rank. Track which incoming and outgoing
 poses have contacts. Check whether removing priority recovers NW1
 or OLO at the expense of another compound. Keep all results paired
 by file and treat this as an exploratory control on known outcomes.
+
+## Ungrouped choices before readback — 2026-12-26
+
+The [protocol at 03c9579](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/03c9579a15856d77edba5531dad710edd244dbed/devguide/pose_inspection_plan.md#isolating-contact-priority)
+fixes the comparisons. The [driver](../devtools/compare_cdk2_contact_priority.py)
+checks that stable grouping of each ungrouped order reproduces both
+[prior contact orders](receptor_ensemble_screening.md#contact-tie-results-and-replay--2026-12-26)
+in full. Both MolSysMT imports produced the same `orders.json` with SHA-256
+`b2e4cc6c0427d16215b4e44cd05f5cb0a245c1ceef0b415002ab5147ec11181e`.
+It contains 96 complete lists and 192 prefixes. Each row shows the
+five ungrouped structure indices in inspection order. The first
+index also defines the single choice.
+
+| Compound | Placement | Eligible | File order | Decreasing separation |
+|---|---|---:|---|---|
+| CMG | Original | 41 | 0, 1, 2, 4, 9 | 75, 47, 9, 25, 62 |
+| NW1 | Original | 37 | 0, 3, 7, 9, 11 | 85, 7, 73, 29, 9 |
+| ZIP | Original | 56 | 0, 1, 2, 3, 4 | 18, 46, 66, 9, 76 |
+| OLO | Original | 20 | 7, 9, 14, 24, 30 | 55, 84, 53, 87, 67 |
+| CMG | Turn | 41 | 0, 1, 2, 3, 6 | 71, 91, 47, 77, 39 |
+| NW1 | Turn | 36 | 0, 2, 7, 13, 14 | 81, 37, 17, 33, 64 |
+| ZIP | Turn | 49 | 0, 1, 3, 4, 10 | 60, 10, 82, 84, 44 |
+| OLO | Turn | 23 | 3, 15, 17, 18, 19 | 25, 74, 38, 39, 44 |
+| CMG | Shift | 43 | 0, 1, 2, 4, 6 | 75, 47, 9, 62, 27 |
+| NW1 | Shift | 41 | 0, 3, 7, 9, 11 | 9, 85, 25, 75, 40 |
+| ZIP | Shift | 59 | 0, 1, 2, 3, 4 | 64, 86, 18, 81, 56 |
+| OLO | Shift | 15 | 6, 8, 9, 14, 30 | 30, 55, 90, 14, 43 |
+| CMG | Combined | 43 | 0, 1, 2, 3, 4 | 39, 91, 77, 47, 64 |
+| NW1 | Combined | 37 | 0, 2, 4, 13, 14 | 81, 77, 64, 37, 66 |
+| ZIP | Combined | 53 | 0, 1, 3, 4, 6 | 10, 60, 44, 32, 65 |
+| OLO | Combined | 17 | 3, 12, 18, 19, 25 | 25, 44, 40, 62, 39 |
+
+Measure changes from each grouped order to its ungrouped counterpart.
+A file gains coverage when the inspected prefix first includes a
+pose within 2 Å and loses it in the reverse case. Count individual
+recoveries entering or leaving the prefix even when coverage stays
+fixed. Record the first recovery rank in the complete order, with
+no rank if every eligible pose misses.
