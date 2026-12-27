@@ -429,3 +429,47 @@ with requiring the same atom in both, keeping every other priority
 group identical. If no lists differ, report that limitation. Any
 panel selected for this diagnostic is enriched for disagreement
 and cannot estimate its prevalence. Keep the public score unchanged.
+
+## Donor identity scan before placement — 2026-12-26
+
+Use the [secondary acceptance inputs](receptor_ensemble_screening.md#secondary-acceptance-results-and-replay--2026-12-26)
+at `acf927cba2c9d0b15e639238bf4bbc18315a01e1`. The earlier outcomes are
+known. This is a geometric sensitivity test on the seven prepared
+ligands with at least two distinct donor heavy atoms. Keep explicit
+hydrogens and count each donor once.
+
+- T4 uses adenine, the triazolopyrimidine derivative and
+  2-aminobenzimidazole in 1LGU and aligned 1LI2. Use Gln102 OE1.
+  None has a crystal endpoint here.
+- CDK2 uses CMG, NW1, ZIP and OLO. Retain 1HCK as primary and
+  1HCL as the original secondary. Also test each of the three
+  other ligands' cleared proteins separately as a secondary receptor.
+  Use the [same 31 Cα fit](#cdk2-panel-before-placement--2026-12-26)
+  and Glu81 backbone O. Exclude each ligand's own complex from
+  screening it. No ligand coordinates from these deposits define
+  the site, placement, contact or ordering.
+- For each ligand turn the entire set of 96 oriented placements
+  together about the original query disk center and signed normal.
+  Take a full turn at 1° intervals, 0–359°, with a separate 360°
+  closure check. Zero degrees tests the archived placements. Keep
+  each angle as its own file in original structure order. Rotation
+  preserves disk distances and plane angles. Recompute all heavy-atom
+  vetoes (<1.2 Å) and contacts (inclusive 2.5–3.5 Å). Check the
+  original pair's zero-angle donor sets and vetoes exactly.
+- Retain the primary matches at each angle for both rules. First
+  put poses with nonempty donor sets in **each** receptor ahead of
+  single-receptor contacts and then the fallback group. For the
+  **same atom** order split only that first group, putting a nonempty
+  intersection ahead of disjoint sets. Preserve file order in every
+  group. This keeps every other priority fixed, including the position
+  of every pose outside the first group.
+- Freeze all 19 ligand and receptor combinations, orders, qualifying
+  donors and index changes before evaluating any rotated ligand
+  against its crystal. Report disjoint poses, affected lists and
+  changes to membership separately from changes to order at budgets
+  one and five. Count the original and additional receptor pairs
+  separately. For CDK2 use the previous protein-aligned references,
+  symmetry-aware heavy-atom RMSD without fitting, and the inclusive
+  2 Å endpoint. Retain unchanged and empty outcomes. Angles and
+  secondary receptors reuse the same compounds. Do not use these
+  repetitions as independent evidence of prevalence or prediction.
