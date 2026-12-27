@@ -11,11 +11,10 @@ sensitive those conclusions are to the model. Construction, editing, search,
 screening and validation all serve that question. A ligand-only project
 should be useful without a receptor or a docking installation.
 
-The next experiment should hold the supplied poses fixed and vary the
-hypothesis. The [CDK2 plan](pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses)
-measures the improvement possible among poses already available to a user.
-This review sets priorities for the [mature 0.x plan](roadmap.md#accepted-destination-a-mature-pre-10-0x).
-It introduces no new results, public operations or scoring defaults.
+The first [fixed-pose experiment](../docs/content/validation/cdk2_fixed_sites.md)
+following this review found that the directed donor rule lost six files
+on balance. The next priority in the [mature 0.x plan](roadmap.md#accepted-destination-a-mature-pre-10-0x)
+is a complete user task through both guided and expert operations.
 
 ## Where a new operation belongs
 
@@ -186,14 +185,15 @@ as a consistency check. A negative result can settle a comparison.
 ## Order of work and acceptance
 
 The first two stages are the ownership review and scientific audit above.
-The following stages are proposals. Keep the existing [delivery criteria](roadmap.md#accepted-destination-a-mature-pre-10-0x)
-and evaluate each on its own evidence.
+Keep the existing [delivery criteria](roadmap.md#accepted-destination-a-mature-pre-10-0x)
+and evaluate each stage on its own evidence.
 
-**3. Measure the added information in a pharmacophore.** Replay the
-[fixed CDK2 inputs](pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses).
-Explain gains and losses against the original inspection order. Accept a
-reproducible null result. Only advance a promising rule to a separate panel
-if it helps across compounds. Preserve the native score in every case.
+**3. Measure the added information in a pharmacophore.** The
+[fixed CDK2 comparison](pose_inspection_plan.md#decision-on-the-added-site--2026-12-27)
+found two gains on one compound and eight losses against contacts first.
+The [independent check](receptor_ensemble_screening.md#independent-reconstruction-and-exact-rank-failure)
+reproduced all sets of five despite numerical changes in rank. Keep
+the native score. The rule falls short of the requirement for a new panel.
 
 **4. Make one complete task usable.** Start with a prepared ligand and a
 small labelled collection. Build, edit and save a query, review constraints

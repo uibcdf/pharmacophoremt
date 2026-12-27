@@ -78,6 +78,69 @@ def _projections(root, selected, primary):
     )
 
 
+def _score(distance_nm, angle, *, zero=False):
+    """Apply the stated numerical limits only for the post-readback check."""
+    if zero and distance_nm <= 1e-9 and angle <= 1e-5:
+        return 0.0
+    return max(distance_nm / 0.4, angle / 30)
+
+
+def _reorder(method, scores, errors):
+    if method == "geometry":
+        return _ordered(errors)
+    return _ordered({i: (scores[i][0], x) for i, x in errors.items()})
+
+
+def _sensitivity(arm, code, method, scores, grades, frozen, errors):
+    measured, groups = _ordered(scores)
+    if method in ("geometry", "position", "directed"):
+        saved, tied = _reorder(method, scores, {i: g[3] for i, g in grades.items()})
+        zeroed = _reorder(method, scores, {i: g[4] for i, g in grades.items()})
+        alternative = _reorder(method, scores, {i: g[5] for i, g in grades.items()})
+        assert zeroed == alternative, (arm, code, method, "numerical limit")
+    else:
+        saved, tied = measured, groups
+        zeroed = (measured, groups)
+    assert saved == frozen["orders"][method] and tied == frozen["ties"][method]
+
+    def metrics(order, ties):
+        chosen = set(order[:5])
+        hits = set(np.flatnonzero(errors <= 2))
+        first = next((n for n, i in enumerate(order, 1) if i in hits), "-")
+        boundary = next(
+            (g for g in ties if len(order) > 5 and order[4] in g and order[5] in g), []
+        )
+        fixed = bool(chosen.intersection(hits).difference(boundary))
+        lower = fixed or len(chosen.intersection(boundary)) > len(set(boundary) - hits)
+        upper = fixed or bool(set(boundary) & hits)
+        return [first, len(chosen & hits), int(lower), int(upper)]
+
+    rows = []
+    base = metrics(saved, tied)
+    for kind, (order, ties) in (("independent", (measured, groups)), ("zero", zeroed)):
+        summary = metrics(order, ties)
+        rows.append(
+            {
+                "placement": arm,
+                "compound": code,
+                "method": method,
+                "calculation": kind,
+                "order_changed": int(order != saved),
+                "ties_changed": int(ties != tied),
+                "prefix_changed": int(order[:5] != saved[:5]),
+                "membership_changed": int(set(order[:5]) != set(saved[:5])),
+                "first_rank_changed": int(summary[0] != base[0]),
+                "first_close_rank": summary[0],
+                "selected_close": summary[1],
+                "min_recovered": summary[2],
+                "max_recovered": summary[3],
+                "indices": " ".join(map(str, order[:5])),
+                "tied_indices": "|".join(" ".join(map(str, g)) for g in ties) or "-",
+            }
+        )
+    return saved, tied, rows
+
+
 def _inspect(row, xyz, rings, pairs, query, maxima):
     centers, directions, target, normal = query
     measured = {}
@@ -92,10 +155,14 @@ def _inspect(row, xyz, rings, pairs, query, maxima):
             measured[tuple(sorted(atoms))] = (distance, angle)
     assert len(measured) == len(row["rings"]) > 0
     assert set(measured) == {tuple(sorted(r["atom_indices"])) for r in row["rings"]}
+    archived = []
     for r in row["rings"]:
         distance, angle = measured[tuple(sorted(r["atom_indices"]))]
-        saved = _value(r["distance"], "distance", "nm") * 10
-        theta = _value(r["angle"], "angle", "degree")
+        nm = float(_value(r["distance"], "distance", "nm"))
+        saved = nm * 10
+        theta = float(_value(r["angle"], "angle", "degree"))
+        archived.append((nm, theta))
+        assert r["error"] == _score(nm, theta)
         _check(saved, distance)
         _check(theta, angle, 1e-5)
         maxima[0] = max(maxima[0], abs(distance - saved))
@@ -131,6 +198,10 @@ def _inspect(row, xyz, rings, pairs, query, maxima):
                 )
         assert row["support"][kind] == evidence
         grades.append(bool(evidence))
+    grades.append(min(_score(d, a) for d, a in archived))
+    grades.append(min(_score(d, a, zero=True) for d, a in archived))
+    grades.append(min(_score(d / 10, a, zero=True) for d, a in measured.values()))
+    assert row["ring_error"] == grades[3]
     return grades
 
 
@@ -165,7 +236,7 @@ def _check_result(row, order, ties, errors, support):
         assert int(row[field]) == int(bool(close.intersection(trial[:5])))
 
 
-def _verify(root, selected, report):
+def _verify(root, selected, report, diagnosis=None):
     if not __debug__:
         raise RuntimeError("Independent verification requires assertions")
     assert (
@@ -184,6 +255,7 @@ def _verify(root, selected, report):
         choices = {(r["placement"], r["compound"]): r for r in csv.DictReader(stream)}
     assert len(results) == 288 and len(choices) == 48
     count = 0
+    changes = []
     maxima = np.zeros(2)
     for arm in _ARMS:
         frozen = _load(selected / f"{arm}.json")
@@ -229,9 +301,15 @@ def _verify(root, selected, report):
             errors = _value(ref["rmsds"], "rmsd")
             assert int(choices[arm, code]["eligible"]) == len(indices)
             for method in _METHODS:
-                order, ties = _ordered(keys[method])
-                assert order == selected_file["orders"][method], (arm, code, method)
-                assert ties == selected_file["ties"][method], (arm, code, method)
+                if diagnosis is None:
+                    order, ties = _ordered(keys[method])
+                    assert order == selected_file["orders"][method], (arm, code, method)
+                    assert ties == selected_file["ties"][method], (arm, code, method)
+                else:
+                    order, ties, details = _sensitivity(
+                        arm, code, method, keys[method], grades, selected_file, errors
+                    )
+                    changes.extend(details)
                 assert list(map(int, choices[arm, code][method].split())) == order[:5]
                 support = (
                     sum(not s[0] for s in keys[method].values())
@@ -240,6 +318,14 @@ def _verify(root, selected, report):
                 )
                 _check_result(results[arm, code, method], order, ties, errors, support)
     assert count == 1372
+    if diagnosis is not None:
+        with diagnosis.open("x", newline="") as stream:
+            writer = csv.DictWriter(
+                stream, fieldnames=list(changes[0]), lineterminator="\n"
+            )
+            writer.writeheader()
+            writer.writerows(changes)
+        print("Sensitivity only. Full precision differences are retained in the CSV.")
     print(
         "Verified",
         count,
@@ -263,8 +349,14 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("selection", type=Path)
     parser.add_argument("report", type=Path)
+    parser.add_argument(
+        "--diagnose-roundoff",
+        type=Path,
+        metavar="CSV",
+        help="Diagnose discrepancies separately from strict verification.",
+    )
     args = parser.parse_args()
-    _verify(args.archive, args.selection, args.report)
+    _verify(args.archive, args.selection, args.report, args.diagnose_roundoff)
 
 
 if __name__ == "__main__":

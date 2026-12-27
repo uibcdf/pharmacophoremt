@@ -7,6 +7,9 @@ recovered NW1 in one more search. We tested that allocation unchanged
 on twelve other compounds. Each compound had four searches. Six
 compounds had a recovery in at least one search.
 
+The [fixed-pose comparison](cdk2_fixed_sites.md) uses these same
+48 files to isolate the effect of adding a donor site.
+
 ## What changed in the five choices?
 
 Taking contacts first fills up to five places. Reserving one place

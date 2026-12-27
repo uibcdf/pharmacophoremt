@@ -9,9 +9,12 @@ sets priorities across ligand, complex and receptor workflows. The
 
 ## Immediate scientific objective
 
-Measure what each site contributes when the candidates stay fixed. The
-[proposed CDK2 comparison](pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses)
-can distinguish a change in pose selection from a change in sampling.
+Measure what each site contributes when candidates stay fixed. In the
+[CDK2 comparison](../docs/content/validation/cdk2_fixed_sites.md) none of
+the 18 directed matches was close to its reference. The next [guided
+and expert task](pharmacophore_strategy.md#order-of-work-and-acceptance)
+should let users inspect why a pose matched and how the choice of sites
+affected selection.
 PharmacophoreMT can also align supplied conformers to a query independently
 of docking. BindingMT owns exploration and refinement of binding poses.
 

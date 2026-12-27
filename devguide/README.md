@@ -23,7 +23,7 @@ use Spanish. Repository/suite instructions retain their authority.
 | Review final old-clone retirement | [Retirement record](legacy_retirement_20261120.md), [custody/recovery receipt](evidence/legacy_retirement_20261120.json) |
 | Join the team / build a fresh context | [Onboarding](onboarding.md), [machine migration](machine_migration.md) |
 | Understand current work and next action | [Checkpoint](checkpoint.md), [decisions/workstreams](decisions_and_workstreams.md), [roadmap](roadmap.md) |
-| Choose the next scientific question | [Scientific direction](pharmacophore_strategy.md), [fixed CDK2 comparison](pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses) |
+| Choose the next scientific question | [Scientific direction](pharmacophore_strategy.md), [fixed CDK2 results](receptor_ensemble_screening.md#fixed-cdk2-sites--2026-12-27), [next user task](checkpoint.md#fixed-cdk2-sites--2026-12-27) |
 | Know what actually works | [Capability review](capability_inventory.md#capability-review--2026-12-27), [core architecture](core_architecture.md), [vision/scope](vision_and_scope.md) |
 | Change an API or integration | [API standards](api_design_standards.md), [support boundaries](support_library_boundaries.md), registered root guides |
 | Reproduce independent saved-result reading | [Public run contract](public_prepared_runs.md), [released-support receiving](reader_public_provider_receiving.md) |

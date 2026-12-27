@@ -1,0 +1,577 @@
+placement,compound,method,calculation,order_changed,ties_changed,prefix_changed,membership_changed,first_rank_changed,first_close_rank,selected_close,min_recovered,max_recovered,indices,tied_indices
+original,09K,contacts,independent,0,0,0,0,0,3,1,1,1,54 22 5 55 38,-
+original,09K,contacts,zero,0,0,0,0,0,3,1,1,1,54 22 5 55 38,-
+original,09K,file,independent,0,0,0,0,0,1,1,1,1,5 20 22 38 50,-
+original,09K,file,zero,0,0,0,0,0,1,1,1,1,5 20 22 38 50,-
+original,09K,disk,independent,0,0,0,0,0,1,1,0,1,5 20 22 38 50,5 20 22 38 50 54 55 68 92
+original,09K,disk,zero,0,0,0,0,0,1,1,0,1,5 20 22 38 50,5 20 22 38 50 54 55 68 92
+original,09K,geometry,independent,0,0,0,0,0,8,0,0,0,38 22 20 68 50,-
+original,09K,geometry,zero,0,0,0,0,0,8,0,0,0,38 22 20 68 50,-
+original,09K,position,independent,0,0,0,0,0,8,0,0,0,38 22 20 68 50,-
+original,09K,position,zero,0,0,0,0,0,8,0,0,0,38 22 20 68 50,-
+original,09K,directed,independent,0,0,0,0,0,8,0,0,0,38 22 20 68 50,-
+original,09K,directed,zero,0,0,0,0,0,8,0,0,0,38 22 20 68 50,-
+original,292,contacts,independent,0,0,0,0,0,-,0,0,0,75 63 65 31 62,-
+original,292,contacts,zero,0,0,0,0,0,-,0,0,0,75 63 65 31 62,-
+original,292,file,independent,0,0,0,0,0,-,0,0,0,31 34 62 63 65,-
+original,292,file,zero,0,0,0,0,0,-,0,0,0,31 34 62 63 65,-
+original,292,disk,independent,0,0,0,0,0,-,0,0,0,31 34 62 63 65,31 34 62 63 65 70 75
+original,292,disk,zero,0,0,0,0,0,-,0,0,0,31 34 62 63 65,31 34 62 63 65 70 75
+original,292,geometry,independent,0,0,0,0,0,-,0,0,0,65 34 75 70 62,-
+original,292,geometry,zero,0,0,0,0,0,-,0,0,0,65 34 75 70 62,-
+original,292,position,independent,0,0,0,0,0,-,0,0,0,65 34 75 70 62,-
+original,292,position,zero,0,0,0,0,0,-,0,0,0,65 34 75 70 62,-
+original,292,directed,independent,0,0,0,0,0,-,0,0,0,65 34 75 70 62,-
+original,292,directed,zero,0,0,0,0,0,-,0,0,0,65 34 75 70 62,-
+original,2A6,contacts,independent,0,0,0,0,0,-,0,0,0,30 40 44 13 1,-
+original,2A6,contacts,zero,0,0,0,0,0,-,0,0,0,30 40 44 13 1,-
+original,2A6,file,independent,0,0,0,0,0,-,0,0,0,1 7 10 13 20,-
+original,2A6,file,zero,0,0,0,0,0,-,0,0,0,1 7 10 13 20,-
+original,2A6,disk,independent,0,0,0,0,0,-,0,0,0,1 7 10 13 20,1 7 10 13 20 22 25 30 32 38 40 42 44 49 52 55 58 60 68 74 77 80 82 87 95
+original,2A6,disk,zero,0,0,0,0,0,-,0,0,0,1 7 10 13 20,1 7 10 13 20 22 25 30 32 38 40 42 44 49 52 55 58 60 68 74 77 80 82 87 95
+original,2A6,geometry,independent,0,0,0,0,0,-,0,0,0,1 10 44 80 13,-
+original,2A6,geometry,zero,0,0,0,0,0,-,0,0,0,1 10 44 80 13,-
+original,2A6,position,independent,0,0,0,0,0,-,0,0,0,1 13 40 10 44,-
+original,2A6,position,zero,0,0,0,0,0,-,0,0,0,1 13 40 10 44,-
+original,2A6,directed,independent,0,0,0,0,0,-,0,0,0,1 13 10 44 80,-
+original,2A6,directed,zero,0,0,0,0,0,-,0,0,0,1 13 10 44 80,-
+original,DTQ,contacts,independent,0,0,0,0,0,-,0,0,0,81 82 8 44 84,-
+original,DTQ,contacts,zero,0,0,0,0,0,-,0,0,0,81 82 8 44 84,-
+original,DTQ,file,independent,0,0,0,0,0,-,0,0,0,5 8 18 19 33,-
+original,DTQ,file,zero,0,0,0,0,0,-,0,0,0,5 8 18 19 33,-
+original,DTQ,disk,independent,0,0,0,0,0,-,0,0,0,5 8 18 19 33,5 8 18 19 33 39 44 48 51 55 57 58 66 69 76 77 81 82 84 89 94
+original,DTQ,disk,zero,0,0,0,0,0,-,0,0,0,5 8 18 19 33,5 8 18 19 33 39 44 48 51 55 57 58 66 69 76 77 81 82 84 89 94
+original,DTQ,geometry,independent,0,0,0,0,0,-,0,0,0,66 19 44 58 76,-
+original,DTQ,geometry,zero,0,0,0,0,0,-,0,0,0,66 19 44 58 76,-
+original,DTQ,position,independent,0,0,0,0,0,-,0,0,0,66 19 44 58 76,-
+original,DTQ,position,zero,0,0,0,0,0,-,0,0,0,66 19 44 58 76,-
+original,DTQ,directed,independent,0,0,0,0,0,-,0,0,0,66 19 44 58 76,-
+original,DTQ,directed,zero,0,0,0,0,0,-,0,0,0,66 19 44 58 76,-
+original,LZ5,contacts,independent,0,0,0,0,0,-,0,0,0,6 15 62 68 0,-
+original,LZ5,contacts,zero,0,0,0,0,0,-,0,0,0,6 15 62 68 0,-
+original,LZ5,file,independent,0,0,0,0,0,-,0,0,0,0 3 4 5 6,-
+original,LZ5,file,zero,0,0,0,0,0,-,0,0,0,0 3 4 5 6,-
+original,LZ5,disk,independent,0,0,0,0,0,-,0,0,0,0 3 4 5 6,0 3 4 5 6 9 15 16 17 18 19 20 21 22 26 29 34 35 37 38 41 43 47 48 49 50 53 56 59 61 62 67 68 73 77 78 79 81 83 84 88 90
+original,LZ5,disk,zero,0,0,0,0,0,-,0,0,0,0 3 4 5 6,0 3 4 5 6 9 15 16 17 18 19 20 21 22 26 29 34 35 37 38 41 43 47 48 49 50 53 56 59 61 62 67 68 73 77 78 79 81 83 84 88 90
+original,LZ5,geometry,independent,1,0,1,0,0,-,0,0,0,0 3 19 79 38,-
+original,LZ5,geometry,zero,1,1,1,0,0,-,0,0,0,0 3 19 79 38,0 3
+original,LZ5,position,independent,1,0,1,0,0,-,0,0,0,29 0 3 19 79,-
+original,LZ5,position,zero,1,1,1,0,0,-,0,0,0,29 0 3 19 79,0 3
+original,LZ5,directed,independent,1,0,1,0,0,-,0,0,0,29 0 3 19 79,-
+original,LZ5,directed,zero,1,1,1,0,0,-,0,0,0,29 0 3 19 79,0 3
+original,LZ7,contacts,independent,0,0,0,0,0,-,0,0,0,64 8 56 58 72,-
+original,LZ7,contacts,zero,0,0,0,0,0,-,0,0,0,64 8 56 58 72,-
+original,LZ7,file,independent,0,0,0,0,0,-,0,0,0,0 2 6 8 10,-
+original,LZ7,file,zero,0,0,0,0,0,-,0,0,0,0 2 6 8 10,-
+original,LZ7,disk,independent,0,0,0,0,0,-,0,0,0,0 2 6 8 10,0 2 6 8 10 11 21 25 28 30 33 45 46 50 55 56 57 58 64 65 67 70 72 75 77 82 86 87 91 92 93 94
+original,LZ7,disk,zero,0,0,0,0,0,-,0,0,0,0 2 6 8 10,0 2 6 8 10 11 21 25 28 30 33 45 46 50 55 56 57 58 64 65 67 70 72 75 77 82 86 87 91 92 93 94
+original,LZ7,geometry,independent,1,0,1,0,0,-,0,0,0,0 2 10 93 58,-
+original,LZ7,geometry,zero,1,1,1,0,0,-,0,0,0,0 2 10 93 58,0 2
+original,LZ7,position,independent,1,0,0,0,0,-,0,0,0,58 57 56 72 8,-
+original,LZ7,position,zero,1,1,0,0,0,-,0,0,0,58 57 56 72 8,0 2
+original,LZ7,directed,independent,1,0,1,0,0,-,0,0,0,0 2 10 93 58,-
+original,LZ7,directed,zero,1,1,1,0,0,-,0,0,0,0 2 10 93 58,0 2
+original,LZ8,contacts,independent,0,0,0,0,0,-,0,0,0,66 75 89 76 77,-
+original,LZ8,contacts,zero,0,0,0,0,0,-,0,0,0,66 75 89 76 77,-
+original,LZ8,file,independent,0,0,0,0,0,-,0,0,0,0 2 9 14 15,-
+original,LZ8,file,zero,0,0,0,0,0,-,0,0,0,0 2 9 14 15,-
+original,LZ8,disk,independent,0,0,0,0,0,-,0,0,0,0 2 9 14 15,0 2 9 14 15 38 45 60 62 66 70 75 76 77 87 89 92
+original,LZ8,disk,zero,0,0,0,0,0,-,0,0,0,0 2 9 14 15,0 2 9 14 15 38 45 60 62 66 70 75 76 77 87 89 92
+original,LZ8,geometry,independent,1,0,1,0,0,-,0,0,0,0 2 66 76 38,-
+original,LZ8,geometry,zero,1,1,1,0,0,-,0,0,0,0 2 66 76 38,0 2
+original,LZ8,position,independent,1,0,1,0,0,-,0,0,0,0 2 66 76 38,-
+original,LZ8,position,zero,1,1,1,0,0,-,0,0,0,0 2 66 76 38,0 2
+original,LZ8,directed,independent,1,0,1,0,0,-,0,0,0,0 2 66 76 38,-
+original,LZ8,directed,zero,1,1,1,0,0,-,0,0,0,0 2 66 76 38,0 2
+original,LZ9,contacts,independent,0,0,0,0,0,-,0,0,0,21 4 75 93 9,-
+original,LZ9,contacts,zero,0,0,0,0,0,-,0,0,0,21 4 75 93 9,-
+original,LZ9,file,independent,0,0,0,0,0,-,0,0,0,1 4 9 15 21,-
+original,LZ9,file,zero,0,0,0,0,0,-,0,0,0,1 4 9 15 21,-
+original,LZ9,disk,independent,0,0,0,0,0,-,0,0,0,1 4 9 15 21,1 4 9 15 21 22 37 49 61 75 78 87 93
+original,LZ9,disk,zero,0,0,0,0,0,-,0,0,0,1 4 9 15 21,1 4 9 15 21 22 37 49 61 75 78 87 93
+original,LZ9,geometry,independent,0,0,0,0,0,-,0,0,0,1 93 22 61 75,-
+original,LZ9,geometry,zero,0,0,0,0,0,-,0,0,0,1 93 22 61 75,-
+original,LZ9,position,independent,0,0,0,0,0,-,0,0,0,1 93 22 61 75,-
+original,LZ9,position,zero,0,0,0,0,0,-,0,0,0,1 93 22 61 75,-
+original,LZ9,directed,independent,0,0,0,0,0,-,0,0,0,1 93 22 61 75,-
+original,LZ9,directed,zero,0,0,0,0,0,-,0,0,0,1 93 22 61 75,-
+original,LZM,contacts,independent,0,0,0,0,0,3,1,1,1,60 83 48 86 94,-
+original,LZM,contacts,zero,0,0,0,0,0,3,1,1,1,60 83 48 86 94,-
+original,LZM,file,independent,0,0,0,0,0,6,0,0,0,0 1 2 3 4,-
+original,LZM,file,zero,0,0,0,0,0,6,0,0,0,0 1 2 3 4,-
+original,LZM,disk,independent,0,0,0,0,0,6,0,0,1,0 1 2 3 4,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 19 21 22 25 26 27 28 29 30 31 33 34 35 36 37 38 39 42 44 45 46 47 48 49 50 51 52 53 55 57 60 64 65 66 67 69 70 71 72 73 74 75 76 79 81 82 83 85 86 87 89 91 92 93 94 95
+original,LZM,disk,zero,0,0,0,0,0,6,0,0,1,0 1 2 3 4,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 19 21 22 25 26 27 28 29 30 31 33 34 35 36 37 38 39 42 44 45 46 47 48 49 50 51 52 53 55 57 60 64 65 66 67 69 70 71 72 73 74 75 76 79 81 82 83 85 86 87 89 91 92 93 94 95
+original,LZM,geometry,independent,1,1,1,0,0,13,0,0,0,3 2 1 0 10,-
+original,LZM,geometry,zero,1,1,1,0,0,13,0,0,0,0 1 2 3 10,0 1 2 3
+original,LZM,position,independent,1,1,1,0,0,13,0,0,0,3 2 1 0 10,-
+original,LZM,position,zero,1,1,1,0,0,13,0,0,0,0 1 2 3 10,0 1 2 3
+original,LZM,directed,independent,1,1,1,0,0,13,0,0,0,3 2 1 0 10,-
+original,LZM,directed,zero,1,1,1,0,0,13,0,0,0,0 1 2 3 10,0 1 2 3
+original,N20,contacts,independent,0,0,0,0,0,-,0,0,0,80 33 27 40 69,-
+original,N20,contacts,zero,0,0,0,0,0,-,0,0,0,80 33 27 40 69,-
+original,N20,file,independent,0,0,0,0,0,-,0,0,0,8 21 27 33 40,-
+original,N20,file,zero,0,0,0,0,0,-,0,0,0,8 21 27 33 40,-
+original,N20,disk,independent,0,0,0,0,0,-,0,0,0,8 21 27 33 40,8 21 27 33 40 44 47 60 64 69 76 80 81 95
+original,N20,disk,zero,0,0,0,0,0,-,0,0,0,8 21 27 33 40,8 21 27 33 40 44 47 60 64 69 76 80 81 95
+original,N20,geometry,independent,0,0,0,0,0,-,0,0,0,44 80 76 33 60,-
+original,N20,geometry,zero,0,0,0,0,0,-,0,0,0,44 80 76 33 60,-
+original,N20,position,independent,0,0,0,0,0,-,0,0,0,27 40 44 80 76,-
+original,N20,position,zero,0,0,0,0,0,-,0,0,0,27 40 44 80 76,-
+original,N20,directed,independent,0,0,0,0,0,-,0,0,0,27 44 80 76 33,-
+original,N20,directed,zero,0,0,0,0,0,-,0,0,0,27 44 80 76 33,-
+original,N5B,contacts,independent,0,0,0,0,0,45,0,0,0,58 76 32 68 47,-
+original,N5B,contacts,zero,0,0,0,0,0,45,0,0,0,58 76 32 68 47,-
+original,N5B,file,independent,0,0,0,0,0,22,0,0,0,1 3 4 5 6,-
+original,N5B,file,zero,0,0,0,0,0,22,0,0,0,1 3 4 5 6,-
+original,N5B,disk,independent,0,0,0,0,0,22,0,0,1,1 3 4 5 6,1 3 4 5 6 8 9 14 15 16 19 20 21 22 26 29 31 32 34 37 38 41 43 47 52 53 54 58 61 62 63 67 68 69 73 74 76 79 83 84 89 91 92 94 95
+original,N5B,disk,zero,0,0,0,0,0,22,0,0,1,1 3 4 5 6,1 3 4 5 6 8 9 14 15 16 19 20 21 22 26 29 31 32 34 37 38 41 43 47 52 53 54 58 61 62 63 67 68 69 73 74 76 79 83 84 89 91 92 94 95
+original,N5B,geometry,independent,0,1,0,0,0,14,0,0,0,1 3 19 79 58,-
+original,N5B,geometry,zero,0,0,0,0,0,14,0,0,0,1 3 19 79 58,1 3
+original,N5B,position,independent,0,1,0,0,0,14,0,0,0,58 1 3 19 79,-
+original,N5B,position,zero,0,0,0,0,0,14,0,0,0,58 1 3 19 79,1 3
+original,N5B,directed,independent,0,1,0,0,0,14,0,0,0,1 3 19 79 58,-
+original,N5B,directed,zero,0,0,0,0,0,14,0,0,0,1 3 19 79 58,1 3
+original,N69,contacts,independent,0,0,0,0,0,2,1,1,1,28 9 50 21 75,-
+original,N69,contacts,zero,0,0,0,0,0,2,1,1,1,28 9 50 21 75,-
+original,N69,file,independent,0,0,0,0,0,3,1,1,1,2 6 9 13 15,-
+original,N69,file,zero,0,0,0,0,0,3,1,1,1,2 6 9 13 15,-
+original,N69,disk,independent,0,0,0,0,0,3,1,0,1,2 6 9 13 15,2 6 9 13 15 18 21 25 28 31 32 36 37 38 41 44 50 52 53 57 65 69 71 73 75 76 77 78 81 83 89 91 93
+original,N69,disk,zero,0,0,0,0,0,3,1,0,1,2 6 9 13 15,2 6 9 13 15 18 21 25 28 31 32 36 37 38 41 44 50 52 53 57 65 69 71 73 75 76 77 78 81 83 89 91 93
+original,N69,geometry,independent,0,0,0,0,0,5,1,1,1,2 44 93 13 76,-
+original,N69,geometry,zero,0,0,0,0,0,5,1,1,1,2 44 93 13 76,-
+original,N69,position,independent,0,0,0,0,0,9,0,0,0,41 25 91 89 2,-
+original,N69,position,zero,0,0,0,0,0,9,0,0,0,41 25 91 89 2,-
+original,N69,directed,independent,0,0,0,0,0,6,0,0,0,91 2 44 93 13,-
+original,N69,directed,zero,0,0,0,0,0,6,0,0,0,91 2 44 93 13,-
+turn,09K,contacts,independent,0,0,0,0,0,-,0,0,0,90 78 22 30 46,-
+turn,09K,contacts,zero,0,0,0,0,0,-,0,0,0,90 78 22 30 46,-
+turn,09K,file,independent,0,0,0,0,0,-,0,0,0,5 12 14 22 30,-
+turn,09K,file,zero,0,0,0,0,0,-,0,0,0,5 12 14 22 30,-
+turn,09K,disk,independent,0,0,0,0,0,-,0,0,0,5 12 14 22 30,5 12 14 22 30 33 46 55 68 74 78 80 85 90 94
+turn,09K,disk,zero,0,0,0,0,0,-,0,0,0,5 12 14 22 30,5 12 14 22 30 33 46 55 68 74 78 80 85 90 94
+turn,09K,geometry,independent,0,0,0,0,0,-,0,0,0,80 22 33 68 30,-
+turn,09K,geometry,zero,0,0,0,0,0,-,0,0,0,80 22 33 68 30,-
+turn,09K,position,independent,0,0,0,0,0,-,0,0,0,80 22 33 68 30,-
+turn,09K,position,zero,0,0,0,0,0,-,0,0,0,80 22 33 68 30,-
+turn,09K,directed,independent,0,0,0,0,0,-,0,0,0,80 22 33 68 30,-
+turn,09K,directed,zero,0,0,0,0,0,-,0,0,0,80 22 33 68 30,-
+turn,292,contacts,independent,0,0,0,0,0,-,0,0,0,26 73 37 61 75,-
+turn,292,contacts,zero,0,0,0,0,0,-,0,0,0,26 73 37 61 75,-
+turn,292,file,independent,0,0,0,0,0,-,0,0,0,26 30 37 48 61,-
+turn,292,file,zero,0,0,0,0,0,-,0,0,0,26 30 37 48 61,-
+turn,292,disk,independent,0,0,0,0,0,-,0,0,0,26 30 37 48 61,26 30 37 48 61 73 75 87
+turn,292,disk,zero,0,0,0,0,0,-,0,0,0,26 30 37 48 61,26 30 37 48 61 73 75 87
+turn,292,geometry,independent,0,0,0,0,0,-,0,0,0,61 26 30 75 87,-
+turn,292,geometry,zero,0,0,0,0,0,-,0,0,0,61 26 30 75 87,-
+turn,292,position,independent,0,0,0,0,0,-,0,0,0,61 26 30 75 87,-
+turn,292,position,zero,0,0,0,0,0,-,0,0,0,61 26 30 75 87,-
+turn,292,directed,independent,0,0,0,0,0,-,0,0,0,61 26 30 75 87,-
+turn,292,directed,zero,0,0,0,0,0,-,0,0,0,61 26 30 75 87,-
+turn,2A6,contacts,independent,0,0,0,0,0,-,0,0,0,56 39 94 46 14,-
+turn,2A6,contacts,zero,0,0,0,0,0,-,0,0,0,56 39 94 46 14,-
+turn,2A6,file,independent,0,0,0,0,0,-,0,0,0,7 13 14 19 39,-
+turn,2A6,file,zero,0,0,0,0,0,-,0,0,0,7 13 14 19 39,-
+turn,2A6,disk,independent,0,0,0,0,0,-,0,0,0,7 13 14 19 39,7 13 14 19 39 42 46 56 68 73 94
+turn,2A6,disk,zero,0,0,0,0,0,-,0,0,0,7 13 14 19 39,7 13 14 19 39 42 46 56 68 73 94
+turn,2A6,geometry,independent,0,0,0,0,0,-,0,0,0,19 13 39 68 42,-
+turn,2A6,geometry,zero,0,0,0,0,0,-,0,0,0,19 13 39 68 42,-
+turn,2A6,position,independent,0,0,0,0,0,-,0,0,0,73 19 13 39 68,-
+turn,2A6,position,zero,0,0,0,0,0,-,0,0,0,73 19 13 39 68,-
+turn,2A6,directed,independent,0,0,0,0,0,-,0,0,0,73 19 13 39 68,-
+turn,2A6,directed,zero,0,0,0,0,0,-,0,0,0,73 19 13 39 68,-
+turn,DTQ,contacts,independent,0,0,0,0,0,-,0,0,0,87 33 25 32 44,-
+turn,DTQ,contacts,zero,0,0,0,0,0,-,0,0,0,87 33 25 32 44,-
+turn,DTQ,file,independent,0,0,0,0,0,-,0,0,0,1 8 9 14 17,-
+turn,DTQ,file,zero,0,0,0,0,0,-,0,0,0,1 8 9 14 17,-
+turn,DTQ,disk,independent,0,0,0,0,0,-,0,0,0,1 8 9 14 17,1 8 9 14 17 20 25 29 32 33 35 39 44 46 50 51 52 53 55 74 77 80 87 89
+turn,DTQ,disk,zero,0,0,0,0,0,-,0,0,0,1 8 9 14 17,1 8 9 14 17 20 25 29 32 33 35 39 44 46 50 51 52 53 55 74 77 80 87 89
+turn,DTQ,geometry,independent,0,0,0,0,0,-,0,0,0,1 44 80 39 33,-
+turn,DTQ,geometry,zero,0,0,0,0,0,-,0,0,0,1 44 80 39 33,-
+turn,DTQ,position,independent,0,0,0,0,0,-,0,0,0,87 1 44 80 39,-
+turn,DTQ,position,zero,0,0,0,0,0,-,0,0,0,87 1 44 80 39,-
+turn,DTQ,directed,independent,0,0,0,0,0,-,0,0,0,1 44 80 39 33,-
+turn,DTQ,directed,zero,0,0,0,0,0,-,0,0,0,1 44 80 39 33,-
+turn,LZ5,contacts,independent,0,0,0,0,0,-,0,0,0,15 12 0 88 50,-
+turn,LZ5,contacts,zero,0,0,0,0,0,-,0,0,0,15 12 0 88 50,-
+turn,LZ5,file,independent,0,0,0,0,0,-,0,0,0,0 5 6 8 10,-
+turn,LZ5,file,zero,0,0,0,0,0,-,0,0,0,0 5 6 8 10,-
+turn,LZ5,disk,independent,0,0,0,0,0,-,0,0,0,0 5 6 8 10,0 5 6 8 10 11 12 14 15 16 17 18 21 22 23 24 26 27 31 32 41 42 45 47 49 50 58 66 67 68 71 73 74 80 81 83 85 87 88 89 91 94
+turn,LZ5,disk,zero,0,0,0,0,0,-,0,0,0,0 5 6 8 10,0 5 6 8 10 11 12 14 15 16 17 18 21 22 23 24 26 27 31 32 41 42 45 47 49 50 58 66 67 68 71 73 74 80 81 83 85 87 88 89 91 94
+turn,LZ5,geometry,independent,0,0,0,0,0,-,0,0,0,0 10 66 80 58,-
+turn,LZ5,geometry,zero,0,0,0,0,0,-,0,0,0,0 10 66 80 58,-
+turn,LZ5,position,independent,0,0,0,0,0,-,0,0,0,15 0 10 66 80,-
+turn,LZ5,position,zero,0,0,0,0,0,-,0,0,0,15 0 10 66 80,-
+turn,LZ5,directed,independent,0,0,0,0,0,-,0,0,0,0 10 66 80 58,-
+turn,LZ5,directed,zero,0,0,0,0,0,-,0,0,0,0 10 66 80 58,-
+turn,LZ7,contacts,independent,0,0,0,0,0,1,1,1,1,8 64 50 2 1,-
+turn,LZ7,contacts,zero,0,0,0,0,0,1,1,1,1,8 64 50 2 1,-
+turn,LZ7,file,independent,0,0,0,0,0,4,1,1,1,0 1 2 8 9,-
+turn,LZ7,file,zero,0,0,0,0,0,4,1,1,1,0 1 2 8 9,-
+turn,LZ7,disk,independent,0,0,0,0,0,4,1,0,1,0 1 2 8 9,0 1 2 8 9 10 12 14 16 23 25 32 35 43 49 50 54 57 61 64 65 71 74 75 77 79 85 86 90 91 93 95
+turn,LZ7,disk,zero,0,0,0,0,0,4,1,0,1,0 1 2 8 9,0 1 2 8 9 10 12 14 16 23 25 32 35 43 49 50 54 57 61 64 65 71 74 75 77 79 85 86 90 91 93 95
+turn,LZ7,geometry,independent,1,0,1,0,0,31,0,0,0,0 1 2 10 93,-
+turn,LZ7,geometry,zero,1,1,1,0,0,31,0,0,0,0 1 2 10 93,0 1 2
+turn,LZ7,position,independent,1,0,1,0,0,2,1,1,1,57 8 0 1 2,-
+turn,LZ7,position,zero,1,1,1,0,0,2,1,1,1,57 8 0 1 2,0 1 2
+turn,LZ7,directed,independent,1,0,1,0,0,31,0,0,0,0 1 2 10 93,-
+turn,LZ7,directed,zero,1,1,1,0,0,31,0,0,0,0 1 2 10 93,0 1 2
+turn,LZ8,contacts,independent,0,0,0,0,0,-,0,0,0,4 40 19 29 69,-
+turn,LZ8,contacts,zero,0,0,0,0,0,-,0,0,0,4 40 19 29 69,-
+turn,LZ8,file,independent,0,0,0,0,0,-,0,0,0,2 4 19 22 29,-
+turn,LZ8,file,zero,0,0,0,0,0,-,0,0,0,2 4 19 22 29,-
+turn,LZ8,disk,independent,0,0,0,0,0,-,0,0,0,2 4 19 22 29,2 4 19 22 29 30 36 40 45 56 57 69 70 75 79 84 93
+turn,LZ8,disk,zero,0,0,0,0,0,-,0,0,0,2 4 19 22 29,2 4 19 22 29 30 36 40 45 56 57 69 70 75 79 84 93
+turn,LZ8,geometry,independent,0,0,0,0,0,-,0,0,0,2 19 93 79 22,-
+turn,LZ8,geometry,zero,0,0,0,0,0,-,0,0,0,2 19 93 79 22,-
+turn,LZ8,position,independent,0,0,0,0,0,-,0,0,0,29 40 2 19 93,-
+turn,LZ8,position,zero,0,0,0,0,0,-,0,0,0,29 40 2 19 93,-
+turn,LZ8,directed,independent,0,0,0,0,0,-,0,0,0,29 40 2 19 93,-
+turn,LZ8,directed,zero,0,0,0,0,0,-,0,0,0,29 40 2 19 93,-
+turn,LZ9,contacts,independent,0,0,0,0,0,-,0,0,0,19 93 1 25 69,-
+turn,LZ9,contacts,zero,0,0,0,0,0,-,0,0,0,19 93 1 25 69,-
+turn,LZ9,file,independent,0,0,0,0,0,-,0,0,0,1 5 6 19 24,-
+turn,LZ9,file,zero,0,0,0,0,0,-,0,0,0,1 5 6 19 24,-
+turn,LZ9,disk,independent,0,0,0,0,0,-,0,0,0,1 5 6 19 24,1 5 6 19 24 25 42 48 49 53 59 65 69 79 81 84 85 93
+turn,LZ9,disk,zero,0,0,0,0,0,-,0,0,0,1 5 6 19 24,1 5 6 19 24 25 42 48 49 53 59 65 69 79 81 84 85 93
+turn,LZ9,geometry,independent,0,0,0,0,0,-,0,0,0,1 19 93 79 65,-
+turn,LZ9,geometry,zero,0,0,0,0,0,-,0,0,0,1 19 93 79 65,-
+turn,LZ9,position,independent,0,0,0,0,0,-,0,0,0,1 19 93 79 65,-
+turn,LZ9,position,zero,0,0,0,0,0,-,0,0,0,1 19 93 79 65,-
+turn,LZ9,directed,independent,0,0,0,0,0,-,0,0,0,1 19 93 79 65,-
+turn,LZ9,directed,zero,0,0,0,0,0,-,0,0,0,1 19 93 79 65,-
+turn,LZM,contacts,independent,0,0,0,0,0,4,1,1,1,83 25 8 46 86,-
+turn,LZM,contacts,zero,0,0,0,0,0,4,1,1,1,83 25 8 46 86,-
+turn,LZM,file,independent,0,0,0,0,0,2,1,1,1,0 1 2 3 4,-
+turn,LZM,file,zero,0,0,0,0,0,2,1,1,1,0 1 2 3 4,-
+turn,LZM,disk,independent,0,0,0,0,0,2,1,0,1,0 1 2 3 4,0 1 2 3 4 5 7 8 9 10 11 13 14 16 17 18 19 20 21 22 25 26 27 28 29 31 32 33 34 36 37 38 39 40 42 43 44 46 47 49 50 51 52 53 54 55 56 57 60 61 63 65 66 67 68 69 70 71 72 74 75 76 77 78 79 80 81 82 83 84 86 89 91 92 93 94 95
+turn,LZM,disk,zero,0,0,0,0,0,2,1,0,1,0 1 2 3 4,0 1 2 3 4 5 7 8 9 10 11 13 14 16 17 18 19 20 21 22 25 26 27 28 29 31 32 33 34 36 37 38 39 40 42 43 44 46 47 49 50 51 52 53 54 55 56 57 60 61 63 65 66 67 68 69 70 71 72 74 75 76 77 78 79 80 81 82 83 84 86 89 91 92 93 94 95
+turn,LZM,geometry,independent,1,1,1,0,0,1,1,1,1,1 3 2 0 10,-
+turn,LZM,geometry,zero,1,1,1,0,1,2,1,1,1,0 1 2 3 10,0 1 2 3
+turn,LZM,position,independent,1,1,1,0,0,1,1,1,1,1 3 2 0 10,-
+turn,LZM,position,zero,1,1,1,0,1,2,1,1,1,0 1 2 3 10,0 1 2 3
+turn,LZM,directed,independent,1,1,1,0,0,1,1,1,1,1 3 2 0 10,-
+turn,LZM,directed,zero,1,1,1,0,1,2,1,1,1,0 1 2 3 10,0 1 2 3
+turn,N20,contacts,independent,0,0,0,0,0,-,0,0,0,8 44 20 92 32,-
+turn,N20,contacts,zero,0,0,0,0,0,-,0,0,0,8 44 20 92 32,-
+turn,N20,file,independent,0,0,0,0,0,-,0,0,0,2 3 4 5 6,-
+turn,N20,file,zero,0,0,0,0,0,-,0,0,0,2 3 4 5 6,-
+turn,N20,disk,independent,0,0,0,0,0,-,0,0,0,2 3 4 5 6,2 3 4 5 6 8 9 11 20 25 26 32 42 44 50 53 55 59 65 71 73 76 80 81 92
+turn,N20,disk,zero,0,0,0,0,0,-,0,0,0,2 3 4 5 6,2 3 4 5 6 8 9 11 20 25 26 32 42 44 50 53 55 59 65 71 73 76 80 81 92
+turn,N20,geometry,independent,0,0,0,0,0,-,0,0,0,3 2 44 80 76,-
+turn,N20,geometry,zero,1,1,1,0,0,-,0,0,0,2 3 44 80 76,2 3
+turn,N20,position,independent,0,0,0,0,0,-,0,0,0,44 26 25 81 3,-
+turn,N20,position,zero,1,1,1,1,0,-,0,0,0,44 26 25 81 2,2 3
+turn,N20,directed,independent,0,0,0,0,0,-,0,0,0,81 3 2 44 80,-
+turn,N20,directed,zero,1,1,1,0,0,-,0,0,0,81 2 3 44 80,2 3
+turn,N5B,contacts,independent,0,0,0,0,0,12,0,0,0,59 15 76 12 71,-
+turn,N5B,contacts,zero,0,0,0,0,0,12,0,0,0,59 15 76 12 71,-
+turn,N5B,file,independent,0,0,0,0,0,1,2,1,1,3 5 8 12 15,-
+turn,N5B,file,zero,0,0,0,0,0,1,2,1,1,3 5 8 12 15,-
+turn,N5B,disk,independent,0,0,0,0,0,1,2,0,1,3 5 8 12 15,3 5 8 12 15 17 19 21 24 26 30 31 32 33 34 36 45 47 48 49 52 59 62 66 67 68 71 74 76 80 81 82 83 85 86 91 94
+turn,N5B,disk,zero,0,0,0,0,0,1,2,0,1,3 5 8 12 15,3 5 8 12 15 17 19 21 24 26 30 31 32 33 34 36 45 47 48 49 52 59 62 66 67 68 71 74 76 80 81 82 83 85 86 91 94
+turn,N5B,geometry,independent,0,0,0,0,0,1,1,1,1,3 66 19 80 76,-
+turn,N5B,geometry,zero,0,0,0,0,0,1,1,1,1,3 66 19 80 76,-
+turn,N5B,position,independent,0,0,0,0,0,1,3,1,1,48 8 3 66 19,-
+turn,N5B,position,zero,0,0,0,0,0,1,3,1,1,48 8 3 66 19,-
+turn,N5B,directed,independent,0,0,0,0,0,1,1,1,1,3 66 19 80 76,-
+turn,N5B,directed,zero,0,0,0,0,0,1,1,1,1,3 66 19 80 76,-
+turn,N69,contacts,independent,0,0,0,0,0,-,0,0,0,66 75 25 91 76,-
+turn,N69,contacts,zero,0,0,0,0,0,-,0,0,0,66 75 25 91 76,-
+turn,N69,file,independent,0,0,0,0,0,-,0,0,0,0 1 7 13 14,-
+turn,N69,file,zero,0,0,0,0,0,-,0,0,0,0 1 7 13 14,-
+turn,N69,disk,independent,0,0,0,0,0,-,0,0,0,0 1 7 13 14,0 1 7 13 14 16 20 25 26 35 39 43 44 46 52 53 55 57 60 65 66 69 75 76 77 78 79 80 83 85 91 95
+turn,N69,disk,zero,0,0,0,0,0,-,0,0,0,0 1 7 13 14,0 1 7 13 14 16 20 25 26 35 39 43 44 46 52 53 55 57 60 65 66 69 75 76 77 78 79 80 83 85 91 95
+turn,N69,geometry,independent,0,0,0,0,0,-,0,0,0,0 1 66 44 80,-
+turn,N69,geometry,zero,0,1,0,0,0,-,0,0,0,0 1 66 44 80,0 1
+turn,N69,position,independent,0,0,0,0,0,-,0,0,0,0 66 26 75 25,-
+turn,N69,position,zero,0,0,0,0,0,-,0,0,0,0 66 26 75 25,-
+turn,N69,directed,independent,0,0,0,0,0,-,0,0,0,75 0 1 66 44,-
+turn,N69,directed,zero,0,1,0,0,0,-,0,0,0,75 0 1 66 44,0 1
+shift,09K,contacts,independent,0,0,0,0,0,2,2,1,1,56 5 21 68 38,-
+shift,09K,contacts,zero,0,0,0,0,0,2,2,1,1,56 5 21 68 38,-
+shift,09K,file,independent,0,0,0,0,0,2,2,1,1,4 5 6 20 21,-
+shift,09K,file,zero,0,0,0,0,0,2,2,1,1,4 5 6 20 21,-
+shift,09K,disk,independent,0,0,0,0,0,2,2,0,1,4 5 6 20 21,4 5 6 20 21 38 50 54 55 56 62 66 68 69 76 78 95
+shift,09K,disk,zero,0,0,0,0,0,2,2,0,1,4 5 6 20 21,4 5 6 20 21 38 50 54 55 56 62 66 68 69 76 78 95
+shift,09K,geometry,independent,0,0,0,0,0,12,0,0,0,66 76 38 20 68,-
+shift,09K,geometry,zero,0,0,0,0,0,12,0,0,0,66 76 38 20 68,-
+shift,09K,position,independent,0,0,0,0,0,12,0,0,0,66 76 38 20 68,-
+shift,09K,position,zero,0,0,0,0,0,12,0,0,0,66 76 38 20 68,-
+shift,09K,directed,independent,0,0,0,0,0,12,0,0,0,66 76 38 20 68,-
+shift,09K,directed,zero,0,0,0,0,0,12,0,0,0,66 76 38 20 68,-
+shift,292,contacts,independent,0,0,0,0,0,-,0,0,0,94 63 75 20 31,-
+shift,292,contacts,zero,0,0,0,0,0,-,0,0,0,94 63 75 20 31,-
+shift,292,file,independent,0,0,0,0,0,-,0,0,0,20 27 31 34 38,-
+shift,292,file,zero,0,0,0,0,0,-,0,0,0,20 27 31 34 38,-
+shift,292,disk,independent,0,0,0,0,0,-,0,0,0,20 27 31 34 38,20 27 31 34 38 63 65 70 75 94
+shift,292,disk,zero,0,0,0,0,0,-,0,0,0,20 27 31 34 38,20 27 31 34 38 63 65 70 75 94
+shift,292,geometry,independent,0,0,0,0,0,-,0,0,0,38 65 20 27 34,-
+shift,292,geometry,zero,0,0,0,0,0,-,0,0,0,38 65 20 27 34,-
+shift,292,position,independent,0,0,0,0,0,-,0,0,0,38 65 20 27 34,-
+shift,292,position,zero,0,0,0,0,0,-,0,0,0,38 65 20 27 34,-
+shift,292,directed,independent,0,0,0,0,0,-,0,0,0,38 65 20 27 34,-
+shift,292,directed,zero,0,0,0,0,0,-,0,0,0,38 65 20 27 34,-
+shift,2A6,contacts,independent,0,0,0,0,0,-,0,0,0,38 13 1 68 58,-
+shift,2A6,contacts,zero,0,0,0,0,0,-,0,0,0,38 13 1 68 58,-
+shift,2A6,file,independent,0,0,0,0,0,-,0,0,0,1 4 10 12 13,-
+shift,2A6,file,zero,0,0,0,0,0,-,0,0,0,1 4 10 12 13,-
+shift,2A6,disk,independent,0,0,0,0,0,-,0,0,0,1 4 10 12 13,1 4 10 12 13 22 30 32 38 44 48 52 55 58 59 60 68 69 80 87
+shift,2A6,disk,zero,0,0,0,0,0,-,0,0,0,1 4 10 12 13,1 4 10 12 13 22 30 32 38 44 48 52 55 58 59 60 68 69 80 87
+shift,2A6,geometry,independent,0,0,0,0,0,-,0,0,0,1 10 44 80 13,-
+shift,2A6,geometry,zero,0,0,0,0,0,-,0,0,0,1 10 44 80 13,-
+shift,2A6,position,independent,0,0,0,0,0,-,0,0,0,1 13 10 44 80,-
+shift,2A6,position,zero,0,0,0,0,0,-,0,0,0,1 13 10 44 80,-
+shift,2A6,directed,independent,0,0,0,0,0,-,0,0,0,1 13 10 44 80,-
+shift,2A6,directed,zero,0,0,0,0,0,-,0,0,0,1 13 10 44 80,-
+shift,DTQ,contacts,independent,0,0,0,0,0,12,0,0,0,58 82 81 8 44,-
+shift,DTQ,contacts,zero,0,0,0,0,0,12,0,0,0,58 82 81 8 44,-
+shift,DTQ,file,independent,0,0,0,0,0,16,0,0,0,6 8 18 19 24,-
+shift,DTQ,file,zero,0,0,0,0,0,16,0,0,0,6 8 18 19 24,-
+shift,DTQ,disk,independent,0,0,0,0,0,16,0,0,1,6 8 18 19 24,6 8 18 19 24 30 39 44 48 55 57 58 65 66 72 74 81 82 84
+shift,DTQ,disk,zero,0,0,0,0,0,16,0,0,1,6 8 18 19 24,6 8 18 19 24 30 39 44 48 55 57 58 65 66 72 74 81 82 84
+shift,DTQ,geometry,independent,0,0,0,0,0,13,0,0,0,66 19 44 58 18,-
+shift,DTQ,geometry,zero,0,0,0,0,0,13,0,0,0,66 19 44 58 18,-
+shift,DTQ,position,independent,0,0,0,0,0,14,0,0,0,81 66 19 44 58,-
+shift,DTQ,position,zero,0,0,0,0,0,14,0,0,0,81 66 19 44 58,-
+shift,DTQ,directed,independent,0,0,0,0,0,13,0,0,0,66 19 44 58 18,-
+shift,DTQ,directed,zero,0,0,0,0,0,13,0,0,0,66 19 44 58 18,-
+shift,LZ5,contacts,independent,0,0,0,0,0,1,1,1,1,29 37 84 63 62,-
+shift,LZ5,contacts,zero,0,0,0,0,0,1,1,1,1,29 37 84 63 62,-
+shift,LZ5,file,independent,0,0,0,0,0,15,0,0,0,0 3 5 6 15,-
+shift,LZ5,file,zero,0,0,0,0,0,15,0,0,0,0 3 5 6 15,-
+shift,LZ5,disk,independent,0,0,0,0,0,15,0,0,1,0 3 5 6 15,0 3 5 6 15 16 17 18 19 20 21 23 26 28 29 32 34 35 37 41 43 47 48 49 50 52 53 56 58 59 61 62 63 64 67 68 69 71 72 73 74 77 78 79 83 84 88 89 92
+shift,LZ5,disk,zero,0,0,0,0,0,15,0,0,1,0 3 5 6 15,0 3 5 6 15 16 17 18 19 20 21 23 26 28 29 32 34 35 37 41 43 47 48 49 50 52 53 56 58 59 61 62 63 64 67 68 69 71 72 73 74 77 78 79 83 84 88 89 92
+shift,LZ5,geometry,independent,1,0,1,0,0,24,0,0,0,0 3 19 79 58,-
+shift,LZ5,geometry,zero,1,1,1,0,0,24,0,0,0,0 3 19 79 58,0 3
+shift,LZ5,position,independent,1,0,1,0,0,27,0,0,0,37 71 84 0 3,-
+shift,LZ5,position,zero,1,1,1,0,0,27,0,0,0,37 71 84 0 3,0 3
+shift,LZ5,directed,independent,1,0,1,0,0,25,0,0,0,37 0 3 19 79,-
+shift,LZ5,directed,zero,1,1,1,0,0,25,0,0,0,37 0 3 19 79,0 3
+shift,LZ7,contacts,independent,0,0,0,0,0,-,0,0,0,8 82 33 30 40,-
+shift,LZ7,contacts,zero,0,0,0,0,0,-,0,0,0,8 82 33 30 40,-
+shift,LZ7,file,independent,0,0,0,0,0,-,0,0,0,0 2 6 8 10,-
+shift,LZ7,file,zero,0,0,0,0,0,-,0,0,0,0 2 6 8 10,-
+shift,LZ7,disk,independent,0,0,0,0,0,-,0,0,0,0 2 6 8 10,0 2 6 8 10 11 14 21 28 30 33 40 45 46 50 51 54 56 57 58 64 65 67 68 70 75 81 82 86 87 91 92
+shift,LZ7,disk,zero,0,0,0,0,0,-,0,0,0,0 2 6 8 10,0 2 6 8 10 11 14 21 28 30 33 40 45 46 50 51 54 56 57 58 64 65 67 68 70 75 81 82 86 87 91 92
+shift,LZ7,geometry,independent,1,0,1,0,0,-,0,0,0,0 2 10 58 65,-
+shift,LZ7,geometry,zero,1,1,1,0,0,-,0,0,0,0 2 10 58 65,0 2
+shift,LZ7,position,independent,1,0,1,0,0,-,0,0,0,57 51 0 2 10,-
+shift,LZ7,position,zero,1,1,1,0,0,-,0,0,0,57 51 0 2 10,0 2
+shift,LZ7,directed,independent,1,0,1,0,0,-,0,0,0,0 2 10 58 65,-
+shift,LZ7,directed,zero,1,1,1,0,0,-,0,0,0,0 2 10 58 65,0 2
+shift,LZ8,contacts,independent,0,0,0,0,0,5,1,1,1,89 2 15 76 77,-
+shift,LZ8,contacts,zero,0,0,0,0,0,5,1,1,1,89 2 15 76 77,-
+shift,LZ8,file,independent,0,0,0,0,0,11,0,0,0,0 2 7 9 15,-
+shift,LZ8,file,zero,0,0,0,0,0,11,0,0,0,0 2 7 9 15,-
+shift,LZ8,disk,independent,0,0,0,0,0,11,0,0,1,0 2 7 9 15,0 2 7 9 15 27 70 72 75 76 77 87 89
+shift,LZ8,disk,zero,0,0,0,0,0,11,0,0,1,0 2 7 9 15,0 2 7 9 15 27 70 72 75 76 77 87 89
+shift,LZ8,geometry,independent,0,0,0,0,0,7,0,0,0,0 2 76 27 75,-
+shift,LZ8,geometry,zero,0,1,0,0,0,7,0,0,0,0 2 76 27 75,0 2
+shift,LZ8,position,independent,0,0,0,0,0,8,0,0,0,76 89 0 2 27,-
+shift,LZ8,position,zero,0,1,0,0,0,8,0,0,0,76 89 0 2 27,0 2
+shift,LZ8,directed,independent,0,0,0,0,0,7,0,0,0,76 0 2 27 75,-
+shift,LZ8,directed,zero,0,1,0,0,0,7,0,0,0,76 0 2 27 75,0 2
+shift,LZ9,contacts,independent,0,0,0,0,0,-,0,0,0,21 61 93 75 37,-
+shift,LZ9,contacts,zero,0,0,0,0,0,-,0,0,0,21 61 93 75 37,-
+shift,LZ9,file,independent,0,0,0,0,0,-,0,0,0,1 9 15 21 27,-
+shift,LZ9,file,zero,0,0,0,0,0,-,0,0,0,1 9 15 21 27,-
+shift,LZ9,disk,independent,0,0,0,0,0,-,0,0,0,1 9 15 21 27,1 9 15 21 27 36 37 40 45 49 61 64 75 78 87 93
+shift,LZ9,disk,zero,0,0,0,0,0,-,0,0,0,1 9 15 21 27,1 9 15 21 27 36 37 40 45 49 61 64 75 78 87 93
+shift,LZ9,geometry,independent,0,0,0,0,0,-,0,0,0,1 93 61 27 64,-
+shift,LZ9,geometry,zero,0,0,0,0,0,-,0,0,0,1 93 61 27 64,-
+shift,LZ9,position,independent,0,0,0,0,0,-,0,0,0,1 93 61 27 64,-
+shift,LZ9,position,zero,0,0,0,0,0,-,0,0,0,1 93 61 27 64,-
+shift,LZ9,directed,independent,0,0,0,0,0,-,0,0,0,1 93 61 27 64,-
+shift,LZ9,directed,zero,0,0,0,0,0,-,0,0,0,1 93 61 27 64,-
+shift,LZM,contacts,independent,0,0,0,0,0,17,0,0,0,40 83 46 30 55,-
+shift,LZM,contacts,zero,0,0,0,0,0,17,0,0,0,40 83 46 30 55,-
+shift,LZM,file,independent,0,0,0,0,0,6,0,0,0,0 1 2 3 4,-
+shift,LZM,file,zero,0,0,0,0,0,6,0,0,0,0 1 2 3 4,-
+shift,LZM,disk,independent,0,0,0,0,0,6,0,0,1,0 1 2 3 4,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 19 20 21 24 25 26 27 29 30 31 32 33 34 35 36 38 39 40 42 43 44 45 46 47 48 49 50 51 52 54 55 56 57 58 59 60 64 65 66 68 70 71 72 73 74 75 76 77 78 79 81 83 84 85 86 87 90 91 92 93 94 95
+shift,LZM,disk,zero,0,0,0,0,0,6,0,0,1,0 1 2 3 4,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 19 20 21 24 25 26 27 29 30 31 32 33 34 35 36 38 39 40 42 43 44 45 46 47 48 49 50 51 52 54 55 56 57 58 59 60 64 65 66 68 70 71 72 73 74 75 76 77 78 79 81 83 84 85 86 87 90 91 92 93 94 95
+shift,LZM,geometry,independent,1,0,1,0,0,14,0,0,0,3 2 1 0 10,-
+shift,LZM,geometry,zero,1,1,1,0,0,14,0,0,0,0 1 2 3 10,0 1 2 3
+shift,LZM,position,independent,1,0,1,0,0,14,0,0,0,3 2 1 0 10,-
+shift,LZM,position,zero,1,1,1,0,0,14,0,0,0,0 1 2 3 10,0 1 2 3
+shift,LZM,directed,independent,1,0,1,0,0,14,0,0,0,3 2 1 0 10,-
+shift,LZM,directed,zero,1,1,1,0,0,14,0,0,0,0 1 2 3 10,0 1 2 3
+shift,N20,contacts,independent,0,0,0,0,0,-,0,0,0,80 72 60 95 42,-
+shift,N20,contacts,zero,0,0,0,0,0,-,0,0,0,80 72 60 95 42,-
+shift,N20,file,independent,0,0,0,0,0,-,0,0,0,8 11 20 21 30,-
+shift,N20,file,zero,0,0,0,0,0,-,0,0,0,8 11 20 21 30,-
+shift,N20,disk,independent,0,0,0,0,0,-,0,0,0,8 11 20 21 30,8 11 20 21 30 33 40 42 44 47 56 60 64 69 72 74 76 80 81 95
+shift,N20,disk,zero,0,0,0,0,0,-,0,0,0,8 11 20 21 30,8 11 20 21 30 33 40 42 44 47 56 60 64 69 72 74 76 80 81 95
+shift,N20,geometry,independent,0,0,0,0,0,-,0,0,0,44 80 76 33 20,-
+shift,N20,geometry,zero,0,0,0,0,0,-,0,0,0,44 80 76 33 20,-
+shift,N20,position,independent,0,0,0,0,0,-,0,0,0,76 69 60 44 80,-
+shift,N20,position,zero,0,0,0,0,0,-,0,0,0,76 69 60 44 80,-
+shift,N20,directed,independent,0,0,0,0,0,-,0,0,0,44 80 76 33 20,-
+shift,N20,directed,zero,0,0,0,0,0,-,0,0,0,44 80 76 33 20,-
+shift,N5B,contacts,independent,0,0,0,0,0,8,0,0,0,32 6 68 61 58,-
+shift,N5B,contacts,zero,0,0,0,0,0,8,0,0,0,32 6 68 61 58,-
+shift,N5B,file,independent,0,0,0,0,0,6,0,0,0,1 3 5 6 8,-
+shift,N5B,file,zero,0,0,0,0,0,6,0,0,0,1 3 5 6 8,-
+shift,N5B,disk,independent,0,0,0,0,0,6,0,0,1,1 3 5 6 8,1 3 5 6 8 9 14 15 16 19 20 21 22 25 26 29 31 32 34 37 38 40 43 47 48 50 51 52 53 54 56 58 59 61 62 63 67 68 69 73 79 81 83 84 87 91 92 94
+shift,N5B,disk,zero,0,0,0,0,0,6,0,0,1,1 3 5 6 8,1 3 5 6 8 9 14 15 16 19 20 21 22 25 26 29 31 32 34 37 38 40 43 47 48 50 51 52 53 54 56 58 59 61 62 63 67 68 69 73 79 81 83 84 87 91 92 94
+shift,N5B,geometry,independent,0,0,0,0,0,18,0,0,0,1 3 19 79 58,-
+shift,N5B,geometry,zero,0,1,0,0,0,18,0,0,0,1 3 19 79 58,1 3
+shift,N5B,position,independent,0,0,0,0,0,18,0,0,0,1 3 19 79 58,-
+shift,N5B,position,zero,0,1,0,0,0,18,0,0,0,1 3 19 79 58,1 3
+shift,N5B,directed,independent,0,0,0,0,0,18,0,0,0,1 3 19 79 58,-
+shift,N5B,directed,zero,0,1,0,0,0,18,0,0,0,1 3 19 79 58,1 3
+shift,N69,contacts,independent,0,0,0,0,0,-,0,0,0,32 29 50 36 75,-
+shift,N69,contacts,zero,0,0,0,0,0,-,0,0,0,32 29 50 36 75,-
+shift,N69,file,independent,0,0,0,0,0,-,0,0,0,2 6 7 13 18,-
+shift,N69,file,zero,0,0,0,0,0,-,0,0,0,2 6 7 13 18,-
+shift,N69,disk,independent,0,0,0,0,0,-,0,0,0,2 6 7 13 18,2 6 7 13 18 21 24 28 29 31 32 34 36 38 44 50 52 53 57 58 59 61 65 69 72 75 78 81 83 89 91 93
+shift,N69,disk,zero,0,0,0,0,0,-,0,0,0,2 6 7 13 18,2 6 7 13 18 21 24 28 29 31 32 34 36 38 44 50 52 53 57 58 59 61 65 69 72 75 78 81 83 89 91 93
+shift,N69,geometry,independent,0,0,0,0,0,-,0,0,0,2 44 93 36 13,-
+shift,N69,geometry,zero,0,0,0,0,0,-,0,0,0,2 44 93 36 13,-
+shift,N69,position,independent,0,0,0,0,0,-,0,0,0,36 32 91 2 44,-
+shift,N69,position,zero,0,0,0,0,0,-,0,0,0,36 32 91 2 44,-
+shift,N69,directed,independent,0,0,0,0,0,-,0,0,0,91 2 44 93 36,-
+shift,N69,directed,zero,0,0,0,0,0,-,0,0,0,91 2 44 93 36,-
+combined,09K,contacts,independent,0,0,0,0,0,-,0,0,0,78 22 46 30 5,-
+combined,09K,contacts,zero,0,0,0,0,0,-,0,0,0,78 22 46 30 5,-
+combined,09K,file,independent,0,0,0,0,0,-,0,0,0,5 22 27 30 46,-
+combined,09K,file,zero,0,0,0,0,0,-,0,0,0,5 22 27 30 46,-
+combined,09K,disk,independent,0,0,0,0,0,-,0,0,0,5 22 27 30 46,5 22 27 30 46 52 73 78 80 81 85 95
+combined,09K,disk,zero,0,0,0,0,0,-,0,0,0,5 22 27 30 46,5 22 27 30 46 52 73 78 80 81 85 95
+combined,09K,geometry,independent,0,0,0,0,0,-,0,0,0,80 22 52 27 30,-
+combined,09K,geometry,zero,0,0,0,0,0,-,0,0,0,80 22 52 27 30,-
+combined,09K,position,independent,0,0,0,0,0,-,0,0,0,80 22 52 27 30,-
+combined,09K,position,zero,0,0,0,0,0,-,0,0,0,80 22 52 27 30,-
+combined,09K,directed,independent,0,0,0,0,0,-,0,0,0,80 22 52 27 30,-
+combined,09K,directed,zero,0,0,0,0,0,-,0,0,0,80 22 52 27 30,-
+combined,292,contacts,independent,0,0,0,0,0,-,0,0,0,61 37 26 15 73,-
+combined,292,contacts,zero,0,0,0,0,0,-,0,0,0,61 37 26 15 73,-
+combined,292,file,independent,0,0,0,0,0,-,0,0,0,11 15 26 37 61,-
+combined,292,file,zero,0,0,0,0,0,-,0,0,0,11 15 26 37 61,-
+combined,292,disk,independent,0,0,0,0,0,-,0,0,0,11 15 26 37 61,11 15 26 37 61 73
+combined,292,disk,zero,0,0,0,0,0,-,0,0,0,11 15 26 37 61,11 15 26 37 61 73
+combined,292,geometry,independent,0,0,0,0,0,-,0,0,0,61 26 15 37 73,-
+combined,292,geometry,zero,0,0,0,0,0,-,0,0,0,61 26 15 37 73,-
+combined,292,position,independent,0,0,0,0,0,-,0,0,0,61 26 15 37 73,-
+combined,292,position,zero,0,0,0,0,0,-,0,0,0,61 26 15 37 73,-
+combined,292,directed,independent,0,0,0,0,0,-,0,0,0,61 26 15 37 73,-
+combined,292,directed,zero,0,0,0,0,0,-,0,0,0,61 26 15 37 73,-
+combined,2A6,contacts,independent,0,0,0,0,0,-,0,0,0,13 56 39 68 94,-
+combined,2A6,contacts,zero,0,0,0,0,0,-,0,0,0,13 56 39 68 94,-
+combined,2A6,file,independent,0,0,0,0,0,-,0,0,0,6 13 14 23 39,-
+combined,2A6,file,zero,0,0,0,0,0,-,0,0,0,6 13 14 23 39,-
+combined,2A6,disk,independent,0,0,0,0,0,-,0,0,0,6 13 14 23 39,6 13 14 23 39 49 56 68 79 85 94
+combined,2A6,disk,zero,0,0,0,0,0,-,0,0,0,6 13 14 23 39,6 13 14 23 39 49 56 68 79 85 94
+combined,2A6,geometry,independent,0,0,0,0,0,-,0,0,0,79 13 39 68 49,-
+combined,2A6,geometry,zero,0,0,0,0,0,-,0,0,0,79 13 39 68 49,-
+combined,2A6,position,independent,0,0,0,0,0,-,0,0,0,79 13 39 68 49,-
+combined,2A6,position,zero,0,0,0,0,0,-,0,0,0,79 13 39 68 49,-
+combined,2A6,directed,independent,0,0,0,0,0,-,0,0,0,79 13 39 68 49,-
+combined,2A6,directed,zero,0,0,0,0,0,-,0,0,0,79 13 39 68 49,-
+combined,DTQ,contacts,independent,0,0,0,0,0,-,0,0,0,51 87 9 32 20,-
+combined,DTQ,contacts,zero,0,0,0,0,0,-,0,0,0,51 87 9 32 20,-
+combined,DTQ,file,independent,0,0,0,0,0,-,0,0,0,1 4 8 9 14,-
+combined,DTQ,file,zero,0,0,0,0,0,-,0,0,0,1 4 8 9 14,-
+combined,DTQ,disk,independent,0,0,0,0,0,-,0,0,0,1 4 8 9 14,1 4 8 9 14 17 20 25 32 33 35 38 39 40 41 44 46 51 53 54 68 69 73 77 80 87 89 92 94
+combined,DTQ,disk,zero,0,0,0,0,0,-,0,0,0,1 4 8 9 14,1 4 8 9 14 17 20 25 32 33 35 38 39 40 41 44 46 51 53 54 68 69 73 77 80 87 89 92 94
+combined,DTQ,geometry,independent,0,0,0,0,0,-,0,0,0,1 44 80 38 39,-
+combined,DTQ,geometry,zero,0,0,0,0,0,-,0,0,0,1 44 80 38 39,-
+combined,DTQ,position,independent,0,0,0,0,0,-,0,0,0,80 51 94 1 44,-
+combined,DTQ,position,zero,0,0,0,0,0,-,0,0,0,80 51 94 1 44,-
+combined,DTQ,directed,independent,0,0,0,0,0,-,0,0,0,1 44 80 38 39,-
+combined,DTQ,directed,zero,0,0,0,0,0,-,0,0,0,1 44 80 38 39,-
+combined,LZ5,contacts,independent,0,0,0,0,0,13,0,0,0,75 0 50 32 88,-
+combined,LZ5,contacts,zero,0,0,0,0,0,13,0,0,0,75 0 50 32 88,-
+combined,LZ5,file,independent,0,0,0,0,0,23,0,0,0,0 5 6 8 10,-
+combined,LZ5,file,zero,0,0,0,0,0,23,0,0,0,0 5 6 8 10,-
+combined,LZ5,disk,independent,0,0,0,0,0,23,0,0,1,0 5 6 8 10,0 5 6 8 10 11 14 15 16 18 20 21 23 24 26 27 30 31 32 34 41 45 46 47 48 49 50 51 58 59 62 64 67 68 71 73 75 80 81 83 85 88 89 92 94
+combined,LZ5,disk,zero,0,0,0,0,0,23,0,0,1,0 5 6 8 10,0 5 6 8 10 11 14 15 16 18 20 21 23 24 26 27 30 31 32 34 41 45 46 47 48 49 50 51 58 59 62 64 67 68 71 73 75 80 81 83 85 88 89 92 94
+combined,LZ5,geometry,independent,0,0,0,0,0,16,0,0,0,0 10 80 58 18,-
+combined,LZ5,geometry,zero,0,0,0,0,0,16,0,0,0,0 10 80 58 18,-
+combined,LZ5,position,independent,0,0,0,0,0,16,0,0,0,0 10 80 58 18,-
+combined,LZ5,position,zero,0,0,0,0,0,16,0,0,0,0 10 80 58 18,-
+combined,LZ5,directed,independent,0,0,0,0,0,16,0,0,0,0 10 80 58 18,-
+combined,LZ5,directed,zero,0,0,0,0,0,16,0,0,0,0 10 80 58 18,-
+combined,LZ7,contacts,independent,0,0,0,0,0,-,0,0,0,74 2 73 1 43,-
+combined,LZ7,contacts,zero,0,0,0,0,0,-,0,0,0,74 2 73 1 43,-
+combined,LZ7,file,independent,0,0,0,0,0,-,0,0,0,0 1 2 9 10,-
+combined,LZ7,file,zero,0,0,0,0,0,-,0,0,0,0 1 2 9 10,-
+combined,LZ7,disk,independent,0,0,0,0,0,-,0,0,0,0 1 2 9 10,0 1 2 9 10 12 14 17 23 24 25 32 35 43 47 49 54 57 59 64 65 73 74 75 79 82 86 88 90 91 93
+combined,LZ7,disk,zero,0,0,0,0,0,-,0,0,0,0 1 2 9 10,0 1 2 9 10 12 14 17 23 24 25 32 35 43 47 49 54 57 59 64 65 73 74 75 79 82 86 88 90 91 93
+combined,LZ7,geometry,independent,1,0,1,0,0,-,0,0,0,0 1 2 10 93,-
+combined,LZ7,geometry,zero,1,1,1,0,0,-,0,0,0,0 1 2 10 93,0 1 2
+combined,LZ7,position,independent,1,0,1,0,0,-,0,0,0,57 74 0 1 2,-
+combined,LZ7,position,zero,1,1,1,0,0,-,0,0,0,57 74 0 1 2,0 1 2
+combined,LZ7,directed,independent,1,0,1,0,0,-,0,0,0,0 1 2 10 93,-
+combined,LZ7,directed,zero,1,1,1,0,0,-,0,0,0,0 1 2 10 93,0 1 2
+combined,LZ8,contacts,independent,0,0,0,0,0,-,0,0,0,19 6 29 69 4,-
+combined,LZ8,contacts,zero,0,0,0,0,0,-,0,0,0,19 6 29 69 4,-
+combined,LZ8,file,independent,0,0,0,0,0,-,0,0,0,2 4 6 19 21,-
+combined,LZ8,file,zero,0,0,0,0,0,-,0,0,0,2 4 6 19 21,-
+combined,LZ8,disk,independent,0,0,0,0,0,-,0,0,0,2 4 6 19 21,2 4 6 19 21 29 40 42 69 70 79 84 93
+combined,LZ8,disk,zero,0,0,0,0,0,-,0,0,0,2 4 6 19 21,2 4 6 19 21 29 40 42 69 70 79 84 93
+combined,LZ8,geometry,independent,0,0,0,0,0,-,0,0,0,2 19 93 79 42,-
+combined,LZ8,geometry,zero,0,0,0,0,0,-,0,0,0,2 19 93 79 42,-
+combined,LZ8,position,independent,0,0,0,0,0,-,0,0,0,2 19 93 79 42,-
+combined,LZ8,position,zero,0,0,0,0,0,-,0,0,0,2 19 93 79 42,-
+combined,LZ8,directed,independent,0,0,0,0,0,-,0,0,0,2 19 93 79 42,-
+combined,LZ8,directed,zero,0,0,0,0,0,-,0,0,0,2 19 93 79 42,-
+combined,LZ9,contacts,independent,0,0,0,0,0,-,0,0,0,19 93 49 1 25,-
+combined,LZ9,contacts,zero,0,0,0,0,0,-,0,0,0,19 93 49 1 25,-
+combined,LZ9,file,independent,0,0,0,0,0,-,0,0,0,1 5 17 19 24,-
+combined,LZ9,file,zero,0,0,0,0,0,-,0,0,0,1 5 17 19 24,-
+combined,LZ9,disk,independent,0,0,0,0,0,-,0,0,0,1 5 17 19 24,1 5 17 19 24 25 48 49 53 60 65 69 73 76 79 81 84 85 93
+combined,LZ9,disk,zero,0,0,0,0,0,-,0,0,0,1 5 17 19 24,1 5 17 19 24 25 48 49 53 60 65 69 73 76 79 81 84 85 93
+combined,LZ9,geometry,independent,0,0,0,0,0,-,0,0,0,1 19 93 79 76,-
+combined,LZ9,geometry,zero,0,0,0,0,0,-,0,0,0,1 19 93 79 76,-
+combined,LZ9,position,independent,0,0,0,0,0,-,0,0,0,76 53 1 19 93,-
+combined,LZ9,position,zero,0,0,0,0,0,-,0,0,0,76 53 1 19 93,-
+combined,LZ9,directed,independent,0,0,0,0,0,-,0,0,0,76 53 1 19 93,-
+combined,LZ9,directed,zero,0,0,0,0,0,-,0,0,0,76 53 1 19 93,-
+combined,LZM,contacts,independent,0,0,0,0,0,2,1,1,1,20 25 61 83 4,-
+combined,LZM,contacts,zero,0,0,0,0,0,2,1,1,1,20 25 61 83 4,-
+combined,LZM,file,independent,0,0,0,0,0,2,1,1,1,0 1 2 3 4,-
+combined,LZM,file,zero,0,0,0,0,0,2,1,1,1,0 1 2 3 4,-
+combined,LZM,disk,independent,0,0,0,0,0,2,1,0,1,0 1 2 3 4,0 1 2 3 4 5 6 7 8 9 10 11 13 14 15 17 19 20 21 22 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 63 64 65 66 67 68 69 70 72 75 76 77 78 79 80 81 82 83 84 85 86 90 91 92 93 95
+combined,LZM,disk,zero,0,0,0,0,0,2,1,0,1,0 1 2 3 4,0 1 2 3 4 5 6 7 8 9 10 11 13 14 15 17 19 20 21 22 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 63 64 65 66 67 68 69 70 72 75 76 77 78 79 80 81 82 83 84 85 86 90 91 92 93 95
+combined,LZM,geometry,independent,1,1,1,0,1,2,1,1,1,3 1 2 0 10,-
+combined,LZM,geometry,zero,1,1,1,0,1,2,1,1,1,0 1 2 3 10,0 1 2 3
+combined,LZM,position,independent,1,1,1,0,1,2,1,1,1,3 1 2 0 10,-
+combined,LZM,position,zero,1,1,1,0,1,2,1,1,1,0 1 2 3 10,0 1 2 3
+combined,LZM,directed,independent,1,1,1,0,1,2,1,1,1,3 1 2 0 10,-
+combined,LZM,directed,zero,1,1,1,0,1,2,1,1,1,0 1 2 3 10,0 1 2 3
+combined,N20,contacts,independent,0,0,0,0,0,-,0,0,0,44 32 48 20 85,-
+combined,N20,contacts,zero,0,0,0,0,0,-,0,0,0,44 32 48 20 85,-
+combined,N20,file,independent,0,0,0,0,0,-,0,0,0,2 3 4 5 8,-
+combined,N20,file,zero,0,0,0,0,0,-,0,0,0,2 3 4 5 8,-
+combined,N20,disk,independent,0,0,0,0,0,-,0,0,0,2 3 4 5 8,2 3 4 5 8 11 14 20 22 25 26 32 42 44 48 50 53 55 59 61 65 71 73 79 80 85 92
+combined,N20,disk,zero,0,0,0,0,0,-,0,0,0,2 3 4 5 8,2 3 4 5 8 11 14 20 22 25 26 32 42 44 48 50 53 55 59 61 65 71 73 79 80 85 92
+combined,N20,geometry,independent,0,0,0,0,0,-,0,0,0,3 2 44 80 79,-
+combined,N20,geometry,zero,1,1,1,0,0,-,0,0,0,2 3 44 80 79,2 3
+combined,N20,position,independent,0,0,0,0,0,-,0,0,0,44 80 26 59 3,-
+combined,N20,position,zero,1,1,1,1,0,-,0,0,0,44 80 26 59 2,2 3
+combined,N20,directed,independent,0,0,0,0,0,-,0,0,0,3 2 44 80 79,-
+combined,N20,directed,zero,1,1,1,0,0,-,0,0,0,2 3 44 80 79,2 3
+combined,N5B,contacts,independent,0,0,0,0,0,10,0,0,0,54 74 20 34 48,-
+combined,N5B,contacts,zero,0,0,0,0,0,10,0,0,0,54 74 20 34 48,-
+combined,N5B,file,independent,0,0,0,0,0,1,2,1,1,3 5 6 8 15,-
+combined,N5B,file,zero,0,0,0,0,0,1,2,1,1,3 5 6 8 15,-
+combined,N5B,disk,independent,0,0,0,0,0,1,2,0,1,3 5 6 8 15,3 5 6 8 15 16 17 19 20 21 24 26 27 30 31 32 33 34 38 45 47 48 49 52 54 58 59 62 66 67 68 71 74 76 80 82 83 85 86 91 94
+combined,N5B,disk,zero,0,0,0,0,0,1,2,0,1,3 5 6 8 15,3 5 6 8 15 16 17 19 20 21 24 26 27 30 31 32 33 34 38 45 47 48 49 52 54 58 59 62 66 67 68 71 74 76 80 82 83 85 86 91 94
+combined,N5B,geometry,independent,0,0,0,0,0,1,1,1,1,3 66 19 80 58,-
+combined,N5B,geometry,zero,0,0,0,0,0,1,1,1,1,3 66 19 80 58,-
+combined,N5B,position,independent,0,0,0,0,0,2,1,1,1,74 3 66 19 80,-
+combined,N5B,position,zero,0,0,0,0,0,2,1,1,1,74 3 66 19 80,-
+combined,N5B,directed,independent,0,0,0,0,0,1,1,1,1,3 66 19 80 58,-
+combined,N5B,directed,zero,0,0,0,0,0,1,1,1,1,3 66 19 80 58,-
+combined,N69,contacts,independent,0,0,0,0,0,1,1,1,1,94 75 91 48 66,-
+combined,N69,contacts,zero,0,0,0,0,0,1,1,1,1,94 75 91 48 66,-
+combined,N69,file,independent,0,0,0,0,0,32,0,0,0,0 1 13 14 16,-
+combined,N69,file,zero,0,0,0,0,0,32,0,0,0,0 1 13 14 16,-
+combined,N69,disk,independent,0,0,0,0,0,32,0,0,1,0 1 13 14 16,0 1 13 14 16 19 20 21 26 28 30 39 44 48 52 57 59 65 66 74 75 76 78 79 80 81 82 83 85 91 92 94 95
+combined,N69,disk,zero,0,0,0,0,0,32,0,0,1,0 1 13 14 16,0 1 13 14 16 19 20 21 26 28 30 39 44 48 52 57 59 65 66 74 75 76 78 79 80 81 82 83 85 91 92 94 95
+combined,N69,geometry,independent,0,1,0,0,0,33,0,0,0,0 1 66 19 44,-
+combined,N69,geometry,zero,0,0,0,0,0,33,0,0,0,0 1 66 19 44,0 1
+combined,N69,position,independent,0,0,0,0,0,33,0,0,0,0 66 26 75 82,-
+combined,N69,position,zero,0,0,0,0,0,33,0,0,0,0 66 26 75 82,-
+combined,N69,directed,independent,0,1,0,0,0,33,0,0,0,75 0 1 66 19,-
+combined,N69,directed,zero,0,0,0,0,0,33,0,0,0,75 0 1 66 19,0 1

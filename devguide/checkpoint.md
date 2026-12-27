@@ -4,34 +4,28 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
-## CDK2 numerical check — 2026-12-27
+## Fixed CDK2 sites — 2026-12-27
 
-The independent plane calculation stopped at the original LZ5 order.
-The [sensitivity plan](pose_inspection_plan.md#numerical-sensitivity-after-readback--2026-12-27)
-keeps that failure visible. Next verify the frozen orders from their
-stored measurements and quantify the effect of nearly coincident rings.
+On the [same 4,608 poses](../docs/content/validation/cdk2_fixed_sites.md),
+contacts first recovered ten of the 17 files with an eligible close pose.
+The directed donor rule recovered four. None of its 18 matches was close.
+The [decision](pose_inspection_plan.md#decision-on-the-added-site--2026-12-27)
+keeps the public score unchanged. BindingMT continues to own docking.
 
-## Frozen CDK2 choices — 2026-12-27
+The [execution record](receptor_ensemble_screening.md#fixed-cdk2-sites--2026-12-27)
+preserves the frozen choices, source identities and failed strict check.
+Independent geometry changed ranks or ties in 13 files and kept the same
+five structures in all 288 lists. The [local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fixed-cdk2-sites--2026-12-27)
+used one editable provider. Full source and installed checks remain pending.
 
-All six [inspection orders](pose_inspection_plan.md#fixed-choices-before-readback--2026-12-27)
-are frozen. Next join the original reference errors and independently
-verify the assignments, ties and outcomes across all 48 files.
-
-## Fixed CDK2 site selection — 2026-12-27
-
-The [input replay](../devtools/check_cdk2_fixed_inputs.py) reproduced the
-48 transfer screens and choices. The [selection driver](../devtools/compare_cdk2_fixed_sites.py)
-implements the [declared controls](pose_inspection_plan.md#fixed-cdk2-rules-before-comparison--2026-12-27).
-Eleven selected tests passed. Freeze the new choices before reading
-reference errors. Keep the native score and earlier clearance decisions.
-
-## Fixed CDK2 input verification — 2026-12-27
-
-The [rules for the fixed comparison](pose_inspection_plan.md#fixed-cdk2-rules-before-comparison--2026-12-27)
-use two Glu81 projection directions from a mapped MolSysMT fragment.
-The archive passed its full hash check and the archived orders yielded
-1,372 eligible poses. Next complete the [input replay](../devtools/check_cdk2_fixed_inputs.py)
-and freeze every new choice before joining the original errors.
+**Next, compare the guided and expert routes for one edited query.**
+Start from the [prepared caffeine example](guided_expert_journey_receiving.md).
+Write down the intended edit, expected site assignments and the effective
+plan before screening. Reopen the query and interrupted run in fresh
+sessions. Compare a match, a rejection, failure accounting, ties and
+exports in both routes. Use explicit validation labels in a separate
+small control. Keep the [first-time participant exercise](pending_proposals/qualify_public_library_workflow.md)
+independent of this technical check.
 
 ## Scientific design review — 2026-12-27
 
@@ -44,14 +38,11 @@ research question.
 
 The [focused checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#scientific-design-review--2026-12-27)
 passed 50 tests. Local review verified the new links, both transfer table
-hashes, the paired choices and the counts below. Full source and installed
+hashes, the paired choices and the baseline counts. Full source and installed
 coverage remain pending.
 
-Next verify the [archived CDK2 transfer poses and orders](pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses)
-and freeze the comparison rules before any new selection. The existing
-orders recovered ten of the 17 files with an eligible close pose, out of
-48 files in total. Preserve all files and the original score. No experiment
-has run under the new plan.
+The [fixed-pose protocol](pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses)
+was the first experiment proposed in this review. Its results are above.
 
 ## CDK2 combined motions — 2026-12-27
 
@@ -61,7 +52,7 @@ can reach 2 Å and clear both proteins. N20 needs a different
 turn at its fitted center. These fits used the crystal. The
 original five choices recovered zero compounds in this arm.
 The [proposal to vary centers and turns](pose_inspection_plan.md#next-test-at-96-placements)
-at 96 placements is deferred pending the fixed-pose comparison.
+at 96 placements remains deferred.
 
 The [independent replay](receptor_ensemble_screening.md#cdk2-combined-motions--2026-12-27)
 checked all 4,608 positions and 258 alternate angle searches.

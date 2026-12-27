@@ -6711,3 +6711,200 @@ cmp "$out/tilt.csv" devguide/evidence/cdk2_combined_tilt_20261227.csv
 cmp "$out/clearance.csv" devguide/evidence/cdk2_combined_clearance_20261227.csv
 cmp "$out/alternates.csv" devguide/evidence/cdk2_combined_alternates_20261227.csv
 ```
+
+## Fixed CDK2 sites — 2026-12-27
+
+The [fixed-site protocol](pose_inspection_plan.md#fixed-cdk2-rules-before-comparison--2026-12-27)
+continues [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194),
+maintained by LMMV and dprada. The [user case](../docs/content/validation/cdk2_fixed_sites.md)
+compares the same five inspection slots in each of 48 files.
+This is a retrospective geometric control. It uses the
+[transfer panel](#second-cdk2-panel-results-and-replay--2026-12-26),
+its sources, screening decisions and archived reference errors. It
+uses no new placement, ligand fit, assay labels or docking calculation.
+
+### Fixed inputs and query construction
+
+All 271 original files passed the manifest check.
+The [input driver](../devtools/check_cdk2_fixed_inputs.py) verified the
+ordered graph in each H5MSM, source key, structure IDs, coordinate digests,
+assignment to the four conformers, detector pairs, disk match and exact
+protein measurements. Rebuilding every contact group and its separation
+order reproduced the 48 pairs of inspection lists. The input replay began on
+`88c1cd4` with the new driver in the working tree. Its recorded SHA-256
+matches the file committed in `1173710` with the frozen protocol.
+
+The Glu81 direction check uses only the contiguous 1HCK fragment specified
+in the protocol. MolSysMT converted the deposited mmCIF. Direct recognition
+stopped on incomplete connectivity. Name-for-name template mapping then
+stopped on an ARG bond-order conflict. The reviewed NH1/NH2 exchange let
+the provider apply its whole-fragment template after aromatic normalization.
+The prepared heavy coordinates and atom order were unchanged. O, C and CA
+at fragment indices 324, 323 and 322 map to the same archived protein atoms
+611, 610 and 609. A single model-2 carbonyl site gave two directions with
+status 1. These describe ideal local geometry. Terminal and histidine
+states are assumptions of this recognition context. Clearance continues
+to use both original protein geometries.
+
+The [selection driver](../devtools/compare_cdk2_fixed_sites.py) at
+`62b3368` used `from_receptor_features` with the explicit experimental
+carbonyl profile. It saved and reopened each two-site model before
+calling `PoseEvaluator` on each eligible structure. The disk remained
+essential and the donor optional, each of weight one. Both the 30°
+tolerance and zero minimum fit were explicit. Each model preserved its
+own assignments and coverage. The study retained every qualifying ring
+and both residuals separately from the native assignment.
+
+### Which changes explain the losses?
+
+The [frozen list](evidence/cdk2_fixed_choices_20261227.csv) precedes
+[readback](../devtools/read_cdk2_fixed_sites.py) at `9dc7256`.
+All 48 files yielded five choices per rule. Of 4,608 structures, 62
+were close. Clearance kept 55 in 17 files among 1,372 eligible
+structures. The 28 files with no close pose and the three that lost
+all close poses at clearance remain in each denominator. The
+[file table](evidence/cdk2_fixed_sites_20261227.csv) gives the first
+close rank starting at one and every close structure index starting
+at zero. A dash denotes no such rank or index, or inapplicable donor
+support. There were no missing evaluations.
+
+| From → to | Different sets of five | Files gained | Files lost |
+| --- | ---: | --- | --- |
+| Contacts → directed | 47 | Turn and combined N5B | Original 09K, LZM and N69, turn LZ7, shift 09K, LZ5 and LZ8, combined N69 |
+| Contacts → file | 48 | Turn and combined N5B | Original LZM, shift LZ5 and LZ8, combined N69 |
+| File → disk | 0 | None | None |
+| Disk → geometry | 48 | None | Original and shifted 09K, turn LZ7 |
+| Geometry → position | 25 | Turn LZ7 | Original N69 |
+| Position → directed | 21 | None | Turn LZ7 |
+| Geometry → directed | 11 | None | Original N69 |
+
+The two N5B gains over contacts were present in file order.
+The two shared recoveries were turned and combined LZM. They
+came from different structures for the two methods. Direction
+alternative 1 accounted for 66 of the 67 positional matches and
+all 18 directed matches. Turned LZ7 index 8 and turned N5B indices
+8 and 48 were close and matched by position alone. No close pose
+matched by direction. The four directed-list recoveries used the
+ring fallback. A binary disk alone tied across fifth place in all
+48 files, allowing zero to 17 file recoveries. Every other frozen
+order had a determined outcome at that cutoff.
+
+The [summaries](evidence/cdk2_fixed_summary_20261227.csv) include
+all twelve exclusions of a single compound with its four placements.
+The directed rule trails contacts by four to eight files and never
+exceeds ring geometry. This retrospective control gives an adverse
+answer under the fixed budget. It fails the criterion for testing
+this rule on another panel. Keep the original results and public
+score. Contact priority, ring error and the two added-site orders
+are study choices.
+
+### Independent reconstruction and exact rank failure
+
+The original archive's verifier reproduced its `transfer.csv` and
+verification report byte for byte. The maximum absolute difference
+over all 4,608 symmetry-aware RMSDs was 1.15 × 10⁻¹³ Å. The new
+[verifier](../devtools/verify_cdk2_fixed_sites.py) used direct atom
+geometry, a covariance eigenvector for each plane and atan2 for
+the unsigned angle. Its strict order check **failed** on the first
+two choices in original LZ5. The saved angle for one was about
+1.21 × 10⁻⁶ degrees while the other had zero angular error.
+The strict command still fails there. `verification.log` records
+the first failure and `verification.txt` is empty.
+
+At `360ff90` we recorded a [separate numerical check](pose_inspection_plan.md#numerical-sensitivity-after-readback--2026-12-27)
+after seeing the results. The working verifier's SHA-256 was
+`ea17e87fa7a0664aa385f439bba2ef1d718d221190dad7c2eccb6316860babf3`.
+With `--diagnose-roundoff`, the archived distances and angles
+reproduce all 288 orders, ties and outcomes. The independent
+calculation agrees on the qualifying rings, donor decisions,
+native assignment checks and membership of all 288 sets of five.
+Maximum differences were 3.71 × 10⁻¹⁴ Å and 2.10 × 10⁻⁶ degrees.
+The [sensitivity table](evidence/cdk2_fixed_sensitivity_20261227.csv)
+compares each calculation with the frozen order.
+
+- `independent` changes orders or ties in 13 files. Each of the
+  three continuous orders changes in 11 files. In combined LZM
+  the first close pose changes from rank 1 to 2 for all three.
+- `zero` treats a ring as exactly matched only when its distance
+  is at most 1e-8 Å and its angle at most 1e-5 degrees. The two
+  calculations then agree exactly on all orders and ties. Compared
+  with the frozen choices this changes orders or ties in 16 files.
+  Two sets of five change, position for turn and combined N20,
+  both without an eligible close pose. The first close rank changes
+  from 1 to 2 for turn and combined LZM in the three continuous orders.
+
+All six methods keep their original file and pose counts and
+cutoff bounds. Exact order equivalence remains unresolved. Neither
+the diagnostic nor a different tie convention replaces the frozen
+comparison. A future rank study would need to specify numerical
+ties before selection and test them on independent data.
+
+### Retained evidence and environment
+
+Paths are relative to the [shared root](validation_collection.md#shared-validation-data-on-ixtlilton).
+Both manifests and their contents passed SHA-256 verification.
+The second directory is readable by `moli-users`.
+
+| Record | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-transfer-20261226.Pkb6jSRn/SHA256SUMS` (271 files) | `c99a0b3e49716de1022b6e522a22afb14d162bcb4f5c4e2b09a31b60453a2fdd` |
+| `phmt-cdk2-fixed-20261227.c0VPNsI5/SHA256SUMS` (38 files) | `6cd768d16742c74655032ad25ace97b3758a2459ee6d4da8133bd636cae03bd7` |
+| `baseline/inputs.json` | `c62e23696325cdc0d419fefb36be321695b89f9dc6cf37ec551af1b232bde66b` |
+| `selection/freeze.json` | `15ce19ed69b77a24420d7e3e93d058e53550346247c8c2f6512bb4077f6944b9` |
+| `selection/choices.csv` | `1ad9760c1e782506749d49f5ff3d225c0a1dc54bcf5356d9838d9a98478c1fca` |
+| `readback/files.csv` | `48988503f3145a4b1d8eb9baad7914a6db4e182d9001d3fef0e192340dd8cc47` |
+| `readback/summary.csv` | `902dc2df359f9841d31d2694708780b3db63b2fa3f2a81dec5980f95313c93e8` |
+| `sensitivity.csv` | `21a2b48ee7c90aa4aceb0a57b5824223b24c13a0a186d6ae8591dcdb8e2639da` |
+
+The stage-specific `.source` files identify each producer.
+`environment.txt` gives source and extension hashes, import paths,
+versions and limits. Use the source revisions because editable labels
+predate these checkouts. The single editable MolSysMT revision was
+`942c8483cfcd63ad5dc864c6caf76323359f27c1`, with native SHA-256
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+The checkout ran with Python 3.14.10 in `MolI_dev@3.14`, Gemmi 0.7.5,
+RDKit 2026.09.2, NumPy 2.5.5 and SciPy 1.18.1. Optional beartype was
+absent. The three missing OpenFF dependencies remain recorded in the
+[local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fixed-cdk2-sites--2026-12-27).
+
+`baseline/attribution.json` holds 13 items with 17 uses.
+`selection/attribution.json` holds 14 items with 31 uses, including
+the Meeko templates. The two detached Ackredit payloads had complete
+item references and rendered the archived `bibliography.txt` offline.
+The [original deposit records](../tests/data/cdk2_transfer/sources.tsv)
+retain the experimental inputs separately from software and template
+credits. Reference errors and their attribution come from the earlier
+panel. The new ordering uses no random sampling.
+
+### Replaying the fixed-site comparison
+
+From this checkout in the recorded environment on Ixtlilton, first
+check available memory, pressure and logical CPU 8. The replay uses
+one CPU, one thread per backend, nice 19, idle I/O, 6 GiB address
+space and disabled core dumps. The selection had 1,100/1,140 s CPU
+limits and 1,350 s timeout. Other checks had 600/630 s CPU limits and
+720 s timeout. Resource logs describe execution only. Performance was
+outside the study.
+
+```bash
+receipt=/fast_data_2/MolI/pharmacophoremt/local_data/phmt-cdk2-fixed-20261227.c0VPNsI5
+(
+    cd "$receipt" || exit 1
+    echo "6cd768d16742c74655032ad25ace97b3758a2459ee6d4da8133bd636cae03bd7  SHA256SUMS" | sha256sum -c - &&
+        sha256sum --check --quiet SHA256SUMS
+) || exit 1
+S=$(mktemp -d /tmp/phmt-fixed-replay.XXXXXXXX)
+bash "$receipt/source-checks.txt" "$S" readback
+```
+
+The tested `readback` route checks the sources and input archive,
+repeats the reference join and both independent checks, requires the
+known strict failure and compares the outputs, CSVs and bibliography
+byte for byte. Its success reports reproduction of the failure.
+For a full rerun, use fresh scratch and replace `readback` with `full`.
+That route adds the original input and selection commands with both
+frozen digest checks. We ran the scientific steps once and repeated
+the readback route. The [offline table guards](../devtools/tests/scientific/test_cdk2_fixed_tables.py)
+need only Git data. Clean up [run scratch](validation_collection.md#run-scratch-and-cleanup)
+after use. Revisit under a distinct identity if inputs, providers,
+preparation, geometry, or priorities change.

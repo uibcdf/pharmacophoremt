@@ -15,6 +15,35 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Fixed CDK2 sites — 2026-12-27
+
+The [study](../receptor_ensemble_screening.md#fixed-cdk2-sites--2026-12-27)
+started on `88c1cd4`. The protocol, selection, frozen choices, numerical
+diagnosis and report form one skipped Forgejo batch. Only the editable
+MolSysMT provider `942c8483cfcd63ad5dc864c6caf76323359f27c1` ran here.
+The analysis reproduced all original choices and documented an
+[independent rank failure](../receptor_ensemble_screening.md#independent-reconstruction-and-exact-rank-failure).
+Strict verification remains open. The separate sensitivity check
+verified all 288 sets of five at full precision. The readback rehearsal
+reproduced the original failure, tables, attribution report and counts.
+
+Python 3.14.10 in `MolI_dev@3.14` imported the checkout. All 262 pytest
+cases passed across `tests/test_ci_backlog.py`,
+`tests/test_cached_carbonyl_generation.py`, `tests/test_pose_evaluation.py`
+and `devtools/tests/scientific/test_cdk2_*.py`. The index check, reporting
+tests (6), evidence archive tests (18), Ruff lint and format checks
+and strict Sphinx HTML build passed. Documentation used cached Conda
+packages. Optional beartype was absent. The existing `pip check`
+reported missing `openff-forcefields`, `openff-nagl` and
+`openff-nagl-models` for `openff-toolkit` 0.19.1.
+
+Checks ran serially on CPU 8 with one backend thread, nice 19, idle I/O,
+6 GiB address space and core dumps disabled. CPU limits were 600/630 s
+with a 720 s timeout, or 1,100/1,140 s with a 1,350 s timeout for selection.
+Full source and installed checks of the final revision remain pending
+through the authorized manual route or tracked recovery after explicit
+GitHub resumption. Release qualification stays separate under #23.
+
 ## Scientific design review — 2026-12-27
 
 The [review](../pharmacophore_strategy.md) and [fixed-pose plan](../pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses)

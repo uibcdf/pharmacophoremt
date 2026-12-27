@@ -13,8 +13,8 @@ feature alignment and interpretable screening. BindingMT owns docking.
 
 | Priority | Next decision | Evidence needed |
 | --- | --- | --- |
-| 1. Classical modeling and validation | Does an extra site improve selection on [fixed CDK2 poses](pose_inspection_plan.md#comparing-hypotheses-on-fixed-cdk2-poses)? | Recover the original choices and denominators, isolate position and direction, report paired gains and losses. Require independent evidence before changing a public score. |
-| 2. Guided and expert workflows | Can a newcomer build, revise, screen and validate a query and explain the result? | Equivalent settings and outcomes after resume, complete accounting for failures, inspection in Python and the PharmacophoreMT panel under Add-ons, and separate first-time observations. |
+| 1. Classical modeling and validation | Keep the current score after the [fixed CDK2 comparison](../docs/content/validation/cdk2_fixed_sites.md). | The directed rule recovered four files against ten for contacts. Independent geometry preserved all five choices per list. [Exact ranks remain unresolved](receptor_ensemble_screening.md#independent-reconstruction-and-exact-rank-failure). |
+| **2. Guided and expert workflows, next** | Can a user build, revise, screen and validate a query and explain the result? | Extend the [prepared exercise](guided_expert_journey_receiving.md) through a query edit. Compare settings, matches, rejections, failures and exports after resume in Python and the PharmacophoreMT panel under Add-ons. Observe first-time use separately. |
 | 3. BindingMT interoperability | Can we [annotate existing poses](pharmacophore_strategy.md#order-of-work-and-acceptance) without moving them? | Verify coordinate and atom identities, replay assignments and keep original ranks and missing records before testing filters or rescoring. |
 
 Continue assay qualification, provider-owned collections, measured reuse and
@@ -102,8 +102,8 @@ motion alone. With the current tilts, all twelve
 compounds can clear both proteins within 2 Å at a 1.5 Å center
 limit. This required crystal information. The [proposed center
 and turn comparison](pose_inspection_plan.md#next-test-at-96-placements)
-is deferred while we evaluate hypotheses on the archived poses.
-Keep the native score unchanged.
+remains deferred. The [fixed-site study](receptor_ensemble_screening.md#fixed-cdk2-sites--2026-12-27)
+keeps the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·

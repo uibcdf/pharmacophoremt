@@ -7,6 +7,7 @@ import pytest
 
 from devtools import compare_cdk2_fixed_sites as study
 from devtools import read_cdk2_fixed_sites as readback
+from devtools import verify_cdk2_fixed_sites as verify
 
 
 @pytest.mark.parametrize("start,end", [(0, 8), (1, 5), (2, 7), (4, 7), (5, 8)])
@@ -94,3 +95,40 @@ def test_omitting_a_compound_removes_every_placement_for_every_method():
         if item["scope"] == "all":
             assert item["files"] == 8
             assert item["recoverable"] == item["recovered"] == 4
+
+
+def test_sensitivity_requires_both_limits_and_leaves_raw_scores_intact():
+    assert verify._score(1e-9, 1e-5) > 0
+    assert verify._score(1e-9, 1e-5, zero=True) == 0
+    for distance, angle in [(2e-9, 0), (0, 2e-5)]:
+        assert (
+            verify._score(distance, angle, zero=True)
+            == verify._score(distance, angle)
+            > 0
+        )
+
+
+def test_sensitivity_separates_rank_change_from_membership_and_rejects_bad_replay():
+    scores = {0: 1e-8, 1: 0.0, 2: 0.2, 3: 0.3, 4: 0.4, 5: 0.5}
+    grades = {i: [v, False, False, v, v, v] for i, v in scores.items()}
+    grades[0][3:] = [0.0, 0.0, 0.0]
+    grades[1][3:] = [1e-8, 0.0, 0.0]
+    frozen = {"orders": {"geometry": list(range(6))}, "ties": {"geometry": []}}
+    args = (
+        "turn",
+        "test",
+        "geometry",
+        scores,
+        grades,
+        frozen,
+        np.array([2, 3, 3, 3, 3, 3]),
+    )
+    saved, tied, (raw, zero) = verify._sensitivity(*args)
+    assert saved == list(range(6)) and not tied
+    assert raw["first_close_rank"] == 2 and raw["order_changed"]
+    assert not raw["membership_changed"]
+    assert zero["first_close_rank"] == 1 and zero["ties_changed"]
+    assert zero["tied_indices"] == "0 1"
+    grades[0][5] = 1e-8
+    with pytest.raises(AssertionError, match="numerical limit"):
+        verify._sensitivity(*args)

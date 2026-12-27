@@ -25,6 +25,7 @@ They do not rerun scientific calculations.
 | Tilt and center displacement | [Comparing four searches at 96 placements](cdk2_inspection_transfer.md#does-tilting-the-ring-help-at-96-placements) | Tilting reduces recoveries in five choices from three compounds to zero at 1.5 Å. Both 4 Å searches recover LZ7 and N69. |
 | Turning at fixed centers | [Finding a common angle for both proteins](cdk2_inspection_transfer.md#can-a-turn-alone-recover-a-missed-pose) | Of 273 positions that can reach 2 Å, 208 clear both proteins at the minimum and 36 more at another angle. Only 292 reaches the cutoff by turning among the four earlier misses. |
 | Turning and moving the ring center | [Testing the existing CDK2 tilts](cdk2_inspection_transfer.md#can-the-sampled-tilts-work-if-we-change-both-the-center-and-the-turn) | Using the crystal, all twelve compounds can reach 2 Å and clear both proteins with a 1.5 Å center limit. N20 needs a different angle at the fitted center. |
+| Comparing sites on fixed CDK2 poses | [Does a directed donor improve the five choices?](cdk2_fixed_sites.md) | Contacts first recovered 10 of 17 eligible files with a close pose. The directed rule recovered four. Independent ranks differed near zero. |
 | Vertical pilot | [Declared ERα interface](../cookbook/prepared_eralpha_interface.md) and [diagnostic evidence](https://github.com/uibcdf/pharmacophoremt/blob/main/devguide/eralpha_interaction_diagnostics.md) | Environmental hydrogen refinement and biological acceptance remain open |
 | Computational benchmarks | [Native retrieval cost calibration](retrieval_costs.md), [Saved-run inspection/export scaling](saved_run_scaling.md), [Cached receptor-generation scaling](cached_generation_scaling.md), [rigid strategy comparison](https://github.com/uibcdf/pharmacophoremt/blob/main/devguide/rigid_strategy_comparison.md), [refinement comparisons](https://github.com/uibcdf/pharmacophoremt/blob/main/devguide/rigid_refinement_workflow.md#expanded-validation-and-measurement-contract) | Scoped analytical workloads with original timing/memory records; cached generation uses one CPU and separate traced-allocation samples |
 
@@ -67,6 +68,7 @@ esr1_consensus_comparison
 lysozyme_receptor_poses
 cdk2_pose_inspection
 cdk2_inspection_transfer
+cdk2_fixed_sites
 ```
 
 ## Contribute a case

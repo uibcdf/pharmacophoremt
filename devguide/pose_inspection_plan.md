@@ -1448,8 +1448,9 @@ at 32 fitted centers. Other translations remain open there.
 ### Next test at 96 placements
 
 **Deferred on 2026-12-27.** This proposal changes the population of poses.
-The [fixed comparison](#comparing-hypotheses-on-fixed-cdk2-poses) comes first.
-Review any future site sampling with BindingMT. The original design follows.
+The [fixed comparison](#decision-on-the-added-site--2026-12-27) gives
+no reason to reopen sampling. Review any future site sampling with
+BindingMT. The original design follows.
 
 Start with the 1.5 Å tilted arm, where the five frozen choices
 miss every compound despite the geometric result. For each of the
@@ -1475,8 +1476,9 @@ access during generation this remains a retrospective panel.
 Proposed on 2026-12-27 after the [design review](pharmacophore_strategy.md).
 Does a more specific pharmacophore move a close pose into the first five
 when the input structures and eligibility are identical? This is a
-retrospective test. We have seen the outcomes. No new order or reference
-measurement has been produced.
+retrospective test. The transfer outcomes were known when we wrote this
+plan. See the [decision](#decision-on-the-added-site--2026-12-27) for
+the subsequent measurements.
 
 ### Recover the comparison population
 
@@ -1619,7 +1621,7 @@ each comparator, to support another panel.
 
 #### Inputs admitted for selection
 
-The [input replay](../devtools/check_cdk2_fixed_inputs.py) at `1173710`
+The [input replay](../devtools/check_cdk2_fixed_inputs.py) committed in `1173710`
 reproduced all decisions and both ordered prefixes in all 48 files.
 The input ledger `baseline/inputs.json` in
 `phmt-cdk2-fixed-20261227.c0VPNsI5` has SHA-256
@@ -1664,3 +1666,18 @@ explicitly bound recovery when they span the fifth place. Report every
 disagreement at full precision. Keep the activation of this check
 separate from strict replay. This diagnostic was designed after seeing
 the results. It cannot qualify a new score.
+
+### Decision on the added site — 2026-12-27
+
+The [comparison](../docs/content/validation/cdk2_fixed_sites.md) gives
+an adverse result. Contacts first recovered ten files, geometry five,
+position five and direction four of the 17 with eligible close poses.
+The two gains against contacts came from N5B. Eight files lost coverage.
+None of the 18 directed matches was close. Keep this study retrospective
+and the public score unchanged. The rule fails both advancement criteria.
+
+[Exact order verification](receptor_ensemble_screening.md#independent-reconstruction-and-exact-rank-failure)
+remains open for nearly parallel rings. The independent calculations
+preserved membership in all 288 five-pose lists. The separate numerical
+check preserved every coverage decision. Do not promote an exact rank
+claim on this evidence. Continue with the [guided and expert task](pharmacophore_strategy.md#order-of-work-and-acceptance).
