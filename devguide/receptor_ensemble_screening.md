@@ -5488,3 +5488,134 @@ was absent. Checks ran serially on CPU 8, one backend thread, nice
 19, idle I/O and the limits above. Observed memory pressure averages
 and swap use were zero. Full source and installed checks remain
 [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-contact-priority--2026-12-26).
+
+## Contact split results and replay — 2026-12-26
+
+LMMV and dprada maintain this control under
+[Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The [protocol](pose_inspection_plan.md#sharing-five-choices-between-poses-with-and-without-contacts)
+at `f6b3da686bd9450706997041a5cc8f799872b1fa` fixes the six splits.
+The [selections](pose_inspection_plan.md#five-place-splits-before-crystal-readback--2026-12-26)
+and [driver](../devtools/compare_cdk2_contact_splits.py) at
+`2e0b8c998f606def6260ec11fa4f71e6d9bf922a` precede this readback.
+The [placement study](#fixed-budget-results-and-replay--2026-12-26)
+retains the original inputs, attribution and reference errors.
+These known outcomes make the comparison exploratory.
+
+### Coverage and substitutions
+
+Keep all 611 primary matches. Each file contributes five choices.
+A hit has symmetry-aware heavy-atom RMSD at most 2 Å. Of 16 files,
+14 contain at least one of the 45 eligible hits. Compare every
+request with five requested contacts in the same file, order and
+priority. Count files covered out of 16 and hits out of 80. The
+last column compares the best RMSD in the two lists file by file.
+The [paired rows](evidence/cdk2_contact_splits_20261226.csv) give
+the actual allocations, substitutions, recovered indices and errors.
+
+| Order | Priority | Contacts requested | Files covered | Files gained / lost | Hits | Hits gained / lost | Best RMSD, better / same / worse |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| File | Shared | 0 | 2 | 2 / 9 | 2 | 2 / 12 | 5 / 1 / 10 |
+| File | Shared | 1 | 6 | 2 / 5 | 6 | 2 / 8 | 4 / 6 / 6 |
+| File | Shared | 2 | 9 | 2 / 2 | 9 | 2 / 5 | 3 / 9 / 4 |
+| File | Shared | 3 | 10 | 2 / 1 | 12 | 2 / 2 | 3 / 11 / 2 |
+| File | Shared | 4 | 9 | 0 / 0 | 11 | 0 / 1 | 1 / 14 / 1 |
+| File | Shared | 5 | 9 | 0 / 0 | 12 | 0 / 0 | 0 / 16 / 0 |
+| File | Either | 0 | 2 | 2 / 9 | 2 | 2 / 10 | 6 / 1 / 9 |
+| File | Either | 1 | 6 | 2 / 5 | 6 | 2 / 6 | 5 / 6 / 5 |
+| File | Either | 2 | 8 | 2 / 3 | 8 | 2 / 4 | 4 / 8 / 4 |
+| File | Either | 3 | 9 | 2 / 2 | 10 | 2 / 2 | 4 / 10 / 2 |
+| File | Either | 4 | 8 | 0 / 1 | 9 | 0 / 1 | 2 / 13 / 1 |
+| File | Either | 5 | 9 | 0 / 0 | 10 | 0 / 0 | 0 / 16 / 0 |
+| Separation | Shared | 0 | 6 | 2 / 5 | 12 | 12 / 18 | 6 / 0 / 10 |
+| Separation | Shared | 1 | 7 | 2 / 4 | 13 | 8 / 13 | 6 / 3 / 7 |
+| Separation | Shared | 2 | 8 | 2 / 3 | 12 | 4 / 10 | 2 / 10 / 4 |
+| Separation | Shared | 3 | 9 | 1 / 1 | 14 | 2 / 6 | 1 / 12 / 3 |
+| Separation | Shared | 4 | 10 | 1 / 0 | 16 | 1 / 3 | 1 / 13 / 2 |
+| Separation | Shared | 5 | 9 | 0 / 0 | 18 | 0 / 0 | 0 / 16 / 0 |
+| Separation | Either | 0 | 6 | 2 / 5 | 12 | 12 / 17 | 6 / 0 / 10 |
+| Separation | Either | 1 | 7 | 2 / 4 | 13 | 8 / 12 | 6 / 3 / 7 |
+| Separation | Either | 2 | 9 | 2 / 2 | 13 | 4 / 8 | 3 / 10 / 3 |
+| Separation | Either | 3 | 10 | 1 / 0 | 15 | 2 / 4 | 2 / 12 / 2 |
+| Separation | Either | 4 | 10 | 1 / 0 | 15 | 1 / 3 | 1 / 12 / 3 |
+| Separation | Either | 5 | 9 | 0 / 0 | 17 | 0 / 0 | 0 / 16 / 0 |
+
+Under shared priority with separation, requesting four contacts
+keeps all nine covered files and adds NW1 with both motions. Index
+81 replaces 89. The best RMSD improves from 2.184 to 1.957 Å.
+Three other files lose one hit each. In original NW1 the best
+RMSD rises from 1.962 to 1.9993 Å and in combined CMG from 1.146
+to 1.544 Å. Shifted ZIP retains its best hit at 0.884 Å.
+With file order and shared priority, requesting three contacts
+also covers ten files. It gains turned and combined NW1 and loses
+shifted NW1. Equal totals can hide different compounds and placements.
+
+The [worked example](../docs/content/validation/cdk2_pose_inspection.md#should-we-reserve-a-place-for-a-pose-without-a-contact)
+shows why no split covers turned OLO and all four CMG files.
+Turned OLO needs three places for poses without contacts in
+separation order. Shifted CMG requires four contact places with
+shared priority. With pooled contacts it misses at every split
+in this order. The next [separate panel](pose_inspection_plan.md#testing-one-reserved-place-on-a-separate-cdk2-panel)
+will test one reserved place without retuning the request. Public
+scoring is unchanged.
+
+### Verification and replay
+
+Selection reconstructs the pinned [contact priority orders](#contact-priority-results-and-replay--2026-12-26)
+from upstream screens without reading reference errors. Readback
+verifies the digest, regenerates the allocations and compares all
+64 contact-first results to the previous study. The independent
+verifier rebuilds contacts and sorting keys from the paired donor
+sets and minima, enumerates feasible allocations and checks all 384
+lists. It confirms 60 transfers across 32 lists, all in OLO.
+The [six local tests](../devtools/tests/scientific/test_cdk2_contact_splits.py)
+cover 64 pairs of group sizes, substitutions, alternate units and
+changed inputs.
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-splits-20261226.NBwEDZ4e/SHA256SUMS` (30 files) | `1aeb26b8efb7d0e1d72e74d2d57f0bd5a6a998e0b68db6d948f1030ce0a10501` |
+| `orders.json` | `73c6c58bdc0f0170e5c3c6d76248f5f6ca83587cab71f8d88758c7cd26f7833a` |
+| `results.json` | `3ba3a848c97761381a57b95a193ffb88e1d09348fa6d2f19886961bea7376903` |
+| `splits.csv` | `a4c754289f2d55c4f6a94ee10560f214a3a359af3035069750f067ecf3dcacf4` |
+| `verify.py` | `a20f97cc1832c1f0f207d57896b6f278dd9ccdaaf3598951bb6f515a0414ea7c` |
+
+On Ixtlilton, check resources and follow the preceding
+[contact priority replay](#contact-priority-results-and-replay--2026-12-26)
+from the checkout root in `MolI_dev@3.14` with fresh scratch.
+Continue in the same shell with its `data`, `scratch` and
+`run_inspection` definitions. The four verification reports,
+four CSV files and both studies' orders and results replayed
+byte for byte.
+
+```bash
+study="$data/phmt-cdk2-splits-20261226.NBwEDZ4e"
+(
+    cd "$study"
+    echo "1aeb26b8efb7d0e1d72e74d2d57f0bd5a6a998e0b68db6d948f1030ce0a10501  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+out="${scratch:?}/splits"
+mkdir "$out"
+run_inspection python -B -m devtools.compare_cdk2_contact_splits select "$data" "$out/orders.json"
+cmp "$out/orders.json" "$study/orders.json"
+run_inspection python -B -m devtools.compare_cdk2_contact_splits readback "$data" "$out/results.json" \
+    --selection "$out/orders.json" --digest 73c6c58bdc0f0170e5c3c6d76248f5f6ca83587cab71f8d88758c7cd26f7833a
+cmp "$out/results.json" "$study/results.json"
+run_inspection python -B "$study/verify.py" "$data" "$out" > "$out/verification.txt"
+cmp "$out/verification.txt" "$study/verification.txt"
+cmp "$out/splits.csv" "$study/splits.csv"
+cmp "$out/splits.csv" devguide/evidence/cdk2_contact_splits_20261226.csv
+```
+
+Active MolSysMT `942c8483cfcd63ad5dc864c6caf76323359f27c1` and
+isolated `cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09` produced
+identical orders and results. All 194 selected tests passed with
+each. See `environment.txt`, `source-checks.txt` and provider logs
+for selectors, versions, native hashes and imports. Python was
+3.14.10. Editable labels predate the sources and optional beartype
+was absent. Heavy checks ran serially on CPU 8, one backend thread,
+nice 19, idle I/O, 3 GiB address space, 150/165 CPU seconds, 180
+wall seconds and core dumps disabled. Observed pressure averages
+and swap use were zero. Full source and installed coverage remain
+[pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-contact-splits--2026-12-26).

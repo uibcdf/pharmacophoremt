@@ -4,6 +4,25 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Sharing five CDK2 inspection places — 2026-12-26
+
+With shared donor priority and decreasing minimum separation,
+[reserving one place](../docs/content/validation/cdk2_pose_inspection.md#should-we-reserve-a-place-for-a-pose-without-a-contact)
+for a pose without a contact raises coverage from nine to ten of
+16 files. It adds NW1 with both motions. Close poses fall from
+18 to 16 in 80 choices. No fixed split covers OLO and all four
+CMG files together. The four compounds were already known and
+public scoring is unchanged.
+
+The [independent replay](receptor_ensemble_screening.md#contact-split-results-and-replay--2026-12-26)
+verified [384 lists](evidence/cdk2_contact_splits_20261226.csv).
+All 194 selected tests passed with each provider. Full qualification
+remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+Next [freeze a separate CDK2 panel](pose_inspection_plan.md#testing-one-reserved-place-on-a-separate-cdk2-panel)
+and compare the same four plus one split against taking contacts
+first, without adjusting it to the new compounds.
+
 ## CDK2 contact priority — 2026-12-26
 
 With five choices per file, [separation alone](../docs/content/validation/cdk2_pose_inspection.md#what-if-we-remove-contact-priority)
@@ -18,9 +37,8 @@ verified all 611 matches and [128 paired comparisons](evidence/cdk2_contact_prio
 All 188 selected tests passed with each provider. Full qualification
 remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
-Next [divide the five choices](pose_inspection_plan.md#sharing-five-choices-between-poses-with-and-without-contacts)
-between poses with and without contacts. Measure all six splits
-uniformly across files.
+The [six allocations](#sharing-five-cdk2-inspection-places--2026-12-26)
+divide five choices between poses with and without contacts.
 
 ## CDK2 contact ties — 2026-12-26
 

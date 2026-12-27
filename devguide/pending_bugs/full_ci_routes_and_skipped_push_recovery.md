@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## CDK2 contact splits — 2026-12-26
+
+The [allocation comparison](../receptor_ensemble_screening.md#contact-split-results-and-replay--2026-12-26)
+records the replay and 194 selected tests per provider on driver
+revision `2e0b8c998f606def6260ec11fa4f71e6d9bf922a`. The final skipped
+Forgejo batch including documentation still needs full source and
+installed checks on the exact revision. Use authorized manual
+validation or tracked recovery after explicit resumption of GitHub
+access.
+
 ## CDK2 contact priority — 2026-12-26
 
 The [contact priority comparison](../receptor_ensemble_screening.md#contact-priority-results-and-replay--2026-12-26)

@@ -59,8 +59,11 @@ increases the number of close poses inspected. Coverage stays at
 nine of 16 files. [Removing contact priority](receptor_ensemble_screening.md#contact-priority-results-and-replay--2026-12-26)
 reduces coverage to six files in file order and eight by separation.
 Separation alone reaches turned OLO and NW1 with both motions while
-missing CMG in every search. Next [divide the five places](pose_inspection_plan.md#sharing-five-choices-between-poses-with-and-without-contacts)
-between poses with and without contacts and check all six splits.
+missing CMG in every search. In the [six allocations](receptor_ensemble_screening.md#contact-split-results-and-replay--2026-12-26),
+reserving one place for a pose without a contact under shared
+priority and separation adds NW1 with both motions while retaining
+all four CMG files. Coverage rises to ten files and close poses
+fall from 18 to 16. Next [test this split on a separate panel](pose_inspection_plan.md#testing-one-reserved-place-on-a-separate-cdk2-panel).
 Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·

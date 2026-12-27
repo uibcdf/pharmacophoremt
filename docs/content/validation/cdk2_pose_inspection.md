@@ -301,6 +301,56 @@ The [frozen choices](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/46dd
 and [independent replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#contact-priority-results-and-replay--2026-12-26)
 identify every pose entering or leaving the first one or five choices.
 
+## Should we reserve a place for a pose without a contact?
+
+**Reserving one place recovered NW1 with both motions and kept
+all four CMG files covered** when we used separation and gave
+shared donors priority. It also cost three close poses elsewhere.
+Coverage rose from nine to ten files, while the number of poses
+within 2 Å fell from 18 to 16.
+
+We divided five places between poses with and without a qualifying
+contact. Within each group we used file order or decreasing minimum
+separation. The shared rule puts common donors ahead of other
+contacts. The either rule pools the contacts. If one group ran
+short, the other filled the list. Requesting zero contacts takes
+five poses without contacts, whereas ignoring priority lets both
+groups compete for all five places.
+
+Each cell gives **files covered out of 16 / close poses out of 80**.
+Every row applies the same request to all four searches for each
+of the four compounds.
+
+| Places requested with / without contact | File, shared | File, either | Separation, shared | Separation, either |
+| --- | ---: | ---: | ---: | ---: |
+| 0 / 5 | 2 / 2 | 2 / 2 | 6 / 12 | 6 / 12 |
+| 1 / 4 | 6 / 6 | 6 / 6 | 7 / 13 | 7 / 13 |
+| 2 / 3 | 9 / 9 | 8 / 8 | 8 / 12 | 9 / 13 |
+| 3 / 2 | 10 / 12 | 9 / 10 | 9 / 14 | 10 / 15 |
+| 4 / 1 | 9 / 11 | 8 / 9 | 10 / 16 | 10 / 15 |
+| 5 / 0 | 9 / 12 | 9 / 10 | 9 / 18 | 9 / 17 |
+
+With separation and shared priority, the **4 / 1** split replaces
+NW1 index 89 with index 81 after both motions. The best RMSD in
+five improves from 2.184 to 1.957 Å. The three lost recoveries
+are original NW1 index 47, shifted ZIP index 46 and combined CMG
+index 0. Each of those files still has another close pose.
+
+**Why does OLO still miss?** Turned OLO has just three contacts.
+Asking for four leaves two places for poses without contacts.
+Index 38 (1.955 Å) comes third in that group, so it enters only
+when we request at most two contacts. Shifted CMG needs at least
+four contacts to reach index 0 (1.180 Å) under shared priority.
+Pooling contacts misses shifted CMG at every split in separation
+order. File order misses OLO throughout.
+
+No fixed split recovered OLO while retaining all four CMG files.
+These outcomes describe known placements and leave the default
+score unchanged. The [frozen selections](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/2e0b8c998f606def6260ec11fa4f71e6d9bf922a/devguide/pose_inspection_plan.md#five-place-splits-before-crystal-readback--2026-12-26),
+[384 lists](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_contact_splits_20261226.csv)
+and [verification and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#contact-split-results-and-replay--2026-12-26)
+show the actual allocations and all gains and losses.
+
 ## Evidence and replay
 
 The CDK2 control of 2026-12-26 belongs to

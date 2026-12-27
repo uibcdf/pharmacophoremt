@@ -1,0 +1,385 @@
+placement,compound,ordering,priority,available_contacts,available_fallback,eligible_hits,requested_contacts,requested_fallback,actual_contacts,actual_fallback,indices,incoming,outgoing,hits,recovered,best_index,best_rmsd,coverage_delta,gained,lost
+original,CMG,file,shared,11,30,2,0,5,0,5,1 4 13 22 23,1 4 13 22 23,0 2 9 10 11,0,-,23,2.411771 angstrom,-1,-,0
+original,CMG,file,shared,11,30,2,1,4,1,4,0 1 4 13 22,1 4 13 22,2 9 10 11,1,0,0,1.179553 angstrom,0,-,-
+original,CMG,file,shared,11,30,2,2,3,2,3,0 2 1 4 13,1 4 13,9 10 11,1,0,0,1.179553 angstrom,0,-,-
+original,CMG,file,shared,11,30,2,3,2,3,2,0 2 9 1 4,1 4,10 11,1,0,0,1.179553 angstrom,0,-,-
+original,CMG,file,shared,11,30,2,4,1,4,1,0 2 9 10 1,1,11,1,0,0,1.179553 angstrom,0,-,-
+original,CMG,file,shared,11,30,2,5,0,5,0,0 2 9 10 11,-,-,1,0,0,1.179553 angstrom,0,-,-
+original,CMG,file,either,11,30,2,0,5,0,5,1 4 13 22 23,1 4 13 22 23,0 2 9 10 11,0,-,23,2.411771 angstrom,-1,-,0
+original,CMG,file,either,11,30,2,1,4,1,4,0 1 4 13 22,1 4 13 22,2 9 10 11,1,0,0,1.179553 angstrom,0,-,-
+original,CMG,file,either,11,30,2,2,3,2,3,0 2 1 4 13,1 4 13,9 10 11,1,0,0,1.179553 angstrom,0,-,-
+original,CMG,file,either,11,30,2,3,2,3,2,0 2 9 1 4,1 4,10 11,1,0,0,1.179553 angstrom,0,-,-
+original,CMG,file,either,11,30,2,4,1,4,1,0 2 9 10 1,1,11,1,0,0,1.179553 angstrom,0,-,-
+original,CMG,file,either,11,30,2,5,0,5,0,0 2 9 10 11,-,-,1,0,0,1.179553 angstrom,0,-,-
+original,CMG,separation,shared,11,30,2,0,5,0,5,75 47 62 23 39,75 47 62 23 39,9 25 0 36 76,0,-,62,2.085033 angstrom,-1,-,0 36
+original,CMG,separation,shared,11,30,2,1,4,1,4,9 75 47 62 23,75 47 62 23,25 0 36 76,0,-,62,2.085033 angstrom,-1,-,0 36
+original,CMG,separation,shared,11,30,2,2,3,2,3,9 25 75 47 62,75 47 62,0 36 76,0,-,62,2.085033 angstrom,-1,-,0 36
+original,CMG,separation,shared,11,30,2,3,2,3,2,9 25 0 75 47,75 47,36 76,1,0,0,1.179553 angstrom,0,-,36
+original,CMG,separation,shared,11,30,2,4,1,4,1,9 25 0 36 75,75,76,2,0 36,0,1.179553 angstrom,0,-,-
+original,CMG,separation,shared,11,30,2,5,0,5,0,9 25 0 36 76,-,-,2,0 36,0,1.179553 angstrom,0,-,-
+original,CMG,separation,either,11,30,2,0,5,0,5,75 47 62 23 39,75 47 62 23 39,9 25 0 36 76,0,-,62,2.085033 angstrom,-1,-,0 36
+original,CMG,separation,either,11,30,2,1,4,1,4,9 75 47 62 23,75 47 62 23,25 0 36 76,0,-,62,2.085033 angstrom,-1,-,0 36
+original,CMG,separation,either,11,30,2,2,3,2,3,9 25 75 47 62,75 47 62,0 36 76,0,-,62,2.085033 angstrom,-1,-,0 36
+original,CMG,separation,either,11,30,2,3,2,3,2,9 25 0 75 47,75 47,36 76,1,0,0,1.179553 angstrom,0,-,36
+original,CMG,separation,either,11,30,2,4,1,4,1,9 25 0 36 75,75,76,2,0 36,0,1.179553 angstrom,0,-,-
+original,CMG,separation,either,11,30,2,5,0,5,0,9 25 0 36 76,-,-,2,0 36,0,1.179553 angstrom,0,-,-
+original,NW1,file,shared,8,29,2,0,5,0,5,0 3 9 12 13,0 3 9 12 13,7 47 85 87 93,0,-,0,3.188346 angstrom,-1,-,47 85
+original,NW1,file,shared,8,29,2,1,4,1,4,7 0 3 9 12,0 3 9 12,47 85 87 93,0,-,7,3.160333 angstrom,-1,-,47 85
+original,NW1,file,shared,8,29,2,2,3,2,3,7 47 0 3 9,0 3 9,85 87 93,1,47,47,1.961689 angstrom,0,-,85
+original,NW1,file,shared,8,29,2,3,2,3,2,7 47 85 0 3,0 3,87 93,2,47 85,47,1.961689 angstrom,0,-,-
+original,NW1,file,shared,8,29,2,4,1,4,1,7 47 85 87 0,0,93,2,47 85,47,1.961689 angstrom,0,-,-
+original,NW1,file,shared,8,29,2,5,0,5,0,7 47 85 87 93,-,-,2,47 85,47,1.961689 angstrom,0,-,-
+original,NW1,file,either,8,29,2,0,5,0,5,0 3 9 12 13,0 3 9 12 13,7 11 47 52 76,0,-,0,3.188346 angstrom,-1,-,47
+original,NW1,file,either,8,29,2,1,4,1,4,7 0 3 9 12,0 3 9 12,11 47 52 76,0,-,7,3.160333 angstrom,-1,-,47
+original,NW1,file,either,8,29,2,2,3,2,3,7 11 0 3 9,0 3 9,47 52 76,0,-,7,3.160333 angstrom,-1,-,47
+original,NW1,file,either,8,29,2,3,2,3,2,7 11 47 0 3,0 3,52 76,1,47,47,1.961689 angstrom,0,-,-
+original,NW1,file,either,8,29,2,4,1,4,1,7 11 47 52 0,0,76,1,47,47,1.961689 angstrom,0,-,-
+original,NW1,file,either,8,29,2,5,0,5,0,7 11 47 52 76,-,-,1,47,47,1.961689 angstrom,0,-,-
+original,NW1,separation,shared,8,29,2,0,5,0,5,73 29 9 24 22,73 29 9 24 22,85 7 87 93 47,0,-,73,3.459039 angstrom,-1,-,47 85
+original,NW1,separation,shared,8,29,2,1,4,1,4,85 73 29 9 24,73 29 9 24,7 87 93 47,1,85,85,1.999295 angstrom,0,-,47
+original,NW1,separation,shared,8,29,2,2,3,2,3,85 7 73 29 9,73 29 9,87 93 47,1,85,85,1.999295 angstrom,0,-,47
+original,NW1,separation,shared,8,29,2,3,2,3,2,85 7 87 73 29,73 29,93 47,1,85,85,1.999295 angstrom,0,-,47
+original,NW1,separation,shared,8,29,2,4,1,4,1,85 7 87 93 73,73,47,1,85,85,1.999295 angstrom,0,-,47
+original,NW1,separation,shared,8,29,2,5,0,5,0,85 7 87 93 47,-,-,2,85 47,47,1.961689 angstrom,0,-,-
+original,NW1,separation,either,8,29,2,0,5,0,5,73 29 9 24 22,73 29 9 24 22,85 7 87 93 47,0,-,73,3.459039 angstrom,-1,-,47 85
+original,NW1,separation,either,8,29,2,1,4,1,4,85 73 29 9 24,73 29 9 24,7 87 93 47,1,85,85,1.999295 angstrom,0,-,47
+original,NW1,separation,either,8,29,2,2,3,2,3,85 7 73 29 9,73 29 9,87 93 47,1,85,85,1.999295 angstrom,0,-,47
+original,NW1,separation,either,8,29,2,3,2,3,2,85 7 87 73 29,73 29,93 47,1,85,85,1.999295 angstrom,0,-,47
+original,NW1,separation,either,8,29,2,4,1,4,1,85 7 87 93 73,73,47,1,85,85,1.999295 angstrom,0,-,47
+original,NW1,separation,either,8,29,2,5,0,5,0,85 7 87 93 47,-,-,2,85 47,47,1.961689 angstrom,0,-,-
+original,ZIP,file,shared,9,47,5,0,5,0,5,0 1 2 4 5,0 1 2 4 5,3 9 18 26 30,0,-,0,2.889096 angstrom,-1,-,9 18
+original,ZIP,file,shared,9,47,5,1,4,1,4,3 0 1 2 4,0 1 2 4,9 18 26 30,0,-,3,2.202209 angstrom,-1,-,9 18
+original,ZIP,file,shared,9,47,5,2,3,2,3,3 9 0 1 2,0 1 2,18 26 30,1,9,9,1.310747 angstrom,0,-,18
+original,ZIP,file,shared,9,47,5,3,2,3,2,3 9 18 0 1,0 1,26 30,2,9 18,18,0.891615 angstrom,0,-,-
+original,ZIP,file,shared,9,47,5,4,1,4,1,3 9 18 26 0,0,30,2,9 18,18,0.891615 angstrom,0,-,-
+original,ZIP,file,shared,9,47,5,5,0,5,0,3 9 18 26 30,-,-,2,9 18,18,0.891615 angstrom,0,-,-
+original,ZIP,file,either,9,47,5,0,5,0,5,0 1 2 4 5,0 1 2 4 5,3 9 18 19 26,0,-,0,2.889096 angstrom,-1,-,9 18
+original,ZIP,file,either,9,47,5,1,4,1,4,3 0 1 2 4,0 1 2 4,9 18 19 26,0,-,3,2.202209 angstrom,-1,-,9 18
+original,ZIP,file,either,9,47,5,2,3,2,3,3 9 0 1 2,0 1 2,18 19 26,1,9,9,1.310747 angstrom,0,-,18
+original,ZIP,file,either,9,47,5,3,2,3,2,3 9 18 0 1,0 1,19 26,2,9 18,18,0.891615 angstrom,0,-,-
+original,ZIP,file,either,9,47,5,4,1,4,1,3 9 18 19 0,0,26,2,9 18,18,0.891615 angstrom,0,-,-
+original,ZIP,file,either,9,47,5,5,0,5,0,3 9 18 19 26,-,-,2,9 18,18,0.891615 angstrom,0,-,-
+original,ZIP,separation,shared,9,47,5,0,5,0,5,46 66 76 86 44,46 66 76 86 44,18 9 36 30 33,2,86 44,86,1.448217 angstrom,0,44 86,9 18
+original,ZIP,separation,shared,9,47,5,1,4,1,4,18 46 66 76 86,46 66 76 86,9 36 30 33,2,18 86,18,0.891615 angstrom,0,86,9
+original,ZIP,separation,shared,9,47,5,2,3,2,3,18 9 46 66 76,46 66 76,36 30 33,2,18 9,18,0.891615 angstrom,0,-,-
+original,ZIP,separation,shared,9,47,5,3,2,3,2,18 9 36 46 66,46 66,30 33,2,18 9,18,0.891615 angstrom,0,-,-
+original,ZIP,separation,shared,9,47,5,4,1,4,1,18 9 36 30 46,46,33,2,18 9,18,0.891615 angstrom,0,-,-
+original,ZIP,separation,shared,9,47,5,5,0,5,0,18 9 36 30 33,-,-,2,18 9,18,0.891615 angstrom,0,-,-
+original,ZIP,separation,either,9,47,5,0,5,0,5,46 66 76 86 44,46 66 76 86 44,18 9 36 30 33,2,86 44,86,1.448217 angstrom,0,44 86,9 18
+original,ZIP,separation,either,9,47,5,1,4,1,4,18 46 66 76 86,46 66 76 86,9 36 30 33,2,18 86,18,0.891615 angstrom,0,86,9
+original,ZIP,separation,either,9,47,5,2,3,2,3,18 9 46 66 76,46 66 76,36 30 33,2,18 9,18,0.891615 angstrom,0,-,-
+original,ZIP,separation,either,9,47,5,3,2,3,2,18 9 36 46 66,46 66,30 33,2,18 9,18,0.891615 angstrom,0,-,-
+original,ZIP,separation,either,9,47,5,4,1,4,1,18 9 36 30 46,46,33,2,18 9,18,0.891615 angstrom,0,-,-
+original,ZIP,separation,either,9,47,5,5,0,5,0,18 9 36 30 33,-,-,2,18 9,18,0.891615 angstrom,0,-,-
+original,OLO,file,shared,7,13,0,0,5,0,5,7 9 14 24 43,7 9 14 24 43,30 36 42 53 67,0,-,7,3.219078 angstrom,0,-,-
+original,OLO,file,shared,7,13,0,1,4,1,4,30 7 9 14 24,7 9 14 24,36 42 53 67,0,-,7,3.219078 angstrom,0,-,-
+original,OLO,file,shared,7,13,0,2,3,2,3,30 36 7 9 14,7 9 14,42 53 67,0,-,7,3.219078 angstrom,0,-,-
+original,OLO,file,shared,7,13,0,3,2,3,2,30 36 42 7 9,7 9,53 67,0,-,7,3.219078 angstrom,0,-,-
+original,OLO,file,shared,7,13,0,4,1,4,1,30 36 42 53 7,7,67,0,-,7,3.219078 angstrom,0,-,-
+original,OLO,file,shared,7,13,0,5,0,5,0,30 36 42 53 67,-,-,0,-,67,4.703804 angstrom,0,-,-
+original,OLO,file,either,7,13,0,0,5,0,5,7 9 14 24 43,7 9 14 24 43,30 36 42 53 67,0,-,7,3.219078 angstrom,0,-,-
+original,OLO,file,either,7,13,0,1,4,1,4,30 7 9 14 24,7 9 14 24,36 42 53 67,0,-,7,3.219078 angstrom,0,-,-
+original,OLO,file,either,7,13,0,2,3,2,3,30 36 7 9 14,7 9 14,42 53 67,0,-,7,3.219078 angstrom,0,-,-
+original,OLO,file,either,7,13,0,3,2,3,2,30 36 42 7 9,7 9,53 67,0,-,7,3.219078 angstrom,0,-,-
+original,OLO,file,either,7,13,0,4,1,4,1,30 36 42 53 7,7,67,0,-,7,3.219078 angstrom,0,-,-
+original,OLO,file,either,7,13,0,5,0,5,0,30 36 42 53 67,-,-,0,-,67,4.703804 angstrom,0,-,-
+original,OLO,separation,shared,7,13,0,0,5,0,5,55 84 87 66 43,55 84 87 66 43,53 67 30 36 42,0,-,66,2.173738 angstrom,0,-,-
+original,OLO,separation,shared,7,13,0,1,4,1,4,53 55 84 87 66,55 84 87 66,67 30 36 42,0,-,66,2.173738 angstrom,0,-,-
+original,OLO,separation,shared,7,13,0,2,3,2,3,53 67 55 84 87,55 84 87,30 36 42,0,-,67,4.703804 angstrom,0,-,-
+original,OLO,separation,shared,7,13,0,3,2,3,2,53 67 30 55 84,55 84,36 42,0,-,67,4.703804 angstrom,0,-,-
+original,OLO,separation,shared,7,13,0,4,1,4,1,53 67 30 36 55,55,42,0,-,67,4.703804 angstrom,0,-,-
+original,OLO,separation,shared,7,13,0,5,0,5,0,53 67 30 36 42,-,-,0,-,67,4.703804 angstrom,0,-,-
+original,OLO,separation,either,7,13,0,0,5,0,5,55 84 87 66 43,55 84 87 66 43,53 67 30 36 42,0,-,66,2.173738 angstrom,0,-,-
+original,OLO,separation,either,7,13,0,1,4,1,4,53 55 84 87 66,55 84 87 66,67 30 36 42,0,-,66,2.173738 angstrom,0,-,-
+original,OLO,separation,either,7,13,0,2,3,2,3,53 67 55 84 87,55 84 87,30 36 42,0,-,67,4.703804 angstrom,0,-,-
+original,OLO,separation,either,7,13,0,3,2,3,2,53 67 30 55 84,55 84,36 42,0,-,67,4.703804 angstrom,0,-,-
+original,OLO,separation,either,7,13,0,4,1,4,1,53 67 30 36 55,55,42,0,-,67,4.703804 angstrom,0,-,-
+original,OLO,separation,either,7,13,0,5,0,5,0,53 67 30 36 42,-,-,0,-,67,4.703804 angstrom,0,-,-
+turn,CMG,file,shared,9,32,2,0,5,0,5,1 2 3 6 10,1 2 3 6 10,0 15 33 42 73,0,-,2,3.199594 angstrom,-1,-,0
+turn,CMG,file,shared,9,32,2,1,4,1,4,0 1 2 3 6,1 2 3 6,15 33 42 73,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,file,shared,9,32,2,2,3,2,3,0 15 1 2 3,1 2 3,33 42 73,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,file,shared,9,32,2,3,2,3,2,0 15 33 1 2,1 2,42 73,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,file,shared,9,32,2,4,1,4,1,0 15 33 42 1,1,73,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,file,shared,9,32,2,5,0,5,0,0 15 33 42 73,-,-,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,file,either,9,32,2,0,5,0,5,1 2 3 6 10,1 2 3 6 10,0 15 30 33 36,0,-,2,3.199594 angstrom,-1,-,0
+turn,CMG,file,either,9,32,2,1,4,1,4,0 1 2 3 6,1 2 3 6,15 30 33 36,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,file,either,9,32,2,2,3,2,3,0 15 1 2 3,1 2 3,30 33 36,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,file,either,9,32,2,3,2,3,2,0 15 30 1 2,1 2,33 36,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,file,either,9,32,2,4,1,4,1,0 15 30 33 1,1,36,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,file,either,9,32,2,5,0,5,0,0 15 30 33 36,-,-,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,separation,shared,9,32,2,0,5,0,5,71 47 77 39 84,71 47 77 39 84,91 0 42 33 15,0,-,84,3.203357 angstrom,-1,-,0
+turn,CMG,separation,shared,9,32,2,1,4,1,4,91 71 47 77 39,71 47 77 39,0 42 33 15,0,-,77,3.308872 angstrom,-1,-,0
+turn,CMG,separation,shared,9,32,2,2,3,2,3,91 0 71 47 77,71 47 77,42 33 15,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,separation,shared,9,32,2,3,2,3,2,91 0 42 71 47,71 47,33 15,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,separation,shared,9,32,2,4,1,4,1,91 0 42 33 71,71,15,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,separation,shared,9,32,2,5,0,5,0,91 0 42 33 15,-,-,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,separation,either,9,32,2,0,5,0,5,71 47 77 39 84,71 47 77 39 84,91 0 42 33 15,0,-,84,3.203357 angstrom,-1,-,0
+turn,CMG,separation,either,9,32,2,1,4,1,4,91 71 47 77 39,71 47 77 39,0 42 33 15,0,-,77,3.308872 angstrom,-1,-,0
+turn,CMG,separation,either,9,32,2,2,3,2,3,91 0 71 47 77,71 47 77,42 33 15,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,separation,either,9,32,2,3,2,3,2,91 0 42 71 47,71 47,33 15,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,separation,either,9,32,2,4,1,4,1,91 0 42 33 71,71,15,1,0,0,1.146238 angstrom,0,-,-
+turn,CMG,separation,either,9,32,2,5,0,5,0,91 0 42 33 15,-,-,1,0,0,1.146238 angstrom,0,-,-
+turn,NW1,file,shared,13,23,3,0,5,0,5,0 2 13 14 17,0 2 13 14 17,7 19 24 35 53,1,2,2,1.778905 angstrom,1,2,-
+turn,NW1,file,shared,13,23,3,1,4,1,4,7 0 2 13 14,0 2 13 14,19 24 35 53,1,2,2,1.778905 angstrom,1,2,-
+turn,NW1,file,shared,13,23,3,2,3,2,3,7 19 0 2 13,0 2 13,24 35 53,1,2,2,1.778905 angstrom,1,2,-
+turn,NW1,file,shared,13,23,3,3,2,3,2,7 19 24 0 2,0 2,35 53,1,2,2,1.778905 angstrom,1,2,-
+turn,NW1,file,shared,13,23,3,4,1,4,1,7 19 24 35 0,0,53,0,-,35,3.143024 angstrom,0,-,-
+turn,NW1,file,shared,13,23,3,5,0,5,0,7 19 24 35 53,-,-,0,-,35,3.143024 angstrom,0,-,-
+turn,NW1,file,either,13,23,3,0,5,0,5,0 2 13 14 17,0 2 13 14 17,7 19 24 32 35,1,2,2,1.778905 angstrom,1,2,-
+turn,NW1,file,either,13,23,3,1,4,1,4,7 0 2 13 14,0 2 13 14,19 24 32 35,1,2,2,1.778905 angstrom,1,2,-
+turn,NW1,file,either,13,23,3,2,3,2,3,7 19 0 2 13,0 2 13,24 32 35,1,2,2,1.778905 angstrom,1,2,-
+turn,NW1,file,either,13,23,3,3,2,3,2,7 19 24 0 2,0 2,32 35,1,2,2,1.778905 angstrom,1,2,-
+turn,NW1,file,either,13,23,3,4,1,4,1,7 19 24 32 0,0,35,0,-,32,2.039936 angstrom,0,-,-
+turn,NW1,file,either,13,23,3,5,0,5,0,7 19 24 32 35,-,-,0,-,32,2.039936 angstrom,0,-,-
+turn,NW1,separation,shared,13,23,3,0,5,0,5,17 33 0 84 14,17 33 0 84 14,81 64 19 7 24,0,-,84,2.140628 angstrom,0,-,-
+turn,NW1,separation,shared,13,23,3,1,4,1,4,81 17 33 0 84,17 33 0 84,64 19 7 24,0,-,84,2.140628 angstrom,0,-,-
+turn,NW1,separation,shared,13,23,3,2,3,2,3,81 64 17 33 0,17 33 0,19 7 24,0,-,81,2.708464 angstrom,0,-,-
+turn,NW1,separation,shared,13,23,3,3,2,3,2,81 64 19 17 33,17 33,7 24,0,-,81,2.708464 angstrom,0,-,-
+turn,NW1,separation,shared,13,23,3,4,1,4,1,81 64 19 7 17,17,24,0,-,81,2.708464 angstrom,0,-,-
+turn,NW1,separation,shared,13,23,3,5,0,5,0,81 64 19 7 24,-,-,0,-,81,2.708464 angstrom,0,-,-
+turn,NW1,separation,either,13,23,3,0,5,0,5,17 33 0 84 14,17 33 0 84 14,81 37 64 19 7,0,-,84,2.140628 angstrom,-1,-,37
+turn,NW1,separation,either,13,23,3,1,4,1,4,81 17 33 0 84,17 33 0 84,37 64 19 7,0,-,84,2.140628 angstrom,-1,-,37
+turn,NW1,separation,either,13,23,3,2,3,2,3,81 37 17 33 0,17 33 0,64 19 7,1,37,37,1.813461 angstrom,0,-,-
+turn,NW1,separation,either,13,23,3,3,2,3,2,81 37 64 17 33,17 33,19 7,1,37,37,1.813461 angstrom,0,-,-
+turn,NW1,separation,either,13,23,3,4,1,4,1,81 37 64 19 17,17,7,1,37,37,1.813461 angstrom,0,-,-
+turn,NW1,separation,either,13,23,3,5,0,5,0,81 37 64 19 7,-,-,1,37,37,1.813461 angstrom,0,-,-
+turn,ZIP,file,shared,12,37,5,0,5,0,5,0 3 4 10 11,0 3 4 10 11,1 16 32 43 54,0,-,0,2.899128 angstrom,-1,-,32
+turn,ZIP,file,shared,12,37,5,1,4,1,4,1 0 3 4 10,0 3 4 10,16 32 43 54,0,-,0,2.899128 angstrom,-1,-,32
+turn,ZIP,file,shared,12,37,5,2,3,2,3,1 16 0 3 4,0 3 4,32 43 54,0,-,0,2.899128 angstrom,-1,-,32
+turn,ZIP,file,shared,12,37,5,3,2,3,2,1 16 32 0 3,0 3,43 54,1,32,32,1.149696 angstrom,0,-,-
+turn,ZIP,file,shared,12,37,5,4,1,4,1,1 16 32 43 0,0,54,1,32,32,1.149696 angstrom,0,-,-
+turn,ZIP,file,shared,12,37,5,5,0,5,0,1 16 32 43 54,-,-,1,32,32,1.149696 angstrom,0,-,-
+turn,ZIP,file,either,12,37,5,0,5,0,5,0 3 4 10 11,0 3 4 10 11,1 13 16 32 43,0,-,0,2.899128 angstrom,-1,-,32
+turn,ZIP,file,either,12,37,5,1,4,1,4,1 0 3 4 10,0 3 4 10,13 16 32 43,0,-,0,2.899128 angstrom,-1,-,32
+turn,ZIP,file,either,12,37,5,2,3,2,3,1 13 0 3 4,0 3 4,16 32 43,0,-,0,2.899128 angstrom,-1,-,32
+turn,ZIP,file,either,12,37,5,3,2,3,2,1 13 16 0 3,0 3,32 43,0,-,0,2.899128 angstrom,-1,-,32
+turn,ZIP,file,either,12,37,5,4,1,4,1,1 13 16 32 0,0,43,1,32,32,1.149696 angstrom,0,-,-
+turn,ZIP,file,either,12,37,5,5,0,5,0,1 13 16 32 43,-,-,1,32,32,1.149696 angstrom,0,-,-
+turn,ZIP,separation,shared,12,37,5,0,5,0,5,60 10 84 44 18,60 10 84 44 18,82 32 65 16 1,2,44 18,44,1.865309 angstrom,0,18 44,32 65 82
+turn,ZIP,separation,shared,12,37,5,1,4,1,4,82 60 10 84 44,60 10 84 44,32 65 16 1,2,82 44,82,1.447595 angstrom,0,44,32 65
+turn,ZIP,separation,shared,12,37,5,2,3,2,3,82 32 60 10 84,60 10 84,65 16 1,2,82 32,32,1.149696 angstrom,0,-,65
+turn,ZIP,separation,shared,12,37,5,3,2,3,2,82 32 65 60 10,60 10,16 1,3,82 32 65,32,1.149696 angstrom,0,-,-
+turn,ZIP,separation,shared,12,37,5,4,1,4,1,82 32 65 16 60,60,1,3,82 32 65,32,1.149696 angstrom,0,-,-
+turn,ZIP,separation,shared,12,37,5,5,0,5,0,82 32 65 16 1,-,-,3,82 32 65,32,1.149696 angstrom,0,-,-
+turn,ZIP,separation,either,12,37,5,0,5,0,5,60 10 84 44 18,60 10 84 44 18,82 32 65 16 1,2,44 18,44,1.865309 angstrom,0,18 44,32 65 82
+turn,ZIP,separation,either,12,37,5,1,4,1,4,82 60 10 84 44,60 10 84 44,32 65 16 1,2,82 44,82,1.447595 angstrom,0,44,32 65
+turn,ZIP,separation,either,12,37,5,2,3,2,3,82 32 60 10 84,60 10 84,65 16 1,2,82 32,32,1.149696 angstrom,0,-,65
+turn,ZIP,separation,either,12,37,5,3,2,3,2,82 32 65 60 10,60 10,16 1,3,82 32 65,32,1.149696 angstrom,0,-,-
+turn,ZIP,separation,either,12,37,5,4,1,4,1,82 32 65 16 60,60,1,3,82 32 65,32,1.149696 angstrom,0,-,-
+turn,ZIP,separation,either,12,37,5,5,0,5,0,82 32 65 16 1,-,-,3,82 32 65,32,1.149696 angstrom,0,-,-
+turn,OLO,file,shared,3,20,2,0,5,0,5,3 15 17 18 19,17 18 19,54 87 89,0,-,19,2.654749 angstrom,0,-,-
+turn,OLO,file,shared,3,20,2,1,4,1,4,54 3 15 17 18,17 18,87 89,0,-,3,3.156224 angstrom,0,-,-
+turn,OLO,file,shared,3,20,2,2,3,2,3,54 87 3 15 17,17,89,0,-,3,3.156224 angstrom,0,-,-
+turn,OLO,file,shared,3,20,2,3,2,3,2,54 87 89 3 15,-,-,0,-,3,3.156224 angstrom,0,-,-
+turn,OLO,file,shared,3,20,2,4,1,3,2,54 87 89 3 15,-,-,0,-,3,3.156224 angstrom,0,-,-
+turn,OLO,file,shared,3,20,2,5,0,3,2,54 87 89 3 15,-,-,0,-,3,3.156224 angstrom,0,-,-
+turn,OLO,file,either,3,20,2,0,5,0,5,3 15 17 18 19,17 18 19,54 87 89,0,-,19,2.654749 angstrom,0,-,-
+turn,OLO,file,either,3,20,2,1,4,1,4,54 3 15 17 18,17 18,87 89,0,-,3,3.156224 angstrom,0,-,-
+turn,OLO,file,either,3,20,2,2,3,2,3,54 87 3 15 17,17,89,0,-,3,3.156224 angstrom,0,-,-
+turn,OLO,file,either,3,20,2,3,2,3,2,54 87 89 3 15,-,-,0,-,3,3.156224 angstrom,0,-,-
+turn,OLO,file,either,3,20,2,4,1,3,2,54 87 89 3 15,-,-,0,-,3,3.156224 angstrom,0,-,-
+turn,OLO,file,either,3,20,2,5,0,3,2,54 87 89 3 15,-,-,0,-,3,3.156224 angstrom,0,-,-
+turn,OLO,separation,shared,3,20,2,0,5,0,5,25 74 38 39 44,38 39 44,54 87 89,1,38,38,1.954965 angstrom,1,38,-
+turn,OLO,separation,shared,3,20,2,1,4,1,4,54 25 74 38 39,38 39,87 89,1,38,38,1.954965 angstrom,1,38,-
+turn,OLO,separation,shared,3,20,2,2,3,2,3,54 87 25 74 38,38,89,1,38,38,1.954965 angstrom,1,38,-
+turn,OLO,separation,shared,3,20,2,3,2,3,2,54 87 89 25 74,-,-,0,-,74,2.061652 angstrom,0,-,-
+turn,OLO,separation,shared,3,20,2,4,1,3,2,54 87 89 25 74,-,-,0,-,74,2.061652 angstrom,0,-,-
+turn,OLO,separation,shared,3,20,2,5,0,3,2,54 87 89 25 74,-,-,0,-,74,2.061652 angstrom,0,-,-
+turn,OLO,separation,either,3,20,2,0,5,0,5,25 74 38 39 44,38 39 44,54 87 89,1,38,38,1.954965 angstrom,1,38,-
+turn,OLO,separation,either,3,20,2,1,4,1,4,54 25 74 38 39,38 39,87 89,1,38,38,1.954965 angstrom,1,38,-
+turn,OLO,separation,either,3,20,2,2,3,2,3,54 87 25 74 38,38,89,1,38,38,1.954965 angstrom,1,38,-
+turn,OLO,separation,either,3,20,2,3,2,3,2,54 87 89 25 74,-,-,0,-,74,2.061652 angstrom,0,-,-
+turn,OLO,separation,either,3,20,2,4,1,3,2,54 87 89 25 74,-,-,0,-,74,2.061652 angstrom,0,-,-
+turn,OLO,separation,either,3,20,2,5,0,3,2,54 87 89 25 74,-,-,0,-,74,2.061652 angstrom,0,-,-
+shift,CMG,file,shared,14,29,1,0,5,0,5,1 4 6 8 13,1 4 6 8 13,0 2 9 10 11,0,-,13,4.443216 angstrom,-1,-,0
+shift,CMG,file,shared,14,29,1,1,4,1,4,0 1 4 6 8,1 4 6 8,2 9 10 11,1,0,0,1.179553 angstrom,0,-,-
+shift,CMG,file,shared,14,29,1,2,3,2,3,0 2 1 4 6,1 4 6,9 10 11,1,0,0,1.179553 angstrom,0,-,-
+shift,CMG,file,shared,14,29,1,3,2,3,2,0 2 9 1 4,1 4,10 11,1,0,0,1.179553 angstrom,0,-,-
+shift,CMG,file,shared,14,29,1,4,1,4,1,0 2 9 10 1,1,11,1,0,0,1.179553 angstrom,0,-,-
+shift,CMG,file,shared,14,29,1,5,0,5,0,0 2 9 10 11,-,-,1,0,0,1.179553 angstrom,0,-,-
+shift,CMG,file,either,14,29,1,0,5,0,5,1 4 6 8 13,1 4 6 8 13,0 2 9 10 11,0,-,13,4.443216 angstrom,-1,-,0
+shift,CMG,file,either,14,29,1,1,4,1,4,0 1 4 6 8,1 4 6 8,2 9 10 11,1,0,0,1.179553 angstrom,0,-,-
+shift,CMG,file,either,14,29,1,2,3,2,3,0 2 1 4 6,1 4 6,9 10 11,1,0,0,1.179553 angstrom,0,-,-
+shift,CMG,file,either,14,29,1,3,2,3,2,0 2 9 1 4,1 4,10 11,1,0,0,1.179553 angstrom,0,-,-
+shift,CMG,file,either,14,29,1,4,1,4,1,0 2 9 10 1,1,11,1,0,0,1.179553 angstrom,0,-,-
+shift,CMG,file,either,14,29,1,5,0,5,0,0 2 9 10 11,-,-,1,0,0,1.179553 angstrom,0,-,-
+shift,CMG,separation,shared,14,29,1,0,5,0,5,47 62 40 39 14,47 62 40 39 14,9 27 64 0 63,0,-,62,2.087274 angstrom,-1,-,0
+shift,CMG,separation,shared,14,29,1,1,4,1,4,9 47 62 40 39,47 62 40 39,27 64 0 63,0,-,62,2.087274 angstrom,-1,-,0
+shift,CMG,separation,shared,14,29,1,2,3,2,3,9 27 47 62 40,47 62 40,64 0 63,0,-,62,2.087274 angstrom,-1,-,0
+shift,CMG,separation,shared,14,29,1,3,2,3,2,9 27 64 47 62,47 62,0 63,0,-,62,2.087274 angstrom,-1,-,0
+shift,CMG,separation,shared,14,29,1,4,1,4,1,9 27 64 0 47,47,63,1,0,0,1.179553 angstrom,0,-,-
+shift,CMG,separation,shared,14,29,1,5,0,5,0,9 27 64 0 63,-,-,1,0,0,1.179553 angstrom,0,-,-
+shift,CMG,separation,either,14,29,1,0,5,0,5,47 62 40 39 14,47 62 40 39 14,75 9 27 64 51,0,-,62,2.087274 angstrom,0,-,-
+shift,CMG,separation,either,14,29,1,1,4,1,4,75 47 62 40 39,47 62 40 39,9 27 64 51,0,-,62,2.087274 angstrom,0,-,-
+shift,CMG,separation,either,14,29,1,2,3,2,3,75 9 47 62 40,47 62 40,27 64 51,0,-,62,2.087274 angstrom,0,-,-
+shift,CMG,separation,either,14,29,1,3,2,3,2,75 9 27 47 62,47 62,64 51,0,-,62,2.087274 angstrom,0,-,-
+shift,CMG,separation,either,14,29,1,4,1,4,1,75 9 27 64 47,47,51,0,-,27,2.483249 angstrom,0,-,-
+shift,CMG,separation,either,14,29,1,5,0,5,0,75 9 27 64 51,-,-,0,-,51,2.479784 angstrom,0,-,-
+shift,NW1,file,shared,15,26,2,0,5,0,5,0 3 9 13 19,0 3 9 13 19,11 25 40 45 47,0,-,9,3.020497 angstrom,-1,-,45 47
+shift,NW1,file,shared,15,26,2,1,4,1,4,11 0 3 9 13,0 3 9 13,25 40 45 47,0,-,9,3.020497 angstrom,-1,-,45 47
+shift,NW1,file,shared,15,26,2,2,3,2,3,11 25 0 3 9,0 3 9,40 45 47,0,-,9,3.020497 angstrom,-1,-,45 47
+shift,NW1,file,shared,15,26,2,3,2,3,2,11 25 40 0 3,0 3,45 47,0,-,25,3.105704 angstrom,-1,-,45 47
+shift,NW1,file,shared,15,26,2,4,1,4,1,11 25 40 45 0,0,47,1,45,45,0.974401 angstrom,0,-,47
+shift,NW1,file,shared,15,26,2,5,0,5,0,11 25 40 45 47,-,-,2,45 47,45,0.974401 angstrom,0,-,-
+shift,NW1,file,either,15,26,2,0,5,0,5,0 3 9 13 19,0 3 9 13 19,7 11 25 40 45,0,-,9,3.020497 angstrom,-1,-,45
+shift,NW1,file,either,15,26,2,1,4,1,4,7 0 3 9 13,0 3 9 13,11 25 40 45,0,-,9,3.020497 angstrom,-1,-,45
+shift,NW1,file,either,15,26,2,2,3,2,3,7 11 0 3 9,0 3 9,25 40 45,0,-,9,3.020497 angstrom,-1,-,45
+shift,NW1,file,either,15,26,2,3,2,3,2,7 11 25 0 3,0 3,40 45,0,-,25,3.105704 angstrom,-1,-,45
+shift,NW1,file,either,15,26,2,4,1,4,1,7 11 25 40 0,0,45,0,-,25,3.105704 angstrom,-1,-,45
+shift,NW1,file,either,15,26,2,5,0,5,0,7 11 25 40 45,-,-,1,45,45,0.974401 angstrom,0,-,-
+shift,NW1,separation,shared,15,26,2,0,5,0,5,9 13 48 0 29,9 13 48 0 29,85 25 75 40 93,0,-,9,3.020497 angstrom,0,-,-
+shift,NW1,separation,shared,15,26,2,1,4,1,4,85 9 13 48 0,9 13 48 0,25 75 40 93,0,-,85,2.656546 angstrom,0,-,-
+shift,NW1,separation,shared,15,26,2,2,3,2,3,85 25 9 13 48,9 13 48,75 40 93,0,-,85,2.656546 angstrom,0,-,-
+shift,NW1,separation,shared,15,26,2,3,2,3,2,85 25 75 9 13,9 13,40 93,0,-,85,2.656546 angstrom,0,-,-
+shift,NW1,separation,shared,15,26,2,4,1,4,1,85 25 75 40 9,9,93,0,-,85,2.656546 angstrom,0,-,-
+shift,NW1,separation,shared,15,26,2,5,0,5,0,85 25 75 40 93,-,-,0,-,85,2.656546 angstrom,0,-,-
+shift,NW1,separation,either,15,26,2,0,5,0,5,9 13 48 0 29,9 13 48 0 29,85 25 75 40 93,0,-,9,3.020497 angstrom,0,-,-
+shift,NW1,separation,either,15,26,2,1,4,1,4,85 9 13 48 0,9 13 48 0,25 75 40 93,0,-,85,2.656546 angstrom,0,-,-
+shift,NW1,separation,either,15,26,2,2,3,2,3,85 25 9 13 48,9 13 48,75 40 93,0,-,85,2.656546 angstrom,0,-,-
+shift,NW1,separation,either,15,26,2,3,2,3,2,85 25 75 9 13,9 13,40 93,0,-,85,2.656546 angstrom,0,-,-
+shift,NW1,separation,either,15,26,2,4,1,4,1,85 25 75 40 9,9,93,0,-,85,2.656546 angstrom,0,-,-
+shift,NW1,separation,either,15,26,2,5,0,5,0,85 25 75 40 93,-,-,0,-,85,2.656546 angstrom,0,-,-
+shift,ZIP,file,shared,13,46,7,0,5,0,5,0 1 2 4 5,0 1 2 4 5,3 18 19 29 36,0,-,0,2.889096 angstrom,-1,-,18
+shift,ZIP,file,shared,13,46,7,1,4,1,4,3 0 1 2 4,0 1 2 4,18 19 29 36,0,-,3,2.202209 angstrom,-1,-,18
+shift,ZIP,file,shared,13,46,7,2,3,2,3,3 18 0 1 2,0 1 2,19 29 36,1,18,18,0.883736 angstrom,0,-,-
+shift,ZIP,file,shared,13,46,7,3,2,3,2,3 18 19 0 1,0 1,29 36,1,18,18,0.883736 angstrom,0,-,-
+shift,ZIP,file,shared,13,46,7,4,1,4,1,3 18 19 29 0,0,36,1,18,18,0.883736 angstrom,0,-,-
+shift,ZIP,file,shared,13,46,7,5,0,5,0,3 18 19 29 36,-,-,1,18,18,0.883736 angstrom,0,-,-
+shift,ZIP,file,either,13,46,7,0,5,0,5,0 1 2 4 5,0 1 2 4 5,3 18 19 29 32,0,-,0,2.889096 angstrom,-1,-,18
+shift,ZIP,file,either,13,46,7,1,4,1,4,3 0 1 2 4,0 1 2 4,18 19 29 32,0,-,3,2.202209 angstrom,-1,-,18
+shift,ZIP,file,either,13,46,7,2,3,2,3,3 18 0 1 2,0 1 2,19 29 32,1,18,18,0.883736 angstrom,0,-,-
+shift,ZIP,file,either,13,46,7,3,2,3,2,3 18 19 0 1,0 1,29 32,1,18,18,0.883736 angstrom,0,-,-
+shift,ZIP,file,either,13,46,7,4,1,4,1,3 18 19 29 0,0,32,1,18,18,0.883736 angstrom,0,-,-
+shift,ZIP,file,either,13,46,7,5,0,5,0,3 18 19 29 32,-,-,1,18,18,0.883736 angstrom,0,-,-
+shift,ZIP,separation,shared,13,46,7,0,5,0,5,64 86 81 72 40,64 86 81 72 40,18 56 43 36 46,2,86 40,40,1.410684 angstrom,0,40 86,18 43 46
+shift,ZIP,separation,shared,13,46,7,1,4,1,4,18 64 86 81 72,64 86 81 72,56 43 36 46,2,18 86,18,0.883736 angstrom,0,86,43 46
+shift,ZIP,separation,shared,13,46,7,2,3,2,3,18 56 64 86 81,64 86 81,43 36 46,2,18 86,18,0.883736 angstrom,0,86,43 46
+shift,ZIP,separation,shared,13,46,7,3,2,3,2,18 56 43 64 86,64 86,36 46,3,18 43 86,18,0.883736 angstrom,0,86,46
+shift,ZIP,separation,shared,13,46,7,4,1,4,1,18 56 43 36 64,64,46,2,18 43,18,0.883736 angstrom,0,-,46
+shift,ZIP,separation,shared,13,46,7,5,0,5,0,18 56 43 36 46,-,-,3,18 43 46,18,0.883736 angstrom,0,-,-
+shift,ZIP,separation,either,13,46,7,0,5,0,5,64 86 81 72 40,64 86 81 72 40,18 56 43 36 46,2,86 40,40,1.410684 angstrom,0,40 86,18 43 46
+shift,ZIP,separation,either,13,46,7,1,4,1,4,18 64 86 81 72,64 86 81 72,56 43 36 46,2,18 86,18,0.883736 angstrom,0,86,43 46
+shift,ZIP,separation,either,13,46,7,2,3,2,3,18 56 64 86 81,64 86 81,43 36 46,2,18 86,18,0.883736 angstrom,0,86,43 46
+shift,ZIP,separation,either,13,46,7,3,2,3,2,18 56 43 64 86,64 86,36 46,3,18 43 86,18,0.883736 angstrom,0,86,46
+shift,ZIP,separation,either,13,46,7,4,1,4,1,18 56 43 36 64,64,46,2,18 43,18,0.883736 angstrom,0,-,46
+shift,ZIP,separation,either,13,46,7,5,0,5,0,18 56 43 36 46,-,-,3,18 43 46,18,0.883736 angstrom,0,-,-
+shift,OLO,file,shared,2,13,0,0,5,0,5,6 8 9 14 30,14 30,43 67,0,-,6,2.587591 angstrom,0,-,-
+shift,OLO,file,shared,2,13,0,1,4,1,4,43 6 8 9 14,14,67,0,-,6,2.587591 angstrom,0,-,-
+shift,OLO,file,shared,2,13,0,2,3,2,3,43 67 6 8 9,-,-,0,-,6,2.587591 angstrom,0,-,-
+shift,OLO,file,shared,2,13,0,3,2,2,3,43 67 6 8 9,-,-,0,-,6,2.587591 angstrom,0,-,-
+shift,OLO,file,shared,2,13,0,4,1,2,3,43 67 6 8 9,-,-,0,-,6,2.587591 angstrom,0,-,-
+shift,OLO,file,shared,2,13,0,5,0,2,3,43 67 6 8 9,-,-,0,-,6,2.587591 angstrom,0,-,-
+shift,OLO,file,either,2,13,0,0,5,0,5,6 8 9 14 30,14 30,43 67,0,-,6,2.587591 angstrom,0,-,-
+shift,OLO,file,either,2,13,0,1,4,1,4,43 6 8 9 14,14,67,0,-,6,2.587591 angstrom,0,-,-
+shift,OLO,file,either,2,13,0,2,3,2,3,43 67 6 8 9,-,-,0,-,6,2.587591 angstrom,0,-,-
+shift,OLO,file,either,2,13,0,3,2,2,3,43 67 6 8 9,-,-,0,-,6,2.587591 angstrom,0,-,-
+shift,OLO,file,either,2,13,0,4,1,2,3,43 67 6 8 9,-,-,0,-,6,2.587591 angstrom,0,-,-
+shift,OLO,file,either,2,13,0,5,0,2,3,43 67 6 8 9,-,-,0,-,6,2.587591 angstrom,0,-,-
+shift,OLO,separation,shared,2,13,0,0,5,0,5,30 55 90 14 87,14 87,43 67,0,-,30,5.303517 angstrom,0,-,-
+shift,OLO,separation,shared,2,13,0,1,4,1,4,43 30 55 90 14,14,67,0,-,30,5.303517 angstrom,0,-,-
+shift,OLO,separation,shared,2,13,0,2,3,2,3,43 67 30 55 90,-,-,0,-,67,4.756294 angstrom,0,-,-
+shift,OLO,separation,shared,2,13,0,3,2,2,3,43 67 30 55 90,-,-,0,-,67,4.756294 angstrom,0,-,-
+shift,OLO,separation,shared,2,13,0,4,1,2,3,43 67 30 55 90,-,-,0,-,67,4.756294 angstrom,0,-,-
+shift,OLO,separation,shared,2,13,0,5,0,2,3,43 67 30 55 90,-,-,0,-,67,4.756294 angstrom,0,-,-
+shift,OLO,separation,either,2,13,0,0,5,0,5,30 55 90 14 87,14 87,43 67,0,-,30,5.303517 angstrom,0,-,-
+shift,OLO,separation,either,2,13,0,1,4,1,4,43 30 55 90 14,14,67,0,-,30,5.303517 angstrom,0,-,-
+shift,OLO,separation,either,2,13,0,2,3,2,3,43 67 30 55 90,-,-,0,-,67,4.756294 angstrom,0,-,-
+shift,OLO,separation,either,2,13,0,3,2,2,3,43 67 30 55 90,-,-,0,-,67,4.756294 angstrom,0,-,-
+shift,OLO,separation,either,2,13,0,4,1,2,3,43 67 30 55 90,-,-,0,-,67,4.756294 angstrom,0,-,-
+shift,OLO,separation,either,2,13,0,5,0,2,3,43 67 30 55 90,-,-,0,-,67,4.756294 angstrom,0,-,-
+combined,CMG,file,shared,14,29,3,0,5,0,5,1 2 3 4 6,1 2 3 4 6,0 16 17 36 46,0,-,2,3.199594 angstrom,-1,-,0
+combined,CMG,file,shared,14,29,3,1,4,1,4,0 1 2 3 4,1 2 3 4,16 17 36 46,1,0,0,1.146238 angstrom,0,-,-
+combined,CMG,file,shared,14,29,3,2,3,2,3,0 16 1 2 3,1 2 3,17 36 46,1,0,0,1.146238 angstrom,0,-,-
+combined,CMG,file,shared,14,29,3,3,2,3,2,0 16 17 1 2,1 2,36 46,1,0,0,1.146238 angstrom,0,-,-
+combined,CMG,file,shared,14,29,3,4,1,4,1,0 16 17 36 1,1,46,1,0,0,1.146238 angstrom,0,-,-
+combined,CMG,file,shared,14,29,3,5,0,5,0,0 16 17 36 46,-,-,1,0,0,1.146238 angstrom,0,-,-
+combined,CMG,file,either,14,29,3,0,5,0,5,1 2 3 4 6,1 2 3 4 6,0 16 17 24 27,0,-,2,3.199594 angstrom,-1,-,0
+combined,CMG,file,either,14,29,3,1,4,1,4,0 1 2 3 4,1 2 3 4,16 17 24 27,1,0,0,1.146238 angstrom,0,-,-
+combined,CMG,file,either,14,29,3,2,3,2,3,0 16 1 2 3,1 2 3,17 24 27,1,0,0,1.146238 angstrom,0,-,-
+combined,CMG,file,either,14,29,3,3,2,3,2,0 16 17 1 2,1 2,24 27,1,0,0,1.146238 angstrom,0,-,-
+combined,CMG,file,either,14,29,3,4,1,4,1,0 16 17 24 1,1,27,1,0,0,1.146238 angstrom,0,-,-
+combined,CMG,file,either,14,29,3,5,0,5,0,0 16 17 24 27,-,-,1,0,0,1.146238 angstrom,0,-,-
+combined,CMG,separation,shared,14,29,3,0,5,0,5,39 91 77 47 48,39 91 77 47 48,64 16 88 36 0,0,-,77,3.465039 angstrom,-1,-,0 88
+combined,CMG,separation,shared,14,29,3,1,4,1,4,64 39 91 77 47,39 91 77 47,16 88 36 0,0,-,64,3.189188 angstrom,-1,-,0 88
+combined,CMG,separation,shared,14,29,3,2,3,2,3,64 16 39 91 77,39 91 77,88 36 0,0,-,64,3.189188 angstrom,-1,-,0 88
+combined,CMG,separation,shared,14,29,3,3,2,3,2,64 16 88 39 91,39 91,36 0,1,88,88,1.543876 angstrom,0,-,0
+combined,CMG,separation,shared,14,29,3,4,1,4,1,64 16 88 36 39,39,0,1,88,88,1.543876 angstrom,0,-,0
+combined,CMG,separation,shared,14,29,3,5,0,5,0,64 16 88 36 0,-,-,2,88 0,0,1.146238 angstrom,0,-,-
+combined,CMG,separation,either,14,29,3,0,5,0,5,39 91 77 47 48,39 91 77 47 48,64 16 88 36 0,0,-,77,3.465039 angstrom,-1,-,0 88
+combined,CMG,separation,either,14,29,3,1,4,1,4,64 39 91 77 47,39 91 77 47,16 88 36 0,0,-,64,3.189188 angstrom,-1,-,0 88
+combined,CMG,separation,either,14,29,3,2,3,2,3,64 16 39 91 77,39 91 77,88 36 0,0,-,64,3.189188 angstrom,-1,-,0 88
+combined,CMG,separation,either,14,29,3,3,2,3,2,64 16 88 39 91,39 91,36 0,1,88,88,1.543876 angstrom,0,-,0
+combined,CMG,separation,either,14,29,3,4,1,4,1,64 16 88 36 39,39,0,1,88,88,1.543876 angstrom,0,-,0
+combined,CMG,separation,either,14,29,3,5,0,5,0,64 16 88 36 0,-,-,2,88 0,0,1.146238 angstrom,0,-,-
+combined,NW1,file,shared,6,31,4,0,5,0,5,0 2 4 13 15,0 2 4 13 15,14 19 22 66 50,1,2,2,1.778905 angstrom,1,2,-
+combined,NW1,file,shared,6,31,4,1,4,1,4,14 0 2 4 13,0 2 4 13,19 22 66 50,1,2,2,1.778905 angstrom,1,2,-
+combined,NW1,file,shared,6,31,4,2,3,2,3,14 19 0 2 4,0 2 4,22 66 50,1,2,2,1.778905 angstrom,1,2,-
+combined,NW1,file,shared,6,31,4,3,2,3,2,14 19 22 0 2,0 2,66 50,1,2,2,1.778905 angstrom,1,2,-
+combined,NW1,file,shared,6,31,4,4,1,4,1,14 19 22 66 0,0,50,0,-,14,2.783859 angstrom,0,-,-
+combined,NW1,file,shared,6,31,4,5,0,5,0,14 19 22 66 50,-,-,0,-,14,2.783859 angstrom,0,-,-
+combined,NW1,file,either,6,31,4,0,5,0,5,0 2 4 13 15,0 2 4 13 15,14 19 22 50 66,1,2,2,1.778905 angstrom,1,2,-
+combined,NW1,file,either,6,31,4,1,4,1,4,14 0 2 4 13,0 2 4 13,19 22 50 66,1,2,2,1.778905 angstrom,1,2,-
+combined,NW1,file,either,6,31,4,2,3,2,3,14 19 0 2 4,0 2 4,22 50 66,1,2,2,1.778905 angstrom,1,2,-
+combined,NW1,file,either,6,31,4,3,2,3,2,14 19 22 0 2,0 2,50 66,1,2,2,1.778905 angstrom,1,2,-
+combined,NW1,file,either,6,31,4,4,1,4,1,14 19 22 50 0,0,66,0,-,14,2.783859 angstrom,0,-,-
+combined,NW1,file,either,6,31,4,5,0,5,0,14 19 22 50 66,-,-,0,-,14,2.783859 angstrom,0,-,-
+combined,NW1,separation,shared,6,31,4,0,5,0,5,81 77 64 37 0,81 77 64 37 0,66 22 19 14 89,2,81 37,37,1.514969 angstrom,1,37 81,-
+combined,NW1,separation,shared,6,31,4,1,4,1,4,66 81 77 64 37,81 77 64 37,22 19 14 89,2,81 37,37,1.514969 angstrom,1,37 81,-
+combined,NW1,separation,shared,6,31,4,2,3,2,3,66 22 81 77 64,81 77 64,19 14 89,1,81,81,1.957485 angstrom,1,81,-
+combined,NW1,separation,shared,6,31,4,3,2,3,2,66 22 19 81 77,81 77,14 89,1,81,81,1.957485 angstrom,1,81,-
+combined,NW1,separation,shared,6,31,4,4,1,4,1,66 22 19 14 81,81,89,1,81,81,1.957485 angstrom,1,81,-
+combined,NW1,separation,shared,6,31,4,5,0,5,0,66 22 19 14 89,-,-,0,-,89,2.183987 angstrom,0,-,-
+combined,NW1,separation,either,6,31,4,0,5,0,5,81 77 64 37 0,81 77 64 37 0,66 22 19 14 89,2,81 37,37,1.514969 angstrom,1,37 81,-
+combined,NW1,separation,either,6,31,4,1,4,1,4,66 81 77 64 37,81 77 64 37,22 19 14 89,2,81 37,37,1.514969 angstrom,1,37 81,-
+combined,NW1,separation,either,6,31,4,2,3,2,3,66 22 81 77 64,81 77 64,19 14 89,1,81,81,1.957485 angstrom,1,81,-
+combined,NW1,separation,either,6,31,4,3,2,3,2,66 22 19 81 77,81 77,14 89,1,81,81,1.957485 angstrom,1,81,-
+combined,NW1,separation,either,6,31,4,4,1,4,1,66 22 19 14 81,81,89,1,81,81,1.957485 angstrom,1,81,-
+combined,NW1,separation,either,6,31,4,5,0,5,0,66 22 19 14 89,-,-,0,-,89,2.183987 angstrom,0,-,-
+combined,ZIP,file,shared,19,34,6,0,5,0,5,0 3 4 10 11,0 3 4 10 11,1 6 16 19 24,0,-,0,2.899128 angstrom,0,-,-
+combined,ZIP,file,shared,19,34,6,1,4,1,4,1 0 3 4 10,0 3 4 10,6 16 19 24,0,-,0,2.899128 angstrom,0,-,-
+combined,ZIP,file,shared,19,34,6,2,3,2,3,1 6 0 3 4,0 3 4,16 19 24,0,-,0,2.899128 angstrom,0,-,-
+combined,ZIP,file,shared,19,34,6,3,2,3,2,1 6 16 0 3,0 3,19 24,0,-,0,2.899128 angstrom,0,-,-
+combined,ZIP,file,shared,19,34,6,4,1,4,1,1 6 16 19 0,0,24,0,-,0,2.899128 angstrom,0,-,-
+combined,ZIP,file,shared,19,34,6,5,0,5,0,1 6 16 19 24,-,-,0,-,24,2.505931 angstrom,0,-,-
+combined,ZIP,file,either,19,34,6,0,5,0,5,0 3 4 10 11,0 3 4 10 11,1 6 13 16 19,0,-,0,2.899128 angstrom,0,-,-
+combined,ZIP,file,either,19,34,6,1,4,1,4,1 0 3 4 10,0 3 4 10,6 13 16 19,0,-,0,2.899128 angstrom,0,-,-
+combined,ZIP,file,either,19,34,6,2,3,2,3,1 6 0 3 4,0 3 4,13 16 19,0,-,0,2.899128 angstrom,0,-,-
+combined,ZIP,file,either,19,34,6,3,2,3,2,1 6 13 0 3,0 3,16 19,0,-,0,2.899128 angstrom,0,-,-
+combined,ZIP,file,either,19,34,6,4,1,4,1,1 6 13 16 0,0,19,0,-,0,2.899128 angstrom,0,-,-
+combined,ZIP,file,either,19,34,6,5,0,5,0,1 6 13 16 19,-,-,0,-,1,4.019641 angstrom,0,-,-
+combined,ZIP,separation,shared,19,34,6,0,5,0,5,10 60 44 32 18,10 60 44 32 18,65 48 24 64 1,3,44 32 18,32,1.216135 angstrom,0,18 32 44,64 65
+combined,ZIP,separation,shared,19,34,6,1,4,1,4,65 10 60 44 32,10 60 44 32,48 24 64 1,3,65 44 32,32,1.216135 angstrom,0,32 44,64
+combined,ZIP,separation,shared,19,34,6,2,3,2,3,65 48 10 60 44,10 60 44,24 64 1,2,65 44,65,1.568884 angstrom,0,44,64
+combined,ZIP,separation,shared,19,34,6,3,2,3,2,65 48 24 10 60,10 60,64 1,1,65,65,1.568884 angstrom,0,-,64
+combined,ZIP,separation,shared,19,34,6,4,1,4,1,65 48 24 64 10,10,1,2,65 64,65,1.568884 angstrom,0,-,-
+combined,ZIP,separation,shared,19,34,6,5,0,5,0,65 48 24 64 1,-,-,2,65 64,65,1.568884 angstrom,0,-,-
+combined,ZIP,separation,either,19,34,6,0,5,0,5,10 60 44 32 18,10 60 44 32 18,65 48 24 58 82,3,44 32 18,32,1.216135 angstrom,0,18 32 44,65
+combined,ZIP,separation,either,19,34,6,1,4,1,4,65 10 60 44 32,10 60 44 32,48 24 58 82,3,65 44 32,32,1.216135 angstrom,0,32 44,-
+combined,ZIP,separation,either,19,34,6,2,3,2,3,65 48 10 60 44,10 60 44,24 58 82,2,65 44,65,1.568884 angstrom,0,44,-
+combined,ZIP,separation,either,19,34,6,3,2,3,2,65 48 24 10 60,10 60,58 82,1,65,65,1.568884 angstrom,0,-,-
+combined,ZIP,separation,either,19,34,6,4,1,4,1,65 48 24 58 10,10,82,1,65,65,1.568884 angstrom,0,-,-
+combined,ZIP,separation,either,19,34,6,5,0,5,0,65 48 24 58 82,-,-,1,65,65,1.568884 angstrom,0,-,-
+combined,OLO,file,shared,2,15,1,0,5,0,5,3 12 18 19 25,19 25,27 51,0,-,19,2.523974 angstrom,0,-,-
+combined,OLO,file,shared,2,15,1,1,4,1,4,27 3 12 18 19,19,51,0,-,19,2.523974 angstrom,0,-,-
+combined,OLO,file,shared,2,15,1,2,3,2,3,27 51 3 12 18,-,-,0,-,3,3.156224 angstrom,0,-,-
+combined,OLO,file,shared,2,15,1,3,2,2,3,27 51 3 12 18,-,-,0,-,3,3.156224 angstrom,0,-,-
+combined,OLO,file,shared,2,15,1,4,1,2,3,27 51 3 12 18,-,-,0,-,3,3.156224 angstrom,0,-,-
+combined,OLO,file,shared,2,15,1,5,0,2,3,27 51 3 12 18,-,-,0,-,3,3.156224 angstrom,0,-,-
+combined,OLO,file,either,2,15,1,0,5,0,5,3 12 18 19 25,19 25,27 51,0,-,19,2.523974 angstrom,0,-,-
+combined,OLO,file,either,2,15,1,1,4,1,4,27 3 12 18 19,19,51,0,-,19,2.523974 angstrom,0,-,-
+combined,OLO,file,either,2,15,1,2,3,2,3,27 51 3 12 18,-,-,0,-,3,3.156224 angstrom,0,-,-
+combined,OLO,file,either,2,15,1,3,2,2,3,27 51 3 12 18,-,-,0,-,3,3.156224 angstrom,0,-,-
+combined,OLO,file,either,2,15,1,4,1,2,3,27 51 3 12 18,-,-,0,-,3,3.156224 angstrom,0,-,-
+combined,OLO,file,either,2,15,1,5,0,2,3,27 51 3 12 18,-,-,0,-,3,3.156224 angstrom,0,-,-
+combined,OLO,separation,shared,2,15,1,0,5,0,5,25 44 40 62 39,62 39,51 27,0,-,62,2.020291 angstrom,0,-,-
+combined,OLO,separation,shared,2,15,1,1,4,1,4,51 25 44 40 62,62,27,0,-,62,2.020291 angstrom,0,-,-
+combined,OLO,separation,shared,2,15,1,2,3,2,3,51 27 25 44 40,-,-,0,-,27,5.912772 angstrom,0,-,-
+combined,OLO,separation,shared,2,15,1,3,2,2,3,51 27 25 44 40,-,-,0,-,27,5.912772 angstrom,0,-,-
+combined,OLO,separation,shared,2,15,1,4,1,2,3,51 27 25 44 40,-,-,0,-,27,5.912772 angstrom,0,-,-
+combined,OLO,separation,shared,2,15,1,5,0,2,3,51 27 25 44 40,-,-,0,-,27,5.912772 angstrom,0,-,-
+combined,OLO,separation,either,2,15,1,0,5,0,5,25 44 40 62 39,62 39,51 27,0,-,62,2.020291 angstrom,0,-,-
+combined,OLO,separation,either,2,15,1,1,4,1,4,51 25 44 40 62,62,27,0,-,62,2.020291 angstrom,0,-,-
+combined,OLO,separation,either,2,15,1,2,3,2,3,51 27 25 44 40,-,-,0,-,27,5.912772 angstrom,0,-,-
+combined,OLO,separation,either,2,15,1,3,2,2,3,51 27 25 44 40,-,-,0,-,27,5.912772 angstrom,0,-,-
+combined,OLO,separation,either,2,15,1,4,1,2,3,51 27 25 44 40,-,-,0,-,27,5.912772 angstrom,0,-,-
+combined,OLO,separation,either,2,15,1,5,0,2,3,51 27 25 44 40,-,-,0,-,27,5.912772 angstrom,0,-,-

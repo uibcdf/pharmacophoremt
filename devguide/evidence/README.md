@@ -1,5 +1,23 @@
 # Local scientific evidence
 
+## Sharing five CDK2 inspection places — 2026-12-26
+
+The [384 lists](cdk2_contact_splits_20261226.csv) have one row per
+placement, compound, order, priority and requested number of contacts.
+Available counts refer to all eligible poses. Actual counts show how
+the five places were filled after any transfers. The first
+`actual_contacts` indices have contacts. The remainder have none.
+Structure indices start at zero. A dash means an empty set.
+
+Read each change against five requested contacts in the same file,
+order and priority. Incoming and outgoing list all substitutions.
+Gained and lost list just the poses within 2 Å. Coverage changes by
+one when the file gains its first hit or loses its last. The best
+RMSD and index refer to the five inspected poses. Group summaries by
+requested allocation even when several requests yield the same list.
+The [replay](../receptor_ensemble_screening.md#contact-split-results-and-replay--2026-12-26)
+recreates all 24 comparisons across 16 files.
+
 ## Removing CDK2 contact priority — 2026-12-26
 
 The [128 paired rows](cdk2_contact_priority_20261226.csv) compare

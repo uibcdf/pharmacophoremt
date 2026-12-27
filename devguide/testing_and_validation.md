@@ -109,6 +109,14 @@ exercise exact and near ties in alternate units, empty and short
 lists, changes in coverage, substitutions at equal counts, altered
 order tails, overlapping groups and selection checks before readback.
 
+The [contact split replay](receptor_ensemble_screening.md#contact-split-results-and-replay--2026-12-26)
+reconstructs 384 lists by enumerating feasible allocations and
+checks all 64 contact-first baselines. The [six offline controls](../devtools/tests/scientific/test_cdk2_contact_splits.py)
+exercise every pair of group sizes from zero through seven,
+transfers in both directions, order preservation, repeated indices,
+the inclusive cutoff in alternate units, coverage changes and
+selection or reference mismatches.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

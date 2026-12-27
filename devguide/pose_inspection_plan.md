@@ -758,7 +758,7 @@ motions. It loses every CMG file relative to shared priority.
 
 ## Sharing five choices between poses with and without contacts
 
-Next measure how many of the five places each group needs. Keep
+Measure how many of the five places each group needs. Keep
 the same 611 primary matches, contacts and two ordering criteria.
 For each file separate all qualifying contacts from poses without
 contacts. Order the contacts by either existing priority, and keep
@@ -812,3 +812,34 @@ Use five requested contacts as the baseline for each file, priority
 and ordering criterion. Compare each fixed allocation across the
 same 16 files, including cases where the actual choices repeat.
 Earlier studies already exposed the crystal outcomes for these poses.
+
+In the [split comparison](receptor_ensemble_screening.md#contact-split-results-and-replay--2026-12-26)
+reserving one place with shared priority and separation kept all
+nine previously covered files and added NW1 with both motions.
+Three close poses left the lists. No fixed allocation reached OLO
+and all four CMG files together.
+
+## Testing one reserved place on a separate CDK2 panel
+
+Next freeze a new panel of CDK2 complexes before generating poses.
+Record the candidate list, acquisition sources, checksums, eligibility
+and exclusions. Exclude the four studied ligands, duplicate chemical
+identities and unresolved mappings. Check chemical series overlap
+and record close relatives. Use the [original preparation and reference
+checks](#cdk2-panel-before-placement--2026-12-26) with the same two
+receptors and the same four placement schemes. Keep the new panel
+separate from the exploratory four.
+
+Compare only four requested contacts plus one pose without a
+contact against taking contacts first. Keep shared donor priority,
+decreasing minimum separation and the existing rule for transferring
+unused places. If fewer than five poses qualify, retain them all in
+both lists and report the shortfall. Keep zero-match compounds in
+the denominator and distinguish failed calculations.
+
+Freeze the paired choices before joining the reference errors.
+Count files gaining or losing a recovery within 2 Å per placement
+scheme, with individual compound results. Record substitutions,
+counts and best RMSDs as secondary outcomes. Treat the four schemes
+as repeated observations per ligand. The comparison tests whether
+the observed coverage gain transfers without retuning the split.
