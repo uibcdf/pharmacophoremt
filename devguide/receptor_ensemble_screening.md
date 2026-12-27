@@ -6036,3 +6036,108 @@ Observed memory pressure averages and swap use were zero.
 
 All 214 selected tests passed per provider. Full source and
 installed checks remain [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-fitted-positions--2026-12-26).
+
+## CDK2 parallel ring limits — 2026-12-26
+
+LMMV and dprada maintain the [placement diagnostic](../docs/content/validation/cdk2_inspection_transfer.md#does-a-wider-center-limit-help-parallel-rings)
+under [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The [question](pose_inspection_plan.md#can-parallel-rings-reach-the-cutoff)
+at `4ca57f225569c219a113a0b50d1b173ee22dcac3` followed the
+[free fit checks](#cdk2-disk-and-protein-at-the-free-fits--2026-12-26).
+At `d8c205c8857a98b9db71653cb1ff33eca682c867` the plane check
+stopped the first run before the scan. See `orientation-guard.log`.
+The [driver](../devtools/compare_cdk2_parallel.py) and
+[protocol](pose_inspection_plan.md#parallel-ring-checks-before-measurement--2026-12-26)
+at `d2c0c9a753dd4e823e252aa6bf4d245fe15c9c73` select the oriented
+copy for each compound and verify both digests. All subsequent
+calculations completed.
+
+### What the interval establishes
+
+The [96 placements](evidence/cdk2_parallel_20261226.csv) cover
+48 starting conformers at each of two radii. The same 33 conformers
+in ten compounds can reach 2 Å in both cases. Of the 43 compatible
+under free rotation, ten fall outside the parallel family at both
+radii. All 17 that reached the cutoff in the original searches
+are among the 33. The other 16 admit a close parallel placement
+at 1.5 Å but the original searches missed it. These are geometric
+counts before checking protein clearance.
+
+Every interval is narrower than 0.006 Å. None straddles the
+cutoff. Even at 4 Å the lower bounds for 2A6 and N20 exceed
+2.099 and 2.021 Å respectively across all their conformers.
+At 1.5 Å the best retained placements for 292 and LZ9 have
+RMSDs of 1.922195 and 1.167555 Å. Both pass the disk and both
+protein checks. Across all compounds at each radius, 28 of the
+33 close positions clear 1HCK and 27 clear 1HCL. The two sets
+cover the same nine compounds. Only the minimum-error grid
+position per conformer and radius received the clearance test.
+DTQ has an accepted original pose despite failing this test at
+all six close parallel minima. These results use the reference
+and leave scoring and inspection unchanged.
+
+### Independent reconstruction and replay
+
+Use the [panel setup](#replaying-the-second-panel) with fresh
+scratch `S` and the [conformer archive](#replaying-the-conformer-diagnostic).
+The verifier reads both manifests, the original deposits, graph
+symmetries, 224 free fits and the four generated files per compound.
+It checks all 4,608 original placements for rigidity, selected
+plane direction, offset, error and consistency with both bounds.
+
+At fixed ring, mapping and direction, the centered squared error
+and the squared distance of the unconstrained center from the
+disk center are each a constant plus one sine and one cosine
+of the turn angle. The verifier reconstructs both functions from
+four quarter turns, applies the translation constraint at all
+3,600 angles and checks each of the 2,096 grid minima and its
+index. It reconstructs all 96 winning positions, checks native
+assignments against the ring planes and verifies all 192 nearest
+pairs by spatial tree. Maximum absolute differences for grid
+minima, coordinates and separations were below 1.33 × 10⁻¹³ Å.
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-parallel-20261226.pMX60Cz6/SHA256SUMS` (31 files) | `652e753cec5b20ffcfe17996c27c5d1b1e57f5a42f1d2478e2df6694223d4f55` |
+| `editable/results.json` and `pinned/results.json` | `8a10843b08eb4b9a87eaeebed9ba994c888da4a024aae3f17ee2702d59162600` |
+| `verify-editable/parallel.csv` and `verify-pinned/parallel.csv` | `8a07fde7da833ddb5c1096d2fde781965cc99dfdb8460b5b27a5f0f70a279685` |
+| `verify.py` | `c270064d3b8da4e31e7de5b75a5cd904825f269e8f1f6c0c88d6f825d31ca127` |
+
+```bash
+study="$PHMT_DATA_ROOT/phmt-cdk2-transfer-20261226.Pkb6jSRn"
+diagnostic="$PHMT_DATA_ROOT/phmt-cdk2-conformers-20261226.UzC3Fzb6"
+receipt="$PHMT_DATA_ROOT/phmt-cdk2-parallel-20261226.pMX60Cz6"
+(
+    cd "$receipt"
+    echo "652e753cec5b20ffcfe17996c27c5d1b1e57f5a42f1d2478e2df6694223d4f55  SHA256SUMS" | sha256sum --check
+    run_inspection sha256sum --check --quiet SHA256SUMS
+)
+out="$S/parallel-replay"
+run_inspection python -B -m devtools.compare_cdk2_parallel "$study" "$diagnostic" "$out"
+cmp "$out/results.json" "$receipt/editable/results.json"
+run_inspection python -B "$receipt/verify.py" "$study" "$diagnostic" "$out" "$out" > "$out/verification.txt"
+for file in parallel.csv verification.txt attribution.bib
+do
+    cmp "$out/$file" "$receipt/verify-editable/$file"
+done
+cmp "$out/parallel.csv" devguide/evidence/cdk2_parallel_20261226.csv
+```
+
+The replay from shared storage reproduced the active results,
+table, report and bibliography byte for byte. The two MolSysMT
+revisions from the panel setup produced identical results, tables
+and verification reports. Each Ackredit capture has eight items
+and twelve uses. Offline BibTeX preserves the version labels.
+See `source-checks.txt`, `environment.txt`, `editable.env` and
+`pinned.env` for commands, source revisions, native library hashes
+and imports. Python 3.14.10 in `MolI_dev@3.14` used the same
+older editable labels and lacked optional beartype. Serial runs
+used CPU 8, one backend thread, nice 19, idle I/O, 3 GiB address
+space, 150/165 CPU seconds, 180 wall seconds and no core dumps.
+Observed pressure averages and swap use were zero.
+
+All 222 selected tests passed per provider, including [eight
+controls](../devtools/tests/scientific/test_cdk2_parallel.py).
+The [two offline table checks](../devtools/tests/scientific/test_cdk2_constraint_tables.py)
+also passed. Full source and installed checks remain
+[pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-parallel-ring-limits--2026-12-26).

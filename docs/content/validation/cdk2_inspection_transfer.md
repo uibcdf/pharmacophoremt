@@ -175,6 +175,54 @@ The [fit table](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devg
 and [replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
 include every rejected position. No fit entered the five choices.
 
+## Does a wider center limit help parallel rings?
+
+**The same 33 of 48 conformers can reach 2 Å at either radius.**
+These conformers belong to ten compounds. Of the four compounds
+missed by all searches, **292 and LZ9** already have close
+positions within the original limits. **2A6 and N20** cannot
+reach the cutoff with a parallel ring even at 4 Å. Their passing
+free fits show that allowing tilt within the disk tolerance can
+make a difference.
+
+We kept the selected ring parallel to the ATP disk. For each
+starting conformer, aromatic ring, normal direction and equivalent
+atom mapping, we tried a full turn in 0.1° steps. At each angle,
+we chose the center displacement closest to the crystal ligand
+within the allowed radius. A measured placement supplies each
+upper bound. The lower bound allows for any improvement
+between sampled angles. Each interval covers the best possible
+RMSD in this family, **before protein exclusion**. Values in the
+table are rounded outwards in Å.
+
+| Compound | Original 1.5 Å limit | Full 4 Å limit | Conformers passing 1HCK at their best sampled positions, both limits |
+| --- | ---: | ---: | --- |
+| 2A6 | 2.128–2.132 | 2.099–2.105 | None |
+| N20 | 2.163–2.168 | 2.021–2.027 | None |
+| 292 | 1.917–1.923 | 1.917–1.923 | 2 |
+| LZ9 | 1.162–1.168 | 0.996–1.002 | 0, 2, 3 |
+
+For **292**, the successful parallel placement uses conformer 2,
+with a ring offset of 1.464 Å. The earlier passing free fits used
+conformer 0. For **LZ9**, increasing the radius improves the best
+RMSD by about 0.17 Å, with the same three conformers passing the
+protein checks.
+
+At each radius, all 48 retained positions matched the disk. Of
+the 33 close ones, 28 passed the 1HCK clearance and 27 passed
+1HCL. We tested clearance only at the positions minimizing RMSD
+on the grid. For example, the best parallel position for **DTQ**
+at 1.5 Å has 0.674 Å RMSD and comes within 0.614 Å of Asp145.
+The original shifted search found a less accurate position that
+clears the protein.
+
+The [calculation](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/d2c0c9a753dd4e823e252aa6bf4d245fe15c9c73/devtools/compare_cdk2_parallel.py),
+[96 placement results and bounds](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_parallel_20261226.csv)
+and [independent check](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#cdk2-parallel-ring-limits--2026-12-26)
+use the reference ligand. The original searches reached the cutoff
+for 17 of the 33 conformers. The other 16 illustrate room to improve
+sampling under the original constraints.
+
 ## How to interpret this comparison
 
 We retained twelve of 24 candidates from the [PDB archive](https://www.rcsb.org/pages/policies).

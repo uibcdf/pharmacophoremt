@@ -1,5 +1,25 @@
 # Local scientific evidence
 
+## CDK2 parallel ring limits — 2026-12-26
+
+The [96 rows](cdk2_parallel_20261226.csv) pair each compound and
+starting conformer with the 1.5 and 4 Å center limits. The first
+three measurements give its free fit, closest position and total
+hits in the original searches. `lower_rmsd` bounds the error from
+below for all intermediate angles. `witness_rmsd` gives the error
+of an actual grid placement. The status describes the 2 Å test
+before clearance. `excluded` applies only to the parallel family.
+
+The generating indices are the ring in the original preparation,
+the direction (`flipped` indicates the initial half turn), mapping
+and step of 0.1°. All indices start at zero. `offset` measures the
+selected ring's displacement from the disk center. `assigned_ring`
+is the native evaluator's match at that position. For each receptor
+the minimum and atom names identify the nearest heavy pair.
+`accepted` requires a close pose, disk match and clearance at that
+position. The [replay](../receptor_ensemble_screening.md#cdk2-parallel-ring-limits--2026-12-26)
+retains unrounded errors, all grid minima and the full positions.
+
 ## CDK2 disk and protein at the free fits — 2026-12-26
 
 Join the [224 fitted positions](cdk2_fit_constraints_20261226.csv)

@@ -1081,3 +1081,39 @@ orientation. Use `freeze/original/<compound>.h5msm` and require
 its pinned digest to equal that of `prepared/<compound>.h5msm`.
 Check the starting planes again with the same tolerance. The
 earlier rigid fits allow any starting orientation.
+
+The [parallel comparison](receptor_ensemble_screening.md#cdk2-parallel-ring-limits--2026-12-26)
+finds 33 compatible conformers at either radius. The original
+searches reached 17 of them. 292 and LZ9 have close parallel
+placements that clear both proteins at 1.5 Å. For 2A6 and N20
+the lower bounds exceed 2 Å even at 4 Å.
+
+## Does tilt help at 96 placements?
+
+Compare four searches on the same twelve compounds. Cross the
+original and expanded center limits with parallel and tilted
+rings. Use the original 96 structures as the common input.
+Keep conformers, selected rings, structure indices and atom
+order fixed. Multiply each selected ring's displacement from
+the disk center by 1 or 4/1.5 as appropriate. Verify that
+the unchanged arm recovers the original coordinates and choices.
+
+For the tilted arms, sample the 30° cone in equal solid-angle
+intervals. For zero-based structure index i use
+`u = ((53*i) % 96 + 0.5) / 96` and
+`cos(tilt) = 1 - u*(1 - cos(30°))`. Turn the ligand about the
+selected ring center. Use an axis in the disk plane, starting
+at the tangent defined for the half turn above and advancing
+by the golden angle `π*(3 - sqrt(5))` per index about the stored
+normal. Keep the same tilt at both center limits.
+
+Use the existing ATP disk, both proteins and the contacts-first
+ordering from the [transfer comparison](#testing-one-reserved-place-on-a-separate-cdk2-panel).
+Freeze coordinates, decisions, complete orders and five choices by
+digest before reading the reference ligands. Keep all reference
+fits, bounds and measured errors out of generation and selection.
+Report close compounds and positions before exclusions, after
+1HCK and within five, including gains, losses and short lists.
+Show all compounds and the four earlier misses separately.
+The earlier outcomes informed this design. Treat it as a
+retrospective comparison on this panel.

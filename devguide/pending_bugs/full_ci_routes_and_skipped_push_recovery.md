@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## CDK2 parallel ring limits — 2026-12-26
+
+The [parallel comparison](../receptor_ensemble_screening.md#cdk2-parallel-ring-limits--2026-12-26)
+records 222 selected tests per provider at
+`d2c0c9a753dd4e823e252aa6bf4d245fe15c9c73`. Two additional offline
+tests check the published geometry tables. The final skipped Forgejo
+revision still needs full source and installed coverage. Use authorized
+manual validation or tracked recovery after explicit resumption of
+GitHub access.
+
 ## CDK2 fitted positions — 2026-12-26
 
 The [disk and protein comparison](../receptor_ensemble_screening.md#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)

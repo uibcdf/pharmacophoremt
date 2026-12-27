@@ -4,18 +4,30 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## CDK2 parallel ring limits — 2026-12-26
+
+The same [33 of 48 conformers](../docs/content/validation/cdk2_inspection_transfer.md#does-a-wider-center-limit-help-parallel-rings)
+can reach 2 Å with parallel rings at either center limit. For
+292 and LZ9 a 1.5 Å limit already permits a close placement
+that clears both proteins. For 2A6 and N20 even 4 Å cannot
+compensate for the parallel orientation. The [replay](receptor_ensemble_screening.md#cdk2-parallel-ring-limits--2026-12-26)
+checks 2,096 minima and 4,608 original positions. All 222 selected
+tests passed per provider, plus two offline table checks. Full
+qualification remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+Next [test tilt at 96 placements](pose_inspection_plan.md#does-tilt-help-at-96-placements).
+Keep the reference out of generation and selection. Freeze the
+five choices before measuring recovery.
+
 ## CDK2 disk and protein at the free fits — 2026-12-26
 
 At least one [crystal-guided fit](../docs/content/validation/cdk2_inspection_transfer.md#which-free-fits-pass-the-disk-and-protein-checks)
 meets the 2 Å cutoff, ATP disk and 1HCK clearance for 30 conformers
 across ten compounds. They include 2A6, N20, 292 and LZ9, missed
-by all four original searches. DTQ and LZ5 pass only in the
-original searches. The [replay](receptor_ensemble_screening.md#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
+by all four original searches. DTQ and LZ5 fail at the free
+fits despite passing in the original searches. The [replay](receptor_ensemble_screening.md#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
 checks all 224 fits. All 214 selected tests passed with each
 provider. Full qualification remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
-
-Next [compare the 1.5 and 4 Å center limits for parallel rings](pose_inspection_plan.md#can-parallel-rings-reach-the-cutoff).
-Keep these reference-guided positions out of the inspection lists.
 
 ## CDK2 conformations and placement — 2026-12-26
 

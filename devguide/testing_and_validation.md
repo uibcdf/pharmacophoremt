@@ -140,6 +140,16 @@ geometries and checks both nearest pairs per position. The
 cover non-self-inverse mappings, hydrogen motion, alternative units,
 disk geometry, independent vetoes, cutoff equality and input integrity.
 
+The [parallel ring replay](receptor_ensemble_screening.md#cdk2-parallel-ring-limits--2026-12-26)
+checks the angular minima independently using four quarter turns
+and compares the lower bounds against all 4,608 original poses.
+The [eight controls](../devtools/tests/scientific/test_cdk2_parallel.py)
+cover shifts, both directions, an optimum between angles, ring
+choice, archived bounds, protein clearance and input identity.
+The [two offline tests](../devtools/tests/scientific/test_cdk2_constraint_tables.py)
+join the conformer, free fit, ring and parallel tables without
+requiring the shared archives.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

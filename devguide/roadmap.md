@@ -69,7 +69,11 @@ misses the 2 Å cutoff in 28 files. The [free fits](receptor_ensemble_screening.
 find at least two compatible conformers per compound. The [disk
 and protein checks](receptor_ensemble_screening.md#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
 leave a close fit for ten compounds, including all four missed
-in every search. Next [test the parallel placement limits](pose_inspection_plan.md#can-parallel-rings-reach-the-cutoff).
+in every search. With [parallel rings](receptor_ensemble_screening.md#cdk2-parallel-ring-limits--2026-12-26),
+increasing the center limit from 1.5 to 4 Å leaves the same
+33 compatible conformers. 2A6 and N20 require a change in
+orientation with these starting conformers.
+Next [test tilt at 96 placements](pose_inspection_plan.md#does-tilt-help-at-96-placements).
 Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
