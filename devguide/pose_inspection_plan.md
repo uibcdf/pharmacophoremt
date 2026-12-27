@@ -1117,3 +1117,32 @@ Report close compounds and positions before exclusions, after
 Show all compounds and the four earlier misses separately.
 The earlier outcomes informed this design. Treat it as a
 retrospective comparison on this panel.
+
+### Paired tilt controls before generation — 2026-12-26
+
+The [driver](../devtools/compare_cdk2_tilt.py) reads the pinned
+[transfer inputs](receptor_ensemble_screening.md#replaying-the-second-panel).
+The four files per compound are `original`, `tilt`, `wide` and
+`wide_tilt`. For the original file retain the exact coordinates
+and screens. Recompute its contact order and require agreement
+with the original choices. Screen each new position with the
+same native disk, exclusion and donor distance checks. Ring
+displacements include the component along the disk normal.
+
+Report changes at fixed radius when adding tilt and at fixed
+orientation when expanding the radius. Use compounds with any
+recovery as the main comparison within each stage. Also report
+the number of positions recovered and corresponding indices
+that enter or leave the recovered set. A shared index identifies
+a starting placement across the four files. Coordinates can
+differ at the same index. Keep empty pools in the denominator.
+
+The plan binds both angle schedules, the two center limits,
+input manifests and four decision files. The latter retain
+SHA-256 of the ordered little-endian float64 coordinates in Å
+alongside the earlier rounded digest. Check both digests,
+structure order and the full contact ranking for all 48 files
+before loading any crystal. The [offline controls](../devtools/tests/scientific/test_cdk2_tilt.py)
+cover the cone and tangent convention, unit changes, matched
+transformations, empty pools and altered schedules, decisions
+and coordinates.
