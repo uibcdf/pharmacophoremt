@@ -364,3 +364,48 @@ before joining errors. Report which indices move at each step, the
 reason, and the change per compound in first recovery rank and number
 within 2 Å. Both panels are now exposed development cases. A broader
 claim still needs fresh systems.
+
+## Secondary acceptance choices before readback — 2026-12-26
+
+The [comparison driver](../devtools/compare_secondary_acceptance.py)
+uses the plan at `bbc2ae655ccf67bb80f458cde203173a2474c86e`.
+Both panels have known outcomes. This replay isolates changes to the
+inspection order. It reuses the saved per-receptor donor sets and
+vetoes on all 864 placements. The two existing orders were reproduced
+in full for every compound, together with their one- and five-pose
+prefixes. No reference error file was needed to select poses.
+
+- **Either** pools all primary matches with a contact in either
+  accepting receptor, then appends the remaining primary matches.
+- **Both** puts contacts accepted by both receptors first, then
+  primary contacts vetoed by the secondary receptor, then the same
+  fallback group. A contact in just one receptor suffices.
+- **Shared** starts with contacts using a common donor atom and
+  pools all other contacts in file order ahead of the fallback.
+  This last step can also change the relative positions of a
+  secondary veto and a contact accepted by both. Check that
+  possibility before attributing a change to donor identity.
+
+The middle order is new. Index zero is the first structure in a
+file. Rank one is the first choice. The counts include only contacts
+among primary matches. A shared donor necessarily passes both screens.
+
+| Compound | Either | Both | Shared | First five with both screens given priority |
+| --- | ---: | ---: | ---: | --- |
+| T4 thienothiophene | 0 | 0 | 0 | 0, 1, 2, 3, 4 |
+| T4 tetrahydroindole | 7 | 7 | 2 | 26, 34, 40, 51, 56 |
+| T4 triazolopyrimidine derivative | 17 | 16 | 11 | 6, 7, 19, 20, 26 |
+| T4 2-aminobenzimidazole | 20 | 19 | 13 | 0, 10, 11, 26, 28 |
+| T4 adenine | 23 | 23 | 14 | 0, 1, 3, 4, 9 |
+| CDK2 CMG | 11 | 11 | 10 | 0, 2, 9, 10, 11 |
+| CDK2 NW1 | 8 | 5 | 5 | 7, 47, 85, 87, 93 |
+| CDK2 ZIP | 9 | 7 | 7 | 3, 9, 18, 26, 30 |
+| CDK2 OLO | 7 | 5 | 5 | 30, 36, 42, 53, 67 |
+
+Require `orders.json` SHA-256
+`12b9798890a09642d7a51f6aa6da13c0aee556d1433b1c06d121996a307e658b`
+and reproduce it from the three pinned inputs before reading errors.
+The file records every changed structure index, its reason and all
+three ranks. Both passes gave identical bytes. Keep the nearer 3HUQ
+alternative per pose, the inclusive 2 Å threshold and the six compounds
+with references. Report only ordering for the other three.
