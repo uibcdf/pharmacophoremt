@@ -133,6 +133,13 @@ cover reflection, equivalent atoms, conformer order, alternative
 units, bounds, the inclusive cutoff, incomplete input and a
 changed manifest.
 
+The [disk and protein replay](receptor_ensemble_screening.md#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
+reconstructs all fits from the deposits, enumerates the 524 ring
+geometries and checks both nearest pairs per position. The
+[six local tests](../devtools/tests/scientific/test_cdk2_fit_constraints.py)
+cover non-self-inverse mappings, hydrogen motion, alternative units,
+disk geometry, independent vetoes, cutoff equality and input integrity.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

@@ -4,6 +4,19 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## CDK2 disk and protein at the free fits — 2026-12-26
+
+At least one [crystal-guided fit](../docs/content/validation/cdk2_inspection_transfer.md#which-free-fits-pass-the-disk-and-protein-checks)
+meets the 2 Å cutoff, ATP disk and 1HCK clearance for 30 conformers
+across ten compounds. They include 2A6, N20, 292 and LZ9, missed
+by all four original searches. DTQ and LZ5 pass only in the
+original searches. The [replay](receptor_ensemble_screening.md#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
+checks all 224 fits. All 214 selected tests passed with each
+provider. Full qualification remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+Next [compare the 1.5 and 4 Å center limits for parallel rings](pose_inspection_plan.md#can-parallel-rings-reach-the-cutoff).
+Keep these reference-guided positions out of the inspection lists.
+
 ## CDK2 conformations and placement — 2026-12-26
 
 In the [free fit diagnostic](../docs/content/validation/cdk2_inspection_transfer.md#how-close-could-the-starting-conformers-get),
@@ -15,7 +28,8 @@ tests passed with each provider. Full qualification remains
 [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
 The free fits use the reference without enforcing pocket constraints.
-Next [check which fits satisfy the disk and primary exclusion](pose_inspection_plan.md#checking-the-disk-and-protein-at-the-free-fits).
+The [disk and protein check](#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
+evaluates those positions.
 Keep these diagnostics separate from the five choices and public score.
 
 ## Second CDK2 panel — 2026-12-26

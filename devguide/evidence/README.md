@@ -1,5 +1,22 @@
 # Local scientific evidence
 
+## CDK2 disk and protein at the free fits — 2026-12-26
+
+Join the [224 fitted positions](cdk2_fit_constraints_20261226.csv)
+and [524 ring measurements](cdk2_fit_rings_20261226.csv) by compound
+and `fit_index`. This index counts mappings within each conformer
+in the saved order. All indices start at zero. `mapping` identifies
+the correspondence that produced the fit. `best_mapping` minimizes
+RMSD at the same coordinates over all graph symmetries. `close`
+uses that error at the 2 Å cutoff. A missing assigned ring is
+`-`. The ring table gives ordered atom indices, center distance,
+unoriented plane angle and the joint disk decision for every ring.
+
+For each protein, `clear` tests the nearest heavy pair against 1.2 Å.
+`accepted` requires clearance, a disk match and a close fit at once.
+The [replay](../receptor_ensemble_screening.md#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
+retains full positions, pair indices and unrounded errors.
+
 ## CDK2 conformer geometry — 2026-12-26
 
 The [48 conformer rows](cdk2_conformers_20261226.csv) use the

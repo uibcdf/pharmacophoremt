@@ -105,13 +105,75 @@ For **LZ9**, even the least favorable free fit was 0.943 Å.
 For **2A6**, the closest actual placement came from conformer 2.
 Its best free fit was 2.163 Å, so improving its rigid placement
 alone cannot recover 2A6. Conformers 1 and 3 could reach the
-cutoff in free space. Whether the pocket and disk permit such
-a placement remains open.
+cutoff in free space. The next check tests the pocket and disk
+at those positions.
 
 The [fixed conformer identities](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/e5439a9e277a509acfa9809bde85700dea492470/devguide/pose_inspection_plan.md#conformer-identities-before-the-free-fit--2026-12-26),
 [per-conformer results](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_conformers_20261226.csv)
 and [independent check](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#cdk2-conformer-results-and-replay--2026-12-26)
 keep this diagnostic separate from the original comparison.
+
+## Which free fits pass the disk and protein checks?
+
+**All four compounds missed by generation admit a position within
+2 Å that passes both primary checks.** These examples use the
+crystal coordinates. They demonstrate that the checks allow such
+positions. Finding them without the reference is a separate task.
+
+For each of the 224 fits we moved the entire ligand with its
+heavy-atom alignment. We then tested all equivalent atom mappings
+at those fixed coordinates. That last step moved 11 errors inside
+the cutoff, eight for 09K and three for 2A6. We required one ring
+to satisfy both the 4 Å center distance and 30° plane tolerance.
+The closest heavy-atom pair had to be at least 1.2 Å apart.
+
+| Conditions met together | Fits | Conformers | Compounds |
+| --- | ---: | ---: | ---: |
+| Within 2 Å | 206 | 43 | 12 |
+| Within 2 Å and disk match | 110 | 33 | 11 |
+| Both conditions and 1HCK clearance | 107 | 30 | 10 |
+| Both conditions and 1HCL clearance | 90 | 26 | 9 |
+
+Each conformer and compound counts once per row. A molecule with
+many symmetries contributes many fits. For example, 09K supplies
+96 of the 224 fits. We checked 1HCL separately. All 90 of its
+passing fits also passed 1HCK. For N20, the O6 atom is only
+1.153–1.161 Å from Lys33 NZ in 1HCL in all four fits that pass
+1HCK.
+
+### What did the four searches miss?
+
+The last two columns give the smallest center distances and plane
+angles across all matching rings in passing 1HCK fits. The two
+minima can come from different rings. Conformer indices start at
+zero.
+
+| Compound | Passing fits in 1HCK / 1HCL | Passing conformers in 1HCK | Smallest offset (Å) | Smallest angle |
+| --- | ---: | --- | ---: | ---: |
+| 2A6 | 7 / 7 | 1, 3 | 1.721 | 23.04° |
+| N20 | 4 / 0 | 3 | 2.145 | 24.47° |
+| 292 | 2 / 2 | 0 | 1.572 | 28.48° |
+| LZ9 | 16 / 12 | 0, 1, 2, 3 | 1.508 | 6.42° |
+
+The original generator kept the selected ring parallel to the
+disk and its center within 1.5 Å. None of these passing fits has
+a matching ring that close to the center. A different orientation
+or displacement could still meet the same RMSD cutoff.
+
+### Why a failed free fit cannot exclude a compound
+
+- For **DTQ**, three close fits matched the disk but had a
+  heavy atom within 1.105 Å of Asp145 in 1HCK. The fourth missed
+  the disk. In the original shifted search, index 74 passed at
+  1.468 Å RMSD.
+- For **LZ5**, every free fit was close. Each ring within 4 Å
+  missed the angle cutoff by at least 4.85°. Shifted index 29
+  passed at 1.615 Å RMSD and ranked first.
+
+The [fit table](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_fit_constraints_20261226.csv),
+[all ring measurements](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_fit_rings_20261226.csv)
+and [replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
+include every rejected position. No fit entered the five choices.
 
 ## How to interpret this comparison
 

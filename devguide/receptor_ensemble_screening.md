@@ -5865,7 +5865,7 @@ respectively. Structure indices count from zero within a file.
 For 2A6 and 292, the conformer giving the closest actual pose
 cannot reach 2 Å even under free alignment. For LZ9 all four
 conformers can reach 1 Å. The free fits use the crystal ligand
-and ignore the disk and both proteins. The [next control](pose_inspection_plan.md#checking-the-disk-and-protein-at-the-free-fits)
+and ignore the disk and both proteins. The [disk and protein control](#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
 tests whether those positions meet the original primary checks.
 All inspection results, scoring and public APIs remain unchanged.
 
@@ -5948,3 +5948,91 @@ check without performance or activity endpoints.
 All 208 selected tests passed per provider, including [six fit
 controls](../devtools/tests/scientific/test_cdk2_conformers.py).
 Full source and installed coverage remain [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-conformer-diagnostic--2026-12-26).
+
+## CDK2 disk and protein at the free fits — 2026-12-26
+
+LMMV and dprada maintain this [case](../docs/content/validation/cdk2_inspection_transfer.md#which-free-fits-pass-the-disk-and-protein-checks)
+under [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The [free fits](#cdk2-conformer-results-and-replay--2026-12-26)
+and [initial question](pose_inspection_plan.md#checking-the-disk-and-protein-at-the-free-fits)
+were available at `ced6d32941ba6b293c75f10c2316a674447f5e3a`.
+The [check definitions](pose_inspection_plan.md#fit-checks-before-measuring-the-pocket--2026-12-26),
+[driver](../devtools/compare_cdk2_fit_constraints.py) and
+[six controls](../devtools/tests/scientific/test_cdk2_fit_constraints.py)
+at `a790813d6bf4de38b5ad50f1845998cf9ffc8815` preceded measurement.
+This diagnostic uses the crystal ligand after all searches and
+the five inspection choices have been scored.
+
+### Where the fits fail
+
+Of the [224 fits](evidence/cdk2_fit_constraints_20261226.csv),
+206 reach 2 Å after checking every mapping at the fitted position,
+110 also match the disk and 107 clear 1HCK. The latter include
+30 conformers in ten compounds. The independent 1HCL test accepts
+90 fits across 26 conformers in nine compounds. Every one of
+these also clears 1HCK. The [524 ring measurements](evidence/cdk2_fit_rings_20261226.csv)
+include rings that failed one or both conditions. All inputs and
+checks completed.
+
+All four original misses have a passing 1HCK fit. In those fits
+each matching ring is tilted and farther than 1.5 Å from the disk
+center. N20 fails the 1HCL clearance at every such fit. DTQ and
+LZ5 fail here despite having close, accepted positions in the
+original searches. The [parallel ring comparison](pose_inspection_plan.md#can-parallel-rings-reach-the-cutoff)
+separates center displacement from sampling under a fixed plane.
+
+### Replaying the fitted positions
+
+Use the same [panel setup](#replaying-the-second-panel) and
+[conformer inputs](#replaying-the-conformer-diagnostic) with
+fresh scratch `S`. The driver checks the two manifests and each
+input used. The independent verifier reconstructs the ligand and
+protein references from the archived deposits. It checks inverse
+correspondences with SciPy, plane normals from ring coordinates,
+native disk decisions and all 448 nearest pairs by spatial tree.
+The largest coordinate or distance discrepancy was below
+1.43 × 10⁻¹³ Å. The replay from shared storage reproduced the
+active results, CSVs, verification report and bibliography exactly.
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-fit-constraints-20261226.9G52e6Pi/SHA256SUMS` (32 files) | `e90b9349df45c3ec7ab581613f8c915d05c8025fb0142476af15f31fd4c47e36` |
+| `editable/results.json` and `pinned/results.json` | `907b6ce028c0562987a4f9c13f663d0ce6c324a39d76cc1bfab596c8aa4c3df8` |
+| `verify-editable/fits.csv` and `verify-pinned/fits.csv` | `5acd84c0d20753accab892dcfcaeb84dc5a58f6138d49e739a18c2df4caf27cc` |
+| `verify-editable/rings.csv` and `verify-pinned/rings.csv` | `8b996c351fa3a6983f1952821dd1edc2fb114a0c743d2326f5f2adabf0fe8552` |
+| `verify.py` | `6a282741e959a6fa507c693dd4c42e78daa0e56b1abf52672af17b61324398d7` |
+
+```bash
+study="$PHMT_DATA_ROOT/phmt-cdk2-transfer-20261226.Pkb6jSRn"
+diagnostic="$PHMT_DATA_ROOT/phmt-cdk2-conformers-20261226.UzC3Fzb6"
+receipt="$PHMT_DATA_ROOT/phmt-cdk2-fit-constraints-20261226.9G52e6Pi"
+(
+    cd "$receipt"
+    echo "e90b9349df45c3ec7ab581613f8c915d05c8025fb0142476af15f31fd4c47e36  SHA256SUMS" | sha256sum --check
+    run_inspection sha256sum --check --quiet SHA256SUMS
+)
+out="$S/pocket"
+run_inspection python -B -m devtools.compare_cdk2_fit_constraints "$study" "$diagnostic" "$out"
+cmp "$out/results.json" "$receipt/editable/results.json"
+run_inspection python -B "$receipt/verify.py" "$study" "$diagnostic" "$out" "$out" > "$out/verification.txt"
+for file in fits.csv rings.csv verification.txt attribution.bib
+do
+    cmp "$out/$file" "$receipt/verify-editable/$file"
+done
+cmp "$out/fits.csv" devguide/evidence/cdk2_fit_constraints_20261226.csv
+cmp "$out/rings.csv" devguide/evidence/cdk2_fit_rings_20261226.csv
+```
+
+Both MolSysMT revisions in the panel setup produced identical
+results, tables and reports. Each capture contained eight Ackredit
+items and twelve uses. Offline BibTeX preserves the version labels.
+The environment was `MolI_dev@3.14`, Python 3.14.10 with the same
+older editable labels and no optional beartype. See `environment.txt`,
+`editable.env`, `pinned.env` and `source-checks.txt` for revisions,
+native library hashes, imports and exact commands. Serial runs used
+CPU 8, one backend thread, nice 19, idle I/O, a 3 GiB address space,
+150/165 CPU seconds, 180 wall seconds and disabled core dumps.
+Observed memory pressure averages and swap use were zero.
+
+All 214 selected tests passed per provider. Full source and
+installed checks remain [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-fitted-positions--2026-12-26).

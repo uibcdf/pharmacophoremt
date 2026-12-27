@@ -1017,3 +1017,33 @@ visible as the four without a close pose in any original search.
 The [local tests](../devtools/tests/scientific/test_cdk2_fit_constraints.py)
 cover the mapping direction, unused hydrogens in the fit, unit
 changes, independent vetoes, disk geometry and corrupted inputs.
+
+At least one [free fit](receptor_ensemble_screening.md#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
+passes both primary checks within 2 Å for ten compounds including
+2A6, N20, 292 and LZ9. In those four compounds the matching rings
+of these passing fits are all farther than 1.5 Å from the disk
+center. The original searches held each selected ring parallel
+to the disk within a 1.5 Å displacement.
+
+## Can parallel rings reach the cutoff?
+
+For all twelve compounds compare the original 1.5 Å center limit
+with the full 4 Å disk radius, keeping the selected ring parallel
+to the disk. Use every starting conformer, ring, mapping and both
+orientations of the plane normal. Start from each ring's first
+oriented placement in the original file. Turn about the disk
+normal in 0.1° steps over a full circle. For each turn choose
+the center displacement minimizing the mapped heavy-atom RMSD
+within each radius. This comparison uses the reference.
+
+Keep the best placement per conformer and radius, its generating
+indices and a lower bound for all intermediate angles. A half-step
+turn moves an atom by at most twice its distance from the ring
+center times the sine of a quarter step. Use the RMS of those
+bounds to bracket the optimum. A grid RMSD ≤2 Å demonstrates
+reachability. A lower bound above 2 Å excludes it within this
+parallel family. Classify a straddling interval as unresolved.
+Verify against all original generated errors and both free and
+rigid fit controls. Test the disk and receptor minima at each
+retained position. A failed clearance there cannot exclude other
+placements. Preserve all search outcomes and inspection choices.

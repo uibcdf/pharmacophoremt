@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## CDK2 fitted positions — 2026-12-26
+
+The [disk and protein comparison](../receptor_ensemble_screening.md#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
+records 214 selected tests per provider at
+`a790813d6bf4de38b5ad50f1845998cf9ffc8815`. Full source and installed
+checks on the final skipped Forgejo revision remain pending. Use
+authorized manual validation or tracked recovery after explicit
+resumption of GitHub access.
+
 ## CDK2 conformer diagnostic — 2026-12-26
 
 The [free fit comparison](../receptor_ensemble_screening.md#cdk2-conformer-results-and-replay--2026-12-26)

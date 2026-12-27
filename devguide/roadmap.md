@@ -66,8 +66,10 @@ all four CMG files. Coverage rises to ten files and close poses
 fall from 18 to 16. On [twelve additional compounds](../docs/content/validation/cdk2_inspection_transfer.md)
 both rules recover the same 11 poses in ten of 48 files. Generation
 misses the 2 Å cutoff in 28 files. The [free fits](receptor_ensemble_screening.md#cdk2-conformer-results-and-replay--2026-12-26)
-find at least two compatible conformers per compound. Next [test
-the disk and protein at those fits](pose_inspection_plan.md#checking-the-disk-and-protein-at-the-free-fits).
+find at least two compatible conformers per compound. The [disk
+and protein checks](receptor_ensemble_screening.md#cdk2-disk-and-protein-at-the-free-fits--2026-12-26)
+leave a close fit for ten compounds, including all four missed
+in every search. Next [test the parallel placement limits](pose_inspection_plan.md#can-parallel-rings-reach-the-cutoff).
 Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
