@@ -1616,3 +1616,17 @@ parallel planes. Require exact agreement on admissions, complete orders,
 tie groups and results. An increase over both references must occur in
 at least two distinct compounds, with positive net file gains against
 each comparator, to support another panel.
+
+#### Inputs admitted for selection
+
+The [input replay](../devtools/check_cdk2_fixed_inputs.py) at `1173710`
+reproduced all decisions and both ordered prefixes in all 48 files.
+The input ledger `baseline/inputs.json` in
+`phmt-cdk2-fixed-20261227.c0VPNsI5` has SHA-256
+`c62e23696325cdc0d419fefb36be321695b89f9dc6cf37ec551af1b232bde66b`. Use
+[MolSysMT](https://git.uibcdf.org/MolI/molsysmt/src/commit/942c8483cfcd63ad5dc864c6caf76323359f27c1)
+for preparation and recognition. The [selection driver](../devtools/compare_cdk2_fixed_sites.py)
+checks this ledger against the archived files and reloads the four native
+queries before applying them. Keep the six orders for every file. The
+`contacts` reference uses the original priorities, decreasing separation
+and index. The `file` and `disk` controls differ only in their tie groups.

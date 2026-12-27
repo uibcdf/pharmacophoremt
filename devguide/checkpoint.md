@@ -4,6 +4,14 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Fixed CDK2 site selection — 2026-12-27
+
+The [input replay](../devtools/check_cdk2_fixed_inputs.py) reproduced the
+48 transfer screens and choices. The [selection driver](../devtools/compare_cdk2_fixed_sites.py)
+implements the [declared controls](pose_inspection_plan.md#fixed-cdk2-rules-before-comparison--2026-12-27).
+Eleven selected tests passed. Freeze the new choices before reading
+reference errors. Keep the native score and earlier clearance decisions.
+
 ## Fixed CDK2 input verification — 2026-12-27
 
 The [rules for the fixed comparison](pose_inspection_plan.md#fixed-cdk2-rules-before-comparison--2026-12-27)
