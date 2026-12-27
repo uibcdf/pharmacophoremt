@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## CDK2 tilt at 96 placements — 2026-12-26
+
+The [tilt comparison](../receptor_ensemble_screening.md#cdk2-tilt-at-96-placements--2026-12-26)
+records focused source validation of the drivers at
+`9eaf256c5a784cf10fa406836a4771e84a7177d9` and separate checks of the
+published tables. The final skipped Forgejo revision still needs
+full source and installed coverage. Use authorized manual validation
+or tracked recovery after explicit resumption of GitHub access.
+
 ## CDK2 parallel ring limits — 2026-12-26
 
 The [parallel comparison](../receptor_ensemble_screening.md#cdk2-parallel-ring-limits--2026-12-26)

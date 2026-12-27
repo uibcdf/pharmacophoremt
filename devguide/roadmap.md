@@ -73,7 +73,11 @@ in every search. With [parallel rings](receptor_ensemble_screening.md#cdk2-paral
 increasing the center limit from 1.5 to 4 Å leaves the same
 33 compatible conformers. 2A6 and N20 require a change in
 orientation with these starting conformers.
-Next [test tilt at 96 placements](pose_inspection_plan.md#does-tilt-help-at-96-placements).
+At [96 placements](receptor_ensemble_screening.md#cdk2-tilt-at-96-placements--2026-12-26),
+the sampled tilts lose three compounds in five choices at 1.5 Å
+and change none at 4 Å. Moving only the center cannot reach 2 Å
+for 2A6, N20 or 292 with these orientations. Next [check turns
+at the sampled centers](pose_inspection_plan.md#can-a-turn-alone-rescue-the-sampled-centers).
 Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·

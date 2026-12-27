@@ -1220,3 +1220,35 @@ the ring and ligand centers at completion of their respective
 stages. Repeat both calculations against the unchanged selection
 and compare all four scientific result files byte for byte.
 Check the two bibliographies separately in a fresh process.
+
+### What the tilted searches recovered
+
+Both providers reproduced the [fixed choices](#tilt-choices-before-crystal-readback--2026-12-26)
+and [measured results](receptor_ensemble_screening.md#cdk2-tilt-at-96-placements--2026-12-26).
+Tilting reduced recovery in five choices from three compounds
+to zero at 1.5 Å. Both wide searches recovered LZ7 and N69.
+Among the four earlier misses, only the parallel direction at
+LZ9 index 7 can reach 2 Å by translation alone. For 292 the
+earlier parallel scan already demonstrated a close placement
+with another turn. Keep the original comparator and public score.
+
+## Can a turn alone rescue the sampled centers?
+
+Use the same 48 files. Keep each selected ring center, plane,
+conformer and atom order fixed. For each placement test the full
+circle about the selected ring normal, including the tilted
+normal when applicable. Compare the original error with the best
+possible error under this turn alone and the existing translation
+bound. Count indices at or below 2 Å under either motion, both
+separately, or neither. Report all compounds and distinguish the
+four earlier misses.
+
+For a fixed atom mapping the squared error is a constant plus
+one cosine and one sine of the turn angle. Recover those terms
+from quarter turns and minimize over the circle and all original
+graph symmetries. Check the unchanged angle against the frozen
+error. Verify minima independently at the resulting coordinates.
+Test the disk and both clearances at retained close minima and
+keep failures visible. Other angles may clear the protein even
+if the minimum fails. This is a reference-guided diagnostic.
+Keep these turns out of the inspection lists.

@@ -4,6 +4,21 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## CDK2 tilt at 96 placements — 2026-12-26
+
+At 1.5 Å, [tilting the rings](../docs/content/validation/cdk2_inspection_transfer.md#does-tilting-the-ring-help-at-96-placements)
+reduced recovery in five choices from three compounds to zero.
+Both 4 Å searches recovered LZ7 and N69. Of the four earlier
+misses only LZ9 can reach 2 Å by translating one of the sampled
+orientations. This diagnostic uses the crystal and ignores
+clearance. Keep the original comparator and public score.
+
+The [replay](receptor_ensemble_screening.md#cdk2-tilt-at-96-placements--2026-12-26)
+checks 4,608 placed structures and their translation bounds.
+All 234 selected tests and five table checks passed per provider.
+Full qualification remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+Next [test a turn at each sampled center](pose_inspection_plan.md#can-a-turn-alone-rescue-the-sampled-centers).
+
 ## CDK2 parallel ring limits — 2026-12-26
 
 The same [33 of 48 conformers](../docs/content/validation/cdk2_inspection_transfer.md#does-a-wider-center-limit-help-parallel-rings)
@@ -14,10 +29,6 @@ compensate for the parallel orientation. The [replay](receptor_ensemble_screenin
 checks 2,096 minima and 4,608 original positions. All 222 selected
 tests passed per provider, plus two offline table checks. Full
 qualification remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
-
-Next [test tilt at 96 placements](pose_inspection_plan.md#does-tilt-help-at-96-placements).
-Keep the reference out of generation and selection. Freeze the
-five choices before measuring recovery.
 
 ## CDK2 disk and protein at the free fits — 2026-12-26
 

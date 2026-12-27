@@ -150,6 +150,16 @@ The [two offline tests](../devtools/tests/scientific/test_cdk2_constraint_tables
 join the conformer, free fit, ring and parallel tables without
 requiring the shared archives.
 
+The [tilt replay](receptor_ensemble_screening.md#cdk2-tilt-at-96-placements--2026-12-26)
+reconstructs all 4,608 placements and both screens, then checks
+every order, RMSD and translation bound. The [placement tests](../devtools/tests/scientific/test_cdk2_tilt.py)
+cover the cone, transformations, short lists and digests. The
+[translation tests](../devtools/tests/scientific/test_cdk2_tilt_centers.py)
+cover projection, graph symmetry, paired inputs and the separate
+attributions. The [five table tests](../devtools/tests/scientific/test_cdk2_tilt_tables.py)
+check the unchanged arm, eligibility, ranks, gains and losses,
+translation limits and reported counts without the shared files.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

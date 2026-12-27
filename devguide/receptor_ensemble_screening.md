@@ -6141,3 +6141,194 @@ controls](../devtools/tests/scientific/test_cdk2_parallel.py).
 The [two offline table checks](../devtools/tests/scientific/test_cdk2_constraint_tables.py)
 also passed. Full source and installed checks remain
 [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-parallel-ring-limits--2026-12-26).
+
+## CDK2 tilt at 96 placements — 2026-12-26
+
+LMMV and dprada maintain the [tilt comparison](../docs/content/validation/cdk2_inspection_transfer.md#does-tilting-the-ring-help-at-96-placements)
+under [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The [second panel](#second-cdk2-panel-results-and-replay--2026-12-26)
+supplied the inputs. The [parallel limits](#cdk2-parallel-ring-limits--2026-12-26)
+motivated the [paired design](pose_inspection_plan.md#does-tilt-help-at-96-placements)
+at `aa3baf199e89b8eee56b95a65065f5f758d3a3c1`. The earlier results
+were known. The [driver](../devtools/compare_cdk2_tilt.py) and
+[six controls](../devtools/tests/scientific/test_cdk2_tilt.py) at
+`c47cf5dfd84dea8835ebab6c79f59d1cd7b9c96f` preceded generation. Revision
+`dd7363d81ca1f36c0b9795ec7b5db6f1d80331ca` fixed the [plan digest and
+choices](pose_inspection_plan.md#tilt-choices-before-crystal-readback--2026-12-26)
+before crystal readback.
+
+### Inputs and comparisons
+
+Use the 12 original oriented files from the transfer comparison.
+Require each to match the prepared file by SHA-256. The original
+arm copies these files and their saved screens. Recompute its
+contact order and compare with the earlier list for every compound.
+The three new files per compound retain the same atom order,
+conformer and selected ring per structure index. MolSysMT rotates
+the ligand about its selected ring center and translates the entire
+ligand to expand offsets. Apply the same rotation at both radii.
+Each search uses 96 placements per compound.
+
+Apply the same native ATP disk to each newly placed ligand and
+measure heavy-atom clearance and donor distances to Glu81 O in
+each protein. Use the original 1.2 Å minimum separation and
+inclusive 2.5 to 3.5 Å donor window. Require primary clearance
+for inspection. Order primary candidates by shared donor, other
+contact, then fallback. Prefer greater minimum distance across
+the two proteins within each group. Resolve exact ties by index.
+
+The [selection table](evidence/cdk2_tilt_choices_20261226.csv)
+retains all 240 places. All 48 contact rankings, screens,
+measurements and exact coordinate digests are in the shared
+archive. The readback checks every file before it loads a
+reference. It transfers the crystal ligand with the Cα fit
+at residues 70 to 100 and measures symmetry-aware heavy-atom
+RMSD at the placed coordinates. The inclusive cutoff is 2 Å.
+
+### Recovery and motion limits
+
+All 48 [results](evidence/cdk2_tilt_20261226.csv) completed.
+At 1.5 Å the number of compounds with a recovery fell from
+five to four before exclusion, four to two after 1HCK and
+three to zero in five choices. At 4 Å both orientations
+recovered three compounds before and after exclusion and
+two in five. Both final lists recovered LZ7 at index 58 and
+N69 at index 76. Only the original lists recovered 09K
+and LZM. No file had a short list. The [144 comparisons](evidence/cdk2_tilt_changes_20261226.csv)
+pair starting indices at each stage for every change in one
+factor. Each compound supplies repeated observations.
+
+The [additional diagnostic](pose_inspection_plan.md#additional-translation-diagnostic-before-readback--2026-12-26)
+and [translation driver](../devtools/compare_cdk2_tilt_centers.py)
+at `ee5affd9e87bdd889b1b51e0d96941c3567c1b4b` preceded readback.
+With orientation and ring fixed, optimize only the center
+displacement. The [translation bounds](evidence/cdk2_tilt_centers_20261226.csv)
+permit 51, 42, 67 and 56 close placements respectively in
+original, tilted, wide and wide tilted order. Those positions
+span nine, eight, nine and eight compounds. The lower errors
+use the reference and omit protein checks. They do not count
+toward recovery.
+
+### Verification and attribution
+
+The separate verifier reads the original mmCIF and CCD files.
+It obtains the disk normal from the eigenvectors of the ATP ring,
+rebuilds the tilt axes by sine and cosine and checks all atoms
+with SciPy rotations. It checks the selected ring geometry and
+graph identity, both nearest distances by spatial trees, donor
+contacts, complete orders and inspection ranks. It independently
+aligns proteins and enumerates graph mappings for all 4,608 errors.
+For the translation bounds it projects each ideal ring center
+onto its allowed ball, translates the entire set of heavy atoms
+and recomputes the minimum over all mappings. All absolute errors
+for coordinates, minimum distances, RMSDs and translation bounds
+were below 2 × 10⁻¹³ Å. All classifications agreed.
+
+The initial readback recorded RDKit alone and the first translation
+capture contained no items. Both original stage outputs, drivers
+and logs remain in `initial/`. The [attribution correction](pose_inspection_plan.md#attribution-check-after-readback--2026-12-26)
+at `9eaf256c5a784cf10fa406836a4771e84a7177d9` records both direct
+MolSysMT operations. The four repeated result files matched
+the initial bytes. For each provider, Ackredit recorded 11 items
+and 15 uses for selection, two items and two uses for readback
+and one item with one use for the translation diagnostic. A
+fresh reader checked the item links and rendered offline BibTeX.
+The deposit identities and acquisition history remain in the
+[panel sources](../tests/data/cdk2_transfer/sources.tsv).
+
+The [placement tests](../devtools/tests/scientific/test_cdk2_tilt.py)
+and [translation tests](../devtools/tests/scientific/test_cdk2_tilt_centers.py)
+ran within the 234 selected tests per provider. All passed, as
+did [five separate table checks](../devtools/tests/scientific/test_cdk2_tilt_tables.py)
+with each provider. Full source and installed coverage remains
+[pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-tilt-at-96-placements--2026-12-26).
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-tilt-20261226.qn1eujxB/SHA256SUMS` (188 files) | `9eadc3eec05ad48d8ae2ebaae0d240878cc1c4d26af7e18b69f1e4d53a40335e` |
+| `editable/freeze/plan.json` and `pinned/freeze/plan.json` | `fcee306de17915514c2cc733f14ef8cb015583d45ca48d014de8b000af75dc3c` |
+| `editable/choices.csv` and `pinned/choices.csv` | `500a2389fab2a9f676bbb6651f775cb960da7341ab916d49ae770107fcbc4b72` |
+| `editable/readback/results.json` and `pinned/readback/results.json` | `fc384a6bd89d74188247f19fbeab41a93d0ab4257cf97711e4d6cc20ea53c32f` |
+| `editable/centers/results.json` and `pinned/centers/results.json` | `4616b839dff5fb7328ff80838fe597e3eb2d3f7ec64964435d4603ca9d98ad3d` |
+| `verify-editable/tilt.csv` and `verify-pinned/tilt.csv` | `4fa44d5ba5b6d4fddb8daa6cbbbb372b73314fca420e051c33274ef2c0766f55` |
+| `verify-editable/changes.csv` and `verify-pinned/changes.csv` | `22f68441d2b7b91e5293f9471564a810ebac986302fc382fd5c61e2d75fe538c` |
+| `verify-editable/centers.csv` and `verify-pinned/centers.csv` | `aa437db892bd0ba46a2b1776c5602460fe2008989c3fcfe82cb900896c56840c` |
+| `choices.py` | `6d7982d78567985336323b9168f0026f065ac4ed90478567ef30093e36affd0e` |
+| `verify.py` | `c8189d717e57f6abb6b505268f7d6194f41d33285e46a379d771e7914e638d65` |
+
+### Replaying the tilt comparison
+
+Start with fresh scratch `S`, the thread and resource settings
+and the verified transfer archive in the [second panel setup](#replaying-the-second-panel).
+Use the checked shared selection to repeat the calculation below.
+For full generation, run the longer selection step shown after
+this block in a new directory. The original pre-readback route
+checks only the transfer manifest and required selection inputs
+until both selections are fixed.
+
+```bash
+study="$PHMT_DATA_ROOT/phmt-cdk2-transfer-20261226.Pkb6jSRn"
+receipt="$PHMT_DATA_ROOT/phmt-cdk2-tilt-20261226.qn1eujxB"
+(
+    cd "$receipt"
+    echo "9eadc3eec05ad48d8ae2ebaae0d240878cc1c4d26af7e18b69f1e4d53a40335e  SHA256SUMS" | sha256sum --check
+    run_inspection sha256sum --check --quiet SHA256SUMS
+)
+out="$S/tilt"
+mkdir "$out"
+ln -s "$receipt/editable/freeze" "$out/freeze"
+run_inspection python -B "$receipt/choices.py" "$study" "$out/freeze" "$out/choices.csv" > "$out/choices.txt"
+cmp "$out/choices.csv" devguide/evidence/cdk2_tilt_choices_20261226.csv
+cmp "$out/choices.txt" "$receipt/editable/choices.txt"
+run_inspection python -B -m devtools.compare_cdk2_tilt readback "$study" "$out/readback" \
+    --selection "$out/freeze" --digest fcee306de17915514c2cc733f14ef8cb015583d45ca48d014de8b000af75dc3c
+cmp "$out/readback/results.json" "$receipt/editable/readback/results.json"
+run_inspection python -B -m devtools.compare_cdk2_tilt_centers "$study" "$out" "$out/centers" \
+    --selection-digest fcee306de17915514c2cc733f14ef8cb015583d45ca48d014de8b000af75dc3c \
+    --digest fc384a6bd89d74188247f19fbeab41a93d0ab4257cf97711e4d6cc20ea53c32f
+cmp "$out/centers/results.json" "$receipt/editable/centers/results.json"
+run_inspection python -B "$receipt/verify.py" "$study" "$out" "$out" > "$out/verification.txt"
+for file in tilt.csv changes.csv centers.csv centers.bib verification.txt freeze.bib readback.bib
+do
+    cmp "$out/$file" "$receipt/verify-editable/$file"
+done
+cmp "$out/tilt.csv" devguide/evidence/cdk2_tilt_20261226.csv
+cmp "$out/changes.csv" devguide/evidence/cdk2_tilt_changes_20261226.csv
+cmp "$out/centers.csv" devguide/evidence/cdk2_tilt_centers_20261226.csv
+```
+
+The following command regenerates the full selection. The
+`run_panel` limits are those of the [panel preparation](#replaying-the-second-panel).
+Compare the plan and all four ordered ledgers. H5MSM container
+bytes can depend on creation metadata. The plan binds the
+full-precision coordinates and retains the graph identity.
+
+```bash
+run_panel python -B -m devtools.compare_cdk2_tilt select "$study" "$S/regenerated"
+cmp "$S/regenerated/plan.json" "$receipt/editable/freeze/plan.json"
+for arm in original tilt wide wide_tilt
+do
+    cmp "$S/regenerated/$arm/orders.json" "$receipt/editable/freeze/$arm/orders.json"
+done
+```
+
+Use the same `MolI_dev@3.14` setup and MolSysMT revisions as
+the [panel replay](#replaying-the-second-panel). Python was
+3.14.10. The editable labels predate their source revisions and
+optional beartype was absent. See `source-checks.txt` for exact
+commands, `environment.txt` for revisions, native hashes and
+limits, and `editable.env` and `pinned.env` for import origins.
+Both providers produced identical plans, orders, scientific
+results, tables and verification reports. Offline bibliographies
+preserve each provider's version label.
+
+Serial runs used CPU 8, one backend thread, nice 19, idle I/O,
+a 3 GiB address space and disabled core dumps. Selection used
+440/475 CPU seconds and 540 wall seconds as limits. The other
+checks used 150/165 CPU seconds and 180 wall seconds. Observed
+pressure averages and swap use were zero. This comparison did
+not measure performance, binding or activity.
+
+The active replay from the shared selection reproduced the
+choices, measured errors, bounds, tables, verification report
+and three bibliographies byte for byte.

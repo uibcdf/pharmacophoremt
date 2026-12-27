@@ -223,6 +223,74 @@ use the reference ligand. The original searches reached the cutoff
 for 17 of the 33 conformers. The other 16 illustrate room to improve
 sampling under the original constraints.
 
+## Does tilting the ring help at 96 placements?
+
+**With the 1.5 Å center limit, tilting reduced the number of
+compounds recovered in five choices from three to zero.** With
+the 4 Å limit, both orientations recovered the same two compounds.
+None of the four searches recovered 2A6, N20, 292 or LZ9 even
+before exclusions.
+
+We kept the starting conformer and selected ring at each index.
+For the tilted placements we rotated the ligand about the ring
+center, sampling directions within the 30° disk tolerance. For
+the wider search we multiplied each displacement from the disk
+center by 4/1.5. We used the same tilt at both radii and kept the
+contacts-first inspection rule. The [frozen lists](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/dd7363d81ca1f36c0b9795ec7b5db6f1d80331ca/devguide/evidence/cdk2_tilt_choices_20261226.csv)
+preceded reference evaluation. Each row covers 12 compounds,
+1,152 placements and 60 choices. Each pair of counts gives
+**compounds with a recovery / positions within 2 Å**.
+
+| Center limit and orientation | Passed 1HCK | Generated | After 1HCK | In five | Compounds recovered in five |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1.5 Å, parallel | 332 | 5 / 14 | 4 / 11 | 3 / 3 | 09K, LZM, N69 |
+| 1.5 Å, tilted | 289 | 4 / 9 | 2 / 7 | 0 / 0 | None |
+| 4 Å, parallel | 222 | 3 / 3 | 3 / 3 | 2 / 2 | LZ7, N69 |
+| 4 Å, tilted | 187 | 3 / 3 | 3 / 3 | 2 / 2 | LZ7, N69 |
+
+All 4,608 placements matched the disk. Every list had five
+choices. At 1.5 Å, tilting left seven close placements after
+the protein check. The only close **09K** position ranked
+seventh and the first of six close **LZM** positions ranked
+eighth. The closest LZM pose improved from 0.383 to 0.368 Å
+but moved from third to fourteenth. The sole close **N69**
+position after tilting failed the protein check.
+
+At 4 Å, **LZ7** index 58 ranked first with either orientation.
+**N69** index 76 ranked first with a parallel ring and fourth
+with a tilted ring. **LZM** index 48 passed the protein check
+but ranked 25th and 28th. The [per-compound results](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_tilt_20261226.csv)
+and [gains and losses](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_tilt_changes_20261226.csv)
+show which starting indices changed status at each stage.
+
+### Can a different center rescue the four misses?
+
+After measuring recovery we allowed each placed ligand to
+translate to its best position within the same center limit.
+We kept its orientation and selected ring fixed. This calculation
+uses the crystal coordinates and ignores protein clearance.
+It gives the lowest possible RMSD in Å for those 96 orientations.
+
+| Compound | 1.5 Å, parallel | 1.5 Å, tilted | 4 Å, parallel | 4 Å, tilted |
+| --- | ---: | ---: | ---: | ---: |
+| 2A6 | 2.535 | 2.446 | 2.415 | 2.434 |
+| N20 | 2.442 | 2.572 | 2.050 | 2.473 |
+| 292 | 2.270 | 2.371 | 2.270 | 2.371 |
+| LZ9 | 1.733 | 2.292 | 1.719 | 2.071 |
+
+**LZ9** has one such orientation within 2 Å, at parallel index 7.
+Its actual RMSD was 2.779 Å at the smaller radius and 4.268 Å
+at the larger radius. Changing the center could help here.
+For **292**, the earlier parallel scan reached 1.922 Å with a
+different turn. For **2A6 and N20**, the tilted free fits pass
+the primary checks, but the sampled orientations still miss.
+
+These [translation limits](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_tilt_centers_20261226.csv)
+and the [independent reconstruction](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#cdk2-tilt-at-96-placements--2026-12-26)
+apply to this panel and this deterministic schedule. The results
+give no reason to replace all parallel placements with these
+tilted ones. Other angular schedules remain untested.
+
 ## How to interpret this comparison
 
 We retained twelve of 24 candidates from the [PDB archive](https://www.rcsb.org/pages/policies).

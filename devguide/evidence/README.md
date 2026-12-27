@@ -1,5 +1,29 @@
 # Local scientific evidence
 
+## CDK2 tilt at 96 placements — 2026-12-26
+
+Join the [choices fixed before readback](cdk2_tilt_choices_20261226.csv),
+[recoveries](cdk2_tilt_20261226.csv) and [translation limits](cdk2_tilt_centers_20261226.csv)
+by compound and placement. The original and tilted searches use
+the 1.5 Å center limit. The wide and wide tilted searches use
+4 Å. Each has the same 96 starting indices. `exact_sha256` covers
+the full ordered coordinates in Å as little-endian float64.
+Indices count from zero. Ranks start at one and `-` denotes an
+empty index list or missing rank.
+
+`generated`, `eligible` and `contact_first` describe the original
+96 positions, the primary pool and the five inspection choices
+within each search. `first_eligible_rank` gives the first recovery
+in the complete inspection order. The [paired changes](cdk2_tilt_changes_20261226.csv)
+record gains, losses and retained starting indices at each stage.
+`coverage_delta` is the change in whether a compound had any
+recovery. Coordinates can differ at the same index.
+
+`possible_indices` records where a translation could reach 2 Å
+with the same ring, orientation and radius. These bounds use the
+crystal and omit clearance. The [replay](../receptor_ensemble_screening.md#cdk2-tilt-at-96-placements--2026-12-26)
+includes the measured positions and unrounded bounds.
+
 ## CDK2 parallel ring limits — 2026-12-26
 
 The [96 rows](cdk2_parallel_20261226.csv) pair each compound and
