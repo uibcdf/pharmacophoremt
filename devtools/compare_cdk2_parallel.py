@@ -169,6 +169,14 @@ def _compound(
     }
 
 
+def _oriented(study, source, code):
+    """Read the original oriented poses, after the initial InChIKey file."""
+    name = f"freeze/original/{code}.h5msm"
+    if source[name] != source[f"prepared/{code}.h5msm"]:
+        raise ValueError(f"Changed oriented placements for {code}")
+    return msm.h5msm.read(cdk._checked(study / name, source[name]))
+
+
 def _diagnose(study, diagnostic):
     source = fixed._pins(study, conformers._MANIFEST)
     fits = fixed._pins(diagnostic, fixed._FITS)
@@ -209,8 +217,7 @@ def _diagnose(study, diagnostic):
             or fit["prepared_file"] != diagnostics[code]["prepared"]["file"]
         ):
             raise ValueError(f"Changed reference or ligand for {code}")
-        name = "prepared/" + fit["prepared_file"]
-        system = msm.h5msm.read(cdk._checked(study / name, source[name]))
+        system = _oriented(study, source, code)
         target = prior._read_length(ref["aligned_coordinates"], "coordinates")
         rows[code] = _compound(
             system,

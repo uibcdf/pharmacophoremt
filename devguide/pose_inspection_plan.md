@@ -1074,3 +1074,10 @@ along those axes, then by the first angle. Keep the winning
 coordinates in conformer and radius order. Check both proteins
 even for positions outside the cutoff. The [local controls](../devtools/tests/scientific/test_cdk2_parallel.py)
 include a known optimum halfway between two angles across 360°.
+
+The orientation guard stopped the first attempt at `d8c205c` before
+any scan. The InChIKey file in the fit metadata precedes ring
+orientation. Use `freeze/original/<compound>.h5msm` and require
+its pinned digest to equal that of `prepared/<compound>.h5msm`.
+Check the starting planes again with the same tolerance. The
+earlier rigid fits allow any starting orientation.

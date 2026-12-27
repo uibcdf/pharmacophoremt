@@ -138,6 +138,22 @@ def test_disk_screen_and_two_proteins_use_each_actual_witness():
         study._bases(series, dict(schedule, ring_index_by_pose=[0]), normal)
 
 
+def test_original_oriented_poses_must_match_prepared_copy(tmp_path, monkeypatch):
+    from hashlib import sha256
+
+    name = "freeze/original/DTQ.h5msm"
+    path = tmp_path / name
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"oriented")
+    pin = sha256(path.read_bytes()).hexdigest()
+    pins = {name: pin, "prepared/DTQ.h5msm": pin}
+    monkeypatch.setattr(msm.h5msm, "read", lambda file: file)
+    assert study._oriented(tmp_path, pins, "DTQ") == path
+    pins[name] = "changed"
+    with pytest.raises(ValueError, match="oriented"):
+        study._oriented(tmp_path, pins, "DTQ")
+
+
 def test_reject_unverified_panel(tmp_path):
     (tmp_path / "SHA256SUMS").write_text("changed\n")
     with pytest.raises(ValueError, match="digest|SHA|checksum"):
