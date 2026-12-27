@@ -76,8 +76,8 @@ orientation with these starting conformers.
 At [96 placements](receptor_ensemble_screening.md#cdk2-tilt-at-96-placements--2026-12-26),
 the sampled tilts lose three compounds in five choices at 1.5 Å
 and change none at 4 Å. Moving only the center cannot reach 2 Å
-for 2A6, N20 or 292 with these orientations. Next [check turns
-at the sampled centers](pose_inspection_plan.md#can-a-turn-alone-rescue-the-sampled-centers).
+for 2A6, N20 or 292 with these orientations. The [turn diagnostic](pose_inspection_plan.md#turn-comparison-protocol--2026-12-27)
+is ready for a paired comparison at the sampled centers.
 Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·

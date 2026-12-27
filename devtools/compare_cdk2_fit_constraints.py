@@ -98,6 +98,13 @@ def _protein(xyz, protein, disk, close):
 def _screen(system, xyz, n_maps, evaluator):
     """Use the archived topology and a new structure index per fitted mapping."""
     indices = np.repeat(np.arange(conformers._N), n_maps).tolist()
+    return _screen_indices(system, xyz, indices, evaluator)
+
+
+def _screen_indices(system, xyz, indices, evaluator):
+    """Test fitted positions in the supplied order, preserving the source series."""
+    if not len(indices) or len(xyz) != len(indices):
+        raise ValueError("Expected one fitted position per selected structure")
     series = msm.extract(system, structure_indices=indices)
     msm.set(series, coordinates=cdk._angstrom(xyz))
     msm.set(series, structure_id=list(map(str, range(len(indices)))))

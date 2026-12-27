@@ -15,6 +15,14 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## CDK2 turns at frozen centers — 2026-12-27
+
+The [turn comparison](../pose_inspection_plan.md#turn-comparison-protocol--2026-12-27)
+uses focused tests and retrospective measurements. The skipped
+Forgejo revisions require full source and installed checks through
+authorized manual validation or tracked recovery after explicit
+resumption of GitHub access.
+
 ## CDK2 tilt at 96 placements — 2026-12-26
 
 The [tilt comparison](../receptor_ensemble_screening.md#cdk2-tilt-at-96-placements--2026-12-26)

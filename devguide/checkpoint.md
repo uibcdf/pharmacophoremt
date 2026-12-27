@@ -4,6 +4,15 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## CDK2 turns at frozen centers — 2026-12-27
+
+The [turn diagnostic](pose_inspection_plan.md#turn-comparison-protocol--2026-12-27)
+and eight controls are ready. All 22 focused tests passed with
+the editable provider, including the earlier fit and parallel
+screens. The 48 files still need measurement, independent replay
+and a second provider. Keep the inspection choices unchanged.
+Full validation remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
 ## CDK2 tilt at 96 placements — 2026-12-26
 
 At 1.5 Å, [tilting the rings](../docs/content/validation/cdk2_inspection_transfer.md#does-tilting-the-ring-help-at-96-placements)
@@ -17,7 +26,6 @@ The [replay](receptor_ensemble_screening.md#cdk2-tilt-at-96-placements--2026-12-
 checks 4,608 placed structures and their translation bounds.
 All 234 selected tests and five table checks passed per provider.
 Full qualification remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
-Next [test a turn at each sampled center](pose_inspection_plan.md#can-a-turn-alone-rescue-the-sampled-centers).
 
 ## CDK2 parallel ring limits — 2026-12-26
 

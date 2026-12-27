@@ -1252,3 +1252,43 @@ Test the disk and both clearances at retained close minima and
 keep failures visible. Other angles may clear the protein even
 if the minimum fails. This is a reference-guided diagnostic.
 Keep these turns out of the inspection lists.
+
+### Turn comparison protocol — 2026-12-27
+
+The [driver](../devtools/compare_cdk2_turns.py) reads three
+pinned manifests for the [transfer panel](receptor_ensemble_screening.md#second-cdk2-panel-results-and-replay--2026-12-26),
+[conformer fits](receptor_ensemble_screening.md#cdk2-conformer-results-and-replay--2026-12-26)
+and [paired tilt searches](receptor_ensemble_screening.md#cdk2-tilt-at-96-placements--2026-12-26).
+Use the same archived editable input bytes with each provider.
+Check the frozen plan, choices, atom and structure order, coordinates,
+reference identities and prior errors before interpreting any results.
+
+For each of 96 indices in each file use the centroid and signed
+least-squares normal of its scheduled ring from MolSysMT. Evaluate
+the mean squared heavy-atom error at 0°, 90°, 180° and 270° for
+each archived graph permutation. For samples `q0` through `q3`,
+let `c = (q0 + q2) / 2`, `a = (q0 - q2) / 2` and
+`b = (q1 - q3) / 2`. The minimum of
+`c + a cos(t) + b sin(t)` is `c - hypot(a, b)`.
+Use `atan2(-b, -a)` in radians, zero for a constant error and
+the first mapping in archive order for an exact tie. Apply
+the winning turn to all atoms. Recompute the unrounded RMSD
+from those coordinates. Check the predicted squared error within
+1e-10 Å² and the starting and free-fit bounds within 1e-8 Å.
+
+Use 2 Å inclusively. Partition each file into turn alone,
+translation alone, either independently, and neither. Compare
+before any protein checks. At each qualifying turn minimum test
+the original 4 Å ATP disk and the 1.2 Å heavy-atom clearance
+independently in 1HCK and 1HCL. Keep both nearest pairs and
+the matched ring, which can differ from the rotation ring.
+A file with zero qualifying turns has no minimum to screen.
+Do not count a missing screen as evidence of clearance.
+
+Verify each minimum independently by projecting centered probe
+and target vectors perpendicular to the ring axis and maximizing
+their correlation. Check the resulting coordinates, RMSDs and
+nearest distances within 1e-8 Å, and require exact agreement on
+cutoff membership and group indices. Keep this retrospective
+diagnostic separate from pose generation, contact order and the
+public score.
