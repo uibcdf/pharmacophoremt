@@ -56,8 +56,11 @@ turning the ligands at fixed ring centers recovers OLO twice, outside
 the five choices. Combining both motions improves coverage before
 inspection but recovers only CMG within five. [Breaking ties by distance](receptor_ensemble_screening.md#contact-tie-results-and-replay--2026-12-26)
 increases the number of close poses inspected. Coverage stays at
-nine of 16 files. Next [isolate contact priority](pose_inspection_plan.md#isolating-contact-priority)
-by comparing the same file and distance orders without contact groups.
+nine of 16 files. [Removing contact priority](receptor_ensemble_screening.md#contact-priority-results-and-replay--2026-12-26)
+reduces coverage to six files in file order and eight by separation.
+Separation alone reaches turned OLO and NW1 with both motions while
+missing CMG in every search. Next [divide the five places](pose_inspection_plan.md#sharing-five-choices-between-poses-with-and-without-contacts)
+between poses with and without contacts and check all six splits.
 Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·

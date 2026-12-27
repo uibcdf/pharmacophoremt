@@ -1,5 +1,24 @@
 # Local scientific evidence
 
+## Removing CDK2 contact priority — 2026-12-26
+
+The [128 paired rows](cdk2_contact_priority_20261226.csv) compare
+each priority with the ungrouped order for the same placement,
+compound, ordering criterion and inspection budget. The ungrouped
+values repeat for both priorities. Count them once per file,
+ordering criterion and budget. First recovery ranks start at one
+in the complete order. `none` means no eligible pose is within 2 Å.
+Indices start at zero. Best RMSDs and hit counts use the prefix only.
+
+Read changes from grouped to ungrouped. Coverage increases by one
+when a file gains its first hit and decreases by one when it loses
+its last. Incoming and outgoing entries include every substitution.
+Gains and losses include only recovered poses. A dash means an empty
+set. The suffix after each index identifies a donor shared by both
+proteins (`common`), any other qualifying contact (`other`) or no
+contact (`fallback`). The [replay](../receptor_ensemble_screening.md#contact-priority-results-and-replay--2026-12-26)
+reconstructs each row.
+
 ## CDK2 tie breaks within contact groups — 2026-12-26
 
 The [paired results](cdk2_contact_ties_20261226.csv) have one row

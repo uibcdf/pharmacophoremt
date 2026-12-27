@@ -5333,3 +5333,158 @@ was absent. Heavy tasks ran serially on CPU 8 with one backend thread,
 nice 19, idle I/O and the limits above. Observed pressure averages
 and swap use were zero. Full source and installed coverage remain
 [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-contact-ties--2026-12-26).
+
+## Contact priority results and replay — 2026-12-26
+
+LMMV and dprada maintain this comparison under
+[Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The [protocol](pose_inspection_plan.md#isolating-contact-priority)
+at `03c9579a15856d77edba5531dad710edd244dbed` fixes the two orders
+and budgets. The [driver](../devtools/compare_cdk2_contact_priority.py)
+and [choices](pose_inspection_plan.md#ungrouped-choices-before-readback--2026-12-26)
+at `46dd14b9d30e190b2c73cfd265a55bafe604695f` precede the new readback.
+The crystal outcomes were already known from the prior experiments.
+The original molecular inputs and attributions remain in the
+[placement study](#fixed-budget-results-and-replay--2026-12-26).
+
+### Which files gain or lose coverage?
+
+Keep all 611 primary matches. Of these, 45 are within 2 Å of the
+crystal, distributed across 14 of the 16 files. Compare structure
+index and decreasing minimum separation across 1HCK and 1HCL.
+Keep the secondary minimum even when 1HCL rejects a pose. Resolve
+exact ties by structure index. Each row gives the effect of
+**removing** a priority at the same budget and ordering criterion.
+Count each ungrouped result once per file, order and budget.
+
+| Order | Priority removed | Choices per file | Covered files before → after | Files gained / lost | Close poses before → after | Close poses gained / lost |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| File | Shared | 1 | 4 → 4 | 0 / 0 | 4 → 4 | 0 / 0 |
+| File | Either | 1 | 4 → 4 | 0 / 0 | 4 → 4 | 0 / 0 |
+| Separation | Shared | 1 | 5 → 3 | 1 / 3 | 5 → 3 | 1 / 3 |
+| Separation | Either | 1 | 5 → 3 | 1 / 3 | 5 → 3 | 1 / 3 |
+| File | Shared | 5 | 9 → 6 | 2 / 5 | 12 → 6 | 2 / 8 |
+| File | Either | 5 | 9 → 6 | 2 / 5 | 10 → 6 | 2 / 6 |
+| Separation | Shared | 5 | 9 → 8 | 3 / 4 | 18 → 14 | 8 / 12 |
+| Separation | Either | 5 | 9 → 8 | 2 / 3 | 17 → 14 | 7 / 10 |
+
+With separation alone, the first choice gains NW1 with both motions
+and loses ZIP after turning, shifting or both. At five choices the
+[worked case](../docs/content/validation/cdk2_pose_inspection.md#what-if-we-remove-contact-priority)
+traces the gains in NW1 and OLO and the losses in CMG. Compared
+with pooled contacts, turned NW1 already recovered and shifted CMG
+already missed. In file order, removing either priority gains turned
+and combined NW1 but loses original and shifted NW1 plus original,
+turned and shifted ZIP. The first choice still recovers only CMG.
+
+At five choices the [paired rows](evidence/cdk2_contact_priority_20261226.csv)
+also show how substitutions affect the best RMSD and the first
+recovery rank in the complete order. The last two columns give
+counts of files in which the value improves, stays fixed or worsens.
+Both unavailable ranks count as unchanged.
+
+| Order | Priority removed | Poses exchanged | Incoming without contact | Outgoing with common donor | Best RMSD, better / same / worse | First rank, earlier / same / later |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| File | Shared | 55 | 53 | 52 | 5 / 5 / 6 | 4 / 6 / 6 |
+| File | Either | 53 | 53 | 39 | 6 / 5 / 5 | 5 / 6 / 5 |
+| Separation | Shared | 48 | 46 | 45 | 5 / 4 / 7 | 4 / 4 / 8 |
+| Separation | Either | 46 | 46 | 40 | 5 / 5 / 6 | 3 / 5 / 8 |
+
+Every lost recovery had a common donor. Seven of eight recoveries
+gained by removing shared priority in separation order lacked a
+contact. The eighth, turned NW1 index 37, had a contact in 1HCK
+alone. These repeated searches on four known compounds motivate a
+[check of all six allocations](pose_inspection_plan.md#sharing-five-choices-between-poses-with-and-without-contacts)
+between contacts and the remaining poses. Public scoring is unchanged.
+
+### Verification and retained evidence
+
+Selection reads only the pinned [contact orders](#contact-tie-results-and-replay--2026-12-26)
+and their upstream plan, manifest and screens. Stable grouping
+reproduces all 64 earlier orders and their prefixes. Readback checks
+the digest, reconstructs the selections and pairs each crystal file
+with its source. Every grouped recovery matches the earlier result.
+
+The placement and tie verifiers replayed their checks of 1,536
+RMSDs, 3,072 receptor decisions and 3,072 minima. The new verifier
+independently reconstructs the three priorities from both donor
+lists, orders the poses directly from both receptor minima and checks
+96 orders, 192 prefixes and 128 paired comparisons. The
+[six offline tests](../devtools/tests/scientific/test_cdk2_contact_priority.py)
+include changed inputs, short lists, exact ties, alternate units and
+substitutions that preserve coverage.
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-cdk2-priority-20261226.H3pjPWdQ/SHA256SUMS` (29 files) | `2240a4a926b82962f221102bad3d25e2a4b8fd75d625606a40ae50a1da6a4651` |
+| `orders.json` | `b2e4cc6c0427d16215b4e44cd05f5cb0a245c1ceef0b415002ab5147ec11181e` |
+| `results.json` | `5dce387a71772136b237935c453567897c333c25b062a5b7b30fbf3fc318162a` |
+| `priority.csv` | `69d56ff50b6659c6c62232d8e7d9d81de16bcaf2470e91774e8b8c49a3da1151` |
+| `verify.py` | `b5afff6edbd4fe16376480cea5d386a4a1f5b7c1b53d8129e5c5c1eebe1241e7` |
+
+From the checkout root on Ixtlilton use `MolI_dev@3.14` and set
+`scratch` to a fresh absolute directory. Check CPU availability
+and memory pressure first. Orders, results, the three verification
+reports and all three tables replayed byte for byte.
+
+```bash
+set -eu
+data=/fast_data_2/MolI/pharmacophoremt/local_data
+study="$data/phmt-cdk2-priority-20261226.H3pjPWdQ"
+(
+    cd "$study"
+    echo "2240a4a926b82962f221102bad3d25e2a4b8fd75d625606a40ae50a1da6a4651  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export BLIS_NUM_THREADS=1 RAYON_NUM_THREADS=1 NUMBA_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export MALLOC_ARENA_MAX=2 PYTHONDONTWRITEBYTECODE=1
+run_inspection() {
+    timeout -k 5s 180s taskset -c 8 nice -n 19 ionice -c 3 \
+        prlimit --as=3221225472:3221225472 --cpu=150:165 --core=0:0 -- "$@"
+}
+out="${scratch:?}/priority"
+mkdir "$out"
+run_inspection python -B -m devtools.compare_cdk2_contact_priority select "$data" "$out/orders.json"
+cmp "$out/orders.json" "$study/orders.json"
+run_inspection python -B -m devtools.compare_cdk2_contact_priority readback "$data" "$out/results.json" \
+    --selection "$out/orders.json" --digest b2e4cc6c0427d16215b4e44cd05f5cb0a245c1ceef0b415002ab5147ec11181e
+cmp "$out/results.json" "$study/results.json"
+prior="$data/phmt-cdk2-placement-20261226.OE656XVP"
+(
+    cd "$prior"
+    echo "ae6cdb730651ff2113f2f1574f442ce382ee570e5802d63a081693a066041d58  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+mkdir "$out/placement"
+ln -s "$prior/freeze" "$prior/readback" "$out/placement/"
+run_inspection python -B "$prior/verify.py" "$data" "$out/placement" > "$out/placement/verification.txt"
+cmp "$out/placement/recovery.csv" "$prior/recovery.csv"
+cmp "$out/placement/verification.txt" "$prior/verification.txt"
+ties="$data/phmt-cdk2-ties-20261226.fBS8KRnc"
+(
+    cd "$ties"
+    echo "f4c1b82c3c6b1fe8ff190074afbff51a38d4ca546c51a62b6ada82ceb10dc944  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+mkdir "$out/prior-ties"
+ln -s "$ties/orders.json" "$ties/results.json" "$out/prior-ties/"
+run_inspection python -B "$ties/verify.py" "$data" "$out/prior-ties" > "$out/prior-ties/verification.txt"
+cmp "$out/prior-ties/verification.txt" "$ties/verification.txt"
+cmp "$out/prior-ties/ties.csv" "$ties/ties.csv"
+run_inspection python -B "$study/verify.py" "$data" "$out" > "$out/verification.txt"
+cmp "$out/verification.txt" "$study/verification.txt"
+cmp "$out/priority.csv" "$study/priority.csv"
+cmp "$out/priority.csv" devguide/evidence/cdk2_contact_priority_20261226.csv
+```
+
+Active MolSysMT `942c8483cfcd63ad5dc864c6caf76323359f27c1` and
+isolated `cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09` gave identical
+orders and results. All 188 selected tests passed with each. See
+`source-checks.txt`, `environment.txt` and both provider logs for
+selectors, native hashes and import origins. Python was 3.14.10.
+Editable version labels predate the sources and optional beartype
+was absent. Checks ran serially on CPU 8, one backend thread, nice
+19, idle I/O and the limits above. Observed memory pressure averages
+and swap use were zero. Full source and installed checks remain
+[pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#cdk2-contact-priority--2026-12-26).

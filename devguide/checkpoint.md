@@ -4,6 +4,24 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## CDK2 contact priority — 2026-12-26
+
+With five choices per file, [separation alone](../docs/content/validation/cdk2_pose_inspection.md#what-if-we-remove-contact-priority)
+recovers turned NW1, turned OLO and NW1 with both motions but loses
+all four CMG files relative to shared donor priority. Coverage falls
+from nine to eight of 16 files and recoveries from 18 to 14 of 80
+choices. In file order, coverage falls from nine to six. These
+searches reuse four compounds. Public scoring is unchanged.
+
+The [independent replay](receptor_ensemble_screening.md#contact-priority-results-and-replay--2026-12-26)
+verified all 611 matches and [128 paired comparisons](evidence/cdk2_contact_priority_20261226.csv).
+All 188 selected tests passed with each provider. Full qualification
+remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+Next [divide the five choices](pose_inspection_plan.md#sharing-five-choices-between-poses-with-and-without-contacts)
+between poses with and without contacts. Measure all six splits
+uniformly across files.
+
 ## CDK2 contact ties — 2026-12-26
 
 In the [tie-break study](../docs/content/validation/cdk2_pose_inspection.md#can-a-different-tie-break-rescue-missed-poses),
@@ -18,9 +36,8 @@ recomputes all 3,072 minima and [64 paired comparisons](evidence/cdk2_contact_ti
 All 182 focused tests passed with each provider. Full qualification
 is [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
-Next [isolate contact priority](pose_inspection_plan.md#isolating-contact-priority)
-by comparing both orderings on the same primary matches without
-grouping them by contact.
+The [contact priority comparison](#cdk2-contact-priority--2026-12-26)
+removes grouping from both orders on the same primary matches.
 
 ## CDK2 at 96 placements per compound — 2026-12-26
 

@@ -698,7 +698,7 @@ all four recoveries lie behind six contacts under either rule.
 
 ## Isolating contact priority
 
-Next remove the contact priority while keeping the same 611 primary
+Remove the contact priority while keeping the same 611 primary
 matches in the same 16 files. Create two complete orders per file,
 one by structure index and one by decreasing minimum separation
 across both proteins with structure index for exact ties. Use the
@@ -751,3 +751,31 @@ pose within 2 Å and loses it in the reverse case. Count individual
 recoveries entering or leaving the prefix even when coverage stays
 fixed. Record the first recovery rank in the complete order, with
 no rank if every eligible pose misses.
+
+The [paired results](receptor_ensemble_screening.md#contact-priority-results-and-replay--2026-12-26)
+show that separation alone gains turned OLO and NW1 with both
+motions. It loses every CMG file relative to shared priority.
+
+## Sharing five choices between poses with and without contacts
+
+Next measure how many of the five places each group needs. Keep
+the same 611 primary matches, contacts and two ordering criteria.
+For each file separate all qualifying contacts from poses without
+contacts. Order the contacts by either existing priority, and keep
+the same file or separation order within groups.
+
+For each fixed number of contact places from zero through five,
+take that many contacts and fill the remaining places with poses
+without contacts. When either list runs short, transfer its unused
+places to the other list. Record requested and actual group sizes,
+the five distinct indices and the substitutions relative to taking
+contacts first. Five requested contacts must reproduce the existing
+grouped choices. Zero requests all five from the group without
+contacts, which differs from ignoring the groups.
+
+Freeze the full set of choices before reading crystal errors. Report
+coverage, counts within 2 Å, best RMSD and recovered indices gained
+and lost for every split in every file. Compare each fixed split
+across all files. Do not select a split per compound using the known
+errors. This is a sensitivity check on four compounds. A proposed
+rule would need a separate panel before adoption.

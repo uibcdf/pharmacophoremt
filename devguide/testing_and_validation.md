@@ -101,6 +101,14 @@ cover exact ties, secondary vetoes, alternate units, empty groups,
 short lists, substitutions with equal counts and altered inputs.
 They compare achievable count and rank bounds with explicit permutations.
 
+The [contact priority replay](receptor_ensemble_screening.md#contact-priority-results-and-replay--2026-12-26)
+checks that stable grouping of each ungrouped order recovers the
+earlier lists in full. It verifies 96 orders, 192 prefixes and 128
+paired comparisons. The [six offline tests](../devtools/tests/scientific/test_cdk2_contact_priority.py)
+exercise exact and near ties in alternate units, empty and short
+lists, changes in coverage, substitutions at equal counts, altered
+order tails, overlapping groups and selection checks before readback.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

@@ -256,6 +256,51 @@ The [frozen choices](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/83ca
 and [verification and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#contact-tie-results-and-replay--2026-12-26)
 give both inspection budgets, substitutions and attainable ranges.
 
+## What if we remove contact priority?
+
+**Ordering by separation alone recovered turned OLO and NW1 with
+both motions. It also missed CMG in every search.** The 611 eligible
+poses stayed fixed. We removed the contact groups and applied the
+same two ordering criteria across each whole file. A file counts
+as covered if at least one inspected pose is within 2 Å of its
+crystal reference.
+
+| Order | Contact priority | Files covered with one choice (of 16) | Files covered with five choices (of 16) | Close poses in 80 choices |
+| --- | --- | ---: | ---: | ---: |
+| File | Shared donor | 4 | 9 | 12 |
+| File | Either protein | 4 | 9 | 10 |
+| File | None | 4 | 6 | 6 |
+| Separation | Shared donor | 5 | 9 | 18 |
+| Separation | Either protein | 5 | 9 | 17 |
+| Separation | None | 3 | 8 | 14 |
+
+With five choices, removing **shared donor priority** from the
+separation order gained three files and lost four. The change from
+nine to eight hides which poses a reviewer would see.
+
+- **NW1 with both motions** has no qualifying contact in any of its
+  four close poses. Index 81 moves from seventh to first (1.957 Å).
+  Index 37 now comes fourth and is closer still (1.515 Å).
+- **OLO after turning** moves index 38 from sixth to third (1.955 Å)
+  when the three contacts lose priority. With both motions the best
+  of five is still outside the cutoff at 2.020 Å.
+- **NW1 after turning** moves index 37 from ninth to second (1.813 Å).
+  This pose already ranked second when a contact in either protein
+  was enough for first priority.
+- **CMG** loses all six close poses in the four shortlists. In the
+  original file the first recovery moves from third to eighth and
+  the best RMSD in five rises from 1.180 to 2.085 Å.
+
+In file order, dropping either priority gains two NW1 files and
+loses two other NW1 files plus three ZIP files. These are repeated
+searches on four known compounds. The results give no basis for
+changing the public score.
+
+The [frozen choices](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/46dd14b9d30e190b2c73cfd265a55bafe604695f/devguide/pose_inspection_plan.md#ungrouped-choices-before-readback--2026-12-26),
+[paired results](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/cdk2_contact_priority_20261226.csv)
+and [independent replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#contact-priority-results-and-replay--2026-12-26)
+identify every pose entering or leaving the first one or five choices.
+
 ## Evidence and replay
 
 The CDK2 control of 2026-12-26 belongs to
