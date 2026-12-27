@@ -59,3 +59,27 @@ def test_nonphysical_or_unpaired_inputs_fail_before_the_diagnostic(tmp_path):
         centers._diagnose(
             tmp_path, tmp_path, sha256(path.read_bytes()).hexdigest(), "expected"
         )
+
+
+def test_separate_captures_keep_both_molsysmt_uses_and_only_one_rdkit_use():
+    import json
+
+    import ackredit
+
+    with ackredit.session("Test paired attribution"):
+        with ackredit.capture("readback") as first:
+            centers.tilt._credit_alignment()
+        with ackredit.capture("translation") as second:
+            with ackredit.scope("devtools.compare_cdk2_tilt_centers"):
+                centers.tilt._credit_molsysmt("structure.get_center")
+    for capture, expected in (
+        (first, {"CalcRMS", "structure.least_rmsd_fit"}),
+        (second, {"structure.get_center"}),
+    ):
+        raw = capture.attribution.to_json()
+        data = json.loads(raw)
+        assert {u["context"]["operation"] for u in data["uses"]} == expected
+        assert {i["id"] for i in data["items"]} == {u["item_id"] for u in data["uses"]}
+        report = ackredit.Attribution.from_json(raw).report("bibtex")
+        assert "MolSysMT" in report
+        assert ("RDKit" in report) == ("CalcRMS" in expected)

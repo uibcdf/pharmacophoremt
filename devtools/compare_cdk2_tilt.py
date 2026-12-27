@@ -238,6 +238,35 @@ def _readback(root, selection, digest, output):
     print(sha256(path.read_bytes()).hexdigest(), "results.json")
 
 
+def _credit_alignment():
+    """Record the executed protein fit and ligand comparison once per run."""
+    with ackredit.scope("devtools.compare_cdk2_tilt.readback"):
+        key = "pharmacophoremt:comparison:software:rdkit:" + rdkit.__version__
+        ackredit.register_item(
+            id=key,
+            type="software",
+            title="RDKit: Open-source cheminformatics",
+            version=rdkit.__version__,
+            url="https://www.rdkit.org",
+        )
+        ackredit.track_item(
+            key,
+            roles=["executed_software"],
+            context={"operation": "CalcRMS"},
+        )
+        _credit_molsysmt("structure.least_rmsd_fit")
+
+
+def _credit_molsysmt(operation):
+    key = "pharmacophoremt:comparison:software:molsysmt:" + msm.__version__
+    ackredit.register_item(
+        id=key, type="software", title="MolSysMT", version=msm.__version__
+    )
+    ackredit.track_item(
+        key, roles=["executed_software"], context={"operation": operation}
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=["select", "readback"])
@@ -257,18 +286,7 @@ def main():
     ):
         if reading:
             _readback(args.root, args.selection, args.digest, args.output)
-            key = "pharmacophoremt:comparison:software:rdkit:" + rdkit.__version__
-            ackredit.register_item(
-                id=key,
-                type="software",
-                title="RDKit: Open-source cheminformatics",
-                version=rdkit.__version__,
-                url="https://www.rdkit.org",
-            )
-            with ackredit.scope("devtools.compare_cdk2_tilt.readback"):
-                ackredit.track_item(
-                    key, roles=["executed_software"], context={"operation": "readback"}
-                )
+            _credit_alignment()
         else:
             _select(args.root, args.output)
     (args.output / "attribution.json").write_text(capture.attribution.to_json() + "\n")

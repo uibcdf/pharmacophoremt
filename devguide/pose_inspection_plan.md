@@ -1208,3 +1208,15 @@ a separate digest for the evaluated results and checks the
 selection again. The [three local controls](../devtools/tests/scientific/test_cdk2_tilt_centers.py)
 check the direction of the shift, mapping invariance, equality
 at the cutoff, impossible errors and mismatched inputs.
+
+### Attribution check after readback — 2026-12-26
+
+At `ee5affd9e87bdd889b1b51e0d96941c3567c1b4b` both providers
+returned identical errors and translation bounds. The detached
+readback credited RDKit alone and the translation capture was
+empty. Keep these initial captures and outputs. Explicitly
+record the direct MolSysMT operations for the protein fit and
+the ring and ligand centers at completion of their respective
+stages. Repeat both calculations against the unchanged selection
+and compare all four scientific result files byte for byte.
+Check the two bibliographies separately in a fresh process.

@@ -100,6 +100,8 @@ def main():
     ):
         result = _diagnose(args.study, args.folder, args.digest, args.selection_digest)
         cdk._write(args.output / "results.json", result)
+        with ackredit.scope("devtools.compare_cdk2_tilt_centers"):
+            tilt._credit_molsysmt("structure.get_center")
     (args.output / "attribution.json").write_text(capture.attribution.to_json() + "\n")
 
 
