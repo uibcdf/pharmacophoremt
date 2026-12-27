@@ -779,3 +779,36 @@ and lost for every split in every file. Compare each fixed split
 across all files. Do not select a split per compound using the known
 errors. This is a sensitivity check on four compounds. A proposed
 rule would need a separate panel before adoption.
+
+## Five-place splits before crystal readback — 2026-12-26
+
+The [protocol at f6b3da6](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/f6b3da686bd9450706997041a5cc8f799872b1fa/devguide/pose_inspection_plan.md#sharing-five-choices-between-poses-with-and-without-contacts)
+specifies the six allocations. The [driver](../devtools/compare_cdk2_contact_splits.py)
+reconstructed the [prior orders](receptor_ensemble_screening.md#contact-priority-results-and-replay--2026-12-26)
+before selecting. Both MolSysMT imports produced the same `orders.json`,
+SHA-256 `73c6c58bdc0f0170e5c3c6d76248f5f6ca83587cab71f8d88758c7cd26f7833a`.
+It fixes all 384 lists, actual sizes and substitutions before this
+readback. Each list uses five distinct structure indices. All 64
+requests for five contacts reproduce the earlier grouped choices.
+
+Each row below applies to both priorities and both orderings.
+Only three OLO files have fewer than five contacts. Every file
+has at least five poses without a contact. Across all 384 lists,
+32 need substitutions to fill 60 places left open by contact
+shortages.
+
+| Requested contacts | Actual in 13 other files, each | Turned OLO | Shifted OLO | Combined OLO | Total contacts in 80 choices |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 1 | 1 | 16 |
+| 2 | 2 | 2 | 2 | 2 | 32 |
+| 3 | 3 | 3 | 2 | 2 | 46 |
+| 4 | 4 | 3 | 2 | 2 | 59 |
+| 5 | 5 | 3 | 2 | 2 | 72 |
+
+A contact occupies one place even if several donors qualify.
+Within each list take contacts first, then poses without contacts.
+Use five requested contacts as the baseline for each file, priority
+and ordering criterion. Compare each fixed allocation across the
+same 16 files, including cases where the actual choices repeat.
+Earlier studies already exposed the crystal outcomes for these poses.
