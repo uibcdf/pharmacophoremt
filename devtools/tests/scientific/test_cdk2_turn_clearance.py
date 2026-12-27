@@ -7,6 +7,7 @@ import pytest
 from devtools import compare_cdk2_turn_clearance as alternate
 from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt.modeler import from_ligand
+from pharmacophoremt.screening import PoseEvaluator
 from tests.test_reference_ligand import benzene
 
 
@@ -76,7 +77,7 @@ def test_witness_is_checked_again_with_the_full_disk_and_both_proteins():
         xyz,
         [list(range(6))],
         proteins,
-        alternate.PoseEvaluator(query),
+        PoseEvaluator(query),
     )
     assert set(data) == {"47"}
     row = data["47"]
@@ -94,3 +95,49 @@ def test_reject_an_unpaired_minimum_file_before_opening_the_panel(tmp_path):
     path.write_text("{}")
     with pytest.raises(ValueError, match="Digest mismatch"):
         alternate._diagnose(tmp_path, tmp_path, tmp_path, path)
+
+
+def test_combined_vetoes_preserve_absolute_indices_and_skip_distant_positions():
+    hit = ["excluded"] * 96
+    for i in (2, 17, 48, 95):
+        hit[i] = "reachable"
+    hit[53] = "unresolved"
+    screen = {
+        "status": hit,
+        "proteins": {
+            "1HCK": {"clear": [i in {2, 17} for i in range(96)]},
+            "1HCL": {"clear": [i in {17, 48} for i in range(96)]},
+        },
+    }
+    assert alternate._vetoes(screen, combined=True) == [2, 48, 95]
+    screen["proteins"]["1HCL"]["clear"].pop()
+    with pytest.raises(ValueError):
+        alternate._vetoes(screen, combined=True)
+
+
+def test_alternate_turns_start_at_fitted_centers_without_moving_the_original_series():
+    original = msm.extract(benzene(), structure_indices=[0] * 96)
+    xyz = alternate.cdk._values(msm.get(original, coordinates=True)).copy()
+    moved = xyz + np.linspace(-1.5, 1.5, 96)[:, None, None] * np.array([1, 0, 0])
+    with puw.context(standard_units=["pm", "fs"]):
+        record = {"coordinates": alternate.cdk._record(moved, "coordinates")}
+        fitted = alternate._at_combined_positions(original, record)
+        np.testing.assert_allclose(
+            alternate.cdk._values(msm.get(fitted, coordinates=True)), moved, atol=1e-10
+        )
+        np.testing.assert_allclose(
+            alternate.cdk._values(msm.get(original, coordinates=True)), xyz, atol=1e-10
+        )
+        record["coordinates"] = alternate.cdk._record(moved[:-1], "coordinates")
+        with pytest.raises(ValueError, match="Invalid combined coordinates"):
+            alternate._at_combined_positions(original, record)
+
+
+def test_combined_input_cannot_be_swapped_for_a_turn_only_run(tmp_path, monkeypatch):
+    from hashlib import sha256
+
+    path = tmp_path / "results.json"
+    path.write_bytes(b"{}")
+    monkeypatch.setattr(alternate, "_RESULTS", sha256(path.read_bytes()).hexdigest())
+    with pytest.raises(ValueError, match="Digest mismatch"):
+        alternate._diagnose(tmp_path, tmp_path, tmp_path, path, combined=True)

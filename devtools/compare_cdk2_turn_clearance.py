@@ -1,6 +1,7 @@
 """Check whether another CDK2 turn clears both proteins at once.
 
-Revisit only the close minima that failed at least one clearance.
+Revisit close positions that failed at least one clearance. By default the
+original centers are fixed. With --combined, fix the newly fitted centers.
 All numerical lengths are in angstroms, all signed turns in radians.
 The crystal is used throughout. The five choices stay frozen.
 """
@@ -20,9 +21,9 @@ from devtools import compare_cdk2_turns as turns
 from devtools import compare_secondary_acceptance as prior
 from devtools import run_cdk2_pose_inspection as cdk
 from pharmacophoremt import pyunitwizard as puw
-from pharmacophoremt.screening import PoseEvaluator
 
 _RESULTS = "26ca5245392a108fbbfe415f50584e45467c4fb69a3c28f06ba70513cceb9365"
+_COMBINED = "ab77ed149cfbe39eadf67176c6340291ae96ced2ad150e35aaa64ff0c12eb414"
 
 
 def _search(xyz, center, axis, target, maps, protein, *, levels=17):
@@ -109,65 +110,99 @@ def _revisit(system, schedule, failed, target, maps, proteins, evaluator):
     return results
 
 
-def _diagnose(study, diagnostic, archive, result):
-    previous = prior._load(result, _RESULTS)
-    source = fixed._pins(study, conformers._MANIFEST)
-    fits = fixed._pins(diagnostic, fixed._FITS)
-    pins = fixed._pins(archive, turns._TILT)
-    saved = prior._load(
-        diagnostic / "editable/results.json", fits["editable/results.json"]
-    )
-    data = prior._load(
-        study / "prepared/diagnostics.json", source["prepared/diagnostics.json"]
-    )
-    readback = "editable/readback/results.json"
-    positions = prior._load(archive / readback, pins[readback])
-    proteins = {
-        pdb: prior._read_length(data[pdb]["coordinates"], "coordinates")
-        for pdb in ("1HCK", "1HCL")
-    }
-    disk = cdk._checked(study / "prepared/disk.json", source["prepared/disk.json"])
-    evaluator = PoseEvaluator(phmt.io.load_json(disk))
-    files = {}
-    for arm, rows in previous["files"].items():
-        files[arm] = {}
-        for code, record in rows.items():
-            screen = record["screen"]
-            if screen is None:
-                continue
-            failed = [
-                i
-                for k, i in enumerate(screen["indices"])
-                if not all(v["clear"][k] for v in screen["proteins"].values())
-            ]
-            if failed:
-                name = f"editable/freeze/{arm}/{code}.h5msm"
-                system = msm.h5msm.read(cdk._checked(archive / name, pins[name]))
-                target = positions["files"][arm][code]["aligned_coordinates"]
-                files[arm][code] = _revisit(
-                    system,
-                    data[code]["placement"],
-                    failed,
-                    prior._read_length(target, "coordinates"),
-                    saved["panel"][code]["permutations"],
-                    proteins,
-                    evaluator,
-                )
-    return {"minimum_sha256": _RESULTS, "files": files}
+def _vetoes(record, *, combined):
+    """The fixed-center screen is sparse. The combined screen stores all indices."""
+    if combined:
+        screen = record
+        indices = range(cdk._COUNT)
+        close = [s == "reachable" for s in record["status"]]
+    else:
+        screen = record["screen"]
+        if screen is None:
+            return []
+        indices = screen["indices"]
+        close = [True] * len(indices)
+    primary, secondary = (screen["proteins"][p]["clear"] for p in ("1HCK", "1HCL"))
+    return [
+        i
+        for i, hit, a, b in zip(indices, close, primary, secondary, strict=True)
+        if hit and not (a and b)
+    ]
+
+
+def _at_combined_positions(system, record):
+    """Keep the combined centers and measure new turns from the stored angles."""
+    coords = prior._read_length(record["coordinates"], "coordinates")
+    series = msm.extract(system, structure_indices=list(range(cdk._COUNT)))
+    if (
+        coords.shape != msm.get(series, coordinates=True).shape
+        or not np.isfinite(coords).all()
+    ):
+        raise ValueError("Invalid combined coordinates")
+    msm.set(series, coordinates=cdk._angstrom(coords))
+    if not np.allclose(
+        cdk._values(msm.get(series, coordinates=True)),
+        coords,
+        atol=conformers._ATOL,
+        rtol=0,
+    ):
+        raise ValueError("Changed combined coordinates")
+    return series
+
+
+def _diagnose(study, diagnostic, archive, result, *, combined=False):
+    expected = _COMBINED if combined else _RESULTS
+    previous = prior._load(result, expected)
+    files = {arm: {} for arm in tilt._ARMS}
+    for arm, code, inputs in turns._cases(study, diagnostic, archive):
+        record = previous["files"][arm][code]
+        if record["reference"] != inputs["row"]["reference"]:
+            raise ValueError("Changed reference for alternate turns")
+        failed = _vetoes(record, combined=combined)
+        if not failed:
+            continue
+        system = inputs["system"]
+        if combined:
+            system = _at_combined_positions(system, record)
+        files[arm][code] = _revisit(
+            system,
+            inputs["schedule"],
+            failed,
+            prior._read_length(inputs["row"]["aligned_coordinates"], "coordinates"),
+            inputs["fit"]["permutations"],
+            inputs["proteins"],
+            inputs["evaluator"],
+        )
+    return {"minimum_sha256": expected, "files": files}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("study", "diagnostic", "archive", "result", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument(
+        "--combined",
+        action="store_true",
+        help="Use the combined motion result and hold its new centers fixed.",
+    )
     args = parser.parse_args()
     args.output.mkdir()
     with (
-        ackredit.session("CDK2 alternate turns"),
+        ackredit.session(
+            "CDK2 alternate turns at fitted centers"
+            if args.combined
+            else "CDK2 alternate turns"
+        ),
         ackredit.capture("joint clearance") as capture,
         phmt.attribution(),
     ):
-        result = _diagnose(args.study, args.diagnostic, args.archive, args.result)
+        result = _diagnose(
+            args.study,
+            args.diagnostic,
+            args.archive,
+            args.result,
+            combined=args.combined,
+        )
         cdk._write(args.output / "results.json", result)
         with ackredit.scope("devtools.compare_cdk2_turn_clearance"):
             for operation in (

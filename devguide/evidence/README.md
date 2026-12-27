@@ -1,5 +1,49 @@
 # Local scientific evidence
 
+## CDK2 combined motions — 2026-12-27
+
+Join the [48 summaries](cdk2_combined_20261227.csv) to the
+[turns](cdk2_turns_20261227.csv) and [translations](cdk2_tilt_centers_20261226.csv)
+by compound and placement. Each file contains 96 starting indices.
+Count each index once per file. Repeated parallel orientations
+remain separate, so these counts do not measure distinct planes
+or independent observations.
+
+- `initial_hits` counts original positions within 2 Å.
+  `independent_hits` counts indices reaching 2 Å with at least
+  one motion alone. `additional_hits` counts those requiring both.
+- `reachable`, `excluded` and `unresolved` partition the file using
+  geometry alone. The first group has an actual position within
+  2 Å. Exclusion requires a lower bound above 2 Å.
+- Primary (1HCK), secondary (1HCL) and joint hits must pass
+  clearance at the retained position. The two additional counts
+  restrict those tests to indices requiring both motions.
+- File bounds take the minimum of each bound separately across
+  the file. The index giving the smallest upper bound need not
+  give the smallest lower bound.
+
+The [best positions](cdk2_combined_best_20261227.csv) give both
+bounds at the index minimizing the upper bound. The [2A6 and
+N20 positions](cdk2_combined_tilt_20261227.csv) include every
+reachable index for these compounds. All indices count from zero.
+The conformer index is the structure index modulo four. The
+rotation ring, the matched ring and the mapping refer to the
+prepared ring list and archived permutation order. Angles are in
+radians about the signed MolSysMT normal. For `steps` equal to
+`m`, indices 0 through `m - 1` give angles `2 π k / m`. Index
+`m` denotes the extra fixed-center optimum. The offset is the
+final ring center distance from the ATP center. All lengths are
+in Å. A clearance flag of 1 means at least 1.2 Å. Decisions
+use full precision.
+
+The [clearance comparison](cdk2_combined_clearance_20261227.csv)
+retains the fixed-center witnesses, including the earlier alternate
+angles. `combined_joint` requires both proteins to pass at the
+best sampled position after allowing both motions. `known_joint`
+counts the union. A dash denotes an empty index list.
+The [combined calculation](../pose_inspection_plan.md#combined-motion-protocol--2026-12-27)
+retains both bounds and the coordinates for every index.
+
 ## CDK2 turns at frozen centers — 2026-12-27
 
 Join the [turn comparison](cdk2_turns_20261227.csv) to the

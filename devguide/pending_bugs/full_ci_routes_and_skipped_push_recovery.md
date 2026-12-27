@@ -18,7 +18,8 @@ supersedes: []
 ## CDK2 combined motions — 2026-12-27
 
 The [combined motion study](../pose_inspection_plan.md#combined-motion-protocol--2026-12-27)
-uses focused source checks. Full source and installed validation
+and [alternate turns](../pose_inspection_plan.md#another-turn-at-the-fitted-center--2026-12-27)
+use focused source checks. Full source and installed validation
 of the final skipped Forgejo revision remains pending through
 authorized manual validation or tracked recovery after explicit
 resumption of GitHub access.

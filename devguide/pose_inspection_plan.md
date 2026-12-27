@@ -1409,3 +1409,23 @@ and another rotation calculation. Require agreement within 1e-8 Å
 for positions, RMSDs and distances and exact classification and
 index agreement. Compare all four searches per compound and keep
 the earlier controls separate from indices requiring both motions.
+
+### Another turn at the fitted center — 2026-12-27
+
+The combined motions reached 2 Å at 1,297 indices. Of those,
+258 failed at least one clearance at the selected position.
+For N20 at 1.5 Å the only close position failed in 1HCL.
+After seeing these results, use the [alternate turn driver](../devtools/compare_cdk2_turn_clearance.py)
+with `--combined` on **all 258** vetoes. Start from the archived
+coordinates and turn about the scheduled ring through its newly
+fitted center. Hold that center fixed. Keep both earlier checks
+as separate controls.
+
+Use the [same interval test](#another-angle-after-a-veto--2026-12-27)
+and independently solve the angular inequalities at these centers.
+Confirm the ATP disk, the 2 Å limit and both 1.2 Å separations at
+each new witness. Report unresolved intervals and exclusions at
+these centers separately. Count the union with the earlier
+fixed-center witnesses by file and structure index. Failure
+at one or both centers leaves clearance at other centers open.
+Neither the placement budget nor the five choices change.

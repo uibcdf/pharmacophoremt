@@ -80,8 +80,9 @@ for 2A6, N20 or 292 with these orientations. The [turn diagnostic](pose_inspecti
 finds 273 close minima. A [common angle for both proteins](receptor_ensemble_screening.md#cdk2-turns-at-frozen-centers--2026-12-27)
 exists for 244 of these positions, including 292 at index 86
 with either orientation at 1.5 Å. The [combined calculation](pose_inspection_plan.md#combined-motion-protocol--2026-12-27)
-is ready to distinguish the sampled planes from the choice of
-centers and turns.
+reaches 2 Å for 2A6 and N20 with the sampled tilts. Check
+[alternate turns at the fitted centers](pose_inspection_plan.md#another-turn-at-the-fitted-center--2026-12-27)
+before testing a new allocation of 96 placements.
 Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·

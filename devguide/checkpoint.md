@@ -6,12 +6,12 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## CDK2 combined motions — 2026-12-27
 
-The [combined calculation](pose_inspection_plan.md#combined-motion-protocol--2026-12-27)
-is ready for the panel. After sharing the input and rotation
-code, both providers reproduced the earlier fixed-center results
-and bibliographies. All 33 focused tests passed with the editable
-provider. Next run both providers and independently check the
-bounds, disk and protein measurements for all 4,608 indices.
+Both providers and the independent replay agree on 1,297
+positions within 2 Å, including 869 requiring both motions.
+The sampled tilts work for 2A6 and N20. Check [another
+angle at the fitted centers](pose_inspection_plan.md#another-turn-at-the-fitted-center--2026-12-27)
+for the 258 close positions that failed at least one clearance.
+All 19 focused checks passed with the editable provider.
 Keep full validation [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
 ## CDK2 turns at frozen centers — 2026-12-27
