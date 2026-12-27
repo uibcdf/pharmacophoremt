@@ -108,12 +108,55 @@ Only the donor preference changes the list. It moves 40 ahead of 26
 (first RMSD 0.912 instead of 1.729 Å) and replaces 56 with 63.
 
 The three other T4 compounds have no crystal reference in this test.
-Across both panels, every pose with a contact in each protein uses at
-least one common donor. We still need examples where different atoms
-make the two contacts to test whether donor identity matters.
+In the original files, all 67 poses with a contact in each protein
+use at least one common donor.
 [All changed ranks](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/secondary_acceptance_moves_20261226.csv)
 and the [comparison record](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#secondary-acceptance-results-and-replay--2026-12-26)
 include the compound identities and the verification procedure.
+
+## Do both contacts need the same donor?
+
+**Giving the same atom priority changed which poses came first, but
+never changed the number of CDK2 recoveries in one or five choices.**
+Here is a case where donor identity makes a difference to the order.
+For ZIP at 67°, structure index 26 passes the clash tests in 1HCK
+and in the protein from 1W0X. Each receptor has exactly one donor
+within 2.5–3.5 Å of the Glu81 oxygen.
+
+| ZIP donor | Distance in 1HCK (Å) | Distance in 1W0X (Å) |
+| --- | ---: | ---: |
+| N10 | 3.545 | **3.443** |
+| N7 | **3.472** | 3.526 |
+
+If a contact in each protein suffices, index 26 comes first at
+7.315 Å RMSD. Giving a shared atom priority moves 26 to third and
+puts 50 first at 5.026 Å. The same five indices remain in the list.
+The first pose within 2 Å of the ZIP crystal is still at rank 34.
+
+To find cases like this we took the seven compounds with multiple
+donors and rotated each set of 96 placements around its query disk
+axis in 1° steps. Each angle gave a separate list. We kept the
+original protein pairs and also tried each of the other three CDK2
+complexes as a second receptor after removing all nonprotein atoms.
+Each ligand's own complex served only as its reference. Both rules
+put contacts in both proteins first, then contacts in one protein,
+then the remaining primary matches. Only the first group was reordered.
+
+We found [95 cases with different donors](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/evidence/disjoint_donors_20261226.csv).
+The 72 T4 cases lack a crystal reference here. None of the 23 CDK2
+cases was within 2 Å. Across all 5,760 CDK2 lists the first recovery
+rank also stayed the same. These rotations reuse four CDK2 compounds,
+so the comparison cannot tell us how often this happens in new ligands.
+
+**OLO shows why sampling matters.** The original 96 placements missed
+the cutoff. Across 360 rotations, 83 of 34,560 placements passed the
+primary screen and fell within 2 Å. With 1HCL as the second receptor,
+14 of the 360 lists recovered one in five choices. All 14 recoveries
+came from the group with no qualifying contact in either receptor.
+The closest was index 1 at 209° (1.801 Å), fourth under both rules.
+This larger search leaves open what can be recovered with only 96
+placements. The [rotation record and replay](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md#donor-identity-results-and-replay--2026-12-26)
+give the full counts and independent checks.
 
 ## Evidence and replay
 

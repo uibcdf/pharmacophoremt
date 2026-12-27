@@ -4853,3 +4853,165 @@ Swap was unused and monitored pressure averages were zero.
 
 All 164 focused tests passed under each provider. Full source
 and installed coverage remain [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#secondary-receptor-acceptance--2026-12-26).
+
+## Donor identity results and replay — 2026-12-26
+
+LMMV and dprada maintain this geometric control under
+[Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The [protocol](pose_inspection_plan.md#donor-identity-scan-before-placement--2026-12-26)
+at `c960cdee24a090f5f2eb1a129d088e98547011b0` precedes rotation.
+The [choices](pose_inspection_plan.md#donor-identity-choices-before-readback--2026-12-26)
+and [driver](../devtools/compare_donor_identity.py) at
+`e87642491427e6c2d71266f3f553f6ea9656266f` precede evaluation of the
+rotated poses. Earlier unrotated outcomes were known.
+
+### When do the donors differ?
+
+The [95 occurrences](evidence/disjoint_donors_20261226.csv) come from
+92 rotated placements of 32 original compound and structure-index
+pairs. In 88 of 6,840 lists a pose has a donor in range in each
+protein but no qualifying atom in common. All lists were nonempty.
+All 19 combinations reproduce zero such cases at 0°.
+
+| Compound | Original secondary receptor | Other secondary receptors combined |
+| --- | ---: | ---: |
+| T4 adenine | 0 | Untested |
+| T4 triazolopyrimidine derivative | 4 | Untested |
+| T4 2-aminobenzimidazole | 68 | Untested |
+| CMG | 1 | 6 |
+| NW1 | 0 | 1 |
+| OLO | 2 | 10 |
+| ZIP | 0 | 3 |
+
+The original secondary receptors are 1LI2 and 1HCL. Each CDK2
+ligand also uses the cleared proteins from the other three complexes
+in separate comparisons. The same rotated pose can contribute to
+several pairs. For example, ZIP index 26 at 67° qualifies through
+different donors with either 1E1X or 1W0X as the secondary receptor.
+The [worked example](../docs/content/validation/cdk2_pose_inspection.md#do-both-contacts-need-the-same-donor)
+shows the two distances crossing the 3.5 Å boundary.
+
+Giving priority to cases with a common atom changes 74 full orders
+and four first choices. Of 39 changed five-pose lists, 13 change
+only the order and 26 change membership. T4 accounts for 25 membership
+changes. At 247°, 2-aminobenzimidazole index 6 drops from first to
+eleventh. Its donor atoms 0 and 9 are 3.553 and 2.682 Å from OE1 in
+1LGU and 3.477 and 2.405 Å in 1LI2. The T4 compounds in this scan have
+no reference errors and do not enter the recovery counts.
+
+### Does donor identity change recovery?
+
+Neither the first recovery rank nor the count within 2 Å at one or
+five choices changed in **any** of the 5,760 CDK2 comparisons. None
+of the 23 disjoint occurrences recovered. The closest was NW1 at
+2.890 Å. Only one substitution occurred in the first five. For CMG
+with 1W0X at 169°, index 84 (3.330 Å) replaced 83 (3.799 Å) in fifth
+place. The first recovery stayed eighth.
+
+Each cell below counts **lists with at least one recovery** within
+the indicated budget. Denominators per ligand are 360 lists for
+1HCL and 1,080 for the other three structures combined. Both rules
+give the same table. The eligible column counts close placements
+passing 1HCK once across the 34,560 placements per compound.
+
+| Ligand | Eligible within 2 Å | 1HCL first | 1HCL in five | Other first | Other in five |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CMG | 1,148 | 90 | 239 | 271 | 681 |
+| NW1 | 710 | 8 | 154 | 18 | 462 |
+| OLO | 83 | 0 | 14 | 0 | 41 |
+| ZIP | 1,267 | 67 | 218 | 184 | 621 |
+
+OLO had 95 generated placements within 2 Å. The 83 that passed
+1HCK derive from indices 1, 13, 38, 73, 74 and 86. Of the 14
+recoveries in five with 1HCL, 13 come from index 1 and one from 13.
+Both proteins accept all 14 without a qualifying donor. The best
+(index 1 at 209°, 1.800564 Å) ranks fourth. The original best
+generated OLO pose was at 2.174 Å. This comparison expands the
+search 360-fold. The [next control](pose_inspection_plan.md#orientation-at-a-fixed-placement-budget)
+keeps 96 placements per file. Reusing the same ligands and varying
+angles and proteins gives no independent estimate of prevalence,
+binding activity, predictive performance or ranking superiority.
+
+### Reconstructing the scan
+
+The driver pins the manifests of the [polar T4 placements](#polar-cavity-placement-results--2026-12-05),
+[aligned proteins](#paired-receptor-evidence), [donor lists](#shared-donor-priority-results-and-replay--2026-12-26)
+and [CDK2 inputs](#cdk2-inputs-environment-and-replay). Selection
+rechecks explicit donor–hydrogen pairs and counts each heavy atom
+once. MolSysMT rotates the entire file about the archived disk center
+and signed normal. PyUnitWizard carries coordinates and angles. The
+driver checks 360° closure, the original pair's zero-angle decisions
+and the original CDK2 errors at 0° during readback. It checks the
+selection digest before loading reference errors. RDKit CalcRMS uses
+the protein-aligned heavy atoms without a ligand fit.
+
+The separate `verify.py` checks all four input manifests and files,
+derives donors from the explicit graphs, reads the aligned T4
+coordinates and fits the CDK2 atom tables independently using SciPy.
+It generates rotations from rotation vectors. For exclusions it uses
+axial and radial separation to rule out impossible clashes, then
+checks every remaining pair in Cartesian coordinates. It reconstructs
+all 898,560 receptor decisions, both orders for every list and every
+row of the CSV. Enumerating the two graph correspondences per CDK2
+ligand gives the same 138,240 RMSDs to within 8.09 × 10⁻¹⁴ Å
+(tolerance 10⁻⁸ Å) and identical decisions at 2 Å.
+
+| [Shared artifact](validation_collection.md#shared-validation-data-on-ixtlilton) | SHA-256 |
+| --- | --- |
+| `phmt-donor-identity-20261226.fFaXk2ce/SHA256SUMS` (35 files) | `aa2a66d3b4ed2027442a48ecda105cc81ae7ed23bff3db36037cf37dd0b069a6` |
+| `freeze/orders.json` | `f26eaf19155aed579bdc941519ff7b61179df320e2666c2f10241e36efe9012a` |
+| `readback/results.json` | `9b8f89615ae75ddd2a974c45b398368950ece83902437da1da0a305a0fb20c27` |
+| `events.csv` | `62f8878c194c87724a23bdb60c2dce0c13c17200d4c11cd3457625337c2c959f` |
+| `verify.py` | `b304aeeeb130862730ad1260760e408566805b3fff0d58e9f90ca07f9b4c7803` |
+
+Use the checkout root in `MolI_dev@3.14` on Ixtlilton with `scratch`
+set to a fresh absolute directory. Check memory pressure and CPU
+availability first. The following replay matched the retained orders,
+results, verification report and CSV byte for byte.
+
+```bash
+set -eu
+data=/fast_data_2/MolI/pharmacophoremt/local_data
+study="$data/phmt-donor-identity-20261226.fFaXk2ce"
+(
+    cd "$study"
+    echo "aa2a66d3b4ed2027442a48ecda105cc81ae7ed23bff3db36037cf37dd0b069a6  SHA256SUMS" | sha256sum --check
+    sha256sum --check --quiet SHA256SUMS
+)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export BLIS_NUM_THREADS=1 RAYON_NUM_THREADS=1 NUMBA_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+export MALLOC_ARENA_MAX=2 PYTHONDONTWRITEBYTECODE=1
+run_inspection() {
+    timeout -k 5s 180s taskset -c 8 nice -n 19 ionice -c 3 \
+        prlimit --as=3221225472:3221225472 --cpu=150:165 --core=0:0 -- "$@"
+}
+out="${scratch:?}/scan"
+mkdir "$out"
+run_inspection python -B -m devtools.compare_donor_identity select "$data" "$out/freeze"
+cmp "$out/freeze/orders.json" "$study/freeze/orders.json"
+run_inspection python -B -m devtools.compare_donor_identity readback "$data" "$out/readback" \
+    --selection "$out/freeze/orders.json" --digest f26eaf19155aed579bdc941519ff7b61179df320e2666c2f10241e36efe9012a
+run_inspection python -B "$study/verify.py" "$data" "$out" > "$out/verification.txt"
+for file in readback/results.json verification.txt events.csv; do
+    cmp "$out/$file" "$study/$file"
+done
+cmp "$out/events.csv" devguide/evidence/disjoint_donors_20261226.csv
+```
+
+The preliminary selection in `trial/` matches `freeze/`. Ackredit
+captured eight items and eight uses in `freeze/attribution.json`
+and none in `readback/attribution.json`. The latter capture is empty
+despite the direct RDKit calculation above. The archived input
+studies retain their own attributions.
+
+Both active MolSysMT `942c8483cfcd63ad5dc864c6caf76323359f27c1`
+and the isolated provider `cafa97c5b319cbda4aaf33fd2d2559ddaf01bf09`
+gave identical orders and results. Each passed all 170 focused tests,
+including [six controls for this driver](../devtools/tests/scientific/test_donor_identity.py).
+Use `environment.txt`, `source-checks.txt` and the provider logs for
+verified imports, native hashes, commands and limits. Editable version
+labels predate the corresponding sources. Python was 3.14.10 and
+optional beartype was absent. Checks ran serially on CPU 8 with one
+backend thread, nice 19, idle I/O and the limits above. Swap was unused
+and observed pressure averages were zero. No timing comparison was
+made. Full qualification remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#donor-identity-scan--2026-12-26).

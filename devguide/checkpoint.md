@@ -4,6 +4,24 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Donor identity and sampling — 2026-12-26
+
+The [rotation experiment](../docs/content/validation/cdk2_pose_inspection.md#do-both-contacts-need-the-same-donor)
+found [95 cases](evidence/disjoint_donors_20261226.csv) where different
+atoms make the two contacts. Giving a common atom priority changed
+four first choices. CDK2 recovery counts at one and five and first
+recovery ranks stayed fixed. The three T4 compounds have no reference
+here. We kept the public score and API unchanged.
+
+The [independent check and replay](receptor_ensemble_screening.md#donor-identity-results-and-replay--2026-12-26)
+cover 898,560 receptor decisions and 138,240 CDK2 RMSDs. All 170 focused
+tests passed under each MolSysMT provider. Full validation remains
+[pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
+
+Next [compare orientation schedules at 96 placements per compound](pose_inspection_plan.md#orientation-at-a-fixed-placement-budget).
+OLO reached 1.801 Å in the larger search. Its original 96 placements
+all missed 2 Å.
+
 ## Secondary receptor acceptance — 2026-12-26
 
 The [three-order comparison](../docs/content/validation/cdk2_pose_inspection.md#what-does-the-second-receptor-contribute)
@@ -17,8 +35,9 @@ cover all nine compounds. Six have reference structures. All 164
 focused tests passed under each MolSysMT provider. Public APIs and
 scoring are unchanged. Full coverage remains [pending under #9](pending_bugs/full_ci_routes_and_skipped_push_recovery.md).
 
-Next [look for contacts made by different donors](pose_inspection_plan.md#what-remains-unresolved-about-donor-identity).
 All 67 poses with contacts in both proteins share a donor here.
+The [rotation experiment](#donor-identity-and-sampling--2026-12-26)
+tests the missing case.
 
 ## Donor priority in CDK2 — 2026-12-26
 

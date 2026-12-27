@@ -78,6 +78,13 @@ include all 5,040 permutations of the seven-row example, secondary
 vetoes, different donors, incomplete panels, altered orders and
 the 2 Å threshold under a picometer application policy.
 
+The [donor identity replay](receptor_ensemble_screening.md#donor-identity-results-and-replay--2026-12-26)
+checks 6,840 paired orders and reconstructs every disjoint contact
+from coordinates. The [six local controls](../devtools/tests/scientific/test_donor_identity.py)
+exercise the order split under all 5,040 permutations, empty pools,
+the difference between order and membership, contact and recovery
+boundaries, rotation in alternate units and the selection digest.
+
 ## Select the verification scope
 
 | Scope | Evidence | Starting point |

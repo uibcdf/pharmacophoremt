@@ -420,7 +420,8 @@ first choice changes only with the contact preference. Among the
 share at least one donor atom. Row 5 in the [seven-row control](#first-control-and-acceptance-criteria)
 exercises the missing case synthetically.
 
-Next check whether available multi-donor ligands and comparable
+The [scan below](#donor-identity-scan-before-placement--2026-12-26)
+checks whether available multi-donor ligands and comparable
 receptor structures supply **nonempty, disjoint donor sets** under
 the same window. Count the cases and the effect on one and five
 choices before inspecting crystal errors. Use the same accepted
@@ -506,3 +507,35 @@ change of membership among CDK2 five-pose lists.
 | OLO | 2EXM | 113° | 41, 52, 79, 13, 0 | 52, 79, 41, 13, 0 |
 | ZIP | 1W0X | 67° | 26, 50, 72, 16, 0 | 50, 72, 26, 16, 0 |
 | CMG | 1W0X | 169° | 25, 56, 57, 65, 83 | 25, 56, 57, 65, 84 |
+
+The [measured outcomes](receptor_ensemble_screening.md#donor-identity-results-and-replay--2026-12-26)
+show no change to first recovery rank or counts at either budget in
+CDK2. All 72 T4 occurrences lack a crystal endpoint in this panel.
+
+## Orientation at a fixed placement budget
+
+All 96 original OLO placements lay more than 2 Å from the crystal.
+After rotation, 83 placements within 2 Å passed the primary screen.
+A turn around the query axis moves an off-center ring as well as
+changing the ligand orientation. Which effect survives at the
+original placement budget?
+
+For the next control use all four CDK2 ligands and 1HCK with 1HCL.
+Keep the four prepared conformers, ring assignments, structure indices,
+contact rules and inspection budgets fixed. Compare the original file
+with three alternatives of exactly 96 placements each.
+
+1. Turn each ligand about an axis through its selected ring center
+   and parallel to the query normal. This keeps the center fixed.
+2. Move only the ring center offset around the query axis by the
+   same angle, translating the ligand without changing its orientation.
+3. Apply both changes. Check that this reproduces a rigid turn about
+   the query axis.
+
+Freeze one common angle schedule by structure index before generating
+the alternatives. Use the same schedule for every compound. The OLO
+angles and errors are known, so do not tune to them or pool choices
+across files. Freeze each order before evaluating crystal errors.
+Report generated, primary-accepted and inspected recoveries separately
+for every compound, including losses relative to the original file.
+Keep this an exploratory control with no public ranking change.

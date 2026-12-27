@@ -48,8 +48,11 @@ and five choices the two orders recover the same compounds. Shared
 priority moves the first NW1 recovery up one place and adds a pose
 at 1.9993 Å. The [secondary acceptance control](receptor_ensemble_screening.md#secondary-acceptance-results-and-replay--2026-12-26)
 reproduces the NW1 change with the clash tests alone. In 3HUA only
-donor priority changes the choices. Next [assess whether donor identity can be distinguished](pose_inspection_plan.md#what-remains-unresolved-about-donor-identity)
-from having a contact in each receptor. Keep the native score unchanged.
+donor priority changes the choices. The [rotation scan](receptor_ensemble_screening.md#donor-identity-results-and-replay--2026-12-26)
+finds 95 cases with different donors in the two proteins. Preferring
+a shared atom leaves recovery unchanged in all four CDK2 compounds.
+The larger search recovers OLO. Next [compare orientations at a fixed budget](pose_inspection_plan.md#orientation-at-a-fixed-placement-budget)
+of 96 placements per compound. Keep the native score unchanged.
 
 [Measured comparison](receptor_ensemble_screening.md#five-pose-results-and-replay--2026-12-11) ·
 [Diversity results](receptor_ensemble_screening.md#diversity-results-and-replay--2026-12-11) ·

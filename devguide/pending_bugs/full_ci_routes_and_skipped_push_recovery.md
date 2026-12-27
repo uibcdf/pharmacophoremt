@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Donor identity scan — 2026-12-26
+
+The [molecular replay](../receptor_ensemble_screening.md#donor-identity-results-and-replay--2026-12-26)
+and 170 selected tests per provider cover driver revision
+`e87642491427e6c2d71266f3f553f6ea9656266f`. The skipped Forgejo
+batch including the results and documentation still needs full source
+and installed checks of the final revision. Use the authorized manual
+route on the exact candidate or tracked recovery after explicit
+resumption of GitHub access.
+
 ## Secondary receptor acceptance — 2026-12-26
 
 The [three-order replay](../receptor_ensemble_screening.md#secondary-acceptance-results-and-replay--2026-12-26)

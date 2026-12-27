@@ -467,6 +467,10 @@ All seven 3HUA contacts pass the clash tests in both proteins. Giving
 those poses priority therefore preserves the pooled order. The
 [comparison with CDK2](cdk2_pose_inspection.md#what-does-the-second-receptor-contribute)
 shows why the same step changes the NW1 list.
+The [rotation experiment](cdk2_pose_inspection.md#do-both-contacts-need-the-same-donor)
+found 72 cases where different donor atoms qualify in the two T4
+proteins. They all involve 2-aminobenzimidazole or the
+triazolopyrimidine derivative, which lack crystal references here.
 
 For the public entry points behind these studies, see
 [receptor hypotheses](../cookbook/prepared_receptor_workflow.md),

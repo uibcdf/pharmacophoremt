@@ -1,5 +1,16 @@
 # Local scientific evidence
 
+## Contacts made by different donors — 2026-12-26
+
+The [95 occurrences](disjoint_donors_20261226.csv) include every pose
+with nonempty, disjoint donor sets, even when its rank stays fixed.
+Use compound, receptor pair, angle and structure index together.
+Donor and structure indices start at zero. Ranks start at one.
+`each_five` and `same_five` give structure indices in inspection order.
+`unavailable` means no crystal reference for this compound in the study.
+The [rotation record](../receptor_ensemble_screening.md#donor-identity-results-and-replay--2026-12-26)
+defines both orders and regenerates this table from the shared inputs.
+
 ## Secondary receptor acceptance — 2026-12-26
 
 The [changed positions](secondary_acceptance_moves_20261226.csv) list
