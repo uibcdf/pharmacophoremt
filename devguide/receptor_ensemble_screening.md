@@ -5,6 +5,37 @@ control checks steric and complementary features in a common coordinate system
 using a deterministic analytical ensemble. It uses the native feature,
 exclusion, query generation and placed-pose operations.
 
+## A later pose in 5X72 — protocol 2026-12-27
+
+[BindingMT's ROOT-order study](https://git.uibcdf.org/MolI/bindingmt/src/commit/20b6f686491b0e50c3d2122f21dbcfd49316825e/devguide/validation/5x72_root_order_workflow.md)
+contains 24 protein-only searches with 99 returned poses. The published
+outcomes motivated selection. No first pose recovered and seven P59
+searches had later recoveries. This retrospective diagnostic can measure
+gains and abstentions. It cannot establish preservation of early successes.
+
+1. Keep both ligands, both atom orders, seeds 7, 42 and 2026, and efforts
+   1 and 8. Verify all source digests, captured inputs, order maps, native
+   records, ranks and scores. Use the mapped 24 heavy atoms. Omit the one
+   written hydrogen. Exclude repeated sham runs and all occupied runs from
+   the endpoint.
+2. For each ligand take the **first** occupied pose in the separate
+   occupancy (P59) or reciprocal (P69) study with native order, seed 7
+   and effort 8. Freeze its central aromatic ring (zero-based source
+   indices 9 through 14). Neither test poses nor the searched ligand's
+   experimental geometry set the query. The companion is present at its
+   experimental site in the anchor search. This is a same-system control.
+3. Require any aromatic ring within 0.40 nm of the anchor. Compare a
+   sphere, a disk with a 30° unsigned normal tolerance and the same disk
+   with one 0.12 nm exclusion per experimental companion heavy atom.
+   The disk with exclusions is the primary rule. Check centers, plane
+   axes, clashes and decisions independently under two length policies.
+4. Select the first match in native order before reading recovery labels.
+   Count an abstention as no recovery. Refuse missing or inconsistent
+   evidence. Verify the stored inclusive 2.5 Å positional RMSD criterion
+   on 24 corresponding atoms without alignment or symmetry correction.
+   Report per-job choices and gains, losses, misses and abstentions by
+   ligand. Keep all original ranks and the public score unchanged.
+
 ## First retained benzene pose — protocol 2026-12-27
 
 For [PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194),

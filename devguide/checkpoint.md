@@ -4,6 +4,15 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Flexible receptors and later poses — 2026-12-27
+
+The [flexibility protocol](dynamics_and_msm.md) separates models from
+elastic displacements and molecular dynamics. Initial input checks found
+five backbone donor pairs on 181L and partial chemical connectivity on
+187L. The [5X72 protocol](receptor_ensemble_screening.md#a-later-pose-in-5x72--protocol-2026-12-27)
+fixes two independent anchor runs and three filters for 24 saved searches.
+Run both controls with the declared mappings and unit checks next.
+
 ## First retained benzene pose — 2026-12-27
 
 The [comparison](receptor_ensemble_screening.md#benzene-filter-results--2026-12-27)

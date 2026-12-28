@@ -179,12 +179,12 @@ explicit pharmacophoric projection specifications.
   fixed distances, first-neighbor/+z and SMARTS heuristics are retired without
   an equivalence or biological-validation claim.
 
-### 3.4 DynamicModeler (Gen 2)
+### 3.4 Flexible receptors
 
-**Inputs:** MD trajectories (multiple frames) as a `molsysmt` system.
-**Goal:** Discover metastable pharmacophoric states (Dynophores).
-
-*Architecture details in [`dynamics_and_msm.md`](dynamics_and_msm.md).*
+Build a [model for each structure](dynamics_and_msm.md) using a common
+mapped site and explicit hypotheses. Compare a static baseline with
+elastic samples or molecular dynamics. Keep coexisting features and
+steric exclusions together. Kinetic inference requires separate validation.
 
 ---
 
