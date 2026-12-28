@@ -162,6 +162,31 @@ def _compare_reports(first, second):
     return errors
 
 
+def _check_report(case, report):
+    """Reject a ledger decision that disagrees with the detached native result."""
+    binding = case["annotation"]["binding"]
+    decision = case["annotation"]["decision"]
+    _require(
+        binding["pose_index"] == case["pose_index"]
+        and binding["pose_id"] == report["pose_id"]
+        and binding["receptor_state_id"] == case["job"]["occurrence_id"]
+        and binding["partner_state_id"] == case["original_pose"]["partner_state_id"]
+        and binding["atom_indices"] == report["selected_atom_indices"]
+        and binding["chemical_state_index"] == report["chemical_state"]
+        and binding["structure_index"] == report["structure_index"]
+        and all(
+            decision[key] == report[key]
+            for key in (
+                "status",
+                "fit_value",
+                "missing_essential_sites",
+                "excluded_volume_clashes",
+            )
+        ),
+        "Saved annotation differs from native report",
+    )
+
+
 def _replay(nm, angstrom):
     baseline = json.loads((nm / "summary.json").read_bytes())
     replay = json.loads((angstrom / "summary.json").read_bytes())
@@ -180,11 +205,14 @@ def _replay(nm, angstrom):
         json.loads(line) for line in (nm / "ledger.jsonl").read_bytes().splitlines()
     ]
     mapped = {
-        (case["job"]["id"], case["original_pose"]["pose_id"])
+        (case["job"]["id"], case["original_pose"]["pose_id"]): case
         for case in cases
         if case["annotation"] is not None
     }
-    _require(len(cases) == 70 and len(mapped) == 9, "Incomplete annotation ledger")
+    expected = 36 if "benzene_study_sha256" in baseline else 9
+    _require(
+        len(cases) == 70 and len(mapped) == expected, "Incomplete annotation ledger"
+    )
     maxima = {}
     with (
         (nm / "native.jsonl").open("rb") as a,
@@ -194,7 +222,7 @@ def _replay(nm, angstrom):
             row = json.loads(first)
             key = row["job_id"], row["native_result"]["pose_id"]
             _require(key in mapped, "Unexpected or repeated native pose")
-            mapped.remove(key)
+            _check_report(mapped.pop(key), row["native_result"])
             other = json.loads(second)
             for item, unit in [(row, "nanometer"), (other, "angstrom")]:
                 planes = item["native_result"]["recognition"]["aromatic_geometry"]

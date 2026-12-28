@@ -4,6 +4,18 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## First retained benzene pose — 2026-12-27
+
+The [comparison](receptor_ensemble_screening.md#first-retained-benzene-pose--protocol-2026-12-27)
+now has verified mappings for all [29 original benzene poses](evidence/181l_benzene_filter_20261227.csv).
+The first match retained all 13 original first-pose recoveries. It
+abstained in the one job without a recovered pose. The companion uses
+BindingMT's preparation and storage recipes on the captured study.
+It leaves docking, ranking and the original archive unchanged.
+
+**Next technical step.** Replay both unit policies on the committed
+source and check the original and extended ledgers against the first run.
+
 ## Fixed BindingMT poses — 2026-12-27
 
 The [181L comparison](../docs/content/validation/181l_pose_annotations.md)
@@ -22,11 +34,9 @@ shared run archive. Ruff, the index, six reporting tests, 18 archive
 tests and local link checks passed. Full source and installed checks
 remain pending.
 
-**Next technical step.** Check the [BindingMT reader fix](https://git.uibcdf.org/MolI/bindingmt/commit/41857c75ada5a2b4ad937f3b8d780cc0fd2c062d)
-and obtain verified geometry for the other 27 benzene poses through
-BindingMT. The [filter protocol](receptor_ensemble_screening.md#first-retained-benzene-pose--protocol-2026-12-27)
-compares native rank one with the first match per job. A missing binding
-leaves the job unresolved. Both previously evaluated poses rank first.
+After the [BindingMT reader fix](https://git.uibcdf.org/MolI/bindingmt/commit/41857c75ada5a2b4ad937f3b8d780cc0fd2c062d),
+both original ledgers and their native reports reproduced byte for byte
+with a direct read. The driver no longer changes the caller's length policy.
 Separately, a facilitator can [observe first-time use](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session)
 with the untouched participant task.
 

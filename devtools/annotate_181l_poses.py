@@ -7,6 +7,7 @@ directory from PharmacophoreMT. See devguide/receptor_ensemble_screening.md.
 import argparse
 import json
 from collections import Counter
+from contextlib import nullcontext
 from hashlib import sha256
 from pathlib import Path
 from shutil import copyfileobj
@@ -38,14 +39,11 @@ def _queries(folder, admission):
     receipt = _json(_RECEIPT)
     cohort = _json(_verified_asset(folder, "cohort.json", receipt["cohort_sha256"]))
     root = folder / "181l-site-ensemble-0.1"
-    # The experimental reader compares exact nanometer floats. Scope the
-    # source check locally so other unit policies survive the handoff.
-    with puw.context(standard_units=["nm", "ps"]):
-        data = bmt.read_site_ensemble(
-            root / "ensemble.json",
-            manifest_sha256=receipt["manifest_sha256"],
-            experimental=True,
-        )
+    data = bmt.read_site_ensemble(
+        root / "ensemble.json",
+        manifest_sha256=receipt["manifest_sha256"],
+        experimental=True,
+    )
     members = {item["id"]: item for item in data["members"]}
     _require(
         set(members) == set(admission["occurrence_admission"])
@@ -135,6 +133,13 @@ def _evaluate(job, result, system, binding, admission, query_info):
         and binding["pose_id"] == pose["pose_id"]
         and binding["receptor_state_id"] == key == row["receptor_occurrence"]["id"]
         and binding["partner_state_id"] == pose["partner_state_id"]
+        and state == mapping["chemical_state_index"]
+        and structure == binding["pose_index"]
+        and indices
+        == [
+            mapping["prepared_receptor_atoms"] + i
+            for i in pose["metadata"]["prepared_atom_indices"]
+        ]
         and len(set(indices)) == len(indices) == len(pose["coordinates"]["value"]),
         "Unexpected pose binding",
     )
@@ -239,7 +244,7 @@ def _annotate(study, entry, expected, job, result, admission, query, rows, repor
         reports.append(dict(job_id=job["id"], native_result=native))
 
 
-def _inventory(study, work, admission, entries, queries):
+def _native_jobs(study, work, admission, entries):
     for role in ("prescription", "ledger", "native_runs"):
         study.extract_asset(role, work / role)
     plan, ledger = _json(work / "prescription"), _json(work / "ledger")
@@ -255,7 +260,6 @@ def _inventory(study, work, admission, entries, queries):
         and len({j["id"] for j in jobs}) == len(jobs) == 28,
         "Different registered study or incomplete inventory",
     )
-    all_rows, reports = [], []
     with ZipFile(work / "native_runs") as archive:
         for job, declared in zip(jobs, ledger["jobs"], strict=True):
             key, occurrence = job["id"], job["occurrence_id"]
@@ -276,24 +280,43 @@ def _inventory(study, work, admission, entries, queries):
                 "Different native job or submitted files",
             )
             bmt.verify_captured_inputs(captured)
-            entry = by_job.get(key)
-            rows = [
-                _row(job, i, pose, ledger["evaluations"][key], ligand, entry)
-                for i, pose in enumerate(result["poses"])
-            ]
-            if entry is not None:
-                _annotate(
-                    study,
-                    entry,
-                    entries[entry],
-                    job,
-                    result,
-                    admission,
-                    queries[occurrence],
-                    rows,
-                    reports,
-                )
-            all_rows.extend(rows)
+            yield job, result, ledger["evaluations"][key], by_job.get(key)
+
+
+def _inventory(study, work, admission, entries, queries, benzene):
+    all_rows, reports = [], []
+    requested = []
+    for job, result, assessment, entry in _native_jobs(study, work, admission, entries):
+        source = study
+        expected = entries.get(entry)
+        if benzene is not None and job["ligand"] == "benzene":
+            source, entry = benzene, job["id"]
+            requested.append(entry)
+            count = len(result["poses"])
+            expected = {"original_poses": count, "mapped_poses": count}
+        ligand = admission["ligands"][job["ligand"]]
+        rows = [
+            _row(job, i, pose, assessment, ligand, entry)
+            for i, pose in enumerate(result["poses"])
+        ]
+        if entry is not None:
+            _annotate(
+                source,
+                entry,
+                expected,
+                job,
+                result,
+                admission,
+                queries[job["occurrence_id"]],
+                rows,
+                reports,
+            )
+        all_rows.extend(rows)
+    if benzene is not None:
+        _require(
+            len(requested) == 14 and list(benzene.entry_names) == requested,
+            "Expected every original benzene job in order",
+        )
     return all_rows, reports
 
 
@@ -322,34 +345,50 @@ def _summary(rows):
     return dict(counts)
 
 
-def _run(source, cohort, output, unit):
+def _original(source, work):
     packed = _verified_asset(source, "comparison-study.zip", _ARCHIVE)
     admission = _json(_verified_asset(source, "preflight-receipt.json", _ADMISSION))
     entries = _json(_verified_asset(source, "readback.json", _READBACK))[
         "verified_named_entries"
     ]
+    path = work / "study.h5bdm"
+    with ZipFile(packed) as archive, path.open("xb") as target:
+        with archive.open("study.h5bdm") as stream:
+            copyfileobj(stream, target)
+    _require(_sha256(path) == _STUDY, "Study checksum changed")
+    return path, admission, entries
+
+
+def _run(source, cohort, output, unit, benzene_study=None):
+    extended = benzene_study is not None
+    digest = _sha256(benzene_study) if extended else None
     with (
         TemporaryDirectory() as directory,
         ackredit.session("181L pose annotation"),
         ackredit.capture("Saved poses") as credits,
     ):
         work = Path(directory)
-        with ZipFile(packed) as archive, (work / "study.h5bdm").open("xb") as target:
-            with archive.open("study.h5bdm") as stream:
-                copyfileobj(stream, target)
-        _require(_sha256(work / "study.h5bdm") == _STUDY, "Study checksum changed")
+        path, admission, entries = _original(source, work)
         queries = _queries(cohort, admission)
-        with bmt.h5bdm.read(work / "study.h5bdm") as study, phmt.attribution():
-            rows, reports = _inventory(study, work, admission, entries, queries)
+        with (
+            bmt.h5bdm.read(path) as study,
+            bmt.h5bdm.read(benzene_study) if extended else nullcontext() as benzene,
+            phmt.attribution(),
+        ):
+            rows, reports = _inventory(
+                study, work, admission, entries, queries, benzene
+            )
         _require(
-            _sha256(work / "study.h5bdm") == _STUDY, "Study changed during annotation"
+            _sha256(path) == _STUDY
+            and (not extended or _sha256(benzene_study) == digest),
+            "Study changed during annotation",
         )
     counts = _summary(rows)
     _require(
         len(rows) == 70
-        and len(reports) == 9
-        and counts["outside_named_entries"] == 57
-        and counts["no_saved_geometry_binding"] == 4,
+        and len(reports) == (36 if extended else 9)
+        and counts["outside_named_entries"] == (34 if extended else 57)
+        and counts.get("no_saved_geometry_binding", 0) == (0 if extended else 4),
         "Unexpected coverage",
     )
     summary = dict(
@@ -362,6 +401,8 @@ def _run(source, cohort, output, unit):
             pharmacophoremt=phmt.__version__,
         ),
     )
+    if extended:
+        summary["benzene_study_sha256"] = digest
     output.mkdir()
     for name, records in [("ledger", rows), ("native", reports)]:
         with (output / f"{name}.jsonl").open("x", encoding="utf-8") as stream:
@@ -380,9 +421,10 @@ def main():
     parser.add_argument("cohort", type=Path, help="Received 181L 0.1 cohort directory")
     parser.add_argument("output", type=Path, help="New evidence directory")
     parser.add_argument("--unit", choices=["nm", "angstrom"], default="nm")
+    parser.add_argument("--benzene-study", type=Path, help="Verified 14-job companion")
     args = parser.parse_args()
     with puw.context(standard_units=[args.unit, "ps"]):
-        _run(args.source, args.cohort, args.output, args.unit)
+        _run(args.source, args.cohort, args.output, args.unit, args.benzene_study)
 
 
 if __name__ == "__main__":
