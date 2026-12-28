@@ -105,6 +105,18 @@ geometry only. Revisit the complex workflows with a mapped trajectory,
 a fixed interaction definition and an observation-by-observation reference.
 A solvent comparison needs the original waters.
 
+## Pharmacophore comparison and state assignment — 2026-12-27
+
+The [methods audit](pharmacophore_comparison_audit.md#what-we-can-borrow-from-the-literature)
+under [PharmacophoreMT #202](https://git.uibcdf.org/MolI/pharmacophoremt/issues/202)
+connects the previous [pmapper controls](#pmapper-executed-follow-up--2026-11-10)
+to clustering, regular space assignment and interaction grids. The
+maintainers will compare complete observation labels, coverage and
+changes at common times. These are documentary precedents. The
+[local controls](pharmacophore_comparison_audit.md#analytical-controls)
+exercise native JSON, comparison, NumPy and SciPy on synthetic inputs.
+No new engine or dependency has been selected.
+
 ## Additional source-pinned tool — 2026-11-10
 
 [pmapper](https://github.com/uibcdf/pharmacophoremt/discussions/176) is an

@@ -4,7 +4,8 @@ Method proposal of 2026-12-27 for the [flexible receptor study](flexible_recepto
 and the [MSM study](pharmacophore_msm_plan.md). This is a design for
 controlled comparisons. The equations below do not describe a released
 comparison method. The [first replay](pending_proposals/pharmacophore_state_trajectory.md)
-uses synthetic models with known answers.
+uses synthetic models with known answers. The [comparison audit](pharmacophore_comparison_audit.md)
+records the first experiments with [three approaches](#three-ways-to-assign-microstates).
 
 ## What is an observation?
 
@@ -41,6 +42,46 @@ invalid input, ambiguity and budget exhaustion separately. Use an empty
 symbol only for a successful assessment with genuinely no feature under
 the declared scope. Missing exclusions cannot represent known free space.
 An incomplete set of alternatives is unassessed in the primary analysis.
+
+## Identity, tolerance and dissimilarity
+
+Ask three different questions about models in the same observation domain.
+
+1. **Do the declared constraints coincide?** Compare a canonical record
+   after unit conversion and a declared numerical representation. Include
+   shape parameters, role alternatives, multiplicity, required flags,
+   weights, orientation symmetries and exclusions. Ignore site order and
+   source IDs. Compare unordered sets of complete records for alternatives.
+   This strict identity can distinguish two descriptions of the same
+   excluded region. Preserve both records for replay.
+2. **Is every difference within tolerance?** For two complete hypotheses
+   require a bijection of positive sites with identical role sets, shape,
+   required status and weight under the frozen profile. Test the center,
+   size and angle against their own limits on each matched pair. A valid
+   comparison of the excluded unions must also pass its declared bound.
+   For two observations require each alternative on either side to have
+   a counterpart passing **all** tests together. Multiple counterparts
+   are possible. Preserve the evidence and any ambiguity.
+3. **How different are they?** Use the [graded costs](#candidate-dissimilarities)
+   to rank neighbors, allowing additions and losses. Report failed hard
+   limits alongside any graded result. An average can hide one large
+   displacement or a local obstruction.
+
+For the second question, normalize each discrepancy by its tolerance,
+taking an exact test for any zero tolerance. For positive sites the
+smallest achievable **maximum** discrepancy over bijections is a
+bottleneck assignment. Equivalently, draw the edges meeting every limit
+and check for a perfect matching. A bound of one on the normalized
+maximum implements the test. Unequal cardinality fails it. Two known
+empty positive parts pass this part. Unknown data remain unassessed.
+Freeze numerical roundoff and threshold conventions separately.
+
+Compatibility is symmetric and generally nontransitive. Only a frozen
+assignment rule defines equality of assigned labels. The [audit](pharmacophore_comparison_audit.md#can-a-tolerance-alone-define-a-label)
+shows why a chain of neighbors fails. If the use case requires *every*
+pair in a group to pass, test complete linkage at the cutoff and verify
+each group's diameter. A radius around a prototype provides a different
+guarantee.
 
 ## Candidate dissimilarities
 
@@ -155,26 +196,114 @@ one site, a directed reversal, a sign reversal of an unoriented axis,
 a covered sphere, exchange of source identities and a failed projection.
 Check numerical tolerances independently of any scientific cutoff.
 
+## Three ways to assign microstates
+
+Develop and evaluate **all three** with the same native observations.
+Keep the choice of partition separate from the chemical, steric and
+joint views. Cross each method with each view. Measure loss of information
+in the representation before attributing a result to the clustering
+algorithm. The [audit and first experiments](pharmacophore_comparison_audit.md)
+supply test cases and literature precedents.
+
+### 1. Match to observed prototypes
+
+Use the tolerance test to identify admissible references. Rank those
+references by their largest normalized discrepancy. Compare this rule
+with graded dissimilarity and an explicit assignment radius. Report when
+the nearest reference violates a hard constraint. Evaluate a library
+built by adding observations beyond a minimum separation and a second
+one minimizing total dissimilarity to k observed medoids. Check order
+and initialization dependence. Preserve tied solutions. A medoid can be
+reopened directly. Keep all original time occurrences even when several
+share a representative.
+
+Use pairwise matrices only within a declared memory and comparison
+budget. For longer series, compare a reduced reference set against
+exhaustive results on small subsets. Retain coverage and error by rare
+and frequent states. The [overlap counterexample](pharmacophore_comparison_audit.md#is-a-perfect-match-sufficient)
+rules out assuming the triangle inequality. If metric indexing is
+needed, separately evaluate [optimal subpattern assignment](https://doi.org/10.1109/TSP.2008.920469)
+with a verified ground metric and explicit multiplicity semantics.
+
+### 2. Cluster vectors of complete observations
+
+With N distinct, corresponding points in aligned coordinates, positions
+alone give 3N real entries. Add roles, sizes, directions, presence masks
+and exclusions. Repeated roles and variable site counts make the native
+model an unordered collection. Concatenating sites in file order would
+make a permutation look like motion.
+
+Start with typed coordinates when roles are unique. Otherwise test
+distances to a fixed library of **whole observations** as a vector,
+and presence or counts of complete patterns. Learn vocabulary, scales,
+channel weights and missingness rules on development data. Preserve
+direction sign, axis symmetry and coupling across alternatives. Check
+for collisions, including the [crossed pair](#synthetic-examples-with-known-answers).
+Encode an unknown separately from a valid absence.
+
+Run k-means on fixed-length rows with declared scaling, k, starts and
+seeds. This minimizes squared Euclidean error in the chosen representation.
+A matrix of pairwise dissimilarities passed as rows would optimize distances
+between profiles. Compare with medoids using the original dissimilarities.
+Report empty clusters, ties and novelty relative to each learned class.
+Select a real member near each centroid and measure its discrepancy from
+the other members. A centroid can combine mutually exclusive constraints.
+
+### 3. Discretize space on a grid
+
+Compare two representations under this approach.
+
+- In the aligned site, use sparse 3D cells by role with counts and
+  declared orientation, shape and steric channels. Form one key per
+  complete hypothesis and an unordered set of keys per observation.
+  Keep multiplicity inside a hypothesis. Compare exact key recurrence
+  with clustering rows of cell occupancies. The latter also uses the
+  second approach. Preserve the individual time records in both cases.
+- Bin inter-site distances with roles and an explicit correspondence
+  or canonicalization rule. Check sign or chirality where relevant.
+  Translation within the binding site is invisible to internal lengths.
+  Check this explicitly and reuse the [pmapper controls](pmapper_analytical_controls.md).
+
+A dense grid of b bins per coordinate over N labeled centers has
+`b^(3N)` cells. Five centers and ten bins give 10¹⁵ cells. A local
+3D grid with ten bins per axis needs 1,000 cells per channel, although
+the number of possible patterns can still be enormous. Store occupied
+cells and observed combinations. Record cell width, basis, origin,
+boundary convention, site extent and overflow handling. Move the grid
+with the coordinate system for invariance checks. Separately perturb
+the origin by half a cell, rotate the grid relative to the site and
+halve the spacing to measure sensitivity. Distinguish the grid used to
+estimate steric volume from the grid used to assign states.
+
 ## Assign states and examine resolution
 
-1. Select actual prototypes on development trajectories. Save their
-   native models, the selection algorithm, parameters, ordering and
-   seed. Freeze the comparison profile and assignment radius before
-   projecting held-out replicas or elastic samples.
-2. Assign to the unique nearest prototype within the declared radius.
-   Flag ties within the numerical tolerance as ambiguous. Keep distance
-   to the winner and runner-up, the source of disagreement and any
-   out-of-range observation. Do not use neighbors in time to settle ties.
-3. Check a chain A, B, C where successive models pass a pairwise cutoff
-   but A and C fail. Threshold connectivity alone cannot define the
-   intended equivalence. Require stable assignments under input order
-   changes and a replay from the saved models alone.
-4. Vary spatial and angular scales, steric resolution, relative weights
-   and assignment radius over a declared range. Compare assignment
-   coverage, state counts, repeated visits, rapid reversals, transition
-   support, basin memberships and representative decisions. Compare
-   partitions on shared times after accounting for label permutations.
-   Report unstable results and unsupported resolutions.
+1. Split by trajectory replica before fitting. Save the comparison
+   profile, development observations, software, settings, ordering,
+   seeds, prototypes, vector transformations, centers and grid definitions
+   for the applicable methods. Freeze the resolution series, vocabulary
+   and novelty rules before projecting held-out replicas or elastic samples.
+2. For prototypes or centroids, record the nearest and second nearest
+   costs. Assign only a unique winner meeting the declared limits.
+   For grid keys, use a frozen dictionary. Retain unseen keys separately.
+   Record a label or a reason for each original occurrence. Do not use
+   time to resolve ties. Reopen a real representative of each class.
+3. Reproduce the [same small examples](pharmacophore_comparison_audit.md#analytical-controls)
+   before expanding the comparison. Include identical, permuted, missing,
+   novel, ambiguous and deliberately merged observations. Repeat with
+   shifted cells, reordered inputs and alternate starts. Verify that
+   learned labels replay from saved settings and pharmacophores alone.
+4. Vary the tolerances, k, embedding, channel weights and grid resolution.
+   On common eligible times compare co-membership, coverage, number and
+   occupancy of states, singletons, runner-up margins, rapid reversals,
+   instants of change and direct transition counts at several lags.
+   Compare shared partitions up to label permutation. Use matched state
+   counts and coverage where feasible. Report censoring and sensitivity
+   to resolution with the full set of denominators.
+5. Carry reproducible partitions into [kinetic validation](pharmacophore_msm_plan.md#3-count-transitions-and-look-for-basins).
+   Compare held-out predictions, basins, representatives and total cost.
+   Preserve any geometric partition that fails kinetic tests as a
+   descriptive result. Keep an unresolved result when conclusions depend
+   on the origin, seed, censoring or one unsupported resolution.
 
 The [MSM controls for missing observations](pharmacophore_msm_plan.md#missing-observations-and-transition-bias)
 apply at every resolution. A prototype represents a geometric class.

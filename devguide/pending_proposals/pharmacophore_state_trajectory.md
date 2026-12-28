@@ -1,12 +1,12 @@
 ---
 summary: Reproduce segmented transition counts directly from pharmacophore observations.
 issue: https://git.uibcdf.org/MolI/pharmacophoremt/issues/202
-status: open
+status: partial
 opened: 2026-12-27
 closed:
-verification: inspected
+verification: measured
 area: [modeling, dynamics, validation]
-guard:
+guard: devtools/tests/scientific/test_pharmacophore_space.py
 normative: devguide/pharmacophore_msm_plan.md
 blocked_by: []
 supersedes: []
@@ -71,7 +71,17 @@ shares this control without importing molecular concepts.
 
 ## What is measured and what is assumed
 
-The table gives arithmetic expectations. The native trajectory replay,
+The table gives arithmetic expectations. The [first analytical controls](../pharmacophore_comparison_audit.md#analytical-controls)
+reopened the four native hypotheses from JSON, verified the expected
+costs in this restricted geometry and tested which pairs survive each
+view. The [three assignment approaches](../pharmacophore_space.md#three-ways-to-assign-microstates)
+also ran on the same six two-point models. Their sensitivity to grid
+origin and distance bins is part of the control.
+
+Next retain the per-occurrence records, project the three segmented
+series and check actual labels and counts independently. Keep the fixed
+reference replay as the counting control. Replay the alternate partitions
+with their own predicted merges and gaps. The complete trajectory replay,
 provider integration and kinetic inference have yet to run. The existing
 [187L evidence](../dynamics_and_msm.md#shared-187l-result--2026-12-27)
 covers construction and alignment only.

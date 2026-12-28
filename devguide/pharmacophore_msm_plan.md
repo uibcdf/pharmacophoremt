@@ -15,8 +15,9 @@ interactions in a complex.
 
 For a fixed preparation and binding site, let `X(t)` be the molecular
 coordinates at time `t`. Project each frame independently to a complete
-pharmacophore observation `P(t)`. Discretize the series with a fixed
-assignment rule `q` to obtain a microstate label `s(t) = q(P(t))`.
+pharmacophore observation `H(t)`, possibly a set of whole hypotheses.
+Discretize the series with a fixed assignment rule `q` to obtain a
+microstate label `s(t) = q(H(t))` or a reason to leave it unassigned.
 Estimate transitions between those labels. A basin is a group of
 pharmacophoric microstates supported by their dynamics.
 
@@ -84,13 +85,24 @@ complete replicas for validation before fitting the state vocabulary.
 ## 2. Define a pharmacophoric microstate
 
 Use the [shared representation and dissimilarities](pharmacophore_space.md#candidate-dissimilarities).
-Build prototypes on development trajectories in one local coordinate
-system. Freeze the [assignment rule and resolution series](pharmacophore_space.md#assign-states-and-examine-resolution)
+Evaluate [three ways to assign microstates](pharmacophore_space.md#three-ways-to-assign-microstates)
+on the same development replicas. Use tolerance and graded dissimilarity
+to observed prototypes, k-means on complete observations, and recurrent
+grid patterns. Include an internal distance signature alongside typed
+Cartesian cells. Keep one local coordinate system. Freeze each
+[assignment rule and resolution series](pharmacophore_space.md#assign-states-and-examine-resolution)
 before inspecting validation replicas or compound ranks.
 
+The [first controls](pharmacophore_comparison_audit.md#do-three-partitions-agree)
+give two partitions with the same number of switches at different
+times. Measure switches and direct lagged counts for each assignment.
+Report the effects of grid origin, scaling, k, radius and ties before
+interpreting any timescale. Choose the microstate resolution without
+prescribing the number of metastable basins.
+
 **Which changes explain the basins?** On the same eligible observations
-fit three partitions using positive chemistry, excluded regions and
-complete hypotheses respectively. Include the [crossed controls](pharmacophore_space.md#synthetic-examples-with-known-answers).
+repeat each method using positive chemistry, excluded regions and
+complete hypotheses separately. Include the [crossed controls](pharmacophore_space.md#synthetic-examples-with-known-answers).
 An exchange of supplying residues alone must leave state identity
 unchanged. Compare occupancy, support for transitions, basin membership
 and predictions on common held-out times. Report the resolution and
@@ -123,7 +135,7 @@ exits alone cannot establish a trap or a residence time.
 
 Track why each time is unavailable. A missing frame, an invalid
 projection, an incomplete enumeration, a tie and a valid observation
-outside the prototype library need different remedies. None permits
+outside the learned vocabulary need different remedies. None permits
 a shortcut edge across the break. A valid empty observation can be a
 defined state if specified before fitting.
 
@@ -299,7 +311,9 @@ and virtual screening.
 | Precedent | What the accessible methods establish |
 | --- | --- |
 | [Prada-Gracia et al. (2009)](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000415) | A trajectory network can be studied for attraction basins and temporal hierarchies. The original examples concern conformational states. |
-| [MD pharmacophores for virtual screening (2019)](https://www.mdpi.com/1422-0067/20/23/5834) | Three-dimensional hashes distinguish models from complexes and remove duplicates for screening. This is a useful geometry control. |
+| [Zhou et al. (2014)](https://link.springer.com/article/10.1186/1471-2105-15-S16-S5) | A combined chemical and structural comparison groups pharmacophores hierarchically. |
+| [GRAIL (2018)](https://pubmed.ncbi.nlm.nih.gov/30075621/) | Spatial interaction fields describe MD variation. A kinetic analysis additionally requires whole observations at individual times. |
+| [Polishchuk et al. (2019)](https://www.mdpi.com/1422-0067/20/23/5834) | Three-dimensional signatures with binned interfeature distances remove repeated models from complexes for screening. Keep each occurrence for transition counting. |
 | [Flexi-pharma (2020)](https://link.springer.com/article/10.1007/s10822-020-00329-7) | Ligand-free receptor conformations yield pharmacophores and votes per conformation. The vote does not depend on temporal order. |
 | [Kleber (2022), master's thesis](https://refubium.fu-berlin.de/handle/fub188/34785?show=full) | The repository abstract reports combining Dynophores and Markov modeling for complexes. The precise state definition and validation require full-text review. |
 | [OpenMMDL (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11863370/) | Interaction fingerprints define binding modes in a complex, with transitions between modes. This is a close precedent for the observed-contact branch. |

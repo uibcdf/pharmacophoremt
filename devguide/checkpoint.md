@@ -22,9 +22,17 @@ adds checks for censored transitions and separates compression from
 selection. [Elastic coverage](flexible_receptor_plan.md#can-elastic-modes-cover-the-md-basins)
 requires independently supported MD basins.
 
-**Next kinetic step.** Construct the [four native hypotheses](pharmacophore_space.md#synthetic-examples-with-known-answers)
-and replay the three series for each pair without molecular coordinates.
-Check which distinctions disappear in the chemical or steric view. The
+The [comparison audit](pharmacophore_comparison_audit.md) and
+[106 selected tests](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#pharmacophore-partitions--2026-12-27)
+include the first synthetic trials of prototype assignment, k-means
+and grid patterns. Moving the grid origin merged both groups. Joint
+representations kept the crossed alternatives distinct. The four native
+hypotheses were reopened from JSON. The [three methods](pharmacophore_space.md#three-ways-to-assign-microstates)
+remain under study.
+
+**Next kinetic step.** Freeze the [segmented inputs](pending_proposals/pharmacophore_state_trajectory.md#expected-counts)
+and replay the labels and both lags from the four hypotheses without
+molecular coordinates. Retain all occurrences and gap reasons. The
 [187L clearance check](flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
 continues independently.
 

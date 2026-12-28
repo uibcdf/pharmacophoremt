@@ -20,8 +20,12 @@ feature alignment and interpretable screening. BindingMT owns docking.
 
 The two studies share a [definition of pharmacophore space](pharmacophore_space.md)
 and [reference systems](flexible_receptor_plan.md#reference-systems-and-their-roles).
-Alongside the 187L check, use the [synthetic series](pending_proposals/pharmacophore_state_trajectory.md)
-to separate chemistry, sterics and their combinations. Test the
+The [first comparison controls](pharmacophore_comparison_audit.md)
+show that grid origin can alter apparent switches. Compare
+[prototype assignment, k-means and grid patterns](pharmacophore_space.md#three-ways-to-assign-microstates)
+across chemical, steric and joint views. Alongside the 187L check,
+replay the [synthetic series](pending_proposals/pharmacophore_state_trajectory.md)
+and verify the labels and counts at both lags. Test the
 [pharmacophoric basins](pharmacophore_msm_plan.md) on independent apo
 MD. Once supported,
 measure [elastic coverage of those basins](flexible_receptor_plan.md#can-elastic-modes-cover-the-md-basins).

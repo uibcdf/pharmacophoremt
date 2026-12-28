@@ -171,9 +171,13 @@ chemistry before generalizing the workflow.
    Report spatial spread and joint support on the **same assessed members**.
    Count a structure once if one of its hypotheses contains the complete
    combination. Never merge incompatible alternatives within a structure.
-4. Group similar models using a declared dissimilarity, clustering
-   rule and tie order. Select an actual member from each group and
-   retain the membership list. Test duplicate sensitivity. Apply the
+4. Compare [three approaches](pharmacophore_space.md#three-ways-to-assign-microstates)
+   on the same models. Evaluate distance and tolerance to observed
+   representatives, k-means on complete observations and sparse grid
+   patterns. Test duplicate sensitivity, ambiguous assignments and the
+   [grid and co-occurrence controls](pharmacophore_comparison_audit.md#analytical-controls).
+   Select an actual member of each group and retain its membership list.
+   Preserve uncertainty for unseen combinations. Apply the
    [compression or selection criteria](#compression-and-selection)
    appropriate to the intended use of these representatives.
 
@@ -214,14 +218,14 @@ search budget a benefit of compression.
 **Question.** Which pharmacophoric arrangements in the cores of
 independently supported MD basins can be reached by elastic proposals?
 This comparison depends on the [MSM basin controls](pharmacophore_msm_plan.md#3-count-transitions-and-look-for-basins).
-If the data support only a geometric partition, report prototype
-coverage and leave basin coverage unresolved.
+If the data support only a geometric partition, report coverage of
+geometric classes and leave basin coverage unresolved.
 
 1. Fit the [assignment rule](pharmacophore_space.md#assign-states-and-examine-resolution)
    on development MD. Qualify the basins on separate replicas. Before
    seeing elastic projections, freeze the site, preparation, alignment,
-   comparison profile, prototypes, radius, core membership criterion
-   and the list of supported basins. Define how to handle uncertain
+   comparison profile, fitted assignment rule, novelty limits, core
+   membership criterion and supported basins. Define how to handle uncertain
    membership. Never refit on pooled elastic and MD observations.
 2. Start from a matched reference and exclude the starting structure
    from the proposal count. Keep a static baseline. Compare individual

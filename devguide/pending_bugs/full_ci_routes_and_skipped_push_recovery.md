@@ -15,6 +15,29 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Pharmacophore partitions — 2026-12-27
+
+The skipped Forgejo batch from `36889f1` adds the [comparison audit](../pharmacophore_comparison_audit.md),
+[synthetic controls](../../devtools/tests/scientific/test_pharmacophore_space.py)
+and [three approaches](../pharmacophore_space.md#three-ways-to-assign-microstates)
+to both receptor studies. The [replay proposal](../pending_proposals/pharmacophore_state_trajectory.md)
+remains partial. The changes add no public operation, engine or dependency.
+
+Python 3.14.10 in `MolI_dev@3.14` imported this editable source with
+NumPy 2.5.5 and SciPy 1.18.1. All 106 selected tests passed, including
+ten new checks, pmapper input oracles, symmetric comparison, aligned
+consensus, receptor pilots, 187L, the same-structure veto and CI backlog.
+The index, six reporting tests, 18 archive tests, local Markdown links,
+Ruff and diff checks passed. Only fixed synthetic comparisons were
+exercised for the new study. Segmented provider replay remains due.
+
+Checks ran serially on CPU 18 with one numerical thread, nice 19,
+idle I/O, 6 GiB address space per process, CPU limits 600/630 s,
+a 720 s timeout and no core dumps. Optional beartype was absent.
+Full source and installed checks remain pending through authorized
+local validation or recovery after explicit GitHub resumption.
+Release qualification remains separate under #23.
+
 ## Pharmacophore space — 2026-12-27
 
 The skipped Forgejo batch from `1389aa4` connects the
