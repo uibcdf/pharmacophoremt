@@ -1,7 +1,7 @@
 # Pending proposals
 
-Each proposal has an owning GitHub issue. Its document holds evidence and
-implementation decisions; the issue holds the stable identity and current state.
+New proposals have an owning Forgejo issue. Historical GitHub references
+retain their original meaning. Each document records evidence and decisions.
 See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
@@ -30,8 +30,9 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 - [`delegate_sdf_container_to_molsysmt.md`](delegate_sdf_container_to_molsysmt.md) — [#74](https://github.com/uibcdf/pharmacophoremt/issues/74) — Delegate annotated pharmacophore SDF container handling to MolSysMT. *(blocked, inspected)*
 
-### Open (1)
+### Open (2)
 
 - [`evaluate_tabular_backends.md`](evaluate_tabular_backends.md) — [#210](https://github.com/uibcdf/pharmacophoremt/issues/210) — Evaluate tabular alternatives to Pandas against actual screening-analysis workloads. *(open, inspected)*
+- [`pharmacophore_state_trajectory.md`](pharmacophore_state_trajectory.md) — [Forgejo #202](https://git.uibcdf.org/MolI/pharmacophoremt/issues/202) — Reproduce segmented transition counts directly from pharmacophore observations. *(open, inspected)*
 
 <!-- /generated -->

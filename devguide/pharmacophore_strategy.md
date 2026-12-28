@@ -290,7 +290,10 @@ open. The [literature review](dynamics_and_msm.md#literature-and-implementation-
 separates potential receptor features from ligand observations.
 The [flexible receptor plan](flexible_receptor_plan.md) defines a
 descriptive workflow and the independent comparison needed to
-recommend a change in screening.
+recommend a change in screening. The companion [pharmacophore MSM study](pharmacophore_msm_plan.md)
+asks whether transitions between pharmacophores reveal metastable
+groups and whether their representatives improve on selection by
+geometry or frequency alone.
 
 **Independent work.** Continue assay admission and the [public API audit](pending_proposals/review_python_ecosystem_policy_adoption.md)
 on their own evidence. For scale, [feature reuse](feature_reuse_measurement.md#full-campaign-result--2026-12-02)

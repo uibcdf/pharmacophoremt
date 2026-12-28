@@ -44,9 +44,18 @@ ligand or a docking run is optional for this step.
 ElastNetMT owns elastic sampling. MolSysMT owns chemistry, trajectory access
 and molecular geometry. BindingMT supplies mapped receptor occurrences and
 any docking studies. TopoMT may supply pocket definitions. PharmacophoreMT
-owns hypothesis construction, matching and interpretation. Keep Markov
-state models, transition rates, thermodynamic selection and adaptive sampling
-as future research questions requiring independent evidence.
+owns hypothesis construction, matching and interpretation.
+
+## Kinetics in pharmacophore space
+
+The [companion MSM plan](pharmacophore_msm_plan.md) defines microstates
+directly from the 3D pharmacophores. The [first handoff](pending_proposals/pharmacophore_state_trajectory.md)
+will send discrete sequences to Metabasis for transition counting.
+A protein conformational MSM followed by pharmacophore extraction is
+a separate comparator. Basin discovery, predictive kinetics and any
+benefit in screening each require independent evidence. Adaptive
+sampling remains a separate research question. The 187L results below
+address the projection step only.
 
 ## One prepared 187L site — protocol 2026-12-27
 

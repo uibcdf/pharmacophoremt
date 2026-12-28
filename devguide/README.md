@@ -93,6 +93,7 @@ distinguishes existing handoffs from planned integration.
 The detailed [classical catalogue](classical_workflow.md), [I/O planning](io_and_formats.md),
 [modeling strategies](modeling_strategies.md), [flexible receptor plan](flexible_receptor_plan.md),
 [dynamics protocols and results](dynamics_and_msm.md),
+[MSMs in pharmacophore space](pharmacophore_msm_plan.md),
 [specialized modeling](specialized_modeling.md), [AI](ai_and_data_science.md) and
 [visualization planning](visualization_strategies.md) must be read in that scope.
 

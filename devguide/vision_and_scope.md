@@ -80,7 +80,7 @@ Each of these research directions needs its own acceptance evidence.
 
 | Direction | Intended question | Required future work |
 | --- | --- | --- |
-| Dynamics and kinetics | How do pharmacophoric patterns persist/interconvert across trajectories? | Dynamical/MSM definitions, sampling/kinetic validation and reproducible cases |
+| [Dynamics and kinetics](pharmacophore_msm_plan.md) | Do the changing pharmacophores themselves form metastable states? | Reproducible state trajectories, independent kinetic validation and a test of representative selection for screening |
 | Specialized modeling | How should peptide, macrocycle, covalent or water-dependent hypotheses be evaluated? | Domain constraints and provider-owned molecular preparation |
 | AI/data representations | Which graph, tensor or spatial representations support useful downstream models? | Representation semantics, leakage controls, benchmarks and validation |
 | Electronic enrichment | When do electronic observables improve a hypothesis? | Reusable provider calculations, quantity/provenance contracts and controlled comparisons |

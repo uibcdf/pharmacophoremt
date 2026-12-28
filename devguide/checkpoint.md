@@ -4,6 +4,22 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Pharmacophore state trajectories — 2026-12-27
+
+The [new research plan](pharmacophore_msm_plan.md) defines states from
+time-ordered pharmacophores. Protein conformational clustering supplies
+a comparator. The [first deliverable](pending_proposals/pharmacophore_state_trajectory.md)
+under [Forgejo #202](https://git.uibcdf.org/MolI/pharmacophoremt/issues/202)
+is a synthetic replay with exact counts at two lags. [Metabasis #5](https://git.uibcdf.org/MolI/metabasis/issues/5)
+shares the counting control. [Local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#pharmacophore-msm-plan--2026-12-27)
+cover the plan and expected counts. Provider replay, basin inference
+and screening remain untested.
+
+**Next kinetic step.** Construct the two native models and recover the
+three ordered series without consulting molecular coordinates. The
+[187L clearance check](flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
+continues independently.
+
 ## Common receptor preparation — 2026-12-27
 
 [MolSysMT #799](https://git.uibcdf.org/MolI/molsysmt/issues/799) supplied

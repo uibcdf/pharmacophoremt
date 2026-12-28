@@ -15,6 +15,30 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Pharmacophore MSM plan — 2026-12-27
+
+The skipped Forgejo batch from `28e1fd3` adds a [research plan](../pharmacophore_msm_plan.md)
+and the [first proposal](../pending_proposals/pharmacophore_state_trajectory.md)
+with its reporting inventory entry. No scientific code, dependency
+or screening default changed.
+
+Python 3.14.10 in `MolI_dev@3.14` imported the editable source.
+All 39 selected tests passed for the receptor pilots, 187L comparison,
+same-structure match and veto, aligned consensus and CI backlog.
+The reporting index, six reporting tests, 18 archive tests, Ruff,
+28 local and historical references and three pinned Metabasis paths
+passed. An independent enumeration checked the three proposed strings
+at both lags, including the segment break. The four-state arithmetic
+agreed with the Metabasis example. These checks cover the design.
+No Metabasis or molecular kinetic analysis ran.
+
+Checks used CPU 18 serially with one numerical thread, nice 19,
+idle I/O, 6 GiB per process, CPU limits 600/630 s, a 720 s timeout
+and no core dumps. Optional beartype was absent. Full source and
+installed checks on the delivered revision remain due through
+authorized local validation or recovery after explicit GitHub
+resumption. Release qualification remains separate under #23.
+
 ## Flexible receptor plan — 2026-12-27
 
 The skipped Forgejo documentation batch from `54c55c0` links the

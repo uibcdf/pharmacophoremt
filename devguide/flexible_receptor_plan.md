@@ -27,6 +27,11 @@ Its value for [screening](#d-decide-whether-flexibility-helps-screening)
 requires a separate test. The [complex trajectory study](#parallel-study-of-observed-interactions)
 can proceed independently once the necessary inputs are available.
 
+The companion [MSM study in pharmacophore space](pharmacophore_msm_plan.md)
+uses the time-ordered MD models from C. Its synthetic controls can
+start alongside A. It tests a separate selection rule for screening
+without changing the primary comparison in D.
+
 ## A. Check each point against the whole protein
 
 **Next experiment.** Use the [archived 187L inputs and pinned sources](dynamics_and_msm.md#reproduction).
@@ -95,6 +100,11 @@ report that limitation and restrict C to descriptive geometry.
 Keep one static baseline per preparation. Count a shared initial structure
 once in the inventory. Report it separately from each source's alternatives.
 Never combine different chemical states or pool elastic counts with MD time.
+For the [kinetic study](pharmacophore_msm_plan.md#1-define-one-observation-at-each-time)
+preserve the complete ordered series before selecting representatives.
+Keep repeated observations, segment boundaries and missing times. A
+shared initial structure can occupy its own time in a trajectory even
+when the model inventory stores it only once.
 
 | Source | Design and controls | Interpretation |
 | --- | --- | --- |
