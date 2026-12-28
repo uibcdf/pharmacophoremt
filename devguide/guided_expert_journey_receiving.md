@@ -52,15 +52,172 @@ first-time user observation distinct.
 
 ## Edited caffeine results — 2026-12-27
 
+**The edit changed the fit, even though it preserved every score.**
 The [worked example](../docs/content/cookbook/edited_caffeine_query.md)
-and [driver](../devtools/edited_caffeine.py) use the declared edit.
-The first rehearsal reproduced three scores of 0, 1, 1. Aspirin
-still matched by exchanging the first two assigned atoms. A separate
-one-trial budget returned three failures with null scores. The
-[PharmacophoreMT panel](../molsysviewer_pharmacophoremt/panels/pharmacophore.py)
-now reports the search and up to 20 assignments on saved inspection.
-The [browser probe](../devtools/viewer_addon_browser_probe.mjs) checked
-both a rejection and a fitted match on a new run with the same query.
+uses the [protocol](#edited-caffeine-query-protocol--2026-12-27)
+committed in `2630e77` before screening. The new model reproduced all
+three original site records. The edited model kept the centers, atom
+provenance and other sites. Only the first radius changed from 0.15 to
+0.05 nm. The saved history retained the original. Indices start at zero.
+
+| CID | Score for both queries | What the saved reports showed |
+| --- | ---: | --- |
+| 1983 | 0 | Two acceptors, atoms 0 and 1. All eight seed trials were pruned. There was no fitted pose or coverage value. |
+| 2244 | 1 | Aspirin changed from atoms 0, 1, 3 to 1, 0, 3 in site order. Atom 0 was 0.11833 nm from site 0 in the original matched pose. Atom 1 was 0.01437 nm away in the new fit. |
+| 2519 | 1 | The reference matched atoms 0, 1 and 5 in both runs. |
+
+For aspirin both searches considered 64 seeds. The original pruned 40
+and proposed 24, with a match on fit two. The variant pruned 56 and
+proposed eight, with a match on fit three. Both stopped at the first
+match. For each hit the driver checked acceptor membership and recomputed
+all three distances from the saved aligned atom coordinates in nm.
+Each distance agreed within 1e-12 nm and lay inside its own sphere.
+
+The ranked work ordinals were 1, 2, 0. Manifest order resolved the tie.
+There was one supplied conformer per compound. The unedited and edited
+CSV files were identical. Inspect the native JSONL to see the change
+in assignments. This example tests query sensitivity and resumption.
+It supplies no assay result or estimate of enrichment.
+
+### Reopen, validate and export
+
+The [driver](../devtools/edited_caffeine.py) built and edited models via
+Python and a real MolSysViewer `View` with the PharmacophoreMT panel under
+Add-ons. It reopened the download and used the local worker. A separate
+expert run built a plan from the declared compatibility and explicit
+options. It checked query bytes, effective context and ordered manifest
+against the panel plan. It used `ScreeningRunStore` and
+`resume_prepared_run`. A restart with the unedited query failed the
+store's query binding check.
+
+Both routes stopped after CID 1983. On reopening the same two work
+keys were pending. Both routes retained the first result and finished
+with exactly three started, staged and committed attempts per run.
+The unedited control and a separate one-trial control used
+`PreparedScreeningRun`. The latter returned three terminal
+`search_budget` failures, zero ranked records, null scores in JSONL
+and blanks in CSV.
+
+For all four stores `summarize_screening_run` used an explicit map
+from original index to work key. Labels 0, 0, 1 mark only which
+compound supplied the query. At the stop one result was scored and two
+were pending. All three were scored after resume. In the one-trial
+control all three were unscored and accounted for as failures.
+The [first-time task](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session)
+remains independent. Its folder was left untouched.
+
+### What the browser verified
+
+The [probe](../devtools/viewer_addon_browser_probe.mjs) used six controls
+with the [fixture](../devtools/viewer_addon_browser_fixture.ipynb) in
+JupyterLab 4.6.6 and headless Chrome 159.0.8154.58. It uploaded the
+rebuilt source, edited through **Curate a variant** and downloaded the
+native JSON. Its SHA-256 matched the query already attached to the
+independent prepared job. It stopped after one confirmation, reopened
+the folder in a fresh `View`, compared the plan hashes, resumed and
+inspected both chart selections. The [panel](viewer_addon_workflow.md#explain-a-saved-seeded-hit--2026-12-27)
+displayed the exhaustive zero and the first match with assigned atoms.
+The fitted notebook view reproduced all 21 aspirin atoms with maximum
+coordinate difference 0 nm. The source view remained empty. No page
+errors occurred. Python, the panel handlers, the browser export and a
+direct read of the browser store produced identical full JSONL.
+
+This was a real browser session with widget communications on
+authenticated loopback. A fresh view shares a kernel. The three Python
+commands below tested separate processes. The prepared job in the
+fixture used copies of the original manifest and three H5MSM files
+alongside the edited query. The browser checked the downloaded edit
+against that plan before launch. Validation and the budget control ran
+in Python.
+
+### Why attribution matters for this comparison
+
+An early attempt enabled optional PharmacophoreMT attribution in the
+expert process and left the new worker at its default. Only
+`native_result.attribution` differed on the first confirmation.
+The first browser probe also timed out looking for the earlier host tab.
+The probe now recognizes the host's Add-ons card and opens the
+PharmacophoreMT panel.
+
+With matched scoring settings, `3b7c29e` produced equal native exports
+and five passing controls on an already edited query. Extending that
+test to the actual browser edit revealed a second mismatch. The scripted
+edit inherited the building context while the later widget action used
+the default. The only difference in the query was `metadata.attribution`.
+The reports carried that difference in `native_result.model_metadata.attribution`.
+
+Revision `6d90cf8` captures the source construction and validation in
+their own contexts. Both edits and both scoring routes use the normal
+interactive defaults. Ackredit sessions and detached phase reports
+remain available. All byte comparisons below include the entire file.
+Different attribution settings require separate query identities.
+
+### Reproduction and retained files
+
+Use a private fresh folder on Linux and the [shared data workflow](validation_collection.md#shared-validation-data-on-ixtlilton).
+The original input directory is
+`phmt-pubchem3d-receiving-20261107-wmmlnn0j/attempt3`. Every command
+checks the lengths and SHA-256 digests of all five files against the
+[historical inventory](evidence/pubchem3d_pilot_quantity_postcheck_plan_20261107.json)
+before and after use. See the [pilot](../docs/content/validation/pubchem3d_library_pilot.md)
+for data provenance. Keep the input separate from the rebuilt model.
+
+```bash
+export PHROOT=/fast_data_2/MolI/pharmacophoremt/local_data
+export CAP="$PHROOT/phmt-pubchem3d-receiving-20261107-wmmlnn0j/attempt3"
+export Q="$PHROOT/phmt-edited-caffeine-20261227.pUyshAng"
+sha256sum "$Q/SHA256SUMS"
+(cd "$Q" && sha256sum --quiet --check SHA256SUMS)
+
+# From the source root, with the selected interpreter and one thread.
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1 RAYON_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+scratch=$(mktemp -d)
+python -B -m devtools.edited_caffeine check "$CAP" "$Q/click/run" --destination "$scratch/readback"
+diff -qr "$scratch/readback" "$Q/click/run/verified"
+
+# To create new run IDs, give all three processes the same fresh path.
+python -B -m devtools.edited_caffeine start "$CAP" "$scratch/new"
+python -B -m devtools.edited_caffeine resume "$CAP" "$scratch/new"
+python -B -m devtools.edited_caffeine check "$CAP" "$scratch/new"
+```
+
+On Ixtlilton, `phmt-edited-caffeine-20261227.pUyshAng/SHA256SUMS`
+has SHA-256 `93d06386360ebcbc95129f563a61da9474902b678b3c5ce1ea6329049911cdc2`.
+All 118 files passed readback and group access checks. The original edit
+with optional attribution is in `run/` at `3b7c29e6ebd64ffc675e627efafb4d306a022e2a`.
+The final edit is in `click/run/` at `6d90cf8e9f20ffc855c5e51bb6672c2656f55c70`.
+Both directories preserve distinct IDs for the panel, expert, original
+and one-trial control in `verified/summary.json`. The extra browser jobs
+have their own IDs in `browser/summary.json`. The closeout readback
+reproduced every file in the final `verified/` directory.
+
+| File or comparison | SHA-256 |
+| --- | --- |
+| Original snapshot manifest | `f1cbd7a82b346f9a5708887152ae8379991e265544a00336b1457226abd565ff` |
+| Original received query | `cd0a6a33ca3981429a030a8f96a6ed94825dfece847467a72043b4cda116273d` |
+| Rebuilt source in both runs | `f1de5508c483880a04575264411954c90ed94df3372e4b954af0be1db3e8ed37` |
+| First edit, optional credits included | `01f21e33a536227bf67e8bfcd9aaf6ad1187ad11c1b7a9db01977e7c601ed834` |
+| First summary | `942fca6f67b9b8f8b28742a541b493b28bf44744896fe058ef29cbf508d782bb` |
+| Final edit from Python and browser, 84,457 bytes | `d49294bdc1e9d57ce6203447e5c34ef2d2a3db8053e4e8914607aeb6ad97892b` |
+| Final summary | `156246c154bd89fa3f0b99e64bc9c4483c975893d05c4296d7c84bcf52a56fcb` |
+| Final edited JSONL, 117,188 bytes | `78bcb8e9231853bc5dcc6f4a1f5bcc5729b73877f61b3ce41f092b82bc218ea7` |
+| Original and edited CSV, 385 bytes | `9e4b1af7cf211ae5bafb4d0f9388eeb6ff27cf7bb1923c1f4595ae074bb3f9d5` |
+
+`README.txt` and `environment.txt` give the commands, dependency
+revisions, native binary and JS hashes. `diagnostic/` retains the failed
+wrapper and attribution checks. The final detached Ackredit reports
+contained 8 items and 26 uses for start, 6 and 14 for resume, 4 and 12
+for check. `credits.py` verified the item references and rendered BibTeX
+in `bibliography.txt`. Browser summaries and the two saved-work captures
+exclude authentication and profile data.
+
+The [local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#edited-caffeine-task--2026-12-27)
+record resource bounds and two failed discovery tests in the shared
+environment. Repeat after changes to model history, rigid seeding,
+attribution, serialization, saved runs or the Viewer. The PharmacophoreMT
+maintainers should review atom identity and full reports before
+accepting any new digest.
 
 ## Public task and observed barrier
 

@@ -13,8 +13,10 @@ should be useful without a receptor or a docking installation.
 
 The first [fixed-pose experiment](../docs/content/validation/cdk2_fixed_sites.md)
 following this review found that the directed donor rule lost six files
-on balance. The next priority in the [mature 0.x plan](roadmap.md#accepted-destination-a-mature-pre-10-0x)
-is a complete user task through both guided and expert operations.
+on balance. The [edited caffeine example](../docs/content/cookbook/edited_caffeine_query.md)
+shows why an unchanged score can hide a different assignment. First-time
+observation and annotation of existing BindingMT poses are the next
+independent steps in the [mature 0.x plan](roadmap.md#accepted-destination-a-mature-pre-10-0x).
 
 ## Where a new operation belongs
 
@@ -204,7 +206,13 @@ records, tie handling and denominators on reopening. Distinguish a global
 result list from a per-compound selection. Show which changes require a new
 run. Inspect the same evidence in the PharmacophoreMT panel under Add-ons.
 
-Build on the [technical rehearsal](guided_expert_journey_receiving.md).
+The [technical rehearsal](guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27)
+passed for three prepared structures. Tightening the first site changed
+aspirin's assigned atoms while preserving its hit. Saved inspection now
+distinguishes an exhaustive zero without a fit, a fitted rejection and a
+match. Preserve the query history and use the full report to explain a
+change. Reference identity tested the counts only.
+
 The [first-time participant task](pending_proposals/qualify_public_library_workflow.md)
 covers the prepared-library portion. Record assistance, mistakes, recovery
 and whether a newcomer can explain the outcome. Keep a repeated technical

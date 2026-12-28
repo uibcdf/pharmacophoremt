@@ -1,5 +1,24 @@
 # MolSysViewer addon workflow
 
+## Explain a saved seeded hit — 2026-12-27
+
+Under Add-ons, open the **PharmacophoreMT panel** and choose
+**Results → Saved screening runs**. Select a work key or a bar in
+the score chart. For a saved rigid `seeded_hit@1` the panel shows
+the seed counts, stop reason and whether a pose was fitted. For a fit
+it shows coverage, missing essential sites, exclusion clashes and a
+preview of up to 20 assignments with atom indices and distances in nm.
+The [tests](../tests/test_saved_seed_details.py) include a hit with
+coverage 0.75, a fitted negative and incomplete evidence. The inspector
+reads saved records without launching a new search.
+
+In the [browser check](guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27)
+the downloaded edit matched the planned query. After reopening, the
+chart exposed an exhaustive zero and an aspirin hit. The 21 atoms in
+the fitted view reproduced the saved coordinates. See the
+[worked example](../docs/content/cookbook/edited_caffeine_query.md)
+for both routes and their attribution settings.
+
 ## Receiving the View class — 2026-12-25
 
 Starting from PharmacophoreMT `1afc18c5a08e0e78744c8a91280f2a1b1d623531`,

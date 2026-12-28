@@ -14,8 +14,8 @@ feature alignment and interpretable screening. BindingMT owns docking.
 | Priority | Next decision | Evidence needed |
 | --- | --- | --- |
 | 1. Classical modeling and validation | Keep the current score after the [fixed CDK2 comparison](../docs/content/validation/cdk2_fixed_sites.md). | The directed rule recovered four files against ten for contacts. Independent geometry preserved all five choices per list. [Exact ranks remain unresolved](receptor_ensemble_screening.md#independent-reconstruction-and-exact-rank-failure). |
-| **2. Guided and expert workflows, next** | Can a user build, revise, screen and validate a query and explain the result? | Extend the [prepared exercise](guided_expert_journey_receiving.md) through a query edit. Compare settings, matches, rejections, failures and exports after resume in Python and the PharmacophoreMT panel under Add-ons. Observe first-time use separately. |
-| 3. BindingMT interoperability | Can we [annotate existing poses](pharmacophore_strategy.md#order-of-work-and-acceptance) without moving them? | Verify coordinate and atom identities, replay assignments and keep original ranks and missing records before testing filters or rescoring. |
+| 2. Guided and expert workflows | Can a newcomer resume and explain the results without help? | The [edited query](guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27) gave matching native exports with different assignments from the original. Observe the [first-time task](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session) separately. |
+| **3. BindingMT interoperability, next technical step** | Can we [annotate existing poses](pharmacophore_strategy.md#order-of-work-and-acceptance) without moving them? | Audit the nine mapped poses in the 70-pose 181L archive, explain the remaining 61 and verify coordinate and atom identities. Replay assignments and preserve the original ranks before testing filters or rescoring. |
 
 Continue assay qualification, provider-owned collections, measured reuse and
 installed delivery under their existing criteria. These priorities reserve

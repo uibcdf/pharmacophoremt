@@ -6,12 +6,30 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Caffeine query edit — 2026-12-27
 
-The [edited-query rehearsal](guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27)
-reproduced the full saved outcomes in the panel and Python. The panel
-now reports seed trials, fitted poses, assignments and missing sites.
-Extending the browser check to the edit itself exposed a difference in
-optional attribution. Repeat with attribution around source construction
-and the default setting for each edit. First-time observation remains separate.
+The [worked example](../docs/content/cookbook/edited_caffeine_query.md)
+tightened one site from 0.15 to 0.05 nm. Aspirin kept its score by
+exchanging the first two assigned atoms. The PharmacophoreMT panel
+under Add-ons now explains the saved search, assignments and missing
+sites. Python and the panel recovered two pending entries and produced
+identical full reports with matching attribution settings. The
+[receipt](guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27)
+includes a separate three-failure control and the original mismatches.
+The labels check query origin only.
+
+The [local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#edited-caffeine-task--2026-12-27)
+passed six browser controls and the five cookbook cells. Of 444 pytest
+cases, two discovery checks failed on OpenCASTp in the shared environment.
+All 444 passed in a temporary environment without it. The strict HTML
+build, local links, Node syntax, Ruff, index, six reporting tests and
+18 archive tests passed. Full source, installed and release checks
+remain open.
+
+**Next technical step.** Audit the nine mapped poses in the
+[BindingMT 181L archive](pharmacophore_strategy.md#order-of-work-and-acceptance).
+Preserve the coordinates, original ranks, atom maps and identities.
+Account for the other 61 before annotating eligible poses in place.
+Separately, a facilitator can [observe first-time use](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session)
+with the untouched participant task.
 
 ## Fixed CDK2 sites — 2026-12-27
 
@@ -26,15 +44,6 @@ preserves the frozen choices, source identities and failed strict check.
 Independent geometry changed ranks or ties in 13 files and kept the same
 five structures in all 288 lists. The [local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fixed-cdk2-sites--2026-12-27)
 used one editable provider. Full source and installed checks remain pending.
-
-**Next, compare the guided and expert routes for one edited query.**
-Start from the [prepared caffeine example](guided_expert_journey_receiving.md).
-Write down the intended edit, expected site assignments and the effective
-plan before screening. Reopen the query and interrupted run in fresh
-sessions. Compare a match, a rejection, failure accounting, ties and
-exports in both routes. Use explicit validation labels in a separate
-small control. Keep the [first-time participant exercise](pending_proposals/qualify_public_library_workflow.md)
-independent of this technical check.
 
 ## Scientific design review — 2026-12-27
 

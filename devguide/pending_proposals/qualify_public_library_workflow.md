@@ -18,6 +18,21 @@ supersedes: []
 partial recovery of the original thread and the next prepared-input screening
 increment. The broader workflow remains tracked by this proposal.
 
+## Edited query rehearsal — 2026-12-27
+
+The [technical results](../guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27)
+extend the same three inputs through editing a model. The
+[worked example](../../docs/content/cookbook/edited_caffeine_query.md)
+uses an isolated run. The guided and expert routes explained a zero and
+a changed assignment despite tied scores, resumed from the same boundary
+and exported the same native records. The one-trial control accounted
+for all three inputs as failed. Labels mark query origin only.
+
+Keep the [participant procedure](#observe-the-participant-session) on
+its original files. The facilitator should withhold the worked solution
+until after the session. First-time interpretation and recovery still
+need an independent observation.
+
 ## Original attempt3 receiving — 2026-12-01
 
 The authorized shared copy is readable from the development checkout on

@@ -15,6 +15,54 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Edited caffeine task — 2026-12-27
+
+The [edited query](../guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27)
+started from `3e09a0e`. Protocol `2630e77`, implementation `3b7c29e`,
+browser comparison `6d90cf8` and the closeout belong to one skipped
+Forgejo batch. The [exercise](../../devtools/edited_caffeine.py) and
+the five [cookbook cells](../../docs/content/cookbook/edited_caffeine_query.md)
+reproduced the edited model and full native export. The six browser
+controls passed with a real kernel and headless Chrome. The retained
+receipts include earlier unsuccessful attempts.
+
+Python 3.14.10 in `MolI_dev@3.14` imported this checkout, MolSysViewer
+`a35d909f16cb42950cb1a9e5321ede67f3b203b0` and MolSysMT
+`942c8483cfcd63ad5dc864c6caf76323359f27c1`. Of 444 selected pytest
+cases, 442 passed. Both orders of
+`test_fresh_process_import_order_preserves_discovery` failed the check
+for **all** addon discovery failures. In an isolated interpreter
+(`-I`), the PharmacophoreMT entry and lifecycle were available. The
+only discovery error came from the OpenCASTp entry point at
+`src/molsysviewer_opencastp/__init__.py:9`, importing the retired
+`MolSysView` name.
+
+A temporary venv linked the same interpreter and site packages except
+the OpenCASTp editable registration and distribution. All 444 cases
+passed unchanged in that diagnostic run. The shared environment still
+needs a compatible OpenCASTp provider and a repeat with all addons.
+The [archive](../guided_expert_journey_receiving.md#reproduction-and-retained-files)
+includes the commands, the two pytest logs and the discovery reports.
+Optional beartype was absent. `pip check` still reported missing
+`openff-forcefields`, `openff-nagl` and `openff-nagl-models` for
+`openff-toolkit` 0.19.1.
+
+Checks ran serially on CPU 8 with one numerical thread, nice 19,
+idle I/O and core dumps disabled. Python checks used 6 GiB address
+space, CPU 600/630 s and timeout 720 s. The worker reported 2 GiB,
+CPU 60 s, wall 180 s and 128 MiB per file. For Chrome and JupyterLab
+the user scope limited the group to one CPU, 3 GiB memory, zero swap
+and 210 tasks. No per-process address-space limit was applied to the
+browser. CPU limits were 270/285 s and timeout 295 s. The last session
+took 108.77 s, peaked at 735,367,168 bytes and used no swap.
+
+The strict Sphinx HTML build used cached Conda packages. Node syntax,
+Ruff checks, local links, the index, reporting tests and archive tests
+are recorded in the [checkpoint](../checkpoint.md#caffeine-query-edit--2026-12-27).
+Full source and installed checks of the delivered revision remain
+pending through the authorized manual route or tracked recovery after
+explicit GitHub resumption. Public delivery stays separate under #23.
+
 ## Fixed CDK2 sites — 2026-12-27
 
 The [study](../receptor_ensemble_screening.md#fixed-cdk2-sites--2026-12-27)
