@@ -4,6 +4,15 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Caffeine query edit — 2026-12-27
+
+The [protocol](guided_expert_journey_receiving.md#edited-caffeine-query-protocol--2026-12-27)
+fixes the site edit, three conformers, budget, expected assignments
+and technical controls. A construction check reproduced the three
+original sites and identical edited native JSON through the addon and
+Python. Next run the interruption, independent resume and validation
+checks. First-time observation remains separate.
+
 ## Fixed CDK2 sites — 2026-12-27
 
 On the [same 4,608 poses](../docs/content/validation/cdk2_fixed_sites.md),

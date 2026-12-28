@@ -5,6 +5,51 @@ The [receipt](evidence/guided_expert_journey_20261107_summary.json) records a
 controlled public workflow comparison and its concrete error-recovery correction.
 It advances mature-0.x milestone 2; it is not a human usability study.
 
+## Edited caffeine query protocol — 2026-12-27
+
+[Forgejo #38](https://git.uibcdf.org/MolI/pharmacophoremt/issues/38)
+continues the original prepared-run exercise. This is a technical
+rehearsal. Leave the original participant folder and
+[observation procedure](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session)
+untouched.
+
+1. Authenticate all five original `attempt3` inputs against the
+   [postcheck](evidence/pubchem3d_pilot_quantity_postcheck_plan_20261107.json).
+   Rebuild the three essential acceptor spheres from CID 2519, reference
+   state, structure index 0. Require the original site records including
+   atom indices 0, 1 and 5 and radii 0.15 nm. Preserve the original query
+   bytes separately from today's model and attribution.
+2. Keep the rebuilt query and create a variant named `Caffeine anchor`.
+   Change only the radius of site index 0 to 0.05 nm. Save both revisions.
+   Require the Python and panel edits to agree on the native JSON including
+   the edit history. A pilot construction check passed that comparison.
+   Use an independent view to reopen the edited query.
+3. Compare the unedited control and the variant with native rigid
+   `seeded_hit`, 10,000 trials per input, structure index 0 and reference
+   state. Record failures. The previous control in manifest order was
+   0, 1, 1. Expect CID 1983 to lack a third acceptor and CID 2519 to keep
+   the three identical sites. In the earlier CID 2244 hit, site 0 was
+   0.11833 nm from atom 0. That assignment in that pose must fail the
+   tighter radius. Test whether another pose or assignment can pass.
+4. Use the PharmacophoreMT panel under Add-ons for the edited run and
+   public Python operations for a separate expert run. Check query bytes,
+   full effective plans and ordered work. Stop after one confirmation.
+   Require a fresh process to recover two pending entries, then resume
+   without repeating the first. Verify that a stale query cannot resume
+   this run. Inspect saved assignments and the evidence for a zero.
+   Compare native reports, ranks with ties in manifest order, full JSONL
+   and scalar CSV. Preserve distinct run IDs.
+5. Exercise validation separately with a **reference identity** label.
+   Only CID 2519 supplied this query. Map each original index explicitly.
+   Track all three inputs through partial and complete counts. A separate
+   run capped at one trial tests terminal budget failures and null scores.
+   These labels test bookkeeping only. They carry no activity information.
+
+Use the [shared data workflow](validation_collection.md#shared-validation-data-on-ixtlilton)
+and a fresh output directory. Retain molecular data and native reports
+outside Git. Keep evidence for panel actions, browser rendering and
+first-time user observation distinct.
+
 ## Public task and observed barrier
 
 The guided [cookbook](../docs/content/cookbook/recoverable_prepared_screening.md)
