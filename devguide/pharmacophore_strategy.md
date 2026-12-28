@@ -249,9 +249,12 @@ the 13 first-pose recoveries and abstained in the remaining job.
 Center distance alone explains the observed separation. Keep the
 existing score and treat this as a check on receiving fixed poses.
 
-For the next comparison, first establish whether a later pose can
-recover a missed first choice. The [1HSG and 1STP review](https://git.uibcdf.org/MolI/bindingmt/src/commit/41857c75ada5a2b4ad937f3b8d780cc0fd2c062d/devguide/validation/data/panel_diagnostics_2026-12-26/README.md)
-also found zero such searches in 24 trials under its own criterion.
+The [1HSG and 1STP review](https://git.uibcdf.org/MolI/bindingmt/src/commit/41857c75ada5a2b4ad937f3b8d780cc0fd2c062d/devguide/validation/data/panel_diagnostics_2026-12-26/README.md)
+found zero later-only recoveries in 24 trials under its own criterion.
+The [5X72 challenge](../docs/content/validation/5x72_first_match.md)
+found seven. All three rules selected them. Orientation reduced erroneous
+choices on P69. The added exclusions left the first choices unchanged.
+The panel had no successful first pose to lose.
 Use trials with first, later-only and absent recovery to test the
 three decisions separately. Keep all jobs in the source population
 visible. A deliberately selected challenge can expose a failure but
@@ -275,6 +278,14 @@ control and retain the original endpoint for each study.
   are separate future BindingMT capabilities. Its [Vina protocol](https://git.uibcdf.org/MolI/bindingmt/src/commit/e4bba9a4a71d88288713f996245407b21928667d/bindingmt/core/protocol.py)
   rejects nonempty `constraints` or `search_guidance`. Each proposed use needs
   an explicit consumer and a backend that enforces the declared contract.
+
+**6. Build receptor models for flexibility.** Start from a site and one
+prepared receptor. Repeat the same construction over elastic samples
+or molecular dynamics. Keep feature and steric decisions together per
+structure and compare gains, losses and abstentions against the reference.
+The [initial geometry study](../docs/content/validation/flexible_receptors.md)
+uses two different inputs. The [next comparison](dynamics_and_msm.md)
+requires matched preparation and a qualified common site.
 
 **Independent work.** Continue assay admission and the [public API audit](pending_proposals/review_python_ecosystem_policy_adoption.md)
 on their own evidence. For scale, [feature reuse](feature_reuse_measurement.md#full-campaign-result--2026-12-02)

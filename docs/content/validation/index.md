@@ -14,7 +14,9 @@ They do not rerun scientific calculations.
 | Scientific preparation/workflow controls | [Three-record PubChem3D workflow](pubchem3d_library_pilot.md); [prepared CCD EST/DES case](prepared_ccd.md); [cached ERα receptor controls](prepared_receptor_workflow.md) and [prespecified sensitivity](prepared_receptor_workflow.md#prepared-receptor-sensitivity-extension); [ERα training gates and frozen consensus](esr1_consensus_comparison.md) | Bounded real inputs and source-linked recovery, not a general connector or biological binding acceptance |
 | Retrospective screening | [Frozen ERα assay and binary development replay](esr1_activity_pilot.md); [paired frozen-reference/consensus evaluation](esr1_consensus_comparison.md); [validation recipe](../cookbook/retrospective_validation.md) | Paired AUC 0.485/0.553 on 45 common inputs, 19 unscored; descriptive same-assay evidence without chemical-series/predictive qualification |
 | Receptor structures and pose recovery | [T4 lysozyme L99A and L99A/M102Q](lysozyme_receptor_poses.md) | Mapped receptor handoff, cavity-dependent clashes and paired recovery against crystal structures. Both arms matched every compound in the small polar primary panel. |
+| Receptor flexibility | [How does a receptor model change as the protein moves?](flexible_receptors.md) | A reference, three elastic samples and three MD frames show local changes. The trajectory supports geometric probes only. |
 | Fixed poses from BindingMT | [Which saved 181L poses match the aromatic site?](181l_pose_annotations.md) | The first match preserved all 13 first-pose benzene recoveries and made no selection in the other job. |
+| Later poses from BindingMT | [Can a pharmacophore recover a later 5X72 pose?](5x72_first_match.md) | Seven recoveries, nine choices outside the cutoff and eight abstentions in 24 searches. |
 | Pose inspection on a second target | [Four CDK2 complexes](cdk2_pose_inspection.md), [secondary exclusions](cdk2_pose_inspection.md#what-does-the-second-receptor-contribute) and [donor identity](cdk2_pose_inspection.md#do-both-contacts-need-the-same-donor) | The second clash test accounts for the extra NW1 recovery. Changing donor priority after rotation preserves CDK2 recovery counts. The wider search finds close OLO poses. |
 | Placement and inspection budgets | [Turning and shifting 96 CDK2 poses](cdk2_pose_inspection.md#what-changes-with-only-96-placements) | Turning OLO about the ring center produces two close poses. They rank eleventh and seventeenth. Combining both motions gives the most close poses across the panel and the fewest in five choices. |
 | Inspection order | [Breaking ties in CDK2 contact groups](cdk2_pose_inspection.md#can-a-different-tie-break-rescue-missed-poses) and [removing contact priority](cdk2_pose_inspection.md#what-if-we-remove-contact-priority) | With contact priority, both tie breaks cover nine of 16 files in five choices. Separation alone covers eight, gaining turned OLO and losing all four CMG files relative to shared priority. |
@@ -67,7 +69,9 @@ saved_run_scaling
 esr1_activity_pilot
 esr1_consensus_comparison
 lysozyme_receptor_poses
+flexible_receptors
 181l_pose_annotations
+5x72_first_match
 cdk2_pose_inspection
 cdk2_inspection_transfer
 cdk2_fixed_sites

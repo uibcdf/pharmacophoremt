@@ -41,6 +41,133 @@ reports and a [job table](evidence/5x72_first_match_20261227.csv).
 A blank selection denotes abstention. The [analytical tests](../devtools/tests/scientific/test_receptor_pilots.py)
 check aromatic orientation and the separate exclusion veto.
 
+## 5X72 results — 2026-12-27
+
+[Case interpretation](../docs/content/validation/5x72_first_match.md)
+· [Original choices](evidence/5x72_first_match_20261227.csv)
+· [Frozen protocol](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/8cb6226fa33ae8307b069ea36f5f20601a2cd5a6/devguide/receptor_ensemble_screening.md#a-later-pose-in-5x72--protocol-2026-12-27)
+
+All seven later recoveries were selected. One had native rank three
+and six had rank four. The primary rule recovered seven, lost zero,
+retained zero and left 17 without recovery. The last group includes
+nine choices outside the cutoff and eight abstentions. No inputs were
+unresolved. Zero jobs had a successful first pose to put at risk.
+
+| Ligand | Rule | Matched poses | Jobs with recovery | Outside limit | Abstained |
+| --- | --- | ---: | ---: | ---: | ---: |
+| P59 | Center | 12/50 | 7 | 3 | 2 |
+| P59 | Disk | 12/50 | 7 | 3 | 2 |
+| P59 | Disk and exclusions | 11/50 | 7 | 3 | 2 |
+| P69 | Center | 29/49 | 0 | 11 | 1 |
+| P69 | Disk | 6/49 | 0 | 6 | 6 |
+| P69 | Disk and exclusions | 6/49 | 0 | 6 | 6 |
+
+Orientation reduced incorrect P69 choices by five. Exclusions vetoed
+one otherwise eligible P59 pose without changing which pose came first.
+The archived whole-ligand RMSDs of the anchor poses were 0.783 Å for
+[P59](https://git.uibcdf.org/MolI/bindingmt/src/commit/20b6f686491b0e50c3d2122f21dbcfd49316825e/devguide/validation/5x72_occupancy_workflow.md)
+and 5.530 Å for [P69](https://git.uibcdf.org/MolI/bindingmt/src/commit/20b6f686491b0e50c3d2122f21dbcfd49316825e/devguide/validation/5x72_reciprocal_workflow.md).
+These values describe the prespecified anchors after selection. Keep
+the poor P69 anchor and the failed choices visible. A new panel needs
+an independent hypothesis and successful first and later choices as
+well as misses. The [181L study](#benzene-filter-results--2026-12-27)
+uses a different endpoint and cannot supply the missing first successes
+for this comparison. Keep the public score unchanged.
+
+### Evidence for 5X72
+
+Use the [BindingMT source](https://git.uibcdf.org/MolI/bindingmt/src/commit/20b6f686491b0e50c3d2122f21dbcfd49316825e/bmt_test_support/synthesize_5x72_controls.py)
+and its original data under `devguide/validation/data/`. Each archive
+is named `audit_2026-10-09.json.gz`. The control uses the internal
+source files in place. No new molecular inputs are distributed.
+
+| Directory | SHA-256 |
+| --- | --- |
+| 5x72_root_order | `2129d7eed2b73bcf90737b2a6c722e3b8e9269abeba0ca3b1444df51f046634e` |
+| 5x72_occupancy | `5f698db8afee0df5d4323e30991d7f9061cc6ddd783d09fdeec148dc45e9db20` |
+| 5x72_reciprocal | `323a5cb7a826368eb4914219c3a29c2fdf440956a792f9ebf7812e2cc228083d` |
+
+The [template reader](https://git.uibcdf.org/MolI/bindingmt/src/commit/20b6f686491b0e50c3d2122f21dbcfd49316825e/bmt_test_support/qualify_chemical_templates.py)
+checks each explicit-H SDF. Compare all 39 elements and original
+coordinates to the archived snapshot, then use only the 24 heavy
+atoms for aromatic recognition. Recover coordinates in source order
+through the appropriate archived permutation. The written hydrogen
+has zero-based source index 29 in both orders. Verify all captured
+receptor and ligand digests, native round trips and original pose
+order for the 24 test results and two anchor results. All three
+six-carbon rings must be identified in every evaluated pose.
+
+The independent calculation uses the minimum eigenvector of each
+centered ring scatter matrix, absolute normal dot products and all
+24 × 24 heavy-atom distances to the companion. Reject uncertain
+boundaries within 1e-12 nm or 1e-10 in cosine. Compare positional
+RMSDs within 1e-10 Å. The per-job choices precede the recovery
+readout. Each policy gave 297 decisions with identical assignments,
+scores and vetoes on readback. These repeated searches on two ligands
+have no activity endpoint, general ranking or performance claim.
+
+### Replay of the two receptor controls
+
+[Committed drivers](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/6439b79c1ebad814d74c51e484099b43fcbc16b5/devtools)
+· [Flexible receptor controls](dynamics_and_msm.md#local-changes-in-the-two-receptor-series--2026-12-27)
+· [Shared data root](validation_collection.md#shared-validation-data-on-ixtlilton)
+
+The run directory is `phmt-receptor-controls-20261227.ZxNXNDnO/`.
+The 50 files include native JSON, two sets of 297 reports, the source
+identities, commands, diagnostic for [MolSysMT #799](https://git.uibcdf.org/MolI/molsysmt/issues/799),
+test output and separate Ackredit captures. Each geometry capture has
+eight items and 20 uses. The filter has 11 items and 15 uses per
+policy. Input provenance comes from the source records above. The
+initial manifest included itself. The corrected manifest excludes
+that file and all 50 content checks passed.
+
+| File in the run directory | SHA-256 |
+| --- | --- |
+| SHA256SUMS | `aa245dc495e2c69fc0d569da271d7a7562bddc98e1639631eb5f14d368fb013d` |
+| proof-geometry-nm/geometry.csv | `024fc76216ed40f1603f51cbdcb56423834217b91a6137e9cb5b8ea76ca8c470` |
+| proof-filter-nm/choices.csv | `1029c646c50efbd2d4c80de209efe647dacf0158f6513d47fc47aa2094abf83a` |
+
+Use the source revision `6439b79c1ebad814d74c51e484099b43fcbc16b5`
+and `MolI_dev@3.14` on Ixtlilton. The second command group needs a new
+scratch path. Inspect the CPU mask before using the archived CPU 18
+limit. Follow the [scratch procedure](validation_collection.md#run-scratch-and-cleanup).
+
+```bash
+run=/fast_data_2/MolI/pharmacophoremt/local_data/phmt-receptor-controls-20261227.ZxNXNDnO
+(cd "$run" && sha256sum SHA256SUMS && sha256sum --check --quiet SHA256SUMS)
+python -B "$run/readback.py"
+
+work=$(mktemp -d)
+bash "$run/reproduce.sh" "$work/replay"
+```
+
+Verify the manifest digest against the table before executing the
+scripts. `readback.py` inspects the saved data only. The second
+reconstruction with `reproduce.sh` repeated both policies with fresh
+provider exports. All files in the four scientific output directories
+were byte-identical to their own policy counterparts.
+
+The initial editable MolSysMT binary lacked `read_tpr_header`.
+For both pilots we exported [MolSysMT 942c8483](https://git.uibcdf.org/MolI/molsysmt/src/commit/942c8483cfcd63ad5dc864c6caf76323359f27c1/molsysmt)
+and [BindingMT 20b6f686](https://git.uibcdf.org/MolI/bindingmt/src/commit/20b6f686491b0e50c3d2122f21dbcfd49316825e/bindingmt).
+MolSysMT used the ABI3 extension from
+`qualification/chemical-interactions-42-43-20261222-6b3d4bc76/producer/molsysmt-0.25.0+39.g6b3d4bc76-cp311-abi3-linux_x86_64.whl`
+under `/fast_data_2/MolI/molsysmt/local_data/`.
+The wheel SHA-256 was
+`ce04d4d272330b82c7b239644468e523a752c3d272575ccb6fb38e995ace13b6`
+and the binary SHA-256 was
+`ccc6c90705b87ffd1a0d453fcbbbc0ad92e3221216a751e582ede35831b81fdf`.
+The Rust sources and toolchain matched. The original shared environment
+remained unchanged. Runtime version strings in `versions.txt` and the
+native captures include MolSysMT `0+unknown` and older editable
+distribution metadata. Use the source hashes for identity.
+
+[PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+owns these controls. Repeat under a new run identity after a change
+to the case inputs, reader, chemistry, mappings, matching or projections.
+The [local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#receptor-geometry-and-5x72--2026-12-27)
+leave full qualification pending.
+
 ## First retained benzene pose — protocol 2026-12-27
 
 For [PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194),

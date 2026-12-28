@@ -15,6 +15,39 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Receptor geometry and 5X72 — 2026-12-27
+
+The skipped Forgejo batch starts at `03e10a9`. It includes protocol
+`8cb6226`, drivers and tables `6439b79` and their interpretation.
+The [replay](../receptor_ensemble_screening.md#replay-of-the-two-receptor-controls)
+records the provider exports and original shared assets. No docking
+ran. Both length policies reproduced the committed tables. The four
+scientific outputs reproduced byte for byte in a separate scratch
+directory. The shared manifest and detached readback passed.
+
+Python 3.14.10 in `MolI_dev@3.14` used the editable consumer. All 416
+selected tests passed with the normal environment. They covered the
+seven new [pilot controls](../../devtools/tests/scientific/test_receptor_pilots.py),
+181L annotation, filter and tables, L99A occurrence, pose and screen
+controls, receptor generation and projections, aromatic interactions,
+exclusions, pose evaluation, BindingMT consumers and CI backlog.
+Strict Sphinx HTML passed using cached Conda documentation packages.
+Ruff, the index, six reporting tests, 18 archive tests and checks on
+92 local article links and 62 source references passed.
+The optional beartype dependency was absent. The TPR read used a
+verified temporary extension only for the scientific controls.
+
+Checks ran serially on CPU 18 with one numerical thread, nice 19, idle
+I/O, a 6 GiB per-process address-space limit, 600/630 s CPU, 720 s
+timeout and core dumps disabled. The two geometry runs took 17.88
+and 18.33 s, peaking at 356,412 and 359,024 KiB RSS. The two filter
+runs took 14.21 and 14.19 s and peaked at 509,672 and 509,768 KiB RSS.
+The observations are resource records for the pilots.
+
+Full source and installed coverage of the delivered revision is due
+through authorized manual validation or recovery after explicit
+GitHub resumption. Release qualification remains separate under #23.
+
 ## Benzene filter — 2026-12-27
 
 The [fixed-pose filter](../receptor_ensemble_screening.md#benzene-filter-results--2026-12-27)

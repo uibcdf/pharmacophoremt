@@ -6,17 +6,30 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Flexible receptors and later poses — 2026-12-27
 
-The [flexibility protocol](dynamics_and_msm.md) separates models from
-elastic displacements and molecular dynamics. Initial input checks found
-five backbone donor pairs on 181L and partial chemical connectivity on
-187L. The [5X72 protocol](receptor_ensemble_screening.md#a-later-pose-in-5x72--protocol-2026-12-27)
-fixes two independent anchor runs and three filters for 24 saved searches.
-The [seven models](evidence/flexible_receptors_20261227.csv) and
-[24 choices per rule](evidence/5x72_first_match_20261227.csv) passed
-the first nm readback. Seven [offline checks](../devtools/tests/scientific/test_receptor_pilots.py)
-passed. Repeat from committed source under both length policies.
-[MolSysMT #799](https://git.uibcdf.org/MolI/molsysmt/issues/799) tracks
-the chemical topology needed for automatic recognition on this trajectory.
+The [flexible receptor study](../docs/content/validation/flexible_receptors.md)
+preserves a model for each structure. Native generation identified five
+donor pairs on the 181L reference and each of three elastic samples.
+The three frames of 187L use explicit geometric probes. The TPR has
+partial connectivity. Neither series establishes accessibility or
+equilibrium populations.
+
+The [5X72 diagnostic](../docs/content/validation/5x72_first_match.md)
+found the seven later P59 recoveries using center distance alone.
+The disk with exclusions also chose nine poses outside the cutoff and
+abstained eight times. No successful first pose was at risk. Keep the
+public score and all docking work in their existing components.
+
+[Fresh reconstructions](receptor_ensemble_screening.md#replay-of-the-two-receptor-controls)
+reproduced the per-policy outputs. All 416 [selected tests](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#receptor-geometry-and-5x72--2026-12-27)
+and strict HTML passed. Full source, installed and release checks remain open.
+
+**Next technical step.** Qualify a single prepared receptor and site
+for the static reference, elastic modes and a trajectory. Check the
+topology and N–H correspondence with [MolSysMT #799](https://git.uibcdf.org/MolI/molsysmt/issues/799),
+the displacement and hydrogen treatment with [ElastNetMT #13](https://git.uibcdf.org/MolI/elastnetmt/issues/13)
+and the site mapping with [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
+Require whole structures and an explicit local alignment before
+testing the [same poses on each model](dynamics_and_msm.md).
 
 ## First retained benzene pose — 2026-12-27
 
@@ -33,12 +46,11 @@ para-xylene poses are unassessed. The [local checks](pending_bugs/full_ci_routes
 passed 209 selected tests and the strict HTML build. Full source,
 installed and release checks remain pending.
 
-**Next technical step.** Identify a verified BindingMT study with a
-first-pose miss and a later recovery. Neither 181L nor the
+The [5X72 follow-up](#flexible-receptors-and-later-poses--2026-12-27)
+identified first-pose misses with later recovery. Neither 181L nor the
 [1HSG and 1STP panel](https://git.uibcdf.org/MolI/bindingmt/src/commit/41857c75ada5a2b4ad937f3b8d780cc0fd2c062d/devguide/validation/data/panel_diagnostics_2026-12-26/README.md)
-had such a search. Before applying another filter, freeze a query
-independent of the test pose and a [distance-only control](pharmacophore_strategy.md#order-of-work-and-acceptance).
-Keep the public score unchanged.
+had such a search. The [distance-only control](pharmacophore_strategy.md#order-of-work-and-acceptance)
+explained every gain.
 
 ## Fixed BindingMT poses — 2026-12-27
 
