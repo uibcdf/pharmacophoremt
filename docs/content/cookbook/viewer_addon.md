@@ -449,6 +449,14 @@ its original work and occurrence identities, attempts and confirmed score
 or failure. Pending work remains available for inspection while its
 unpublished evidence stays in the native run.
 
+For a saved rigid **Seeded hit** result, check how many seed trials
+were pruned and how many poses were fitted. A first match may end
+the search early. If no pose was fitted, the panel shows why coverage
+is unavailable. For a fitted pose, review coverage, missing essential
+sites, exclusion counts and up to 20 assignments with atom indices and
+distances in nm. Export JSONL for the full native evidence. See
+[why aspirin still matched](edited_caffeine_query.md) for a worked edit.
+
 Attach a closed native run from Python with `ph.screening.inspect_saved()`
 or reopen a saved project. The Python facade exposes the same operations:
 

@@ -258,11 +258,22 @@ async function inspectPubchem3dEvidence(expected, runId){
  await page.locator('#pharmt-work-page').filter({hasText:'Showing 3 of 3 scored · seeded_hit@1'}).waitFor();
  await page.getByText('Inspect scores in a chart',{exact:true}).click();
  const chart = page.getByRole('list',{name:'Ranked saved scores'});
- await chart.getByRole('button',{name:`Rank 3, score 0, work item ${negative}, occurrence selected:0`}).waitFor();
+ const detail = page.locator('#pharmt-work-detail');
+ await chart.getByRole('button',{name:`Rank 3, score 0, work item ${negative}, occurrence selected:0`}).click();
+ await detail.filter({hasText:'No pose was fitted'}).waitFor();
+ const rejection = await detail.innerText();
+ assert.ok(rejection.includes('Score 0 · seeded_hit@1') && rejection.includes('0 fitted'));
+ assert.ok(!rejection.includes('Assigned sites'));
  const rankedHit = chart.getByRole('button',{name:`Rank 1, score 1, work item ${hit}, occurrence selected:1`});
  await rankedHit.click();
  await page.locator('#pharmt-work-detail').filter({hasText:'occurrence selected:1'}).waitFor();
  assert.equal(await rankedHit.getAttribute('aria-current'),'true');
+ const explanation = await detail.innerText();
+ assert.ok(explanation.includes('Assigned sites 3') && explanation.includes('first match'));
+ const anchor = rows[1].native_result.assignments.find(a => a.site_index === 0);
+ assert.ok(explanation.includes(`Site 0 · hb acceptor · atoms [${anchor.atom_indices[0]}]`));
+ assert.ok(!explanation.includes('No pose was fitted'));
+ results.push({control:'saved work separates a zero without a fit from a hit with assigned atoms',rejection,explanation});
  const pose = page.locator('#pharmt-saved-poses');
  await pose.getByLabel('Saved pose',{exact:true}).selectOption('fitted');
  await pose.getByRole('button',{name:'Prepare saved pose view',exact:true}).click();
@@ -1049,15 +1060,19 @@ async function inspectPortableFrameScores(){
 
 async function selectAddonOn(target){
  const addTab = '[data-molsysviewer-addon-workspace-tab=pharmacophoremt]';
+ const card = '[data-molsysviewer-addon-card=pharmacophoremt]';
  await target.waitForFunction(selector => {
-  if (document.querySelector('.pharmt-panel')?.getClientRects().length) return true;
-  if (document.querySelector(selector)?.getClientRects().length) return true;
+  if ([...document.querySelectorAll(selector)].some(node => node.getClientRects().length)) return true;
   const addons = [...document.querySelectorAll('button')].find(button =>
     button.textContent.trim()==='Add-ons' && button.getClientRects().length);
   if (addons) addons.click();
   return false;
- }, addTab);
- if (!await target.locator('.pharmt-panel').isVisible()) await target.locator(addTab).click();
+ }, `.pharmt-panel, ${addTab}, ${card}`);
+ if (!await target.locator('.pharmt-panel').isVisible()) {
+  const open = target.locator(card).getByRole('button',{name:/^Open/});
+  if (await open.isVisible()) await open.click();
+  else await target.locator(addTab).click();
+ }
  await target.locator('.pharmt-panel').waitFor();
  await openTab('pharmacophore', target);
 }

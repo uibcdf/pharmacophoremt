@@ -10,6 +10,7 @@ from uuid import uuid4
 
 import molsysmt as msm
 from molsysviewer.addons import AddonPanelWidget
+from pyunitwizard.record import RecordError
 
 from pharmacophoremt import pyunitwizard as puw
 from pharmacophoremt.modeler import LigandBasedModeler
@@ -103,6 +104,55 @@ def _length_nm(record, *, field=None):
         field=field, unit="nm", dimensionality={"[L]": 1}
     )
     return float(puw.get_value(quantity, to_unit="nm"))
+
+
+def _saved_seed_lines(result):
+    """Describe a saved rigid search without evaluating or ranking it again."""
+    search = result.get("search")
+    if (
+        not isinstance(search, dict)
+        or search.get("method") != "rigid_triplet_seed_hit@1"
+    ):
+        return []
+    counts = ("n_trials", "max_trials", "n_pruned", "n_proposals", "n_fitted")
+    if not all(type(search.get(k)) is int and search[k] >= 0 for k in counts):
+        return ["Search counts unavailable in this record."]
+    lines = [
+        f"Seed trials {search['n_trials']} of {search['max_trials']} · "
+        f"{search['n_pruned']} pruned · {search['n_proposals']} proposals · "
+        f"{search['n_fitted']} fitted"
+    ]
+    if search.get("termination") == "hit_found":
+        lines.append("Search stopped at the first match.")
+    elif search.get("enumeration_complete") is True:
+        lines.append("All candidate seeds checked.")
+    if result.get("pose_evaluated") is False:
+        lines.append("No pose was fitted. Pose coverage is unavailable.")
+        return lines
+
+    assignments = result.get("assignments")
+    if not isinstance(assignments, list):
+        return lines
+    lines.append(
+        f"Assigned sites {len(assignments)} · coverage {result['fit_value']:g}"
+    )
+    if missing := result.get("missing_essential_sites"):
+        preview, _ = _evidence_window(missing, 0)
+        lines.append(f"Missing essential sites · {preview} ({len(missing)} total)")
+    if clashes := result.get("excluded_volume_clashes"):
+        lines.append(f"Exclusion clashes · {len(clashes)}")
+    preview, _ = _evidence_window(assignments, 0)
+    for item in preview:
+        distance = _length_nm(item["distance"], field="distance")
+        lines.append(
+            f"Site {item['site_index']} · {item['feature']} · "
+            f"atoms {item['atom_indices']} · {distance:.5g} nm"
+        )
+    if len(assignments) > len(preview):
+        lines.append(
+            f"Showing the first {len(preview)} assignments. Export JSONL for all sites."
+        )
+    return lines
 
 
 _ESM = """
@@ -3471,9 +3521,17 @@ class PharmacophMTPharmacophorePanel(AddonPanelWidget):
                 if score is None
                 else f"Score {score:g} · {outcome['score_method']}"
             )
-            error = outcome["native_result"].get("error")
-            if error:
+            native = outcome["native_result"]
+            if error := native.get("error"):
                 lines.append(str(error)[:400])
+            elif score is not None and outcome["score_method"] == "seeded_hit@1":
+                try:
+                    lines.extend(_saved_seed_lines(native))
+                except (KeyError, TypeError, ValueError, RecordError):
+                    # Older or partial native payloads can still carry a valid scalar.
+                    lines.append(
+                        "Saved search details unavailable. Inspect the native JSONL."
+                    )
         return lines
 
     def _saved_inspection_lines(self, inspection):

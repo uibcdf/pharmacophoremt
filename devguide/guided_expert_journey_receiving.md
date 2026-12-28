@@ -50,6 +50,18 @@ and a fresh output directory. Retain molecular data and native reports
 outside Git. Keep evidence for panel actions, browser rendering and
 first-time user observation distinct.
 
+## Edited caffeine results — 2026-12-27
+
+The [worked example](../docs/content/cookbook/edited_caffeine_query.md)
+and [driver](../devtools/edited_caffeine.py) use the declared edit.
+The first rehearsal reproduced three scores of 0, 1, 1. Aspirin
+still matched by exchanging the first two assigned atoms. A separate
+one-trial budget returned three failures with null scores. The
+[PharmacophoreMT panel](../molsysviewer_pharmacophoremt/panels/pharmacophore.py)
+now reports the search and up to 20 assignments on saved inspection.
+The [browser probe](../devtools/viewer_addon_browser_probe.mjs) checked
+both a rejection and a fitted match on a new run with the same query.
+
 ## Public task and observed barrier
 
 The guided [cookbook](../docs/content/cookbook/recoverable_prepared_screening.md)

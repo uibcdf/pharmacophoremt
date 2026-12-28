@@ -6,12 +6,12 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Caffeine query edit — 2026-12-27
 
-The [protocol](guided_expert_journey_receiving.md#edited-caffeine-query-protocol--2026-12-27)
-fixes the site edit, three conformers, budget, expected assignments
-and technical controls. A construction check reproduced the three
-original sites and identical edited native JSON through the addon and
-Python. Next run the interruption, independent resume and validation
-checks. First-time observation remains separate.
+The [edited-query rehearsal](guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27)
+reproduced the full saved outcomes in the panel and Python. The panel
+now reports seed trials, fitted poses, assignments and missing sites.
+The five browser checks passed on the edited query. Next verify the
+committed driver in a fresh shared run and record the receipts.
+First-time observation remains separate.
 
 ## Fixed CDK2 sites — 2026-12-27
 
