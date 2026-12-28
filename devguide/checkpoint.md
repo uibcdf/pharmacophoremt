@@ -6,12 +6,16 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Fixed BindingMT poses — 2026-12-27
 
-The [protocol](receptor_ensemble_screening.md#annotating-fixed-bindingmt-poses--protocol-2026-12-27)
-fixes the existing 181L queries and nine eligible geometry bindings.
-BindingMT's receiving script verified 28 jobs and 70 native poses.
-Next, join by occurrence ID, verify the chemistry and receptor maps
-and evaluate the eligible poses in place. Keep 61 unavailable mappings
-explicit and replay the decisions independently.
+The [driver](../devtools/annotate_181l_poses.py) followed the
+[frozen protocol](receptor_ensemble_screening.md#annotating-fixed-bindingmt-poses--protocol-2026-12-27).
+Both benzene poses and six para-xylene poses matched. One para-xylene
+pose missed the disk and 61 poses had no saved binding. The
+[geometry check](../devtools/check_181l_pose_geometry.py) agreed with
+all nine decisions. Both unit policies produced identical pose ledgers
+with a scoped nm read of the original receptor ensemble. The direct
+angstrom read failure is reported on [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
+All 196 selected tests passed. Next repeat both runs on the committed
+source and record the evidence. First-time observation remains separate.
 
 ## Caffeine query edit — 2026-12-27
 
