@@ -15,6 +15,26 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Flexible receptor plan — 2026-12-27
+
+The skipped Forgejo documentation batch from `54c55c0` links the
+[plan](../flexible_receptor_plan.md) to the existing receptor controls.
+No implementation, screening defaults or scientific results changed.
+
+Python 3.14.10 in `MolI_dev@3.14` imported the editable source. The
+22 selected checks passed for the 187L comparison, receptor pilots,
+same-structure match and clash rule and CI backlog. The index, six
+reporting tests, 18 archive tests, Ruff and 37 local references passed.
+Baseline counts agree with the archived 187L table and paired L99A
+record. Optional beartype was absent.
+
+Checks ran serially on CPU 18 with one numerical thread,
+nice 19, idle I/O, 6 GiB per process, CPU limits of 600/630 s, a
+720 s timeout and no core dumps. Full source and installed checks on
+the delivered revision remain pending through authorized local validation
+or recovery after explicit GitHub resumption. Release evidence remains
+separate under #23.
+
 ## One 187L receptor — 2026-12-27
 
 Skipped Forgejo batch from `13fe958` with protocol `73fcf96`, receiver,

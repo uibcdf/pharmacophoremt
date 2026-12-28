@@ -5,6 +5,11 @@ control checks steric and complementary features in a common coordinate system
 using a deterministic analytical ensemble. It uses the native feature,
 exclusion, query generation and placed-pose operations.
 
+The [flexible receptor plan](flexible_receptor_plan.md) connects these
+controls to receptor modeling. Its [screening proposal](flexible_receptor_plan.md#d-decide-whether-flexibility-helps-screening)
+requires a new independent panel. The comparisons below retain their
+original protocols and results.
+
 ## A later pose in 5X72 — protocol 2026-12-27
 
 [BindingMT's ROOT-order study](https://git.uibcdf.org/MolI/bindingmt/src/commit/20b6f686491b0e50c3d2122f21dbcfd49316825e/devguide/validation/5x72_root_order_workflow.md)

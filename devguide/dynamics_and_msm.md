@@ -1,5 +1,9 @@
 # Pharmacophores for a flexible receptor
 
+The [flexible receptor plan](flexible_receptor_plan.md) sets the order
+of experiments and the criteria for advancing. This page retains the
+construction rules, literature, protocols and measured outcomes.
+
 ## A model for each structure
 
 [PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
@@ -204,14 +208,11 @@ performance, activity or public qualification follows.
 
 ### Next experiment
 
-The [provider follow-ups](checkpoint.md#common-receptor-preparation--2026-12-27)
-should retain the explicit chemical state. Check whether the proposed
-sites are accessible in the rest of the receptor. Then compare a
-longer trajectory and independently justified elastic alternatives
-at matched sampling budgets. Save whole-site co-occurrences and test
-the same placed controls against each model. Separate stability of
-potential features from the frequency of actually observed interactions
-in a complex. The first control only establishes stable local geometry.
+The [whole-protein check](flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
+retains the same preparation and compares fixed and moving points.
+Keep point clearance separate from exterior connectivity and whole-pose
+acceptance. The [mapped contrast](flexible_receptor_plan.md#b-qualify-a-contrast-before-sampling-more-structures)
+precedes a larger elastic or MD study.
 
 ## Literature and implementation choices — 2026-12-27
 

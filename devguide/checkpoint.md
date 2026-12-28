@@ -20,12 +20,17 @@ separates receptor proposals and ligand observations. All 228
 [selected tests](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#one-187l-receptor--2026-12-27)
 and strict HTML passed. Full source and installed checks remain due.
 
-**Next technical step.** Test access to the five points against the
-rest of the receptor before moving to broader ensembles. Keep
-[ElastNetMT #13](https://git.uibcdf.org/MolI/elastnetmt/issues/13)
-and [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
-as the sampling and mapping routes. Separate rejection by geometry,
-unknown accessibility and missing inputs.
+The [flexible receptor plan](flexible_receptor_plan.md) separates
+describing a site, evaluating placed poses and testing screening on
+unseen series. It also defines an independent study of observed ligand
+interactions in MD. [Local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#flexible-receptor-plan--2026-12-27)
+cover the plan and existing controls. There are no new measurements.
+
+**Next technical step.** [Reopen the five 187L models](flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
+and compare the 35 local exclusions with all protein heavy atoms.
+Record which atom limits each fixed and moving point in 25 paired rows.
+This tests point clearance. Whole-pose acceptance and a route to the
+exterior remain separate questions.
 
 ## Flexible receptors and later poses — 2026-12-27
 

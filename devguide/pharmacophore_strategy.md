@@ -288,6 +288,9 @@ aligned five models from the same mapped protein. All five reference
 points remained compatible. Larger motions and ligand access remain
 open. The [literature review](dynamics_and_msm.md#literature-and-implementation-choices--2026-12-27)
 separates potential receptor features from ligand observations.
+The [flexible receptor plan](flexible_receptor_plan.md) defines a
+descriptive workflow and the independent comparison needed to
+recommend a change in screening.
 
 **Independent work.** Continue assay admission and the [public API audit](pending_proposals/review_python_ecosystem_policy_adoption.md)
 on their own evidence. For scale, [feature reuse](feature_reuse_measurement.md#full-campaign-result--2026-12-02)
