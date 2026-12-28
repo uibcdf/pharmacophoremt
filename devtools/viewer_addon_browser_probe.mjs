@@ -183,7 +183,30 @@ async function reopenPreparedInFreshView(folder, runId){
  await page.locator('#pharmt-prepared-open-status').filter({hasText:runId}).waitFor();
  assert.equal(await prepared.inputValue(),runId);
 }
+async function checkCaffeineEdit(original){
+ await openTab('pharmacophore');
+ await page.locator('#pharmt-file').setInputFiles(original);
+ const selected = page.locator('#pharmt-model option:checked');
+ await selected.filter({hasText:'3 sites'}).waitFor({state:'attached'});
+ await openTask('Curate a variant');
+ await page.getByLabel('Variant name',{exact:true}).fill('Caffeine anchor');
+ await page.locator('#pharmt-site-index').fill('0');
+ await page.locator('#pharmt-edit-radius').fill('0.05');
+ await page.getByRole('button',{name:'Create variant',exact:true}).click();
+ await selected.filter({hasText:'Caffeine anchor'}).waitFor({state:'attached'});
+ await openTask('Site evidence and display settings');
+ const edited = await downloadRecipe(page.getByRole('button',{name:'Download JSON',exact:true}),'edited.json');
+ assert.deepEqual(edited.interaction_sites.map(site => site.shape.radius),[0.05,0.15,0.15]);
+ const actual = fs.readFileSync(base+'/notebooks/edited.json');
+ const sha = createHash('sha256').update(actual).digest('hex');
+ assert.equal(sha,await cell('', 'ph.screening.review_prepared(prepared_id)["query"]["sha256"]'));
+ results.push({control:'the downloaded caffeine edit matches the query captured for screening',sha});
+}
+
 async function inspectPreparedRun(expected){
+ if (expected.folder && process.env.PHMT_CAFFEINE_QUERY) {
+  await checkCaffeineEdit(process.env.PHMT_CAFFEINE_QUERY);
+ }
  const openPrepared = async () => {
   await openTask('Prepared library screening');
   await page.waitForFunction(name => document.querySelector('#pharmt-prepared option:checked')?.text === name, expected.name);
@@ -264,6 +287,7 @@ async function inspectPubchem3dEvidence(expected, runId){
  const rejection = await detail.innerText();
  assert.ok(rejection.includes('Score 0 · seeded_hit@1') && rejection.includes('0 fitted'));
  assert.ok(!rejection.includes('Assigned sites'));
+ await detail.screenshot({path:base+'/saved-negative.png'});
  const rankedHit = chart.getByRole('button',{name:`Rank 1, score 1, work item ${hit}, occurrence selected:1`});
  await rankedHit.click();
  await page.locator('#pharmt-work-detail').filter({hasText:'occurrence selected:1'}).waitFor();
@@ -273,6 +297,7 @@ async function inspectPubchem3dEvidence(expected, runId){
  const anchor = rows[1].native_result.assignments.find(a => a.site_index === 0);
  assert.ok(explanation.includes(`Site 0 · hb acceptor · atoms [${anchor.atom_indices[0]}]`));
  assert.ok(!explanation.includes('No pose was fitted'));
+ await detail.screenshot({path:base+'/saved-hit.png'});
  results.push({control:'saved work separates a zero without a fit from a hit with assigned atoms',rejection,explanation});
  const pose = page.locator('#pharmt-saved-poses');
  await pose.getByLabel('Saved pose',{exact:true}).selectOption('fitted');

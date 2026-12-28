@@ -48,7 +48,10 @@ def _build(capsule, out):
     import molsysviewer as mv
 
     options = dict(features=["hb acceptor"], radius="0.15 nm")
-    original = ph.modeler.from_ligand(_caffeine(capsule), **options)
+    # A later browser click has its own context. Keep the edit at the
+    # interactive default while recording the construction of each source.
+    with ph.attribution():
+        original = ph.modeler.from_ligand(_caffeine(capsule), **options)
     original_text = ph.io.as_json(original)
     sites = json.loads(original_text)["interaction_sites"]
     assert sites == pilot._json(capsule / "query.json")["interaction_sites"]
@@ -66,9 +69,10 @@ def _build(capsule, out):
 
     with mv.View() as view:
         addon, action = _panel(view)
-        source = addon.modeler.from_ligand(
-            _caffeine(capsule), selection="all", structure_index=0, **options
-        )
+        with ph.attribution():
+            source = addon.modeler.from_ligand(
+                _caffeine(capsule), selection="all", structure_index=0, **options
+            )
         base = addon.models.add(source)
         edited = action(
             "edit_model",
@@ -294,8 +298,7 @@ def _partial(out):
 
 def _start(capsule, out):
     out.mkdir()
-    with ph.attribution():
-        _build(capsule, out)
+    _build(capsule, out)
     # Match the worker's default optional attribution setting in the Python run.
     # Keep independent captures for construction and validation.
     _guided(capsule, out, resume=False)

@@ -22,10 +22,11 @@ import pharmacophoremt as phmt
 
 capsule = Path("received-pubchem3d")
 source = msm.h5msm.read(str(capsule / "cid-2519/prepared.h5msm"))
-original = phmt.modeler.from_ligand(
-    source, features=["hb acceptor"], radius="0.15 nm",
-    structure_index=0, chemical_state="reference",
-)
+with phmt.attribution():
+    original = phmt.modeler.from_ligand(
+        source, features=["hb acceptor"], radius="0.15 nm",
+        structure_index=0, chemical_state="reference",
+    )
 edited = phmt.modeler.edit_pharmacophore(
     original, site_indices=[0], radius="0.05 nm", name="Caffeine anchor",
 )
@@ -34,6 +35,11 @@ phmt.io.to_json(edited, "variant.json")
 reopened = phmt.io.load_json("variant.json")
 assert phmt.io.as_json(reopened) == phmt.io.as_json(edited)
 ```
+
+With Ackredit installed, the context above saves credits for building
+the original. Keep the edit outside that context to match the default
+panel action. Optional credits are part of the saved JSON. They can
+change its digest even when the sites match.
 
 To make the same edit in MolSysViewer, enable the addon and register
 the original model.

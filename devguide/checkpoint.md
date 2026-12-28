@@ -9,9 +9,9 @@ local assets and retirement checks. GitHub access remains prohibited.
 The [edited-query rehearsal](guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27)
 reproduced the full saved outcomes in the panel and Python. The panel
 now reports seed trials, fitted poses, assignments and missing sites.
-The five browser checks passed on the edited query. Next verify the
-committed driver in a fresh shared run and record the receipts.
-First-time observation remains separate.
+Extending the browser check to the edit itself exposed a difference in
+optional attribution. Repeat with attribution around source construction
+and the default setting for each edit. First-time observation remains separate.
 
 ## Fixed CDK2 sites — 2026-12-27
 
