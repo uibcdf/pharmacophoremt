@@ -7,15 +7,25 @@ local assets and retirement checks. GitHub access remains prohibited.
 ## Common receptor preparation — 2026-12-27
 
 [MolSysMT #799](https://git.uibcdf.org/MolI/molsysmt/issues/799) supplied
-a mapped 187L peptide with donor assignments from
-an explicit chemical state. Its manifest verified. The [comparison
-protocol](dynamics_and_msm.md#one-prepared-187l-site--protocol-2026-12-27)
-fixes a shared reference, two elastic proposals and two later MD frames.
-The [receiver](../devtools/compare_187l_receptors.py) verified the full
-map, chemical state and local alignment. All five reference probes
-passed on all five [models](evidence/187l_common_receptor_20261227.csv).
-Sixteen focused controls passed. Repeat under both length policies
-from committed source. See also the [literature review](dynamics_and_msm.md#literature-and-implementation-choices--2026-12-27).
+one mapped protein and state for the [187L comparison](../docs/content/validation/flexible_receptors.md).
+The reference, two elastic alternatives and two later trajectory frames
+retained all five probe positions within 0.5 Å. The largest shift was
+0.093 Å at Leu84. All 120 earlier MD centers were reproduced by automatic
+recognition after fitting. The motion is small and MD covers only 0.02 ps.
+
+The [receipt](dynamics_and_msm.md#shared-187l-result--2026-12-27)
+covers fresh provider exports, both unit policies and the original
+and repeated runs. The [literature review](dynamics_and_msm.md#literature-and-implementation-choices--2026-12-27)
+separates receptor proposals and ligand observations. All 228
+[selected tests](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#one-187l-receptor--2026-12-27)
+and strict HTML passed. Full source and installed checks remain due.
+
+**Next technical step.** Test access to the five points against the
+rest of the receptor before moving to broader ensembles. Keep
+[ElastNetMT #13](https://git.uibcdf.org/MolI/elastnetmt/issues/13)
+and [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
+as the sampling and mapping routes. Separate rejection by geometry,
+unknown accessibility and missing inputs.
 
 ## Flexible receptors and later poses — 2026-12-27
 
@@ -36,7 +46,7 @@ public score and all docking work in their existing components.
 reproduced the per-policy outputs. All 416 [selected tests](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#receptor-geometry-and-5x72--2026-12-27)
 and strict HTML passed. Full source, installed and release checks remain open.
 
-**Next technical step.** Qualify a single prepared receptor and site
+**Follow-up in the [common 187L comparison](#common-receptor-preparation--2026-12-27).** Qualify a single prepared receptor and site
 for the static reference, elastic modes and a trajectory. Check the
 topology and N–H correspondence with [MolSysMT #799](https://git.uibcdf.org/MolI/molsysmt/issues/799),
 the displacement and hydrogen treatment with [ElastNetMT #13](https://git.uibcdf.org/MolI/elastnetmt/issues/13)

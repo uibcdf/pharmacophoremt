@@ -283,9 +283,11 @@ control and retain the original endpoint for each study.
 prepared receptor. Repeat the same construction over elastic samples
 or molecular dynamics. Keep feature and steric decisions together per
 structure and compare gains, losses and abstentions against the reference.
-The [initial geometry study](../docs/content/validation/flexible_receptors.md)
-uses two different inputs. The [next comparison](dynamics_and_msm.md)
-requires matched preparation and a qualified common site.
+The [common 187L comparison](../docs/content/validation/flexible_receptors.md)
+aligned five models from the same mapped protein. All five reference
+points remained compatible. Larger motions and ligand access remain
+open. The [literature review](dynamics_and_msm.md#literature-and-implementation-choices--2026-12-27)
+separates potential receptor features from ligand observations.
 
 **Independent work.** Continue assay admission and the [public API audit](pending_proposals/review_python_ecosystem_policy_adoption.md)
 on their own evidence. For scale, [feature reuse](feature_reuse_measurement.md#full-campaign-result--2026-12-02)

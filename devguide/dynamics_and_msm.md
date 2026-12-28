@@ -94,6 +94,125 @@ The [offline checks](../devtools/tests/scientific/test_187l_receptors.py)
 cover broken maps, periodic images, fit transforms, probe decisions
 and the original MD controls.
 
+## Shared 187L result — 2026-12-27
+
+[Measured positions](evidence/187l_common_receptor_20261227.csv)
+· [Interpretation](../docs/content/validation/flexible_receptors.md)
+· [Protocol](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/73fcf966f16e3d100ff21b5556b9a7a6481d77e3/devguide/dynamics_and_msm.md#one-prepared-187l-site--protocol-2026-12-27)
+
+All five structures preserved the five donor pairs and the 35 heavy
+atoms of the reference site. All 20 checks on the four alternatives
+passed. The static model verifies its own five points separately.
+The largest displacement was 0.009285351 nm at Leu84 on elastic
+sample 2. In MD the largest was 0.002521670 nm at Val87 at step 20.
+The fit RMSDs ranged from 0.000039996 to 0.003783913 nm on the
+alternatives. The five N–H lengths stayed between 0.10061 and 0.10116 nm.
+No case failed or needed a replacement. The two samples do not represent
+an open and a closed state by construction.
+
+### Input and checks
+
+Use `qualification/187l-799-20261227/` under
+`/fast_data_2/MolI/molsysmt/local_data/`. [MolSysMT #799](https://git.uibcdf.org/MolI/molsysmt/issues/799)
+provides a separately prepared protein in an explicit state. The
+[original MD demo](https://git.uibcdf.org/MolI/molsysmt/src/commit/cf41abf8ebc88d30859e352e81f9dbe2341a4d41/molsysmt/data/gromacs/187l.json)
+retains inputs and the solvent and ligand history. We checked both
+TPR and TRR digests. All 2,637 positions, cells, times and step IDs
+were verified against the mapped TRR. The TPR connectivity guard
+remains intact. The binding site is a prior declared selection from
+181L, mapped by residue and atom name on 187L. This tests transfer of
+a known region. It does not identify a new pocket.
+
+| Source | SHA-256 |
+| --- | --- |
+| SHA256SUMS | `31eb10479d19810419fcdf0abaa32eb147b48f1d2bf3e138d8702c4c64d52894` |
+| mapping.json | `ee3705f9beb0703b452f793ed733d52d461dd2a327f6ddb3512d0f70e90c40e2` |
+| protein.h5msm | `cd22b0486bcb515d253315b88e993e8f5b411220d2cced2215a877373dd31875` |
+
+The [driver](../devtools/compare_187l_receptors.py) checks 2,657 bonds,
+periodic images when a box is present, atom and group identity,
+formal charges, bond orders, aromatic flags and the source chemical
+state. Each declared BindingMT occurrence carries its own state.
+The explicit atom view uses `listed_atoms`. A group expansion was
+rejected during setup. The initial attempt to use only length and
+time standards also failed on the default force tolerance. The
+executed contexts supply mechanical units in both policies even
+though this case requests no mechanical refinement.
+
+The 15 anchors are ordered by residue and name. Every transformed
+atom and fit residual agreed within 1e-11 nm. The driver checks
+automatically recognized centers and exclusion radii at 1e-12 nm.
+Earlier manual MD models used a different order for side-chain
+centers. Reorder by atom index before transforming. The archived
+`readback.py` checks the original manual models in
+`phmt-receptor-controls-20261227.ZxNXNDnO/` against the
+[earlier manifest](receptor_ensemble_screening.md#replay-of-the-two-receptor-controls).
+The largest residual over 120 centers was 1.67e-15 nm or less under
+nm and 3.47e-15 nm or less under angstroms. The 200 centers of the
+five new models agreed across policies within 5.57e-15 nm.
+
+### Reproduction
+
+[PHMT source](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/b5762e229e5ee973675dc15b4d97e0e73bb018d0/devtools/compare_187l_receptors.py)
+used clean exports of [MolSysMT](https://git.uibcdf.org/MolI/molsysmt/src/commit/cf41abf8ebc88d30859e352e81f9dbe2341a4d41/molsysmt),
+[BindingMT](https://git.uibcdf.org/MolI/bindingmt/src/commit/f0e1a257841b1e6d03a27a11e650b4460ec79941/bindingmt)
+and [ElastNetMT](https://git.uibcdf.org/MolI/elastnetmt/src/commit/ef376ef07f1d6bdc6edf22191d323d86a8744622/elastnetmt).
+We used the [same MolSysMT wheel and extension](receptor_ensemble_screening.md#replay-of-the-two-receptor-controls)
+after checking the Rust sources and toolchain. The Linux ElastNetMT
+extension came from the local build, SHA-256
+`0af3a8168f86540a06598e55db39ca2360256bee46c46f4c4cb2293f000cf449`.
+The receipt includes this binary compressed for local replay. No
+provider working-tree Python edits entered the run. Use these
+revisions for identity. Native version metadata includes
+`0+unknown` for MolSysMT and earlier editable versions for PHMT
+and BindingMT.
+
+Under the [shared PHMT root](validation_collection.md#shared-validation-data-on-ixtlilton)
+the directory is `phmt-187l-receptor-20261227.gT5gPEAN/`.
+All 73 entries in `SHA256SUMS` passed. Its SHA-256 is
+`fb209c49ade5956d779a42d2213288078487aa036279276a53e24ddc18cdc13e`.
+Both units and both executions produced the
+[CSV](evidence/187l_common_receptor_20261227.csv) with SHA-256
+`2922ffbac54e7402f1308ea1bc5a4dc238857e89d6ee8ebdaf63281b15f55673`.
+Verify the manifest before running the archived scripts. Use the
+source revision above and `MolI_dev@3.14` on Ixtlilton, with a free
+CPU 18 and the [scratch procedure](validation_collection.md#run-scratch-and-cleanup).
+
+```bash
+run=/fast_data_2/MolI/pharmacophoremt/local_data/phmt-187l-receptor-20261227.gT5gPEAN
+(cd "$run" && sha256sum SHA256SUMS && sha256sum -c --quiet SHA256SUMS)
+python -B "$run/readback.py"
+work=$(mktemp -d)
+bash "$run/reproduce.sh" "$work/replay"
+PYTHONPATH="$work/replay/provider" python -B "$run/compare.py"
+```
+
+The first script checks saved observations. The second reconstructs
+both policies from source, then verifies them against the prior MD
+controls. The third compares the two archived executions. For each
+policy the five PHMT models, table and Ackredit capture were identical
+byte for byte. Each capture has 12 items and 24 uses. BindingMT
+generated fresh site and region IDs and digests. All other compared
+fields agreed. The two elastic archives have different bytes but their
+reopened coordinates, selected chemistry, lineage, parameters and
+attribution agreed exactly. Keep the original files and identities.
+
+[Local verification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#one-187l-receptor--2026-12-27)
+covers this control. Reexecute under a new identity after a provider,
+input, mapping, projection, sampling, fit or scoring change. No
+performance, activity or public qualification follows.
+
+### Next experiment
+
+The [provider follow-ups](checkpoint.md#common-receptor-preparation--2026-12-27)
+should retain the explicit chemical state. Check whether the proposed
+sites are accessible in the rest of the receptor. Then compare a
+longer trajectory and independently justified elastic alternatives
+at matched sampling budgets. Save whole-site co-occurrences and test
+the same placed controls against each model. Separate stability of
+potential features from the frequency of actually observed interactions
+in a complex. The first control only establishes stable local geometry.
+
 ## Literature and implementation choices — 2026-12-27
 
 The question determines what a feature represents. A potential site on

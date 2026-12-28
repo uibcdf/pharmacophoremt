@@ -15,6 +15,30 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## One 187L receptor — 2026-12-27
+
+Skipped Forgejo batch from `13fe958` with protocol `73fcf96`, receiver,
+table and tests `b5762e2` and their interpretation. The [receipt](../dynamics_and_msm.md#shared-187l-result--2026-12-27)
+includes provider exports and software records for two independent
+executions. The earlier mixed-system control remains archived.
+
+In `MolI_dev@3.14`, Python 3.14.10 imported the editable PHMT source.
+All 228 selected tests passed, including the common receptor guards,
+earlier pilots, native receptor generation, projections, exclusions,
+BindingMT regional controls and CI backlog. Strict Sphinx HTML passed
+with cached Conda documentation packages. Ruff, the index, six
+reporting tests, 18 archive tests, 89 local article links and
+41 source references passed. Optional beartype was absent.
+
+Local checks used CPU 18 serially, one numerical thread, nice 19,
+idle I/O, 6 GiB address space per process, CPU limits 600/630 s,
+a 720 s timeout and no core dumps. The first pair of runs took
+13.59 and 13.94 s and peaked at 290,408 and 290,676 KiB RSS.
+These are resource records only. Full source and installed coverage
+of the delivered revision remains pending through authorized manual
+validation or recovery after explicit GitHub resumption. Release
+qualification is separate under #23.
+
 ## Receptor geometry and 5X72 — 2026-12-27
 
 The skipped Forgejo batch starts at `03e10a9`. It includes protocol

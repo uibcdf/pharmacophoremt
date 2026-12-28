@@ -1,5 +1,67 @@
 # How does a receptor model change as the protein moves?
 
+We repeated the comparison on **one preparation of 187L**. After
+aligning the site, all five reference points stayed within their
+corresponding 0.5 Å spheres and outside the 35 local exclusions on
+each of the four alternatives. The largest shift was 0.093 Å for
+the Leu84 probe. This answers a local geometry question. We did
+not test a molecule that spans those points.
+
+[MolSysMT's protein projection](https://git.uibcdf.org/MolI/molsysmt/src/commit/cf41abf8ebc88d30859e352e81f9dbe2341a4d41/devguide/pending_proposals/mapped_187l_protein.md)
+preserves 2,637 protein atoms, including the hydrogens, with a mapped
+chemical state. We checked the coordinates against the original
+trajectory. The first structure serves as the common reference.
+ElastNetMT generated two elastic alternatives from it. The two later
+trajectory frames provide the MD alternatives. BindingMT mapped the
+same site to each structure. All five models used automatic donor
+recognition.
+
+We tracked the backbone N–H groups in Leu84, Val87, Ala99, Val111 and
+Leu118. Each acceptor center lies 3 Å from the nitrogen along the N–H
+direction. Each of the 35 heavy atoms carries a 1.2 Å exclusion sphere.
+We superposed the 15 backbone N, Cα and C atoms of the five residues
+with MolSysMT. Each entry below measures how far a projected acceptor
+center moved from its reference after that fit. A change in N–H
+orientation can move a center even if the nitrogen barely moves.
+
+| Alternative | Leu84 (Å) | Val87 (Å) | Ala99 (Å) | Val111 (Å) | Leu118 (Å) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Elastic sample 1 | 0.0135 | 0.0094 | 0.0241 | 0.0583 | 0.0131 |
+| Elastic sample 2 | 0.0929 | 0.0229 | 0.0572 | 0.0592 | 0.0422 |
+| MD at 0.01 ps | 0.0050 | 0.0092 | 0.0028 | 0.0100 | 0.0042 |
+| MD at 0.02 ps | 0.0092 | 0.0252 | 0.0052 | 0.0199 | 0.0084 |
+
+The elastic samples use a prescribed Cα RMS displacement of 0.40 Å.
+All atoms, including hydrogens, follow the interpolated motion without
+relaxation. The MD trajectory spans only 0.02 ps and was simulated
+with para-xylene present. These conditions cannot establish which
+method samples more realistic conformations. Both series use the same
+radii as the original test, and both leave accessibility to the rest of
+the protein untested.
+
+The [driver](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/b5762e229e5ee973675dc15b4d97e0e73bb018d0/devtools/compare_187l_receptors.py)
+and [results in nm](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/b5762e229e5ee973675dc15b4d97e0e73bb018d0/devguide/evidence/187l_common_receptor_20261227.csv)
+include fit residuals, internal changes and bond length checks.
+The earlier comparison below measured internal distances without a fit.
+
+## How does this relate to dynamic pharmacophores?
+
+[Flexi-pharma](https://doi.org/10.1007/s10822-020-00329-7) starts with
+ligand-free receptor MD. [PyRod](https://doi.org/10.1021/acs.jcim.9b00281)
+studies the environment of water molecules. Both are useful precedents
+for proposing features from a pocket. [Dynophores](https://dynophores.readthedocs.io/en/latest/tutorials/dynophore.html)
+groups observed ligand interactions over time. Their interpretation
+requires the ligand, its atom identities and the partners observed at
+each time. The present experiment tracks potential acceptor positions.
+It makes no claim that a ligand occupied them.
+
+[ClustENM](https://doi.org/10.1021/acs.jctc.6b00319) provides an
+elastic-network sampling precedent. A sample is a structural
+alternative. Its occurrence in a list has no time or population
+interpretation.
+
+## Earlier control with two preparations
+
 A binding site can change shape while keeping the same residues. We
 built a model for each of seven structures of T4 lysozyme L99A. The
 largest change in a distance inside the site was 0.084 Å in the elastic
@@ -63,6 +125,6 @@ improvement in screening.
 
 The [driver](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/6439b79c1ebad814d74c51e484099b43fcbc16b5/devtools/compare_receptor_geometry.py)
 and [data in nm](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/6439b79c1ebad814d74c51e484099b43fcbc16b5/devguide/evidence/flexible_receptors_20261227.csv)
-retain source IDs, local structure indices and times. To test a benefit
-for screening, the next study needs the same prepared receptor and site,
-a static baseline and a common set of independent poses.
+retain source IDs, local structure indices and times. The common
+187L comparison above addresses the shared preparation. A screening
+study still needs independent poses and a check of site accessibility.
