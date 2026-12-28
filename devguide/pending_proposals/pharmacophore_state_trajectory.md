@@ -61,6 +61,34 @@ replica. A dash represents one unknown observation and breaks a segment.
 | `000101110` | (5, 4) | `[[2,2],[2,2]]` | `[[2,2],[1,2]]` |
 | `011-00/101` | (4, 4) | `[[1,2],[1,1]]` | `[[0,1],[0,1]]` |
 
+### Compare with the provider
+
+Use [TransitionNetwork](https://git.uibcdf.org/MolI/metabasis/src/commit/887cfe53baa06b8d127bdf4a4bbaeb79837ad20b/devguide/TRANSITION_NETWORK.md)
+at the recorded revision for adjacent pairs. Use separate trajectories
+for replicas and `-1` for an interior gap. Extend the last trajectory
+only when the next block continues the same segment. Read counts by
+(source, destination). The matrix convention here puts sources in rows.
+For trajectory input alone, node weights count eligible origins.
+
+- The first two series have (5, 4) observations, (4, 4) origins at
+  one step and (4, 3) at two steps.
+- The third has (4, 4) observations, (3, 2) origins at one step and
+  (1, 1) at two steps. Check two transitions from 0 to 1 and one
+  from 1 to 0 at lag one. This catches an accidental transpose.
+
+For a check at lag k, split at every gap and replica boundary **before**
+selecting offsets. In each continuous segment feed every nonempty
+subsequence starting at offsets 0 through k − 1 with stride k as an
+independent trajectory to the same fresh graph for lag k at
+`dt = k Δt`. Together their
+adjacent edges count every allowed lag-k pair exactly once. Keep the
+original segments for observation counts. A single stride starting
+at zero would miss origins. Changing `dt` alone preserves adjacency.
+
+Compare with direct enumeration in the original series. This is a
+proposed check via the graph interface. Keep general support for
+lagged analysis in [Metabasis #5](https://git.uibcdf.org/MolI/metabasis/issues/5).
+
 ## Why
 
 The first two series share a one-step graph but have different direct
@@ -99,7 +127,9 @@ manufacture elapsed time.
 
 This proposal ends at the reproducible synthetic graph. Longer apo MD,
 a fitted partition for real observations, metastability, screening and
-any public interface need their own evidence.
+any public interface need their own evidence. The [two-basin control](../pharmacophore_msm_plan.md#four-pharmacophores-and-two-basins)
+uses the same native models in a subsequent study. It emits one model
+per time and keeps the grouping hidden during basin discovery.
 
 ## Acceptance criteria
 
@@ -115,7 +145,9 @@ any public interface need their own evidence.
 - Split the third series immediately after its first two labels.
   Continuing the block must preserve the 1 to 1 transition. Starting
   an independent segment there must remove that transition. Check the
-  original gap and replica boundary at both lags.
+  original gap and replica boundary at both lags. Verify totals of
+  five and two pairs under continuation and four and one after the
+  split. Check occupancy and orientation as [specified above](#compare-with-the-provider).
 - Check the [masked transition example](../pharmacophore_msm_plan.md#missing-observations-and-transition-bias).
   Preserve the reason for losing C and show which eligible pairs were
   removed. Keep the longer censoring experiments in the research plan.

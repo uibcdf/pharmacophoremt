@@ -124,6 +124,16 @@ separations and collapses. Coincident projected inputs were recorded
 as indistinguishable. This checks the encoding before fitting any
 partition on a trajectory.
 
+### Scope of the follow-up studies
+
+The 2026-12-28 review distinguishes the existing tests of encoding from
+learning an assignment on independent observations. The four-pair
+test compares input vectors. The six-point series and known crossed
+alternatives exercise k-means. Neither establishes recovery of a slow
+process. The [shared-exclusion example](flexible_receptor_plan.md#two-faces-with-shared-exclusions)
+checks the generator's geometry and the [four-state process](pharmacophore_msm_plan.md#four-pharmacophores-and-two-basins)
+tests what early clustering can lose. Both are planned experiments.
+
 The [verification record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#pharmacophore-partitions--2026-12-27)
 covers these small controls. No general solver for arbitrary shapes,
 real trajectory partition, kinetic validation or screening gain follows

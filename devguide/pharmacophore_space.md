@@ -42,6 +42,11 @@ invalid input, ambiguity and budget exhaustion separately. Use an empty
 symbol only for a successful assessment with genuinely no feature under
 the declared scope. Missing exclusions cannot represent known free space.
 An incomplete set of alternatives is unassessed in the primary analysis.
+When no positive feature is found, inspect the admitted domain and
+omissions before interpreting an empty generator result. If exclusions
+were assessed independently, preserve their geometry with the empty
+positive part for analysis. Keep that case distinct from an empty set
+of hypotheses. Neither supplies a positive screening query.
 
 ## Identity, tolerance and dissimilarity
 
@@ -162,6 +167,16 @@ to enumeration and feature omissions. Handle an explicitly assessed
 empty set as a separate symbol, with zero cost to itself and unit cost
 to a nonempty set. Do not apply either formula to an unknown.
 
+**Check the shared-exclusion case.** If all alternatives in H share
+one excluded region E and all alternatives in K share another region
+E′, every pair has the same steric cost. For nonempty H and K the
+constant passes through both minima and maxima, giving
+`D(H,K) = w × D_chem(H,K) + (1 − w) × d_steric(E,E′)`, where
+`D_chem` uses the same comparison with w = 1. Check this identity on
+the [native two-face example](flexible_receptor_plan.md#two-faces-with-shared-exclusions).
+The [crossed alternatives](#synthetic-examples-with-known-answers)
+below violate the shared-region assumption and test the general rule.
+
 Use the same eligible times and boundaries when attributing differences
 to chemistry or sterics. Report additional coverage in a single view
 separately. A steric-only signal supports a geometric interpretation.
@@ -275,6 +290,43 @@ the origin by half a cell, rotate the grid relative to the site and
 halve the spacing to measure sensitivity. Distinguish the grid used to
 estimate steric volume from the grid used to assign states.
 
+## Calibrate the resolution
+
+Calibrate on controls and development replicas. Start with a profile
+that declares role sets, units, site and alignment, comparison domain,
+positive length and angular scales, steric bounds, numerical slack,
+unmatched penalties and the treatment of required sites. Keep the
+[three methods](#three-ways-to-assign-microstates) and the three views
+as separate factors. The first synthetic sweep below supplies reference
+cases. Molecular ranges require their own calibration.
+
+| Change one factor at a time | Check before combining factors |
+| --- | --- |
+| Center, radius, directed angle or axis angle | Place a single change below, at and above each inclusive limit. Test reversed vectors and equivalent axes. Vary the scales by factors of 1/2, 1 and 2. |
+| Site count, repeated roles and missing sites | Add, remove and exchange one occurrence against increasing numbers of unchanged sites. Compare strict matching with the graded rule and with doubled unmatched penalties, keeping the original denominator and capping the final chemical cost at one in that sensitivity run. |
+| Exclusion geometry and weight | Vary overlap, move a local obstruction, add a redundant sphere and test `w = 0, 1/4, 1/2, 3/4, 1`. Check the [two-face control](flexible_receptor_plan.md#two-faces-with-shared-exclusions) independently of global volume. |
+| Assignment resolution | Compare one, two and four centers where supported in the [four-model control](pharmacophore_msm_plan.md#four-pharmacophores-and-two-basins). Vary radius, vector scaling, seeds, grid spacing, rotation and origin. Keep collapsed inputs visible. |
+
+**Can an average conceal the loss of a required site?** Compare four
+sites with three identical survivors and unchanged exclusions. At
+`w = 1/2` the joint cost is `1/14`, below the illustrative radius
+`1/12`. Strict matching fails. In the strict profile a failed required
+constraint excludes that reference before ranking. In the graded
+profile preserve the label and the failed constraint together. Always
+recheck a screening pose against the actual native query.
+
+Use rigid copies to measure numerical false switches. Separately vary
+alignment anchors, add controlled positional and angular noise, and
+compare a stable molecular site with an independently mapped change.
+Examine short reversals at two sampling strides over the same physical
+interval. Preserve the raw series. A fast change alone cannot identify
+noise. Freeze acceptable false switches, missed changes, abstentions,
+transition support and uncertainty before testing on reserved replicas.
+If no resolution meets both stability and sensitivity targets, retain
+the unresolved comparison. Assess [common future events](pharmacophore_msm_plan.md#predict-the-same-event-across-partitions)
+within development data before choosing between otherwise viable
+partitions. Reserve the final replicas for the frozen comparison.
+
 ## Assign states and examine resolution
 
 1. Split by trajectory replica before fitting. Save the comparison
@@ -308,6 +360,31 @@ estimate steric volume from the grid used to assign states.
 The [MSM controls for missing observations](pharmacophore_msm_plan.md#missing-observations-and-transition-bias)
 apply at every resolution. A prototype represents a geometric class.
 Only time-ordered data can support a conclusion about persistence.
+
+## Scale to long trajectories
+
+For N observations an exhaustive symmetric comparison has
+`N(N − 1)/2` distinct off-diagonal pairs. At N = 100,000 this is
+4,999,950,000 pairs. A full float64 matrix alone needs 80,000,000,000
+bytes. One observation pair can require testing every combination of
+its two sets of hypotheses. Plan those comparisons and the underlying
+site assignments before allocating storage.
+
+1. From small development subsets retain an exhaustive reference with
+   repeated observations, rare states, ties and near-boundary cases.
+   Record model counts, alternatives per structure, positive sites,
+   exclusion counts and occupied cells. Refuse work beyond the declared
+   bounds with an explicit reason.
+2. Compare exact block processing, reuse of identical model comparisons,
+   sparse grids and smaller reference libraries. Verify that block cuts
+   preserve time order, repeated visits and segment boundaries. Blocking
+   reduces live storage while exhaustive pair counts stay quadratic.
+3. Measure peak memory, wall time, comparison counts and temporary
+   storage as length and model complexity grow. For approximate
+   neighbor searches verify missed winners, ties, rare-state coverage,
+   changed labels, lagged counts and forecast error against the reference.
+   Retain the exact route on the supported size range if accuracy or
+   resource targets fail. Reassess at each new scale.
 
 ## Evidence for the next decision
 

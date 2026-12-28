@@ -15,6 +15,31 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Pharmacophore study design — 2026-12-28
+
+The skipped Forgejo batch from `ed53c53` revises the [two studies](../pharmacophore_msm_plan.md#order-of-experiments),
+[resolution tests](../pharmacophore_space.md#calibrate-the-resolution)
+and [synthetic replay](../pending_proposals/pharmacophore_state_trajectory.md#compare-with-the-provider).
+Only development documentation changed.
+
+Independent exact arithmetic checked the three segmented count tables
+at both lags by direct enumeration and by offsets, the extra split and
+masked gap, the [four-state probabilities](../pharmacophore_msm_plan.md#four-pharmacophores-and-two-basins)
+through lag six, mean exit time, one-step forecast risks, all six medoid
+pairs, the missing-site example, storage sizes and the two [blocker positions](../flexible_receptor_plan.md#two-faces-with-shared-exclusions).
+These are analytical answers. The provider replay, native two-face
+experiment, resource measurements and fitted kinetics remain pending.
+
+Python 3.14.10 in `MolI_dev@3.14` imported the editable source. The
+106 selected regression tests from the preceding partition study
+passed again, along with the index, six reporting and 18 archive tests,
+Ruff, local references and diff checks. Checks ran serially on CPU 18
+with one numerical thread, nice 19, idle I/O, 6 GiB address space per
+process, CPU limits 600/630 s, a 720 s timeout and no core dumps.
+Optional beartype and Metabasis were absent. Full source and installed
+checks remain due through authorized local validation or recovery
+after explicit GitHub resumption. Release qualification remains under #23.
+
 ## Pharmacophore partitions — 2026-12-27
 
 The skipped Forgejo batch from `36889f1` adds the [comparison audit](../pharmacophore_comparison_audit.md),

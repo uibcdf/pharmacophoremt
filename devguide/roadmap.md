@@ -25,10 +25,12 @@ show that grid origin can alter apparent switches. Compare
 [prototype assignment, k-means and grid patterns](pharmacophore_space.md#three-ways-to-assign-microstates)
 across chemical, steric and joint views. Alongside the 187L check,
 replay the [synthetic series](pending_proposals/pharmacophore_state_trajectory.md)
-and verify the labels and counts at both lags. Test the
-[pharmacophoric basins](pharmacophore_msm_plan.md) on independent apo
-MD. Once supported,
-measure [elastic coverage of those basins](flexible_receptor_plan.md#can-elastic-modes-cover-the-md-basins).
+and verify the labels and counts at both lags. The [eight stages](pharmacophore_msm_plan.md#order-of-experiments)
+separate geometric resolution from discovery of slow exchange.
+Check [two known basins](pharmacophore_msm_plan.md#four-pharmacophores-and-two-basins)
+and [predict a common event](pharmacophore_msm_plan.md#predict-the-same-event-across-partitions)
+before testing the molecular hypothesis on independent apo MD. Then
+measure [elastic coverage of supported basins](flexible_receptor_plan.md#can-elastic-modes-cover-the-md-basins).
 Evaluate [compression and screening selection](flexible_receptor_plan.md#compression-and-selection)
 under their own criteria.
 

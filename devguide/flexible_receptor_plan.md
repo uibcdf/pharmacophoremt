@@ -36,7 +36,10 @@ The [shared definition of pharmacophore space](pharmacophore_space.md)
 specifies what can change within and between models. After C, test
 [compression and selection](#compression-and-selection) separately.
 [Elastic coverage of MD basins](#can-elastic-modes-cover-the-md-basins)
-can be studied once independent MD supports those basins.
+can be studied once independent MD supports those basins. The
+[order of experiments](pharmacophore_msm_plan.md#order-of-experiments)
+connects the two plans. Calibrate geometric resolution separately from
+the later decision about how many kinetic basins the data support.
 
 ## Reference systems and their roles
 
@@ -122,6 +125,43 @@ Proceed to a claim about opening only after the independent contrast
 and stable controls pass. If the evidence cannot distinguish the states,
 report that limitation and restrict C to descriptive geometry.
 
+### Two faces with shared exclusions
+
+The [native generator](../pharmacophoremt/modeler/receptor_generation.py)
+builds [one exclusion recipe](receptor_generation_exclusions.md) per
+call and attaches copies to every alternative. In the [crossed example](pharmacophore_space.md#synthetic-examples-with-known-answers)
+exclusions can differ between alternatives at one time. Keep that
+example for information retention. Test this additional geometry
+before interpreting the molecular ensembles.
+
+In aligned coordinates place an aromatic center at the origin with
+its axis along z. Use a single 0.30 nm face offset with a hypothesis
+budget of at least two. Check the total enumeration is two and both
+targets at z = +0.30 and −0.30 nm were returned. Keep the same
+mapped heavy atoms, with one blocker moving along z. Give all exclusions
+radius 0.12 nm. Choose the remaining atoms so they clear both centers.
+The table gives signed clearance from the moving atom alone.
+
+| Blocker z (nm) | Positive-z target (nm) | Negative-z target (nm) | Clear target |
+| ---: | ---: | ---: | --- |
+| +0.34 | −0.08 | +0.52 | Negative z |
+| −0.34 | +0.52 | −0.08 | Positive z |
+
+For each structure verify both hypotheses were generated with the
+same exclusion geometry and that the positive centers stayed fixed.
+Recover the table by an independent distance check. Verify whole-set
+clearance decisions, retain the limiting atom and swap the sign of
+the supplied axis. Match targets by position after that swap. Test
+a common rigid transform and both unit policies. A missing blocker
+record makes the comparison unassessed.
+
+An observer recording only that *some* face is clear sees no change.
+Predicting whether the positive-z face is clear tests local information
+at a fixed place. This [forecast](pharmacophore_msm_plan.md#predict-the-same-event-across-partitions)
+uses an axis fixed in the site, independent of the provider's sign.
+These are analytical point checks, with no claim about a whole ligand,
+access from outside or binding.
+
 ## C. Build and inspect an ensemble of models
 
 **Select structures before seeing hits.** Use the [construction rules](dynamics_and_msm.md#a-model-for-each-structure).
@@ -174,7 +214,9 @@ chemistry before generalizing the workflow.
 4. Compare [three approaches](pharmacophore_space.md#three-ways-to-assign-microstates)
    on the same models. Evaluate distance and tolerance to observed
    representatives, k-means on complete observations and sparse grid
-   patterns. Test duplicate sensitivity, ambiguous assignments and the
+   patterns. Check [resolution](pharmacophore_space.md#calibrate-the-resolution)
+   and [computational cost](pharmacophore_space.md#scale-to-long-trajectories)
+   on development data. Test duplicate sensitivity, ambiguity and the
    [grid and co-occurrence controls](pharmacophore_comparison_audit.md#analytical-controls).
    Select an actual member of each group and retain its membership list.
    Preserve uncertainty for unseen combinations. Apply the

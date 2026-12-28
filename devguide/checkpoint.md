@@ -4,7 +4,7 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
-## Pharmacophore state trajectories — 2026-12-27
+## Pharmacophore state trajectories — 2026-12-28
 
 The [MSM research plan](pharmacophore_msm_plan.md) defines states from
 time-ordered pharmacophores. Protein conformational clustering supplies
@@ -30,10 +30,16 @@ representations kept the crossed alternatives distinct. The four native
 hypotheses were reopened from JSON. The [three methods](pharmacophore_space.md#three-ways-to-assign-microstates)
 remain under study.
 
-**Next kinetic step.** Freeze the [segmented inputs](pending_proposals/pharmacophore_state_trajectory.md#expected-counts)
-and replay the labels and both lags from the four hypotheses without
-molecular coordinates. Retain all occurrences and gap reasons. The
-[187L clearance check](flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
+The [revised study sequence](pharmacophore_msm_plan.md#order-of-experiments)
+adds a [four-state process](pharmacophore_msm_plan.md#four-pharmacophores-and-two-basins)
+where the best two geometric medoids lose the slow exchange. The
+[analytical checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#pharmacophore-study-design--2026-12-28)
+cover the expected probabilities and counts. No kinetics were fitted.
+
+**Next kinetic step.** Freeze the [segmented inputs](pending_proposals/pharmacophore_state_trajectory.md#expected-counts).
+Reconstruct labels from the saved hypotheses and [check both lags](pending_proposals/pharmacophore_state_trajectory.md#compare-with-the-provider)
+against independent counts and Metabasis. Keep occupancy separate from
+eligible origins. The [187L clearance check](flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
 continues independently.
 
 ## Common receptor preparation — 2026-12-27

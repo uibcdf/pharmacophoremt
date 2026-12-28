@@ -48,6 +48,31 @@ memberships. Many-to-one mappings in either direction are plausible.
 | Can an MSM predict their evolution? | Lag-dependent predictions agree with independent observations within declared uncertainty | Retain measured transitions and explicitly limit kinetic claims. |
 | Does temporal order help select models? | A paired comparison with geometry, frequency and shuffled trajectories | Keep the descriptive result and existing screening defaults. |
 
+## Order of experiments
+
+Revision of 2026-12-28. A microstate groups geometrically similar
+observations at a chosen resolution. A macrostate groups microstates
+whose transitions support a basin. Decide the two partitions separately.
+A nearby pair can straddle a basin boundary, and a single basin can
+contain distant pharmacophores.
+
+| Stage | Question | Evidence to carry forward |
+| --- | --- | --- |
+| 1. Calibrate comparisons | What can the representation resolve? | [Calibrated ranges](pharmacophore_space.md#calibrate-the-resolution) and known failures for chemical, steric and joint views. |
+| 2. Reconstruct trajectories | Can the observations reproduce a graph? | [Exact segmented replay](pending_proposals/pharmacophore_state_trajectory.md) at two lags, followed by a process with known dynamics. |
+| 3. Discretize | What is lost by each of the [three methods](pharmacophore_space.md#three-ways-to-assign-microstates)? | Frozen assignments, coverage, ambiguities, [cost](pharmacophore_space.md#scale-to-long-trajectories) and the effect of early compression. |
+| 4. Recover known basins | Which partitions retain the slow exchange? | [Four-state control](#four-pharmacophores-and-two-basins), independent draws, a short series and [forecasts of one event](#predict-the-same-event-across-partitions). |
+| 5. Study apo MD | Do the states recur on new replicas? | Independent kinetic validation or a documented limit on inference. |
+| 6. Compare with protein states | Do the two spaces resolve the same changes? | Joint occupancies and predictive tests on identical times with protein labels withheld during pharmacophore fitting. |
+| 7. Project elastic proposals | Which supported cores can the modes reach? | [Coverage beyond the reference](flexible_receptor_plan.md#can-elastic-modes-cover-the-md-basins) under matched budgets. |
+| 8. Test screening | Does the temporal analysis improve selection? | [Paired study](#6-does-time-order-improve-screening) on independent series and replication at another site. |
+
+The [187L control](flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
+and the fixed synthetic replay can proceed together. The latter has
+known answers before molecular calibration. [The current proposal](pending_proposals/pharmacophore_state_trajectory.md)
+covers the replay. Retain failed methods as controls. If kinetic
+support is weak, continue the separate geometric ensemble study.
+
 ## 1. Define one observation at each time
 
 Reuse the [flexible receptor construction](flexible_receptor_plan.md#c-build-and-inspect-an-ensemble-of-models)
@@ -129,7 +154,10 @@ and `T(i,j;τ) = C(i,j;τ) / sum_j C(i,j;τ)` for supported rows.
 A zero denominator leaves the row unresolved. Record frame occupancy
 separately because the last observation in a segment has no successor.
 Preserve disconnected sets, censoring and rare exits. A lack of observed
-exits alone cannot establish a trap or a residence time.
+exits alone cannot establish a trap or a residence time. The
+[provider replay](pending_proposals/pharmacophore_state_trajectory.md#compare-with-the-provider)
+checks the source and destination convention, graph weights and
+overlapping lagged pairs on asymmetric examples.
 
 ### Missing observations and transition bias
 
@@ -174,15 +202,61 @@ Where equilibrium and kinetic validation support a spectral MSM, compare
 PCCA+ memberships on the same pharmacophoric states. Never fix the
 number of basins from the number of queries desired for screening.
 
-**Basin controls.** Follow the [Metabasis research draft, sections 5 and 30](https://git.uibcdf.org/MolI/metabasis/src/commit/887cfe53baa06b8d127bdf4a4bbaeb79837ad20b/devguide/drafts/ssd-successor/ssd-successor-es.pdf).
-In its flat four-state example each state has probability 1/4. At each
-step the system stays in the same pair with probability 0.999 and
-chooses either member of the selected pair equally. The two pairs mix
-internally in one step and the mean first exit takes 1,000 steps. There
-is no unique most populated member. Test two controls with different
-interpretations. Independent uniform draws from the same four states
-have no temporal persistence. A short trajectory with too few exchanges
-can leave the question unresolved.
+### Four pharmacophores and two basins
+
+Combine the [Metabasis example in sections 5 and 30](https://git.uibcdf.org/MolI/metabasis/src/commit/887cfe53baa06b8d127bdf4a4bbaeb79837ad20b/devguide/drafts/ssd-successor/ssd-successor-es.pdf)
+with the [four native hypotheses](pharmacophore_space.md#synthetic-examples-with-known-answers).
+Emit **one** Pij per time. The first index records chemistry and the
+second the exclusion. Basin A contains P00 and P11. Basin B contains
+P01 and P10. The earlier crossed example puts two alternatives at one
+time. Here the grouping describes motion over time.
+
+Start uniformly. Remain in the current basin with probability 0.999
+or change basin with probability 0.001, then draw either member of
+the destination basin uniformly. In order P00, P01, P10, P11 the
+matrix below has origins in rows.
+
+```text
+        ⎡ 999    1    1  999 ⎤
+T =     ⎢   1  999  999    1 ⎥ / 2000
+        ⎢   1  999  999    1 ⎥
+        ⎣ 999    1    1  999 ⎦
+```
+
+Each model has stationary probability 1/4. Either index alone retains
+its value with probability 1/2 from every starting model. The slow
+signal lies in whether the indices agree. The basin mixes internally
+in one step and the mean time to first exit is 1,000 steps. At lag k
+the probability of no exit is `0.999^k`. The probability of ending in
+the original basin is `(1 + 0.998^k) / 2`, including returns.
+
+**What can geometry discard?** Give each model one copy and set
+`w = 1/2`. A change in chemistry costs 1/6, a change in sterics 1/2
+and a change in both 2/3. For two observed medoids with no rejection
+radius, sum the four distances to the nearest medoid.
+
+| Medoid choice | Pairs | Sum | Resulting split |
+| --- | ---: | ---: | --- |
+| Different exclusion positions | 4 | 1/3 | By exclusion |
+| Same exclusion position | 2 | 1 | By chemistry |
+
+Every optimum loses the slow signal. Keep this early compression as a
+negative control. With all four microstates retained, ask Metabasis
+to recover the diagonal grouping from transitions. Withhold indices,
+basin labels, generation order of the vocabulary and the transition
+matrix during fitting. Randomize model IDs. Score co-membership after
+fitting, allowing label permutation. Compare each assignment method at
+several resolutions, including one resolving four models.
+
+Check the exact matrix first. Then generate independent stationary
+replicas with recorded seeds, lengths, expected precision and minimum
+exchange support fixed in advance. Compare estimated memberships,
+mixing and first exits with the analytical targets. Use independent
+uniform draws with the same populations to check for invented basins.
+A short series with too few exchanges should yield insufficient
+evidence. These are proposed controls, with no fitted result yet.
+
+### Validate basin membership and survival
 
 On new replicas check that trajectories started in different parts of
 each candidate core lose their initial differences well before they
@@ -222,6 +296,47 @@ hidden states as separate hypotheses with their own validation. A
 kinetically useful model might exist at only some time resolutions.
 Preserve the option of reporting no validated MSM.
 
+### Predict the same event across partitions
+
+A partition with one state predicts its own label perfectly. Compare
+different partitions on a target with a fixed meaning outside their
+labels. Declare the event, horizon, loss, coverage requirement and
+minimum useful improvement before testing.
+
+- In the four-state control let Y be one when the indices of the
+  **future** observation agree. The independent evaluator knows this
+  target. Discovery sees only the pharmacophores and time ordering.
+- On apo MD choose a fixed role and probe in aligned coordinates on
+  development data. At the future time ask whether one hypothesis both
+  supplies that opportunity within the frozen tolerances and leaves
+  the probe clear. Use the [shared-exclusion control](flexible_receptor_plan.md#two-faces-with-shared-exclusions)
+  to check the event detector. Keep unknown assessments out of the
+  binary outcomes. This event tests a local opportunity.
+- Freeze each partition before revealing calibration outcomes. On
+  separate development blocks estimate the event probability at each
+  horizon conditional on the current microstate. For an MSM also
+  forecast with `T(τ)^n g`, where `gᵢ` is the calibrated contemporaneous
+  event probability in state i. Retain both forecasts and unsupported
+  rows. Hold out whole replicas for final comparison.
+
+At each horizon report the [binary Brier score](https://www.data.jma.go.jp/tcc/tcc/library/library2021/items/textbook.pdf#page=54),
+the mean of `(p − Y)²` for predicted probability p. Lower is better.
+Compare with the development frequency and persistence of the current
+event. Use the same eligible origins and endpoints across methods, report
+each method's coverage on all requested times and apply the gap policy.
+Use paired uncertainty across replicas. For the exact stationary
+four-state example the optimal one-step risk given the full current
+state is `0.999 × 0.001 = 0.000999`. Given either single index it is
+`0.5 × 0.5 = 0.25`. These are population values without sampling error.
+A forecast can be accurate for one event and miss other slow changes.
+Keep the tests of mixing and escape even when this score improves.
+
+For reversible equilibrium data also use [variational cross-validation](https://arxiv.org/abs/1407.8083)
+of the slow modes within development replicas. Fix lag, rank and folds
+for each comparison. Refit all learned transformations inside each fold.
+Record where the requested rank lacks support. Keep the event forecasts,
+memory tests and independent validation separate from model selection.
+
 ## 5. Represent each basin and its internal variation
 
 For every supported basin retain its full membership and source links.
@@ -232,10 +347,24 @@ at temperature `T`. Record the resolution, uncertainty and tied minima.
 A heavily populated state and a slowly escaping basin answer different
 questions.
 
-- Try the observed pharmacophore of the most populated microstate,
-  an observed medoid in the basin core and a small set covering
-  distinct internal arrangements. For a microstate with several
-  observations choose an actual member by a frozen tie rule.
+For each supported basin compare the following choices on development
+data. Freeze the tie rule and map each choice to an observed member.
+
+| Choice | Selection rule | Interpretation |
+| --- | --- | --- |
+| Most frequently sampled state | Maximize assessed visits within the basin. | Depends on how trajectories were sampled. |
+| Discrete free-energy minimum | Maximize supported equilibrium probability within the basin. | Coincides with the population maximum for the same probabilities and partition. |
+| Geometric medoid | Minimize summed dissimilarity to basin members under frozen weights. | Captures typical geometry. |
+| Kinetic core member | Among supported members maximize the estimated probability of remaining in the basin throughout a fixed interval. | Tests retention up to a declared horizon. Include exit censoring and uncertainty. |
+
+Record equivalent choices once. Changing cell sizes can change the
+discrete minimum. Avoid inferring a continuous energy minimum from
+cell masses. In the four-state control both members of each basin tie
+in equilibrium probability and survival. Preserve those ties. Compare
+single representatives with a small set covering distinct arrangements
+at matched query budgets. Keep the primary core-medoid comparison in
+section 6 fixed.
+
 - Within each basin show how centers, directions, coexisting features
   and steric boundaries vary. Compare the interior with entry and exit
   intervals. Record switches of the supplying residues after restoring
