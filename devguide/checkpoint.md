@@ -11,8 +11,11 @@ a mapped 187L peptide with donor assignments from
 an explicit chemical state. Its manifest verified. The [comparison
 protocol](dynamics_and_msm.md#one-prepared-187l-site--protocol-2026-12-27)
 fixes a shared reference, two elastic proposals and two later MD frames.
-Check the full map, same-state recognition and aligned probe decisions
-under both length policies. See also the [literature review](dynamics_and_msm.md#literature-and-implementation-choices--2026-12-27).
+The [receiver](../devtools/compare_187l_receptors.py) verified the full
+map, chemical state and local alignment. All five reference probes
+passed on all five [models](evidence/187l_common_receptor_20261227.csv).
+Sixteen focused controls passed. Repeat under both length policies
+from committed source. See also the [literature review](dynamics_and_msm.md#literature-and-implementation-choices--2026-12-27).
 
 ## Flexible receptors and later poses — 2026-12-27
 

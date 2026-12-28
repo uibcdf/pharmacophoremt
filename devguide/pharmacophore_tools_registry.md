@@ -84,6 +84,27 @@ Historical documentation and current product descriptions remain distinguished.
 | BIOVIA Discovery Studio / Catalyst | [Study, lessons and questions](https://github.com/uibcdf/pharmacophoremt/discussions/138) |
 | MOE | [Study, lessons and questions](https://github.com/uibcdf/pharmacophoremt/discussions/139) |
 
+## Dynamic pharmacophore software — 2026-12-27
+
+Under study for [PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+by the PharmacophoreMT maintainers. These are documentary observations.
+We did not install the packages, review their source, verify licensing
+for reuse or compare their accuracy. See the [methods and primary
+papers](dynamics_and_msm.md#literature-and-implementation-choices--2026-12-27).
+
+| Resource | Evidence and role | Question to revisit |
+| --- | --- | --- |
+| [Dynophores](https://dynophores.readthedocs.io/en/latest/) | The [conda-forge distribution](https://anaconda.org/channels/conda-forge/packages/dynophores/overview) points to `wolberlab/dynophores` and lists MIT. The Python package displays existing DynophoreApp output. The [generation instructions](https://dynophores.readthedocs.io/en/latest/getting-started.html) are marked TBA. The generator has a separate, unverified distribution and license. | Can exported data retain the ligand atom set, changing partner, aligned point cloud and exact observation times? |
+| [PharMD](https://pypi.org/project/pharmd/) | The 2019 PyPI record lists BSD and describes MD trajectories of complexes, redundant models and multiple-model scoring. Current compatibility is unknown. | How much do repeated models change the number of hits if each model counts as a vote? |
+| [PyRod](https://doi.org/10.1021/acs.jcim.9b00281) | The paper describes water-based dynamic interaction fields and feature generation. The [software description](https://arxiv.org/abs/1904.01903) identifies an open-source Python implementation. | Which retained water observations justify a candidate receptor site? |
+
+The historical [OpenPharmacophore documentation](https://www.uibcdf.org/OpenPharmacophore/)
+also lists an MD trajectory workflow for a complex. This is a lead for
+examining prior user expectations. The current study tests PHMT receptor
+geometry only. Revisit the complex workflows with a mapped trajectory,
+a fixed interaction definition and an observation-by-observation reference.
+A solvent comparison needs the original waters.
+
 ## Additional source-pinned tool — 2026-11-10
 
 [pmapper](https://github.com/uibcdf/pharmacophoremt/discussions/176) is an

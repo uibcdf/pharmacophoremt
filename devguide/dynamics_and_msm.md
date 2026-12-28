@@ -86,6 +86,14 @@ expected three structure IDs. The incoming TPR alone remains partial.
 5. Reopen all models and repeat under nm and angstrom length policies.
    Keep the original manual 187L and elastic 181L receipts unchanged.
 
+The [new receiver](../devtools/compare_187l_receptors.py) reopens
+the elastic sample archive, verifies each BindingMT region and
+regenerates the five models. The [measured shifts](evidence/187l_common_receptor_20261227.csv)
+retain independent molecular dynamics step IDs and sample indices.
+The [offline checks](../devtools/tests/scientific/test_187l_receptors.py)
+cover broken maps, periodic images, fit transforms, probe decisions
+and the original MD controls.
+
 ## Literature and implementation choices — 2026-12-27
 
 The question determines what a feature represents. A potential site on
@@ -98,6 +106,14 @@ different inputs and denominators.
 | [PyRod (2019)](https://doi.org/10.1021/acs.jcim.9b00281) | Derive interaction fields and pharmacophore features from water environments in MD. | A separate solvent-aware experiment requires the water trajectory. The projected peptide alone cannot support it. |
 | [Dynophore application (2021)](https://doi.org/10.3390/ijms222413474) and [Dynophores tutorial](https://dynophores.readthedocs.io/en/latest/tutorials/dynophore.html) | Group observed interactions by ligand feature type and atoms, tracking positions, partners and occurrence over MD frames. | For a complex, retain per-frame interaction partners, aligned centers, time and co-occurrence. Missing observations and actual absences need distinct masks. |
 | [ClustENM (2016)](https://doi.org/10.1021/acs.jctc.6b00319) and [ENM conformers for docking (2016)](https://doi.org/10.1371/journal.pone.0158063) | Sample alternative receptor structures with normal modes and evaluate conformers in separate workflows. | Test receptor-derived models on elastic proposals with explicit geometry checks. The small unrelaxed ANM control here is a different protocol. |
+
+[Common Hits Approach (2017)](https://doi.org/10.1021/acs.jcim.6b00674)
+screens with representative MD pharmacophores and combines results.
+This motivates a separate comparison of any-member matching and
+support across representative structures. Track redundant structures
+and the original denominators before trying either rule. The
+[software registry](pharmacophore_tools_registry.md#dynamic-pharmacophore-software--2026-12-27)
+also records PharMD, PyRod and the historical OpenPharmacophore lead.
 
 The [conda-forge record](https://anaconda.org/channels/conda-forge/packages/dynophores/overview)
 identifies `wolberlab/dynophores`. Its [documentation](https://dynophores.readthedocs.io/en/latest/)
