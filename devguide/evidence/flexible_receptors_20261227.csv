@@ -1,0 +1,8 @@
+source,member,structure_index,source_id,time_ps,chemistry,rms_change_nm,max_change_nm,probe,exclusion,signed_change_nm,blocked_centers
+181L,0,0,cf75aa5a-6038-4e6e-960a-763ffd8a1945/0,,recognized,0.000000000,0.000000000,,,0.000000000,0
+181L,1,0,cf75aa5a-6038-4e6e-960a-763ffd8a1945/1,,recognized,0.002012636,0.004641725,VAL111,LEU118-O,0.004641725,0
+181L,2,0,cf75aa5a-6038-4e6e-960a-763ffd8a1945/2,,recognized,0.003417762,0.008388894,ALA99,VAL111-O,0.008388894,0
+181L,3,0,cf75aa5a-6038-4e6e-960a-763ffd8a1945/3,,recognized,0.001850470,0.005549830,ALA99,LEU118-O,0.005549830,0
+187L,0,0,0,0.0,manual_geometry,0.000000000,0.000000000,,,0.000000000,0
+187L,1,1,10,0.01,manual_geometry,0.000351839,0.000978107,VAL111,ALA99-N,-0.000978107,0
+187L,2,2,20,0.02,manual_geometry,0.000695009,0.002573502,VAL87,LEU84-C,0.002573502,0

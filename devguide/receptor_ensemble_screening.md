@@ -36,6 +36,11 @@ gains and abstentions. It cannot establish preservation of early successes.
    Report per-job choices and gains, losses, misses and abstentions by
    ligand. Keep all original ranks and the public score unchanged.
 
+The [offline driver](../devtools/compare_5x72_filter.py) writes native
+reports and a [job table](evidence/5x72_first_match_20261227.csv).
+A blank selection denotes abstention. The [analytical tests](../devtools/tests/scientific/test_receptor_pilots.py)
+check aromatic orientation and the separate exclusion veto.
+
 ## First retained benzene pose — protocol 2026-12-27
 
 For [PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194),

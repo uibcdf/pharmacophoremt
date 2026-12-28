@@ -11,7 +11,12 @@ elastic displacements and molecular dynamics. Initial input checks found
 five backbone donor pairs on 181L and partial chemical connectivity on
 187L. The [5X72 protocol](receptor_ensemble_screening.md#a-later-pose-in-5x72--protocol-2026-12-27)
 fixes two independent anchor runs and three filters for 24 saved searches.
-Run both controls with the declared mappings and unit checks next.
+The [seven models](evidence/flexible_receptors_20261227.csv) and
+[24 choices per rule](evidence/5x72_first_match_20261227.csv) passed
+the first nm readback. Seven [offline checks](../devtools/tests/scientific/test_receptor_pilots.py)
+passed. Repeat from committed source under both length policies.
+[MolSysMT #799](https://git.uibcdf.org/MolI/molsysmt/issues/799) tracks
+the chemical topology needed for automatic recognition on this trajectory.
 
 ## First retained benzene pose — 2026-12-27
 

@@ -70,6 +70,13 @@ and preparations differ. The 187L starting frame is a geometric baseline.
   Accessibility to a ligand and a simultaneous five-contact hypothesis
   remain untested. These local distances require no superposition.
 
+The [driver](../devtools/compare_receptor_geometry.py) records the probe
+and exclusion responsible for the largest change, with its sign. The
+[table](evidence/flexible_receptors_20261227.csv) retains the structure
+index in each carrier separately from source identity.
+[MolSysMT #799](https://git.uibcdf.org/MolI/molsysmt/issues/799) includes
+the isolated reproduction for the missing qualified chemical topology.
+
 The next comparison needs a common preparation for the reference, elastic
 samples and an independently prepared trajectory. Check chemical eligibility
 and site access first. Then lock an external pose panel, compare the static
