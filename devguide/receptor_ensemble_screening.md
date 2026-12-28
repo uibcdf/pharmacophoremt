@@ -90,10 +90,11 @@ Their symmetry-aware positional RMSDs were 1.0322 and 1.0334 Å under
 the original 2.5 Å rule. The same observed benzene defined the query
 and helped define the docking box. Para-xylene has no registered recovery
 endpoint here. Neither a filter nor a ranking improvement follows.
-Before testing either, verify whether BindingMT can supply geometry
-bindings for the remaining 27 benzene poses without changing the jobs.
-Retain every unverified record. Define the per-job comparison and
-missing-data policy before inspecting filter outcomes.
+The [request to BindingMT](https://git.uibcdf.org/MolI/bindingmt/issues/103)
+asks for verified geometry bindings for the remaining 27 benzene poses
+from the original jobs, with a reason for each unresolved pose. Retain
+every unverified record. Define the per-job comparison and missing-data
+policy before inspecting filter outcomes.
 
 ### Independent checks and unit policy
 

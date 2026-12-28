@@ -77,6 +77,12 @@ The GitHub account remains suspended: do not contact GitHub, including read-only
 probes, remote CI, recovery posts or publishing, until explicit resumption.
 Local checks do not discharge deferred GitHub or release gates.
 
+Liliana's standing instruction (2026-12-27) covers
+[cross-component feedback](MOLSYSSUITE_GUIDE.md#human-facing-issue-feedback)
+from PharmacophoreMT work. Open or update issues in the owning internal
+Forgejo repository for improvements to BindingMT, MolSysMT or other
+components. Link the issue from the relevant local follow-up.
+
 ## Active development environment
 
 Liliana selected the existing Conda environment `MolI_dev@3.14` on 2026-11-19.

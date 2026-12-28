@@ -22,10 +22,11 @@ shared run archive. Ruff, the index, six reporting tests, 18 archive
 tests and local link checks passed. Full source and installed checks
 remain pending.
 
-**Next technical step.** Determine whether BindingMT can supply verified
-mappings for the remaining 27 benzene poses from the 14 original jobs.
-Both evaluated poses already rank first. Define the per-job endpoint
-and treatment of missing evidence before any [filter comparison](pharmacophore_strategy.md#order-of-work-and-acceptance).
+**Next technical step.** Define the per-job endpoint and treatment of
+missing evidence before any [filter comparison](pharmacophore_strategy.md#order-of-work-and-acceptance).
+Both evaluated benzene poses already rank first. We requested verified
+mappings for the other 27 poses from the 14 original jobs in
+[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
 Separately, a facilitator can [observe first-time use](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session)
 with the untouched participant task.
 

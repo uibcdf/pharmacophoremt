@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Cross-component feedback — 2026-12-27
+
+The skipped follow-up to `1180312` records the local instruction and
+the [181L mapping request](https://git.uibcdf.org/MolI/bindingmt/issues/103).
+The instruction and index checks, six reporting tests and five CI
+backlog tests passed on CPU 18 with the same thread, priority, memory
+and time limits as the [181L replays](#fixed-181l-poses--2026-12-27).
+Full source and installed checks for this revision remain pending
+through manual validation or recovery after explicit GitHub resumption.
+
 ## Fixed 181L poses — 2026-12-27
 
 The [annotation exercise](../receptor_ensemble_screening.md#fixed-181l-pose-results--2026-12-27)
@@ -76,6 +86,8 @@ A temporary venv linked the same interpreter and site packages except
 the OpenCASTp editable registration and distribution. All 444 cases
 passed unchanged in that diagnostic run. The shared environment still
 needs a compatible OpenCASTp provider and a repeat with all addons.
+[OpenCASTp switched to View](https://git.uibcdf.org/MolI/opencastp/commit/c27cb71e777076496c55d6d7869949066cb4b0b2)
+after the local checkout at `a5422a58`. The fix has only been inspected here.
 The [archive](../guided_expert_journey_receiving.md#reproduction-and-retained-files)
 includes the commands, the two pytest logs and the discovery reports.
 Optional beartype was absent. `pip check` still reported missing
