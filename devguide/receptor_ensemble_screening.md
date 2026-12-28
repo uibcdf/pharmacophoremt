@@ -5,6 +5,52 @@ control checks steric and complementary features in a common coordinate system
 using a deterministic analytical ensemble. It uses the native feature,
 exclusion, query generation and placed-pose operations.
 
+## Annotating fixed BindingMT poses — protocol 2026-12-27
+
+[Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+extends the [0.1 receiving exercise](#bindingmt-01-consumer-receiving--2026-11-30)
+to the [registered 181L comparison](https://git.uibcdf.org/MolI/bindingmt/src/commit/27aa8d0e19ddab075490b8edfb9b95203c2d62b7/devguide/validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md).
+This tests whether a pharmacophore decision can be explained on exactly
+the pose that BindingMT returned. It leaves docking, ranking and the
+registered recovery criterion with BindingMT.
+
+Before scoring, fix the following choices.
+
+1. Authenticate the original ZIP (`dca79ba19939147e63fd2bd8f455429d0f1ce1a7bb49a37639e6dec90d16c42b`),
+   H5BDM (`44b295ff8915f9b89f3464017fb16a0decc2917b59be01cdd155db21a3bf50b2`)
+   and preparation receipt (`d0662d7f801ac76230653c60b287c06cd3cfbc4e6cc69dcb0f4eea50fac66403`).
+   Count each of the 28 distinct jobs once, including shared jobs.
+   Preserve the 70 poses in registered job and native pose order. Keep
+   job ID and pose ID together, both state IDs, seed, arm membership,
+   original rank, scores with their definitions and coordinate provenance.
+2. Use only the four named entries and their nine verified geometry
+   bindings. Separate the four additional benzene poses in named jobs
+   from the other 57 poses outside the entries. All 61 remain unassessed.
+   Keep BindingMT's symmetry-aware recovery for benzene as context only.
+   Leave para-xylene recovery unassessed.
+3. Verify the [frozen queries and occurrence maps](evidence/receptor_ensemble_bindingmt_01_receiving_20261130.json)
+   by occurrence ID. Check all 35 exclusion centers against mapped
+   receptor atoms in each bound structure within 1e-13 nm. Check ligand
+   coordinates, ordered carbon identities, state, connectivity and stored
+   aromatic chemistry. Require exactly the C1–C6 ring. Retain the two
+   extra carbons of para-xylene for exclusions. The query needs no hydrogen
+   directions. Refuse inconsistent inputs before accepting a decision.
+4. Run `PoseEvaluator` at the bound structure and chemical state with
+   the unchanged essential aromatic disk (0.40 nm center limit,
+   unoriented axis within 30 degrees) and 35 strict 0.12 nm exclusions.
+   Never align, fit to the query, replace coordinates, add hydrogens or
+   generate new poses. Record assignments, coverage, missing essential
+   sites and every veto separately from docking scores.
+5. Reconstruct the decisions independently from the native pose coordinates,
+   the six identified carbons and the serialized query. Check distances
+   to 1e-12 nm and unsigned normal cosines to 1e-10. Flag ambiguous
+   boundaries. Require identical assignments, decisions, clashes and
+   missing records on a fresh run with angstrom as the application unit.
+   Retain a per-pose ledger and the full native evidence outside Git.
+
+This selection can test interoperability. It cannot establish a filter,
+a benefit in ranking, chemical activity or transfer to another site.
+
 ## Declared analytical control
 
 Use `[2H]O.[He].[He]` with identical atom mapping in both structures.

@@ -4,6 +4,15 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Fixed BindingMT poses — 2026-12-27
+
+The [protocol](receptor_ensemble_screening.md#annotating-fixed-bindingmt-poses--protocol-2026-12-27)
+fixes the existing 181L queries and nine eligible geometry bindings.
+BindingMT's receiving script verified 28 jobs and 70 native poses.
+Next, join by occurrence ID, verify the chemistry and receptor maps
+and evaluate the eligible poses in place. Keep 61 unavailable mappings
+explicit and replay the decisions independently.
+
 ## Caffeine query edit — 2026-12-27
 
 The [worked example](../docs/content/cookbook/edited_caffeine_query.md)
