@@ -44,6 +44,74 @@ owns hypothesis construction, matching and interpretation. Keep Markov
 state models, transition rates, thermodynamic selection and adaptive sampling
 as future research questions requiring independent evidence.
 
+## One prepared 187L site — protocol 2026-12-27
+
+The first series above used different preparations. For
+[PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+use [MolSysMT's mapped protein](https://git.uibcdf.org/MolI/molsysmt/src/commit/cf41abf8ebc88d30859e352e81f9dbe2341a4d41/devguide/pending_proposals/mapped_187l_protein.md)
+for all branches. The received files have a pinned manifest and the
+expected three structure IDs. The incoming TPR alone remains partial.
+
+1. Count the initial MD structure once, as the static model and the
+   root of both series. Keep steps 10 and 20 (0.01 and 0.02 ps).
+   Verify the H5MSM, the original trajectory positions, times, step IDs,
+   cells, bond continuity and the declared state. Keep ligand, ions
+   and solvent out of the projection. The original MD system contained
+   para-xylene. Removing it for analysis cannot turn this into apo MD.
+2. Generate two proposals from the same initial structure through
+   ElastNetMT. Use a 164 Cα ANM, 12 Å cutoff, nonperiodic, positive
+   mode indices 0, 2 and 5 with coefficients (1, 0, 0) and (0, 1, −0.4).
+   These are the first two settings of the [181L example](https://git.uibcdf.org/MolI/elastnetmt/src/commit/ef376ef07f1d6bdc6edf22191d323d86a8744622/examples/ensemble_interface_181l.py).
+   Use one generation, 0.40 Å Cα RMS, component interpolation to all
+   atoms including H, average linkage at 0.001 Å and two representatives.
+   Retain the source map and lineage. No rebuilding, minimization or MD
+   steps in this branch. Equal member counts imply neither equal
+   displacements nor equivalent probabilities.
+3. Require the same 35 mapped site heavy atoms and five bonded hydrogens
+   as before. Resolve the declared site through BindingMT. Fit on the
+   15 backbone N, Cα and C atoms with MolSysMT, save the proper rotation,
+   translation and residual and verify all transformed coordinates.
+   Generate the same five complementary positions and 35 exclusions on
+   each member by automatic donor recognition. Verify the actual centers
+   and retain both aligned and internal measurements. Keep native atom
+   order separate from the named order used in the first table.
+4. Measure the displacement of each projected center after fitting, the
+   change in all 175 internal distances and the N–H lengths. Independently
+   verify the three earlier MD measurements. Test each fixed reference
+   probe against its corresponding 0.05 nm sphere and **all** local
+   exclusions in that member. Keep failed or unavailable geometry
+   separate from a miss. Do not substitute another sample if a check
+   fails. This is a sensitivity test of receptor geometry. It does not
+   test a whole ligand, binding affinity or equilibrium support.
+5. Reopen all models and repeat under nm and angstrom length policies.
+   Keep the original manual 187L and elastic 181L receipts unchanged.
+
+## Literature and implementation choices — 2026-12-27
+
+The question determines what a feature represents. A potential site on
+the protein, an observed ligand interaction and a hydration site need
+different inputs and denominators.
+
+| Precedent | What it supports | Implication for PharmacophoreMT |
+| --- | --- | --- |
+| [Flexi-pharma (2020)](https://doi.org/10.1007/s10822-020-00329-7) | Generate pharmacophores from conformations sampled in ligand-free receptor MD. | Closest precedent for the receptor-only question. Keep one model per conformation and a static comparator. |
+| [PyRod (2019)](https://doi.org/10.1021/acs.jcim.9b00281) | Derive interaction fields and pharmacophore features from water environments in MD. | A separate solvent-aware experiment requires the water trajectory. The projected peptide alone cannot support it. |
+| [Dynophore application (2021)](https://doi.org/10.3390/ijms222413474) and [Dynophores tutorial](https://dynophores.readthedocs.io/en/latest/tutorials/dynophore.html) | Group observed interactions by ligand feature type and atoms, tracking positions, partners and occurrence over MD frames. | For a complex, retain per-frame interaction partners, aligned centers, time and co-occurrence. Missing observations and actual absences need distinct masks. |
+| [ClustENM (2016)](https://doi.org/10.1021/acs.jctc.6b00319) and [ENM conformers for docking (2016)](https://doi.org/10.1371/journal.pone.0158063) | Sample alternative receptor structures with normal modes and evaluate conformers in separate workflows. | Test receptor-derived models on elastic proposals with explicit geometry checks. The small unrelaxed ANM control here is a different protocol. |
+
+The [conda-forge record](https://anaconda.org/channels/conda-forge/packages/dynophores/overview)
+identifies `wolberlab/dynophores`. Its [documentation](https://dynophores.readthedocs.io/en/latest/)
+describes a Python viewer and statistics for outputs of `DynophoreApp`.
+Keep generation and visualization separate when evaluating possible
+interoperability. We did not install or run either program.
+
+The literature search combined pharmacophore generation, receptor
+ensembles and ligand-free MD with normal modes, elastic networks,
+ANM, Dynophores and hydration. The elastic-network papers above establish
+sampling precedents. We did not verify a direct comparison of the same
+prepared site under static, ANM and MD pharmacophores in this search.
+That limited finding cannot establish novelty.
+
 ## First comparison protocol — 2026-12-27
 
 Compare each source **only with its own first reference**. Use the mapped

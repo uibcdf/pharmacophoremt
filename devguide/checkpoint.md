@@ -4,6 +4,16 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Common receptor preparation — 2026-12-27
+
+[MolSysMT #799](https://git.uibcdf.org/MolI/molsysmt/issues/799) supplied
+a mapped 187L peptide with donor assignments from
+an explicit chemical state. Its manifest verified. The [comparison
+protocol](dynamics_and_msm.md#one-prepared-187l-site--protocol-2026-12-27)
+fixes a shared reference, two elastic proposals and two later MD frames.
+Check the full map, same-state recognition and aligned probe decisions
+under both length policies. See also the [literature review](dynamics_and_msm.md#literature-and-implementation-choices--2026-12-27).
+
 ## Flexible receptors and later poses — 2026-12-27
 
 The [flexible receptor study](../docs/content/validation/flexible_receptors.md)
