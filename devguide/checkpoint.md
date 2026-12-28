@@ -6,7 +6,7 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Pharmacophore state trajectories — 2026-12-27
 
-The [new research plan](pharmacophore_msm_plan.md) defines states from
+The [MSM research plan](pharmacophore_msm_plan.md) defines states from
 time-ordered pharmacophores. Protein conformational clustering supplies
 a comparator. The [first deliverable](pending_proposals/pharmacophore_state_trajectory.md)
 under [Forgejo #202](https://git.uibcdf.org/MolI/pharmacophoremt/issues/202)
@@ -15,8 +15,16 @@ shares the counting control. [Local checks](pending_bugs/full_ci_routes_and_skip
 cover the plan and expected counts. Provider replay, basin inference
 and screening remain untested.
 
-**Next kinetic step.** Construct the two native models and recover the
-three ordered series without consulting molecular coordinates. The
+Both plans now share a [comparison method proposal](pharmacophore_space.md)
+and [reference system register](flexible_receptor_plan.md#reference-systems-and-their-roles).
+The [review](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#pharmacophore-space--2026-12-27)
+adds checks for censored transitions and separates compression from
+selection. [Elastic coverage](flexible_receptor_plan.md#can-elastic-modes-cover-the-md-basins)
+requires independently supported MD basins.
+
+**Next kinetic step.** Construct the [four native hypotheses](pharmacophore_space.md#synthetic-examples-with-known-answers)
+and replay the three series for each pair without molecular coordinates.
+Check which distinctions disappear in the chemical or steric view. The
 [187L clearance check](flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
 continues independently.
 

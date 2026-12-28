@@ -49,7 +49,8 @@ owns hypothesis construction, matching and interpretation.
 ## Kinetics in pharmacophore space
 
 The [companion MSM plan](pharmacophore_msm_plan.md) defines microstates
-directly from the 3D pharmacophores. The [first handoff](pending_proposals/pharmacophore_state_trajectory.md)
+directly from the 3D pharmacophores using the [shared comparison rules](pharmacophore_space.md).
+The [first handoff](pending_proposals/pharmacophore_state_trajectory.md)
 will send discrete sequences to Metabasis for transition counting.
 A protein conformational MSM followed by pharmacophore extraction is
 a separate comparator. Basin discovery, predictive kinetics and any

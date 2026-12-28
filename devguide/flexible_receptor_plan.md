@@ -32,6 +32,34 @@ uses the time-ordered MD models from C. Its synthetic controls can
 start alongside A. It tests a separate selection rule for screening
 without changing the primary comparison in D.
 
+The [shared definition of pharmacophore space](pharmacophore_space.md)
+specifies what can change within and between models. After C, test
+[compression and selection](#compression-and-selection) separately.
+[Elastic coverage of MD basins](#can-elastic-modes-cover-the-md-basins)
+can be studied once independent MD supports those basins.
+
+## Reference systems and their roles
+
+Select systems for the evidence they can supply. The first two rows
+are controls. The later roles require independent admission. The
+[MSM study](pharmacophore_msm_plan.md) shares this register.
+
+| Role | Current candidate or gap | Test before use |
+| --- | --- | --- |
+| Synthetic models with known states | [Crossed chemical and steric patterns](pharmacophore_space.md#synthetic-examples-with-known-answers) and [ordered strings](pending_proposals/pharmacophore_state_trajectory.md) | Recover the expected comparisons and counts without molecular labels. |
+| Rigid negative control | Start with identical copies and rigid transformations of a prepared receptor. An independently supported stable real site remains to be selected. | Recover one model after fitting. Quantify any false changes on the stable site at the declared resolution. |
+| T4 lysozyme L99A | 181L site definition and mapped 187L geometry. Independent ligand-free MD is still needed. | Reproduce A. Preserve ligand history and separate preparations. |
+| Known opening and closing | Assess 4W52 and 4W59 under B. Physical access remains unresolved. | Require independent evidence for the structural change and a compatible placed control before calling this an opening. |
+| Multiple conformational basins | Select a site with independent MD replicas and supported protein states. | Withhold protein labels during pharmacophore assignment. Compare partitions at the same held-out times, allowing either to have fewer states. |
+| Screening and replication | New assay panel with reviewed positives and negatives. Reserve a second site with different chemistry. | Check series independence, statistical precision and applicable budgets under D. Keep the inspected L99A panel in development. |
+
+Before each study, record the system ID, source, usage rights, preparation,
+mapping, ligand history, replicas, observation intervals, independent
+evidence, intended role and split. Mark each role eligible, restricted
+or unresolved with a reason. A system may serve several roles. Do not
+reuse a system or series that informed a choice as independent evidence
+for that choice.
+
 ## A. Check each point against the whole protein
 
 **Next experiment.** Use the [archived 187L inputs and pinned sources](dynamics_and_msm.md#reproduction).
@@ -130,11 +158,12 @@ chemistry before generalizing the workflow.
    hypothesis with its own features and exclusions. Keep source digests,
    structure ID, `structure_index`, atom map, state, fit residuals and
    transform. Restore the single-structure result exactly.
-2. Match roles by mapped atoms and declared chemical equivalences, then
-   position and direction in aligned coordinates. Freeze tolerances
-   before comparing sources. Track partner changes, ambiguous assignments
-   and lost atom maps. Test an alternative anchor selection. Report
-   alignment-sensitive conclusions alongside internal distances.
+2. Follow mapped atoms to explain changes in the site. Independently
+   compare the [chemical, steric and joint views](pharmacophore_space.md#candidate-dissimilarities)
+   without source identities. Flag exchanges of supplying atoms that
+   preserve the ligand opportunities. Freeze tolerances before comparing
+   sources. Track ambiguous assignments and missing maps. Test an
+   alternative anchor selection and compare with internal distances.
 3. Export a feature-by-structure table with present, absent and unknown
    entries, plus separate clearance outcomes. Show the present count
    over assessed members, the assessed count over requested members and
@@ -142,12 +171,11 @@ chemistry before generalizing the workflow.
    Report spatial spread and joint support on the **same assessed members**.
    Count a structure once if one of its hypotheses contains the complete
    combination. Never merge incompatible alternatives within a structure.
-4. Group similar models using a declared distance, clustering rule and
-   tie order. Select an actual member from each group and retain the
-   membership list. Test duplicate sensitivity and replay all members
-   against representatives on the same placed controls. Report every
-   lost or newly accepted pose. If grouping changes a decision, retain
-   the complete set for evaluation and use groups for inspection only.
+4. Group similar models using a declared dissimilarity, clustering
+   rule and tie order. Select an actual member from each group and
+   retain the membership list. Test duplicate sensitivity. Apply the
+   [compression or selection criteria](#compression-and-selection)
+   appropriate to the intended use of these representatives.
 
 **Acceptance example for the summary.** In a synthetic set with four
 assessed structures and one missing map, let A occur in structures 1
@@ -164,12 +192,69 @@ the same answer with the saved models and the full table. A summary
 may describe alternatives. A screening query must preserve a combination
 that actually coexists, including its exclusions.
 
+## Compression and selection
+
+Treat these as separate experiments on a frozen inventory.
+
+| Objective | Comparison | Decision |
+| --- | --- | --- |
+| Compression | Replay the same placed controls on every model and on the proposed subset. Keep the matching and aggregation rules fixed. | Require identical declared decisions and unresolved statuses to substitute the subset for this workload. Check scores and ranks too if those are claimed to be preserved. Report work saved. |
+| Selection | Choose representatives by a prespecified rule and evaluate them against alternatives at the same cost on held-out compounds. | Report gains and losses. Judge improvement using the paired endpoint under D or the separate MSM comparison. |
+
+For a fixed pose accepted by any complete member, removing members can
+only preserve a hit or lose it. A new hit under this compression test
+requires an audit of the query, pose, assignment and schedule. Preserve
+supporting member IDs even if fewer are retained. If the subset changes
+a required result, keep the full set for that result. The subset can
+still enter a declared selection study. Never call a change in the
+search budget a benefit of compression.
+
+## Can elastic modes cover the MD basins?
+
+**Question.** Which pharmacophoric arrangements in the cores of
+independently supported MD basins can be reached by elastic proposals?
+This comparison depends on the [MSM basin controls](pharmacophore_msm_plan.md#3-count-transitions-and-look-for-basins).
+If the data support only a geometric partition, report prototype
+coverage and leave basin coverage unresolved.
+
+1. Fit the [assignment rule](pharmacophore_space.md#assign-states-and-examine-resolution)
+   on development MD. Qualify the basins on separate replicas. Before
+   seeing elastic projections, freeze the site, preparation, alignment,
+   comparison profile, prototypes, radius, core membership criterion
+   and the list of supported basins. Define how to handle uncertain
+   membership. Never refit on pooled elastic and MD observations.
+2. Start from a matched reference and exclude the starting structure
+   from the proposal count. Keep a static baseline. Compare individual
+   modes and mixtures under the [ElastNetMT handoff](https://git.uibcdf.org/MolI/elastnetmt/issues/13).
+   Record modes, signs, displacement convention, relaxation, seed,
+   lineage and rejected proposals. Match attempted budgets and compare
+   at common accepted counts and local displacement ranges where possible.
+3. Assign each valid proposal once with the frozen rule. A hit requires
+   an unambiguous assignment inside a supported core. Keep boundary,
+   ambiguous, out-of-range, invalid and failed observations separate.
+   Report per-core hit counts, nearest distances, within-core diversity,
+   unique versus repeated models and the fraction left unassigned.
+4. At each budget report the number of distinct cores hit divided by
+   the number of eligible MD cores. Report cores already covered by
+   the reference and additional cores separately. An empty denominator
+   is unassessed. Include elapsed time, acceptance rate, preparation and
+   sampling costs, variability across seeds and sensitivity to resolution.
+
+Suppose MD supports cores A, B and C. The reference covers A. Four
+proposals receive A, B, B and unassigned. They cover 2/3 of the cores
+and add only B to the reference. One of four proposals is unassigned.
+Reordering this set or repeating B cannot increase distinct coverage.
+Elastic proposal counts carry no MD populations, residence times or
+transitions. Test screening independently.
+
 ## D. Decide whether flexibility helps screening
 
 Use the [paired protocol](receptor_ensemble_screening.md#held-out-cohort-and-comparison-protocol--2026-11-30)
-as the starting point for a **new** preregistration. The inspected L99A
-series, development ligands and sites used to tune choices remain
-development evidence. The following design is proposed for review.
+as the starting point for a **new** preregistration of a selection
+experiment. A subset need not pass a lossless compression test to enter
+this comparison. The inspected L99A series, development ligands and
+sites used to tune choices remain development evidence. The following
+design is proposed for review.
 
 1. **Before unblinding**, identify an independent assay panel with
    reviewed labels and enough distinct active and inactive series.

@@ -293,7 +293,9 @@ descriptive workflow and the independent comparison needed to
 recommend a change in screening. The companion [pharmacophore MSM study](pharmacophore_msm_plan.md)
 asks whether transitions between pharmacophores reveal metastable
 groups and whether their representatives improve on selection by
-geometry or frequency alone.
+geometry or frequency alone. Use the [same geometric definitions](pharmacophore_space.md)
+to ask which MD basin cores [elastic proposals reach](flexible_receptor_plan.md#can-elastic-modes-cover-the-md-basins).
+Keep coverage, kinetics and screening utility as separate outcomes.
 
 **Independent work.** Continue assay admission and the [public API audit](pending_proposals/review_python_ecosystem_policy_adoption.md)
 on their own evidence. For scale, [feature reuse](feature_reuse_measurement.md#full-campaign-result--2026-12-02)

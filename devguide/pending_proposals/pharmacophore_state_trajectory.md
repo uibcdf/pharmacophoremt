@@ -23,14 +23,23 @@ and the frozen assignment rule, with molecular coordinates withheld.
 
 ## How
 
-Start with two synthetic native pharmacophores in a common coordinate
-system. Give them the same positive features and different exclusion
-locations, far enough apart for the declared tolerance to distinguish
-them. Include a typed directional feature and an asymmetric arrangement
-to fix orientation. Freeze both references, units, tolerances and the
-mapping of labels 0 and 1 before reading the series. Build the input
-from model copies in the indicated order. Supply the expected labels
-only to the independent checker.
+Construct the [four synthetic native hypotheses](../pharmacophore_space.md#synthetic-examples-with-known-answers)
+in one coordinate system. Preserve the original steric pair. Replay
+each ordered series below with the following mappings in separate runs.
+
+| Variable | Label 0 | Label 1 | Expected to distinguish the labels |
+| --- | --- | --- | --- |
+| Exclusion position | P00 | P01 | Steric and joint views |
+| Chemical role | P00 | P10 | Chemical and joint views |
+| Both together | P00 | P11 | All three views |
+| Pairing of alternatives | {P00, P11} | {P01, P10} | Joint view only |
+
+Freeze the two references per run, units, tolerances and labels before
+reading the series. For the proposed synthetic costs, a joint assignment
+radius strictly between zero and 1/6 separates all four pairs. Build
+the input from copies in the indicated order. Give the expected labels
+only to the independent checker. A view in which both prototypes coincide
+must report indistinguishability. Never break that tie using model IDs.
 
 For each time retain the complete model or unordered alternatives, its
 identifier, replica, segment, time, validity and assigned label or reason.
@@ -69,11 +78,12 @@ covers construction and alignment only.
 
 ## Alternatives and refuted paths
 
-Removing exclusions makes the two initial observations geometrically
-identical. Use that as a deliberate loss of information. Assigning
-protein cluster labels first belongs to the separate conformational
-comparator. Counting one transition between hypotheses of a single
-frame would manufacture elapsed time.
+Dropping exclusions collapses the first pair. Dropping the positive
+features collapses the second. Both single views collapse the last
+pair. These are deliberate information losses. Assigning protein cluster
+labels first belongs to the separate conformational comparator.
+Counting transitions between hypotheses within one observation would
+manufacture elapsed time.
 
 ## Scope and exclusions
 
@@ -83,10 +93,11 @@ any public interface need their own evidence.
 
 ## Acceptance criteria
 
-- Reopen the models without molecular data and recover all three
-  tables. Replace the unrelated protein labels and repeat. Check a
-  common rigid transformation of references and observations, changed
-  units, feature order and duplicated or permuted alternatives.
+- Reopen the models without molecular data. Recover the three rows of
+  expected counts for each distinguishing view. Verify the predicted
+  collapses. Replace the unrelated protein labels and repeat. Check
+  common rigid transformations, units, feature order and duplicated
+  or permuted alternatives.
 - Verify one novel model outside both tolerances, a true tie, a valid
   empty model and a failed observation. Retain separate statuses and
   count no invented transition across an unknown. A singleton segment
@@ -95,6 +106,9 @@ any public interface need their own evidence.
   Continuing the block must preserve the 1 to 1 transition. Starting
   an independent segment there must remove that transition. Check the
   original gap and replica boundary at both lags.
+- Check the [masked transition example](../pharmacophore_msm_plan.md#missing-observations-and-transition-bias).
+  Preserve the reason for losing C and show which eligible pairs were
+  removed. Keep the longer censoring experiments in the research plan.
 - Commit the small inputs and an independent regression test under
   the [evidence workflow](../validation_collection.md#source-of-truth-layout).
   Demonstrate actual provider replay with pinned revisions, attribution

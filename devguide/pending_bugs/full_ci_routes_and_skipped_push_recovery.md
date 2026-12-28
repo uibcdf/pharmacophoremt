@@ -15,6 +15,30 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Pharmacophore space — 2026-12-27
+
+The skipped Forgejo batch from `1389aa4` connects the
+[proposed comparison method](../pharmacophore_space.md) to both research
+plans and the [synthetic replay](../pending_proposals/pharmacophore_state_trajectory.md).
+It changes development documentation only.
+
+In `MolI_dev@3.14`, Python 3.14.10 imported this editable source. The
+91 selected tests passed for symmetric comparison, aligned consensus,
+receptor controls, the same-structure veto and CI backlog. The index,
+six reporting tests, 18 archive tests and Ruff passed. Local references
+were checked across the ten documents. Independent arithmetic checked
+the five synthetic costs, four pairs across three views, both lags for
+the three strings, the masked transition and the coverage example.
+These are expected answers. The proposed model comparison, graph
+handoff and molecular studies have yet to run.
+
+Checks ran serially on CPU 18 with one numerical thread, nice 19,
+idle I/O, 6 GiB address space per process, CPU limits 600/630 s,
+a 720 s timeout and no core dumps. Optional beartype was absent.
+Full source and installed checks remain pending through authorized
+local validation or recovery after explicit GitHub resumption.
+Release qualification remains separate under #23.
+
 ## Pharmacophore MSM plan — 2026-12-27
 
 The skipped Forgejo batch from `28e1fd3` adds a [research plan](../pharmacophore_msm_plan.md)

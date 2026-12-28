@@ -18,11 +18,15 @@ feature alignment and interpretable screening. BindingMT owns docking.
 | **3. BindingMT interoperability** | Can a fixed hypothesis recover a later pose without losing first-pose recoveries? | [181L](../docs/content/validation/181l_pose_annotations.md) retained 13 recoveries. [5X72](../docs/content/validation/5x72_first_match.md) gained seven using center distance alone. Test gains and losses together on an independent panel. |
 | **4. [Flexible receptor models](flexible_receptor_plan.md)** | Which features coexist, and does receptor flexibility improve screening? | [187L](dynamics_and_msm.md#shared-187l-result--2026-12-27) retained five points locally. Check the rest of the protein, qualify a mapped structural contrast and report support per structure. Test screening separately at matched cost and false-positive rate. |
 
-The [pharmacophore MSM research plan](pharmacophore_msm_plan.md) runs
-alongside priority 4. Start with [segmented synthetic series](pending_proposals/pharmacophore_state_trajectory.md)
-and compare the same observations with and without temporal order.
-The molecular study needs independent apo trajectories. Test metastability,
-Markov predictions and screening enrichment separately.
+The two studies share a [definition of pharmacophore space](pharmacophore_space.md)
+and [reference systems](flexible_receptor_plan.md#reference-systems-and-their-roles).
+Alongside the 187L check, use the [synthetic series](pending_proposals/pharmacophore_state_trajectory.md)
+to separate chemistry, sterics and their combinations. Test the
+[pharmacophoric basins](pharmacophore_msm_plan.md) on independent apo
+MD. Once supported,
+measure [elastic coverage of those basins](flexible_receptor_plan.md#can-elastic-modes-cover-the-md-basins).
+Evaluate [compression and screening selection](flexible_receptor_plan.md#compression-and-selection)
+under their own criteria.
 
 Continue assay qualification, provider-owned collections, measured reuse and
 installed delivery under their existing criteria. These priorities reserve

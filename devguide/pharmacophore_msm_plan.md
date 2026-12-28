@@ -73,8 +73,9 @@ directions, tolerances, shapes, required features and exclusions together.
   projection only. Elastic proposals can test geometric coverage.
   Their enumeration order has no molecular time interpretation.
 
-**First molecular case.** Seek an apo trajectory with replicate sampling
-of the mapped L99A site to reuse the geometric controls. Check licensing,
+**First molecular case.** Use the [shared reference systems](flexible_receptor_plan.md#reference-systems-and-their-roles).
+Seek independent apo MD replicas of the mapped L99A site to reuse
+the geometric controls. Check licensing,
 topology, site identity, MD time resolution and coverage of repeated
 changes before selecting this case. If the trajectory is unsuitable,
 retain L99A as a construction control and qualify another site. Reserve
@@ -82,28 +83,25 @@ complete replicas for validation before fitting the state vocabulary.
 
 ## 2. Define a pharmacophoric microstate
 
-**Proposed first partition.** Use one fixed local coordinate system
-throughout. Build a library of observed reference models on development
-trajectories. Compare features by chemical role with one-to-one assignment,
-center displacement, direction where applicable and declared symmetries.
-Include unmatched features and a measure of the excluded region within
-the fixed site. Count a moved steric boundary even if all positive
-centers agree. Test a version without the steric term separately.
+Use the [shared representation and dissimilarities](pharmacophore_space.md#candidate-dissimilarities).
+Build prototypes on development trajectories in one local coordinate
+system. Freeze the [assignment rule and resolution series](pharmacophore_space.md#assign-states-and-examine-resolution)
+before inspecting validation replicas or compound ranks.
 
-Freeze the distance, cost scales, assignment of alternative sets,
-prototype selection, acceptance radius and tie rule. Assign to the
-nearest admissible prototype. Preserve poorly covered observations as
-unassigned with their distance and reason. A pairwise tolerance alone
-can make A close to B and B close to C while A and C disagree. Each
-observation needs a reproducible assignment under the fitted partition.
+**Which changes explain the basins?** On the same eligible observations
+fit three partitions using positive chemistry, excluded regions and
+complete hypotheses respectively. Include the [crossed controls](pharmacophore_space.md#synthetic-examples-with-known-answers).
+An exchange of supplying residues alone must leave state identity
+unchanged. Compare occupancy, support for transitions, basin membership
+and predictions on common held-out times. Report the resolution and
+number of states in each view. Check the conclusion at comparable
+partition sizes so a finer partition alone cannot explain a difference.
 
-Use a controlled series of resolutions. Measure state coverage, short
-recrossings and stability to anchor changes, feature order, redundant
-hypotheses and small perturbations. Freeze choices using development
-replicas. Do not choose a resolution from the eventual compound ranks.
-If projected models hide slow variables, report which predictions fail.
-A later analysis adding molecular coordinates would answer a different
-question.
+If the steric view reproduces the joint result, report how much the
+excluded geometry explains. If only the joint view distinguishes two
+states, inspect the coexisting features and obstructions. Keep the
+atom map for interpretation after the comparison. Adding molecular
+coordinates to resolve hidden slow variables would change the question.
 
 ## 3. Count transitions and look for basins
 
@@ -121,9 +119,45 @@ separately because the last observation in a segment has no successor.
 Preserve disconnected sets, censoring and rare exits. A lack of observed
 exits alone cannot establish a trap or a residence time.
 
-**Candidate partitions.** Compare the classic stochastic steepest
-descent (SSD) reference with a Metabasis method that tests mixing and
-escape when those methods are available. Include the unsplit graph.
+### Missing observations and transition bias
+
+Track why each time is unavailable. A missing frame, an invalid
+projection, an incomplete enumeration, a tie and a valid observation
+outside the prototype library need different remedies. None permits
+a shortcut edge across the break. A valid empty observation can be a
+defined state if specified before fitting.
+
+**Exact control.** The complete sequence `A A C B B` has one occurrence
+each of AA, AC, CB and BB. With C unassigned, `A A ? B B` retains
+only AA and BB at one step and no eligible pair at two steps. It
+supplies no evidence about the route through C. The apparent lack
+of exits is an artifact of censoring in this example.
+
+- Start with complete synthetic series. Mask transition observations
+  deliberately, then mask the same number of observations at random
+  within segments. Match gap lengths. Refit and replay separately to
+  distinguish vocabulary changes from loss of observed pairs.
+- On held-out data, tabulate requested and assigned times, eligible
+  origins at each lag, censored exits, gap lengths, and the preceding
+  and following assessed states for each reason. Compare the fraction
+  of gaps flanked by different labels against intervals of the same
+  length in complete data. Flanking labels are diagnostic only.
+- Repeat with frozen alternative resolutions and the same time mask
+  across views. Show the effect on supported edges, first exits,
+  persistence and the proposed partition. Predeclare acceptable loss
+  of support. If a split depends on missing observations or vanishes
+  under plausible resolutions, label it unresolved. Report observed
+  kinetics as conditional on coverage.
+
+The [Metabasis counting case](https://git.uibcdf.org/MolI/metabasis/issues/5)
+tests discontinuities. PharmacophoreMT must additionally explain why
+its observations were lost.
+
+### Candidate partitions
+
+Compare the classic stochastic steepest descent (SSD) reference with
+a Metabasis method that tests mixing and escape when those methods
+are available. Include the unsplit graph.
 Where equilibrium and kinetic validation support a spectral MSM, compare
 PCCA+ memberships on the same pharmacophoric states. Never fix the
 number of basins from the number of queries desired for screening.
@@ -195,13 +229,21 @@ questions.
   intervals. Record switches of the supplying residues after restoring
   provenance. Report which features discriminate neighboring basins.
 - Keep every proposed query recoverable from one observed hypothesis
-  with its own exclusions. Check the placed controls against both the
-  selected representatives and all observed models. Record exactly
-  which decisions are lost or gained by compression.
+  with its own exclusions. For a representative containing alternatives,
+  preserve the full set for analysis. Declare the rule for choosing or
+  expanding actual queries before screening and charge each query.
+  Apply the [compression test](flexible_receptor_plan.md#compression-and-selection)
+  only when claiming that representatives preserve an existing result.
+
+After validating MD basins, [test elastic coverage](flexible_receptor_plan.md#can-elastic-modes-cover-the-md-basins)
+against the frozen cores. Keep the proposals outside the time series
+and the MD population estimates. Preserve the learned partition.
 
 ## 6. Does time order improve screening?
 
 Run a separate preregistered comparison using the [paired screening rules](flexible_receptor_plan.md#d-decide-whether-flexibility-helps-screening).
+This is a selection experiment. Retain any observed differences from
+full replay, including lost hits. A useful reduced set may change decisions.
 Keep the original elastic study and its primary endpoint unchanged.
 Use development data to set the number of queries, representative rule,
 aggregation, cost limits and minimum useful gain. Hold out entire
