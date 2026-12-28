@@ -14,9 +14,11 @@ should be useful without a receptor or a docking installation.
 The first [fixed-pose experiment](../docs/content/validation/cdk2_fixed_sites.md)
 following this review found that the directed donor rule lost six files
 on balance. The [edited caffeine example](../docs/content/cookbook/edited_caffeine_query.md)
-shows why an unchanged score can hide a different assignment. First-time
-observation and annotation of existing BindingMT poses are the next
-independent steps in the [mature 0.x plan](roadmap.md#accepted-destination-a-mature-pre-10-0x).
+shows why an unchanged score can hide a different assignment. The
+[BindingMT annotation](../docs/content/validation/181l_pose_annotations.md)
+exercises the same separation of coverage and decision on fixed poses.
+First-time observation and broader pose coverage remain independent
+steps in the [mature 0.x plan](roadmap.md#accepted-destination-a-mature-pre-10-0x).
 
 ## Where a new operation belongs
 
@@ -234,11 +236,19 @@ bounded evidence.
   in the manifest and each file used local structure index zero.
 
 Start with annotation. The separate [181L docking archive](https://git.uibcdf.org/MolI/bindingmt/src/commit/e4bba9a4a71d88288713f996245407b21928667d/devguide/validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md)
-contains 70 poses from 28 calls and nine verified geometry bindings. Try
-the two mapped benzene and seven mapped para-xylene poses first. Account
-for the other 61 explicitly. Only benzene has the registered recovery
-endpoint. These selected records can test interoperability, with no basis
-for estimating a ranking benefit.
+contains 70 poses from 28 calls and nine verified geometry bindings.
+[Independent replay](receptor_ensemble_screening.md#fixed-181l-pose-results--2026-12-27)
+confirmed eight matches and a missing essential site for the third
+para-xylene pose in `p-xylene-r0-s197`. Only benzene has the registered
+recovery endpoint. Its two evaluated poses already rank first. A
+ranking comparison needs more than these selected records.
+
+Before testing a filter, determine whether BindingMT can supply verified
+bindings for all 29 benzene poses from the same jobs. Request or reconstruct
+them through the provider's supported preparation and pose operations.
+Check the original coordinates, chemistry and captured input identities.
+Keep every unverified pose explicitly unassessed. Freeze the treatment
+of remaining unknowns and the per-job endpoint before comparing filters.
 
 * Preserve the job, pose and receptor occurrence IDs, original rank and
   scores, partner state, atom map, units and aligned coordinates. Verify the

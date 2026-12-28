@@ -1,5 +1,16 @@
 # Local scientific evidence
 
+## BindingMT 181L pose annotations — 2026-12-27
+
+The [table](181l_annotations_20261227.csv) projects all 70 poses from
+the [checked ledgers](../receptor_ensemble_screening.md#fixed-181l-pose-results--2026-12-27).
+Use `job_id` and `pose_id` together. Each original job counts once even
+when `arms` lists two memberships. Empty geometry and coverage fields
+mean unassessed. A recorded 0.0 is a measured zero. The last columns
+refer to the aromatic query. The native rank and docking score belong
+to BindingMT. The [exporter](../../devtools/export_181l_annotations.py)
+gave the same CSV under both unit runs.
+
 ## CDK2 combined motions — 2026-12-27
 
 Join the [48 summaries](cdk2_combined_20261227.csv) to the

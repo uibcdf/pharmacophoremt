@@ -23,6 +23,11 @@ rings improved the best accepted pose in five crystal controls. One
 [Prospective structural data](https://doi.org/10.1073/pnas.2106195118) ·
 [Mapped handoff and original measurements](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/receptor_ensemble_screening.md)
 
+The [saved BindingMT poses](181l_pose_annotations.md) test a different
+question. Can the same receptor-specific queries explain poses that
+are already placed? Eight of the nine poses with a verified geometry
+binding passed. One para-xylene pose missed the aromatic disk.
+
 ## Polar cavity pilot
 
 The geometric query uses the protein heavy-atom coordinates of `1LGU`

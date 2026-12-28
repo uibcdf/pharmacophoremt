@@ -15,6 +15,41 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Fixed 181L poses — 2026-12-27
+
+The [annotation exercise](../receptor_ensemble_screening.md#fixed-181l-pose-results--2026-12-27)
+started at `992fc65`. Protocol `8cddbad`, code `75f431f` and the table
+and report form one skipped Forgejo batch. Python 3.14.10 in
+`MolI_dev@3.14` imported the editable checkout and MolSysMT
+`942c8483cfcd63ad5dc864c6caf76323359f27c1`. BindingMT advanced from
+`27aa8d0e` to `b8eb9fe5` during the work. Its package and the original
+181L comparison were unchanged. Other checkout work was preserved.
+
+The BindingMT reader verified 28 jobs and 70 poses. Independent
+annotation in nm and angstrom returned the same 70 rows with nine
+evaluated poses. A direct angstrom ensemble read failed and was
+reported to [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
+The [retained evidence](../receptor_ensemble_screening.md#reproducing-the-annotation)
+includes the unscoped failure, localized read, checks of all detached
+reports and exact input and output hashes.
+
+All 198 selected pytest cases passed, covering the new case and table,
+L99A occurrence binding, placement, plans, dispatch and analysis, native
+evaluation, aromatic interactions, exclusions, BindingMT consumers and
+the CI backlog. The strict HTML build used cached Conda documentation
+packages. Optional beartype was absent. The prior OpenCASTp discovery
+and OpenFF closure limitations remain outside this selection.
+
+Checks ran serially on CPU 8 initially and CPU 18 for the committed
+replays and final tests. Each used one numerical thread, nice 19, idle
+I/O, a 6 GiB address-space limit, 600/630 s CPU, a 720 s timeout and
+core dumps disabled. The committed runs took 25.15 and 24.93 s and
+peaked at 493,648 and 493,464 KiB RSS respectively. These are resource
+receipts only. Full source and installed coverage for the delivered
+revision remains pending through authorized manual validation or
+tracked recovery after explicit GitHub resumption. Release qualification
+remains separate under #23.
+
 ## Edited caffeine task — 2026-12-27
 
 The [edited query](../guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27)

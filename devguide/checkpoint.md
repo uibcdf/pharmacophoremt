@@ -6,16 +6,28 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Fixed BindingMT poses — 2026-12-27
 
-The [driver](../devtools/annotate_181l_poses.py) followed the
-[frozen protocol](receptor_ensemble_screening.md#annotating-fixed-bindingmt-poses--protocol-2026-12-27).
-Both benzene poses and six para-xylene poses matched. One para-xylene
-pose missed the disk and 61 poses had no saved binding. The
-[geometry check](../devtools/check_181l_pose_geometry.py) agreed with
-all nine decisions. Both unit policies produced identical pose ledgers
-with a scoped nm read of the original receptor ensemble. The direct
-angstrom read failure is reported on [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
-All 196 selected tests passed. Next repeat both runs on the committed
-source and record the evidence. First-time observation remains separate.
+The [181L comparison](../docs/content/validation/181l_pose_annotations.md)
+preserves all [70 original poses](evidence/181l_annotations_20261227.csv)
+in order. Two benzene and six para-xylene poses matched. One para-xylene
+pose missed the aromatic disk. The other 61 lacked a saved binding.
+The [independent checks](receptor_ensemble_screening.md#fixed-181l-pose-results--2026-12-27)
+reproduced the nine decisions and the full ledger under two unit
+policies. Direct angstrom reading of the site ensemble remains open
+on [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
+Only that reader used a scoped nm context. Docking and ranking are unchanged.
+
+The [local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fixed-181l-poses--2026-12-27)
+covered 198 selected tests, the strict documentation build and the
+shared run archive. Ruff, the index, six reporting tests, 18 archive
+tests and local link checks passed. Full source and installed checks
+remain pending.
+
+**Next technical step.** Determine whether BindingMT can supply verified
+mappings for the remaining 27 benzene poses from the 14 original jobs.
+Both evaluated poses already rank first. Define the per-job endpoint
+and treatment of missing evidence before any [filter comparison](pharmacophore_strategy.md#order-of-work-and-acceptance).
+Separately, a facilitator can [observe first-time use](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session)
+with the untouched participant task.
 
 ## Caffeine query edit — 2026-12-27
 
@@ -36,13 +48,6 @@ All 444 passed in a temporary environment without it. The strict HTML
 build, local links, Node syntax, Ruff, index, six reporting tests and
 18 archive tests passed. Full source, installed and release checks
 remain open.
-
-**Next technical step.** Audit the nine mapped poses in the
-[BindingMT 181L archive](pharmacophore_strategy.md#order-of-work-and-acceptance).
-Preserve the coordinates, original ranks, atom maps and identities.
-Account for the other 61 before annotating eligible poses in place.
-Separately, a facilitator can [observe first-time use](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session)
-with the untouched participant task.
 
 ## Fixed CDK2 sites — 2026-12-27
 

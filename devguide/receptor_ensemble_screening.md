@@ -51,6 +51,144 @@ Before scoring, fix the following choices.
 This selection can test interoperability. It cannot establish a filter,
 a benefit in ranking, chemical activity or transfer to another site.
 
+## Fixed 181L pose results — 2026-12-27
+
+**Eight matches, one missing essential site, 61 unassessed.** The
+[case](../docs/content/validation/181l_pose_annotations.md) and
+[70-row table](evidence/181l_annotations_20261227.csv) follow the
+[protocol](#annotating-fixed-bindingmt-poses--protocol-2026-12-27)
+registered at `8cddbadd85fd79c598db95237ccc3dc3b0382950`.
+This is a development exercise in reading a fixed external result.
+PharmacophoreMT maintainers own the comparison under
+[Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+BindingMT owns acquisition, preparation, docking, original ranking and
+the benzene recovery assessment under [#103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
+
+### Population and decision
+
+The [provider's reader](https://git.uibcdf.org/MolI/bindingmt/src/commit/27aa8d0e19ddab075490b8edfb9b95203c2d62b7/devguide/validation/data/site_ensemble_181l/docking_comparison_2026-12-03/study_receiving.py)
+verified all 28 jobs, their captured input pairs, all 70 returned poses,
+four named entries, nine geometry bindings and the original summary.
+Only the BindingMT version differed from the December 3 readback.
+The table preserves native job order and original rank. The shared
+jobs appear once. A pose ID is unique only within a job.
+
+| Ligand | Distinct jobs | Original poses | Outside named jobs | In named jobs without a binding | Evaluated | Matches |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 181L benzene | 14 | 29 | 23 | 4 | 2 | 2 |
+| 187L para-xylene | 14 | 41 | 34 | 0 | 7 | 6 |
+
+The third native pose in `p-xylene-r0-s197` failed both the disk center
+and axis tests, at 1.224246 nm and 69.651°. Its carbon ring was present.
+Site 0 remained unassigned and coverage was zero. All eight matches
+had unit coverage. No pose triggered an exclusion. Unassessed rows have
+a null annotation in the ledger. The CSV has a reason and blank geometry
+and coverage for each one.
+
+The two mapped benzene poses were already ranked first in their jobs.
+Their symmetry-aware positional RMSDs were 1.0322 and 1.0334 Å under
+the original 2.5 Å rule. The same observed benzene defined the query
+and helped define the docking box. Para-xylene has no registered recovery
+endpoint here. Neither a filter nor a ranking improvement follows.
+Before testing either, verify whether BindingMT can supply geometry
+bindings for the remaining 27 benzene poses without changing the jobs.
+Retain every unverified record. Define the per-job comparison and
+missing-data policy before inspecting filter outcomes.
+
+### Independent checks and unit policy
+
+The [driver](../devtools/annotate_181l_poses.py) joined the four queries
+by the full receptor occurrence ID. The exported order was /1, /0, /2,
+/3. Three of the four occurrences have named jobs. Local receptor
+structure index 0 and the bound pose's structure index are separate.
+BindingMT verified the ordered ligand identities and coordinates.
+The consumer also checked preparation hashes, the 35 source-to-written
+atom pairs, their exclusion coordinates, ligand atom names, element,
+formal charge, connectivity, aromaticity and the selected chemical state.
+For each call the full bound structure had exactly equal coordinates
+before and after evaluation. No docking backend was invoked.
+
+The [geometry control](../devtools/check_181l_pose_geometry.py) used
+the original pose arrays, serialized queries and atom maps. A symmetric
+eigendecomposition on the centered ring coordinates checked MolSysMT's
+SVD plane. All nine results agreed on assignment, distance, orientation,
+missing sites, coverage, clashes and decision within the declared
+tolerances. No ambiguous boundary was encountered. The
+[synthetic controls](../devtools/tests/scientific/test_181l_annotations.py)
+include a substituent-only veto, opposite normal, degenerate plane,
+changed assignment, displaced receptor and duplicate job/pose pair.
+
+Direct reading with angstrom as application length failed at
+`read_site_ensemble` on the first member. Extracting the carrier back
+to nm changed 24 of 420 coordinate components across the four occurrences
+by at most 4.44e-16 nm. The provider compares these values for exact
+equality. The original ZIP reproduced the failure without importing
+PharmacophoreMT. The reproduction was posted to
+[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
+All nine H5BDM bindings passed directly under both policies.
+
+The driver scopes **only** the experimental ensemble read to nm.
+It restores the caller's policy before loading the query evaluators
+and annotating the poses. Two fresh processes produced byte-identical
+ledgers, CSV tables and detached workflow attribution. The full native
+reports retain policy-specific quantity records. After decoding those
+records, maximum absolute differences were 4.44e-16 nm for the ring
+centers and 5.55e-17 nm for assigned distances. All other fields outside
+the checked length records matched exactly. Each of the nine reports
+and the enclosing Ackredit workflow retained eight items and twelve uses.
+The readback rendered the same BibTeX under both policies.
+
+### Reproducing the annotation
+
+Use [BindingMT's December 3 comparison](https://git.uibcdf.org/MolI/bindingmt/src/commit/27aa8d0e19ddab075490b8edfb9b95203c2d62b7/devguide/validation/data/site_ensemble_181l/docking_comparison_2026-12-03/README.md)
+and the unchanged [0.1 cohort](evidence/receptor_ensemble_bindingmt_01_receiving_20261130.json).
+The latter is `phmt-bindingmt-01.VRjeXioH/` under the
+[shared data root](validation_collection.md#shared-validation-data-on-ixtlilton).
+Its `cohort.json` SHA-256 is
+`e922fd6af5e72c9f1b9d5a8217b410d29a294f6b700302b75a784b325eed9d91`.
+Use authorized local data. The structures and full pose records stay
+outside this repository.
+
+From the source root, with the selected interpreter and workstation
+limits, use fresh output directories.
+
+```bash
+data=/fast_data_2/MolI/pharmacophoremt/local_data
+inputs=../bindingmt/devguide/validation/data/site_ensemble_181l/docking_comparison_2026-12-03
+cohort="$data/phmt-bindingmt-01.VRjeXioH"
+out=$(mktemp -d)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export RAYON_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+python -B -m devtools.annotate_181l_poses "$inputs" "$cohort" "$out/nm" --unit nm
+python -B -m devtools.annotate_181l_poses "$inputs" "$cohort" "$out/angstrom" --unit angstrom
+python -B -m devtools.check_181l_pose_geometry "$out/nm" "$out/angstrom"
+python -B -m devtools.export_181l_annotations "$out/nm/ledger.jsonl" "$out/poses.csv"
+cmp "$out/poses.csv" devguide/evidence/181l_annotations_20261227.csv
+```
+
+The two runs at `75f431f55e47e2e2ee0650e5330739fd522ece29` reproduced
+their respective rehearsals byte for byte. The archive is
+`phmt-181l-bindingmt-annotations-20261227.yewFSyQw/` under the same
+shared root. All 38 files passed checksum and group access checks.
+Verify the manifest digest, then run `sha256sum --check --quiet SHA256SUMS`
+inside that directory. See `README.txt`, `environment.txt`, `inputs.sha256`
+and `projection.sha256` for commands, runtime origins, binary and source
+hashes. The [exporter](../devtools/export_181l_annotations.py) and
+[table tests](../devtools/tests/scientific/test_181l_table.py) accompany
+the subsequent documentation commit.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| Shared SHA256SUMS | `73db24e8ca734753b78e8fa24840e0386252d58c20fa596a10579c9f87728a64` |
+| Ledger in either run | `c1f3df08c259044bbd49659162bc2d810690b68f17ab6f237aa94c51bbcc5468` |
+| Native nm reports | `93b37996e2ffae9859d60522e081daad6d292faabc318171c467191d27e2518a` |
+| Native angstrom reports | `83c68fe4f3c9b31aea1b449a6355a07f6150335a2ffdc5c4075b7f0f356b1475` |
+| Review CSV | `1d52c02f110e837b48ae4f5704a30dd83ba96bc357086cccda211f0b341ee42e` |
+
+Repeat these [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fixed-181l-poses--2026-12-27)
+when geometry bindings, query identities, recognition, units or
+evaluation change. Recheck the unscoped reader after a BindingMT fix.
+
 ## Declared analytical control
 
 Use `[2H]O.[He].[He]` with identical atom mapping in both structures.
