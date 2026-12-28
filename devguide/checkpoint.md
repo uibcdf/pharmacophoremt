@@ -12,8 +12,8 @@ in order. Two benzene and six para-xylene poses matched. One para-xylene
 pose missed the aromatic disk. The other 61 lacked a saved binding.
 The [independent checks](receptor_ensemble_screening.md#fixed-181l-pose-results--2026-12-27)
 reproduced the nine decisions and the full ledger under two unit
-policies. Direct angstrom reading of the site ensemble remains open
-on [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
+policies. The initial angstrom read failed and was reported to
+[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
 Only that reader used a scoped nm context. Docking and ranking are unchanged.
 
 The [local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fixed-181l-poses--2026-12-27)
@@ -22,11 +22,11 @@ shared run archive. Ruff, the index, six reporting tests, 18 archive
 tests and local link checks passed. Full source and installed checks
 remain pending.
 
-**Next technical step.** Define the per-job endpoint and treatment of
-missing evidence before any [filter comparison](pharmacophore_strategy.md#order-of-work-and-acceptance).
-Both evaluated benzene poses already rank first. We requested verified
-mappings for the other 27 poses from the 14 original jobs in
-[BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
+**Next technical step.** Check the [BindingMT reader fix](https://git.uibcdf.org/MolI/bindingmt/commit/41857c75ada5a2b4ad937f3b8d780cc0fd2c062d)
+and obtain verified geometry for the other 27 benzene poses through
+BindingMT. The [filter protocol](receptor_ensemble_screening.md#first-retained-benzene-pose--protocol-2026-12-27)
+compares native rank one with the first match per job. A missing binding
+leaves the job unresolved. Both previously evaluated poses rank first.
 Separately, a facilitator can [observe first-time use](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session)
 with the untouched participant task.
 

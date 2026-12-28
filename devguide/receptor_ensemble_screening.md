@@ -5,6 +5,45 @@ control checks steric and complementary features in a common coordinate system
 using a deterministic analytical ensemble. It uses the native feature,
 exclusion, query generation and placed-pose operations.
 
+## First retained benzene pose — protocol 2026-12-27
+
+For [PharmacophoreMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194),
+does the first pose passing the frozen 181L query preserve recovery
+compared with inspecting the first returned pose? The original recovery
+labels and two positive first-pose annotations are already known.
+This is a retrospective filter check on one development ligand.
+
+1. Fix the population to the 29 returned benzene poses from 14 distinct
+   jobs in the [original study](#annotating-fixed-bindingmt-poses--protocol-2026-12-27).
+   Count each shared job once. Keep all native ranks, scores, seeds and
+   occurrence IDs. Para-xylene stays outside the endpoint.
+2. Accept geometry only through BindingMT. Use a verified companion or
+   replay its preparation and pose storage operations on the authenticated
+   inputs. Require the original captured PDBQT digests, ordered atom maps,
+   chemical states, coordinates and native result records. Verify every
+   supplied binding and reproduce the two previously mapped decisions.
+   Apply the original aromatic disk and exclusions without fitting,
+   tuning, rescoring or docking. Require the same independent geometry
+   checks and two length policies as in the annotation pilot.
+3. Within each job compare native rank one with the first `matched` pose
+   in the original order. Use only the stored symmetry-aware positional
+   RMSD with the registered inclusive 2.5 Å cutoff to read out recovery.
+   Select before consulting that label. A complete job with no match
+   abstains and contributes no recovery. Report abstentions separately.
+4. A missing binding needs an explicit reason. Keep the pose unassessed
+   and mark the entire job unresolved even if an earlier pose matched.
+   Keep the native baseline for all 14 jobs. Report the paired counts on
+   complete jobs and the number unresolved out of 14. Refuse corrupted,
+   reordered, inconsistent or missing source records. Do not substitute
+   a failed verification for a negative decision.
+5. Count jobs with recovery retained, lost, gained or absent in both
+   selections. Also report selected ranks, the number of poses retained
+   and the recovery labels among accepted and rejected poses. These
+   are descriptive counts. A loss rules out using this filter to
+   preserve recovery on this set. A tie gives no reason to change the
+   default. The observed benzene informed both site and box, so even
+   a gain cannot validate ranking, enrichment or generalization.
+
 ## Annotating fixed BindingMT poses — protocol 2026-12-27
 
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
