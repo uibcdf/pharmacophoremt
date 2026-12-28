@@ -44,6 +44,134 @@ This is a retrospective filter check on one development ligand.
    default. The observed benzene informed both site and box, so even
    a gain cannot validate ranking, enrichment or generalization.
 
+## Benzene filter results — 2026-12-27
+
+[Protocol commit](https://git.uibcdf.org/MolI/pharmacophoremt/commit/64d6c6a91afc0e44427d6f67840a9f308beb8193)
+· [Consumer code](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/71b67bdec728b448175bfe0c4e21d751ce4741ed/devtools/compare_181l_filter.py)
+· [Pose table](evidence/181l_benzene_filter_20261227.csv)
+· [Interpretation](../docs/content/validation/181l_pose_annotations.md)
+· [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103)
+
+The original study alone left all 14 benzene jobs unresolved, including
+the two with a verified first pose. The companion supplied every binding
+without changing a pose. Both length policies reproduced the original
+annotations, including the seven para-xylene poses. Of the original 70
+poses, 36 now have verified geometry and 34 para-xylene poses remain
+unassessed. Only the benzene jobs enter this comparison.
+
+| Selection | Recovered | Selected a miss | Abstained | Unresolved |
+| --- | ---: | ---: | ---: | ---: |
+| Native rank one | 13 | 1 | 0 | 0 |
+| First match | 13 | 0 | 1 | 0 |
+
+There were 13 retained recoveries, zero losses, zero gains and one
+job where neither rule recovered the reference. In `benzene-r2-s17`
+both poses missed the disk. Their symmetry-aware RMSDs of 9.024 and
+9.047 Å exceed the registered 2.5 Å limit. All other first poses matched.
+
+Of 29 benzene poses, 24 matched and all 24 met the registered criterion.
+The five rejections missed it. The largest center distance among matches
+was 0.09458 nm and the smallest among misses was 0.89764 nm. The
+0.40 nm limit alone explains the split on these data. Four misses also
+exceeded 30 degrees and none triggered an exclusion. This distance check
+is descriptive. Keep the public score unchanged. The observed benzene
+supplied both the site and the box, and there were no jobs with a
+recovered pose only at a later rank.
+
+### Receiving the companion
+
+At [BindingMT 41857c75](https://git.uibcdf.org/MolI/bindingmt/commit/41857c75ada5a2b4ad937f3b8d780cc0fd2c062d)
+the site reader requests the stored coordinates in nm. Direct reads in
+nm and angstrom reproduced the original [ledger and native reports](#reproducing-the-annotation)
+byte for byte under their respective policies. The local override was
+removed. Use the historical driver for the original workaround.
+
+The [preparation driver](../devtools/prepare_181l_bindings.py) calls the
+[original input recipe](https://git.uibcdf.org/MolI/bindingmt/src/commit/41857c75ada5a2b4ad937f3b8d780cc0fd2c062d/devguide/validation/data/site_ensemble_181l/docking_comparison_2026-12-03/run_comparison.py)
+and [pose writer](https://git.uibcdf.org/MolI/bindingmt/src/commit/41857c75ada5a2b4ad937f3b8d780cc0fd2c062d/devguide/validation/data/site_ensemble_181l/docking_pair_2026-12-03/run_pair.py).
+The recipe prepares both deposited ligands and the four receptors. It
+checks the submitted PDBQT digests, carrier identities and ordered site
+maps before writing the benzene snapshots. BindingMT reads back the
+complete result and verifies each ligand binding. The annotation driver
+checks the original carbon order, state, receptor site, coordinates
+and chemistry. The independent plane and exclusion checks run on every
+evaluated pose. No original score, rank, pose ID or occurrence changed.
+
+As in the source preparation, adding terminal atoms drops occupancy
+and B factors. Merging the partners drops the two mechanics assignment
+reports on their original atom axes. See [MolSysMT #674](https://git.uibcdf.org/MolI/molsysmt/issues/674).
+The geometry check requires neither report. Retain the source inputs for
+preparation provenance. No energy calculation ran on the merged systems.
+
+### Replaying the filter
+
+Use the [annotation environment and inputs](#reproducing-the-annotation)
+with the same definitions of `data`, `cohort`, `inputs` and a fresh `out`.
+The December 3 preparation imports Vina and checks its version. The
+[BindingMT candidate](https://git.uibcdf.org/MolI/bindingmt/src/commit/41857c75ada5a2b4ad937f3b8d780cc0fd2c062d/devguide/validation/data/candidate_2026-12-26/README.md)
+supplies Vina 1.2.7 for Python 3.14. Only the preparation process uses
+that import path. Both annotation processes and the comparison run in
+the ordinary development environment without Vina.
+
+```bash
+candidate=/fast_data_2/MolI/bindingmt/local_data/source-candidate-3611a93c-20261226
+engine="$candidate/inputs/engine/lib"
+(
+    cd "$candidate"
+    grep -F 'inputs/engine/' SHA256SUMS | sha256sum --check --quiet -
+)
+PYTHONPATH="$inputs:../bindingmt:$engine/python3.14/site-packages" \
+LD_LIBRARY_PATH="$engine${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+python -B -m devtools.prepare_181l_bindings "$cohort" "$out/benzene.h5bdm"
+for u in nm angstrom; do
+    python -B -m devtools.annotate_181l_poses "$inputs" "$cohort" "$out/original-$u" --unit "$u"
+    python -B -m devtools.annotate_181l_poses "$inputs" "$cohort" "$out/$u" --unit "$u" \
+        --benzene-study "$out/benzene.h5bdm"
+done
+for prefix in original- ""; do
+    python -B -m devtools.compare_181l_filter "$out/original-nm/ledger.jsonl" \
+        "$out/${prefix}nm" "$out/${prefix}angstrom" "$out/${prefix}filter.csv"
+done
+cmp "$out/filter.csv" devguide/evidence/181l_benzene_filter_20261227.csv
+```
+
+### Evidence for the filter
+
+Source `71b67bdec728b448175bfe0c4e21d751ce4741ed` repeated the full
+preparation, direct original readback and companion evaluation.
+Under the [shared data root](validation_collection.md#shared-validation-data-on-ixtlilton)
+use `phmt-181l-benzene-filter-20261227.BjP8FGPY/`.
+All 89 files in its manifest passed verification. The directory contains
+both reconstructions, detached attribution and the original and final
+filter tables. The paths below refer to the committed run.
+
+| Evidence | SHA-256 |
+| --- | --- |
+| SHA256SUMS | `0d672b55a2641bdead0d1c3e9d7def6407acf3dee8f01dc6a7692cac13380305` |
+| committed/benzene.h5bdm | `6a2a55e7cdac0640a22597bd26e28326d99f2a9b9fa228389b8e37163aae9757` |
+| committed/nm/ledger.jsonl and committed/angstrom/ledger.jsonl | `92ec0844a75e17f12627b738698d674823693a3390e248b682aeea087d5e81fe` |
+| committed/filter.csv | `99648f4538560165a637e745dafce2eec0152365b797166b30012c4cb1a6bb57` |
+
+After verifying the manifest digest, run `sha256sum --check --quiet SHA256SUMS`
+in that directory. The archived `check_companions.py` reads both H5BDM
+files through BindingMT. All 14 native result assets were identical.
+The 14 H5MSM assets differed only in creation timestamps and the
+manifest reflected their new digests. Keep each companion's own hash.
+
+Both runs yielded identical ledgers, tables, attribution and native
+reports for each unit policy. Between policies the maximum differences
+in ring centers and assignment distances were 4.44e-16 and 9.71e-17 nm.
+The archived `readback.py` independently checked the table and all
+36 detached reports in both policies. Each workflow retained eight
+references and twelve uses. Both rendered the same BibTeX.
+
+Repeat the [local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#benzene-filter--2026-12-27)
+and full annotation after changes to either reader, preparation, pose
+maps, units or geometry. The [filter tests](../devtools/tests/scientific/test_181l_filter.py)
+exercise later recovery, loss, abstention, unsupported decisions,
+incomplete jobs and the original 29-pose order. The next comparison
+needs a [case with a later recovery](pharmacophore_strategy.md#order-of-work-and-acceptance).
+
 ## Annotating fixed BindingMT poses — protocol 2026-12-27
 
 [Forgejo #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
@@ -167,9 +295,10 @@ PharmacophoreMT. The reproduction was posted to
 [BindingMT #103](https://git.uibcdf.org/MolI/bindingmt/issues/103).
 All nine H5BDM bindings passed directly under both policies.
 
-The driver scopes **only** the experimental ensemble read to nm.
-It restores the caller's policy before loading the query evaluators
-and annotating the poses. Two fresh processes produced byte-identical
+The [original driver](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/75f431f55e47e2e2ee0650e5330739fd522ece29/devtools/annotate_181l_poses.py)
+scoped only the experimental ensemble read to nm. It restored the
+caller's policy before loading the query evaluators and annotating
+the poses. Two fresh processes produced byte-identical
 ledgers, CSV tables and detached workflow attribution. The full native
 reports retain policy-specific quantity records. After decoding those
 records, maximum absolute differences were 4.44e-16 nm for the ring
@@ -227,7 +356,8 @@ the subsequent documentation commit.
 
 Repeat these [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fixed-181l-poses--2026-12-27)
 when geometry bindings, query identities, recognition, units or
-evaluation change. Recheck the unscoped reader after a BindingMT fix.
+evaluation change. The [direct readback](#benzene-filter-results--2026-12-27)
+supersedes the temporary unit workaround.
 
 ## Declared analytical control
 

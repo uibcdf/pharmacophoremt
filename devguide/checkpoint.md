@@ -6,15 +6,25 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## First retained benzene pose — 2026-12-27
 
-The [comparison](receptor_ensemble_screening.md#first-retained-benzene-pose--protocol-2026-12-27)
+The [comparison](receptor_ensemble_screening.md#benzene-filter-results--2026-12-27)
 now has verified mappings for all [29 original benzene poses](evidence/181l_benzene_filter_20261227.csv).
 The first match retained all 13 original first-pose recoveries. It
 abstained in the one job without a recovered pose. The companion uses
 BindingMT's preparation and storage recipes on the captured study.
 It leaves docking, ranking and the original archive unchanged.
 
-**Next technical step.** Replay both unit policies on the committed
-source and check the original and extended ledgers against the first run.
+The [two reconstructions](receptor_ensemble_screening.md#evidence-for-the-filter)
+reproduced all 36 reports in each unit policy. The 34 remaining
+para-xylene poses are unassessed. The [local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#benzene-filter--2026-12-27)
+passed 209 selected tests and the strict HTML build. Full source,
+installed and release checks remain pending.
+
+**Next technical step.** Identify a verified BindingMT study with a
+first-pose miss and a later recovery. Neither 181L nor the
+[1HSG and 1STP panel](https://git.uibcdf.org/MolI/bindingmt/src/commit/41857c75ada5a2b4ad937f3b8d780cc0fd2c062d/devguide/validation/data/panel_diagnostics_2026-12-26/README.md)
+had such a search. Before applying another filter, freeze a query
+independent of the test pose and a [distance-only control](pharmacophore_strategy.md#order-of-work-and-acceptance).
+Keep the public score unchanged.
 
 ## Fixed BindingMT poses — 2026-12-27
 

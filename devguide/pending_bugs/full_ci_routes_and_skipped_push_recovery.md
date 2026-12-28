@@ -15,6 +15,37 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Benzene filter — 2026-12-27
+
+The [fixed-pose filter](../receptor_ensemble_screening.md#benzene-filter-results--2026-12-27)
+started at `264edaa`. Protocol `64d6c6a`, code and table `71b67bd` and
+the report form one skipped Forgejo batch. The full source and installed
+checks for the delivered revision remain pending through authorized
+manual validation or recovery after explicit GitHub resumption.
+Release qualification remains separate under #23.
+
+Python 3.14.10 in `MolI_dev@3.14` loaded the editable consumers.
+BindingMT advanced from `41857c75` to `2b886660` with no differences
+in its package, preparation support or 181L recipes. MolSysMT remained
+at `942c8483`. The optional Vina import was absent in the shared
+interpreter. Only preparation used the verified candidate's Vina
+1.2.7 and Boost libraries. No docking ran. See the [archive](../receptor_ensemble_screening.md#evidence-for-the-filter)
+for the initial import failure, repeated native input digests and
+runtime provider identities. Optional beartype was absent.
+
+All 209 selected tests passed, including the 181L annotation, tables
+and filter, L99A occurrence and query controls, pose evaluation,
+aromatic interactions, exclusions, BindingMT consumers and CI backlog.
+The strict Sphinx HTML build used cached Conda packages. Ruff, local
+links, indexes, six reporting and 18 archive tests passed.
+
+Checks ran serially on CPU 18 with one numerical thread, nice 19,
+idle I/O, a 6 GiB address-space limit per process, 600/630 s CPU,
+720 s timeout and no core dumps. The committed preparation took
+108.94 s and peaked at 675,672 KiB RSS. The two extended reads took
+57.45 and 55.71 s and peaked at 506,196 and 506,496 KiB respectively.
+These observations measure resource use for the case only.
+
 ## Cross-component feedback — 2026-12-27
 
 The skipped follow-up to `1180312` records the local instruction and

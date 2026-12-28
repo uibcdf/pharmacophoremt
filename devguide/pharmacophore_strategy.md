@@ -243,12 +243,21 @@ para-xylene pose in `p-xylene-r0-s197`. Only benzene has the registered
 recovery endpoint. Its two evaluated poses already rank first. A
 ranking comparison needs more than these selected records.
 
-Before testing a filter, determine whether BindingMT can supply verified
-bindings for all 29 benzene poses from the same jobs. Request or reconstruct
-them through the provider's supported preparation and pose operations.
-Check the original coordinates, chemistry and captured input identities.
-Keep every unverified pose explicitly unassessed. Freeze the treatment
-of remaining unknowns and the per-job endpoint before comparing filters.
+The [first-match comparison](receptor_ensemble_screening.md#benzene-filter-results--2026-12-27)
+reconstructed all 29 benzene bindings through BindingMT. It preserved
+the 13 first-pose recoveries and abstained in the remaining job.
+Center distance alone explains the observed separation. Keep the
+existing score and treat this as a check on receiving fixed poses.
+
+For the next comparison, first establish whether a later pose can
+recover a missed first choice. The [1HSG and 1STP review](https://git.uibcdf.org/MolI/bindingmt/src/commit/41857c75ada5a2b4ad937f3b8d780cc0fd2c062d/devguide/validation/data/panel_diagnostics_2026-12-26/README.md)
+also found zero such searches in 24 trials under its own criterion.
+Use trials with first, later-only and absent recovery to test the
+three decisions separately. Keep all jobs in the source population
+visible. A deliberately selected challenge can expose a failure but
+cannot estimate a benefit in a new population. Freeze the hypothesis
+independently of the reference pose, include a simple distance-only
+control and retain the original endpoint for each study.
 
 * Preserve the job, pose and receptor occurrence IDs, original rank and
   scores, partner state, atom map, units and aligned coordinates. Verify the
