@@ -245,16 +245,18 @@ even when the kinetic model fails.
    observed heavy-atom geometry and inferred proton roles as
    separate fields. Several substituents and one ring atom
    change. This comparison cannot isolate the nitrile's benefit.
-6. **Next.** Check a deliberately different outcome. [Kadirvelraj
-   et al.](https://doi.org/10.1021/ja8039663) report that the
-   water in concanavalin A shifts and remains. Review the
-   trimannoside in [1CVN](https://www.rcsb.org/structure/1CVN) and
-   [3D4K](https://www.rcsb.org/structure/3D4K) with explicit sugar
-   linkages, stereochemistry, metals, water evidence and crystal
-   mates. Choose the protein and ligand anchors from the parent
-   before measuring the synthetic derivative. Distinguish a lost
-   interaction from a missing water.
-7. The [FKBP51 series](https://doi.org/10.1039/D1SC04638A)
+6. [Concanavalin A](archive/cona_water_retention.md#measured-comparison)
+   under [#208](https://git.uibcdf.org/MolI/pharmacophoremt/issues/208) reproduces the retention reported by
+   [Kadirvelraj et al.](https://doi.org/10.1021/ja8039663).
+   The [exercise](../docs/content/cookbook/cona_water_retention.ipynb)
+   compares 1CVN and 3D4K. All four derivative waters still reach
+   the ligand and the same three groups at 3.5 Å. At 1.2 Å the site
+   test finds the water in 16/16 local and 8/16 whole-protein fits.
+   Store a site match, a complete path through one water, and direct
+   contacts separately. Keep both terminal atom names for Arg228
+   and record the group criterion. A missed site can coexist
+   with a complete bridge.
+7. **Next.** The [FKBP51 series](https://doi.org/10.1039/D1SC04638A)
    reports displacement by a methyl group without replacing water
    by a new polar feature. Compare compound 1 in [7APT](https://www.rcsb.org/structure/7APT)
    with its reported S-methyl analogue in [7APS](https://www.rcsb.org/structure/7APS).

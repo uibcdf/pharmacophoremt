@@ -53,8 +53,12 @@ water. An amide that matches the positional feature fails the
 combined direction and overlap test. In [Hsp90α crystals](../docs/content/validation/hsp90_water_replacement.md),
 two nitrile analogues occupy the original water site, yet fail
 the proposed direction cutoff. A second water keeps its partners.
-Next compare retention despite an intended displacement in
-concanavalin A and a methyl substitution in FKBP51. Keep the
+In [concanavalin A](../docs/content/validation/cona_water_retention.md)
+the bridge survives a sugar extension in all four pockets.
+The alignment changes how often the water falls inside the
+original sphere. Next check the stereochemical mapping of
+7APT and 7APS in FKBP51 before testing whether a methyl
+group displaces a water without a new polar contact. Keep the
 [structural controls](hydration_design_plan.md#delivery-sequence)
 separate from design and energetic attribution. Pose generation belongs to
 [BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129). Affinity and kinetics need

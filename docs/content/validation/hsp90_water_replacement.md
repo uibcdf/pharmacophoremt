@@ -99,6 +99,10 @@ These are **several chemical changes**. The comparison cannot
 attribute any binding difference to displacing one water or
 establish how often it visits the pocket in solution.
 
+For a second outcome, [compare two sugars in concanavalin A](cona_water_retention.md).
+An extension reaches two protein partners while a water continues
+to connect the sugar to three residues.
+
 ## Reproduce the comparison
 
 This retrospective geometric control is `hsp90_water_replacement_20261229`,

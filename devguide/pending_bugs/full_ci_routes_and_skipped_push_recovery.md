@@ -15,6 +15,31 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Concanavalin A water retention — 2026-12-29
+
+The skipped Forgejo batch from `3980a88` includes protocol
+`e485771`, the [structural comparison](../archive/cona_water_retention.md#measured-comparison)
+and the [offline exercise](../../docs/content/cookbook/cona_water_retention.ipynb).
+Both unit policies gave identical measurements and independent
+summaries. Rechecked 56 protein fits and 925 density samples per
+policy. No public API, dependency or installed behavior changed.
+
+All 340 selected tests passed, including the [previous 333](#hsp90-water-replacement--2026-12-29)
+and [seven new guards](../../devtools/tests/scientific/test_cona_water_retention.py).
+Executed the notebook with local IPC. Inspected the figure and
+compared the saved PNG with the validation page asset. Built the
+docs with Sphinx under `-W` using saved outputs and the cached
+Conda extensions. Checked internal references on 19 rendered
+pages, report and evidence archive tests, indexes, Ruff and
+whitespace.
+
+Used Linux, `MolI_dev@3.14`, Python 3.14.10. Optional beartype
+was absent. Serial work used CPU 18, one numerical thread, nice
+19, idle I/O, address space 6 GiB per process, CPU 600/630 s,
+wall 720 s and no core dumps. Exact-head CI remains pending.
+Use the recovery routes below after explicit GitHub resumption.
+Full source, installed and release checks remain separate.
+
 ## Hsp90 water replacement — 2026-12-29
 
 The skipped Forgejo batch from `d7162ab` includes protocol

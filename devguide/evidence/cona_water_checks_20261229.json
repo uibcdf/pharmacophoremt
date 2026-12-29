@@ -1,0 +1,1 @@
+{"checked_map_values": 925, "copies": 8, "fits": 56, "second_nearest_min_angstrom": 3.671399, "symmetry": ["x,y,z", "-x,y+1/2,-z"], "versions": {"biopython": "1.88", "numpy": "2.5.5", "scipy": "1.18.1"}, "waters": 845}

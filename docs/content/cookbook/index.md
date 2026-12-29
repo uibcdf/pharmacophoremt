@@ -32,9 +32,11 @@ whether that water moved and how to read an unassigned position.
 Next, [test an extension of thiolactose](galectin_ligand_extension.ipynb).
 Compare retaining the bridge with replacing it by a single acceptor
 and inspect what prevents both Arg144 contacts from fitting.
-Finally, [test a water replacement in three Hsp90 crystals](hsp90_water_replacement.ipynb).
+[Test a water replacement in three Hsp90 crystals](hsp90_water_replacement.ipynb).
 Check the original bridge, inspect electron density and find the
 criterion that rejects both nitrile contacts.
+Then [follow a water that stays in concanavalin A](cona_water_retention.ipynb).
+See how a different protein alignment can hide a bridge.
 
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
@@ -99,6 +101,7 @@ galectin_contact_series
 galectin_hydration_sites
 galectin_ligand_extension
 hsp90_water_replacement
+cona_water_retention
 ionic_interactions
 aromatic_interactions
 interaction_composition
@@ -168,6 +171,7 @@ eralpha_input_audit
 | Compare a grid and spatial clusters | [Hydration maps](galectin_hydration_sites.ipynb) show why a water can stay near a contact and fall outside every fitted site. |
 | Test an acceptor at a water position | [Ligand extension](galectin_ligand_extension.ipynb) checks two simultaneous contacts, alternative waters and steric overlap. |
 | Compare a proposed water replacement with a measured pose | [Hsp90 crystals](hsp90_water_replacement.ipynb) test a nitrile against one water site and track the neighboring site. |
+| Decide if a shifted water still mediates a contact | [Concanavalin A and two sugars](cona_water_retention.ipynb) separate pocket alignment, water position and shared partners. |
 | Build charge sites from observed ionic contacts | [Ionic observations](ionic_interactions.md): shared charge recognition, `from_interactions()`, persistence and independent exclusions |
 | Build ring or charge sites from pi-pi/cation-pi observations | [Aromatic observations](aromatic_interactions.md): selectable native profiles, orientation controls, explicit participant mapping and method credits |
 | Combine independently observed interaction families | [Joint hypotheses](interaction_composition.md): `from_interaction_collection()`, `compose_pharmacophores()`, labeled evidence and explicit participant reuse |

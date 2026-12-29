@@ -50,10 +50,17 @@ distinguishes position, proton assignment and direction. The
 [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#hsp90-water-replacement--2026-12-29)
 include independent map samples and symmetry mates.
 
-**Next hydration step.** [Test a water that stays](hydration_design_plan.md#delivery-sequence).
-Review 1CVN and 3D4K for the reported retention of a perturbed
-water in concanavalin A. Keep the separate FKBP51 methyl series
-for displacement without a new acceptor.
+In [concanavalin A](../docs/content/cookbook/cona_water_retention.ipynb)
+a water connects the extended sugar to Asn14, Asp16 and Arg228
+in all four 3D4K copies at 3.5 Å. A 1.2 Å sphere on the 1CVN
+water recovers 16/16 local fits and 8/16 whole-protein fits.
+The [measurements](archive/cona_water_retention.md#measured-comparison)
+and [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#concanavalin-a-water-retention--2026-12-29)
+separate path retention from positional overlap in two crystals.
+
+**Next hydration step.** [Check the FKBP51 series](hydration_design_plan.md#delivery-sequence).
+Map the stereocenters of 7APT and 7APS before treating them as
+a pair for displacement by a methyl group without a new acceptor.
 
 ## Flexible receptor cookbook — 2026-12-28
 
