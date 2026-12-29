@@ -214,6 +214,41 @@ metadata only. Selected exit paths could test loss of a contact.
 They cannot establish equilibrium site populations by straightforward
 counting.
 
+## Structural test on the deposited images
+
+Protocol of 2026-12-28, after the input and mapping checks and before
+counting paths. Use the frozen [galectin inputs](#galectin-inputs).
+Assess the supplied aligned structures as ten separate geometries.
+Their adjacency carries no time or independence assumption.
+
+- Build a separate declared graph using the AMBER partition, an explicit
+  peptide template (charged termini, HID at 158, 208 and 217, HIE at
+  223), the SDF and neutral O–H–H groups. The initial Pro113 H maps to
+  template H3. Match every element, hydrogen parent and bond endpoint.
+  Reject ambiguous maps or extra bonds. The first mapping check gave
+  2,230 protein atoms and 2,256 matching bonds.
+- Use the water oxygens within 0.80 nm of any ligand atom in any
+  supplied structure. Keep their complete molecules. Check the bound
+  from donor–H lengths for two Baker–Hubbard legs. Trace ligand–protein
+  paths with one or two waters in the supplied images. Compare the
+  same graph with minimum images using the supplied boxes. Flag
+  differences and leave the original periodic orientation unresolved.
+- Report support by distinct structure and exact order. Preserve the
+  source triples, directions and ligand features. Recheck all accepted
+  legs with a second reader of the DCD. Independently enumerate at
+  least the one-water control from ligand hydroxyl donors through
+  water to backbone carbonyl O atoms. Include negative observations.
+- Define trial site centers from water positions in structure 0.
+  For an illustrated one-water path, require presence at 0. Select
+  the directed endpoint pattern with most supporting structures at
+  indices 0–4, breaking ties by increasing ligand index, protein index
+  and donor-first endpoint roles. Use the lowest matching oxygen index
+  at 0. If none exists, report that result. At the frozen center check
+  all 7,164 oxygens within 0.12 nm and repeat at 0.10 and 0.14 nm.
+  Report occupancy, the same path there and the same path anywhere.
+  Flag multiple occupancy. Report 5–9 separately without retuning.
+  This is a worked geometric example, independent of elapsed time.
+
 ## Next check
 
 Follow the [hydration plan](../hydration_design_plan.md#admit-a-solvated-complex).
