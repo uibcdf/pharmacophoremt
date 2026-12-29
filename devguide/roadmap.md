@@ -38,8 +38,10 @@ For a bound ligand, the [hydration study](hydration_design_plan.md)
 asks which contacts an extension would have to reproduce. The
 [exchange control](../docs/content/validation/water_bridge_exchange.md)
 separates occupancy, direct ligand contacts and complete paths. The
-[galectin-3 review](pending_proposals/water_bridge_observations.md#galectin-inputs)
-identifies two preparation checks. Next verify directed contacts in
+[galectin-3 exercise](../docs/content/cookbook/galectin_water_paths.ipynb)
+identifies a simultaneous donor and acceptor requirement at one water.
+The [structural comparison](../docs/content/validation/galectin_water_paths.md)
+shows why the identity of a carboxylate oxygen matters. Next verify directed contacts in
 a continuous solvated trace under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203).
 Compare retaining, replacing and reorganizing waters before testing
 any effect on affinity.

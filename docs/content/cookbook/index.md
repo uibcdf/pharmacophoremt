@@ -21,6 +21,9 @@ case where one replacement would have to both accept and donate a
 hydrogen bond. You can run the example offline.
 Then [check the input files for a real solvated complex](galectin_water_inputs.md).
 Identify the missing chemical information in a galectin-3 example.
+Next, [follow a shared water in galectin-3](galectin_water_paths.ipynb).
+Test whether the same contacts survive when a different water occupies
+the site. The notebook uses small local files.
 
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
@@ -80,6 +83,7 @@ reference_ligand
 observed_interactions
 water_bridge_exchange
 galectin_water_inputs
+galectin_water_paths
 ionic_interactions
 aromatic_interactions
 interaction_composition
@@ -144,6 +148,7 @@ eralpha_input_audit
 | Build from one prepared reference ligand | [Reference ligand](reference_ligand.md): `get_features()`, `from_ligand()` |
 | Build from observed ligand–receptor interactions | [Observed interactions](observed_interactions.md): `from_interactions()` |
 | Trace a path through one or two waters | [Water exchange](water_bridge_exchange.ipynb) distinguishes site occupancy, ligand contacts and complete bridges. |
+| Identify the contacts a water replacement would need | [Galectin-3](galectin_water_paths.ipynb) traces the simultaneous contacts with Glu165 and Arg186. |
 | Build charge sites from observed ionic contacts | [Ionic observations](ionic_interactions.md): shared charge recognition, `from_interactions()`, persistence and independent exclusions |
 | Build ring or charge sites from pi-pi/cation-pi observations | [Aromatic observations](aromatic_interactions.md): selectable native profiles, orientation controls, explicit participant mapping and method credits |
 | Combine independently observed interaction families | [Joint hypotheses](interaction_composition.md): `from_interaction_collection()`, `compose_pharmacophores()`, labeled evidence and explicit participant reuse |

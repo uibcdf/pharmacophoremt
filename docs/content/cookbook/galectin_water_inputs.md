@@ -157,3 +157,8 @@ subsamples them. The converted system has no time axis. The order of
 these ten structures cannot establish a residence time or transition rate.
 See the [validation case](../validation/water_bridge_exchange.md#what-can-we-check-in-a-real-complex)
 for the next checks.
+
+**Continue with the [mapped structures](galectin_water_paths.ipynb).**
+The next exercise uses a separate declared chemical model and verifies
+its mapping to these original inputs. The raw carrier result above
+remains unassessed.

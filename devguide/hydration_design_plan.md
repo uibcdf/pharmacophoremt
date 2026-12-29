@@ -2,8 +2,9 @@
 
 Research plan of 2026-12-28. [PharmacophoreMT #203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203)
 covers observation through the first independently checked solvated
-complex. The [analytical control](../docs/content/validation/water_bridge_exchange.md)
-is complete. The design, kinetic and affinity studies below are proposals.
+complex with a timed trace. The [analytical control](../docs/content/validation/water_bridge_exchange.md)
+and [galectin-3 structural pilot](../docs/content/validation/galectin_water_paths.md)
+are complete. The design, kinetic and affinity studies below are proposals.
 
 **Can a chemically accessible extension of a bound ligand reproduce the
 contacts that exchanging waters make with the protein?** Keep the parent
@@ -194,10 +195,13 @@ even when the kinetic model fails.
    and [measured control](pending_proposals/water_bridge_observations.md)
    completed on 2026-12-28. These structures have no kinetic meaning.
    The [galectin-3 input review](pending_proposals/water_bridge_observations.md#galectin-inputs)
-   verifies solvent and ligand records. Recheck the protein boundary
-   and explicit chemical mapping before interpreting those structures.
+   verifies solvent and ligand records. The [mapped example](../docs/content/cookbook/galectin_water_paths.ipynb)
+   recovers simultaneous Glu165 and Arg186 contacts. Its first
+   anchor failed and the exploratory pattern did not recur in the
+   second half. Keep both the exact oxygen identity and a separately
+   declared carboxylate-level comparison in the next study.
    The combined REST2 series lacks a continuous time axis.
-2. Next, admit one fully solvated complex and reproduce a short held-out
+2. Next, admit a continuous solvated trajectory and reproduce a short held-out
    excerpt with an independently inspected change. Publish the atom map,
    site map, directed paths, missing coverage, replay and worked example.
    Close #203 only after that review.

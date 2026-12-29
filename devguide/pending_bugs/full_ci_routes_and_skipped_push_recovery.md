@@ -15,6 +15,34 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Mapped galectin — 2026-12-28
+
+The skipped Forgejo batch from `7e1fc69` defines the structural
+protocol in `b0c4846`, records the failed anchor in `a179d0e` and
+delivers the [mapped observations](../pending_proposals/water_bridge_observations.md#mapped-galectin-results)
+under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203).
+The public API, dependencies and installed scoring remain unchanged.
+
+On Linux, Python 3.14.10 in `MolI_dev@3.14` imported the editable
+checkout. Both length policies produced identical observation bytes.
+The independent MDAnalysis readback recovered 20 single-water paths
+and verified 276 leg occurrences. The [notebook](../../docs/content/cookbook/galectin_water_paths.ipynb)
+ran in a new Jupyter kernel using local IPC. All 305 selected tests
+passed, comprising the [297 below](#water-bridge-control--2026-12-28),
+four [galectin guards](../../devtools/tests/scientific/test_galectin_water_paths.py)
+and four documentation navigation tests. The strict clean Sphinx
+HTML build used saved outputs and cached Conda extensions on a temporary
+`PYTHONPATH`. Checked rendered links on nine pages, tables, plot, local
+references, report and archive tests, generated indexes, Ruff and whitespace.
+
+Local checks ran serially on CPU 18 with one numerical thread, nice 19,
+idle I/O, 6 GiB address space per process, 600/630 s CPU, 720 s wall
+per command and no core dumps. Preflight found zero recent memory
+pressure and zero swap use. Optional beartype was absent. No shared
+environment changes. Full source and installed tests on the delivered
+revision remain due locally or through recovery after explicit GitHub
+resumption. Release evidence stays separate under #23.
+
 ## Water bridge control — 2026-12-28
 
 The skipped Forgejo batch from `0d16263` fixed the

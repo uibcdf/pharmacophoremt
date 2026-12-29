@@ -85,11 +85,12 @@ records the recipe, versions, checksums and measured counts.
 
 At the reviewed revision the protein selection includes the ligand.
 Missing formal charges and bond information prevent complete chemical
-recognition. The bridge count remains **unassessed**. Check the repaired
-atom map, chemical state and periodic images against independent positive
-and negative observations before evaluating paths. Require continuous
-segments with known times for exchange or kinetic claims. This preparation
-check is independent of the synthetic fractions above.
+recognition. The raw carrier result remains **unassessed**. The
+[mapped follow-up](galectin_water_paths.md) uses a separately declared
+chemical graph and checks both positive and negative observations.
+[Trace a shared water](../cookbook/galectin_water_paths.ipynb) to see
+how ligand features and terminal roles differ. Continuous segments
+with known times are still needed to assess exchange.
 
 ## Evidence and limits
 

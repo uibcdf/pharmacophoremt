@@ -6,20 +6,23 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Water bridges and ligand extensions — 2026-12-28
 
-The [hydration study](hydration_design_plan.md) now has two worked
-examples. In the [synthetic control](../docs/content/cookbook/water_bridge_exchange.ipynb)
-a site is occupied in seven of eight assessed structures. The ligand
-donates in six. Complete paths occur in five. The [galectin-3 recipe](../docs/content/cookbook/galectin_water_inputs.md)
-verifies the ligand and 7,164 water groups. Its bridge count remains
-unassessed. See the [measurements](pending_proposals/water_bridge_observations.md#measured-control)
-and [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#water-bridge-control--2026-12-28).
+After the [synthetic control](../docs/content/cookbook/water_bridge_exchange.ipynb)
+and [input review](../docs/content/cookbook/galectin_water_inputs.md),
+the [galectin-3 notebook](../docs/content/cookbook/galectin_water_paths.ipynb)
+traces the paths in a separate declared chemical model. Nine of ten
+structures have a one- or two-water bridge. At index 2 one water
+accepts from Arg186 and donates to Glu165. The exact Glu165 pattern
+is absent at indices 5–9. The [measurements](pending_proposals/water_bridge_observations.md#mapped-galectin-results)
+and [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#mapped-galectin--2026-12-28)
+cover the supplied images. The combined REST2 extract cannot establish
+kinetics, binding or the feasibility of a replacement.
 
-**Next hydration step.** Verify the [protein boundary](https://git.uibcdf.org/MolI/molsysmt/issues/812)
-and [chemical mapping](https://git.uibcdf.org/MolI/molsysmt/issues/813).
-Under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203),
-admit continuous, timed intervals with independently inspected contacts.
-Keep the combined REST2 sample for structural checks. No ligand redesign
-or affinity estimate has been tested.
+**Next hydration step.** Under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203),
+admit a continuous bound interval with original times, boxes and replica
+identities. Independently verify loss or exchange of a directed contact.
+Recheck the [protein boundary](https://git.uibcdf.org/MolI/molsysmt/issues/812)
+and [chemical mapping](https://git.uibcdf.org/MolI/molsysmt/issues/813)
+when the upstream route changes.
 
 ## Flexible receptor cookbook — 2026-12-28
 

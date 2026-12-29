@@ -134,6 +134,8 @@ for i in observed["assessed"]:
 Separate input review `galectin_input_review_20261228`. We inspected
 [J. Choutka's galectin-3 deposit, v2](https://zenodo.org/records/20086271)
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The original recipe digest refers to [the input review revision](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/7e1fc6921f6f42dd530f007f373aa868b3f0fc4f/docs/content/cookbook/galectin_water_inputs.md).
+The current recipe also links to the [mapped results](#mapped-galectin-results).
 The [recipe](../../docs/content/cookbook/galectin_water_inputs.md)
 names the four original members. Bounded reads of the public RAR
 supplied them unchanged. The archive README identifies the byte ranges
@@ -263,11 +265,163 @@ rules unchanged. Report all outcomes including zero recoveries at
 5–9. This adaptation follows inspection of incident path counts.
 It has no independent predictive interpretation.
 
+## Mapped galectin results
+
+The [worked example](../../docs/content/cookbook/galectin_water_paths.ipynb) and
+[validation case](../../docs/content/validation/galectin_water_paths.md) use a separate
+declared graph on the same ten structures. Liliana M. Moreno-Vargas
+owns the 2026-12-28 review. The original raw carrier check above
+retains its own result. Two issues remain open for the upstream
+reader and general preparation workflow.
+
+### Model and limits
+
+The [case driver](../../devtools/galectin_water_paths.py) pins the four original
+members by digest. Their AMBER partition gives protein indices 0–2229,
+thiolactose 2230–2274, then 7,164 complete waters. It never uses the
+overlapping protein selection in [MolSysMT #812](https://git.uibcdf.org/MolI/molsysmt/issues/812).
+The declared peptide and ligand are separate from the mechanical
+model. [MolSysMT #813](https://git.uibcdf.org/MolI/molsysmt/issues/813)
+owns a general recipe. The case uses existing public provider operations.
+The source labels use PDB chain A residues 113–250 with the AMBER
+atom indices, starting at zero.
+
+1. Build the MolSysMT explicit peptide template in the [declared states](#structural-test-on-the-deposited-images)
+   with ammonium and carboxylate termini. Match element, name and
+   sequence position, including the single Pro113 naming adjustment.
+   Load the pinned ligand SDF with the explicit RDKit stereochemistry
+   route. Keep original properties in the file. Use MolSysMT aromaticity
+   perception for the in-memory projection. Represent each retained
+   water as an explicit neutral RDKit water graph. The model assumes
+   these states. No protonation prediction or partial-to-formal charge
+   conversion was performed.
+2. The source graph matched all 16,630 edge pairs, including the
+   protein, SDF and both hydrogens of every water. The longest X–H
+   bond in these coordinates was 0.13360035 nm. The 0.80 nm bound
+   therefore covers the first two waters along any eligible path
+   in the deposited images. The local union includes 1,262 waters.
+   Map the 6,061 merged atoms back to source indices and compare
+   every element, edge, position and box. The last two agree within
+   10⁻¹² nm. MolSysMT recovered the retained water triples.
+3. Apply the two exact orders with Baker–Hubbard geometry (H–A below
+   0.25 nm and D–H–A above 120°) and ligand incident scope. Both
+   calculations assessed all ten structures. Reverse traversal when
+   needed while preserving each donor and acceptor. Separate paths
+   with both endpoints on the ligand. For each retained path require
+   the corresponding role in the PharmacophoreMT model from individual
+   ligand–water hydrogen bonds. The supplementary MolSysMT
+   `smarts_donor_acceptor` check found no ineligible solute endpoint.
+   The results of the minimum-image comparison apply to this retained
+   graph and the supplied boxes only.
+4. The [second reader](../../devtools/verify_galectin_paths.py) uses MDAnalysis
+   2.11.0 to inspect the original AMBER and DCD in angstrom. It checks
+   the ten ligand stereocenters with RDKit against the SDF in every
+   structure. Independent enumeration over all water oxygens with
+   indexed N/O donors and N/O acceptors found the same one-water
+   triples, including zero paths from ligand hydroxyl donors to
+   backbone carbonyl O via water. It verified all 276 contributing
+   leg occurrences, including the ligand-only cases. Maximum H–A was
+   2.48543 Å or less and minimum D–H–A exceeded 120.51°. The control
+   does not independently enumerate every possible two-water path.
+
+The [projection](../evidence/galectin_water_paths_20261228.json)
+retains source atom triples for all 102 paths, the observed features,
+eligibility checks and site distances. The
+[independent table](../evidence/galectin_site_geometry_20261228.csv)
+contains both water hydrogens and the shared Arg186 contact. The
+source is [Choutka v2](https://zenodo.org/records/20086271), CC BY 4.0.
+The tables are derived analysis under the same terms.
+The [offline guard](../../devtools/tests/scientific/test_galectin_water_paths.py) checks their hashes, the
+stored notebook output, the negative anchor and the exact role changes.
+
+### Results by structure
+
+| Structure index | Ligand features with waters | One water | Two waters | Ligand only |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 5 | 0 | 0 | 1 |
+| 1 | 11 | 0 | 8 | 1 |
+| 2 | 10 | 5 | 8 | 3 |
+| 3 | 9 | 1 | 3 | 3 |
+| 4 | 10 | 1 | 7 | 1 |
+| 5 | 11 | 2 | 8 | 5 |
+| 6 | 11 | 2 | 11 | 2 |
+| 7 | 10 | 5 | 7 | 3 |
+| 8 | 9 | 2 | 3 | 1 |
+| 9 | 8 | 2 | 5 | 2 |
+
+The 20 single-water and 60 two-water ligand–protein paths give
+support in eight and nine structures respectively. Their union
+covers nine. Ten one-water paths and twelve two-water paths start
+and end on the ligand.
+
+The strict anchor at 0 failed. The [exploratory rule](#exploratory-site-after-the-empty-first-structure)
+picked oxygen 10951 at 2. Both the O7x → water → Glu165 OE1
+and O7x → water ← Arg186 NH2 paths occur there. The same Glu165
+path occurs at 3 through oxygen 9682. The site is also occupied
+at 4 and 6 within 0.12 nm. At 4 the O7x hydrogen is 5.03 Å away.
+At 6 OE2 participates. In 5–9 the exact directed OE1 pattern is
+absent anywhere. At 8 the ligand accepts from a water that also
+donates to OE1. Assess both roles and a carboxylate-level alternative
+when testing designs. Avoid converting this single observation into
+a mandatory screening feature.
+
+### Reproduce the mapped sample
+
+Use the [shared data root](../validation_collection.md#shared-validation-data-on-ixtlilton)
+on Ixtlilton. The new directory `phmt-galectin-paths-20261228.SdOrsLZU/`
+has eight verified entries in `SHA256SUMS` with SHA-256
+`1b48042e7922338459766edb613b2eb256626bb6e02be84f6654bcef2861e7a4`.
+`source.sha256` identifies both drivers, two derived tables and the
+executed notebook. The source base was `a179d0e` with these new files.
+Use the checkout containing the drivers for replay. The two unit
+directories contain `observations.json` and `run.json` with the
+actual atom maps, package versions and complete Ackredit attribution.
+`verify.json` holds the independent checks and `geometry.csv` the
+selected measurements in angstrom and degrees. No archive member
+replaces the earlier input review.
+
+Use Python 3.14.10 in `MolI_dev@3.14` under the
+[local limits and check record](../pending_bugs/full_ci_routes_and_skipped_push_recovery.md#mapped-galectin--2026-12-28).
+The editable sources were PharmacophoreMT on the stated base and
+[MolSysMT 950998d1](https://git.uibcdf.org/MolI/molsysmt/src/commit/950998d1e4703c7ba29ae48ba357726a6b30ad0e).
+The archive README records the native module digest. The run used
+OpenMM 8.6.1, MDTraj 1.11.2, RDKit 2026.9.2, NumPy 2.5.5,
+PyUnitWizard 0.29.5+5.g4b68ca4 and Ackredit 0.12.2+6.g7b4814d.
+
+```bash
+base=/fast_data_2/MolI/pharmacophoremt/local_data
+inputs="$base/phmt-galectin-inputs-20261228.RYN6154E"
+review="$base/phmt-galectin-paths-20261228.SdOrsLZU"
+(cd "$inputs" && sha256sum SHA256SUMS && sha256sum -c SHA256SUMS)
+(cd "$review" && sha256sum SHA256SUMS && sha256sum -c SHA256SUMS)
+sha256sum -c "$review/source.sha256"
+scratch=$(mktemp -d)
+for unit in nm angstrom; do
+    python -B -m devtools.galectin_water_paths --inputs "$inputs/input" \
+        --unit "$unit" --output "$scratch/$unit"
+done
+cmp "$scratch/nm/observations.json" "$scratch/angstrom/observations.json"
+cmp "$scratch/nm/observations.json" devguide/evidence/galectin_water_paths_20261228.json
+python -B -m devtools.verify_galectin_paths --inputs "$inputs/input" \
+    --run "$scratch/nm" --report "$scratch/verify.json" \
+    --site-table "$scratch/geometry.csv"
+cmp "$scratch/geometry.csv" devguide/evidence/galectin_site_geometry_20261228.csv
+python -m pytest devtools/tests/scientific/test_galectin_water_paths.py
+```
+
+The two observations files had identical SHA-256
+`de8b90ae6fa764aa182f291d6a3895e6604259b245c4f2a2c5a23585bf898817`.
+The independent CSV has SHA-256
+`b6be4db9ea9e18852af83178714a16e008184809e8cb30a72fa1d7147cb155ba`.
+Verify the input and review manifest digests against the values above.
+Follow the [scratch cleanup workflow](../validation_collection.md#run-scratch-and-cleanup)
+after the comparison.
+
 ## Next check
 
 Follow the [hydration plan](../hydration_design_plan.md#admit-a-solvated-complex).
-Repeat the input recipe after the two provider follow-ups. Independently
-inspect a positive and an interrupted or exchanged path on a held-out
-time interval with a verified atom map and periodic images. The missing
-time axis and chemistry leave criterion 3 open. Preserve each later run
-under a distinct identity and link its worked example.
+Obtain continuous bound MD with source boxes, time and replica identity.
+Inspect a positive and an interrupted or exchanged path independently
+in a held-out interval. The structural subset cannot close criterion 3.
+Repeat the carrier checks when the provider changes. Preserve each later
+run under a distinct identity and link its worked example.
