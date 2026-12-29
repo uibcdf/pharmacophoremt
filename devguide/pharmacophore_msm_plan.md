@@ -67,9 +67,10 @@ contain distant pharmacophores.
 | 7. Project elastic proposals | Which supported cores can the modes reach? | [Coverage beyond the reference](flexible_receptor_plan.md#can-elastic-modes-cover-the-md-basins) under matched budgets. |
 | 8. Test screening | Does the temporal analysis improve selection? | [Paired study](#6-does-time-order-improve-screening) on independent series and replication at another site. |
 
-The [187L control](flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
-and the fixed synthetic replay can proceed together. The latter has
-known answers before molecular calibration. [The current proposal](pending_proposals/pharmacophore_state_trajectory.md)
+The [187L control](dynamics_and_msm.md#whole-protein-clearance-and-signed-modes--2026-12-28)
+supplies obstruction and repeated-proposal cases. Its signed paths
+cannot supply transitions. The fixed synthetic replay has known
+answers before molecular calibration. [The current proposal](pending_proposals/pharmacophore_state_trajectory.md)
 covers the replay. Retain failed methods as controls. If kinetic
 support is weak, continue the separate geometric ensemble study.
 

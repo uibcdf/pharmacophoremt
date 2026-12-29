@@ -216,13 +216,163 @@ covers this control. Reexecute under a new identity after a provider,
 input, mapping, projection, sampling, fit or scoring change. No
 performance, activity or public qualification follows.
 
+## Whole-protein clearance and signed modes — 2026-12-28
+
+[Paired observations](evidence/187l_clearance_20261228.csv)
+· [Single modes](evidence/187l_modes_20261228.csv)
+· [Case driver](../devtools/measure_187l_modes.py)
+· [Offline checks](../devtools/tests/scientific/test_187l_modes.py)
+· [PHMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+
+**Two of the five centers clear the whole protein in each structure.**
+All five pass against the 35 local exclusions. The nearest heavy atom
+for every point lies among the other 1,271. The same atom limits each
+probe across all the original members and all three signed paths.
+The negative margins below identify the three local decisions that
+change. Units in both CSV files are nm.
+
+| Projected from | Limiting atom | Protein atom index | Reference clearance (Å) | Moving sphere at the reference |
+| --- | --- | ---: | ---: | --- |
+| Leu84 | Asn81 OD1 | 1285 | +0.07294 | Intersects the nearest exclusion |
+| Val87 | Lys83 O | 1322 | +0.66770 | Clear throughout |
+| Ala99 | Arg95 O | 1518 | −0.50433 | Inside one exclusion |
+| Val111 | Gly107 O | 1699 | −0.80280 | Inside one exclusion |
+| Leu118 | Phe114 O | 1788 | −0.80017 | Inside one exclusion |
+
+### Fixed points and moving centers
+
+The [declared comparison](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/d7291bf670a8fe58ac7289f39624be34b9331213/devguide/flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
+changes only the atoms used for the clearance check. We reopened the
+five [original models](#shared-187l-result--2026-12-27), including the
+two MD frames at 0.01 and 0.02 ps. The trajectory included para-xylene.
+We tested only the prepared protein. The native queries keep their
+35 local exclusions. Whole-protein clearance is a separate diagnostic.
+
+After the same 15-atom fit, compare the fixed reference location and
+the current N–H projection to the **same** current protein. MolSysMT
+measures the distances without periodic wrapping after bond and image
+checks. Split the 1,306 heavy atoms by their zero-based indices in the
+2,637-atom protein. For each position and set, retain the minimum,
+all limiting indices within 1e-12 nm and the gap from 0.12 nm. Stop
+for an ambiguous boundary within 1e-12 nm. Classify before rounding.
+
+A fixed point must also be within 0.05 nm of its current center. All
+25 pass that test and the local exclusions. Ten pass the whole-protein
+test. The moving centers give the same ten clear positions. Agreement
+in this example does not make the distances interchangeable.
+
+**Exploratory sphere check.** After observing the center clashes we
+asked whether any allowed offset could evade the nearest exclusion.
+For a moving center with signed gap `g`, a positive sphere of radius
+0.05 nm lies wholly inside one exclusion if `g < −0.05 nm`. It clears
+all exclusions if `g > 0.05 nm`. Otherwise the nearest exclusion cuts
+the sphere. This last case alone cannot establish how much of the
+sphere the union covers. The same ambiguity guard applies at tangency.
+
+The Val111 and Leu118 spheres lie inside single exclusions in every
+member. The five required acceptor positions therefore cannot all be
+satisfied under this extended point rule. Preserve the failed hypotheses.
+There is no evidence here for deleting individual sites, changing radii
+or classifying the pocket as closed. No ligand was fitted.
+
+### A bounded check of signed displacements
+
+Using the same reference, displace each of the three existing positive
+ANM mode indices 0, 2 and 5 separately. These are zero-based indices.
+Use 164 Cα nodes, a 12 Å cutoff, no periodic images, the `component` scope for
+`lindelint` interpolation to all atoms and no relaxation. Each saved
+ElastNetMT `traverse_modes` path has signed coefficients −0.40, −0.20,
+0, +0.20 and +0.40 Å along a unit nodal RMS direction. The reference
+at structure index 2 is shared. The 12 nonzero proposals yield 60 rows.
+The driver verifies nominal and realized coefficients, nodal RMS,
+off-subspace error, source and node maps and the actual displacements
+after loading. Each proposal has a BindingMT site projection and a
+reopened PHMT model. The original preparation and bond checks still apply.
+
+| Mode | Coefficient with largest projected shift (Å) | Probe | Shift (Å) |
+| ---: | ---: | --- | ---: |
+| 0 | −0.40 | Val111 | 0.0583 |
+| 2 | −0.40 | Leu84 | 0.1010 |
+| 5 | +0.40 | Ala99 | 0.0591 |
+
+All 60 shifts are below 0.5 Å. The same 24 of 60 positions clear the
+protein under the fixed and moving tests. At −0.40 and +0.40 Å along
+mode 2 the Leu84 **fixed** gaps are +0.00580 and +0.14278 Å. The
+**moving** gaps are +0.08553 and +0.06312 Å. The acceptor projection
+moves relative to Asn81 OD1. Both definitions remain clear. At −0.40 Å
+along mode 5 the Ala99 center is blocked, but the sphere extends
+0.000142 Å past the nearest exclusion. Treat this as sensitivity to
+the exact geometry. It supplies no reliable evidence of an opening.
+
+The first two proposals in the earlier archive used
+`sample_conformations`, which orients each mode by its largest absolute
+Cartesian component before applying relative coefficients. The signed
+paths preserve the eigensolver's directions. We projected the archived
+root-relative displacements on the same ordered Cα nodes before fitting.
+The normalized projections in the saved basis were approximately
+`(−1, 0, 0)` and `(0, −0.928477, −0.371391)`. All 2,637 positions of
+`anm-1` match `mode-0-0` within 1e-12 nm. This leaves **11 additional proposals**. Preserve both records and count this occurrence once when
+combining sets. The eigenvalues around these modes were separated in
+this run. Compare subspaces if a degenerate block is encountered.
+[ElastNetMT #13](https://git.uibcdf.org/MolI/elastnetmt/issues/13)
+tracks the handoff. Signed directions belong to the saved basis. Path
+order and repeat counts carry no kinetic or population information.
+
+### Reproduce the clearance and mode checks
+
+Use the [same source inputs, clean provider exports and native extensions](#reproduction)
+as the original comparison. The PHMT working source was based on
+`d7291bf670a8fe58ac7289f39624be34b9331213` with the new driver. Its
+SHA-256 is `106b9f8f4ada079c8647f76faf942dcc2e4ea860512a01c65532fb4e4252cb17`.
+Use the revision containing these two tables. The [shared PHMT root](validation_collection.md#shared-validation-data-on-ixtlilton)
+holds `phmt-187l-modes-20261228.DMHWaKFP/`. All 137 entries
+verified. The manifest digest is checked in the commands below.
+
+| File | SHA-256 |
+| --- | --- |
+| clearance.csv | `40f43fc7b46e6bd9c2c1fe8f3d84ab773cf74817352a6f2c2bb0e6d9b57f7cf9` |
+| modes.csv | `a0aef4803088c80e73c1fdcb1531ff508ca815a89882aa4f28d5ffaf1dcbec3a` |
+
+From the PHMT checkout on Ixtlilton in `MolI_dev@3.14`, check available
+memory and CPU 18, then follow the [scratch procedure](validation_collection.md#run-scratch-and-cleanup).
+
+```bash
+run=/fast_data_2/MolI/pharmacophoremt/local_data/phmt-187l-modes-20261228.DMHWaKFP
+(cd "$run" && echo "5a6e8664f6ab60e3427f6e3f258911812a62b42040f94dc58d826bccbba8b3ec  SHA256SUMS" | sha256sum --check - && sha256sum -c --quiet SHA256SUMS)
+work=$(mktemp -d)
+bash "$run/reproduce.sh" "$work/verification"
+```
+
+The script verifies the driver and previous archive, reproduces the
+five original models, runs the new driver twice per unit policy and
+checks against both committed tables. The original comparison table
+was byte-identical to the earlier run. The two new tables matched
+byte for byte in every run, including a fresh execution of the script
+with a second provider export. Each Ackredit capture has 10 items and
+23 uses. See `versions.txt`, `setup.log`, `readback.log` and `repeat.log`
+for execution details.
+
+The archived `readback.py` uses the saved transforms and raw provider
+coordinates to reconstruct each N–H projection, map limiting atoms and
+recompute distances with `math.dist`. All 85 rows per execution agreed
+within the CSV rounding error (maximum 4.98e-10 nm). The maximum
+coordinate component difference across unit policies was 5.33e-15 nm
+over 680 serialized centers. For each policy the repeated models,
+projections in `overlap.json` and attribution were byte-identical.
+Reopened elastic coordinates matched exactly across repetitions.
+BindingMT regions agreed after ignoring generated record identities
+and their digests. Retain the original identifiers for provenance.
+
+The [local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#187l-clearance--2026-12-28)
+cover this case. Repeat under a new identity if any preparation,
+provider, sampling, alignment, projection or clearance rule changes.
+
 ### Next experiment
 
-The [whole-protein check](flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
-retains the same preparation and compares fixed and moving points.
-Keep point clearance separate from exterior connectivity and whole-pose
-acceptance. The [mapped contrast](flexible_receptor_plan.md#b-qualify-a-contrast-before-sampling-more-structures)
-precedes a larger elastic or MD study.
+Assess whether 4W52 and 4W59 can supply a [mapped contrast](flexible_receptor_plan.md#b-qualify-a-contrast-before-sampling-more-structures)
+with independent evidence and a fixed placed control. Keep the 187L
+obstructions and duplicate proposal as regressions. Check compatibility
+within one member before expanding elastic or MD sampling.
 
 ## Literature and implementation choices — 2026-12-27
 

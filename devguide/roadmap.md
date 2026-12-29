@@ -16,14 +16,14 @@ feature alignment and interpretable screening. BindingMT owns docking.
 | 1. Classical modeling and validation | Keep the current score after the [fixed CDK2 comparison](../docs/content/validation/cdk2_fixed_sites.md). | The directed rule recovered four files against ten for contacts. Independent geometry preserved all five choices per list. [Exact ranks remain unresolved](receptor_ensemble_screening.md#independent-reconstruction-and-exact-rank-failure). |
 | 2. Guided and expert workflows | Can a newcomer resume and explain the results without help? | The [edited query](guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27) gave matching native exports with different assignments from the original. Observe the [first-time task](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session) separately. |
 | **3. BindingMT interoperability** | Can a fixed hypothesis recover a later pose without losing first-pose recoveries? | [181L](../docs/content/validation/181l_pose_annotations.md) retained 13 recoveries. [5X72](../docs/content/validation/5x72_first_match.md) gained seven using center distance alone. Test gains and losses together on an independent panel. |
-| **4. [Flexible receptor models](flexible_receptor_plan.md)** | Which features coexist, and does receptor flexibility improve screening? | [187L](dynamics_and_msm.md#shared-187l-result--2026-12-27) retained five points locally. Check the rest of the protein, qualify a mapped structural contrast and report support per structure. Test screening separately at matched cost and false-positive rate. |
+| **4. [Flexible receptor models](flexible_receptor_plan.md)** | Which features coexist, and does receptor flexibility improve screening? | [187L](dynamics_and_msm.md#whole-protein-clearance-and-signed-modes--2026-12-28) retained two of five centers against the whole protein on all three signed ANM paths. Qualify a [mapped structural contrast](flexible_receptor_plan.md#b-qualify-a-contrast-before-sampling-more-structures) before expanding the ensemble. Test screening separately at matched cost and false-positive rate. |
 
 The two studies share a [definition of pharmacophore space](pharmacophore_space.md)
 and [reference systems](flexible_receptor_plan.md#reference-systems-and-their-roles).
 The [first comparison controls](pharmacophore_comparison_audit.md)
 show that grid origin can alter apparent switches. Compare
 [prototype assignment, k-means and grid patterns](pharmacophore_space.md#three-ways-to-assign-microstates)
-across chemical, steric and joint views. Alongside the 187L check,
+across chemical, steric and joint views. For the kinetic controls,
 replay the [synthetic series](pending_proposals/pharmacophore_state_trajectory.md)
 and verify the labels and counts at both lags. The [eight stages](pharmacophore_msm_plan.md#order-of-experiments)
 separate geometric resolution from discovery of slow exchange.

@@ -4,6 +4,21 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Whole-protein clearance on 187L — 2026-12-28
+
+[Whole-protein checks](dynamics_and_msm.md#whole-protein-clearance-and-signed-modes--2026-12-28)
+leave two of five centers clear on every original model and every
+signed displacement of modes 0, 2 and 5. The exclusions on Gly107 O
+and Phe114 O each contain an entire required sphere. One displacement
+reproduces an earlier proposal. The [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#187l-clearance--2026-12-28)
+cover two unit policies and an independent readback. Keep the 35 local
+exclusions in the saved models distinct from the whole-protein diagnostic.
+No pose, opening, kinetic or enrichment claim follows.
+
+**Next receptor step.** [Qualify the mapped contrast](flexible_receptor_plan.md#b-qualify-a-contrast-before-sampling-more-structures).
+Assess 4W52 and 4W59 for independent evidence and a placed control.
+Carry the 187L obstructions forward before expanding the ensemble.
+
 ## Pharmacophore state trajectories — 2026-12-28
 
 The [MSM research plan](pharmacophore_msm_plan.md) defines states from
@@ -39,8 +54,7 @@ cover the expected probabilities and counts. No kinetics were fitted.
 **Next kinetic step.** Freeze the [segmented inputs](pending_proposals/pharmacophore_state_trajectory.md#expected-counts).
 Reconstruct labels from the saved hypotheses and [check both lags](pending_proposals/pharmacophore_state_trajectory.md#compare-with-the-provider)
 against independent counts and Metabasis. Keep occupancy separate from
-eligible origins. The [187L clearance check](flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
-continues independently.
+eligible origins. Elastic path order supplies no transition counts.
 
 ## Common receptor preparation — 2026-12-27
 
@@ -62,13 +76,8 @@ The [flexible receptor plan](flexible_receptor_plan.md) separates
 describing a site, evaluating placed poses and testing screening on
 unseen series. It also defines an independent study of observed ligand
 interactions in MD. [Local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#flexible-receptor-plan--2026-12-27)
-cover the plan and existing controls. There are no new measurements.
-
-**Next technical step.** [Reopen the five 187L models](flexible_receptor_plan.md#a-check-each-point-against-the-whole-protein)
-and compare the 35 local exclusions with all protein heavy atoms.
-Record which atom limits each fixed and moving point in 25 paired rows.
-This tests point clearance. Whole-pose acceptance and a route to the
-exterior remain separate questions.
+cover the plan and existing controls. The [paired clearance table](evidence/187l_clearance_20261228.csv)
+extends this comparison under a separate run identity.
 
 ## Flexible receptors and later poses — 2026-12-27
 

@@ -16,12 +16,12 @@ can stop here without supplying any ligand or running docking.
 
 | Question | What we have | Decision still to make |
 | --- | --- | --- |
-| Can we repeat the same construction? | [187L](dynamics_and_msm.md#shared-187l-result--2026-12-27) has one reference, two unrelaxed elastic proposals and two later MD frames. All 20 alternative point checks passed locally. | Do the points remain clear when the rest of the protein is included? |
+| Can we repeat the same construction? | [187L](dynamics_and_msm.md#whole-protein-clearance-and-signed-modes--2026-12-28) retains five locally clear centers per structure. Two clear the whole protein, including on three signed ANM paths. | Can the same diagnostics identify a genuine change of compatibility on a mapped pair? |
 | Can we distinguish compatible states? | The [analytical control](receptor_ensemble_screening.md#declared-analytical-control) catches an impossible combination. The [prepared crystals](receptor_ensemble_screening.md#prepared-crystals-and-development-ligand-review--2026-12-01) have verified maps. | Can an independently chosen structural change explain a specific change in a placed pose? |
 | Does flexibility improve screening? | In the [L99A comparison](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01) both arms hit 4/4 binders and 14/15 assay nondetections. Both paired intervals included zero. | Can we recover more binders at the same false-positive rate and cost on unseen series? |
 
-Start with [point clearance](#a-check-each-point-against-the-whole-protein)
-and [mapped controls](#b-qualify-a-contrast-before-sampling-more-structures).
+Carry the [point clearance results](#a-check-each-point-against-the-whole-protein)
+into the [mapped controls](#b-qualify-a-contrast-before-sampling-more-structures).
 The first product is an [ensemble a user can inspect](#c-build-and-inspect-an-ensemble-of-models).
 Its value for [screening](#d-decide-whether-flexibility-helps-screening)
 requires a separate test. The [complex trajectory study](#parallel-study-of-observed-interactions)
@@ -65,9 +65,14 @@ for that choice.
 
 ## A. Check each point against the whole protein
 
-**Next experiment.** Use the [archived 187L inputs and pinned sources](dynamics_and_msm.md#reproduction).
-The question is whether the 35 local exclusions missed an obstruction
-under the existing rule. Change only the set of receptor atoms examined.
+**Measured on 2026-12-28.** The [paired test and signed mode check](dynamics_and_msm.md#whole-protein-clearance-and-signed-modes--2026-12-28)
+identify Arg95 O, Gly107 O and Phe114 O as blockers missed by the 35
+local exclusions. Retain these three cases and both clear points. A
+second test found two required spheres completely blocked in every
+member. This limits the use of the original five-point hypothesis.
+
+The protocol below applies to the [archived 187L inputs and pinned sources](dynamics_and_msm.md#reproduction).
+Change only the set of receptor atoms examined for clearance.
 
 1. Verify the MolSysMT and PHMT manifests. Reconstruct the five aligned
    proteins with the [existing driver](../devtools/compare_187l_receptors.py),
@@ -95,15 +100,20 @@ under the existing rule. Change only the set of receptor atoms examined.
    under nm and angstrom policies and a fresh replay. Adding exclusions
    cannot rescue a veto. The two point definitions coincide at the root.
 
-Deliver a case driver, focused tests, the table and a [replay record](validation_collection.md)
-under a new run identity. Review each changed verdict against the source
-atoms. A failed replay stops interpretation. Carry confirmed obstructions
-into B as regression cases. If none changes, retain 187L as a stability
-control. Keep the same radius either way. These uniform spheres test
-point clearance only. A whole ligand, a route to the exterior and binding
-each require other evidence.
+The [25 rows](evidence/187l_clearance_20261228.csv) reproduce the earlier
+local decisions. The [60 additional rows](evidence/187l_modes_20261228.csv)
+test sign and amplitude at the same radii. One proposal repeats an earlier
+sample. Use these as regression controls for obstructions, coexisting
+features and duplicate detection. A whole ligand, a route to the
+exterior and binding each require other evidence.
 
 ## B. Qualify a contrast before sampling more structures
+
+**Next experiment.** Check whether 4W52 and 4W59 can supply the independent
+contrast below. Keep the 187L failures visible. Before generating more
+proposals, check whether a required sphere is completely blocked in the
+proposed reference or its comparison partner. Report such a geometric
+incompatibility separately from a failure to find a matching ligand.
 
 - Keep the [same-structure test](../tests/test_public_receptor_generation.py).
   Include a pose whose features fit only one structure while clearance

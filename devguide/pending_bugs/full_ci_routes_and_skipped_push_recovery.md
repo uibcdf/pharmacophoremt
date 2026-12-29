@@ -15,6 +15,32 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## 187L clearance — 2026-12-28
+
+The skipped Forgejo batch from `d7291bf` adds the
+[whole-protein and elastic controls](../dynamics_and_msm.md#whole-protein-clearance-and-signed-modes--2026-12-28),
+their [offline tests](../../devtools/tests/scientific/test_187l_modes.py)
+and a [replay](../dynamics_and_msm.md#reproduce-the-clearance-and-mode-checks)
+for [#194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+This is a development case. No public API, score, dependency or provider
+source changed.
+
+Python 3.14.10 in `MolI_dev@3.14` imported the editable checkout.
+The molecular runs used the frozen provider exports recorded above.
+Both units, repetitions, independent distance checks and a fresh
+export replay agreed. The 178 selected tests passed on the development
+environment. These cover the two 187L comparisons, receptor pilots,
+public receptor generation, aligned consensus, symmetric comparison,
+pharmacophore space, pmapper controls and CI backlog.
+
+The runs used CPU 18, one numerical thread, nice 19, idle I/O,
+6 GiB address space per process, CPU limits 600/630 s, a 720 s
+timeout and no core dumps. Memory pressure and swap use were zero
+before the runs. Optional beartype was absent. Full source and
+installed coverage of the pushed revision remain due through
+authorized local checks or recovery after explicit GitHub resumption.
+Release qualification remains under #23.
+
 ## Pharmacophore study design — 2026-12-28
 
 The skipped Forgejo batch from `ed53c53` revises the [two studies](../pharmacophore_msm_plan.md#order-of-experiments),
