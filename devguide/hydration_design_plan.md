@@ -236,14 +236,35 @@ even when the kinetic model fails.
    Preserve the Trp181 route as a constraint. Keep Glu165 and
    Arg186 from the earlier structures separate from this interval.
    [MolSysMT #821](https://git.uibcdf.org/MolI/molsysmt/issues/821) tracks relative steric distances.
-5. **Next.** Qualify the historical candidates in the
-   [structural test](#test-each-prediction-separately). Check structure
-   identities, rights, protein alignment, ligand correspondence and
-   the strength of the water evidence. Predeclare the contact
-   prediction from the parent and carry the explicit retention and
-   negative controls to the paired analysis. Document prior knowledge
-   of any published outcome. Score retained, displaced, reorganized
-   and unresolved water separately. Keep the later pose comparison
+5. [Hsp90α crystal comparison](archive/hsp90_water_replacement.md#measured-comparison)
+   under [#207](https://git.uibcdf.org/MolI/pharmacophoremt/issues/207) reproduces the reported site
+   replacement in a measured series. The [exercise](../docs/content/cookbook/hsp90_water_replacement.ipynb)
+   compares the two 4FCP pockets with 4FCQ and 4FCR. Position,
+   proximity to Asn51 and the neighboring water agree. The
+   proposed directional criterion fails. Keep eligibility,
+   observed heavy-atom geometry and inferred proton roles as
+   separate fields. Several substituents and one ring atom
+   change. This comparison cannot isolate the nitrile's benefit.
+6. **Next.** Check a deliberately different outcome. [Kadirvelraj
+   et al.](https://doi.org/10.1021/ja8039663) report that the
+   water in concanavalin A shifts and remains. Review the
+   trimannoside in [1CVN](https://www.rcsb.org/structure/1CVN) and
+   [3D4K](https://www.rcsb.org/structure/3D4K) with explicit sugar
+   linkages, stereochemistry, metals, water evidence and crystal
+   mates. Choose the protein and ligand anchors from the parent
+   before measuring the synthetic derivative. Distinguish a lost
+   interaction from a missing water.
+7. The [FKBP51 series](https://doi.org/10.1039/D1SC04638A)
+   reports displacement by a methyl group without replacing water
+   by a new polar feature. Compare compound 1 in [7APT](https://www.rcsb.org/structure/7APT)
+   with its reported S-methyl analogue in [7APS](https://www.rcsb.org/structure/7APS).
+   Inspect mapped chirality and the deposited chemistry first.
+   The entry titles use different descriptors at position 5.
+   Treat [7APQ](https://www.rcsb.org/structure/7APQ) and
+   [7APW](https://www.rcsb.org/structure/7APW) as a second possible
+   check of the substitution. These are literature candidates.
+   For every new case record prior knowledge, rights, registration,
+   negative controls and missing data. Keep the later pose comparison
    with [BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129) distinct from observing a
    bound analogue. Pursue the separate MD, affinity and kinetic
    studies only with their own data and controls.

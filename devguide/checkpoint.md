@@ -42,10 +42,18 @@ include independent DCD replay. [MolSysMT #821](https://git.uibcdf.org/MolI/mols
 tracks relative separation and [BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129)
 tracks mapped pose comparison.
 
-**Next hydration step.** [Qualify a measured parent and analogue](hydration_design_plan.md#test-each-prediction-separately)
-with evidence for retained or displaced water. Verify the input
-structures, ligand mapping, water evidence and rights before
-freezing the comparison. Keep the fixed-core screen separate.
+The [Hsp90α crystals](../docs/content/cookbook/hsp90_water_replacement.ipynb)
+show the original Asn51 water position occupied by a nitrile in
+4FCQ and 4FCR. A second water keeps all three contacts. Both
+short contacts fail the 120° nitrile approach test. The [record](archive/hsp90_water_replacement.md#measured-comparison)
+distinguishes position, proton assignment and direction. The
+[checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#hsp90-water-replacement--2026-12-29)
+include independent map samples and symmetry mates.
+
+**Next hydration step.** [Test a water that stays](hydration_design_plan.md#delivery-sequence).
+Review 1CVN and 3D4K for the reported retention of a perturbed
+water in concanavalin A. Keep the separate FKBP51 methyl series
+for displacement without a new acceptor.
 
 ## Flexible receptor cookbook — 2026-12-28
 

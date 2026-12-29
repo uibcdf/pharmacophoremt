@@ -15,6 +15,31 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Hsp90 water replacement — 2026-12-29
+
+The skipped Forgejo batch from `d7162ab` includes protocol
+`7f9907e`, the [crystal study](../archive/hsp90_water_replacement.md#measured-comparison)
+and [offline lesson](../../docs/content/cookbook/hsp90_water_replacement.ipynb). Both length
+policies produced identical portable evidence. The independent
+reader verified 16 fits and 891 density samples per policy.
+No public API, package dependency or installed behavior changed.
+
+All 333 selected tests passed, including the [previous 326](#galectin-ligand-extension--2026-12-29)
+and [seven Hsp90 guards](../../devtools/tests/scientific/test_hsp90_water_replacement.py).
+Executed the notebook locally via IPC, inspected the figure and
+verified that its PNG matches the case page. The strict clean
+Sphinx build used stored notebook outputs and cached Conda
+extensions. Checked internal references on 17 HTML pages,
+reporting and archive tests, indexes, Ruff and whitespace.
+
+Used Python 3.14.10 on Linux in `MolI_dev@3.14`. Optional
+beartype was absent. Checks ran serially on CPU 18, one
+numerical thread, nice 19, idle I/O, 6 GiB per-process address
+space, CPU 600/630 s, wall 720 s and core dumps off.
+Exact-head CI remains pending for this skipped batch. Run the
+recovery routes below after explicit GitHub resumption. Full
+source, installed and release gates retain separate scope.
+
 ## Galectin ligand extension — 2026-12-29
 
 The skipped Forgejo batch from `2e71154` fixes the protocol in

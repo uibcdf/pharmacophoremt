@@ -19,6 +19,7 @@ They do not rerun scientific calculations.
 | Continuous solvated interval | [Can the ligand keep its role while a bridge breaks?](galectin_contact_series.md) | The Arg144 bridge fails in two consecutive frames. O8x still accepts from another water. |
 | Spatial hydration maps | [Does a missing bridge mean the water moved away?](galectin_hydration_sites.md) | The original oxygen stays within 0.45 Å at both sampled failures. Neither map assigns a site to its earlier position. |
 | Ligand extension | [Can one acceptor replace the Arg144 water?](galectin_ligand_extension.md) | An amide reaches the target but fails the combined geometry test. A methyl ether leaves space for the original waters. |
+| Hsp90α co-crystals | [Can a nitrile take the place of a water?](hsp90_water_replacement.md) | Two nitriles occupy the original site. Both approach Asn51 at an angle that fails a 120° filter. |
 | Receptor flexibility | [How does a receptor model change as the protein moves?](flexible_receptors.md) | On 187L all five centers clear the local exclusions. Two clear the whole protein in the reference, two MD frames and all elastic proposals. |
 | Crystal pose contrast | [Which cavity conformation admits the longer tail?](lysozyme_receptor_poses.md#which-crystal-conformation-admits-the-longer-tail) | All six pose tests assign the aromatic ring. Val111 blocks the longer tail in two structures. |
 | Fixed poses from BindingMT | [Which saved 181L poses match the aromatic site?](181l_pose_annotations.md) | The first match preserved all 13 first-pose benzene recoveries and made no selection in the other job. |
@@ -81,6 +82,7 @@ galectin_water_paths
 galectin_contact_series
 galectin_hydration_sites
 galectin_ligand_extension
+hsp90_water_replacement
 181l_pose_annotations
 5x72_first_match
 cdk2_pose_inspection

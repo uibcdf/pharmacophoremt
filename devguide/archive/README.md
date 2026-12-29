@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (192)
+### Resolved (193)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -64,6 +64,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`g3ps_ranked_seed_tools.md`](g3ps_ranked_seed_tools.md) — [#28](https://github.com/uibcdf/pharmacophoremt/issues/28) — Expose G3PS neighborhood and ranked-guess stages as reusable native tools. *(resolved, measured)*
 - [`galectin_hydration_sites.md`](galectin_hydration_sites.md) — [Forgejo #204](https://git.uibcdf.org/MolI/pharmacophoremt/issues/204) — Compare frozen spatial maps with the interrupted Arg144 water bridge. *(resolved, measured)*
 - [`galectin_ligand_extension.md`](galectin_ligand_extension.md) — [Forgejo #206](https://git.uibcdf.org/MolI/pharmacophoremt/issues/206) — Test an O8x extension against two Arg144 donors and the retained Trp181 path. *(resolved, measured)*
+- [`hsp90_water_replacement.md`](hsp90_water_replacement.md) — [Forgejo #207](https://git.uibcdf.org/MolI/pharmacophoremt/issues/207) — Test the proposed replacement of an Asn51 water in Hsp90α co-crystals. *(resolved, measured)*
 - [`hypothesis_argument_controls.md`](hypothesis_argument_controls.md) — [#238](https://github.com/uibcdf/pharmacophoremt/issues/238) — Expose aligned consensus-hypothesis control preserving joint support, occurrence custody and finite enumeration. *(resolved, measured)*
 - [`identify_reader_distribution.md`](identify_reader_distribution.md) — [#173](https://github.com/uibcdf/pharmacophoremt/issues/173) — Identify installed distribution metadata from the independent reader CLI. *(resolved, measured)*
 - [`implement_feature_asset_view.md`](implement_feature_asset_view.md) — [#189](https://github.com/uibcdf/pharmacophoremt/issues/189) — Implement the cold read-only feature-asset view and qualify an owned wheel. *(resolved, measured)*

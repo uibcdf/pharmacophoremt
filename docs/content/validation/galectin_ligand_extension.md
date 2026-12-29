@@ -87,6 +87,12 @@ waters would reorient. Keep this retention control for a future
 pose comparison. The test leaves other linkers, solvent
 reorganization, strain, kinetics and binding affinity open.
 
+## Compare with a measured analogue
+
+The [Hsp90α case](hsp90_water_replacement.md) tests the same
+positional idea with real co-crystals. It also shows how a strict
+acceptor angle can reject a contact seen in two deposited poses.
+
 ## Evidence and replay
 
 This geometric control is `galectin_ligand_extension_20261229`,

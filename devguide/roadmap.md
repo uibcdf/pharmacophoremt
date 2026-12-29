@@ -50,9 +50,13 @@ the mediator stayed nearby at both negative samples but had no
 assigned site. The [fixed-core exercise](../docs/content/validation/galectin_ligand_extension.md)
 under [#206](https://git.uibcdf.org/MolI/pharmacophoremt/issues/206) found room for a methyl ether retaining the
 water. An amide that matches the positional feature fails the
-combined direction and overlap test. Next qualify a measured
-parent–analogue pair and evaluate retention, replacement and
-reorganization separately. Pose generation belongs to
+combined direction and overlap test. In [Hsp90α crystals](../docs/content/validation/hsp90_water_replacement.md),
+two nitrile analogues occupy the original water site, yet fail
+the proposed direction cutoff. A second water keeps its partners.
+Next compare retention despite an intended displacement in
+concanavalin A and a methyl substitution in FKBP51. Keep the
+[structural controls](hydration_design_plan.md#delivery-sequence)
+separate from design and energetic attribution. Pose generation belongs to
 [BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129). Affinity and kinetics need
 independent evidence.
 
