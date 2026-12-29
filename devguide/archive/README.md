@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (190)
+### Resolved (191)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -62,6 +62,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`feature_reuse_route_inventory.md`](feature_reuse_route_inventory.md) — [#151](https://github.com/uibcdf/pharmacophoremt/issues/151) — Register the resource and native qualification workflows without bypassing dependency-route review. *(resolved, measured)*
 - [`forgejo_development_transition.md`](forgejo_development_transition.md) — [Forgejo #33](https://git.uibcdf.org/MolI/pharmacophoremt/issues/33) — Receive unpublished history and development assets into the Forgejo workspace. *(resolved, measured)*
 - [`g3ps_ranked_seed_tools.md`](g3ps_ranked_seed_tools.md) — [#28](https://github.com/uibcdf/pharmacophoremt/issues/28) — Expose G3PS neighborhood and ranked-guess stages as reusable native tools. *(resolved, measured)*
+- [`galectin_hydration_sites.md`](galectin_hydration_sites.md) — [Forgejo #204](https://git.uibcdf.org/MolI/pharmacophoremt/issues/204) — Compare frozen spatial maps with the interrupted Arg144 water bridge. *(resolved, measured)*
 - [`hypothesis_argument_controls.md`](hypothesis_argument_controls.md) — [#238](https://github.com/uibcdf/pharmacophoremt/issues/238) — Expose aligned consensus-hypothesis control preserving joint support, occurrence custody and finite enumeration. *(resolved, measured)*
 - [`identify_reader_distribution.md`](identify_reader_distribution.md) — [#173](https://github.com/uibcdf/pharmacophoremt/issues/173) — Identify installed distribution metadata from the independent reader CLI. *(resolved, measured)*
 - [`implement_feature_asset_view.md`](implement_feature_asset_view.md) — [#189](https://github.com/uibcdf/pharmacophoremt/issues/189) — Implement the cold read-only feature-asset view and qualify an owned wheel. *(resolved, measured)*

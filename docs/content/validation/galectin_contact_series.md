@@ -7,6 +7,8 @@ their cutoffs. **All seven ligand roles and their atom indices stay the
 same.** A different water continues to donate to O8x on a path to
 Trp181. The [offline notebook](../cookbook/galectin_contact_series.ipynb)
 finds the change from the time series and plots both legs.
+The [hydration maps](galectin_hydration_sites.md) follow the oxygen
+itself and compare its position with sites fitted to earlier frames.
 
 ## Follow the water
 

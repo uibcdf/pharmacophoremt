@@ -3,8 +3,9 @@
 Research plan of 2026-12-28. [PharmacophoreMT #203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203)
 covers observation through the first independently checked solvated
 complex with a timed trace. The [analytical control](../docs/content/validation/water_bridge_exchange.md),
-[galectin-3 structural pilot](../docs/content/validation/galectin_water_paths.md)
-and [continuous interval](../docs/content/validation/galectin_contact_series.md)
+[galectin-3 structural pilot](../docs/content/validation/galectin_water_paths.md),
+[continuous interval](../docs/content/validation/galectin_contact_series.md)
+and [hydration map comparison](../docs/content/validation/galectin_hydration_sites.md)
 are complete. The design, kinetic and affinity studies below are proposals.
 
 **Can a chemically accessible extension of a bound ligand reproduce the
@@ -213,18 +214,26 @@ even when the kinetic model fails.
    The first deliverable under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203)
    establishes observation traceability. The continuous case has
    no density-based site assignment or kinetic interpretation.
-3. Next, compare [spatial maps](#measure-sites-and-simultaneous-paths)
-   in a separate study. Declare the region, fit selections, grid and
-   clustering parameters, tie rules and radius sweep before analysis.
-   Fit to all pocket waters in indices 0–20 without contact labels.
-   Freeze centers and assign 21–40. Use the original cells, retain
-   image offsets and transform the waters with the protein. Report
-   support, empty, ambiguous and unassigned cases for both maps.
-   Inspect whether loss of the Arg144 path coincides with an occupied
-   site, a change of occupant or an empty site. The interval is now
-   known. Use it for method comparison and reserve independent data
-   for predictive tests. Publish both maps and a worked example.
+3. [Spatial comparison #204](archive/galectin_hydration_sites.md#measured-comparison)
+   completed on 2026-12-29. The [worked example](../docs/content/cookbook/galectin_hydration_sites.ipynb)
+   fits density peaks and complete-linkage medoids from all pocket
+   water oxygens at indices 0–20. All 24 assignments leave water
+   19261 outside the frozen map at 2.45 ps. The oxygen is still nearby
+   at the two interruptions. Both primary maps locate water 8926 on
+   the alternative Trp181 path at 2.50 ps, but they disagree on site
+   occupancy at 2.30 ps. Keep the original paths and explicit unknown
+   site labels alongside site counts. Never infer a vacant site from
+   an unassigned mediator. The current segment is known. Reserve
+   independent data for predictive tests.
 4. Freeze alternatives on one parent and evaluate a matched structural
-   pair with a negative control. Publish the failures as well as the
-   successes. Pursue the separate MD, affinity and kinetic studies only
-   with the requisite data and controls.
+   pair with a negative control. First map the candidate attachment to
+   thiolactose and declare what must remain intact. Use the observed
+   Arg144 geometry to ask whether one group can accept from both NH1
+   and NH2 while preserving the parent contacts, including the separate
+   route to Trp181. Retain the parent, compare a water-retaining
+   alternative, and include a control that lacks the required acceptor
+   direction. Reject unsupported chemistry or reach explicitly. Keep
+   Glu165 and Arg186 from the earlier structures separate from this
+   timed interval. Publish the failures and successes. Pursue the
+   separate MD, affinity and kinetic studies only with the requisite
+   data and controls.

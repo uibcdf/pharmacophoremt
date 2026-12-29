@@ -45,9 +45,12 @@ shows why the identity of a carboxylate oxygen matters. The
 [continuous control](../docs/content/validation/galectin_contact_series.md)
 under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203)
 recovered an interrupted Arg144 bridge despite unchanged ligand
-roles and source indices. Next compare grid and cluster definitions
-of hydration sites before testing whether to retain, replace or
-reorganize water. Affinity and kinetics need independent evidence.
+roles and source indices. In the [map comparison](../docs/content/validation/galectin_hydration_sites.md)
+the mediator stayed nearby at both negative samples but had no
+assigned site. Keep such paths visible. Next compare geometric
+requirements for retaining, replacing or reorganizing water on
+the same parent with a negative control. Affinity and kinetics need
+independent evidence.
 
 Continue assay qualification, provider-owned collections, measured reuse and
 installed delivery under their existing criteria. These priorities reserve

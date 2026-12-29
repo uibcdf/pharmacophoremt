@@ -24,9 +24,11 @@ Identify the missing chemical information in a galectin-3 example.
 Next, [follow a shared water in galectin-3](galectin_water_paths.ipynb).
 Test whether the same contacts survive when a different water occupies
 the site. The notebook uses small local files.
-Finally, [follow a bridge through time](galectin_contact_series.ipynb).
+Then [follow a bridge through time](galectin_contact_series.ipynb).
 Discover how two paths to Arg144 can disappear together while the
 ligand keeps its acceptor role.
+Use [two hydration maps](galectin_hydration_sites.ipynb) to check
+whether that water moved and how to read an unassigned position.
 
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
@@ -88,6 +90,7 @@ water_bridge_exchange
 galectin_water_inputs
 galectin_water_paths
 galectin_contact_series
+galectin_hydration_sites
 ionic_interactions
 aromatic_interactions
 interaction_composition
@@ -154,6 +157,7 @@ eralpha_input_audit
 | Trace a path through one or two waters | [Water exchange](water_bridge_exchange.ipynb) distinguishes site occupancy, ligand contacts and complete bridges. |
 | Identify the contacts a water replacement would need | [Galectin-3](galectin_water_paths.ipynb) traces the simultaneous contacts with Glu165 and Arg186. |
 | Distinguish a lost bridge from a change of water | [Time series](galectin_contact_series.ipynb) compares both legs and shows when a distance-only rule fails. |
+| Compare a grid and spatial clusters | [Hydration maps](galectin_hydration_sites.ipynb) show why a water can stay near a contact and fall outside every fitted site. |
 | Build charge sites from observed ionic contacts | [Ionic observations](ionic_interactions.md): shared charge recognition, `from_interactions()`, persistence and independent exclusions |
 | Build ring or charge sites from pi-pi/cation-pi observations | [Aromatic observations](aromatic_interactions.md): selectable native profiles, orientation controls, explicit participant mapping and method credits |
 | Combine independently observed interaction families | [Joint hypotheses](interaction_composition.md): `from_interaction_collection()`, `compose_pharmacophores()`, labeled evidence and explicit participant reuse |

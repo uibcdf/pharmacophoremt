@@ -15,6 +15,33 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Galectin hydration maps — 2026-12-29
+
+The skipped Forgejo batch from `4bb1a13` fixes the protocol in
+`6c11f42` and delivers the [map comparison](../archive/galectin_hydration_sites.md#measured-comparison)
+and [lesson](../../docs/content/cookbook/galectin_hydration_sites.ipynb).
+No change to the public API, dependencies or installed scoring.
+The two length policies agreed under the [same provider snapshot](../archive/galectin_hydration_sites.md#evidence-and-replay)
+as the preceding trajectory case. A separate DCD and PDB read
+verified all 22,509 site observations.
+
+All 318 PHMT tests selected on the normal editable environment
+passed, comprising the [previous 311](#continuous-galectin--2026-12-28)
+and seven [hydration map tests](../../devtools/tests/scientific/test_galectin_hydration_sites.py).
+Ran the notebook with a fresh local IPC kernel and inspected its
+figure. The strict clean Sphinx build used saved outputs and cached
+Conda extensions on a temporary `PYTHONPATH`. Checked the figure,
+tables and internal destinations on 13 HTML pages, report and
+evidence tests, generated indexes, local links, Ruff and whitespace.
+
+The Linux development interpreter was Python 3.14.10 in
+`MolI_dev@3.14`. Serial checks used CPU 18, one numerical thread,
+nice 19, idle I/O, 6 GiB address space per process, 600/630 s CPU,
+720 s wall and no core dumps. Full source, installed and release
+qualification remain separate. Keep exact-head coverage pending
+for this batch. Run the recovery routes below after explicit
+GitHub resumption.
+
 ## Continuous galectin — 2026-12-28
 
 The skipped Forgejo batch from `7fa6c0a` includes the protocol in

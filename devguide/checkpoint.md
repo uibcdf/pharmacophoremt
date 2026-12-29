@@ -4,7 +4,7 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
-## Water bridges and ligand extensions — 2026-12-28
+## Water bridges and ligand extensions — 2026-12-29
 
 [Observation control #203](archive/water_bridge_observations.md#timed-galectin-result)
 now spans a [synthetic exchange](../docs/content/cookbook/water_bridge_exchange.ipynb),
@@ -21,10 +21,19 @@ confirms the AMBER partition fix and separate chemical preparation.
 One short charged-box trajectory cannot establish site populations,
 binding or kinetics.
 
-**Next hydration step.** [Compare site maps](hydration_design_plan.md#delivery-sequence)
-from all pocket waters with the path labels withheld. Use a grid and
-a spatial cluster on the same fitting coordinates. Test assignment
-sensitivity before choosing retention or replacement hypotheses.
+The [hydration maps](../docs/content/cookbook/galectin_hydration_sites.ipynb)
+learned from the first 21 frames leave O19261 unassigned at 2.45 ps
+under all 24 settings. The oxygen remains within 0.45 Å of that
+position at both observed bridge failures. Keep the original paths
+even when a site label is unavailable. [Evidence](archive/galectin_hydration_sites.md#measured-comparison)
+and [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#galectin-hydration-maps--2026-12-29)
+include a separate DCD fit and assignment check. [MolSysMT #816](https://git.uibcdf.org/MolI/molsysmt/issues/816)
+tracks reusable spatial assignment.
+
+**Next hydration step.** [Define the parent comparison](hydration_design_plan.md#delivery-sequence).
+Map an attachment and identify which protein contacts each alternative
+would have to recover. Keep the intact parent, a retention alternative
+and a negative control before testing an extension.
 
 ## Flexible receptor cookbook — 2026-12-28
 
