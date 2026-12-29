@@ -417,6 +417,72 @@ Verify the input and review manifest digests against the values above.
 Follow the [scratch cleanup workflow](../validation_collection.md#run-scratch-and-cleanup)
 after the comparison.
 
+## Continuous galectin control
+
+Protocol fixed on 2026-12-28 before launching dynamics. The objective
+is to recover an observed ligand–water–protein contact and a change in
+one continuous signal at known times. This tests observation, atom
+identity and coverage. It cannot establish equilibrium populations,
+residence times, Markovianity, screening benefit or displacement energy.
+
+### Source and conditions
+
+Use the original [PRMTOP and starting PDB](#galectin-inputs) with their
+exact atom order. Start a **new** short trajectory. Exclude all ten
+combined REST2 structures from the clock. Require identical PDB and
+topology atom names, elements and parent groups. Use the cubic AMBER
+cell, checking its agreement with CRYST1 to the latter's precision.
+Preserve the source parameters, 7,164 explicit three-site waters, no
+added ions and net charge about +4 e. This is a charged finite box.
+
+Use OpenMM CPU on one logical processor with the deposited partial
+charges and LJ parameters, PME at 1 nm and tolerance 0.0005.
+Constrain X–H bonds. Verify both O–H constraints and the retained
+harmonic H–O–H term for every water. The source topology supplies no
+H–H distance constraint. Use a flexible angle explicitly and keep a
+1 fs step. Minimize for up to 250 iterations. Run one unrestrained
+constant-volume Langevin middle trajectory at 300 K with friction
+1/ps, integrator seed 20301 and thermal velocity seed 20302.
+Use MolSysMT to advance the simulation. Discard the first 1,000 steps
+as startup. Save steps 1,000 through 3,000 inclusive at stride 50,
+including coordinates, cell, step, time, replica identity and energy.
+No claim of equilibration follows from this short startup. Stop on
+nonfinite state, broken mapping, incomplete coverage or time gaps.
+
+### Analysis and independent check
+
+1. Treat the first 21 saved frames as the initial interval. Reserve
+   the last 20 for verification. Do not count the edge across this
+   split in the verification. Use the fixed [chemical model](#model-and-limits).
+   Compare the PRMTOP molecule partition to the declared source axis.
+   Recheck atom positions and stereochemistry. Analyze the unwrapped
+   solute in one image. Check ligand heavy-atom RMSD against the
+   starting PDB after fitting protein Cα at 144, 158, 160, 165, 174,
+   181, 184 and 186. Require RMSD at most 0.30 nm for bound-pose
+   eligibility. Repeat with all protein Cα. Treat disagreement as
+   unassessed. Report fit residuals.
+2. Use original periodic boxes, indexed hydrogen atoms and the same
+   ligand and protein endpoints as in the structural test. Require
+   each Baker–Hubbard leg in the **same frame**. Measure one- and
+   two-water paths separately. Retain raw molecular identities,
+   ligand features and owner indices. Cross-check minimum images
+   by translating an entire participating water by one box vector.
+3. For each adjacent pair inside the reserved interval, distinguish
+   disappearance of a directed one-water endpoint pattern from
+   replacement of its mediator. Identify the earliest lost pattern
+   (ligand index, protein index, donor first at each end as tie rules).
+   Require an actual loss or exchange, and report a null outcome
+   if none occurs. Follow the previous mediator and determine which
+   leg fails. Track the original Glu165 and Arg186 hypotheses separately,
+   including switches of carboxylate oxygen or ligand role.
+4. Independently read the original positions and times, enumerate
+   single-water contacts using every water in the periodic box and
+   check donor, H and acceptor geometry for reported paths. Verify
+   the selected change against the stored coordinates and compare
+   both length policies. Publish a small portable exercise with
+   the full time axis, a negative control and the measured geometry.
+   Do not infer exchange between saved samples or bridge across gaps.
+
 ## Next check
 
 Follow the [hydration plan](../hydration_design_plan.md#admit-a-solvated-complex).
