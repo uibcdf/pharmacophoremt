@@ -15,6 +15,35 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Galectin ligand extension — 2026-12-29
+
+The skipped Forgejo batch from `2e71154` fixes the protocol in
+`69cb2b4` and delivers the [fixed-core case](../archive/galectin_ligand_extension.md#measured-comparison),
+[lesson](../../docs/content/cookbook/galectin_ligand_extension.ipynb)
+and [evidence](../archive/galectin_ligand_extension.md#evidence-and-replay).
+The two producer runs used the recorded MolSysMT snapshot and
+agreed on all counts. MDAnalysis checked 10,512 placements per
+run. The [temporary comparison](../archive/galectin_ligand_extension.md#temporary-case-operations)
+has a provider follow-up. No changes to the public API, dependencies
+or installed scoring.
+
+All 326 selected tests passed in the normal editable environment,
+comprising the [previous 318](#galectin-hydration-maps--2026-12-29)
+and [eight new tests](../../devtools/tests/scientific/test_galectin_ligand_extension.py).
+Ran the notebook in a fresh IPC kernel and inspected the figure.
+The strict clean Sphinx build used saved outputs and cached Conda
+extensions. Verified tables, figure, text and internal links on 15
+HTML pages. Checked report and evidence tests, generated indexes,
+Ruff, local links and whitespace. The optional beartype dependency
+was unavailable. No environment was changed.
+
+Used Linux, Python 3.14.10 in `MolI_dev@3.14`, serial checks,
+CPU 18, one numerical thread, nice 19, idle I/O, 6 GiB address
+space per process, 600/630 s CPU, 720 s wall and no core dumps.
+Exact-head CI remains pending for this batch. Full source,
+installed and release qualification remain separate. Use the
+recovery routes below after explicit GitHub resumption.
+
 ## Galectin hydration maps — 2026-12-29
 
 The skipped Forgejo batch from `4bb1a13` fixes the protocol in

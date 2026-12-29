@@ -225,15 +225,25 @@ even when the kinetic model fails.
    site labels alongside site counts. Never infer a vacant site from
    an unassigned mediator. The current segment is known. Reserve
    independent data for predictive tests.
-4. Freeze alternatives on one parent and evaluate a matched structural
-   pair with a negative control. First map the candidate attachment to
-   thiolactose and declare what must remain intact. Use the observed
-   Arg144 geometry to ask whether one group can accept from both NH1
-   and NH2 while preserving the parent contacts, including the separate
-   route to Trp181. Retain the parent, compare a water-retaining
-   alternative, and include a control that lacks the required acceptor
-   direction. Reject unsupported chemistry or reach explicitly. Keep
-   Glu165 and Arg186 from the earlier structures separate from this
-   timed interval. Publish the failures and successes. Pursue the
-   separate MD, affinity and kinetic studies only with the requisite
-   data and controls.
+4. [Fixed-scaffold comparison](archive/galectin_ligand_extension.md#measured-comparison)
+   under [#206](https://git.uibcdf.org/MolI/pharmacophoremt/issues/206) uses a parent, a methyl ether, an
+   amide, an isobutyl ether and two numerical controls. At 2.45 ps,
+   three nearby amide oxygens pass both Arg144 donor tests, each
+   in a separate conformation. All three clash. Two methyl rotations
+   keep the original network geometrically possible. The [lesson](../docs/content/cookbook/galectin_ligand_extension.ipynb)
+   compares ten parent-positive frames with two interruptions and
+   exposes the one amide that passes only at relaxed thresholds.
+   Preserve the Trp181 route as a constraint. Keep Glu165 and
+   Arg186 from the earlier structures separate from this interval.
+   [MolSysMT #821](https://git.uibcdf.org/MolI/molsysmt/issues/821) tracks relative steric distances.
+5. **Next.** Qualify the historical candidates in the
+   [structural test](#test-each-prediction-separately). Check structure
+   identities, rights, protein alignment, ligand correspondence and
+   the strength of the water evidence. Predeclare the contact
+   prediction from the parent and carry the explicit retention and
+   negative controls to the paired analysis. Document prior knowledge
+   of any published outcome. Score retained, displaced, reorganized
+   and unresolved water separately. Keep the later pose comparison
+   with [BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129) distinct from observing a
+   bound analogue. Pursue the separate MD, affinity and kinetic
+   studies only with their own data and controls.

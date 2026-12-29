@@ -74,6 +74,13 @@ maps also left the other mediator 8929 unassigned at 2.50 ps.
 Using only site labels would omit part of this network. The notebook
 shows how enlarging the radius can introduce ambiguous assignments.
 
+## Use the observed contacts to test a design
+
+Even without a fitted site, the two paths specify an experiment.
+[Try placing one new acceptor](galectin_ligand_extension.md) where
+oxygen 19261 sat. Keep waters 8926 and 8929 in place and check which
+contacts and volumes the new group can preserve.
+
 ## Replay and scope
 
 This is the geometric control `galectin_hydration_sites_20261228`

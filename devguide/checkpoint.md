@@ -30,10 +30,22 @@ and [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#galectin-h
 include a separate DCD fit and assignment check. [MolSysMT #816](https://git.uibcdf.org/MolI/molsysmt/issues/816)
 tracks reusable spatial assignment.
 
-**Next hydration step.** [Define the parent comparison](hydration_design_plan.md#delivery-sequence).
-Map an attachment and identify which protein contacts each alternative
-would have to recover. Keep the intact parent, a retention alternative
-and a negative control before testing an extension.
+The [ligand extension exercise](../docs/content/cookbook/galectin_ligand_extension.ipynb)
+tests one acceptor against both Arg144 donors. At 2.45 ps three
+nearby amide conformations pass both donor tests. All three clash.
+Two methyl rotations leave room for the original waters. Only
+jointly relaxing two limits admits one amide in a different frame.
+The [record](archive/galectin_ligand_extension.md#measured-comparison)
+covers the fixed scaffold, controls and numerical disagreement.
+[Checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#galectin-ligand-extension--2026-12-29)
+include independent DCD replay. [MolSysMT #821](https://git.uibcdf.org/MolI/molsysmt/issues/821)
+tracks relative separation and [BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129)
+tracks mapped pose comparison.
+
+**Next hydration step.** [Qualify a measured parent and analogue](hydration_design_plan.md#test-each-prediction-separately)
+with evidence for retained or displaced water. Verify the input
+structures, ligand mapping, water evidence and rights before
+freezing the comparison. Keep the fixed-core screen separate.
 
 ## Flexible receptor cookbook — 2026-12-28
 

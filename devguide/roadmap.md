@@ -47,9 +47,13 @@ under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203)
 recovered an interrupted Arg144 bridge despite unchanged ligand
 roles and source indices. In the [map comparison](../docs/content/validation/galectin_hydration_sites.md)
 the mediator stayed nearby at both negative samples but had no
-assigned site. Keep such paths visible. Next compare geometric
-requirements for retaining, replacing or reorganizing water on
-the same parent with a negative control. Affinity and kinetics need
+assigned site. The [fixed-core exercise](../docs/content/validation/galectin_ligand_extension.md)
+under [#206](https://git.uibcdf.org/MolI/pharmacophoremt/issues/206) found room for a methyl ether retaining the
+water. An amide that matches the positional feature fails the
+combined direction and overlap test. Next qualify a measured
+parent–analogue pair and evaluate retention, replacement and
+reorganization separately. Pose generation belongs to
+[BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129). Affinity and kinetics need
 independent evidence.
 
 Continue assay qualification, provider-owned collections, measured reuse and
