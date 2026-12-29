@@ -1,7 +1,5 @@
 """Replay both flexible-receptor notebooks from the checkout without network or kernel."""
 
-import contextlib
-import io
 import json
 from hashlib import sha256
 from pathlib import Path
@@ -9,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from devtools.tests.scientific._cookbook import replay
 from pharmacophoremt import pyunitwizard as puw
 
 _ROOT = Path(__file__).resolve().parents[3]
@@ -17,26 +16,7 @@ _FIXTURES = _ROOT / "tests/data/flexible_receptor"
 
 
 def _exercise(name):
-    path = _BOOK / f"lysozyme_{name}.ipynb"
-    cells = json.loads(path.read_text())["cells"]
-    scope = {}
-    for cell in cells:
-        if cell["cell_type"] != "code":
-            continue
-        assert cell["execution_count"] is not None
-        assert not any(item["output_type"] == "error" for item in cell["outputs"])
-        expected = "".join(
-            "".join(item["text"])
-            for item in cell["outputs"]
-            if item.get("name") == "stdout"
-        )
-        output = io.StringIO()
-        with contextlib.redirect_stdout(output):
-            exec(
-                compile("".join(cell["source"]), f"{path}:{cell['id']}", "exec"), scope
-            )
-        assert output.getvalue() == expected, cell["id"]
-    return scope
+    return replay(f"lysozyme_{name}.ipynb")
 
 
 def test_mapped_inputs_and_transform_identity():

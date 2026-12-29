@@ -13,8 +13,11 @@ Extension of core concepts for non-standard molecular systems.
 - **Reactive Features**: Modeling electrophilic groups (warheads) with geometric reaction coordinates (distance/angles to target nucleophile).
 
 ## 3. Water Network Replacement
-- **Hydration Hotspots**: Deriving pharmacophore features from high-energy water sites sampled via MD.
-- **Replacement Logic**: Identifying which water molecules should be displaced vs. mimicked by the ligand.
+
+Follow the [hydration study](hydration_design_plan.md). Compare retention,
+replacement and reorganization of a ligand–water–protein network.
+Use observed directions to propose contacts and independent thermodynamic
+evidence to evaluate the energetic cost of displacing water.
 
 ## 4. Quantum-Enhanced Features (QEP)
 - **Electronic Enrichement**: Integrating Molecular Electrostatic Potential (ESP) or electron density into interaction site descriptors for high-accuracy IA scoring.

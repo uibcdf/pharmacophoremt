@@ -95,6 +95,7 @@ The detailed [classical catalogue](classical_workflow.md), [I/O planning](io_and
 [flexible receptor plan](flexible_receptor_plan.md),
 [dynamics protocols and results](dynamics_and_msm.md),
 [MSMs in pharmacophore space](pharmacophore_msm_plan.md),
+[water bridges and ligand design](hydration_design_plan.md),
 [specialized modeling](specialized_modeling.md), [AI](ai_and_data_science.md) and
 [visualization planning](visualization_strategies.md) must be read in that scope.
 

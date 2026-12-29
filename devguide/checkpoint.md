@@ -4,6 +4,23 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Water bridges and ligand extensions — 2026-12-28
+
+The [hydration study](hydration_design_plan.md) now has two worked
+examples. In the [synthetic control](../docs/content/cookbook/water_bridge_exchange.ipynb)
+a site is occupied in seven of eight assessed structures. The ligand
+donates in six. Complete paths occur in five. The [galectin-3 recipe](../docs/content/cookbook/galectin_water_inputs.md)
+verifies the ligand and 7,164 water groups. Its bridge count remains
+unassessed. See the [measurements](pending_proposals/water_bridge_observations.md#measured-control)
+and [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#water-bridge-control--2026-12-28).
+
+**Next hydration step.** Verify the [protein boundary](https://git.uibcdf.org/MolI/molsysmt/issues/812)
+and [chemical mapping](https://git.uibcdf.org/MolI/molsysmt/issues/813).
+Under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203),
+admit continuous, timed intervals with independently inspected contacts.
+Keep the combined REST2 sample for structural checks. No ligand redesign
+or affinity estimate has been tested.
+
 ## Flexible receptor cookbook — 2026-12-28
 
 The [crystal exercise](../docs/content/cookbook/lysozyme_crystal_contrast.ipynb)

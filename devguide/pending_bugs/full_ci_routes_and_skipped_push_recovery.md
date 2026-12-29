@@ -15,6 +15,40 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Water bridge control — 2026-12-28
+
+The skipped Forgejo batch from `0d16263` fixed the
+[predictions](../pending_proposals/water_bridge_observations.md#analytical-control-fixed-before-evaluation)
+in `68b1786` before evaluating the [synthetic notebook](../../docs/content/cookbook/water_bridge_exchange.ipynb).
+The [research plan](../hydration_design_plan.md) and [real input review](../pending_proposals/water_bridge_observations.md#galectin-inputs)
+belong to [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203).
+The two provider follow-ups are [MolSysMT #812](https://git.uibcdf.org/MolI/molsysmt/issues/812)
+and [#813](https://git.uibcdf.org/MolI/molsysmt/issues/813).
+No changes to the installed API, dependencies or scoring.
+
+Python 3.14.10 in `MolI_dev@3.14` imported the editable sources.
+The notebook ran in a fresh Jupyter kernel over local IPC. The shared
+[replay helper](../../devtools/tests/scientific/_cookbook.py) checks
+saved text without a kernel. All 297 selected tests passed, covering
+the 182 cases in the [previous batch](#flexible-receptor-cookbook--2026-12-28),
+the eight [water checks](../../devtools/tests/scientific/test_water_bridge_exchange.py)
+and the donor geometry, interaction argument and composition suites.
+The galectin recipe reproduced the recorded counts and the expected
+chemical stop. Its seven-entry manifest verified.
+
+Serial strict Sphinx built a clean HTML tree from saved outputs with
+cached Conda extensions on a temporary `PYTHONPATH`. Four navigation
+tests passed. Checked rendered links on seven pages, the plot, the
+result table, reporting and archive tests, indexes, Ruff and whitespace.
+Checks used CPU 18, one numerical thread, nice 19, idle I/O, 6 GiB
+address space per process, 600/630 s CPU, 720 s wall timeout per
+command and no core dumps. Swap use and recent memory pressure were
+zero at preflight. Optional beartype was absent. No environment was changed.
+
+Full source and installed checks remain pending for the delivered
+revision via local validation or recovery after explicit GitHub
+resumption. Public qualification remains separate under #23.
+
 ## Flexible receptor cookbook — 2026-12-28
 
 The skipped Forgejo batch from `a56d430` fixes the [crystal comparison](../dynamics_and_msm.md#two-crystal-poses-at-a-fixed-aromatic-site--protocol-2026-12-28)

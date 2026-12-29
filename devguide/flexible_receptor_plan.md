@@ -374,9 +374,11 @@ and a missing observation. Test a short trace with all three events and
 verify the counts and co-occurrences by independent inspection.
 
 Deliver a time series and spatial distributions with assessed intervals.
-Keep trajectory order and block uncertainty. Solvent-mediated features
-need retained waters and a dedicated protocol. Neither hydration nor
-observed ligand contacts can be inferred from the projected 187L protein.
+Keep trajectory order and block uncertainty. The [hydration study](hydration_design_plan.md)
+requires retained waters. Its [analytical exercise](../docs/content/cookbook/water_bridge_exchange.ipynb)
+separates changes in water identity from changes in a directed path.
+The projected 187L protein cannot establish either hydration or
+observed ligand contacts.
 
 ## Delivery and ownership
 

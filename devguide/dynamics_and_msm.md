@@ -489,7 +489,8 @@ distances. It does not rerun the original molecular simulation.
 
 ### Reproduce the crystal contrast
 
-Use the checkout containing the published table and [local test limits](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#flexible-receptor-cookbook--2026-12-28).
+Use the [source revision containing the table and original replay helper](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/0d16263b1bf4082d34c82bfd33466c62564e1deb)
+and [local test limits](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#flexible-receptor-cookbook--2026-12-28).
 The offline test needs only the development environment and checkout.
 The preparation and capture steps additionally use the [shared PHMT root](validation_collection.md#shared-validation-data-on-ixtlilton)
 on Ixtlilton. Use a fresh [scratch directory](validation_collection.md#run-scratch-and-cleanup).

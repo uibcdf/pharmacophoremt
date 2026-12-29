@@ -276,12 +276,14 @@ for l_indices in lig_feats['aromatic ring']:
 
 #### 3.1.3 Water-Mediated Interactions
 
-**Why it matters:** Conserved structural water molecules that bridge ligand-protein HB interactions are a real pharmacophoric feature in many targets (e.g., serine proteases, kinases). They must be detected in the input crystal structure, not ignored.
-
-**Requirements:**
-- Identify water molecules in the binding site (within `hb_dist_max` of both the ligand and the receptor simultaneously).
-- If a water acts as a bridge (accepts HB from ligand, donates to receptor, or vice versa), add an `HBAcceptorSphere` or `HBDonorSphere` at the water oxygen position, flagged as `water_mediated=True` in provenance metadata.
-- Expose a parameter `include_water_bridges=True`.
+The [hydration study](hydration_design_plan.md) supersedes the original
+proposal to place a feature automatically at each bridging oxygen.
+Require a same-structure path with explicit donor and acceptor directions.
+Record unresolved directions for crystal waters lacking hydrogen evidence.
+Keep the observed ligand feature and the proposed replacement separate.
+The [control](../docs/content/validation/water_bridge_exchange.md) uses
+MolSysMT paths in a cookbook. There is no public `include_water_bridges`
+option. Qualify a solvated complex before choosing an interface.
 
 #### 3.1.4 Excluded Volume Generation
 
@@ -673,7 +675,7 @@ vs.to_csv(path)            # CSV for spreadsheet analysis
 | 25 | Add protonation state assignment (`prepare_ligand`) | 1.1 | Feature correctness |
 | 26 | Add tautomer enumeration | 1.2 | Feature correctness |
 | 27 | Implement cation-pi in `ComplexBasedModeler` | 3.1.2 | Completeness |
-| 28 | Implement water-mediated interactions | 3.1.3 | Accuracy in crystal structures |
+| 28 | Qualify directed water bridges and test alternatives | 3.1.3 | Compare observed and proposed contacts |
 | 29 | Automatic pocket detection (fallback sphere) | 3.3.1 | Structure-based usability |
 | 30 | Add `Pharmacophore.similarity()` and `merge()` | 4.5 | Model comparison |
 | 31 | Hit clustering | 7.2 | Post-screening analysis |

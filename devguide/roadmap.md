@@ -34,6 +34,16 @@ measure [elastic coverage of supported basins](flexible_receptor_plan.md#can-ela
 Evaluate [compression and screening selection](flexible_receptor_plan.md#compression-and-selection)
 under their own criteria.
 
+For a bound ligand, the [hydration study](hydration_design_plan.md)
+asks which contacts an extension would have to reproduce. The
+[exchange control](../docs/content/validation/water_bridge_exchange.md)
+separates occupancy, direct ligand contacts and complete paths. The
+[galectin-3 review](pending_proposals/water_bridge_observations.md#galectin-inputs)
+identifies two preparation checks. Next verify directed contacts in
+a continuous solvated trace under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203).
+Compare retaining, replacing and reorganizing waters before testing
+any effect on affinity.
+
 Continue assay qualification, provider-owned collections, measured reuse and
 installed delivery under their existing criteria. These priorities reserve
 no version or release date.

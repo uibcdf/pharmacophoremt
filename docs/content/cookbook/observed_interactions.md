@@ -7,6 +7,10 @@ The current extraction supports hydrophobic contacts, hydrogen bonds and
 [ionic contacts](ionic_interactions.md) and
 [pi-pi/cation-pi contacts](aromatic_interactions.md).
 
+For water-mediated contacts, [trace each leg of the bridge](water_bridge_exchange.ipynb).
+The observed model describes the ligand contact. A complete path also
+requires the remaining hydrogen bonds in that same structure.
+
 ## Executable example
 
 Two propane fragments provide an analytical ligand–partner contact. Replace

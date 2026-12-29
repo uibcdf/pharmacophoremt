@@ -10,6 +10,9 @@ states? Does selecting pharmacophores from those states improve screening?**
 Begin with molecular dynamics (MD) of a receptor without ligand. A
 separate study can ask the same kinetic question about observed
 interactions in a complex.
+The [hydration study](hydration_design_plan.md#connection-to-pharmacophore-states)
+compares the same bound intervals with and without directed water paths.
+Exclude water identities and proposed ligand changes from the state labels.
 
 ## Which space defines the states?
 

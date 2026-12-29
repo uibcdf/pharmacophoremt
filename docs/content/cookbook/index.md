@@ -15,6 +15,13 @@ coverage before selecting a recipe.
 Use the [worked cases](../showcase/index.md) to choose by molecular system
 or to find the corresponding validation and benchmark records.
 
+[Does a water bridge survive molecular exchange?](water_bridge_exchange.ipynb)
+Follow two explicit waters through nine synthetic structures. Find the
+case where one replacement would have to both accept and donate a
+hydrogen bond. You can run the example offline.
+Then [check the input files for a real solvated complex](galectin_water_inputs.md).
+Identify the missing chemical information in a galectin-3 example.
+
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
 
@@ -71,6 +78,8 @@ every later provider version.
 
 reference_ligand
 observed_interactions
+water_bridge_exchange
+galectin_water_inputs
 ionic_interactions
 aromatic_interactions
 interaction_composition
@@ -134,6 +143,7 @@ eralpha_input_audit
 | Explain a receptor change at fixed positions | [187L clearance](lysozyme_elastic_probes.ipynb) starts from measured distances. [Crystal poses](lysozyme_crystal_contrast.ipynb) uses `Pharmacophore`, `InteractionSite` and `PoseEvaluator`. |
 | Build from one prepared reference ligand | [Reference ligand](reference_ligand.md): `get_features()`, `from_ligand()` |
 | Build from observed ligand–receptor interactions | [Observed interactions](observed_interactions.md): `from_interactions()` |
+| Trace a path through one or two waters | [Water exchange](water_bridge_exchange.ipynb) distinguishes site occupancy, ligand contacts and complete bridges. |
 | Build charge sites from observed ionic contacts | [Ionic observations](ionic_interactions.md): shared charge recognition, `from_interactions()`, persistence and independent exclusions |
 | Build ring or charge sites from pi-pi/cation-pi observations | [Aromatic observations](aromatic_interactions.md): selectable native profiles, orientation controls, explicit participant mapping and method credits |
 | Combine independently observed interaction families | [Joint hypotheses](interaction_composition.md): `from_interaction_collection()`, `compose_pharmacophores()`, labeled evidence and explicit participant reuse |
