@@ -15,6 +15,31 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## FKBP51 methyl comparison — 2026-12-29
+
+The skipped Forgejo batch from `0c450fe` includes protocol
+`46857bf`, the [structural study](../archive/fkbp51_methyl_water.md#measured-comparison)
+and the [offline lesson](../../docs/content/cookbook/fkbp51_methyl_water.ipynb).
+Both unit policies produced identical measurements and independent
+summaries. Checked 48 protein fits, the two nearest waters at both
+sites, and 274 density samples per policy. No public API, runtime
+dependency or installed behavior changed.
+
+The 347 selected tests passed, including the [previous 340](#concanavalin-a-water-retention--2026-12-29)
+and [seven new guards](../../devtools/tests/scientific/test_fkbp51_methyl_water.py).
+Executed the notebook via local IPC. Inspected its figure and
+compared the saved PNG with the validation page asset. The clean
+Sphinx build used `-W`, stored notebook outputs and cached Conda
+extensions. Checked links on 21 rendered pages, report and evidence
+archive tests, indexes, Ruff and whitespace.
+
+Used Linux, Python 3.14.10 in `MolI_dev@3.14`. Optional beartype
+was absent. Serial work used CPU 18, one numerical thread, nice
+19, idle I/O, address space 6 GiB per process, CPU 600/630 s,
+wall 720 s and no core dumps. Exact-head CI remains pending
+until explicit GitHub resumption. Use the recovery routes below.
+Full source, installed and release gates remain separate.
+
 ## Concanavalin A water retention — 2026-12-29
 
 The skipped Forgejo batch from `3980a88` includes protocol

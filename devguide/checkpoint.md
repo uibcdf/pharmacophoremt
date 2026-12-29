@@ -58,9 +58,19 @@ The [measurements](archive/cona_water_retention.md#measured-comparison)
 and [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#concanavalin-a-water-retention--2026-12-29)
 separate path retention from positional overlap in two crystals.
 
-**Next hydration step.** [Check the FKBP51 series](hydration_design_plan.md#delivery-sequence).
-Map the stereocenters of 7APT and 7APS before treating them as
-a pair for displacement by a methyl group without a new acceptor.
+The [FKBP51 lesson](../docs/content/cookbook/fkbp51_methyl_water.ipynb)
+finds a methyl at 2.50–2.52 Å from the 7APQ water. In 7APW,
+a nearby water enters the larger sphere but loses the two-water
+path to Gln85 at 3.5 Å. The [record](archive/fkbp51_methyl_water.md#measured-comparison)
+separates the minor ligand conflict, the additional CCD bond
+change in 7APS and the [recognition question](https://git.uibcdf.org/MolI/molsysmt/issues/822).
+The [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fkbp51-methyl-comparison--2026-12-29)
+cover both unit policies, maps and neighboring waters.
+
+**Next hydration step.** [Compare the three crystal outcomes](hydration_design_plan.md#delivery-sequence)
+with the galectin interval using the saved records. Identify
+where a site label alone changes the interpretation before
+choosing an explicit-solvent pair.
 
 ## Flexible receptor cookbook — 2026-12-28
 

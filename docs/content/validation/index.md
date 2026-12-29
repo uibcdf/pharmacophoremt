@@ -21,6 +21,7 @@ They do not rerun scientific calculations.
 | Ligand extension | [Can one acceptor replace the Arg144 water?](galectin_ligand_extension.md) | An amide reaches the target but fails the combined geometry test. A methyl ether leaves space for the original waters. |
 | Hsp90α co-crystals | [Can a nitrile take the place of a water?](hsp90_water_replacement.md) | Two nitriles occupy the original site. Both approach Asn51 at an angle that fails a 120° filter. |
 | Concanavalin A and two sugars | [Can a water move and still bridge a sugar?](cona_water_retention.md) | Four modified sugars keep the water contact. A positional test depends on the alignment. |
+| FKBP51 and two methyl pairs | [Can a methyl push water aside without taking its place?](fkbp51_methyl_water.md) | An added carbon approaches the original oxygen. The position of a nearby water makes the result sensitive to the site radius. |
 | Receptor flexibility | [How does a receptor model change as the protein moves?](flexible_receptors.md) | On 187L all five centers clear the local exclusions. Two clear the whole protein in the reference, two MD frames and all elastic proposals. |
 | Crystal pose contrast | [Which cavity conformation admits the longer tail?](lysozyme_receptor_poses.md#which-crystal-conformation-admits-the-longer-tail) | All six pose tests assign the aromatic ring. Val111 blocks the longer tail in two structures. |
 | Fixed poses from BindingMT | [Which saved 181L poses match the aromatic site?](181l_pose_annotations.md) | The first match preserved all 13 first-pose benzene recoveries and made no selection in the other job. |
@@ -85,6 +86,7 @@ galectin_hydration_sites
 galectin_ligand_extension
 hsp90_water_replacement
 cona_water_retention
+fkbp51_methyl_water
 181l_pose_annotations
 5x72_first_match
 cdk2_pose_inspection

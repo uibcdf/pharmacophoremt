@@ -6,7 +6,9 @@ complex with a timed trace. The [analytical control](../docs/content/validation/
 [galectin-3 structural pilot](../docs/content/validation/galectin_water_paths.md),
 [continuous interval](../docs/content/validation/galectin_contact_series.md)
 and [hydration map comparison](../docs/content/validation/galectin_hydration_sites.md)
-are complete. The design, kinetic and affinity studies below are proposals.
+are complete. The [three crystal comparisons](#delivery-sequence)
+test separate structural hypotheses. Prospective design, kinetic
+and affinity studies remain proposals.
 
 **Can a chemically accessible extension of a bound ligand reproduce the
 contacts that exchanging waters make with the protein?** Keep the parent
@@ -256,15 +258,28 @@ even when the kinetic model fails.
    contacts separately. Keep both terminal atom names for Arg228
    and record the group criterion. A missed site can coexist
    with a complete bridge.
-7. **Next.** The [FKBP51 series](https://doi.org/10.1039/D1SC04638A)
-   reports displacement by a methyl group without replacing water
-   by a new polar feature. Compare compound 1 in [7APT](https://www.rcsb.org/structure/7APT)
-   with its reported S-methyl analogue in [7APS](https://www.rcsb.org/structure/7APS).
-   Inspect mapped chirality and the deposited chemistry first.
-   The entry titles use different descriptors at position 5.
-   Treat [7APQ](https://www.rcsb.org/structure/7APQ) and
-   [7APW](https://www.rcsb.org/structure/7APW) as a second possible
-   check of the substitution. These are literature candidates.
+7. The [FKBP51 comparison](archive/fkbp51_methyl_water.md#measured-comparison)
+   under [#209](https://git.uibcdf.org/MolI/pharmacophoremt/issues/209) checks the
+   [reported methyl effect](https://doi.org/10.1039/D1SC04638A).
+   The [lesson](../docs/content/cookbook/fkbp51_methyl_water.ipynb) uses
+   7APQ and 7APW as the cleaner chemical pair. Account for the
+   minority ligand conflict. The added methyl approaches the
+   original oxygen within 2.53 Å. The next water lies outside
+   1.2 Å but inside 1.6 Å. The water path to Gln85 changes.
+   7APT and 7APS keep the mapped stereochemistry but have an
+   additional CCD bond-order change. Keep both copies, including
+   the neighboring chain's waters. Record a short carbon contact
+   separately from hydrophobic recognition. [MolSysMT #822](https://git.uibcdf.org/MolI/molsysmt/issues/822)
+   discusses a separate opt-in profile.
+8. **Next.** Build a common comparison of the three crystal cases
+   and the timed galectin control before choosing a public API.
+   Reuse the measured records. Show the original partners, nearest
+   water, full path, short contact with the proposed atom, direct
+   roles, alternate-position conflicts and sensitivity to fit and
+   thresholds. Test how often relying on the site alone would
+   change the interpretation. Preserve unknowns and distinguish
+   crystal comparisons from MD frames. Use this comparison to
+   choose a matched parent and derivative for the dynamic test.
    For every new case record prior knowledge, rights, registration,
    negative controls and missing data. Keep the later pose comparison
    with [BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129) distinct from observing a

@@ -37,6 +37,8 @@ Check the original bridge, inspect electron density and find the
 criterion that rejects both nitrile contacts.
 Then [follow a water that stays in concanavalin A](cona_water_retention.ipynb).
 See how a different protein alignment can hide a bridge.
+[Compare two FKBP51 methyl pairs](fkbp51_methyl_water.ipynb) to
+find a short contact even when a feature misses the water center.
 
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
@@ -102,6 +104,7 @@ galectin_hydration_sites
 galectin_ligand_extension
 hsp90_water_replacement
 cona_water_retention
+fkbp51_methyl_water
 ionic_interactions
 aromatic_interactions
 interaction_composition
@@ -172,6 +175,7 @@ eralpha_input_audit
 | Test an acceptor at a water position | [Ligand extension](galectin_ligand_extension.ipynb) checks two simultaneous contacts, alternative waters and steric overlap. |
 | Compare a proposed water replacement with a measured pose | [Hsp90 crystals](hsp90_water_replacement.ipynb) test a nitrile against one water site and track the neighboring site. |
 | Decide if a shifted water still mediates a contact | [Concanavalin A and two sugars](cona_water_retention.ipynb) separate pocket alignment, water position and shared partners. |
+| Test whether a new methyl crowds an original water site | [Two FKBP51 pairs](fkbp51_methyl_water.ipynb) show the effect of site radius, ligand alternatives and chemical recognition. |
 | Build charge sites from observed ionic contacts | [Ionic observations](ionic_interactions.md): shared charge recognition, `from_interactions()`, persistence and independent exclusions |
 | Build ring or charge sites from pi-pi/cation-pi observations | [Aromatic observations](aromatic_interactions.md): selectable native profiles, orientation controls, explicit participant mapping and method credits |
 | Combine independently observed interaction families | [Joint hypotheses](interaction_composition.md): `from_interaction_collection()`, `compose_pharmacophores()`, labeled evidence and explicit participant reuse |

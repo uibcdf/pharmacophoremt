@@ -56,9 +56,12 @@ the proposed direction cutoff. A second water keeps its partners.
 In [concanavalin A](../docs/content/validation/cona_water_retention.md)
 the bridge survives a sugar extension in all four pockets.
 The alignment changes how often the water falls inside the
-original sphere. Next check the stereochemical mapping of
-7APT and 7APS in FKBP51 before testing whether a methyl
-group displaces a water without a new polar contact. Keep the
+original sphere. In [FKBP51](../docs/content/validation/fkbp51_methyl_water.md)
+a methyl approaches the original oxygen from outside the
+feature sphere. The closest water loses the path to Gln85 in
+7APW. Next compare these results with the timed galectin
+interval using separate fields for position, contacts,
+chemical roles and ambiguity. Keep the
 [structural controls](hydration_design_plan.md#delivery-sequence)
 separate from design and energetic attribution. Pose generation belongs to
 [BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129). Affinity and kinetics need
