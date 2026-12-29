@@ -15,6 +15,37 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Flexible receptor cookbook — 2026-12-28
+
+The skipped Forgejo batch from `a56d430` fixes the [crystal comparison](../dynamics_and_msm.md#two-crystal-poses-at-a-fixed-aromatic-site--protocol-2026-12-28)
+in `da7c8b3` before evaluating either pose. It adds the [results and replay](../dynamics_and_msm.md#crystal-contrast-result--2026-12-28),
+[portable data](../../tests/data/flexible_receptor/README.md) and two
+[worked examples](../validation_collection.md#keep-worked-examples-with-the-evidence)
+under [PHMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194).
+The initial alternate-selection failure and correction are recorded
+under [MolSysMT #808](https://git.uibcdf.org/MolI/molsysmt/issues/808).
+There are no changes to the installed API, dependencies or scoring.
+
+Python 3.14.10 in `MolI_dev@3.14` imported the editable source. The
+extractor reproduced all three files. Local Jupyter kernels required
+socket access. Both notebooks executed with fresh kernels. The [guard](../../devtools/tests/scientific/test_flexible_cookbook.py)
+replayed code cells without kernels and compared their saved text,
+including both length policies for the crystal test. All 182 selected
+tests passed. These cover the four new checks and the 178 cases
+[listed below](#187l-clearance--2026-12-28). Strict serial Sphinx
+HTML used the saved outputs with cached Conda extensions on a temporary
+`PYTHONPATH`. No shared environment was changed.
+
+Local verification includes the reporting and archive tests, index,
+Ruff, local links, rendered pages and whitespace. Checks ran serially
+with CPU 18, one numerical thread, nice 19, idle I/O, 6 GiB address
+space per process, 600/630 s CPU, 720 s wall timeout per command and
+no core dumps. Swap use and memory pressure were zero at preflight.
+Optional beartype was absent. Full source and installed checks remain
+due on the delivered revision via authorized local validation or
+recovery after explicit GitHub resumption. Release evidence remains
+separate under #23.
+
 ## 187L clearance — 2026-12-28
 
 The skipped Forgejo batch from `d7291bf` adds the

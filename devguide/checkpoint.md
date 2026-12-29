@@ -4,6 +4,23 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Flexible receptor cookbook — 2026-12-28
+
+The [crystal exercise](../docs/content/cookbook/lysozyme_crystal_contrast.ipynb)
+and [187L exercise](../docs/content/cookbook/lysozyme_elastic_probes.ipynb)
+run from the checkout. The [crystal contrast](dynamics_and_msm.md#crystal-contrast-result--2026-12-28)
+holds the disk and two poses fixed. Benzene passes throughout. Two
+Val111 clashes veto n-hexylbenzene in 4W52 A and 4W59 B. It fits
+4W59 A. [Verification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#flexible-receptor-cookbook--2026-12-28)
+includes replay of saved notebook outputs and both unit policies.
+The outcome concerns these poses. Solvent access and binding remain
+unresolved.
+
+**Next receptor step.** Execute the [shared-exclusion control](flexible_receptor_plan.md#two-faces-with-shared-exclusions).
+Choose an independently supported stable site before expanding the
+ensemble. Keep a [worked example](validation_collection.md#keep-worked-examples-with-the-evidence)
+with the scientific evidence.
+
 ## Whole-protein clearance on 187L — 2026-12-28
 
 The [validation case](../docs/content/validation/flexible_receptors.md#does-the-rest-of-the-protein-leave-these-points-clear)
@@ -15,10 +32,6 @@ reproduces an earlier proposal. The [checks](pending_bugs/full_ci_routes_and_ski
 cover two unit policies and an independent readback. Keep the 35 local
 exclusions in the saved models distinct from the whole-protein diagnostic.
 No pose, opening, kinetic or enrichment claim follows.
-
-**Next receptor step.** [Qualify the mapped contrast](flexible_receptor_plan.md#b-qualify-a-contrast-before-sampling-more-structures).
-Assess 4W52 and 4W59 for independent evidence and a placed control.
-Carry the 187L obstructions forward before expanding the ensemble.
 
 ## Pharmacophore state trajectories — 2026-12-28
 

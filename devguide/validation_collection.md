@@ -139,6 +139,23 @@ record the affected paths and the verification of the retained evidence
 alongside the original inventory. Keep active or owner-managed environments
 and caches on their own lifecycle.
 
+## Keep worked examples with the evidence
+
+When a benchmark or regression illustrates a scientific decision, preserve
+a runnable tutorial or cookbook exercise. Start with the question and
+a prediction. Include a positive and a failure, trace each outcome back
+to atoms or features, and give the reader a change to try. Prefer small,
+redistributable inputs that run from the checkout. For a large or
+restricted run, teach the analysis on a portable projection and identify
+the upstream steps that it omits.
+
+Link the exercise, validation page and original evidence in both directions.
+Index the example by task and molecular system. Execute the example and
+check the measured decisions in the relevant scientific tests. Revisit
+the lesson when the underlying protocol changes. The [187L exercise](../docs/content/cookbook/lysozyme_elastic_probes.ipynb)
+starts at measured distances. The [crystal exercise](../docs/content/cookbook/lysozyme_crystal_contrast.ipynb)
+runs the native evaluator on saved coordinates.
+
 ## Reproducibility and result history
 
 Every case follows the template. It links original data URLs, acquisition dates,

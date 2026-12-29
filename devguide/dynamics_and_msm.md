@@ -369,10 +369,9 @@ provider, sampling, alignment, projection or clearance rule changes.
 
 ### Next experiment
 
-Assess whether 4W52 and 4W59 can supply a [mapped contrast](flexible_receptor_plan.md#b-qualify-a-contrast-before-sampling-more-structures)
-with independent evidence and a fixed placed control. Keep the 187L
-obstructions and duplicate proposal as regressions. Check compatibility
-within one member before expanding elastic or MD sampling.
+The [fixed crystal test](#crystal-contrast-result--2026-12-28) supplies
+a mapped contrast. Keep the 187L obstructions and duplicate proposal as
+regressions. A stable site still needs separate evidence.
 
 ## Two crystal poses at a fixed aromatic site — protocol 2026-12-28
 
@@ -423,6 +422,108 @@ The positive site is a disk. The preceding sphere containment diagnostic
 does not apply directly. A passing pose supplies a witness for that
 structure. A veto concerns only that placement. The benzene control
 does not replace a second experimentally stable site.
+
+## Crystal contrast result — 2026-12-28
+
+[PHMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+· [Fixed protocol](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/da7c8b3b45192fe83e49419e0329597d9fe6cd1a/devguide/dynamics_and_msm.md#two-crystal-poses-at-a-fixed-aromatic-site--protocol-2026-12-28)
+· [Six decisions](evidence/l99a_crystal_contrast_20261228.csv)
+· [Executable cookbook](../docs/content/cookbook/lysozyme_crystal_contrast.ipynb)
+· [Interpretation](../docs/content/validation/lysozyme_receptor_poses.md#which-crystal-conformation-admits-the-longer-tail)
+
+**Use these coordinates as a mapped pose contrast.** All six pairs
+assigned the aromatic disk. BNZ matched every receptor. 3GZ matched
+4W59 A. In 4W52 A and 4W59 B, CAA clashed with Val111 CG2 and CAG
+with Val111 CB. The minimum 3GZ distances in those two rejections
+were 0.114102 and 0.110775 nm. In 4W59 A the minimum was 0.344142 nm.
+The 35 exclusions and all observed protein heavy atoms agreed on the
+atom pairs. The 4W59 A and B helix Cα RMSDs to 4W52 A were respectively
+2.621 and 0.169 Å after the common core fit. A change of the selected
+alternate in one deposit suffices to change the 3GZ decision.
+
+The [independent structural assignment](https://doi.org/10.1073/pnas.1500806112)
+concerns cavity geometry. In 4W59 the F-helix alternatives used here
+carry 0.70 and 0.30 occupancies. Only 3GZ A is the observed ligand pose.
+The transfer to B is a counterfactual placement. We did not infer
+solution populations, association routes, activity, affinity or
+screening gains. Previous inspection of these structures limits their
+use to development. There was no search or selection by rank. An
+independently supported stable site is still required under [B](flexible_receptor_plan.md#b-qualify-a-contrast-before-sampling-more-structures).
+
+### Inputs and checks for the two poses
+
+The [case inputs](../tests/data/flexible_receptor/README.md) are derived
+from the [2026-12-04 archive](receptor_ensemble_screening.md#deposited-poses-across-receptor-states--2026-12-04).
+Its manifest covers the original mmCIF records, 181L reference, ordered
+site keys, old queries and the remaining fit panel. The [extractor](../devtools/prepare_l99a_contrast.py)
+checked all 31 files, used MolSysMT for alternate selection and fitting,
+and independently verified every selected position against the mmCIF.
+We verified both neutral carbon skeletons against the deposited bonds
+and names. The primary site coordinates agreed with the earlier
+queries within 1e-9 nm. The same transform moves each ligand with its
+source protein. Retain 1,287 observed heavy atoms for 4W52 and 1,295
+for each 4W59 alternative. No hydrogen placement was needed.
+
+An initial integer list of group IDs selected zero atoms. The original
+coordinate comparison rejected that B attempt before evaluation.
+Using string labels returned the intended 59 atoms. The extractor
+requires that count and compares to the deposited alternate records.
+[MolSysMT #808](https://git.uibcdf.org/MolI/molsysmt/issues/808)
+has the reproduction. The second successful extraction reproduced
+the three small input files byte for byte.
+
+The [scientific guard](../devtools/tests/scientific/test_flexible_cookbook.py)
+checks the file digests, replays both notebooks and checks the crystal
+results in nm and angstrom standard units. The two poses were each
+tested against the same three receptors before and after a common 90°
+rotation around z and translation by (0.6, −0.4, 0.9) nm. The disk
+normal was rotated with the coordinates. Reopening the three native
+models and changing coordinates preserved all decisions, assigned atom
+sets and clash identities. Independent ring planes, center distances
+and direct protein–ligand distances agreed. The two unit policies gave
+the same CSV bytes with SHA-256
+`970f8d94de6171d370778adc2ffcf7963a528341d8a621aeee193159c8cc1f7a`.
+The [187L notebook](../docs/content/cookbook/lysozyme_elastic_probes.ipynb)
+recomputes the earlier 85 pairs of decisions from their measured
+distances. It does not rerun the original molecular simulation.
+
+### Reproduce the crystal contrast
+
+Use the checkout containing the published table and [local test limits](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#flexible-receptor-cookbook--2026-12-28).
+The offline test needs only the development environment and checkout.
+The preparation and capture steps additionally use the [shared PHMT root](validation_collection.md#shared-validation-data-on-ixtlilton)
+on Ixtlilton. Use a fresh [scratch directory](validation_collection.md#run-scratch-and-cleanup).
+The case directory is `phmt-l99a-contrast-20261228.VcvHb1eH/`.
+Its 19 manifest entries verified. See the scripts and execution versions
+in that directory. Use the source digests in `source.sha256` with
+PHMT parent `da7c8b3b45192fe83e49419e0329597d9fe6cd1a` and
+MolSysMT `950998d1e4703c7ba29ae48ba357726a6b30ad0e`.
+The MolSysMT extension SHA-256 was
+`baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+Both editable version strings predate these revisions.
+
+```bash
+python -m pytest --receptor=llm devtools/tests/scientific/test_flexible_cookbook.py
+data=/fast_data_2/MolI/pharmacophoremt/local_data
+run="$data/phmt-l99a-contrast-20261228.VcvHb1eH"
+(cd "$run" && echo "4b8f0ca79dcbf3c34438781209662f507cbc7323cb40f34cf18da8b2861bb425  SHA256SUMS" | sha256sum -c - && sha256sum --quiet -c SHA256SUMS)
+sha256sum -c "$run/source.sha256"
+work=$(mktemp -d)
+python -B -m devtools.prepare_l99a_contrast "$data/phmt-l99a-state-challenge-20261204" "$work/extracted"
+for f in protein.csv poses.json transforms.json; do
+    cmp "$work/extracted/$f" "tests/data/flexible_receptor/$f"
+done
+PYTHONPATH="$PWD" python -B "$run/capture.py" "$work/replay"
+for unit in nm angstrom; do
+    cmp "$work/replay/$unit/contrast.csv" devguide/evidence/l99a_crystal_contrast_20261228.csv
+done
+```
+
+Each capture under `runs/<unit>/` contains the three native queries,
+full pose reports, table and Ackredit output (eight items, twelve uses).
+The data and literature citations above are separate from this capture.
+Repeat under a new run identity after any input, model, provider, fit,
+unit, atom-map or evaluation change. These are geometric controls only.
 
 ## Literature and implementation choices — 2026-12-27
 

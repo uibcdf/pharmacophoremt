@@ -28,6 +28,38 @@ question. Can the same receptor-specific queries explain poses that
 are already placed? Eight of the nine poses with a verified geometry
 binding passed. One para-xylene pose missed the aromatic disk.
 
+## Which crystal conformation admits the longer tail?
+
+[Run the cookbook](../cookbook/lysozyme_crystal_contrast.ipynb) with
+the small inputs in the checkout. This test holds the 181L aromatic
+disk and the two deposited poses fixed. It changes only the receptor
+exclusion positions. [4W52](https://www.rcsb.org/structure/4W52)
+supplies benzene and [4W59](https://www.rcsb.org/structure/4W59)
+supplies n-hexylbenzene. The alternate identifiers in the table
+refer to the protein. Both crystals use chain A.
+
+| Receptor | F-helix RMSD to 4W52 A (Å) | Benzene | n-Hexylbenzene | Closest protein atom to n-hexylbenzene (Å) |
+| --- | ---: | --- | --- | --- |
+| 4W52 A | 0.000 | Pass | 2 clashes | Val111 CG2, 1.141 |
+| 4W59 A | 2.621 | Pass | Pass | Leu118 CD2, 3.441 |
+| 4W59 B | 0.169 | Pass | 2 clashes | Val111 CG2, 1.108 |
+
+All six evaluations assign the required aromatic feature. Two carbons
+of the longer tail approach Val111 CG2 and CB within the 1.2 Å exclusion
+radius in both smaller cavities. The other observed protein heavy atoms
+add no clashes. A common rotation and translation preserve the decisions.
+
+[Merski et al.](https://doi.org/10.1073/pnas.1500806112) describe both
+conformations in 4W59. The same deposit gives different results depending
+on the selected coordinates. The 0.70 and 0.30 crystal occupancies are
+not solution populations. The comparison tests these two placements.
+It cannot establish how a ligand enters the cavity or predict its affinity.
+
+The [measurement record](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/dynamics_and_msm.md#crystal-contrast-result--2026-12-28)
+links the original inputs, alignment and all six results. For the
+complementary question of how an individual pharmacophore point moves,
+see [187L](flexible_receptors.md).
+
 ## Polar cavity pilot
 
 The geometric query uses the protein heavy-atom coordinates of `1LGU`

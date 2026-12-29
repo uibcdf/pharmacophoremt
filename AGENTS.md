@@ -130,6 +130,10 @@ receipts instead of accumulating execution history in the checkpoint. Keep the
 roadmap and owning workstream/report consistent with the implemented state and
 the accepted mature-0.x plan; preserve earlier evidence and run identities.
 
+When adding or extending a benchmark or scientific control, prefer preserving
+the useful example in a runnable tutorial or cookbook recipe. Link the
+evidence and tests through the [worked-example workflow](devguide/validation_collection.md#keep-worked-examples-with-the-evidence).
+
 ## MolSysViewer addon boundary
 
 In MolSysViewer's Studio/Add-ons card, PharmacophoreMT owns its registered

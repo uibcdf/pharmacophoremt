@@ -16,8 +16,8 @@ can stop here without supplying any ligand or running docking.
 
 | Question | What we have | Decision still to make |
 | --- | --- | --- |
-| Can we repeat the same construction? | [187L](dynamics_and_msm.md#whole-protein-clearance-and-signed-modes--2026-12-28) retains five locally clear centers per structure. Two clear the whole protein, including on three signed ANM paths. | Can the same diagnostics identify a genuine change of compatibility on a mapped pair? |
-| Can we distinguish compatible states? | The [analytical control](receptor_ensemble_screening.md#declared-analytical-control) catches an impossible combination. The [prepared crystals](receptor_ensemble_screening.md#prepared-crystals-and-development-ligand-review--2026-12-01) have verified maps. | Can an independently chosen structural change explain a specific change in a placed pose? |
+| Can we repeat the same construction? | [187L](dynamics_and_msm.md#whole-protein-clearance-and-signed-modes--2026-12-28) retains five locally clear centers per structure. Two clear the whole protein, including on three signed ANM paths. | Which hypotheses survive on an independently stable site? |
+| Can we distinguish compatible states? | [Two crystal poses](dynamics_and_msm.md#crystal-contrast-result--2026-12-28) separate a stable benzene decision from two Val111 vetoes on n-hexylbenzene. | How often does the same rule imply a change where none is independently supported? |
 | Does flexibility improve screening? | In the [L99A comparison](receptor_ensemble_screening.md#paired-l99a-result--2026-12-01) both arms hit 4/4 binders and 14/15 assay nondetections. Both paired intervals included zero. | Can we recover more binders at the same false-positive rate and cost on unseen series? |
 
 Carry the [point clearance results](#a-check-each-point-against-the-whole-protein)
@@ -52,7 +52,7 @@ are controls. The later roles require independent admission. The
 | Synthetic models with known states | [Crossed chemical and steric patterns](pharmacophore_space.md#synthetic-examples-with-known-answers) and [ordered strings](pending_proposals/pharmacophore_state_trajectory.md) | Recover the expected comparisons and counts without molecular labels. |
 | Rigid negative control | Start with identical copies and rigid transformations of a prepared receptor. An independently supported stable real site remains to be selected. | Recover one model after fitting. Quantify any false changes on the stable site at the declared resolution. |
 | T4 lysozyme L99A | 181L site definition and mapped 187L geometry. Independent ligand-free MD is still needed. | Reproduce A. Preserve ligand history and separate preparations. |
-| Known opening and closing | Assess 4W52 and 4W59 under B. Physical access remains unresolved. | Require independent evidence for the structural change and a compatible placed control before calling this an opening. |
+| Known cavity conformations | 4W52 A and 4W59 A/B meet the [placed-pose contrast](dynamics_and_msm.md#crystal-contrast-result--2026-12-28). Physical access remains unresolved. | Retain the alternate labels. Use separate evidence for a route to the exterior. |
 | Multiple conformational basins | Select a site with independent MD replicas and supported protein states. | Withhold protein labels during pharmacophore assignment. Compare partitions at the same held-out times, allowing either to have fewer states. |
 | Screening and replication | New assay panel with reviewed positives and negatives. Reserve a second site with different chemistry. | Check series independence, statistical precision and applicable budgets under D. Keep the inspected L99A panel in development. |
 
@@ -109,11 +109,16 @@ exterior and binding each require other evidence.
 
 ## B. Qualify a contrast before sampling more structures
 
-**Next experiment.** Check whether 4W52 and 4W59 can supply the independent
-contrast below. Keep the 187L failures visible. Before generating more
-proposals, check whether a required sphere is completely blocked in the
-proposed reference or its comparison partner. Report such a geometric
-incompatibility separately from a failure to find a matching ligand.
+**Partially measured on 2026-12-28.** In the [crystal exercise](../docs/content/cookbook/lysozyme_crystal_contrast.ipynb)
+the same 3GZ pose fits 4W59 A and clashes with two Val111 atoms in both
+4W52 A and 4W59 B. A 90° rotation and translation preserve all six
+decisions. The smaller BNZ pose fits all three. A second site is needed
+to measure false changes in an independently stable receptor.
+
+**Next experiment.** Run the [two-face control](#two-faces-with-shared-exclusions)
+and define the independent stable-site controls before expanding
+sampling. Keep the 187L failures visible. For a required sphere, report
+total containment in an exclusion separately from a failed ligand search.
 
 - Keep the [same-structure test](../tests/test_public_receptor_generation.py).
   Include a pose whose features fit only one structure while clearance
@@ -124,12 +129,11 @@ incompatibility separately from a failure to find a matching ligand.
   reading PHMT scores. Require one complete match and a specific steric
   veto in the other member. Trace the veto to mapped atoms and repeat
   after a common rigid transform. Include a stable site as a control.
-- Assess 4W52 and 4W59 for eligibility first. Their [different exterior link counts](receptor_ensemble_screening.md#bindingmt-accessibility-controls--2026-11-30)
-  concern particular components and probes. They leave physical access
-  unresolved. Without independent evidence, retain them for mapping
-  and select a different pair. Keep an unknown path separate from a
-  closed path and from a pose clash. Never reject a pose solely because
-  exterior connectivity is unknown.
+- The [different exterior link counts](receptor_ensemble_screening.md#bindingmt-accessibility-controls--2026-11-30)
+  in 4W52 and 4W59 concern particular components and probes. They
+  leave physical access unresolved. Keep an unknown path separate from
+  a closed path and from a pose clash. Never reject a pose solely
+  because exterior connectivity is unknown.
 
 Proceed to a claim about opening only after the independent contrast
 and stable controls pass. If the evidence cannot distinguish the states,
@@ -352,8 +356,8 @@ design is proposed for review.
    upper bound below it argues against adoption for that use. Keep the
    baseline in either case and publish losses and null results.
 
-**Decisions still open.** Select the independent mapped pair, the second
-site, the ligand-free MD data and the assay panel. Fix the sampling
+**Decisions still open.** Select a stable control and an independent
+replication site, ligand-free MD and the assay panel. Fix the sampling
 budget and meaningful effect size for the intended use before starting
 the corresponding comparisons. These choices do not block A.
 

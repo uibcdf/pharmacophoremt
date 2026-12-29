@@ -7,6 +7,11 @@ The difference comes from three backbone oxygens outside the selected
 site. We can trace the result to individual atoms without docking a
 ligand.
 
+[Work through the 187L data](../cookbook/lysozyme_elastic_probes.ipynb)
+to reconstruct these decisions from the measured distances. Then
+[compare two fixed ligand poses](../cookbook/lysozyme_crystal_contrast.ipynb)
+in two crystals. Both exercises use files in the checkout.
+
 ## What changes within the selected site?
 
 On one preparation of 187L, all five reference points stayed within

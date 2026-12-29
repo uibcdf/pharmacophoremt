@@ -15,7 +15,17 @@ coverage before selecting a recipe.
 Use the [worked cases](../showcase/index.md) to choose by molecular system
 or to find the corresponding validation and benchmark records.
 
-The T4 lysozyme exercises follow one practical decision. Which five
+Two **flexible receptor** exercises run from a source checkout. You
+can also read their saved outputs.
+
+1. [Follow a projected point as the receptor moves](lysozyme_elastic_probes.ipynb).
+   Use the 187L elastic paths and MD frames to find a blocker outside
+   the site and compare a fixed point with a moving one.
+2. [Test the same ligand pose in different cavity conformations](lysozyme_crystal_contrast.ipynb).
+   Build three queries from two crystals, trace each rejected pose to
+   the protein atoms responsible and check the result after a rigid move.
+
+The next T4 lysozyme series follows one practical decision. Which five
 poses should you inspect for each ligand? Read the saved results or
 run each notebook with the development installation and its archived inputs.
 
@@ -93,6 +103,8 @@ observed_est_template
 observed_est_hydrogens
 observed_receptor_coverage
 prepared_eralpha_interface
+lysozyme_elastic_probes
+lysozyme_crystal_contrast
 lysozyme_pose_selection
 lysozyme_pose_diversity
 lysozyme_gln102
@@ -119,6 +131,7 @@ eralpha_input_audit
 
 | Task | Recipe and public tools |
 | --- | --- |
+| Explain a receptor change at fixed positions | [187L clearance](lysozyme_elastic_probes.ipynb) starts from measured distances. [Crystal poses](lysozyme_crystal_contrast.ipynb) uses `Pharmacophore`, `InteractionSite` and `PoseEvaluator`. |
 | Build from one prepared reference ligand | [Reference ligand](reference_ligand.md): `get_features()`, `from_ligand()` |
 | Build from observed ligand–receptor interactions | [Observed interactions](observed_interactions.md): `from_interactions()` |
 | Build charge sites from observed ionic contacts | [Ionic observations](ionic_interactions.md): shared charge recognition, `from_interactions()`, persistence and independent exclusions |
