@@ -6,8 +6,9 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Whole-protein clearance on 187L — 2026-12-28
 
-[Whole-protein checks](dynamics_and_msm.md#whole-protein-clearance-and-signed-modes--2026-12-28)
-leave two of five centers clear on every original model and every
+The [validation case](../docs/content/validation/flexible_receptors.md#does-the-rest-of-the-protein-leave-these-points-clear)
+and [measurement record](dynamics_and_msm.md#whole-protein-clearance-and-signed-modes--2026-12-28)
+show two of five centers clear on every original model and every
 signed displacement of modes 0, 2 and 5. The exclusions on Gly107 O
 and Phe114 O each contain an entire required sphere. One displacement
 reproduces an earlier proposal. The [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#187l-clearance--2026-12-28)

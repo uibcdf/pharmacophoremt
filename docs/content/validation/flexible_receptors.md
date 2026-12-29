@@ -1,11 +1,18 @@
 # How does a receptor model change as the protein moves?
 
-We repeated the comparison on **one preparation of 187L**. After
-aligning the site, all five reference points stayed within their
-corresponding 0.5 Å spheres and outside the 35 local exclusions on
-each of the four alternatives. The largest shift was 0.093 Å for
-the Leu84 probe. This answers a local geometry question. We did
-not test a molecule that spans those points.
+**Two of five projected acceptor centers clear the whole protein**
+on the 187L reference and every alternative we examined. Looking
+only at the 35 local heavy atoms would have left all five clear.
+The difference comes from three backbone oxygens outside the selected
+site. We can trace the result to individual atoms without docking a
+ligand.
+
+## What changes within the selected site?
+
+On one preparation of 187L, all five reference points stayed within
+their corresponding 0.5 Å spheres and outside the 35 local exclusions
+on each of the first four alternatives. The largest shift in this
+comparison was 0.093 Å for the Leu84 probe.
 
 [MolSysMT's protein projection](https://git.uibcdf.org/MolI/molsysmt/src/commit/cf41abf8ebc88d30859e352e81f9dbe2341a4d41/devguide/pending_proposals/mapped_187l_protein.md)
 preserves 2,637 protein atoms, including the hydrogens, with a mapped
@@ -35,14 +42,76 @@ The elastic samples use a prescribed Cα RMS displacement of 0.40 Å.
 All atoms, including hydrogens, follow the interpolated motion without
 relaxation. The MD trajectory spans only 0.02 ps and was simulated
 with para-xylene present. These conditions cannot establish which
-method samples more realistic conformations. Both series use the same
-radii as the original test, and both leave accessibility to the rest of
-the protein untested.
+method samples more realistic conformations.
 
 The [driver](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/b5762e229e5ee973675dc15b4d97e0e73bb018d0/devtools/compare_187l_receptors.py)
 and [results in nm](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/b5762e229e5ee973675dc15b4d97e0e73bb018d0/devguide/evidence/187l_common_receptor_20261227.csv)
 include fit residuals, internal changes and bond length checks.
 The earlier comparison below measured internal distances without a fit.
+
+## Does the rest of the protein leave these points clear?
+
+We checked each position against all 1,306 protein heavy atoms.
+For each atom we used the same 1.2 Å exclusion radius as in the local
+test. **Clearance** is the distance to the nearest heavy atom minus
+that radius. A negative value places the center inside an exclusion.
+All five nearest atoms lie outside the 35-atom selection.
+
+| Projection from | Nearest protein atom | Reference clearance (Å) | What happens within the allowed 0.5 Å? |
+| --- | --- | ---: | --- |
+| Leu84 | Asn81 OD1 | +0.073 | The center is clear. Part of the sphere overlaps an exclusion. |
+| Val87 | Lys83 O | +0.668 | The whole sphere is clear. |
+| Ala99 | Arg95 O | −0.504 | One exclusion covers the sphere. |
+| Val111 | Gly107 O | −0.803 | One exclusion covers the sphere. |
+| Leu118 | Phe114 O | −0.800 | One exclusion covers the sphere. |
+
+For example, the acceptor projected from Val111 lies only 0.397 Å
+from the oxygen of Gly107. Even a shift of 0.5 Å directly away from
+that oxygen leaves the point less than 1.2 Å away. This obstruction
+persists across all the structures examined. The five points are
+required together, so the original hypothesis cannot be satisfied
+under this whole-protein rule. The result concerns these projections,
+this preparation and these radii. Other binding geometries remain possible.
+
+The [25 paired observations](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/9fee97c58680c5d55c4ef9bb13f7cc70eeb60302/devguide/evidence/187l_clearance_20261228.csv)
+test two positions against each current structure. **Fixed** asks whether
+the original position still fits the moving sphere and clears the
+protein. **Moving** asks whether the newly projected center clears the
+protein. Both checks leave the same two positions clear throughout.
+We retained the original local models and recorded these checks
+separately.
+
+## How much does the direction of motion matter?
+
+We traversed each of three elastic modes in both directions at Cα RMS
+displacements of 0.20 and 0.40 Å. The sign refers to the stored mode
+direction. The zero-displacement reference is shared by all three
+paths. One of the twelve displaced structures reproduced the first
+elastic sample above.
+
+The largest shift of a projected center was 0.101 Å for Leu84 in
+mode 2. Its newly projected center can move away from Asn81 OD1 even
+when that oxygen approaches the original point.
+
+| Mode 2 displacement (Å) | Leu84 fixed clearance (Å) | Leu84 moving clearance (Å) |
+| ---: | ---: | ---: |
+| −0.40 | +0.0058 | +0.0855 |
+| −0.20 | +0.0389 | +0.0789 |
+| 0.00 | +0.0729 | +0.0729 |
+| +0.20 | +0.1076 | +0.0677 |
+| +0.40 | +0.1428 | +0.0631 |
+
+The [60 measurements](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/9fee97c58680c5d55c4ef9bb13f7cc70eeb60302/devguide/evidence/187l_modes_20261228.csv)
+show no change in which centers clear the protein. At one extreme
+of mode 5 the Ala99 sphere extends about 0.00014 Å beyond the nearest
+exclusion. A change that small depends on the exact coordinates and
+radii. The center remains blocked. These displacements do not establish
+an opening, a transition rate or the frequency of a conformation.
+
+The [driver](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/9fee97c58680c5d55c4ef9bb13f7cc70eeb60302/devtools/measure_187l_modes.py)
+and [reproduction record](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/9fee97c58680c5d55c4ef9bb13f7cc70eeb60302/devguide/dynamics_and_msm.md#whole-protein-clearance-and-signed-modes--2026-12-28)
+describe the signed directions, repeated structure, atom mapping and
+independent distance checks.
 
 ## How does this relate to dynamic pharmacophores?
 
@@ -116,12 +185,13 @@ on that trajectory. The three molecular dynamics models record that limit.
 
 ## What can we conclude?
 
-All seven models kept their own source identities and coordinates under
-both length policies. None of the five centers lay inside the 35 spheres.
-These controls leave the rest of the protein, ligand size, competing
-interactions and simultaneous satisfaction of the probes untested.
-They cannot establish accessibility, equilibrium populations or an
-improvement in screening.
+In the earlier two-preparation comparison, all seven models kept their
+own source identities and coordinates under both length policies.
+None of the five centers lay inside the 35 local spheres. The later
+[whole-protein check](#does-the-rest-of-the-protein-leave-these-points-clear)
+shows why the local result alone cannot establish accessibility.
+Ligand size, competing interactions, equilibrium populations and any
+improvement in screening still need independent tests.
 
 The [driver](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/6439b79c1ebad814d74c51e484099b43fcbc16b5/devtools/compare_receptor_geometry.py)
 and [data in nm](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/6439b79c1ebad814d74c51e484099b43fcbc16b5/devguide/evidence/flexible_receptors_20261227.csv)

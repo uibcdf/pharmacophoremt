@@ -33,6 +33,16 @@ environment. These cover the two 187L comparisons, receptor pilots,
 public receptor generation, aligned consensus, symmetric comparison,
 pharmacophore space, pmapper controls and CI backlog.
 
+The [validation case](../../docs/content/validation/flexible_receptors.md#how-much-does-the-direction-of-motion-matter)
+links the [driver and data revision](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/9fee97c58680c5d55c4ef9bb13f7cc70eeb60302/devtools/measure_187l_modes.py).
+The first Sphinx run lacked `sphinxcontrib.bibtex`. The strict serial
+HTML build with notebook execution off passed using cached Conda
+documentation extensions on a temporary `PYTHONPATH`. The environment
+was unchanged. Both new HTML tables matched the committed data across
+ten rows. All four pinned targets were verified in the local commit.
+The six reporting tests, 18 archive tests, index, local links, Ruff
+and whitespace checks passed.
+
 The runs used CPU 18, one numerical thread, nice 19, idle I/O,
 6 GiB address space per process, CPU limits 600/630 s, a 720 s
 timeout and no core dumps. Memory pressure and swap use were zero
