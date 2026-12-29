@@ -249,6 +249,20 @@ Their adjacency carries no time or independence assumption.
   Flag multiple occupancy. Report 5–9 separately without retuning.
   This is a worked geometric example, independent of elapsed time.
 
+## Exploratory site after the empty first structure
+
+The first run of the incident selection returned no order-one path
+at 0 or 1. The criterion above therefore selects **no center**.
+Keep that negative result. The sole order-two path at 0 has two ligand
+endpoints. An incident query alone would give a false positive here.
+
+As a separate teaching example, take the earliest structure among
+0–4 with a complete order-one ligand–protein path. Use that structure
+as the anchor instead of 0 and keep the other ranking and radius
+rules unchanged. Report all outcomes including zero recoveries at
+5–9. This adaptation follows inspection of incident path counts.
+It has no independent predictive interpretation.
+
 ## Next check
 
 Follow the [hydration plan](../hydration_design_plan.md#admit-a-solvated-complex).
