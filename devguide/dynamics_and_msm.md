@@ -374,6 +374,56 @@ with independent evidence and a fixed placed control. Keep the 187L
 obstructions and duplicate proposal as regressions. Check compatibility
 within one member before expanding elastic or MD sampling.
 
+## Two crystal poses at a fixed aromatic site — protocol 2026-12-28
+
+[PHMT #194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194)
+· [Contrast criteria](flexible_receptor_plan.md#b-qualify-a-contrast-before-sampling-more-structures)
+
+Can the same placed ligand satisfy the same aromatic feature while
+a mapped protein atom prevents a match in only one conformation?
+[Merski et al.](https://doi.org/10.1073/pnas.1500806112) report a
+smaller cavity with [benzene in 4W52](https://www.rcsb.org/structure/4W52).
+The [4W59 deposit](https://www.rcsb.org/structure/4W59) contains an
+expanded F helix compatible with n-hexylbenzene and a minor closed
+conformation. These are independent structural assignments. Previous
+[transferred poses](receptor_ensemble_screening.md#deposited-poses-across-receptor-states--2026-12-04)
+and [alternate checks](receptor_ensemble_screening.md#open-crystal-poses-and-receptor-alternates--2026-12-04)
+already informed development. This pair can test geometric sensitivity
+but cannot supply a blind evaluation of generalization or a test of a
+path from solvent.
+
+Before evaluating the two cognate ligands, fix the following choices.
+
+1. Use the crystallographic heavy atoms of 4W52 BNZ and 4W59 3GZ A
+   at the deposited positions. Check atom names, alternate labels and
+   occupancies against the original mmCIF records. Keep the poses rigid
+   through all comparisons. No search, minimization or choice by score.
+2. Reuse the 181L disk (radius 0.40 nm, normal tolerance 30°), the
+   ordered 35 heavy-atom keys and 0.12 nm exclusions from the
+   [archived comparison](receptor_ensemble_screening.md#deposited-poses-across-receptor-states--2026-12-04).
+   Fit each primary chain A to the same 181L core using the archived
+   150 common Cα atoms outside residues 107–115. Use alternate A at
+   protein splits. Use the 4W59 fit unchanged for a third receptor
+   with B at residues 106–114. Keep chain IDs and alternate IDs separate.
+   Compare the aligned F-helix Cα positions at 107–115 without refitting.
+3. Expect BNZ to pass all three as a small-pose control. Expect 3GZ
+   to pass in 4W59 A and encounter a Val111 veto in 4W52 A and 4W59 B.
+   Require the aromatic assignment in every case. Preserve any failed
+   expectation and the identity of every clash. Use the native pose
+   evaluator. Independently check each atom pair and separately examine
+   all observed protein heavy atoms for additional clashes at the
+   same radius. Preserve missing atoms as missing.
+4. Repeat after a common proper rotation and translation, rotating the
+   disk normal as a vector. Use nm and angstrom standard units. Require
+   the same decisions and clash identities. Flag distances within
+   1e-12 nm of a threshold for review. Keep the resulting small input
+   and executable cookbook together with their source and verification.
+
+The positive site is a disk. The preceding sphere containment diagnostic
+does not apply directly. A passing pose supplies a witness for that
+structure. A veto concerns only that placement. The benzene control
+does not replace a second experimentally stable site.
+
 ## Literature and implementation choices — 2026-12-27
 
 The question determines what a feature represents. A potential site on
