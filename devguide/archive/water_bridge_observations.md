@@ -1,12 +1,12 @@
 ---
 summary: Trace directed ligand–water–protein contacts across water exchange.
 issue: https://git.uibcdf.org/MolI/pharmacophoremt/issues/203
-status: partial
+status: resolved
 opened: 2026-12-28
-closed:
+closed: 2026-12-28
 verification: measured
 area: [modeling, dynamics, validation]
-guard: devtools/tests/scientific/test_water_bridge_exchange.py
+guard: devtools/tests/scientific/test_galectin_contact_series.py
 normative: devguide/hydration_design_plan.md
 blocked_by: []
 supersedes: []
@@ -483,11 +483,173 @@ nonfinite state, broken mapping, incomplete coverage or time gaps.
    the full time axis, a negative control and the measured geometry.
    Do not infer exchange between saved samples or bridge across gaps.
 
-## Next check
+## Timed galectin result
 
-Follow the [hydration plan](../hydration_design_plan.md#admit-a-solvated-complex).
-Obtain continuous bound MD with source boxes, time and replica identity.
-Inspect a positive and an interrupted or exchanged path independently
-in a held-out interval. The structural subset cannot close criterion 3.
-Repeat the carrier checks when the provider changes. Preserve each later
-run under a distinct identity and link its worked example.
+Completed 2026-12-28 against the [protocol before dynamics](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/bd8f03b3ebfdec1ea0abaa7a336e6f29da24ab49/devguide/pending_proposals/water_bridge_observations.md#continuous-galectin-control).
+The [case](../../docs/content/validation/galectin_contact_series.md), [executed notebook](../../docs/content/cookbook/galectin_contact_series.ipynb)
+and [guards](../../devtools/tests/scientific/test_galectin_contact_series.py) cover
+`galectin_contact_series_20261228`. The [41 records](../evidence/galectin_contact_series_20261228.json)
+have SHA-256 `0b23dfa619394a465c7acba8f98b2a365870e30504e93f5c67824b4fcb8874cb`.
+The [measured legs](../evidence/galectin_contact_geometry_20261228.csv) have
+SHA-256 `ce53ed0ccf2c7d5d66738f5438b5f94401a9ce6afb63a22b23856bdcd295051d`.
+
+- One continuous segment `galectin-203-a` from the [starting PDB](#galectin-inputs).
+  The [simulation](../../devtools/sample_galectin_interval.py) checked
+  all 23,767 particle identities and the AMBER cell (6.33138334 nm)
+  against the PDB, then confirmed all 14,328 water O–H constraints
+  and 7,164 angle terms. The requested settings and the resulting
+  model can differ. A separate probe with `rigidWater=True` also
+  retained the angular term at O2275. See the consumer reproduction
+  and preparation diagnostic proposal [MolSysMT #814](https://git.uibcdf.org/MolI/molsysmt/issues/814).
+  The trajectory explicitly used `rigidWater=False` with X–H constraints.
+  The deposited partial charges sum to approximately +4 e. We added
+  no ions and made no attempt to equilibrate this finite charged cell.
+- After minimization the potential energy was −359199.79 kJ/mol.
+  OpenMM CPU and MolSysMT `molecular_dynamics.run_steps` reached
+  step 3,000 without reinitializing velocities. Step 1,000 is
+  frame and structure index 0. Index *i* corresponds to step
+  1000 + 50*i* and time 1 + 0.05*i* ps. The original clock is in
+  `sample/clock.json`. Time in the portable table uses the checked
+  integer steps, avoiding accumulated floating-point error.
+  No gap, restart, missing observation or discarded pose occurred
+  among the 41 saved frames. The 20 reserved frames start at 2.05 ps.
+- The [analysis](../../devtools/galectin_contact_series.py) reuses
+  the [mapped chemistry](#model-and-limits). Every hydrogen parent
+  and bond agreed, with longest X–H 0.1336 nm. All 132 waters in
+  the periodic 0.80 nm union were retained whole. Ligand heavy-atom
+  RMSD reached 0.11420 nm after the local fit and 0.11250 nm after
+  the full fit. Maximum Cα residuals were 0.04127 and 0.07074 nm.
+  Pose checks used the unwrapped solutes. Contact measurements
+  used original positions and boxes. Both minimum-image and direct
+  calculations agreed for every reported path. Moving O19261 and
+  its two hydrogens by the first box vector preserved all single-water
+  paths under periodicity. Ignoring periodicity lost the chosen path
+  in the shifted copy. We did not fit a density map to this interval.
+- Both unit policies produced identical observations, geometry and
+  independent checks. Of 115 ligand–protein paths, 38 had one water
+  and 77 had two. The supplementary endpoint check rejected none.
+  Ten frames had no complete path. A further 34 paths were internal
+  to the ligand. The [independent reader](../../devtools/verify_galectin_interval.py)
+  read the AMBER file and DCD with MDAnalysis 2.11.0. The largest
+  coordinate, box and time errors versus the raw series were below
+  1.91 × 10⁻⁷ nm, 1.75 × 10⁻⁷ nm and 9 × 10⁻⁹ ps, respectively.
+  RDKit recovered all ten ligand stereocenters in every frame.
+  Enumerating all waters independently recovered the same directed
+  one-water triples. All 387 reported leg occurrences passed the
+  geometric check, including ligand-only paths. Two-water completeness
+  still relies on the provider.
+- Among 19 adjacent pairs within the reserved interval, two pairs
+  show losses. From 2.45 to 2.50 ps both Arg144 nitrogens lose the
+  route via O19261 to O8x. The NH1 path wins the index tie.
+  Its ligand leg crosses both thresholds. At 2.55 ps only the
+  distance fails, and at 2.60 ps the same atoms again form the
+  path. NH1 still donates to the water at both negative samples.
+  O8x retains an acceptor role through a separate two-water path
+  to Trp181. The seven ligand roles and atom indices match at 2.45
+  and 2.50 ps. This equality omits spatial coordinates and partners.
+  From 2.90 to 2.95 ps O7x loses a path to **Glu184** OE1 via
+  O7516. Neither Glu165 oxygen nor Arg186 NH2 appeared in a
+  single-water path to O7x in either direction. We observed no
+  complete mediator replacement for a persisting directed pattern
+  within the reserved interval. The [analytical control](#measured-control)
+  exercises that case.
+
+This completes criterion 3 for observation traceability. It gives
+no evidence for equilibrium weights, ligand optimization, metastability
+or a transferable hydration site. The [next study](../hydration_design_plan.md#delivery-sequence)
+compares spatial site definitions independently of the observed paths.
+Keep the original negative outcomes and the synthetic missing-coverage
+case when extending this work.
+
+### Source and provider checks
+
+Use Python 3.14.10 in `MolI_dev@3.14`, the PHMT source additions
+over `bd8f03b` identified in `source.sha256`, OpenMM 8.6.1 (engine
+`8.6.1.dev-b399af4`), RDKit 2026.9.2, NumPy 2.5.5, PyUnitWizard
+0.29.5+5.g4b68ca4 and Ackredit 0.12.2+6.g7b4814d.
+The measured provider is [MolSysMT d02ab624](https://git.uibcdf.org/MolI/molsysmt/src/commit/d02ab62439887324cf07e7f36104a3471e9318c2).
+A temporary source snapshot on `PYTHONPATH` supplied its Python
+files. The shared checkout remained at `950998d1`. There was no
+Rust source change between them. We used the existing native module
+with SHA-256 `baf0ea84c0e5bfd9974f9edac54e307962b8772d3ea42e3f3e37270422c096ce`.
+Installed editable version strings in `run.json` are distribution
+metadata. Use these source identities and the
+[execution limits](../pending_bugs/full_ci_routes_and_skipped_push_recovery.md#continuous-galectin--2026-12-28)
+for replay.
+
+For [MolSysMT #812](https://git.uibcdf.org/MolI/molsysmt/issues/812),
+the [input recipe](../../docs/content/cookbook/galectin_water_inputs.md)
+now checks every atom's molecule index. The PRMTOP alone, the PRMTOP
+with the original DCD and the converted system preserved 7,166
+molecules. Indices 2229, 2230, 2274 and 2275 mapped to 0, 1, 1 and
+2 with zero ligand atoms in the protein selection. Raw water-site
+perception still stopped at missing formal charges as intended.
+
+For [MolSysMT #813](https://git.uibcdf.org/MolI/molsysmt/issues/813)
+the [provider exercise](https://git.uibcdf.org/MolI/molsysmt/src/commit/d02ab62439887324cf07e7f36104a3471e9318c2/devtools/tests/test_galectin_water_sites.py)
+passed for the real sample, including the separate template
+assignment, the two mapped waters and H5MSM readback. The following
+two provider modules passed all 18 tests together. Run in a checkout
+of that revision with the original four inputs.
+
+```bash
+export MOLSYS_GALECTIN_INPUTS=/fast_data_2/MolI/pharmacophoremt/local_data/phmt-galectin-inputs-20261228.RYN6154E/input
+python -B -m pytest --receptor=llm -p no:cacheprovider \
+    tests/form/file_prmtop/test_molecule_partition.py devtools/tests/test_galectin_water_sites.py
+```
+
+Replaying the earlier [structural sample](#reproduce-the-mapped-sample)
+in nm with this provider and the generalized drivers gave identical
+observation and site geometry files. Use [the original checkout](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/7fa6c0a5aeeb7a4796cf4a7a0e96a20a85c9ca2c)
+for its original source digest checks.
+
+The shared directory `phmt-galectin-interval-20261228.BmIZ8Tl4/`
+has 17 entries in `SHA256SUMS` with digest
+`d8ecfa1fad42b6044e16eab86ccfbdda48b02207376fd313d3858e27b1c7e4d4`.
+The two sample formats have SHA-256
+`fbedab66f9c47ed4d8aa80e88028c60911ea3eb7b38c9e574e2c8df02ba81195`
+for `trace.npz` and
+`4519425415116a27c21f729ae7d1d2fbaa683efbe5a008f1721afbc0fe7caba7`
+for `sample.dcd`. Each unit directory (`nm`, `ang`) holds
+`observations.json`, `run.json` with source axis and complete Ackredit
+payload, `check.json` with all leg measurements and `target.csv`.
+The simulation log and provenance, provider tests, separate constraint
+probe and carrier checks are retained alongside them.
+
+### Replay the interval
+
+Use the [shared root](../validation_collection.md#shared-validation-data-on-ixtlilton)
+and the [source checksums](#galectin-inputs). In a development checkout
+with the provider revision above, use one CPU and numerical thread,
+including `OPENMM_CPU_THREADS=1`. Extracting from the recorded trajectory
+is independent of generating a new Langevin trajectory.
+
+```bash
+base=/fast_data_2/MolI/pharmacophoremt/local_data
+inputs="$base/phmt-galectin-inputs-20261228.RYN6154E"
+review="$base/phmt-galectin-interval-20261228.BmIZ8Tl4"
+(cd "$inputs" && sha256sum -c SHA256SUMS)
+(cd "$review" && sha256sum SHA256SUMS && sha256sum -c SHA256SUMS)
+sha256sum -c "$review/source.sha256"
+scratch=$(mktemp -d)
+for unit in nm angstrom; do
+    python -B -m devtools.galectin_contact_series --inputs "$inputs/input" \
+        --sample "$review/sample" --output "$scratch/$unit" --unit "$unit"
+    python -B -m devtools.verify_galectin_interval --inputs "$inputs/input" \
+        --sample "$review/sample" --run "$scratch/$unit"
+    cmp "$scratch/$unit/observations.json" devguide/evidence/galectin_contact_series_20261228.json
+    cmp "$scratch/$unit/target.csv" devguide/evidence/galectin_contact_geometry_20261228.csv
+done
+```
+
+For a **new run** use the same inputs and a fresh directory.
+
+```bash
+python -B -m devtools.sample_galectin_interval --inputs "$inputs/input" \
+    --output "$scratch/new"
+```
+
+Use `--sample "$scratch/new"` and new output directories for both
+readers. Verify the sampling and geometric invariants. A seed does
+not guarantee identical trajectories across builds. Preserve each new
+result under a distinct identity even when the conditions match.

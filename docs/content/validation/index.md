@@ -16,6 +16,7 @@ They do not rerun scientific calculations.
 | Receptor structures and pose recovery | [T4 lysozyme L99A and L99A/M102Q](lysozyme_receptor_poses.md) | Mapped receptor handoff, cavity-dependent clashes and paired recovery against crystal structures. Both arms matched every compound in the small polar primary panel. |
 | Analytical water paths | [Does a water bridge survive molecular exchange?](water_bridge_exchange.md) | In eight assessed synthetic structures the site is occupied in seven and connects the partners in five. |
 | Solvated complex | [Which contacts would a water replacement have to recover?](galectin_water_paths.md) | Nine of ten supplied galectin-3 structures have a complete one- or two-water path. The illustrated endpoint pattern is absent in the second half. |
+| Continuous solvated interval | [Can the ligand keep its role while a bridge breaks?](galectin_contact_series.md) | The Arg144 bridge fails in two consecutive frames. O8x still accepts from another water. |
 | Receptor flexibility | [How does a receptor model change as the protein moves?](flexible_receptors.md) | On 187L all five centers clear the local exclusions. Two clear the whole protein in the reference, two MD frames and all elastic proposals. |
 | Crystal pose contrast | [Which cavity conformation admits the longer tail?](lysozyme_receptor_poses.md#which-crystal-conformation-admits-the-longer-tail) | All six pose tests assign the aromatic ring. Val111 blocks the longer tail in two structures. |
 | Fixed poses from BindingMT | [Which saved 181L poses match the aromatic site?](181l_pose_annotations.md) | The first match preserved all 13 first-pose benzene recoveries and made no selection in the other job. |
@@ -75,6 +76,7 @@ lysozyme_receptor_poses
 flexible_receptors
 water_bridge_exchange
 galectin_water_paths
+galectin_contact_series
 181l_pose_annotations
 5x72_first_match
 cdk2_pose_inspection

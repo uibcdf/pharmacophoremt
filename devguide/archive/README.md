@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (189)
+### Resolved (190)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -195,6 +195,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`validation_benchmark_publication.md`](validation_benchmark_publication.md) — [#20](https://github.com/uibcdf/pharmacophoremt/issues/20) — Decide how to collect and publish scientific validation and benchmark evidence. *(resolved, measured)*
 - [`viewer_panel_feedback.md`](viewer_panel_feedback.md) — [#59](https://github.com/uibcdf/pharmacophoremt/issues/59) — Distinguish cached input states and clean panel listeners through the existing anywidget lifecycle. *(resolved, measured)*
 - [`virtual_screening_skip_forwarding.md`](virtual_screening_skip_forwarding.md) — [#78](https://github.com/uibcdf/pharmacophoremt/issues/78) — Consume VirtualScreening constructor digestion control at its own boundary. *(resolved, measured)*
+- [`water_bridge_observations.md`](water_bridge_observations.md) — [Forgejo #203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203) — Trace directed ligand–water–protein contacts across water exchange. *(resolved, measured)*
 - [`zero_angle_roundoff.md`](zero_angle_roundoff.md) — [#16](https://github.com/uibcdf/pharmacophoremt/issues/16) — Zero-angle direction checks rejected their own source because normalization roundoff became a real angle. *(resolved, measured)*
 
 ### Withdrawn (1)

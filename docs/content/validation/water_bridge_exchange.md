@@ -80,23 +80,25 @@ uses ten structures from [J. Choutka's simulation deposit](https://zenodo.org/re
 In the thiolactose example all 23,767 atoms have finite coordinates
 in all ten structures. We verified the ligand's 45 elements and 46
 bond endpoint pairs against the SDF and the 14,328 O–H bonds against
-the 7,164 water groups. The [input review](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/pending_proposals/water_bridge_observations.md#galectin-inputs)
+the 7,164 water groups. The [input review](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/archive/water_bridge_observations.md#galectin-inputs)
 records the recipe, versions, checksums and measured counts.
 
-At the reviewed revision the protein selection includes the ligand.
-Missing formal charges and bond information prevent complete chemical
-recognition. The raw carrier result remains **unassessed**. The
+MolSysMT `950998d1` included the ligand in the protein selection.
+The [updated reader](../cookbook/galectin_water_inputs.md#check-the-coordinates-and-the-ligand)
+separates them. The raw carrier still lacks formal charges and
+chemical bond information. Its result remains **unassessed**. The
 [mapped follow-up](galectin_water_paths.md) uses a separately declared
 chemical graph and checks both positive and negative observations.
 [Trace a shared water](../cookbook/galectin_water_paths.ipynb) to see
-how ligand features and terminal roles differ. Continuous segments
-with known times are still needed to assess exchange.
+how ligand features and terminal roles differ. A separate
+[timed simulation](galectin_contact_series.md) captures a bridge
+interruption. The synthetic example above provides a known exchange.
 
 ## Evidence and limits
 
 Analytical control `water_bridge_exchange_20261228`, reviewed on
 2026-12-28 under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203).
-Liliana M. Moreno-Vargas owns the review. The [execution record](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/pending_proposals/water_bridge_observations.md#measured-control)
+Liliana M. Moreno-Vargas owns the review. The [execution record](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/archive/water_bridge_observations.md#measured-control)
 identifies the development sources, provider version, execution limits,
 source checksums and the portable Ackredit items and uses. The run used
 Python 3.14.10. Recheck under a new identity after changing the

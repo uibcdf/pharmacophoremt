@@ -19,7 +19,7 @@ in one directory.
   `rest_thiolactose_combined_10frames.dcd`.
 
 Set `GAL_INPUTS` to that directory. Use the [development installation](../about/installation.md)
-with OpenMM, MDTraj, RDKit and NumPy. The [measurement record](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/pending_proposals/water_bridge_observations.md#galectin-inputs)
+with OpenMM, MDTraj, RDKit and NumPy. The [measurement record](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/archive/water_bridge_observations.md#galectin-inputs)
 includes file checksums and a local replay route. Reading the four
 files requires no simulation or additional download.
 
@@ -97,11 +97,21 @@ print("Protein selection", len(protein), "overlap", len(protein & ligand_ids))
 
 Here the 45 atoms and all 46 endpoint pairs agree. That does not
 establish the chemical state. The source AMBER molecule sizes begin
-with 2230, 45 and 3. At the reviewed revision the protein selection
-includes all 45 ligand atoms. Keep the checked ligand indices separate
-and stop before using that selection as the receptor.
-[MolSysMT #812](https://git.uibcdf.org/MolI/molsysmt/issues/812)
-tracks the discrepancy.
+with 2230, 45 and 3. At MolSysMT `950998d1` the protein selection also
+included the 45 ligand atoms. [MolSysMT #812](https://git.uibcdf.org/MolI/molsysmt/issues/812)
+now has a verified fix. The [retested reader](https://git.uibcdf.org/MolI/molsysmt/src/commit/d02ab62439887324cf07e7f36104a3471e9318c2)
+kept all 7,166 molecules separate with the topology alone and with the
+DCD. Check the partition before using a protein selection. Keep the AMBER
+file as input so the reader has its molecule table.
+
+```python
+sizes = [2230, 45] + [3] * 7164
+for item in (top, [top, dcd], system):
+    assert msm.get(item, n_molecules=True) == len(sizes)
+    membership = msm.get(item, element="atom", molecule_index=True)
+    np.testing.assert_array_equal(membership, np.repeat(np.arange(len(sizes)), sizes))
+    assert list(msm.select(item, selection='molecule_type=="protein"')) == list(range(2230))
+```
 
 ## Inspect the water records
 
@@ -149,9 +159,10 @@ missing formal charges. A force-field partial charge has a different
 meaning. Filling all formal charges with zero would also change the
 chemical model.
 
-Keep the bridge count **unassessed**. [MolSysMT #813](https://git.uibcdf.org/MolI/molsysmt/issues/813)
-tracks a mapped preparation with explicit chemical evidence. Even with
-that preparation this combined REST2 sample can only support structural
+Keep the raw bridge count **unassessed**. [MolSysMT #813](https://git.uibcdf.org/MolI/molsysmt/issues/813)
+now has an [executable preparation](https://git.uibcdf.org/MolI/molsysmt/src/commit/d02ab62439887324cf07e7f36104a3471e9318c2/devtools/tests/test_galectin_water_sites.py)
+that checks both solutes and two mapped waters, including a round trip
+through H5MSM. Even with that preparation this REST2 sample supports structural
 checks. Its source script joins three runs, fits the coordinates and
 subsamples them. The converted system has no time axis. The order of
 these ten structures cannot establish a residence time or transition rate.

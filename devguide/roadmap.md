@@ -41,10 +41,13 @@ separates occupancy, direct ligand contacts and complete paths. The
 [galectin-3 exercise](../docs/content/cookbook/galectin_water_paths.ipynb)
 identifies a simultaneous donor and acceptor requirement at one water.
 The [structural comparison](../docs/content/validation/galectin_water_paths.md)
-shows why the identity of a carboxylate oxygen matters. Next verify directed contacts in
-a continuous solvated trace under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203).
-Compare retaining, replacing and reorganizing waters before testing
-any effect on affinity.
+shows why the identity of a carboxylate oxygen matters. The
+[continuous control](../docs/content/validation/galectin_contact_series.md)
+under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203)
+recovered an interrupted Arg144 bridge despite unchanged ligand
+roles and source indices. Next compare grid and cluster definitions
+of hydration sites before testing whether to retain, replace or
+reorganize water. Affinity and kinetics need independent evidence.
 
 Continue assay qualification, provider-owned collections, measured reuse and
 installed delivery under their existing criteria. These priorities reserve

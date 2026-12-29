@@ -15,11 +15,41 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Continuous galectin — 2026-12-28
+
+The skipped Forgejo batch from `7fa6c0a` includes the protocol in
+`bd8f03b`, the [new interval](../archive/water_bridge_observations.md#timed-galectin-result)
+and the [executable example](../../docs/content/cookbook/galectin_contact_series.ipynb).
+Public API, dependency requirements and installed scoring are unchanged.
+The simulation completed 3,000 steps. Both policies and independent
+DCD checks recovered the same 38 single-water paths and 387 leg
+observations. Replaying the previous ten structures with the new
+provider preserved both derived files. The [provider checks](../archive/water_bridge_observations.md#source-and-provider-checks)
+passed 18 tests on the isolated MolSysMT snapshot.
+
+All 311 selected PHMT checks passed on the normal editable environment,
+including the [previous 305](#mapped-galectin--2026-12-28) and six
+[interval tests](../../devtools/tests/scientific/test_galectin_contact_series.py).
+Executed the notebook in a fresh local IPC kernel, inspected the plot
+and checked the strict clean Sphinx build with cached Conda extensions
+and saved notebook outputs. Verified internal destinations on 11 HTML
+pages, tables, plot, local references, report and evidence tests,
+generated indexes, Ruff and whitespace.
+
+The Linux development interpreter was Python 3.14.10 in
+`MolI_dev@3.14`. Serial checks used CPU 18, one numerical and OpenMM
+CPU thread, nice 19, idle I/O, 6 GiB address space per process,
+600/630 s CPU, 720 s wall and no core dumps. For the simulation
+alone the soft CPU limit was raised to the existing 630 s hard limit.
+The selected checks do not cover full source, installed or release
+qualification. Keep exact-head coverage pending for this batch.
+Run the recovery routes below after explicit GitHub resumption.
+
 ## Mapped galectin — 2026-12-28
 
 The skipped Forgejo batch from `7e1fc69` defines the structural
 protocol in `b0c4846`, records the failed anchor in `a179d0e` and
-delivers the [mapped observations](../pending_proposals/water_bridge_observations.md#mapped-galectin-results)
+delivers the [mapped observations](../archive/water_bridge_observations.md#mapped-galectin-results)
 under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203).
 The public API, dependencies and installed scoring remain unchanged.
 
@@ -46,9 +76,9 @@ resumption. Release evidence stays separate under #23.
 ## Water bridge control — 2026-12-28
 
 The skipped Forgejo batch from `0d16263` fixed the
-[predictions](../pending_proposals/water_bridge_observations.md#analytical-control-fixed-before-evaluation)
+[predictions](../archive/water_bridge_observations.md#analytical-control-fixed-before-evaluation)
 in `68b1786` before evaluating the [synthetic notebook](../../docs/content/cookbook/water_bridge_exchange.ipynb).
-The [research plan](../hydration_design_plan.md) and [real input review](../pending_proposals/water_bridge_observations.md#galectin-inputs)
+The [research plan](../hydration_design_plan.md) and [real input review](../archive/water_bridge_observations.md#galectin-inputs)
 belong to [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203).
 The two provider follow-ups are [MolSysMT #812](https://git.uibcdf.org/MolI/molsysmt/issues/812)
 and [#813](https://git.uibcdf.org/MolI/molsysmt/issues/813).

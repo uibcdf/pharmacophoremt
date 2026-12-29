@@ -33,14 +33,17 @@ def _stereo(ref, x):
     )
 
 
-def _measure(x, legs):
+def _measure(x, legs, box=None):
     d, h, a = np.array(legs).T
     return np.column_stack(
-        [calc_bonds(x[h], x[a]), np.rad2deg(calc_angles(x[d], x[h], x[a]))]
+        [
+            calc_bonds(x[h], x[a], box=box),
+            np.rad2deg(calc_angles(x[d], x[h], x[a], box=box)),
+        ]
     )
 
 
-def _compare_one_water(x, elements, dh, actual):
+def _compare_one_water(x, elements, dh, actual, box=None):
     # Inspect all waters for a first leg. For the second leg only these same
     # oxygen indices can complete a bridge. No provider atom map or site filter.
     water = np.arange(2275, len(x), 3)
@@ -53,11 +56,13 @@ def _compare_one_water(x, elements, dh, actual):
         solute_no = solute[np.isin(elements[solute], ["N", "O"])]
         hits = {}
         for donors, acceptors in ((outgoing, oxygen), (incoming, solute_no)):
-            i, j = np.nonzero(distance_array(x[donors[:, 1]], x[acceptors]) < 2.5)
+            i, j = np.nonzero(
+                distance_array(x[donors[:, 1]], x[acceptors], box=box) < 2.5
+            )
             if not len(i):
                 continue
             candidates = np.column_stack((donors[i], acceptors[j]))
-            passing = _measure(x, candidates)[:, 1] > 120
+            passing = _measure(x, candidates, box=box)[:, 1] > 120
             for d, h, a in candidates[passing]:
                 hits.setdefault(max(d, a), []).append((int(d), int(h), int(a)))
         return hits

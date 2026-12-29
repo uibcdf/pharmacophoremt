@@ -6,6 +6,8 @@ donates to Glu165. A group replacing this water would have to accept
 from Arg186 and donate to Glu165 in the same geometry to recover
 both protein contacts. The [offline exercise](../cookbook/galectin_water_paths.ipynb)
 shows the shared water and tests how the answer changes across structures.
+The [timed follow-up](galectin_contact_series.md) starts a separate
+simulation and checks a lost bridge against the saved coordinates.
 
 ## Trace the atoms
 
@@ -74,7 +76,7 @@ independent replication or molecular exchange over time.
 Use the four [original inputs](../cookbook/galectin_water_inputs.md)
 from [J. Choutka, galectin-3 simulations, v2](https://zenodo.org/records/20086271)
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-The [execution record](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/pending_proposals/water_bridge_observations.md#mapped-galectin-results)
+The [execution record](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devguide/archive/water_bridge_observations.md#mapped-galectin-results)
 gives hashes, exact commands, versions, limits and archived Ackredit records.
 The [prepared model](https://git.uibcdf.org/MolI/pharmacophoremt/src/branch/main/devtools/galectin_water_paths.py) uses the AMBER partition,
 a MolSysMT peptide template with all hydrogens indexed, the SDF and

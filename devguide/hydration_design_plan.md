@@ -2,8 +2,9 @@
 
 Research plan of 2026-12-28. [PharmacophoreMT #203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203)
 covers observation through the first independently checked solvated
-complex with a timed trace. The [analytical control](../docs/content/validation/water_bridge_exchange.md)
-and [galectin-3 structural pilot](../docs/content/validation/galectin_water_paths.md)
+complex with a timed trace. The [analytical control](../docs/content/validation/water_bridge_exchange.md),
+[galectin-3 structural pilot](../docs/content/validation/galectin_water_paths.md)
+and [continuous interval](../docs/content/validation/galectin_contact_series.md)
 are complete. The design, kinetic and affinity studies below are proposals.
 
 **Can a chemically accessible extension of a bound ligand reproduce the
@@ -192,20 +193,38 @@ even when the kinetic model fails.
 ## Delivery sequence
 
 1. [Synthetic cookbook](../docs/content/cookbook/water_bridge_exchange.ipynb)
-   and [measured control](pending_proposals/water_bridge_observations.md)
+   and [measured control](archive/water_bridge_observations.md)
    completed on 2026-12-28. These structures have no kinetic meaning.
-   The [galectin-3 input review](pending_proposals/water_bridge_observations.md#galectin-inputs)
+   The [galectin-3 input review](archive/water_bridge_observations.md#galectin-inputs)
    verifies solvent and ligand records. The [mapped example](../docs/content/cookbook/galectin_water_paths.ipynb)
    recovers simultaneous Glu165 and Arg186 contacts. Its first
    anchor failed and the exploratory pattern did not recur in the
    second half. Keep both the exact oxygen identity and a separately
    declared carboxylate-level comparison in the next study.
    The combined REST2 series lacks a continuous time axis.
-2. Next, admit a continuous solvated trajectory and reproduce a short held-out
-   excerpt with an independently inspected change. Publish the atom map,
-   site map, directed paths, missing coverage, replay and worked example.
-   Close #203 only after that review.
-3. Freeze alternatives on one parent and evaluate a matched structural
+2. [Continuous observation control](archive/water_bridge_observations.md#timed-galectin-result)
+   completed on 2026-12-28. The [worked example](../docs/content/cookbook/galectin_contact_series.ipynb)
+   follows an independently checked loss and return of an Arg144
+   bridge. At 2.45 and 2.50 ps the ligand role and source-index
+   lists agree while the observed network changes. Keep both views
+   in state comparisons. The two Arg144 paths share a ligand leg.
+   Treat its loss as one shared failure. The earlier O7x patterns
+   through one water to Glu165 and Arg186 were absent in this run.
+   The first deliverable under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203)
+   establishes observation traceability. The continuous case has
+   no density-based site assignment or kinetic interpretation.
+3. Next, compare [spatial maps](#measure-sites-and-simultaneous-paths)
+   in a separate study. Declare the region, fit selections, grid and
+   clustering parameters, tie rules and radius sweep before analysis.
+   Fit to all pocket waters in indices 0–20 without contact labels.
+   Freeze centers and assign 21–40. Use the original cells, retain
+   image offsets and transform the waters with the protein. Report
+   support, empty, ambiguous and unassigned cases for both maps.
+   Inspect whether loss of the Arg144 path coincides with an occupied
+   site, a change of occupant or an empty site. The interval is now
+   known. Use it for method comparison and reserve independent data
+   for predictive tests. Publish both maps and a worked example.
+4. Freeze alternatives on one parent and evaluate a matched structural
    pair with a negative control. Publish the failures as well as the
    successes. Pursue the separate MD, affinity and kinetic studies only
    with the requisite data and controls.

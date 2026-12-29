@@ -6,23 +6,25 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Water bridges and ligand extensions — 2026-12-28
 
-After the [synthetic control](../docs/content/cookbook/water_bridge_exchange.ipynb)
-and [input review](../docs/content/cookbook/galectin_water_inputs.md),
-the [galectin-3 notebook](../docs/content/cookbook/galectin_water_paths.ipynb)
-traces the paths in a separate declared chemical model. Nine of ten
-structures have a one- or two-water bridge. At index 2 one water
-accepts from Arg186 and donates to Glu165. The exact Glu165 pattern
-is absent at indices 5–9. The [measurements](pending_proposals/water_bridge_observations.md#mapped-galectin-results)
-and [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#mapped-galectin--2026-12-28)
-cover the supplied images. The combined REST2 extract cannot establish
-kinetics, binding or the feasibility of a replacement.
+[Observation control #203](archive/water_bridge_observations.md#timed-galectin-result)
+now spans a [synthetic exchange](../docs/content/cookbook/water_bridge_exchange.ipynb),
+the [ten separate galectin structures](../docs/content/cookbook/galectin_water_paths.ipynb)
+and a [new timed trajectory](../docs/content/cookbook/galectin_contact_series.ipynb).
+In the reserved interval, two paths from Arg144 to thiolactose
+lose their shared water-to-O8x leg at 2.50 and 2.55 ps. The same
+water still accepts from NH1. O8x still accepts from another
+water on a path to Trp181. The seven observed ligand roles and atom
+indices alone miss this change. The [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#continuous-galectin--2026-12-28)
+include independent enumeration of single-water paths, two fits,
+unit policies and periodic images. The [provider recheck](archive/water_bridge_observations.md#source-and-provider-checks)
+confirms the AMBER partition fix and separate chemical preparation.
+One short charged-box trajectory cannot establish site populations,
+binding or kinetics.
 
-**Next hydration step.** Under [#203](https://git.uibcdf.org/MolI/pharmacophoremt/issues/203),
-admit a continuous bound interval with original times, boxes and replica
-identities. Independently verify loss or exchange of a directed contact.
-Recheck the [protein boundary](https://git.uibcdf.org/MolI/molsysmt/issues/812)
-and [chemical mapping](https://git.uibcdf.org/MolI/molsysmt/issues/813)
-when the upstream route changes.
+**Next hydration step.** [Compare site maps](hydration_design_plan.md#delivery-sequence)
+from all pocket waters with the path labels withheld. Use a grid and
+a spatial cluster on the same fitting coordinates. Test assignment
+sensitivity before choosing retention or replacement hypotheses.
 
 ## Flexible receptor cookbook — 2026-12-28
 

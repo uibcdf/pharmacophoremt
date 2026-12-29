@@ -89,6 +89,10 @@ def _prepare(root):
     _require(
         box.shape == (10, 3, 3) and (np.linalg.det(box) > 0).all(), "Invalid boxes"
     )
+    return _map_graph(root, source, xyz, box, periodic=False)
+
+
+def _map_graph(root, source, xyz, box, *, periodic):
     keys = _keys(source)
     elements = np.array([key[2] for key in keys])
     waters = _OXYGENS[:, None] + [0, 1, 2]
@@ -128,7 +132,7 @@ def _prepare(root):
         source,
         selection=_LIGAND,
         selection_2=_OXYGENS,
-        pbc=False,
+        pbc=periodic,
         parallel=False,
         use_gpu=False,
         num_threads=1,
@@ -163,7 +167,7 @@ def _prepare(root):
     return source, system, axis, keys, float(dh.max())
 
 
-def _trace(system, axis, order, pbc):
+def _trace(system, axis, order, pbc, indices=_ROWS):
     result = msm.interactions.water_bridges.get_water_bridges(
         system,
         selection=_LIGAND,
@@ -173,9 +177,9 @@ def _trace(system, axis, order, pbc):
         pbc=pbc,
     )
     _require(
-        result.evaluated_structure_indices.tolist() == _ROWS, "Missing observation"
+        result.evaluated_structure_indices.tolist() == indices, "Missing observation"
     )
-    traces = [[] for _ in _ROWS]
+    traces = [[] for _ in indices]
     for i, j in zip(
         result.occurrence_structures, result.occurrence_relations, strict=True
     ):
@@ -205,7 +209,7 @@ def _signature(path):
     return ligand, water, ligand != d, water != path[-1][0]
 
 
-def _features(system, axis):
+def _features(system, axis, indices=_ROWS):
     bonds = msm.interactions.hbonds.get_hbonds(
         system,
         selection=_LIGAND,
@@ -215,11 +219,11 @@ def _features(system, axis):
         pbc=False,
     )
     _require(
-        bonds.evaluated_structure_indices.tolist() == _ROWS,
+        bonds.evaluated_structure_indices.tolist() == indices,
         "Incomplete ligand contacts",
     )
     features = []
-    for i in _ROWS:
+    for i in indices:
         model = phmt.modeler.from_interactions(
             system, bonds, ligand_selection=_LIGAND, structure_index=i
         )
@@ -232,15 +236,15 @@ def _features(system, axis):
     return features
 
 
-def _observations(system, axis):
-    features = _features(system, axis)
+def _observations(system, axis, indices=_ROWS):
+    features = _features(system, axis, indices)
     rows = [
         {"structure_index": i, "features": features[i], "paths": [], "ligand_only": []}
-        for i in _ROWS
+        for i in indices
     ]
     for order in (1, 2):
-        direct = _trace(system, axis, order, False)
-        periodic = _trace(system, axis, order, True)
+        direct = _trace(system, axis, order, False, indices)
+        periodic = _trace(system, axis, order, True, indices)
         _require(periodic == direct, "Recheck image-dependent paths")
         for row, paths in zip(rows, direct, strict=True):
             for path in paths:
