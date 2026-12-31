@@ -4,6 +4,13 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## FKBP transfer design — 2026-12-31
+
+The [next ten checks](fkbp_transfer_sequence.md) fix the molecular
+comparison and application controls before scoring. Initial sequence
+alignment maps three donor pairs in 2PPP and 3KZ7. Evaluate geometry
+without assuming a complete PDB graph.
+
 ## Ten decisions — 2026-12-31
 
 The [current results and inputs](ensemble_validation_sequence.md#measured-decisions)

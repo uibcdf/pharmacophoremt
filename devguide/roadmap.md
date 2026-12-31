@@ -7,6 +7,9 @@ transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHu
 The [ten decisions](ensemble_validation_sequence.md#measured-decisions)
 separate the first molecular measurements from independent validation.
 
+The [next sequence](fkbp_transfer_sequence.md) registers the
+directional comparison, transfer and application controls.
+
 ## Priorities after the scientific review — 2026-12-27
 
 The [review](pharmacophore_strategy.md) and [capability map](capability_inventory.md#capability-review--2026-12-27)
