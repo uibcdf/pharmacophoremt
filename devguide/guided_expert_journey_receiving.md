@@ -1,5 +1,14 @@
 # Guided and expert prepared-run journey receiving
 
+**2026-12-31 recheck.** The original click receipt has a different
+run context from the current checkout. Exact context checks remain
+mandatory. The exercise now names the differing section and explains
+how to use the original environment or create a fresh run. Fresh
+start, resume and check processes reproduced the panel and expert
+agreement. A fourth process matched the new exports and summary.
+This recheck used the automated panel path. The [participant session](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session)
+remains open. See the [run record](ensemble_validation_sequence.md#measured-decisions).
+
 Owners LMMV/dprada; 2026-11-07 UTC; [#108](https://github.com/uibcdf/pharmacophoremt/issues/108).
 The [receipt](evidence/guided_expert_journey_20261107_summary.json) records a
 controlled public workflow comparison and its concrete error-recovery correction.

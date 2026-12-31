@@ -42,11 +42,13 @@ find a short contact even when a feature misses the water center.
 [Compare all four systems](hydration_comparison.ipynb) to see when
 a sphere and a complete water path give different answers.
 
-For **pharmacophore trajectories**, work through three controls.
+For **pharmacophore trajectories**, compare a known process with a real trajectory.
 
 1. [Track a fixed aromatic face](shared_exclusions.ipynb) under shared exclusions.
 2. [Count transitions between complete models](pharmacophore_state_trajectory.ipynb) across gaps.
 3. [Recover a known slow process](pharmacophore_basins.ipynb) and forecast a shared event.
+4. [Follow FKBP12 through three replicas](fkbp12_ensemble.ipynb) and inspect the elastic proposals.
+5. [Test what can change the answer](ensemble_decisions.ipynb) from missing transitions to paired screening.
 
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
@@ -117,6 +119,8 @@ hydration_comparison
 shared_exclusions
 pharmacophore_state_trajectory
 pharmacophore_basins
+fkbp12_ensemble
+ensemble_decisions
 ionic_interactions
 aromatic_interactions
 interaction_composition

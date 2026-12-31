@@ -1,0 +1,18 @@
+{
+  "replicas": [
+    {
+      "min_separation_nm": 4.640138975392505e-05,
+      "outside_training_p95": 502
+    },
+    {
+      "min_separation_nm": 8.399033092881814e-06,
+      "outside_training_p95": 401
+    },
+    {
+      "min_separation_nm": 5.2080852223163054e-05,
+      "outside_training_p95": 1344
+    }
+  ],
+  "verified_labels": 30000,
+  "verified_matrices": 12
+}

@@ -185,6 +185,20 @@ def _entries(capsule):
         yield screening.PreparedInput(molecular_system=msm.h5msm.read(str(path)), **row)
 
 
+def _require_context(saved, current):
+    changed = sorted(
+        key
+        for key in saved.keys() | current.keys()
+        if key not in saved or key not in current or saved[key] != current[key]
+    )
+    if changed:
+        raise ValueError(
+            f"Prepared run context differs in {', '.join(changed)}. "
+            "Keep the saved run intact. Restore its recorded environment "
+            "or start a new exercise in an empty directory."
+        )
+
+
 def _plan(out, name):
     recorded = pilot._json(out / "plan.json")
     query = "original" if name == "original" else "variant"
@@ -201,6 +215,7 @@ def _plan(out, name):
         evaluation_options={"structure_index": 0, "chemical_state": "reference"},
     )
     if name == "expert":
+        _require_context(recorded["context"], plan.context)
         assert plan.describe() == {k: recorded[k] for k in ("query", "context")}
     return plan
 
@@ -357,7 +372,7 @@ def _read(out, name, destination):
         config = reader.configuration
         plan = _plan(out, name)
         assert reader.query_bytes == plan.query_bytes
-        assert config["context"] == plan.context
+        _require_context(config["context"], plan.context)
         assert (
             config["manifest_sha256"]
             == pilot._identity((out / "work.jsonl").read_bytes())["sha256"]

@@ -1,0 +1,12 @@
+{
+  "max_target_error_nm": 4.440892098500626e-15,
+  "n_probes": 10,
+  "native_representatives": 4,
+  "unit_max_delta": {
+    "R1": 0.0,
+    "R2": 0.0,
+    "R3": 0.0,
+    "assignments": 0.0,
+    "ensemble": 1.7763568394002505e-15
+  }
+}

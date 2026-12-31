@@ -1,0 +1,195 @@
+{
+  "7APQAA": {
+    "ccd_h": 26,
+    "control": "A313",
+    "depleted": {
+      "control_distances_A": {
+        "83": 3.064148,
+        "84": 3.10768,
+        "85": 2.925922,
+        "91": 2.781596
+      },
+      "gln85_distances_A": {
+        "A364": 2.894533
+      },
+      "inventory": {
+        "atoms": 1195,
+        "sha256": "a9523f69d299e4e4cb4125d78f1cf02b7a4c51b5f4d4fc99ab38f5ba15f89f83",
+        "unresolved_protein_positions": 7,
+        "waters": 121
+      },
+      "nearest_carbon_water": [
+        3.604689,
+        "C20",
+        "A324"
+      ],
+      "path_via": [],
+      "short_contact": false,
+      "site_present": false,
+      "site_to_second_A": {}
+    },
+    "ligand": "RQW",
+    "occupancy": 0.6,
+    "site": "A372",
+    "supplied_h": 0,
+    "wet": {
+      "control_distances_A": {
+        "83": 3.064148,
+        "84": 3.10768,
+        "85": 2.925922,
+        "91": 2.781596
+      },
+      "gln85_distances_A": {
+        "A364": 2.894533
+      },
+      "inventory": {
+        "atoms": 1196,
+        "sha256": "de20241fbf95f8de60bb41eed3a94f1e1567482f32d9757ba1556a9f8e36753d",
+        "unresolved_protein_positions": 7,
+        "waters": 122
+      },
+      "nearest_carbon_water": [
+        3.604689,
+        "C20",
+        "A324"
+      ],
+      "path_via": [
+        "A364"
+      ],
+      "short_contact": false,
+      "site_present": true,
+      "site_to_second_A": {
+        "A364": 2.67686
+      }
+    }
+  },
+  "7APQAB": {
+    "ccd_h": 26,
+    "control": "A313",
+    "depleted": {
+      "control_distances_A": {
+        "83": 3.064148,
+        "84": 3.10768,
+        "85": 2.925922,
+        "91": 2.781596
+      },
+      "gln85_distances_A": {
+        "A364": 2.894533
+      },
+      "inventory": {
+        "atoms": 1195,
+        "sha256": "64482683803b65ad3e7a5eeee0781077af66d015fbda2fc0550737542de8ea89",
+        "unresolved_protein_positions": 7,
+        "waters": 121
+      },
+      "nearest_carbon_water": [
+        3.598517,
+        "C20",
+        "A324"
+      ],
+      "path_via": [],
+      "short_contact": false,
+      "site_present": false,
+      "site_to_second_A": {}
+    },
+    "ligand": "RQW",
+    "occupancy": 0.2,
+    "site": "A372",
+    "supplied_h": 0,
+    "wet": {
+      "control_distances_A": {
+        "83": 3.064148,
+        "84": 3.10768,
+        "85": 2.925922,
+        "91": 2.781596
+      },
+      "gln85_distances_A": {
+        "A364": 2.894533
+      },
+      "inventory": {
+        "atoms": 1196,
+        "sha256": "0929972e7f96a989db46d915a319f4dd8cbee73fa93d87fd4d308a843778efc5",
+        "unresolved_protein_positions": 7,
+        "waters": 122
+      },
+      "nearest_carbon_water": [
+        2.201991,
+        "C1",
+        "A372"
+      ],
+      "path_via": [
+        "A364"
+      ],
+      "short_contact": true,
+      "site_present": true,
+      "site_to_second_A": {
+        "A364": 2.67686
+      }
+    }
+  },
+  "7APWA": {
+    "ccd_h": 28,
+    "control": "A343",
+    "depleted": {
+      "control_distances_A": {
+        "83": 3.029325,
+        "84": 3.129496,
+        "85": 2.893125,
+        "91": 2.788428
+      },
+      "gln85_distances_A": {
+        "A355": 2.724681,
+        "A413": 2.86107
+      },
+      "inventory": {
+        "atoms": 2592,
+        "sha256": "c6d56f001da7c7f2fb59723f5a309b009b48cc93266a3353625b65e4a9adaf5f",
+        "unresolved_protein_positions": 14,
+        "waters": 277
+      },
+      "nearest_carbon_water": [
+        3.263748,
+        "CBH",
+        "A486"
+      ],
+      "path_via": [],
+      "short_contact": false,
+      "site_present": false,
+      "site_to_second_A": {}
+    },
+    "ligand": "RSB",
+    "occupancy": 1.0,
+    "site": "A541",
+    "supplied_h": 28,
+    "wet": {
+      "control_distances_A": {
+        "83": 3.029325,
+        "84": 3.129496,
+        "85": 2.893125,
+        "91": 2.788428
+      },
+      "gln85_distances_A": {
+        "A355": 2.724681,
+        "A413": 2.86107
+      },
+      "inventory": {
+        "atoms": 2593,
+        "sha256": "7b3525af990ea2cd59e6b782cbdf091057d8ddcca15124b55b9e960ca35d8ffe",
+        "unresolved_protein_positions": 14,
+        "waters": 278
+      },
+      "nearest_carbon_water": [
+        3.263748,
+        "CBH",
+        "A486"
+      ],
+      "path_via": [],
+      "short_contact": false,
+      "site_present": true,
+      "site_to_second_A": {
+        "A355": 4.695031,
+        "A413": 3.955974
+      }
+    }
+  }
+}

@@ -11,15 +11,18 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`qualify_public_library_workflow.md`](qualify_public_library_workflow.md) — [#108](https://github.com/uibcdf/pharmacophoremt/issues/108) — Qualify reproducible public-library acquisition, preparation and pharmacophore screening. *(active, measured)*
 - [`study_pharmacophore_tools.md`](study_pharmacophore_tools.md) — [#128](https://github.com/uibcdf/pharmacophoremt/issues/128) — Establish a pharmacophore-tool registry and an evidence-based comparison protocol. *(active, measured)*
 
-### Partial (12)
+### Partial (15)
 
 - [`adopt_required_python_314.md`](adopt_required_python_314.md) — [#23](https://github.com/uibcdf/pharmacophoremt/issues/23) — Adopt the mandatory four-minor contract and qualify normal installed delivery *(partial, measured)*
 - [`esr1_binding_evaluation_readiness.md`](esr1_binding_evaluation_readiness.md) — [#66](https://github.com/uibcdf/pharmacophoremt/issues/66) — Qualify a fresh ERα binding endpoint and cohort before new scoring. *(partial, measured)*
+- [`fixed_pose_panel.md`](fixed_pose_panel.md) — [Forgejo #214](https://git.uibcdf.org/MolI/pharmacophoremt/issues/214) — Qualify numerical ties and identify an independent panel with both kinds of pose recovery. *(partial, measured)*
+- [`fkbp51_starting_waters.md`](fkbp51_starting_waters.md) — [Forgejo #213](https://git.uibcdf.org/MolI/pharmacophoremt/issues/213) — Qualify wet and depleted FKBP51 starts before a paired solvent study. *(partial, measured)*
 - [`live_viewer_addon_browser.md`](live_viewer_addon_browser.md) — [#58](https://github.com/uibcdf/pharmacophoremt/issues/58) — Qualify the minimal addon through real Jupyter widget comms and browser rendering. *(partial, measured)*
 - [`measure_molecular_feature_reuse.md`](measure_molecular_feature_reuse.md) — [#148](https://github.com/uibcdf/pharmacophoremt/issues/148) — Measure equivalent native fresh/reused feature workloads before selecting a persistent cache or index. *(partial, measured)*
 - [`native_ackredit_attribution.md`](native_ackredit_attribution.md) — [#19](https://github.com/uibcdf/pharmacophoremt/issues/19) — Capture portable native scientific attribution through optional public Ackredit APIs. *(partial, measured)*
 - [`native_eralpha_validation.md`](native_eralpha_validation.md) — [#22](https://github.com/uibcdf/pharmacophoremt/issues/22) — Audit the ERalpha snapshot and migrate its regression to a reproducible native workflow. *(partial, measured)*
 - [`noarch_distribution_adoption.md`](noarch_distribution_adoption.md) — [#10](https://github.com/uibcdf/pharmacophoremt/issues/10) — Adopt the distribution policy and a guarded single-file noarch publication route. *(partial, measured)*
+- [`paired_ensemble_screening.md`](paired_ensemble_screening.md) — [Forgejo #215](https://git.uibcdf.org/MolI/pharmacophoremt/issues/215) — Qualify equal-budget selection and two independent assay cohorts for ensemble screening. *(partial, measured)*
 - [`qualify_brd4_second_receptor_study.md`](qualify_brd4_second_receptor_study.md) — [#106](https://github.com/uibcdf/pharmacophoremt/issues/106) — Qualify BRD4 BD1 source, exposure and preparation before a second receptor study. *(partial, measured)*
 - [`qualify_pharmer_r95_build.md`](qualify_pharmer_r95_build.md) — [#165](https://github.com/uibcdf/pharmacophoremt/issues/165) — Qualify a source-pinned Pharmer r95 research CLI build and native observation route. *(partial, measured)*
 - [`qualify_receptor_screening_studies.md`](qualify_receptor_screening_studies.md) — [#103](https://github.com/uibcdf/pharmacophoremt/issues/103) — Qualify a reproducible receptor-to-screening workflow on ERalpha and a second receptor. *(partial, measured)*

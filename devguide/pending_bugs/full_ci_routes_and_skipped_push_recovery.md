@@ -15,6 +15,35 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## FKBP12 and application controls — 2026-12-31
+
+Forgejo batch after `8158135` includes the frozen design at
+`a6cc494`, [ten decisions and run receipt](../ensemble_validation_sequence.md#measured-decisions),
+two executed notebooks and their validation cases. Final focused
+run with the isolated Metabasis wheel passed 418 tests in 106.56 s.
+An earlier portable run passed 416 with the provider check skipped.
+The final new module passed 16 with the provider and 15 with that
+one skip without it. Six reporting tests, 18 archive tests, indexes,
+Ruff, local link checks and whitespace checks cover the source update.
+
+The first attribution context used an unavailable provider operation.
+The corrected capture uses ElastNetMT. The first non-kernel plot test
+printed a display representation. Rendering only under IPython fixed
+the portable replay. Both unit replays matched their initial kinetic
+summaries. Jupyter over local IPC executed both notebooks. A clean
+Sphinx `-W` build using cached Conda extensions and stored outputs
+passed with links and anchors checked on 33 rendered pages. The
+historic click run rejected the current runtime. Fresh guided and
+expert runs resumed and verified. No new human or browser observation.
+
+Linux, Python 3.14.10 in `MolI_dev@3.14`, optional beartype absent.
+Serial heavy runs used CPU 18, one numerical thread, nice 19, idle
+I/O, 6 GiB address space per process, CPU 600/630 s, wall 720 s
+and disabled core dumps. No public score, API, dependency or release
+change. Keep exact-head CI pending until explicit GitHub resumption
+and then use the recovery routes below. Hosted, full source,
+installed and release checks remain separate.
+
 ## Geometry and kinetics — 2026-12-31
 
 The skipped Forgejo batch from `12dd65f` includes the pre-run

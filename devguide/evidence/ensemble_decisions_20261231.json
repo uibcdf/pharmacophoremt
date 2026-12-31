@@ -1,0 +1,110 @@
+{
+  "cdk2": {
+    "independent": {
+      "files_affected": 13,
+      "first_rank_changed": 3,
+      "lists": 288,
+      "membership_changed": 0,
+      "order_changed": 33,
+      "prefix_changed": 32,
+      "ties_changed": 14,
+      "uncertain_boundary": 17
+    },
+    "zero": {
+      "files_affected": 16,
+      "first_rank_changed": 6,
+      "lists": 288,
+      "membership_changed": 2,
+      "order_changed": 39,
+      "prefix_changed": 38,
+      "ties_changed": 47,
+      "uncertain_boundary": 17
+    }
+  },
+  "l99a": {
+    "bootstrap": {
+      "confidence_level": 0.95,
+      "draws_missing_an_assay_class": 25,
+      "intervals": {
+        "binder_recovery_at_matched_rate": [
+          0.0,
+          0.5240277777777774
+        ],
+        "enrichment_factor": [
+          0.0,
+          1.7999999999999998
+        ]
+      },
+      "requested_draws": 2000,
+      "usable_draws": 1975
+    },
+    "compounds": 19,
+    "duplicate": {
+      "expected_binders": {
+        "ensemble": 0.0,
+        "static": 0.0
+      },
+      "expected_fp": 1.5,
+      "matched_fpr": 0.1,
+      "matched_poses": {
+        "ensemble": 83,
+        "static": 83
+      }
+    },
+    "independent_validation": false,
+    "original": {
+      "expected_binders": {
+        "ensemble": 0.75,
+        "static": 0.0
+      },
+      "expected_fp": 1.5,
+      "matched_fpr": 0.1,
+      "matched_poses": {
+        "ensemble": 79,
+        "static": 83
+      }
+    },
+    "series": 16
+  },
+  "panels": {
+    "181L": {
+      "abstain": 1,
+      "correct": 13,
+      "first": 13,
+      "none": 1
+    },
+    "5X72_disk": {
+      "abstain": 8,
+      "correct": 7,
+      "later": 7,
+      "none": 17,
+      "wrong": 9
+    },
+    "5X72_occupied_disk": {
+      "abstain": 8,
+      "correct": 7,
+      "later": 7,
+      "none": 17,
+      "wrong": 9
+    },
+    "5X72_sphere": {
+      "abstain": 3,
+      "correct": 7,
+      "later": 7,
+      "none": 17,
+      "wrong": 14
+    }
+  },
+  "provider": {
+    "1HSG": {
+      "first": 8,
+      "none": 4,
+      "poses": 50
+    },
+    "1STP": {
+      "first": 9,
+      "none": 3,
+      "poses": 41
+    }
+  }
+}

@@ -14,6 +14,12 @@ The [hydration study](hydration_design_plan.md#connection-to-pharmacophore-state
 compares the same bound intervals with and without directed water paths.
 Exclude water identities and proposed ligand changes from the state labels.
 
+The [2026-12-31 molecular experiment](archive/fkbp12_ensemble.md)
+recovers the whole partition and transition counts without protein
+coordinates after projection. It stops at the empirical network.
+The elapsed times in ATLAS permit a kinetic test. The predecessor,
+exit and lag checks fail. Reserve fresh data for the next test.
+
 ## Which space defines the states?
 
 For a fixed preparation and binding site, let `X(t)` be the molecular

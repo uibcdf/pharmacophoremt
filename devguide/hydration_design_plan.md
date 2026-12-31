@@ -277,10 +277,11 @@ even when the kinetic model fails.
    Keep the original partner and water identities for interpretation.
    Learned-map assignment, geometry and chemical replacement remain
    separate. A shared public API needs validation beyond these cases.
-9. **Next.** Qualify 7APQ major A and 7APW as a prospective dynamic
-   test of crowding. Resolve how to represent the minor ligand
-   position, test distinct starting hydrations and preserve the
-   Gln85 and retained-site controls. The original path starts at
+9. The [six starting inventories](pending_proposals/fkbp51_starting_waters.md)
+   retain the minority ligand position as a conflict and isolate
+   one water per alternative. Next resolve the protein alternatives
+   and ligand parameters for 7APQ A and 7APW, then qualify solvent
+   preparation and repeat sampling. The original path starts at
    water. Keep galectin for the direct ligand bridge question.
    For every new case record prior knowledge, rights, registration,
    negative controls and missing data. Keep the later pose comparison

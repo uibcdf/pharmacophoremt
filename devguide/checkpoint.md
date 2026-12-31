@@ -6,10 +6,20 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Ten decisions — 2026-12-31
 
-The [frozen sequence](ensemble_validation_sequence.md) names the
-systems and decision criteria. Start with the local zinc geometry
-and FKBP12 E60Q inputs. The current ATLAS XTC header checks give
-10,001 entries per replica. Count the initial time separately.
+The [current results and inputs](ensemble_validation_sequence.md#measured-decisions)
+cover the stable zinc control, three FKBP12 replicas and twelve elastic
+proposals. The [trajectory lesson](../docs/content/cookbook/fkbp12_ensemble.ipynb)
+reproduces the empirical network directly from pharmacophore geometry.
+Lag and memory checks preclude an MSM here. The [decision lesson](../docs/content/cookbook/ensemble_decisions.ipynb)
+links the noise, missing-data, FKBP51, pose and assay controls.
+The [verification record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fkbp12-and-application-controls--2026-12-31)
+separates local runs and pending CI.
+
+**Next experiment.** Freeze a comparison of local and chain alignment
+and a representation accounting for donor orientation on development
+replicas. Keep R3 as inspected data. Reserve a fresh trajectory for
+the next decision. Independent protein kinetics, new assays, solvent
+preparation and the first-time session remain open.
 
 ## Pharmacophore observations — 2026-12-31
 
@@ -27,11 +37,8 @@ and [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#geometry-a
 These are structural comparisons and synthetic controls. Molecular
 metastability and screening gains remain open.
 
-**Next experiment.** Choose an independently stable receptor site
-and predeclare the expected negative control before expanding
-elastic sampling. In the kinetic study perturb the four models and
-compare transition-selective gaps with matched random gaps. Keep
-unconstrained discovery with [Metabasis #6](https://git.uibcdf.org/MolI/metabasis/issues/6).
+The [next comparison](archive/fkbp12_ensemble.md) tests unequal groups,
+noise and selective gaps without supplying group sizes.
 
 ## Water bridges and ligand extensions — 2026-12-29
 
@@ -96,10 +103,10 @@ change in 7APS and the [recognition question](https://git.uibcdf.org/MolI/molsys
 The [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fkbp51-methyl-comparison--2026-12-29)
 cover both unit policies, maps and neighboring waters.
 
-**Next hydration step.** [Qualify 7APQ and 7APW](hydration_design_plan.md#delivery-sequence)
-for a paired test of crowding. Resolve the minor-position conflict
-and starting waters before simulation. Keep galectin as the explicit
-ligand bridge control.
+**Next hydration step.** The [paired starts](pending_proposals/fkbp51_starting_waters.md)
+retain 7APQ B as a conflict. Resolve protein alternatives, hydrogens
+and ligand parameters before simulating 7APQ A and 7APW.
+Keep galectin as the explicit ligand bridge control.
 
 ## Flexible receptor cookbook — 2026-12-28
 
@@ -113,10 +120,9 @@ includes replay of saved notebook outputs and both unit policies.
 The outcome concerns these poses. Solvent access and binding remain
 unresolved.
 
-**Next receptor step.** Use the [shared-exclusion result](dynamics_and_msm.md#shared-exclusions--2026-12-31).
-Choose an independently supported stable site before expanding the
-ensemble. Keep a [worked example](validation_collection.md#keep-worked-examples-with-the-evidence)
-with the scientific evidence.
+The [new case](../docs/content/validation/fkbp12_ensemble.md)
+adds a stable experimental feature and a separate FKBP12 ensemble.
+All accepted proposals remain in the initial geometric class.
 
 ## Whole-protein clearance on 187L — 2026-12-28
 

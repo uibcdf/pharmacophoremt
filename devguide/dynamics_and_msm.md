@@ -61,6 +61,16 @@ benefit in screening each require independent evidence. Adaptive
 sampling remains a separate research question. The 187L results below
 address the projection step only.
 
+## Direct molecular partition — 2026-12-31
+
+In [FKBP12 E60Q](archive/fkbp12_ensemble.md) the same target and
+exclusion observations reproduce 30,000 assignments, twelve transition
+matrices and three group decisions without protein labels. Three out
+of twelve elastic proposals pass the geometric checks. All map to
+the starting class. See [measurements and replay](ensemble_validation_sequence.md#measured-decisions)
+and the [predictive comparison](../docs/content/validation/fkbp12_ensemble.md).
+Keep these geometric labels separate from kinetic basins.
+
 ## Shared exclusions — 2026-12-31
 
 [Recompute both faces](../docs/content/cookbook/shared_exclusions.ipynb)

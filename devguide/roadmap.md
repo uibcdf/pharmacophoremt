@@ -4,8 +4,8 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
 [current checkpoint](checkpoint.md) records the next action. The earlier workspace
 transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
-The [ten decisions](ensemble_validation_sequence.md) connect the
-next molecular controls to the independent validation requirements.
+The [ten decisions](ensemble_validation_sequence.md#measured-decisions)
+separate the first molecular measurements from independent validation.
 
 ## Priorities after the scientific review — 2026-12-27
 
@@ -18,20 +18,19 @@ feature alignment and interpretable screening. BindingMT owns docking.
 | --- | --- | --- |
 | 1. Classical modeling and validation | Keep the current score after the [fixed CDK2 comparison](../docs/content/validation/cdk2_fixed_sites.md). | The directed rule recovered four files against ten for contacts. Independent geometry preserved all five choices per list. [Exact ranks remain unresolved](receptor_ensemble_screening.md#independent-reconstruction-and-exact-rank-failure). |
 | 2. Guided and expert workflows | Can a newcomer resume and explain the results without help? | The [edited query](guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27) gave matching native exports with different assignments from the original. Observe the [first-time task](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session) separately. |
-| **3. BindingMT interoperability** | Can a fixed hypothesis recover a later pose without losing first-pose recoveries? | [181L](../docs/content/validation/181l_pose_annotations.md) retained 13 recoveries. [5X72](../docs/content/validation/5x72_first_match.md) gained seven using center distance alone. Test gains and losses together on an independent panel. |
-| **4. [Flexible receptor models](flexible_receptor_plan.md)** | Which features coexist, and does receptor flexibility improve screening? | The [187L exercise](../docs/content/cookbook/lysozyme_elastic_probes.ipynb) shows missing local exclusions. The [crystal test](dynamics_and_msm.md#crystal-contrast-result--2026-12-28) maps a change to Val111. After the [two-face control](dynamics_and_msm.md#shared-exclusions--2026-12-31), check an independent stable site. Test screening at matched cost and false-positive rate. |
+| **3. BindingMT interoperability** | Can a fixed hypothesis recover a later pose without losing first-pose recoveries? | [181L](../docs/content/validation/181l_pose_annotations.md) retained 13 recoveries. [5X72](../docs/content/validation/5x72_first_match.md) gained seven using center distance alone. Test gains and losses together on the [independent panel requested from BindingMT](https://git.uibcdf.org/MolI/bindingmt/issues/130). |
+| **4. [Flexible receptor models](flexible_receptor_plan.md)** | Which features coexist, and does receptor flexibility improve screening? | The [187L exercise](../docs/content/cookbook/lysozyme_elastic_probes.ipynb) shows missing local exclusions. The [crystal test](dynamics_and_msm.md#crystal-contrast-result--2026-12-28) maps a change to Val111. The [zinc control and FKBP12 study](../docs/content/validation/fkbp12_ensemble.md) test stability and expose limited elastic coverage. Test screening at matched cost and false-positive rate. |
 
 The two studies share a [definition of pharmacophore space](pharmacophore_space.md)
 and [reference systems](flexible_receptor_plan.md#reference-systems-and-their-roles).
 The [segmented replay](archive/pharmacophore_state_trajectory.md#measured-comparison)
 and [balanced-pair experiment](archive/pharmacophore_basins.md#measured-comparison)
 show what the three fine joint partitions retain. They give the same
-result on clean data. Compare perturbed models and selective gaps
-with matched controls before choosing a resolution. Check general
-discovery with [Metabasis #6](https://git.uibcdf.org/MolI/metabasis/issues/6).
-The [eight stages](pharmacophore_msm_plan.md#order-of-experiments)
-require independent apo MD for molecular claims. Then
-measure [elastic coverage of supported basins](flexible_receptor_plan.md#can-elastic-modes-cover-the-md-basins).
+result on clean data. [Perturbed models and selective gaps](archive/fkbp12_ensemble.md)
+show grid sensitivity and missing exchanges. The first three FKBP12
+replicas yield a reproducible empirical network. Freeze new tests
+on fresh replicas before attempting a kinetic claim or measuring
+[elastic coverage of supported basins](flexible_receptor_plan.md#can-elastic-modes-cover-the-md-basins).
 Evaluate [compression and screening selection](flexible_receptor_plan.md#compression-and-selection)
 under their own criteria.
 
@@ -62,8 +61,8 @@ a methyl approaches the original oxygen from outside the
 feature sphere. The closest water loses the path to Gln85 in
 7APW. The [comparison](archive/hydration_comparison.md#measured-comparison)
 with the timed galectin interval keeps position, contacts,
-chemical roles and ambiguity separate. Qualify the 7APQ major
-position and 7APW for a paired crowding test. Keep the
+chemical roles and ambiguity separate. The [paired starts](pending_proposals/fkbp51_starting_waters.md)
+need chemistry and solvent qualification. Keep the
 [structural controls](hydration_design_plan.md#delivery-sequence)
 separate from design and energetic attribution. Pose generation belongs to
 [BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129). Affinity and kinetics need

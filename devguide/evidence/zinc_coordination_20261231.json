@@ -1,0 +1,154 @@
+{
+  "results": [
+    {
+      "alternate_atoms": 20,
+      "anchors": 255,
+      "clearance_preserved": true,
+      "code": "2CBA",
+      "coordinating_A": [
+        2.101436175571363,
+        2.116342363607552,
+        2.1068215396658547
+      ],
+      "eligible": true,
+      "fit": "chain",
+      "margin_A": 1.8657625520686418,
+      "matched": {
+        "0.3": true,
+        "0.6": true,
+        "1.0": true
+      },
+      "metal_shift_A": 3.3306690738754696e-15,
+      "nearest": [
+        199,
+        "OG1"
+      ],
+      "probe_shift_A": 5.197930934883577e-15
+    },
+    {
+      "alternate_atoms": 20,
+      "anchors": 23,
+      "clearance_preserved": true,
+      "code": "2CBA",
+      "coordinating_A": [
+        2.101436175571363,
+        2.116342363607552,
+        2.1068215396658547
+      ],
+      "eligible": true,
+      "fit": "local",
+      "margin_A": 1.8657625520686418,
+      "matched": {
+        "0.3": true,
+        "0.6": true,
+        "1.0": true
+      },
+      "metal_shift_A": 0.0,
+      "nearest": [
+        199,
+        "OG1"
+      ],
+      "probe_shift_A": 9.155133597044475e-16
+    },
+    {
+      "alternate_atoms": 0,
+      "anchors": 253,
+      "clearance_preserved": true,
+      "code": "1CA2",
+      "coordinating_A": [
+        1.9945718838888713,
+        2.103308584112184,
+        1.9098096763813928
+      ],
+      "eligible": true,
+      "fit": "chain",
+      "margin_A": 1.6963346610652132,
+      "matched": {
+        "0.3": true,
+        "0.6": true,
+        "1.0": true
+      },
+      "metal_shift_A": 0.017174867514045743,
+      "nearest": [
+        199,
+        "OG1"
+      ],
+      "probe_shift_A": 0.10080214712199413
+    },
+    {
+      "alternate_atoms": 0,
+      "anchors": 23,
+      "clearance_preserved": true,
+      "code": "1CA2",
+      "coordinating_A": [
+        1.9945718838888713,
+        2.103308584112184,
+        1.9098096763813928
+      ],
+      "eligible": true,
+      "fit": "local",
+      "margin_A": 1.6963346610652132,
+      "matched": {
+        "0.3": true,
+        "0.6": true,
+        "1.0": true
+      },
+      "metal_shift_A": 0.013952965011558701,
+      "nearest": [
+        199,
+        "OG1"
+      ],
+      "probe_shift_A": 0.09562621347930947
+    },
+    {
+      "alternate_atoms": 90,
+      "anchors": 254,
+      "clearance_preserved": true,
+      "code": "3KS3",
+      "coordinating_A": [
+        2.0270197335003926,
+        2.0375733115645187,
+        2.022777793036101
+      ],
+      "eligible": true,
+      "fit": "chain",
+      "margin_A": 1.7442623435020692,
+      "matched": {
+        "0.3": true,
+        "0.6": true,
+        "1.0": true
+      },
+      "metal_shift_A": 0.09391494685306266,
+      "nearest": [
+        199,
+        "OG1"
+      ],
+      "probe_shift_A": 0.08545755680010167
+    },
+    {
+      "alternate_atoms": 90,
+      "anchors": 23,
+      "clearance_preserved": true,
+      "code": "3KS3",
+      "coordinating_A": [
+        2.0270197335003926,
+        2.0375733115645187,
+        2.022777793036101
+      ],
+      "eligible": true,
+      "fit": "local",
+      "margin_A": 1.7442623435020692,
+      "matched": {
+        "0.3": true,
+        "0.6": true,
+        "1.0": true
+      },
+      "metal_shift_A": 0.07270420313559565,
+      "nearest": [
+        199,
+        "OG1"
+      ],
+      "probe_shift_A": 0.10458952212029406
+    }
+  ]
+}

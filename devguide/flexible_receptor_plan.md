@@ -50,10 +50,10 @@ are controls. The later roles require independent admission. The
 | Role | Current candidate or gap | Test before use |
 | --- | --- | --- |
 | Synthetic models with known states | [Crossed chemical and steric patterns](pharmacophore_space.md#synthetic-examples-with-known-answers) and [ordered strings](archive/pharmacophore_state_trajectory.md) | Recover the expected comparisons and counts without molecular labels. |
-| Rigid negative control | Start with identical copies and rigid transformations of a prepared receptor. An independently supported stable real site remains to be selected. | Recover one model after fitting. Quantify any false changes on the stable site at the declared resolution. |
+| Rigid negative control | Start with identical copies and rigid transformations of a prepared receptor. The [experimental zinc shell](../docs/content/validation/fkbp12_ensemble.md) qualifies one probe. | Recover one model after fitting. Quantify any false changes on the stable site at the declared resolution. |
 | T4 lysozyme L99A | 181L site definition and mapped 187L geometry. Independent ligand-free MD is still needed. | Reproduce A. Preserve ligand history and separate preparations. |
 | Known cavity conformations | 4W52 A and 4W59 A/B meet the [placed-pose contrast](dynamics_and_msm.md#crystal-contrast-result--2026-12-28). Physical access remains unresolved. | Retain the alternate labels. Use separate evidence for a route to the exterior. |
-| Multiple conformational basins | Select a site with independent MD replicas and supported protein states. | Withhold protein labels during pharmacophore assignment. Compare partitions at the same held-out times, allowing either to have fewer states. |
+| Multiple conformational basins | [FKBP12](archive/fkbp12_ensemble.md) permits geometric comparison. Neither space supports slow groups in this test. | Withhold protein labels during pharmacophore assignment. Compare partitions at the same held-out times, allowing either to have fewer states. |
 | Screening and replication | New assay panel with reviewed positives and negatives. Reserve a second site with different chemistry. | Check series independence, statistical precision and applicable budgets under D. Keep the inspected L99A panel in development. |
 
 Before each study, record the system ID, source, usage rights, preparation,
@@ -115,9 +115,12 @@ the same 3GZ pose fits 4W59 A and clashes with two Val111 atoms in both
 decisions. The smaller BNZ pose fits all three. A second site is needed
 to measure false changes in an independently stable receptor.
 
-**Next experiment.** After the [two-face result](dynamics_and_msm.md#shared-exclusions--2026-12-31),
-define the independent stable-site controls before expanding
-sampling. Keep the 187L failures visible. For a required sphere, report
+**2026-12-31.** The [zinc control](ensemble_validation_sequence.md#measured-decisions)
+meets the local displacement criterion under both fits. The separate
+FKBP12 experiment retained three proposals, all in the initial
+geometric class. Test new proposals against independent geometry
+before expanding sampling. Keep the 187L failures visible.
+For a required sphere, report
 total containment in an exclusion separately from a failed ligand search.
 
 - Keep the [same-structure test](../tests/test_public_receptor_generation.py).
