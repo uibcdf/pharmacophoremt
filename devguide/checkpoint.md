@@ -4,6 +4,13 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Ten decisions — 2026-12-31
+
+The [frozen sequence](ensemble_validation_sequence.md) names the
+systems and decision criteria. Start with the local zinc geometry
+and FKBP12 E60Q inputs. The current ATLAS XTC header checks give
+10,001 entries per replica. Count the initial time separately.
+
 ## Pharmacophore observations — 2026-12-31
 
 The [water comparison](archive/hydration_comparison.md#measured-comparison)

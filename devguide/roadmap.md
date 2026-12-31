@@ -4,6 +4,9 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
 [current checkpoint](checkpoint.md) records the next action. The earlier workspace
 transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
 
+The [ten decisions](ensemble_validation_sequence.md) connect the
+next molecular controls to the independent validation requirements.
+
 ## Priorities after the scientific review — 2026-12-27
 
 The [review](pharmacophore_strategy.md) and [capability map](capability_inventory.md#capability-review--2026-12-27)
