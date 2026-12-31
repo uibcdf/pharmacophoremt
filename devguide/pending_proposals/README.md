@@ -6,8 +6,10 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Active (2)
+### Active (4)
 
+- [`hydration_comparison.md`](hydration_comparison.md) — [Forgejo #210](https://git.uibcdf.org/MolI/pharmacophoremt/issues/210) — Compare spatial water labels with complete paths across four systems. *(active, asserted)*
+- [`pharmacophore_basins.md`](pharmacophore_basins.md) — [Forgejo #211](https://git.uibcdf.org/MolI/pharmacophoremt/issues/211) — Measure loss of a known slow process in three partitions of pharmacophore space. *(active, asserted)*
 - [`qualify_public_library_workflow.md`](qualify_public_library_workflow.md) — [#108](https://github.com/uibcdf/pharmacophoremt/issues/108) — Qualify reproducible public-library acquisition, preparation and pharmacophore screening. *(active, measured)*
 - [`study_pharmacophore_tools.md`](study_pharmacophore_tools.md) — [#128](https://github.com/uibcdf/pharmacophoremt/issues/128) — Establish a pharmacophore-tool registry and an evidence-based comparison protocol. *(active, measured)*
 

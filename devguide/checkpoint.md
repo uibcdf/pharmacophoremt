@@ -4,6 +4,16 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Comparison protocols — 2026-12-31
+
+The [hydration comparison](pending_proposals/hydration_comparison.md)
+and [two-basin benchmark](pending_proposals/pharmacophore_basins.md)
+now have explicit denominators and acceptance criteria. Start with the
+saved water observations and the shared aromatic exclusions, then
+replay [segmented observations](pending_proposals/pharmacophore_state_trajectory.md)
+through Metabasis before studying the hidden grouping.
+
+
 ## Water bridges and ligand extensions — 2026-12-29
 
 [Observation control #203](archive/water_bridge_observations.md#timed-galectin-result)

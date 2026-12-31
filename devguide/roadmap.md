@@ -18,6 +18,10 @@ feature alignment and interpretable screening. BindingMT owns docking.
 | **3. BindingMT interoperability** | Can a fixed hypothesis recover a later pose without losing first-pose recoveries? | [181L](../docs/content/validation/181l_pose_annotations.md) retained 13 recoveries. [5X72](../docs/content/validation/5x72_first_match.md) gained seven using center distance alone. Test gains and losses together on an independent panel. |
 | **4. [Flexible receptor models](flexible_receptor_plan.md)** | Which features coexist, and does receptor flexibility improve screening? | The [187L exercise](../docs/content/cookbook/lysozyme_elastic_probes.ipynb) shows missing local exclusions. The [crystal test](dynamics_and_msm.md#crystal-contrast-result--2026-12-28) maps a change to Val111. Check shared exclusions and a stable site before expanding the ensemble. Test screening at matched cost and false-positive rate. |
 
+The [comparison protocol](pending_proposals/hydration_comparison.md)
+and [kinetic controls](pending_proposals/pharmacophore_basins.md) specify
+the next measurements and limits on inference.
+
 The two studies share a [definition of pharmacophore space](pharmacophore_space.md)
 and [reference systems](flexible_receptor_plan.md#reference-systems-and-their-roles).
 The [first comparison controls](pharmacophore_comparison_audit.md)
