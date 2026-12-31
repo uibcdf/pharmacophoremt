@@ -21,12 +21,23 @@ The elapsed times in ATLAS permit a kinetic test. The predecessor,
 exit and lag checks fail. Reserve fresh data for the next test.
 
 The [directional follow-up](archive/fkbp_transfer.md) finds many
-interrupted visits among intervals with equal endpoints. Next compare
-the distance to the closest competing center during exits against
-stable runs, vary observation stride and keep unresolved intervals
-explicit. Check any proposed core or hysteresis rule on shuffled
-data and known fast processes before interpreting slower exits.
-These trajectories are now development evidence.
+interrupted visits among intervals with equal endpoints.
+[The core experiment](archive/fkbp_cores.md) measures boundary
+distances and time resolution. The two-sample rule creates long
+apparent residence on permuted and independent observations and
+raises both prediction errors. Keep all six trajectories as
+development evidence.
+
+**Next comparison.** Predict the same event from the current
+continuous geometry and from the raw class with and without its
+depth and closest competing class. Use training-only scaling and
+regularization with whole time blocks, preserve per-replica splits
+and compare identical times against the current-event and frequency
+controls. Then test whether adding past observations helps at fixed
+current information. Freeze the family of predictors, support,
+uncertainty and stopping criteria before measuring. Reserve new
+independent trajectories for replication. An event predictor can
+work even when the partition has no kinetic interpretation.
 
 ## Which space defines the states?
 

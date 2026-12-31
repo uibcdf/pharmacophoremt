@@ -4,6 +4,25 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Pharmacophore core visits — 2026-12-31
+
+[Ten decisions](fkbp_core_sequence.md#decisions) and [run record](archive/fkbp_cores.md)
+follow the six FKBP development trajectories. The [trajectory lesson](../docs/content/cookbook/fkbp_cores.ipynb)
+shows why confirmation creates apparent persistence. Both 100 ps
+forecasts deteriorate. Keep raw assignments and empirical counts.
+The [representative comparison](../docs/content/cookbook/fkbp_core_models.ipynb)
+retains eight reopened medoids. No accepted elastic proposal
+reaches a different core. The [blind audit](../docs/content/cookbook/blind_admission.ipynb)
+checks the two artificial exchanges and leaves all six entries
+pending. [Local checks and limitations](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fkbp-core-visits--2026-12-31).
+
+**Next experiment.** Compare prediction from the present continuous
+geometry, the raw class and the class with boundary information.
+[Freeze the predictors and comparison](pharmacophore_msm_plan.md#markov-state-models-in-pharmacophore-space)
+before examining additional scores. Keep history and a fresh
+replication study separate. The assay, water and human studies
+remain open.
+
 ## FKBP family transfer — 2026-12-31
 
 The [ten follow-ups](fkbp_transfer_sequence.md#decisions) cover six
@@ -17,13 +36,10 @@ inconsistent across FKBP25 replicas. Keep the geometric baseline and
 avoid kinetic weights. The [application lesson](../docs/content/cookbook/fkbp_applications.ipynb)
 uses real crystal alternatives and mock search outcomes.
 
-**Next experiment.** On development data measure the time spent
-near class boundaries and how brief recrossings affect run lengths.
-Fix a core definition, resolution and controls for artificially
-introduced persistence before seeking new independent trajectories.
-Keep this distinct from a screening improvement. For the registered
-BindingMT searches, qualify the input maps and freeze real choices
-before receiving the independent outcome ledger.
+The [core comparison](archive/fkbp_cores.md) follows up on short
+returns. For registered BindingMT searches, qualify input maps
+and freeze real choices before receiving the independent outcome
+ledger.
 
 ## Ten decisions — 2026-12-31
 

@@ -87,3 +87,17 @@ in separate processes and unit policies. See the
 [negative controls](../../devtools/tests/scientific/test_fkbp_applications.py).
 Next inspect target overlap and preparation evidence with BindingMT
 before freezing actual choices. Preserve the outcome separation.
+
+## Admission audit — 2026-12-31
+
+The [six entries](../evidence/blind_admission_20261231.json) have
+no PDB identifier in common with the four previous controls. No
+entry is admitted in the [BindingMT snapshot](https://git.uibcdf.org/MolI/bindingmt/src/commit/497239f803b2f3d382e2ad88f391dd1e3293090c/devguide/validation/data/docking_followup_2026-12-31/README.md#admission).
+The [receiver audit](../../devtools/blind_admission.py) reopens the
+BindingMT and PharmacophoreMT synthetic exercises in nm and Å. For
+each target distinguish empty searches, missing measurements,
+preparation and execution failures and unavailable material.
+[Reproduce the denominators](../../docs/content/cookbook/blind_admission.ipynb).
+The [retained exchange](../archive/fkbp_cores.md) leaves the frozen
+reader unchanged. Check protein and series overlap, mapped inputs
+and prepared states before a real handoff. Retain all 18 IDs.

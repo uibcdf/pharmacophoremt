@@ -51,6 +51,9 @@ For **pharmacophore trajectories**, compare a known process with a real trajecto
 5. [Test what can change the answer](ensemble_decisions.ipynb) from missing transitions to paired screening.
 6. [Transfer the directional model to FKBP25](fkbp_transfer.ipynb) and distinguish returns from continuous occupancy.
 7. [Choose before revealing the answers](fkbp_applications.ipynb) and plan an independent paired comparison.
+8. [Count rapid returns](fkbp_cores.ipynb) and test whether confirming labels creates persistence.
+9. [Select an observed core model](fkbp_core_models.ipynb) and check elastic coverage.
+10. [Check an independent panel](blind_admission.ipynb) before comparing pose choices.
 
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
@@ -125,6 +128,9 @@ fkbp12_ensemble
 ensemble_decisions
 fkbp_transfer
 fkbp_applications
+fkbp_cores
+fkbp_core_models
+blind_admission
 ionic_interactions
 aromatic_interactions
 interaction_composition

@@ -9,6 +9,13 @@ The [FKBP transfer comparison](archive/fkbp_transfer.md) measures
 geometric coverage at three amplitudes for each protein. Smaller
 motions preserve more structures but add no accepted directional
 class. Test a relevant pocket motion before expanding the ensemble.
+The [core comparison](archive/fkbp_cores.md) preserves that result
+after measuring depth. Keep nearest-center members for the current
+geometric comparison. The [observed medoids](../docs/content/cookbook/fkbp_core_models.ipynb)
+reduce no class's mean distance on the third replicas. Test new
+proposals against the specific target that changes in MD and retain
+the bond and close-contact witnesses. Geometric cores require
+kinetic testing before any basin interpretation.
 The [power scenarios](pending_proposals/paired_ensemble_screening.md#precision-check--2026-12-31)
 illustrate how large an independent paired test can become.
 

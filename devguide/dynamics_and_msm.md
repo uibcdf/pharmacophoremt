@@ -61,6 +61,17 @@ benefit in screening each require independent evidence. Adaptive
 sampling remains a separate research question. The 187L results below
 address the projection step only.
 
+## Boundary visits and apparent persistence — 2026-12-31
+
+For [#217](https://git.uibcdf.org/MolI/pharmacophoremt/issues/217)
+the [recrossing lesson](../docs/content/cookbook/fkbp_cores.ipynb)
+shows the effect of hiding observations or requiring confirmation.
+An observed exit, a return and a repeated label have different
+denominators. Retain the raw trajectory, gap mask, core evidence,
+confirmation times and age since the most recent supporting
+observation. Neither a retained label nor the chosen medoid implies
+a long-lived physical state. [Measurements and decision](archive/fkbp_cores.md).
+
 ## Donor directions and transfer — 2026-12-31
 
 The [follow-up](archive/fkbp_transfer.md) scores the same event

@@ -30,6 +30,8 @@ They do not rerun scientific calculations.
 | Decision controls | [When should we withhold a conclusion?](ensemble_decisions.md) | Inspect missing exchanges, water conflicts, pose opportunities and paired recovery. |
 | Transfer within a family | [Can donor directions improve the forecast?](fkbp_transfer.md) | Six trajectories expose the difference between staying and returning. |
 | Study planning | [How much evidence can a panel supply?](fkbp_applications.md) | Keep alternatives, lock choices and calculate power under explicit assumptions. |
+| State assignment | [Does a longer visit predict a clearer target?](fkbp_cores.md) | Compare raw and confirmed predictions with shuffled observations and core medoids. |
+| Search denominators | [Which searches are ready to compare?](blind_admission.md) | Audit preparation and separate empty results from missing measurements on two artificial fixtures. |
 | Receptor flexibility | [How does a receptor model change as the protein moves?](flexible_receptors.md) | On 187L all five centers clear the local exclusions. Two clear the whole protein in the reference, two MD frames and all elastic proposals. |
 | Crystal pose contrast | [Which cavity conformation admits the longer tail?](lysozyme_receptor_poses.md#which-crystal-conformation-admits-the-longer-tail) | All six pose tests assign the aromatic ring. Val111 blocks the longer tail in two structures. |
 | Fixed poses from BindingMT | [Which saved 181L poses match the aromatic site?](181l_pose_annotations.md) | The first match preserved all 13 first-pose benzene recoveries and made no selection in the other job. |
@@ -103,6 +105,8 @@ fkbp12_ensemble
 ensemble_decisions
 fkbp_transfer
 fkbp_applications
+fkbp_cores
+blind_admission
 181l_pose_annotations
 5x72_first_match
 cdk2_pose_inspection

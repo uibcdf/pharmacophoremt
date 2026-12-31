@@ -9,9 +9,15 @@ separate the first molecular measurements from independent validation.
 
 The [transfer sequence](fkbp_transfer_sequence.md#decisions)
 finds frequent returns and no useful gain from additional directional
-weight. Examine class boundaries and time resolution on development
-data. The [blind consumer](pending_proposals/fixed_pose_panel.md#blind-receiving-contract--2026-12-31)
+weight. The [blind consumer](pending_proposals/fixed_pose_panel.md#blind-receiving-contract--2026-12-31)
 is ready for mapped searches. Real outcomes remain with BindingMT.
+
+The [core experiment](fkbp_core_sequence.md#decisions) separates
+observed excursions from assignments that persist because of the
+confirmation rule. Compare continuous geometry with the current
+class before seeking external replication. Retain both raw and
+confirmed paths in the evidence. [Panel readiness](../docs/content/validation/blind_admission.md)
+still depends on molecular state review.
 
 ## Priorities after the scientific review — 2026-12-27
 

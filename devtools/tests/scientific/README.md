@@ -36,6 +36,22 @@ which retains its existing guard in `tests/test_pose_evaluation.py`.
 
 ## Carbonyl acceptor source receiving
 
+Both carbonyl modules below execute a historical source experiment.
+Before starting the large optional suite, check the four reviewed
+MolSysMT files in the [provider declaration](../../../tests/data/carbonyl_acceptor_receiving/provider_review.json)
+against the actual import.
+
+```bash
+python -c 'from phmt_test_support.carbonyl_acceptor_receiving import verify_provider; verify_provider()'
+```
+
+If a newer provider differs, retain the refusal. Use an isolated
+copy of the reviewed source and its own native build to replay the
+two carbonyl modules. The [local run record](../../../devguide/archive/fkbp_cores.md#historical-carbonyl-checks)
+identifies the revision and commands. Other scientific studies
+can still run against their declared providers. A historical replay
+does not establish compatibility with the changed provider.
+
 ```bash
 python -m pytest devtools/tests/scientific/test_carbonyl_acceptor_receiving.py tests/test_carbonyl_acceptor_plan.py --receptor=llm
 ```

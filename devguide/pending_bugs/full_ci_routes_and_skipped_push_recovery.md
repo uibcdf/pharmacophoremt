@@ -15,6 +15,52 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## FKBP core visits — 2026-12-31
+
+Forgejo batch from `e156e87` includes the [registered design](../fkbp_core_sequence.md)
+at `0c2b9d6`, [scientific and receiving checks](../archive/fkbp_cores.md)
+and three executed source lessons. The two unit runs agreed on
+104 arrays. Independent checks matched 96 transition matrices
+and 72 forecasts. The first import encountered a missing module
+in an ElastNetMT worktree under active development. Replayed
+with its isolated sampling revision and matching native extension.
+Both BindingMT fixture exports matched the recorded producer digests.
+One kernel manager stalled and the next kernel exited during startup.
+All lessons executed with a local asynchronous Jupyter manager
+over IPC. No browser or first-time participant study was attempted.
+
+The opt-in scientific collection finished in 576.06 s. It passed
+392 cases, with 34 setup errors and two failures in the two frozen
+carbonyl modules. All 36 stop at the exact provider source guard
+on active MolSysMT `a76597dd3`. The [isolated historical replay](../archive/fkbp_cores.md#historical-carbonyl-checks)
+with `0faf1584d` and its offline native build passed all 37 tests
+in those modules (one overlap). No check was relaxed. The combined
+result is not a passing single-provider run. A separate contract
+review is needed to admit the newer source for that experiment.
+
+The final focused modules include one additional test of the
+published forecast tables. They passed all 34 cases with Metabasis.
+Without it, 33 passed and the graph check skipped.
+
+On active MolSysMT 292 additional public receptor, molecular
+feature, prepared input, pharmacophore and carbonyl controls passed.
+The first documentation attempt lacked sphinxcontrib.bibtex.
+A fresh strict Sphinx build (`-W -E -a -j 1`) with the cached Conda
+extensions and stored outputs passed. Local paths and fragments
+including image paths checked across 132 rendered cookbook, showcase
+and validation pages.
+The reporting, archive and CI backlog/navigation checks passed
+(6, 18 and 9 cases). Generated indexes, changed local Markdown
+links, whitespace, Ruff lint and formatting passed. See the
+[72-file run](../archive/fkbp_cores.md#shared-run-on-ixtlilton).
+
+Serial work used Linux, `MolI_dev@3.14` Python 3.14.10, CPU 18,
+one numerical and backend thread, nice 19, idle I/O, 6 GiB address
+space per process, 600/630 s CPU, 720 s wall and core size zero.
+Optional beartype absent. Exact-head CI requires explicit GitHub
+resumption and the recovery routes below. No full source, installed
+or release qualification. Public interfaces and scores unchanged.
+
 ## FKBP transfer — 2026-12-31
 
 Forgejo batch following `db67c53` includes the design at `cd425d1`,

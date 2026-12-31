@@ -79,3 +79,23 @@ beyond its R1 distance limits, before introducing a core.
     Keep reference data private and the frozen choices unchanged.
     An entry-level audit cannot rule out protein or series overlap.
     Publish executable examples, including adverse cases.
+
+## Decisions
+
+| Decision | Observed result |
+| --- | --- |
+| 1 | The near-boundary exit rate exceeds the other rate in 24 of 24 class and replica comparisons. |
+| 2 | In R3, 464 of 1,581 and 349 of 1,129 one-sample returns reach the competing core. |
+| 3 | Confirmed labels disagree with the current geometry 4,590 and 4,073 times in R3. |
+| 4 | Shuffling yields even more uninterrupted confirmed intervals. Rare core hits make independent labels appear slow. |
+| 5 | At 20 ps sampling, 629 and 932 R3 windows hide exits seen at 10 ps. |
+| 6 | No assignment meets all kinetic checks. Retain the empirical networks. |
+| 7 | Direct 100 ps errors increase by 0.001657 and 0.000574 after confirmation. |
+| 8 | Eight observed core medoids tie once and otherwise increase mean descriptor distance on R3. |
+| 9 | The 50 accepted proposals reach no new core. |
+| 10 | No PDB overlap with four controls. Admission pending for all six entries. Both synthetic exchanges replay. |
+
+Read the [run record](archive/fkbp_cores.md), [molecular comparison](../docs/content/validation/fkbp_cores.md)
+and [blind audit](../docs/content/validation/blind_admission.md).
+[Next comparison](pharmacophore_msm_plan.md#markov-state-models-in-pharmacophore-space)
+tests the information contained in a single observation before adding more history.
