@@ -61,6 +61,15 @@ benefit in screening each require independent evidence. Adaptive
 sampling remains a separate research question. The 187L results below
 address the projection step only.
 
+## Donor directions and transfer — 2026-12-31
+
+The [follow-up](archive/fkbp_transfer.md) scores the same event
+in FKBP12 and FKBP25. The fitted models gain less than 0.002 in
+Brier score when explicit signed axes are added. At 100 ps only
+327 of 4,568 FKBP12 intervals with equal endpoints lack an observed
+exit. In FKBP25 the count is 1,729 of 5,351. Preserve the distinction
+in studies of recrossing and commitment. [Inspect the comparison](../docs/content/cookbook/fkbp_transfer.ipynb).
+
 ## Direct molecular partition — 2026-12-31
 
 In [FKBP12 E60Q](archive/fkbp12_ensemble.md) the same target and

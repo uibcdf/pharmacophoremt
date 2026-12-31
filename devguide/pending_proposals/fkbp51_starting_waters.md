@@ -40,3 +40,20 @@ Neither water removal nor one oxygen contact supplies evidence
 of reversible exchange, affinity or a hydrogen bond. Keep the
 [BindingMT comparison](https://git.uibcdf.org/MolI/bindingmt/issues/129)
 separate. See [inputs and replication](../ensemble_validation_sequence.md#measured-decisions).
+
+## Local coordinates — 2026-12-31
+
+The [new inventory](../evidence/fkbp_applications_20261231.json)
+enumerates 24 local coordinate sets. Ser80 and Ile122 in 7APQ,
+and Arg73 and Ser80 in 7APW, each carry alternatives A and B
+within the 5 Å neighborhood. Use same-residue alternatives with
+their common atoms. The [extractor](../../devtools/fkbp_application_controls.py)
+checks every atom on readback including positions, alternate codes
+and occupancy. It keeps the other five and twelve unresolved
+protein positions respectively. Each wet set retains the ligand
+position of its depleted counterpart. No local combination removes
+the carbon contact of wet 7APQ B. All maintain the four control
+contacts. No hydrogen inference follows from the oxygen pairs.
+[Case and limits](../../docs/content/validation/fkbp_applications.md).
+Next review the joint protein and ligand states with a qualified
+parameter set before any solvent sampling.

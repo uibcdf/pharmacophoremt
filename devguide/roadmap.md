@@ -7,8 +7,11 @@ transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHu
 The [ten decisions](ensemble_validation_sequence.md#measured-decisions)
 separate the first molecular measurements from independent validation.
 
-The [next sequence](fkbp_transfer_sequence.md) registers the
-directional comparison, transfer and application controls.
+The [transfer sequence](fkbp_transfer_sequence.md#decisions)
+finds frequent returns and no useful gain from additional directional
+weight. Examine class boundaries and time resolution on development
+data. The [blind consumer](pending_proposals/fixed_pose_panel.md#blind-receiving-contract--2026-12-31)
+is ready for mapped searches. Real outcomes remain with BindingMT.
 
 ## Priorities after the scientific review — 2026-12-27
 
@@ -64,7 +67,7 @@ a methyl approaches the original oxygen from outside the
 feature sphere. The closest water loses the path to Gln85 in
 7APW. The [comparison](archive/hydration_comparison.md#measured-comparison)
 with the timed galectin interval keeps position, contacts,
-chemical roles and ambiguity separate. The [paired starts](pending_proposals/fkbp51_starting_waters.md)
+chemical roles and ambiguity separate. The [24 local coordinate sets](pending_proposals/fkbp51_starting_waters.md#local-coordinates--2026-12-31)
 need chemistry and solvent qualification. Keep the
 [structural controls](hydration_design_plan.md#delivery-sequence)
 separate from design and energetic attribution. Pose generation belongs to

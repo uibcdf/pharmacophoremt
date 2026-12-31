@@ -101,3 +101,22 @@ Keep licensed inputs and derived trajectories in shared storage.
     Keep the original series bootstrap and cost gate for real data.
     Provide offline lessons and adverse cases. Human observation
     and independent assays must remain separate.
+
+## Decisions
+
+The [replay](archive/fkbp_transfer.md) contains the commands,
+source record and ownership. [Run the molecular example](../docs/content/cookbook/fkbp_transfer.ipynb)
+and [test the application logic](../docs/content/cookbook/fkbp_applications.ipynb).
+
+| Step | What the measurements support |
+| --- | --- |
+| 1 | The TPR protein subset is consistent with the proposed order. Producer correspondence is unverified. |
+| 2 | Three signed donor axes per observation, six replicas, 60,000 positive times, two fits, two unit policies and eight native representative models are preserved. |
+| 3 | The intersection of supported windows is 3,484 and 4,910 of 9,990. Keep the effect of missing windows when comparing assignments. |
+| 4 | Signed directions miss the 0.002 improvement goal in both systems. |
+| 5 | All six directional partitions fail the slow-exit test. Count returns separately. No validated MSM. |
+| 6 | Transferred probabilities beat the FKBP12 frequency predictor twice and lose once on FKBP25. |
+| 7 | Of 72 unrefined proposals, 50 pass the geometric checks. None adds a new supported class. |
+| 8 | [Blind choices](pending_proposals/fixed_pose_panel.md#blind-receiving-contract--2026-12-31) tested on artificial data. Real two-ledger study pending. |
+| 9 | [Local alternatives](pending_proposals/fkbp51_starting_waters.md#local-coordinates--2026-12-31) preserve the control. Chemistry and solvent qualification pending. |
+| 10 | [Power scenarios](pending_proposals/paired_ensemble_screening.md#precision-check--2026-12-31) measured for independent pairs. Real matched-cost screens and human observation remain open. |

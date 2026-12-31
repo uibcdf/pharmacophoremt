@@ -5,6 +5,13 @@ and related research. The [roadmap](roadmap.md#priorities-after-the-scientific-r
 sets the project priorities. This plan orders the work within flexible
 modeling. Only the evidence linked below has been measured.
 
+The [FKBP transfer comparison](archive/fkbp_transfer.md) measures
+geometric coverage at three amplitudes for each protein. Smaller
+motions preserve more structures but add no accepted directional
+class. Test a relevant pocket motion before expanding the ensemble.
+The [power scenarios](pending_proposals/paired_ensemble_screening.md#precision-check--2026-12-31)
+illustrate how large an independent paired test can become.
+
 ## What should a user be able to do?
 
 Given a prepared protein and a proposed site, start with one structure.

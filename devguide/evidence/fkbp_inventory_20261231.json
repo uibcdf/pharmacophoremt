@@ -1,0 +1,172 @@
+{
+  "2ppp_A": {
+    "donors": [
+      [
+        26,
+        "TYR",
+        "OH",
+        "HH"
+      ],
+      [
+        56,
+        "ILE",
+        "N",
+        "HN"
+      ],
+      [
+        82,
+        "TYR",
+        "OH",
+        "HH"
+      ]
+    ],
+    "heavy": 832,
+    "rows": [
+      {
+        "tpr": {
+          "bonds": 1684,
+          "mapping_status": "prefix consistent, producer subset unverified",
+          "msm_native_names": false,
+          "particles": 18198,
+          "protein_atoms": 1665,
+          "protein_charge_e": 2.0,
+          "renamed_h": 0,
+          "sha256": "e74cb409dfd869a2965d71f0423e5f96a7831a4877f35e2feca4c38dbae25d6d"
+        },
+        "xtc": {
+          "initial_max_delta_nm": 3.623962401277936e-07,
+          "sha256": "27eacba051e7f1de0d706241fad36fdd875d3af8ffdc125e5f141e52035300a8",
+          "verified_samples": 4
+        }
+      },
+      {
+        "tpr": {
+          "bonds": 1684,
+          "mapping_status": "prefix consistent, producer subset unverified",
+          "msm_native_names": false,
+          "particles": 18198,
+          "protein_atoms": 1665,
+          "protein_charge_e": 2.0,
+          "renamed_h": 0,
+          "sha256": "5f688646f88c5deb887a797cb77fb26beb67c0e787997f74e330280ca2807925"
+        },
+        "xtc": {
+          "initial_max_delta_nm": 3.623962401277936e-07,
+          "sha256": "6cd55128d0f25d290fe35c9c3ea9d4a219b3004346b3b3dcc43c534fd961e250",
+          "verified_samples": 4
+        }
+      },
+      {
+        "tpr": {
+          "bonds": 1684,
+          "mapping_status": "prefix consistent, producer subset unverified",
+          "msm_native_names": false,
+          "particles": 18198,
+          "protein_atoms": 1665,
+          "protein_charge_e": 2.0,
+          "renamed_h": 0,
+          "sha256": "c949151d071a7a148d15bcf1a1a851b171c649b283a3165c81164399df7ac66a"
+        },
+        "xtc": {
+          "initial_max_delta_nm": 3.623962401277936e-07,
+          "sha256": "aedf982d1944a046fbbc15cc7cd5f1f210a4364ec52073aa46faa4f7d7753434",
+          "verified_samples": 4
+        }
+      }
+    ],
+    "site": [
+      26,
+      46,
+      55,
+      56,
+      59,
+      82,
+      99
+    ]
+  },
+  "3kz7_A": {
+    "donors": [
+      [
+        30,
+        "TYR",
+        "OH",
+        "HH"
+      ],
+      [
+        67,
+        "ILE",
+        "N",
+        "HN"
+      ],
+      [
+        93,
+        "TYR",
+        "OH",
+        "HH"
+      ]
+    ],
+    "heavy": 936,
+    "rows": [
+      {
+        "tpr": {
+          "bonds": 1926,
+          "mapping_status": "prefix consistent, producer subset unverified",
+          "msm_native_names": false,
+          "particles": 21043,
+          "protein_atoms": 1904,
+          "protein_charge_e": 6.0,
+          "renamed_h": 178,
+          "sha256": "34b19dc39f13d0b162e4046f222148e3e35ee804b27558a1f2eed317e9f587ba"
+        },
+        "xtc": {
+          "initial_max_delta_nm": 3.662109380186962e-07,
+          "sha256": "e9cd270236b89d157ea92d5d1877241280a2e703bae44e89abca7c22349ef435",
+          "verified_samples": 4
+        }
+      },
+      {
+        "tpr": {
+          "bonds": 1926,
+          "mapping_status": "prefix consistent, producer subset unverified",
+          "msm_native_names": false,
+          "particles": 21043,
+          "protein_atoms": 1904,
+          "protein_charge_e": 6.0,
+          "renamed_h": 178,
+          "sha256": "8f54d3c92a87bedb80d249ff1dc64db0885ed55a1d6eafb7cf86ccaf5bd884d9"
+        },
+        "xtc": {
+          "initial_max_delta_nm": 3.662109380186962e-07,
+          "sha256": "6348e66d15c6aa6d06102baa64c05a138ec856bb93243c473f0ec00e29efd2ef",
+          "verified_samples": 4
+        }
+      },
+      {
+        "tpr": {
+          "bonds": 1926,
+          "mapping_status": "prefix consistent, producer subset unverified",
+          "msm_native_names": false,
+          "particles": 21043,
+          "protein_atoms": 1904,
+          "protein_charge_e": 6.0,
+          "renamed_h": 178,
+          "sha256": "e1112764ef43e8a33e8d53fc0b6ae311737cb71f4023a0a85111c49a90b62997"
+        },
+        "xtc": {
+          "initial_max_delta_nm": 3.662109380186962e-07,
+          "sha256": "c5531541661827c12569d4903e46eef9d7edbad1f89bca00425e7e9a8032be21",
+          "verified_samples": 4
+        }
+      }
+    ],
+    "site": [
+      30,
+      57,
+      66,
+      67,
+      70,
+      93,
+      111
+    ]
+  }
+}

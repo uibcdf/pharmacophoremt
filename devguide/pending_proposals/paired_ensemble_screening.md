@@ -34,3 +34,18 @@ compare a single structure to new elastic ensembles. Temporal
 selection must separately beat geometric and frequency baselines
 and a shuffle under the [study rules](../flexible_receptor_plan.md#d-decide-whether-flexibility-helps-screening).
 The FKBP12 trajectory yields no validated basins. [Run record](../ensemble_validation_sequence.md#measured-decisions).
+
+## Precision check — 2026-12-31
+
+For **independent positive pairs at fixed thresholds**, a net ten
+percentage point advantage needs varying numbers of cases. At
+20% discordance the exact conditional test has 54.4% power with
+100 and 87.5% with 200 positive cases. At 40% discordance, 200
+give 56.9% and 400 give 87.5%. The [offline calculation](../../docs/content/cookbook/fkbp_applications.ipynb)
+checks a discrete grid of sizes. It does not estimate a minimum
+for a series-based screen. Use the [original rules](../flexible_receptor_plan.md#d-decide-whether-flexibility-helps-screening)
+and the [input controls](../archive/fkbp_transfer.md) when planning
+a real experiment. Next choose discordance ranges from development
+series and estimate precision including negatives, related series,
+failures, time budgets and threshold selection. Reserve the second
+site before evaluating outcomes.

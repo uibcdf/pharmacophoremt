@@ -33,10 +33,10 @@ def _coordinates(source):
     return np.asarray(puw.get_value(msm.get(source, coordinates=True), to_unit="nm"))
 
 
-def _source(folder):
+def _source(folder, *, entry="2ppp_A", site=_SITE, donors=_PAIRS):
     import molsysmt as msm
 
-    src = msm.convert(str(folder / "2ppp_A.pdb"), to_form="molsysmt.MolSys")
+    src = msm.convert(str(folder / f"{entry}.pdb"), to_form="molsysmt.MolSys")
     ids, residues, names, elements = msm.get(
         src,
         element="atom",
@@ -46,17 +46,20 @@ def _source(folder):
         atom_type=True,
     )
     keys = list(zip(map(int, ids), residues, names, strict=True))
-    if len(set(keys)) != 1665 or (60, "GLN", "CA") not in keys:
+    count, groups = {"2ppp_A": (1665, 107), "3kz7_A": (1904, 119)}[entry]
+    if len(keys) != count or len(set(keys)) != count:
+        raise ValueError("Unexpected protein inventory")
+    if entry == "2ppp_A" and (60, "GLN", "CA") not in keys:
         raise ValueError("Expected the 2PPP E60Q topology")
     ca = [i for i, key in enumerate(keys) if key[2] == "CA"]
-    if [keys[i][0] for i in ca] != list(range(1, 108)):
+    if [keys[i][0] for i in ca] != list(range(1, groups + 1)):
         raise ValueError("Check chain and residue numbering")
-    anchors = [ca[i - 1] for i in _SITE]
+    anchors = [ca[i - 1] for i in site]
     heavy = np.flatnonzero(np.array(elements) != "H")
     pairs = np.array(
         [
             [keys.index((rid, name, x)), keys.index((rid, name, h))]
-            for rid, name, x, h in _PAIRS
+            for rid, name, x, h in donors
         ]
     )
     edges = np.asarray(msm.get(src, element="bond", bonded_atom_pairs=True), dtype=int)
@@ -117,7 +120,7 @@ def _project(x, reference, mapping):
     )
 
 
-def _native(x, mapping, index, path):
+def _native(x, mapping, index, path, *, entry="2PPP"):
     import pharmacophoremt as phmt
     from pharmacophoremt import pyunitwizard as puw
 
@@ -129,7 +132,7 @@ def _native(x, mapping, index, path):
         selected_atom_indices=sorted(heavy + [p[1] for p in pairs]),
         definition="classical_atomic_formal@1",
         recognition={
-            "origin": "2PPP manually mapped X-H projections, no graph perception"
+            "origin": f"{entry} manually mapped X-H projections, no graph perception"
         },
     )
     sites = []
@@ -183,7 +186,7 @@ def _native(x, mapping, index, path):
         raise ValueError("Wrong heavy atom map")
 
 
-def _elastic(src, mapping, out):
+def _elastic(src, mapping, out, *, amplitude_A=0.4, witnesses=False):
     import elastnetmt as enm
 
     net = enm.AnisotropicNetworkModel(
@@ -201,7 +204,7 @@ def _elastic(src, mapping, out):
         relative_coefficients=coefficients,
         generations=1,
         max_parents=len(coefficients),
-        amplitude="0.4 angstrom",
+        amplitude=f"{amplitude_A} angstrom",
         cluster_radius="0.001 angstrom",
         clustering="average",
         output_selection="all",
@@ -210,7 +213,7 @@ def _elastic(src, mapping, out):
     samples.save(out / "elastic.zip")
     saved = enm.SampledConformations.load(out / "elastic.zip")
     if saved.parents.tolist() != [-1] + [0] * 12 or saved.atom_indices.tolist() != list(
-        range(1665)
+        range(len(mapping["keys"]))
     ):
         raise ValueError("Check duplicate proposals, lineage and atom order")
     x = _coordinates(saved.molecular_system)
@@ -220,7 +223,7 @@ def _elastic(src, mapping, out):
     lengths = np.linalg.norm(x[:, a] - x[:, b], axis=-1)
     changes = abs(lengths - lengths[0]).max(axis=1)
     rms = np.sqrt(np.mean(np.sum((x[:, ca] - x[0, ca]) ** 2, axis=2), axis=1))
-    np.testing.assert_allclose(rms[1:], 0.04, atol=1e-6)
+    np.testing.assert_allclose(rms[1:], amplitude_A / 10, atol=1e-6)
     original = cKDTree(x[0, heavy]).query_pairs(0.1)
     rows = []
     for i, coords in enumerate(x):
@@ -236,6 +239,13 @@ def _elastic(src, mapping, out):
                 accepted=valid,
             )
         )
+        if witnesses:
+            j = int(np.argmax(abs(lengths[i] - lengths[0])))
+            rows[-1].update(
+                pair_indices=[[int(heavy[u]), int(heavy[v])] for u, v in sorted(new)],
+                bond_indices=[int(a[j]), int(b[j])],
+                lengths_nm=[float(lengths[0, j]), float(lengths[i, j])],
+            )
     return x, rows
 
 

@@ -15,6 +15,34 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## FKBP transfer — 2026-12-31
+
+Forgejo batch following `db67c53` includes the design at `cd425d1`,
+[directional and application evidence](../archive/fkbp_transfer.md),
+39 new test cases, two executed notebooks and the linked validation
+pages. The focused suite passed all 457 cases with the separate
+Metabasis wheel. Reproduction used both unit policies, read the
+six TPR inventories independently, compared 220 arrays and checked
+24 transition matrices directly. The first projection trial saw
+string-valued step IDs. The corrected integer conversion checks
+every step. The mock blind receiver ran in fresh processes twice.
+Neither actual BindingMT choices nor outcomes were available.
+
+Executed both notebooks over local Jupyter IPC. A clean Sphinx
+`-W` build with cached extensions and stored output passed. Local
+references and fragments were checked on 37 rendered pages, including
+new figures and tables. The reporting and evidence archive tests
+passed (6 and 18). Nine navigation and CI backlog cases passed.
+Generated indexes, Ruff lint and formatting, whitespace and local
+links in the changed Markdown passed.
+
+Serial scientific work used `MolI_dev@3.14` Python 3.14.10 on Linux,
+CPU 18, single backend threads, nice 19, idle I/O, 6 GiB address
+space per process, CPU 600/630 s, wall 720 s and no core dumps.
+Optional beartype absent. No public API, scoring default or packaging
+change. Exact-head CI requires explicit GitHub resumption and the
+recovery routes below. No full source, installed or release claim.
+
 ## FKBP12 and application controls — 2026-12-31
 
 Forgejo batch after `8158135` includes the frozen design at

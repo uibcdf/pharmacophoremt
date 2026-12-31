@@ -4,12 +4,26 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
-## FKBP transfer design — 2026-12-31
+## FKBP family transfer — 2026-12-31
 
-The [next ten checks](fkbp_transfer_sequence.md) fix the molecular
-comparison and application controls before scoring. Initial sequence
-alignment maps three donor pairs in 2PPP and 3KZ7. Evaluate geometry
-without assuming a complete PDB graph.
+The [ten follow-ups](fkbp_transfer_sequence.md#decisions) cover six
+ATLAS trajectories, 72 elastic proposals, 24 FKBP51 coordinate sets,
+a blind consumer exercise and paired precision. The [record](archive/fkbp_transfer.md)
+links the inputs, tests and [verification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fkbp-transfer--2026-12-31).
+The [trajectory lesson](../docs/content/cookbook/fkbp_transfer.ipynb)
+separates uninterrupted visits from returns. The added directional
+weight misses the improvement criterion twice. Direct transfer is
+inconsistent across FKBP25 replicas. Keep the geometric baseline and
+avoid kinetic weights. The [application lesson](../docs/content/cookbook/fkbp_applications.ipynb)
+uses real crystal alternatives and mock search outcomes.
+
+**Next experiment.** On development data measure the time spent
+near class boundaries and how brief recrossings affect run lengths.
+Fix a core definition, resolution and controls for artificially
+introduced persistence before seeking new independent trajectories.
+Keep this distinct from a screening improvement. For the registered
+BindingMT searches, qualify the input maps and freeze real choices
+before receiving the independent outcome ledger.
 
 ## Ten decisions — 2026-12-31
 
@@ -22,11 +36,11 @@ links the noise, missing-data, FKBP51, pose and assay controls.
 The [verification record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fkbp12-and-application-controls--2026-12-31)
 separates local runs and pending CI.
 
-**Next experiment.** Freeze a comparison of local and chain alignment
-and a representation accounting for donor orientation on development
-replicas. Keep R3 as inspected data. Reserve a fresh trajectory for
-the next decision. Independent protein kinetics, new assays, solvent
-preparation and the first-time session remain open.
+The [subsequent test](archive/fkbp_transfer.md) includes local and
+chain alignment and explicit donor orientation. Neither protein
+supplies validated basins. Fresh replicas of the same system,
+independent assays, solvent qualification and human observation
+remain outstanding.
 
 ## Pharmacophore observations — 2026-12-31
 

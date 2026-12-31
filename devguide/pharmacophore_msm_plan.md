@@ -20,6 +20,14 @@ coordinates after projection. It stops at the empirical network.
 The elapsed times in ATLAS permit a kinetic test. The predecessor,
 exit and lag checks fail. Reserve fresh data for the next test.
 
+The [directional follow-up](archive/fkbp_transfer.md) finds many
+interrupted visits among intervals with equal endpoints. Next compare
+the distance to the closest competing center during exits against
+stable runs, vary observation stride and keep unresolved intervals
+explicit. Check any proposed core or hysteresis rule on shuffled
+data and known fast processes before interpreting slower exits.
+These trajectories are now development evidence.
+
 ## Which space defines the states?
 
 For a fixed preparation and binding site, let `X(t)` be the molecular

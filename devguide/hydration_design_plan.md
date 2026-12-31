@@ -279,7 +279,8 @@ even when the kinetic model fails.
    separate. A shared public API needs validation beyond these cases.
 9. The [six starting inventories](pending_proposals/fkbp51_starting_waters.md)
    retain the minority ligand position as a conflict and isolate
-   one water per alternative. Next resolve the protein alternatives
+   one water per alternative. The [24 local sets](pending_proposals/fkbp51_starting_waters.md#local-coordinates--2026-12-31)
+   enumerate nearby alternatives. Next resolve the remaining choices
    and ligand parameters for 7APQ A and 7APW, then qualify solvent
    preparation and repeat sampling. The original path starts at
    water. Keep galectin for the direct ligand bridge question.

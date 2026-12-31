@@ -1,0 +1,773 @@
+{
+  "power": {
+    "0.1": {
+      "100": 0.9424231135129658,
+      "200": 0.999961288067537,
+      "4": 0.0,
+      "400": 0.9999999999992109,
+      "50": 0.38387699227572336,
+      "800": 0.9999999999999996
+    },
+    "0.2": {
+      "100": 0.5444454279352324,
+      "200": 0.8753004831125941,
+      "4": 0.0,
+      "400": 0.9949662169673221,
+      "50": 0.24118855539253045,
+      "800": 0.9999972755919979
+    },
+    "0.4": {
+      "100": 0.29877839113776894,
+      "200": 0.5692662954849307,
+      "4": 0.0,
+      "400": 0.8751019554098658,
+      "50": 0.14288539330397748,
+      "800": 0.9938148829292689
+    },
+    "0.6": {
+      "100": 0.21437633227066963,
+      "200": 0.4118533913248712,
+      "4": 0.0,
+      "400": 0.7144748999920427,
+      "50": 0.10522684426977262,
+      "800": 0.9517263484484343
+    }
+  },
+  "simulated_panel": {
+    "opportunities": {
+      "first_at_risk": 2,
+      "first_safe": 4,
+      "later_only": 2,
+      "none": 2,
+      "unavailable": 8
+    },
+    "registered": 18,
+    "rows": [
+      {
+        "opportunity": "later_only",
+        "rules": {
+          "center": "wrong",
+          "directional": "gain",
+          "first": "wrong"
+        },
+        "search_id": "3MQD-A-3MQ-dry-vina-123"
+      },
+      {
+        "opportunity": "first_at_risk",
+        "rules": {
+          "center": "retained",
+          "directional": "loss",
+          "first": "retained"
+        },
+        "search_id": "3MQD-A-3MQ-dry-vina-124"
+      },
+      {
+        "opportunity": "first_safe",
+        "rules": {
+          "center": "retained",
+          "directional": "retained",
+          "first": "retained"
+        },
+        "search_id": "3MQD-A-3MQ-dry-vina-125"
+      },
+      {
+        "opportunity": "first_safe",
+        "rules": {
+          "center": "abstain_loss",
+          "directional": "abstain_loss",
+          "first": "retained"
+        },
+        "search_id": "2Y71-A-CB6-dry-vina-123"
+      },
+      {
+        "opportunity": "none",
+        "rules": {
+          "center": "wrong",
+          "directional": "unavailable",
+          "first": "wrong"
+        },
+        "search_id": "2Y71-A-CB6-dry-vina-124"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "2Y71-A-CB6-dry-vina-125"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "4B78-A-KGG-dry-vina-123"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "4B78-A-KGG-dry-vina-124"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "4B78-A-KGG-dry-vina-125"
+      },
+      {
+        "opportunity": "later_only",
+        "rules": {
+          "center": "wrong",
+          "directional": "gain",
+          "first": "wrong"
+        },
+        "search_id": "4B35-A-4ME-dry-vina-123"
+      },
+      {
+        "opportunity": "first_at_risk",
+        "rules": {
+          "center": "retained",
+          "directional": "loss",
+          "first": "retained"
+        },
+        "search_id": "4B35-A-4ME-dry-vina-124"
+      },
+      {
+        "opportunity": "first_safe",
+        "rules": {
+          "center": "retained",
+          "directional": "retained",
+          "first": "retained"
+        },
+        "search_id": "4B35-A-4ME-dry-vina-125"
+      },
+      {
+        "opportunity": "first_safe",
+        "rules": {
+          "center": "abstain_loss",
+          "directional": "abstain_loss",
+          "first": "retained"
+        },
+        "search_id": "5HKO-A-62W-dry-vina-123"
+      },
+      {
+        "opportunity": "none",
+        "rules": {
+          "center": "wrong",
+          "directional": "unavailable",
+          "first": "wrong"
+        },
+        "search_id": "5HKO-A-62W-dry-vina-124"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "5HKO-A-62W-dry-vina-125"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "3SSJ-A-FNU-dry-vina-123"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "3SSJ-A-FNU-dry-vina-124"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "3SSJ-A-FNU-dry-vina-125"
+      }
+    ],
+    "rules": {
+      "center": {
+        "abstain_loss": 2,
+        "retained": 4,
+        "unavailable": 8,
+        "wrong": 4
+      },
+      "directional": {
+        "abstain_loss": 2,
+        "gain": 2,
+        "loss": 2,
+        "retained": 2,
+        "unavailable": 10
+      },
+      "first": {
+        "retained": 6,
+        "unavailable": 8,
+        "wrong": 4
+      }
+    },
+    "synthetic_only": true
+  },
+  "waters": {
+    "7APQAA": {
+      "depleted": {
+        "control_distances_A": [
+          3.064148,
+          3.10768,
+          2.925922,
+          2.781596
+        ],
+        "local": {
+          "ILE122": {
+            "A": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 15.826783,
+              "ligand_A": 3.535853,
+              "near": true,
+              "retained": true,
+              "site_A": null
+            },
+            "B": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 16.77325,
+              "ligand_A": 4.001347,
+              "near": true,
+              "retained": true,
+              "site_A": null
+            }
+          },
+          "SER80": {
+            "A": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 2.675243,
+              "ligand_A": 9.874128,
+              "near": true,
+              "retained": true,
+              "site_A": null
+            },
+            "B": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 2.739969,
+              "ligand_A": 9.928111,
+              "near": true,
+              "retained": true,
+              "site_A": null
+            }
+          }
+        },
+        "local_combinations": 4,
+        "residue_combinations": 128,
+        "retained": 4,
+        "short_ligand_water": false,
+        "variants": [
+          {
+            "choices": {
+              "ILE122": "A",
+              "SER80": "A"
+            },
+            "file": "7APQAA-depleted-AA.cif",
+            "sha256": "faaa5f483b3a1a8836b2f577108c5f986977324a8d561da053f2d88e0b149a8d"
+          },
+          {
+            "choices": {
+              "ILE122": "B",
+              "SER80": "A"
+            },
+            "file": "7APQAA-depleted-AB.cif",
+            "sha256": "06f8cf48fa8849af54ee6b4a9eafb001ada84f28c2df4b496884258051219f91"
+          },
+          {
+            "choices": {
+              "ILE122": "A",
+              "SER80": "B"
+            },
+            "file": "7APQAA-depleted-BA.cif",
+            "sha256": "47e0d1451590c29af4bdb7339cb74eb10be9dbb7b5a601e047486ba8450f8262"
+          },
+          {
+            "choices": {
+              "ILE122": "B",
+              "SER80": "B"
+            },
+            "file": "7APQAA-depleted-BB.cif",
+            "sha256": "edcb5b1ef2fdc9aacfa12d3c09a60182dfe59ada91a70e434296b36ea8c338d8"
+          }
+        ],
+        "without_short_protein_contacts": 4
+      },
+      "wet": {
+        "control_distances_A": [
+          3.064148,
+          3.10768,
+          2.925922,
+          2.781596
+        ],
+        "local": {
+          "ILE122": {
+            "A": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 15.826783,
+              "ligand_A": 3.535853,
+              "near": true,
+              "retained": true,
+              "site_A": 11.135244
+            },
+            "B": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 16.77325,
+              "ligand_A": 4.001347,
+              "near": true,
+              "retained": true,
+              "site_A": 11.721495
+            }
+          },
+          "SER80": {
+            "A": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 2.675243,
+              "ligand_A": 9.874128,
+              "near": true,
+              "retained": true,
+              "site_A": 9.182329
+            },
+            "B": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 2.739969,
+              "ligand_A": 9.928111,
+              "near": true,
+              "retained": true,
+              "site_A": 9.208595
+            }
+          }
+        },
+        "local_combinations": 4,
+        "residue_combinations": 128,
+        "retained": 4,
+        "short_ligand_water": false,
+        "variants": [
+          {
+            "choices": {
+              "ILE122": "A",
+              "SER80": "A"
+            },
+            "file": "7APQAA-wet-AA.cif",
+            "sha256": "b1a4e11d0b1f68ab5dd6a4d9b72dd99c6182da926071a31f35463250a2c9caed"
+          },
+          {
+            "choices": {
+              "ILE122": "B",
+              "SER80": "A"
+            },
+            "file": "7APQAA-wet-AB.cif",
+            "sha256": "d016c97af7ec4e7dab4851bd1d6766a38e4d5a7e177b6513d1e787f54fbaded2"
+          },
+          {
+            "choices": {
+              "ILE122": "A",
+              "SER80": "B"
+            },
+            "file": "7APQAA-wet-BA.cif",
+            "sha256": "8ae1d67a55e48bc28f4f6827d95d2e3fa86305b51d8ea6b490f17e65ecdb15aa"
+          },
+          {
+            "choices": {
+              "ILE122": "B",
+              "SER80": "B"
+            },
+            "file": "7APQAA-wet-BB.cif",
+            "sha256": "cde41ef95de1f9bdec92180d73ff8b43223889f91a9cc1eaa0f3afd7dc7ca697"
+          }
+        ],
+        "without_short_protein_contacts": 4
+      }
+    },
+    "7APQAB": {
+      "depleted": {
+        "control_distances_A": [
+          3.064148,
+          3.10768,
+          2.925922,
+          2.781596
+        ],
+        "local": {
+          "ILE122": {
+            "A": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 15.826783,
+              "ligand_A": 3.452736,
+              "near": true,
+              "retained": true,
+              "site_A": null
+            },
+            "B": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 16.77325,
+              "ligand_A": 3.904884,
+              "near": true,
+              "retained": true,
+              "site_A": null
+            }
+          },
+          "SER80": {
+            "A": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 2.675243,
+              "ligand_A": 9.78954,
+              "near": true,
+              "retained": true,
+              "site_A": null
+            },
+            "B": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 2.739969,
+              "ligand_A": 9.843947,
+              "near": true,
+              "retained": true,
+              "site_A": null
+            }
+          }
+        },
+        "local_combinations": 4,
+        "residue_combinations": 128,
+        "retained": 4,
+        "short_ligand_water": false,
+        "variants": [
+          {
+            "choices": {
+              "ILE122": "A",
+              "SER80": "A"
+            },
+            "file": "7APQAB-depleted-AA.cif",
+            "sha256": "4eb21167a024d4f4bc6cb9fecede3c4cc2d2c3f6e87052e0334d1078ebee68e9"
+          },
+          {
+            "choices": {
+              "ILE122": "B",
+              "SER80": "A"
+            },
+            "file": "7APQAB-depleted-AB.cif",
+            "sha256": "3cba9e95969fd912ff585f909c07ab61647bde25c183f8daac9258c04626eb18"
+          },
+          {
+            "choices": {
+              "ILE122": "A",
+              "SER80": "B"
+            },
+            "file": "7APQAB-depleted-BA.cif",
+            "sha256": "568caf0046ddfec5ff101c18ec5ba8a865076a92a0cd1f46f2040b0ae82e044e"
+          },
+          {
+            "choices": {
+              "ILE122": "B",
+              "SER80": "B"
+            },
+            "file": "7APQAB-depleted-BB.cif",
+            "sha256": "348a795a62f289f6a37a2b40f390d14bb1a3bf415e97b61d723ecab4341f2db3"
+          }
+        ],
+        "without_short_protein_contacts": 4
+      },
+      "wet": {
+        "control_distances_A": [
+          3.064148,
+          3.10768,
+          2.925922,
+          2.781596
+        ],
+        "local": {
+          "ILE122": {
+            "A": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 15.826783,
+              "ligand_A": 3.452736,
+              "near": true,
+              "retained": true,
+              "site_A": 11.135244
+            },
+            "B": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 16.77325,
+              "ligand_A": 3.904884,
+              "near": true,
+              "retained": true,
+              "site_A": 11.721495
+            }
+          },
+          "SER80": {
+            "A": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 2.675243,
+              "ligand_A": 9.78954,
+              "near": true,
+              "retained": true,
+              "site_A": 9.182329
+            },
+            "B": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 2.739969,
+              "ligand_A": 9.843947,
+              "near": true,
+              "retained": true,
+              "site_A": 9.208595
+            }
+          }
+        },
+        "local_combinations": 4,
+        "residue_combinations": 128,
+        "retained": 4,
+        "short_ligand_water": true,
+        "variants": [
+          {
+            "choices": {
+              "ILE122": "A",
+              "SER80": "A"
+            },
+            "file": "7APQAB-wet-AA.cif",
+            "sha256": "1a90fb7dfda3ef644cda70be57469b1ea0b452b84b350cbedfc11c0241813e71"
+          },
+          {
+            "choices": {
+              "ILE122": "B",
+              "SER80": "A"
+            },
+            "file": "7APQAB-wet-AB.cif",
+            "sha256": "edf6444038af31f3982a0814d9115b00a6e430478d934fe01e53dfd57bebbfe1"
+          },
+          {
+            "choices": {
+              "ILE122": "A",
+              "SER80": "B"
+            },
+            "file": "7APQAB-wet-BA.cif",
+            "sha256": "fade3a3363ebdd406b15bbed465fc251ebb2c8dfc38b70c217ab945b18c07651"
+          },
+          {
+            "choices": {
+              "ILE122": "B",
+              "SER80": "B"
+            },
+            "file": "7APQAB-wet-BB.cif",
+            "sha256": "78d239565663662768f9946d5175dd8097a14c4a0f5c57f0fd4a9ca7e3e2a654"
+          }
+        ],
+        "without_short_protein_contacts": 4
+      }
+    },
+    "7APWA": {
+      "depleted": {
+        "control_distances_A": [
+          3.029325,
+          3.129496,
+          2.893125,
+          2.788428
+        ],
+        "local": {
+          "ARG73": {
+            "A": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 14.987318,
+              "ligand_A": 4.049259,
+              "near": true,
+              "retained": true,
+              "site_A": null
+            },
+            "B": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 15.94724,
+              "ligand_A": 4.06111,
+              "near": true,
+              "retained": true,
+              "site_A": null
+            }
+          },
+          "SER80": {
+            "A": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 2.712984,
+              "ligand_A": 9.500386,
+              "near": true,
+              "retained": true,
+              "site_A": null
+            },
+            "B": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 2.696139,
+              "ligand_A": 9.478213,
+              "near": true,
+              "retained": true,
+              "site_A": null
+            }
+          }
+        },
+        "local_combinations": 4,
+        "residue_combinations": 16384,
+        "retained": 4,
+        "short_ligand_water": false,
+        "variants": [
+          {
+            "choices": {
+              "ARG73": "A",
+              "SER80": "A"
+            },
+            "file": "7APWA-depleted-AA.cif",
+            "sha256": "abda26455aa77addd9d0bc9137be34f2290bff3ab49ce48be15c58faa3b4754b"
+          },
+          {
+            "choices": {
+              "ARG73": "A",
+              "SER80": "B"
+            },
+            "file": "7APWA-depleted-AB.cif",
+            "sha256": "175c1ca631d900096783c7f9e191905ccc893962f12e06d291baff6173dd094e"
+          },
+          {
+            "choices": {
+              "ARG73": "B",
+              "SER80": "A"
+            },
+            "file": "7APWA-depleted-BA.cif",
+            "sha256": "560d9340f1911d8d66f7e5d8e0615f88ba8660fef0024d2a276bd3e7f775e051"
+          },
+          {
+            "choices": {
+              "ARG73": "B",
+              "SER80": "B"
+            },
+            "file": "7APWA-depleted-BB.cif",
+            "sha256": "3849c3499df07bb3f8e8a23fd06ccab8e5c14ec3cd3a20b711e84609b3802b18"
+          }
+        ],
+        "without_short_protein_contacts": 4
+      },
+      "wet": {
+        "control_distances_A": [
+          3.029325,
+          3.129496,
+          2.893125,
+          2.788428
+        ],
+        "local": {
+          "ARG73": {
+            "A": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 14.987318,
+              "ligand_A": 4.049259,
+              "near": true,
+              "retained": true,
+              "site_A": 7.609086
+            },
+            "B": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 15.94724,
+              "ligand_A": 4.06111,
+              "near": true,
+              "retained": true,
+              "site_A": 8.257017
+            }
+          },
+          "SER80": {
+            "A": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 2.712984,
+              "ligand_A": 9.500386,
+              "near": true,
+              "retained": true,
+              "site_A": 10.130637
+            },
+            "B": {
+              "clash": false,
+              "contact_A": null,
+              "control_A": 2.696139,
+              "ligand_A": 9.478213,
+              "near": true,
+              "retained": true,
+              "site_A": 10.11551
+            }
+          }
+        },
+        "local_combinations": 4,
+        "residue_combinations": 16384,
+        "retained": 4,
+        "short_ligand_water": false,
+        "variants": [
+          {
+            "choices": {
+              "ARG73": "A",
+              "SER80": "A"
+            },
+            "file": "7APWA-wet-AA.cif",
+            "sha256": "7f2be7a1ee21c7bb5d36e22a3727a9814fc7507b81da1f13e75efa40be0b6b5b"
+          },
+          {
+            "choices": {
+              "ARG73": "A",
+              "SER80": "B"
+            },
+            "file": "7APWA-wet-AB.cif",
+            "sha256": "f71cc3316b3eeebf4159aac642911ac1a2a30d7654c77f2953d33fffc4f316bf"
+          },
+          {
+            "choices": {
+              "ARG73": "B",
+              "SER80": "A"
+            },
+            "file": "7APWA-wet-BA.cif",
+            "sha256": "d56a87089293a2276137273e2d1ec9f1bd4543204f9b6bd096040fe2065d56dc"
+          },
+          {
+            "choices": {
+              "ARG73": "B",
+              "SER80": "B"
+            },
+            "file": "7APWA-wet-BB.cif",
+            "sha256": "82cf125d52feb2cae501e8a398eda6cd39c34c63ab700f05a3e40f8ad72a4219"
+          }
+        ],
+        "without_short_protein_contacts": 4
+      }
+    }
+  }
+}

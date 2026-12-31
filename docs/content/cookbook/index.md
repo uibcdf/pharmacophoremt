@@ -49,6 +49,8 @@ For **pharmacophore trajectories**, compare a known process with a real trajecto
 3. [Recover a known slow process](pharmacophore_basins.ipynb) and forecast a shared event.
 4. [Follow FKBP12 through three replicas](fkbp12_ensemble.ipynb) and inspect the elastic proposals.
 5. [Test what can change the answer](ensemble_decisions.ipynb) from missing transitions to paired screening.
+6. [Transfer the directional model to FKBP25](fkbp_transfer.ipynb) and distinguish returns from continuous occupancy.
+7. [Choose before revealing the answers](fkbp_applications.ipynb) and plan an independent paired comparison.
 
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
@@ -121,6 +123,8 @@ pharmacophore_state_trajectory
 pharmacophore_basins
 fkbp12_ensemble
 ensemble_decisions
+fkbp_transfer
+fkbp_applications
 ionic_interactions
 aromatic_interactions
 interaction_composition
