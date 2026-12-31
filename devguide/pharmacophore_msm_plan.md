@@ -46,7 +46,7 @@ memberships. Many-to-one mappings in either direction are plausible.
 
 | Decision | Evidence required | If the evidence falls short |
 | --- | --- | --- |
-| Can we identify recurring models? | A reproducible partition and [exact counting controls](pending_proposals/pharmacophore_state_trajectory.md) | Revise the observation or resolution before modeling kinetics. |
+| Can we identify recurring models? | A reproducible partition and [exact counting controls](archive/pharmacophore_state_trajectory.md) | Revise the observation or resolution before modeling kinetics. |
 | Do states form persistent basins? | Internal mixing faster than escape, repeated visits and held-out support | Report a descriptive graph, including a possible single unresolved region. |
 | Can an MSM predict their evolution? | Lag-dependent predictions agree with independent observations within declared uncertainty | Retain measured transitions and explicitly limit kinetic claims. |
 | Does temporal order help select models? | A paired comparison with geometry, frequency and shuffled trajectories | Keep the descriptive result and existing screening defaults. |
@@ -62,7 +62,7 @@ contain distant pharmacophores.
 | Stage | Question | Evidence to carry forward |
 | --- | --- | --- |
 | 1. Calibrate comparisons | What can the representation resolve? | [Calibrated ranges](pharmacophore_space.md#calibrate-the-resolution) and known failures for chemical, steric and joint views. |
-| 2. Reconstruct trajectories | Can the observations reproduce a graph? | [Exact segmented replay](pending_proposals/pharmacophore_state_trajectory.md) at two lags, followed by a process with known dynamics. |
+| 2. Reconstruct trajectories | Can the observations reproduce a graph? | [Exact segmented replay](archive/pharmacophore_state_trajectory.md) at two lags, followed by a process with known dynamics. |
 | 3. Discretize | What is lost by each of the [three methods](pharmacophore_space.md#three-ways-to-assign-microstates)? | Frozen assignments, coverage, ambiguities, [cost](pharmacophore_space.md#scale-to-long-trajectories) and the effect of early compression. |
 | 4. Recover known basins | Which partitions retain the slow exchange? | [Four-state control](#four-pharmacophores-and-two-basins), independent draws, a short series and [forecasts of one event](#predict-the-same-event-across-partitions). |
 | 5. Study apo MD | Do the states recur on new replicas? | Independent kinetic validation or a documented limit on inference. |
@@ -73,7 +73,7 @@ contain distant pharmacophores.
 The [187L control](dynamics_and_msm.md#whole-protein-clearance-and-signed-modes--2026-12-28)
 supplies obstruction and repeated-proposal cases. Its signed paths
 cannot supply transitions. The fixed synthetic replay has known
-answers before molecular calibration. [The current proposal](pending_proposals/pharmacophore_state_trajectory.md)
+answers before molecular calibration. [The dated evidence](archive/pharmacophore_state_trajectory.md#measured-comparison)
 covers the replay. Retain failed methods as controls. If kinetic
 support is weak, continue the separate geometric ensemble study.
 
@@ -159,7 +159,7 @@ A zero denominator leaves the row unresolved. Record frame occupancy
 separately because the last observation in a segment has no successor.
 Preserve disconnected sets, censoring and rare exits. A lack of observed
 exits alone cannot establish a trap or a residence time. The
-[provider replay](pending_proposals/pharmacophore_state_trajectory.md#compare-with-the-provider)
+[provider replay](archive/pharmacophore_state_trajectory.md#compare-with-the-provider)
 checks the source and destination convention, graph weights and
 overlapping lagged pairs on asymmetric examples.
 
@@ -258,7 +258,19 @@ exchange support fixed in advance. Compare estimated memberships,
 mixing and first exits with the analytical targets. Use independent
 uniform draws with the same populations to check for invented basins.
 A short series with too few exchanges should yield insufficient
-evidence. These are proposed controls, with no fitted result yet.
+evidence.
+
+The [2026-12-31 measurement](archive/pharmacophore_basins.md#measured-comparison)
+compared the three partitions on exact symbols with a fixed dictionary.
+The 100 pm grid, 1/12 tolerance and four-center joint fit gave the
+same encoding. All six co-membership comparisons agreed for the
+best balanced pairing of anonymous nodes. The 400 pm grid and
+optimal two-medoid compression each lost the slow signal.
+[Inspect the event forecasts](../docs/content/cookbook/pharmacophore_basins.ipynb).
+The baseline supplied the number and sizes of the groups.
+[Metabasis #6](https://git.uibcdf.org/MolI/metabasis/issues/6)
+proposes removing this constraint. Next test perturbed emissions
+and matched censoring before moving to molecular inference.
 
 ### Validate basin membership and survival
 
@@ -470,7 +482,7 @@ before making a novelty claim.
   validation are development milestones. [Metabasis #5](https://git.uibcdf.org/MolI/metabasis/issues/5)
   carries the lag-counting control. Check provider availability before
   each study. Keep reusable kinetic algorithms in their owning library.
-- Begin with the [synthetic handoff](pending_proposals/pharmacophore_state_trajectory.md).
+- Begin with the [synthetic handoff](archive/pharmacophore_state_trajectory.md).
   For each subsequent study freeze the protocol and archive the inputs,
   partitions, series, predictions, settings, attribution, negative results
   and reproduction commands under the [evidence workflow](validation_collection.md).

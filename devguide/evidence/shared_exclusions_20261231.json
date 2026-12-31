@@ -1,0 +1,68 @@
+{
+  "missing": {
+    "reason": "incomplete heavy atom mapping",
+    "status": "unassessed"
+  },
+  "structures": [
+    {
+      "any_clear": true,
+      "blocker_z_nm": 0.34,
+      "faces": {
+        "negative": {
+          "blocker_nm": 0.52,
+          "clear": true,
+          "limiting_atoms": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "minimum_nm": 0.211058907,
+          "target_z_nm": -0.3
+        },
+        "positive": {
+          "blocker_nm": -0.08,
+          "clear": false,
+          "limiting_atoms": [
+            6
+          ],
+          "minimum_nm": -0.08,
+          "target_z_nm": 0.3
+        }
+      },
+      "structure_index": 0
+    },
+    {
+      "any_clear": true,
+      "blocker_z_nm": -0.34,
+      "faces": {
+        "negative": {
+          "blocker_nm": -0.08,
+          "clear": false,
+          "limiting_atoms": [
+            6
+          ],
+          "minimum_nm": -0.08,
+          "target_z_nm": -0.3
+        },
+        "positive": {
+          "blocker_nm": 0.52,
+          "clear": true,
+          "limiting_atoms": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "minimum_nm": 0.211058907,
+          "target_z_nm": 0.3
+        }
+      },
+      "structure_index": 1
+    }
+  ]
+}

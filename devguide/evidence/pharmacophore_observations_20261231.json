@@ -1,0 +1,1827 @@
+{
+ "dt": 1,
+ "models": {
+  "37160": {
+   "description": null,
+   "interaction_sites": [
+    {
+     "essential": true,
+     "features": [
+      "hb donor"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.025,
+       0.025,
+       0.025
+      ],
+      "direction": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "radius": 0.04,
+      "type": "sphere and vector"
+     },
+     "weight": 1.0
+    },
+    {
+     "essential": true,
+     "features": [
+      "hydrophobicity"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.325,
+       0.025,
+       0.025
+      ],
+      "radius": 0.04,
+      "type": "sphere"
+     },
+     "weight": 1.0
+    },
+    {
+     "essential": true,
+     "features": [
+      "negative charge"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.125,
+       0.225,
+       0.025
+      ],
+      "radius": 0.04,
+      "type": "sphere"
+     },
+     "weight": 1.0
+    },
+    {
+     "essential": true,
+     "features": [
+      "excluded volume"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.225,
+       0.125,
+       0.325
+      ],
+      "radius": 0.04,
+      "type": "sphere"
+     },
+     "weight": 1.0
+    }
+   ],
+   "metadata": {},
+   "name": null,
+   "ref_mol": null,
+   "ref_struct": null,
+   "schema": "pharmacophoremt.native@1",
+   "score": null,
+   "software": "pharmacophoremt",
+   "units": {
+    "direction": "dimensionless",
+    "length": "nm"
+   },
+   "version": "0.9.0+131.g12dd65f"
+  },
+  "48508": {
+   "description": null,
+   "interaction_sites": [
+    {
+     "essential": true,
+     "features": [
+      "hb donor"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.025,
+       0.025,
+       0.025
+      ],
+      "direction": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "radius": 0.04,
+      "type": "sphere and vector"
+     },
+     "weight": 1.0
+    },
+    {
+     "essential": true,
+     "features": [
+      "hydrophobicity"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.325,
+       0.025,
+       0.025
+      ],
+      "radius": 0.04,
+      "type": "sphere"
+     },
+     "weight": 1.0
+    },
+    {
+     "essential": true,
+     "features": [
+      "positive charge"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.125,
+       0.225,
+       0.025
+      ],
+      "radius": 0.04,
+      "type": "sphere"
+     },
+     "weight": 1.0
+    },
+    {
+     "essential": true,
+     "features": [
+      "excluded volume"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.225,
+       0.125,
+       0.325
+      ],
+      "radius": 0.04,
+      "type": "sphere"
+     },
+     "weight": 1.0
+    }
+   ],
+   "metadata": {},
+   "name": null,
+   "ref_mol": null,
+   "ref_struct": null,
+   "schema": "pharmacophoremt.native@1",
+   "score": null,
+   "software": "pharmacophoremt",
+   "units": {
+    "direction": "dimensionless",
+    "length": "nm"
+   },
+   "version": "0.9.0+131.g12dd65f"
+  },
+  "48832": {
+   "description": null,
+   "interaction_sites": [
+    {
+     "essential": true,
+     "features": [
+      "hb donor"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.025,
+       0.025,
+       0.025
+      ],
+      "direction": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "radius": 0.04,
+      "type": "sphere and vector"
+     },
+     "weight": 1.0
+    },
+    {
+     "essential": true,
+     "features": [
+      "hydrophobicity"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.325,
+       0.025,
+       0.025
+      ],
+      "radius": 0.04,
+      "type": "sphere"
+     },
+     "weight": 1.0
+    },
+    {
+     "essential": true,
+     "features": [
+      "positive charge"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.125,
+       0.225,
+       0.025
+      ],
+      "radius": 0.04,
+      "type": "sphere"
+     },
+     "weight": 1.0
+    },
+    {
+     "essential": true,
+     "features": [
+      "excluded volume"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.025,
+       0.125,
+       0.325
+      ],
+      "radius": 0.04,
+      "type": "sphere"
+     },
+     "weight": 1.0
+    }
+   ],
+   "metadata": {},
+   "name": null,
+   "ref_mol": null,
+   "ref_struct": null,
+   "schema": "pharmacophoremt.native@1",
+   "score": null,
+   "software": "pharmacophoremt",
+   "units": {
+    "direction": "dimensionless",
+    "length": "nm"
+   },
+   "version": "0.9.0+131.g12dd65f"
+  },
+  "79034": {
+   "description": null,
+   "interaction_sites": [
+    {
+     "essential": true,
+     "features": [
+      "hb donor"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.025,
+       0.025,
+       0.025
+      ],
+      "direction": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "radius": 0.04,
+      "type": "sphere and vector"
+     },
+     "weight": 1.0
+    },
+    {
+     "essential": true,
+     "features": [
+      "hydrophobicity"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.325,
+       0.025,
+       0.025
+      ],
+      "radius": 0.04,
+      "type": "sphere"
+     },
+     "weight": 1.0
+    },
+    {
+     "essential": true,
+     "features": [
+      "negative charge"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.125,
+       0.225,
+       0.025
+      ],
+      "radius": 0.04,
+      "type": "sphere"
+     },
+     "weight": 1.0
+    },
+    {
+     "essential": true,
+     "features": [
+      "excluded volume"
+     ],
+     "metadata": {},
+     "shape": {
+      "center": [
+       0.025,
+       0.125,
+       0.325
+      ],
+      "radius": 0.04,
+      "type": "sphere"
+     },
+     "weight": 1.0
+    }
+   ],
+   "metadata": {},
+   "name": null,
+   "ref_mol": null,
+   "ref_struct": null,
+   "schema": "pharmacophoremt.native@1",
+   "score": null,
+   "software": "pharmacophoremt",
+   "units": {
+    "direction": "dimensionless",
+    "length": "nm"
+   },
+   "version": "0.9.0+131.g12dd65f"
+  }
+ },
+ "observations": [
+  {
+   "case": "charge",
+   "id": "obs480b290123",
+   "models": [
+    "79034"
+   ],
+   "reason": null,
+   "replica": 1,
+   "segment": 0,
+   "series": "oak",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs592b10739e",
+   "models": [
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 3,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs6caf085e83",
+   "models": [],
+   "reason": "recognition failed",
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 3,
+   "valid": false
+  },
+  {
+   "case": "both",
+   "id": "obsba6da256eb",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs526597707e",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 4,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs5e04b778d1",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obse5cf74b90d",
+   "models": [
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 6,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs5b8f849193",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 1,
+   "series": "oak",
+   "time": 5,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs9a9de0769a",
+   "models": [
+    "48508"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 3,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs4ade1ca56e",
+   "models": [
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 3,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs036c3be84d",
+   "models": [
+    "48508"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 6,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs2937e0423e",
+   "models": [
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 6,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obsc8a40fee37",
+   "models": [
+    "48508"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 7,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs6db9bfd31a",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 1,
+   "segment": 0,
+   "series": "oak",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs6ed0a7a4dc",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 1,
+   "segment": 0,
+   "series": "oak",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs41f1882535",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 4,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs80dd08dd35",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs5aec08bedc",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 8,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obse481f4683a",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obsfd9eef8f39",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obse76c12168e",
+   "models": [
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs36e067720b",
+   "models": [
+    "48508",
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 7,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs82bc2d23a1",
+   "models": [
+    "79034"
+   ],
+   "reason": null,
+   "replica": 1,
+   "segment": 0,
+   "series": "oak",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obsdf3e63fd52",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obsa0febdb4ab",
+   "models": [
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 7,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs1c4db76b96",
+   "models": [
+    "37160"
+   ],
+   "reason": null,
+   "replica": 1,
+   "segment": 0,
+   "series": "oak",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs25298ffa45",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obse234767db9",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 8,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obsd335cf4d60",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 5,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs99250a28ff",
+   "models": [
+    "48508",
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs72a5740d74",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 1,
+   "segment": 0,
+   "series": "oak",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs11828b6b79",
+   "models": [
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obsf5bfe2a539",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 1,
+   "segment": 0,
+   "series": "oak",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obsabb00ab202",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 4,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obsd2189ec997",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 1,
+   "series": "oak",
+   "time": 5,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obsa44279a3bd",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs06ff27b808",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 8,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obsdb2a700c96",
+   "models": [
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 7,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs7b538a1840",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obscefd5620ee",
+   "models": [],
+   "reason": "recognition failed",
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 3,
+   "valid": false
+  },
+  {
+   "case": "charge",
+   "id": "obsde55061cd4",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 8,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obsfaf230fccc",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs1d6fc5fed7",
+   "models": [
+    "48508",
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 6,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obsc47692df03",
+   "models": [
+    "37160"
+   ],
+   "reason": null,
+   "replica": 1,
+   "segment": 0,
+   "series": "oak",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs1cfd509610",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs455b20f9fd",
+   "models": [],
+   "reason": "recognition failed",
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 3,
+   "valid": false
+  },
+  {
+   "case": "crossed",
+   "id": "obs939b2edae6",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obsb31cb672c7",
+   "models": [
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs33da8753f6",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 5,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obsad505f22ef",
+   "models": [
+    "48508",
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 6,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs4e40dcc9c6",
+   "models": [
+    "48508"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 3,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obsb4de5a35c2",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obsb18842acd7",
+   "models": [
+    "48508",
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 3,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs663b29b6ce",
+   "models": [
+    "48508",
+    "79034"
+   ],
+   "reason": null,
+   "replica": 1,
+   "segment": 0,
+   "series": "oak",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obse6f649ed69",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 4,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obsf2ada3fbe9",
+   "models": [
+    "48508"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obscc04f7407a",
+   "models": [
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 7,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obscd54e2a5d5",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 1,
+   "series": "oak",
+   "time": 5,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obsceb7e37bf2",
+   "models": [
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 5,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obsceea30f316",
+   "models": [
+    "48508"
+   ],
+   "reason": null,
+   "replica": 1,
+   "segment": 0,
+   "series": "oak",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs88904fe4c3",
+   "models": [
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 6,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs2ae760eede",
+   "models": [
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obsa996a1315d",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 1,
+   "series": "oak",
+   "time": 4,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs485444022a",
+   "models": [
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs2c7681df66",
+   "models": [
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 3,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs098c06f931",
+   "models": [
+    "48508"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs547a7b2be4",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 1,
+   "series": "oak",
+   "time": 4,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obsc1872291ce",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 5,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs07d019a32d",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs14ea9bd45d",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 8,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs9646fa96bd",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs7608856d79",
+   "models": [
+    "48508",
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 5,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs1f8e9bc0d8",
+   "models": [
+    "48508",
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs087922ef03",
+   "models": [
+    "48508",
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs6ea6cb6448",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 1,
+   "series": "oak",
+   "time": 4,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obsf3753961f8",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 4,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs1ce62266f4",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs6f50fe5702",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs46a9001e27",
+   "models": [
+    "48508"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 7,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs7d7266ca2c",
+   "models": [
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 7,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obsdbcd1460fd",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 1,
+   "series": "oak",
+   "time": 4,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs750f3bdc8f",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 8,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obsaf98771360",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 8,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs0b6b08d1e6",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 1,
+   "series": "oak",
+   "time": 5,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obsb4655183f8",
+   "models": [
+    "48508",
+    "79034"
+   ],
+   "reason": null,
+   "replica": 1,
+   "segment": 0,
+   "series": "oak",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs3d88a6aa3a",
+   "models": [
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs7c0787f8ba",
+   "models": [
+    "48508"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 6,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs195578d938",
+   "models": [],
+   "reason": "recognition failed",
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 3,
+   "valid": false
+  },
+  {
+   "case": "charge",
+   "id": "obs7e77b50c79",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs069e0be9ef",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs23f1f23cd1",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 4,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs423f98f04a",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 4,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs4d7f94b213",
+   "models": [
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 6,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs3bbe36ed6a",
+   "models": [
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 5,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs49f52b945b",
+   "models": [
+    "48508",
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 3,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obs033e8ccf56",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 1,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obsa6f4777c2e",
+   "models": [
+    "48508"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 5,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obsd9014b65a4",
+   "models": [
+    "48508",
+    "79034"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 7,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obsc1d7f6f09f",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 5,
+   "valid": true
+  },
+  {
+   "case": "crossed",
+   "id": "obsa1be3003ba",
+   "models": [
+    "48832",
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 4,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obsf73bbfc6f7",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "oak",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs2ecedefdbe",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 0,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs337e96021b",
+   "models": [
+    "48508"
+   ],
+   "reason": null,
+   "replica": 1,
+   "segment": 0,
+   "series": "oak",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obs5f7a1db637",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obsee25836e04",
+   "models": [
+    "37160"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 3,
+   "valid": true
+  },
+  {
+   "case": "both",
+   "id": "obs3593c545e2",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 8,
+   "valid": true
+  },
+  {
+   "case": "exclusion",
+   "id": "obsd8107407f9",
+   "models": [
+    "48508"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "birch",
+   "time": 2,
+   "valid": true
+  },
+  {
+   "case": "charge",
+   "id": "obs1dcbfc71f8",
+   "models": [
+    "48832"
+   ],
+   "reason": null,
+   "replica": 0,
+   "segment": 0,
+   "series": "elm",
+   "time": 0,
+   "valid": true
+  }
+ ],
+ "prototypes": {
+  "both": [
+   [
+    "48832"
+   ],
+   [
+    "37160"
+   ]
+  ],
+  "charge": [
+   [
+    "48832"
+   ],
+   [
+    "79034"
+   ]
+  ],
+  "crossed": [
+   [
+    "48832",
+    "37160"
+   ],
+   [
+    "48508",
+    "79034"
+   ]
+  ],
+  "exclusion": [
+   [
+    "48832"
+   ],
+   [
+    "48508"
+   ]
+  ]
+ },
+ "radius": 0.08333333333333333,
+ "time_unit": "step"
+}

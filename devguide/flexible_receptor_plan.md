@@ -49,7 +49,7 @@ are controls. The later roles require independent admission. The
 
 | Role | Current candidate or gap | Test before use |
 | --- | --- | --- |
-| Synthetic models with known states | [Crossed chemical and steric patterns](pharmacophore_space.md#synthetic-examples-with-known-answers) and [ordered strings](pending_proposals/pharmacophore_state_trajectory.md) | Recover the expected comparisons and counts without molecular labels. |
+| Synthetic models with known states | [Crossed chemical and steric patterns](pharmacophore_space.md#synthetic-examples-with-known-answers) and [ordered strings](archive/pharmacophore_state_trajectory.md) | Recover the expected comparisons and counts without molecular labels. |
 | Rigid negative control | Start with identical copies and rigid transformations of a prepared receptor. An independently supported stable real site remains to be selected. | Recover one model after fitting. Quantify any false changes on the stable site at the declared resolution. |
 | T4 lysozyme L99A | 181L site definition and mapped 187L geometry. Independent ligand-free MD is still needed. | Reproduce A. Preserve ligand history and separate preparations. |
 | Known cavity conformations | 4W52 A and 4W59 A/B meet the [placed-pose contrast](dynamics_and_msm.md#crystal-contrast-result--2026-12-28). Physical access remains unresolved. | Retain the alternate labels. Use separate evidence for a route to the exterior. |
@@ -115,8 +115,8 @@ the same 3GZ pose fits 4W59 A and clashes with two Val111 atoms in both
 decisions. The smaller BNZ pose fits all three. A second site is needed
 to measure false changes in an independently stable receptor.
 
-**Next experiment.** Run the [two-face control](#two-faces-with-shared-exclusions)
-and define the independent stable-site controls before expanding
+**Next experiment.** After the [two-face result](dynamics_and_msm.md#shared-exclusions--2026-12-31),
+define the independent stable-site controls before expanding
 sampling. Keep the 187L failures visible. For a required sphere, report
 total containment in an exclusion separately from a failed ligand search.
 
@@ -175,6 +175,11 @@ at a fixed place. This [forecast](pharmacophore_msm_plan.md#predict-the-same-eve
 uses an axis fixed in the site, independent of the provider's sign.
 These are analytical point checks, with no claim about a whole ligand,
 access from outside or binding.
+
+The [native result](dynamics_and_msm.md#shared-exclusions--2026-12-31)
+reproduced both rows, including the sign and missing-data controls.
+The [notebook](../docs/content/cookbook/shared_exclusions.ipynb)
+distinguishes the margin to the moving atom from the overall minimum.
 
 ## C. Build and inspect an ensemble of models
 

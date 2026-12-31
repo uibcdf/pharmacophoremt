@@ -39,6 +39,14 @@ Then [follow a water that stays in concanavalin A](cona_water_retention.ipynb).
 See how a different protein alignment can hide a bridge.
 [Compare two FKBP51 methyl pairs](fkbp51_methyl_water.ipynb) to
 find a short contact even when a feature misses the water center.
+[Compare all four systems](hydration_comparison.ipynb) to see when
+a sphere and a complete water path give different answers.
+
+For **pharmacophore trajectories**, work through three controls.
+
+1. [Track a fixed aromatic face](shared_exclusions.ipynb) under shared exclusions.
+2. [Count transitions between complete models](pharmacophore_state_trajectory.ipynb) across gaps.
+3. [Recover a known slow process](pharmacophore_basins.ipynb) and forecast a shared event.
 
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
@@ -105,6 +113,10 @@ galectin_ligand_extension
 hsp90_water_replacement
 cona_water_retention
 fkbp51_methyl_water
+hydration_comparison
+shared_exclusions
+pharmacophore_state_trajectory
+pharmacophore_basins
 ionic_interactions
 aromatic_interactions
 interaction_composition

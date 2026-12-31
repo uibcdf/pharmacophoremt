@@ -117,7 +117,7 @@ tests information retention with a known vocabulary. Compressing these
 rows to a single cluster gives four entries of 0.5, a vector never
 observed. Discovery of the vocabulary on unseen data remains open.
 
-For all four [reference pairs](pending_proposals/pharmacophore_state_trajectory.md#how),
+For all four [reference pairs](archive/pharmacophore_state_trajectory.md#how),
 the projected presence vectors, typed cells and a dimensionless
 radius of 1/12 applied to each view's cost reproduced the predicted
 separations and collapses. Coincident projected inputs were recorded
@@ -132,7 +132,13 @@ test compares input vectors. The six-point series and known crossed
 alternatives exercise k-means. Neither establishes recovery of a slow
 process. The [shared-exclusion example](flexible_receptor_plan.md#two-faces-with-shared-exclusions)
 checks the generator's geometry and the [four-state process](pharmacophore_msm_plan.md#four-pharmacophores-and-two-basins)
-tests what early clustering can lose. Both are planned experiments.
+tests what early clustering can lose. The [two faces](dynamics_and_msm.md#shared-exclusions--2026-12-31),
+[segmented replay](archive/pharmacophore_state_trajectory.md#measured-comparison)
+and [two-basin test](archive/pharmacophore_basins.md#measured-comparison)
+now cover these exact inputs. At full resolution the three partitions
+agree. The best two medoids drop chemistry, the 400 pm grid drops
+exclusion position and two-center k-means gives an uneven split.
+Continue with perturbations, uncertain assignments and matched masks.
 
 The [verification record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#pharmacophore-partitions--2026-12-27)
 covers these small controls. No general solver for arbitrary shapes,

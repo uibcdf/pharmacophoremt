@@ -1,0 +1,763 @@
+{
+  "comparisons": {
+    "ConA all 0.8 3.2": {
+      "inside_path": 3,
+      "outside_path": 13
+    },
+    "ConA all 0.8 3.5": {
+      "inside_path": 3,
+      "outside_path": 13
+    },
+    "ConA all 0.8 3.8": {
+      "inside_path": 3,
+      "outside_path": 13
+    },
+    "ConA all 1.2 3.2": {
+      "inside_path": 8,
+      "outside_path": 8
+    },
+    "ConA all 1.2 3.5": {
+      "inside_path": 8,
+      "outside_path": 8
+    },
+    "ConA all 1.2 3.8": {
+      "inside_path": 8,
+      "outside_path": 8
+    },
+    "ConA all 1.6 3.2": {
+      "inside_path": 16
+    },
+    "ConA all 1.6 3.5": {
+      "inside_path": 16
+    },
+    "ConA all 1.6 3.8": {
+      "inside_path": 16
+    },
+    "ConA local 0.8 3.2": {
+      "inside_path": 4,
+      "outside_path": 12
+    },
+    "ConA local 0.8 3.5": {
+      "inside_path": 4,
+      "outside_path": 12
+    },
+    "ConA local 0.8 3.8": {
+      "inside_path": 4,
+      "outside_path": 12
+    },
+    "ConA local 1.2 3.2": {
+      "inside_path": 16
+    },
+    "ConA local 1.2 3.5": {
+      "inside_path": 16
+    },
+    "ConA local 1.2 3.8": {
+      "inside_path": 16
+    },
+    "ConA local 1.6 3.2": {
+      "inside_path": 16
+    },
+    "ConA local 1.6 3.5": {
+      "inside_path": 16
+    },
+    "ConA local 1.6 3.8": {
+      "inside_path": 16
+    },
+    "FKBP51/7APQAA all 0.8 3.5": {
+      "outside_broken": 4
+    },
+    "FKBP51/7APQAA all 1.2 3.5": {
+      "outside_broken": 4
+    },
+    "FKBP51/7APQAA all 1.6 3.5": {
+      "inside_broken": 4
+    },
+    "FKBP51/7APQAA local 0.8 3.5": {
+      "outside_broken": 2
+    },
+    "FKBP51/7APQAA local 1.2 3.5": {
+      "outside_broken": 2
+    },
+    "FKBP51/7APQAA local 1.6 3.5": {
+      "inside_broken": 2
+    },
+    "FKBP51/7APQAB all 0.8 3.5": {
+      "outside_broken": 4
+    },
+    "FKBP51/7APQAB all 1.2 3.5": {
+      "outside_broken": 4
+    },
+    "FKBP51/7APQAB all 1.6 3.5": {
+      "inside_broken": 4
+    },
+    "FKBP51/7APQAB local 0.8 3.5": {
+      "outside_broken": 2
+    },
+    "FKBP51/7APQAB local 1.2 3.5": {
+      "outside_broken": 2
+    },
+    "FKBP51/7APQAB local 1.6 3.5": {
+      "inside_broken": 2
+    },
+    "FKBP51/7APTA all 0.8 3.5": {
+      "unassessed": 8
+    },
+    "FKBP51/7APTA all 1.2 3.5": {
+      "unassessed": 8
+    },
+    "FKBP51/7APTA all 1.6 3.5": {
+      "unassessed": 8
+    },
+    "FKBP51/7APTA local 0.8 3.5": {
+      "unassessed": 4
+    },
+    "FKBP51/7APTA local 1.2 3.5": {
+      "unassessed": 4
+    },
+    "FKBP51/7APTA local 1.6 3.5": {
+      "unassessed": 4
+    },
+    "Gal3 all": {
+      "inside_broken": 2,
+      "inside_path": 18
+    },
+    "Gal3 local": {
+      "inside_broken": 2,
+      "inside_path": 18
+    },
+    "Hsp90/control all 0.8 3.5": {
+      "inside_path": 8
+    },
+    "Hsp90/control all 1.2 3.5": {
+      "inside_path": 8
+    },
+    "Hsp90/control all 1.6 3.5": {
+      "inside_path": 8
+    },
+    "Hsp90/control local 0.8 3.5": {
+      "inside_path": 4
+    },
+    "Hsp90/control local 1.2 3.5": {
+      "inside_path": 4
+    },
+    "Hsp90/control local 1.6 3.5": {
+      "inside_path": 4
+    },
+    "Hsp90/target all 0.8 3.5": {
+      "outside_broken": 8
+    },
+    "Hsp90/target all 1.2 3.5": {
+      "outside_broken": 8
+    },
+    "Hsp90/target all 1.6 3.5": {
+      "outside_broken": 8
+    },
+    "Hsp90/target local 0.8 3.5": {
+      "outside_broken": 4
+    },
+    "Hsp90/target local 1.2 3.5": {
+      "outside_broken": 4
+    },
+    "Hsp90/target local 1.6 3.5": {
+      "outside_broken": 4
+    }
+  },
+  "inputs": {
+    "cona_water_retention_20261229.json": "1dfb5ab369d7c4dfb67d2003fae1d3177471a8de4141535676ac85c496c7287d",
+    "fkbp51_methyl_water_20261229.json": "485f334be7e6d269f08b71c5114c02196ca34819ee49250c218b0ca71b87e3ce",
+    "galectin_contact_series_20261228.json": "0b23dfa619394a465c7acba8f98b2a365870e30504e93f5c67824b4fcb8874cb",
+    "galectin_hydration_sites_20261228.json": "8dbab39309c37f5a6ad3b93e354ced1ccd81d2ca2f0aa955ad92d68d679865aa",
+    "hsp90_water_replacement_20261229.json": "51bdd1ff2d7ba3d04a8bee549f27b0ec5ec09376413d85bd8f6a2b20640d07b0"
+  },
+  "reserved": [
+    {
+      "both": true,
+      "displacement_A": 1.00902,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 21,
+      "time_ps": 2.05
+    },
+    {
+      "both": true,
+      "displacement_A": 0.75372,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 22,
+      "time_ps": 2.1
+    },
+    {
+      "both": true,
+      "displacement_A": 0.516335,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 23,
+      "time_ps": 2.15
+    },
+    {
+      "both": true,
+      "displacement_A": 0.533754,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 24,
+      "time_ps": 2.2
+    },
+    {
+      "both": true,
+      "displacement_A": 0.59346,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 25,
+      "time_ps": 2.25
+    },
+    {
+      "both": true,
+      "displacement_A": 0.492651,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 26,
+      "time_ps": 2.3
+    },
+    {
+      "both": true,
+      "displacement_A": 0.27324,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 27,
+      "time_ps": 2.35
+    },
+    {
+      "both": true,
+      "displacement_A": 0.191279,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 28,
+      "time_ps": 2.4
+    },
+    {
+      "both": true,
+      "displacement_A": 0.0,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 29,
+      "time_ps": 2.45
+    },
+    {
+      "both": false,
+      "displacement_A": 0.342044,
+      "donors": [],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 30,
+      "time_ps": 2.5
+    },
+    {
+      "both": false,
+      "displacement_A": 0.383292,
+      "donors": [],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 31,
+      "time_ps": 2.55
+    },
+    {
+      "both": true,
+      "displacement_A": 0.386035,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 32,
+      "time_ps": 2.6
+    },
+    {
+      "both": true,
+      "displacement_A": 0.297723,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 33,
+      "time_ps": 2.65
+    },
+    {
+      "both": true,
+      "displacement_A": 0.345727,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 34,
+      "time_ps": 2.7
+    },
+    {
+      "both": true,
+      "displacement_A": 0.172617,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 35,
+      "time_ps": 2.75
+    },
+    {
+      "both": true,
+      "displacement_A": 0.349573,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 36,
+      "time_ps": 2.8
+    },
+    {
+      "both": true,
+      "displacement_A": 0.609878,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 37,
+      "time_ps": 2.85
+    },
+    {
+      "both": true,
+      "displacement_A": 0.657476,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "assigned": 1,
+        "unassigned": 11
+      },
+      "structure_index": 38,
+      "time_ps": 2.9
+    },
+    {
+      "both": true,
+      "displacement_A": 0.595356,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 39,
+      "time_ps": 2.95
+    },
+    {
+      "both": true,
+      "displacement_A": 0.496178,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "all",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 40,
+      "time_ps": 3.0
+    },
+    {
+      "both": true,
+      "displacement_A": 0.991904,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 21,
+      "time_ps": 2.05
+    },
+    {
+      "both": true,
+      "displacement_A": 0.755191,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 22,
+      "time_ps": 2.1
+    },
+    {
+      "both": true,
+      "displacement_A": 0.555628,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 23,
+      "time_ps": 2.15
+    },
+    {
+      "both": true,
+      "displacement_A": 0.477883,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 24,
+      "time_ps": 2.2
+    },
+    {
+      "both": true,
+      "displacement_A": 0.538071,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 25,
+      "time_ps": 2.25
+    },
+    {
+      "both": true,
+      "displacement_A": 0.502463,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 26,
+      "time_ps": 2.3
+    },
+    {
+      "both": true,
+      "displacement_A": 0.262295,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 27,
+      "time_ps": 2.35
+    },
+    {
+      "both": true,
+      "displacement_A": 0.208981,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 28,
+      "time_ps": 2.4
+    },
+    {
+      "both": true,
+      "displacement_A": 0.0,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 29,
+      "time_ps": 2.45
+    },
+    {
+      "both": false,
+      "displacement_A": 0.35597,
+      "donors": [],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 30,
+      "time_ps": 2.5
+    },
+    {
+      "both": false,
+      "displacement_A": 0.440145,
+      "donors": [],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 31,
+      "time_ps": 2.55
+    },
+    {
+      "both": true,
+      "displacement_A": 0.346229,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 32,
+      "time_ps": 2.6
+    },
+    {
+      "both": true,
+      "displacement_A": 0.312699,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 33,
+      "time_ps": 2.65
+    },
+    {
+      "both": true,
+      "displacement_A": 0.472031,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 34,
+      "time_ps": 2.7
+    },
+    {
+      "both": true,
+      "displacement_A": 0.284822,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 35,
+      "time_ps": 2.75
+    },
+    {
+      "both": true,
+      "displacement_A": 0.360898,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 36,
+      "time_ps": 2.8
+    },
+    {
+      "both": true,
+      "displacement_A": 0.643218,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 37,
+      "time_ps": 2.85
+    },
+    {
+      "both": true,
+      "displacement_A": 0.650607,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 38,
+      "time_ps": 2.9
+    },
+    {
+      "both": true,
+      "displacement_A": 0.551243,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 39,
+      "time_ps": 2.95
+    },
+    {
+      "both": true,
+      "displacement_A": 0.565375,
+      "donors": [
+        496,
+        497
+      ],
+      "fit": "local",
+      "inside": true,
+      "map_status": {
+        "unassigned": 12
+      },
+      "structure_index": 40,
+      "time_ps": 3.0
+    }
+  ]
+}

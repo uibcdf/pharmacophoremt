@@ -1,0 +1,2054 @@
+{
+ "controls": {
+  "complete": {
+   "observations": [
+    2,
+    2,
+    1
+   ],
+   "one": {
+    "counts": [
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    "origins": [
+     2,
+     1,
+     1
+    ]
+   },
+   "two": {
+    "counts": [
+     [
+      0,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    "origins": [
+     2,
+     0,
+     1
+    ]
+   }
+  },
+  "continued": {
+   "observations": [
+    4,
+    4
+   ],
+   "one": {
+    "counts": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "origins": [
+     3,
+     2
+    ]
+   },
+   "two": {
+    "counts": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "origins": [
+     1,
+     1
+    ]
+   }
+  },
+  "masked": {
+   "observations": [
+    2,
+    2,
+    0
+   ],
+   "one": {
+    "counts": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "origins": [
+     1,
+     1,
+     0
+    ]
+   },
+   "two": {
+    "counts": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "origins": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "restart": {
+   "observations": [
+    4,
+    4
+   ],
+   "one": {
+    "counts": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "origins": [
+     3,
+     1
+    ]
+   },
+   "two": {
+    "counts": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "origins": [
+     0,
+     1
+    ]
+   }
+  },
+  "singleton": {
+   "observations": [
+    0,
+    1,
+    0
+   ],
+   "one": {
+    "counts": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "origins": [
+     0,
+     0,
+     0
+    ]
+   },
+   "two": {
+    "counts": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "origins": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "graphs": {
+  "birch": {
+   "observations": [
+    5,
+    4
+   ],
+   "one": {
+    "counts": [
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "origins": [
+     4,
+     4
+    ]
+   },
+   "two": {
+    "counts": [
+     [
+      0,
+      4
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "origins": [
+     4,
+     3
+    ]
+   }
+  },
+  "elm": {
+   "observations": [
+    5,
+    4
+   ],
+   "one": {
+    "counts": [
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "origins": [
+     4,
+     4
+    ]
+   },
+   "two": {
+    "counts": [
+     [
+      2,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "origins": [
+     4,
+     3
+    ]
+   }
+  },
+  "oak": {
+   "observations": [
+    4,
+    4
+   ],
+   "one": {
+    "counts": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "origins": [
+     3,
+     2
+    ]
+   },
+   "two": {
+    "counts": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "origins": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "input_sha256": "c276bb2ecf44704aacd4b06ec426f7754275a00095d9a49a1bc8bfb7cb3450ce",
+ "mask_reason": "C outside vocabulary",
+ "provider": "887cfe53baa06b8d127bdf4a4bbaeb79837ad20b",
+ "traces": {
+  "both/birch": {
+   "ids": [
+    [
+     "obsb4de5a35c2",
+     "obsdf3e63fd52",
+     "obsb31cb672c7",
+     "obs592b10739e",
+     "obs526597707e",
+     "obsd335cf4d60",
+     "obs4d7f94b213",
+     "obsa0febdb4ab",
+     "obse234767db9"
+    ]
+   ],
+   "labels": {
+    "chemical/epsilon": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "chemical/grid": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "chemical/kmeans": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/epsilon": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/grid": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/kmeans": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/epsilon": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/grid": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/kmeans": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "both/elm": {
+   "ids": [
+    [
+     "obsba6da256eb",
+     "obs1ce62266f4",
+     "obse481f4683a",
+     "obsee25836e04",
+     "obse6f649ed69",
+     "obsceb7e37bf2",
+     "obs88904fe4c3",
+     "obs7d7266ca2c",
+     "obs3593c545e2"
+    ]
+   ],
+   "labels": {
+    "chemical/epsilon": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "chemical/grid": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "chemical/kmeans": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/epsilon": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/grid": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/kmeans": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/epsilon": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/grid": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/kmeans": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "both/oak": {
+   "ids": [
+    [
+     "obs069e0be9ef",
+     "obs485444022a",
+     "obs3d88a6aa3a",
+     "obs455b20f9fd",
+     "obs6ea6cb6448",
+     "obscd54e2a5d5"
+    ],
+    [
+     "obsc47692df03",
+     "obs6db9bfd31a",
+     "obs1c4db76b96"
+    ]
+   ],
+   "labels": {
+    "chemical/epsilon": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "chemical/grid": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "chemical/kmeans": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "joint/epsilon": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "joint/grid": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "joint/kmeans": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "steric/epsilon": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "steric/grid": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "steric/kmeans": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  "charge/birch": {
+   "ids": [
+    [
+     "obs7e77b50c79",
+     "obs1cfd509610",
+     "obse76c12168e",
+     "obs4ade1ca56e",
+     "obs423f98f04a",
+     "obs33da8753f6",
+     "obs2937e0423e",
+     "obsdb2a700c96",
+     "obsde55061cd4"
+    ]
+   ],
+   "labels": {
+    "chemical/epsilon": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "chemical/grid": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "chemical/kmeans": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/epsilon": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/grid": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/kmeans": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/epsilon": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "steric/grid": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "steric/kmeans": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ]
+   }
+  },
+  "charge/elm": {
+   "ids": [
+    [
+     "obs1dcbfc71f8",
+     "obsfaf230fccc",
+     "obs5e04b778d1",
+     "obs2c7681df66",
+     "obsabb00ab202",
+     "obs3bbe36ed6a",
+     "obse5cf74b90d",
+     "obscc04f7407a",
+     "obs5aec08bedc"
+    ]
+   ],
+   "labels": {
+    "chemical/epsilon": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "chemical/grid": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "chemical/kmeans": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/epsilon": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/grid": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/kmeans": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/epsilon": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "steric/grid": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "steric/kmeans": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ]
+   }
+  },
+  "charge/oak": {
+   "ids": [
+    [
+     "obs80dd08dd35",
+     "obs2ae760eede",
+     "obs11828b6b79",
+     "obs6caf085e83",
+     "obsa996a1315d",
+     "obsd2189ec997"
+    ],
+    [
+     "obs480b290123",
+     "obsf5bfe2a539",
+     "obs82bc2d23a1"
+    ]
+   ],
+   "labels": {
+    "chemical/epsilon": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "chemical/grid": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "chemical/kmeans": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "joint/epsilon": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "joint/grid": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "joint/kmeans": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "steric/epsilon": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "failed",
+      "indistinguishable",
+      "indistinguishable"
+     ],
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "steric/grid": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "failed",
+      "indistinguishable",
+      "indistinguishable"
+     ],
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "steric/kmeans": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "failed",
+      "indistinguishable",
+      "indistinguishable"
+     ],
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ]
+   }
+  },
+  "crossed/birch": {
+   "ids": [
+    [
+     "obs7b538a1840",
+     "obs033e8ccf56",
+     "obs99250a28ff",
+     "obs49f52b945b",
+     "obsf3753961f8",
+     "obsc1d7f6f09f",
+     "obsad505f22ef",
+     "obs36e067720b",
+     "obs750f3bdc8f"
+    ]
+   ],
+   "labels": {
+    "chemical/epsilon": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "chemical/grid": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "chemical/kmeans": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "joint/epsilon": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/grid": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/kmeans": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/epsilon": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "steric/grid": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "steric/kmeans": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ]
+   }
+  },
+  "crossed/elm": {
+   "ids": [
+    [
+     "obsa44279a3bd",
+     "obs939b2edae6",
+     "obs6f50fe5702",
+     "obsb18842acd7",
+     "obsa1be3003ba",
+     "obs7608856d79",
+     "obs1d6fc5fed7",
+     "obsd9014b65a4",
+     "obs14ea9bd45d"
+    ]
+   ],
+   "labels": {
+    "chemical/epsilon": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "chemical/grid": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "chemical/kmeans": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "joint/epsilon": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/grid": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/kmeans": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/epsilon": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "steric/grid": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "steric/kmeans": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ]
+   }
+  },
+  "crossed/oak": {
+   "ids": [
+    [
+     "obs07d019a32d",
+     "obs087922ef03",
+     "obs1f8e9bc0d8",
+     "obs195578d938",
+     "obs547a7b2be4",
+     "obs5b8f849193"
+    ],
+    [
+     "obsb4655183f8",
+     "obs6ed0a7a4dc",
+     "obs663b29b6ce"
+    ]
+   ],
+   "labels": {
+    "chemical/epsilon": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "failed",
+      "indistinguishable",
+      "indistinguishable"
+     ],
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "chemical/grid": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "failed",
+      "indistinguishable",
+      "indistinguishable"
+     ],
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "chemical/kmeans": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "failed",
+      "indistinguishable",
+      "indistinguishable"
+     ],
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "joint/epsilon": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "joint/grid": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "joint/kmeans": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "steric/epsilon": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "failed",
+      "indistinguishable",
+      "indistinguishable"
+     ],
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "steric/grid": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "failed",
+      "indistinguishable",
+      "indistinguishable"
+     ],
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "steric/kmeans": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "failed",
+      "indistinguishable",
+      "indistinguishable"
+     ],
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ]
+   }
+  },
+  "exclusion/birch": {
+   "ids": [
+    [
+     "obs25298ffa45",
+     "obsfd9eef8f39",
+     "obsd8107407f9",
+     "obs4e40dcc9c6",
+     "obs23f1f23cd1",
+     "obsc1872291ce",
+     "obs036c3be84d",
+     "obs46a9001e27",
+     "obsaf98771360"
+    ]
+   ],
+   "labels": {
+    "chemical/epsilon": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "chemical/grid": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "chemical/kmeans": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "joint/epsilon": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/grid": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/kmeans": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/epsilon": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/grid": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/kmeans": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "exclusion/elm": {
+   "ids": [
+    [
+     "obs2ecedefdbe",
+     "obs9646fa96bd",
+     "obs5f7a1db637",
+     "obs9a9de0769a",
+     "obs41f1882535",
+     "obsa6f4777c2e",
+     "obs7c0787f8ba",
+     "obsc8a40fee37",
+     "obs06ff27b808"
+    ]
+   ],
+   "labels": {
+    "chemical/epsilon": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "chemical/grid": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "chemical/kmeans": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "joint/epsilon": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/grid": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "joint/kmeans": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/epsilon": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/grid": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ],
+    "steric/kmeans": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "exclusion/oak": {
+   "ids": [
+    [
+     "obsf73bbfc6f7",
+     "obsf2ada3fbe9",
+     "obs098c06f931",
+     "obscefd5620ee",
+     "obsdbcd1460fd",
+     "obs0b6b08d1e6"
+    ],
+    [
+     "obsceea30f316",
+     "obs72a5740d74",
+     "obs337e96021b"
+    ]
+   ],
+   "labels": {
+    "chemical/epsilon": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "failed",
+      "indistinguishable",
+      "indistinguishable"
+     ],
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "chemical/grid": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "failed",
+      "indistinguishable",
+      "indistinguishable"
+     ],
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "chemical/kmeans": [
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable",
+      "failed",
+      "indistinguishable",
+      "indistinguishable"
+     ],
+     [
+      "indistinguishable",
+      "indistinguishable",
+      "indistinguishable"
+     ]
+    ],
+    "joint/epsilon": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "joint/grid": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "joint/kmeans": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "steric/epsilon": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "steric/grid": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "steric/kmeans": [
+     [
+      0,
+      1,
+      1,
+      "failed",
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ }
+}

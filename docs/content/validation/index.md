@@ -22,6 +22,10 @@ They do not rerun scientific calculations.
 | Hsp90α co-crystals | [Can a nitrile take the place of a water?](hsp90_water_replacement.md) | Two nitriles occupy the original site. Both approach Asn51 at an angle that fails a 120° filter. |
 | Concanavalin A and two sugars | [Can a water move and still bridge a sugar?](cona_water_retention.md) | Four modified sugars keep the water contact. A positional test depends on the alignment. |
 | FKBP51 and two methyl pairs | [Can a methyl push water aside without taking its place?](fkbp51_methyl_water.md) | An added carbon approaches the original oxygen. The position of a nearby water makes the result sensitive to the site radius. |
+| Four hydration controls | [Which water labels miss a change?](hydration_comparison.md) | An oxygen inside a sphere can lose its partners. An oxygen outside can keep them. |
+| Aromatic targets | [Which face stays clear?](shared_exclusions.md) | Two alternatives share the same seven exclusions in each structure. |
+| Discrete trajectories | [Can we replay the graph?](pharmacophore_state_trajectory.md) | Two series share the one-step graph and differ at two steps. |
+| Synthetic kinetics | [Can three partitions retain a slow signal?](pharmacophore_basins.md) | All three fine joint partitions resolve a balanced two-pair control. |
 | Receptor flexibility | [How does a receptor model change as the protein moves?](flexible_receptors.md) | On 187L all five centers clear the local exclusions. Two clear the whole protein in the reference, two MD frames and all elastic proposals. |
 | Crystal pose contrast | [Which cavity conformation admits the longer tail?](lysozyme_receptor_poses.md#which-crystal-conformation-admits-the-longer-tail) | All six pose tests assign the aromatic ring. Val111 blocks the longer tail in two structures. |
 | Fixed poses from BindingMT | [Which saved 181L poses match the aromatic site?](181l_pose_annotations.md) | The first match preserved all 13 first-pose benzene recoveries and made no selection in the other job. |
@@ -87,6 +91,10 @@ galectin_ligand_extension
 hsp90_water_replacement
 cona_water_retention
 fkbp51_methyl_water
+hydration_comparison
+shared_exclusions
+pharmacophore_state_trajectory
+pharmacophore_basins
 181l_pose_annotations
 5x72_first_match
 cdk2_pose_inspection

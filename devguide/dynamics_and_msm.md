@@ -50,13 +50,83 @@ owns hypothesis construction, matching and interpretation.
 
 The [companion MSM plan](pharmacophore_msm_plan.md) defines microstates
 directly from the 3D pharmacophores using the [shared comparison rules](pharmacophore_space.md).
-The [first handoff](pending_proposals/pharmacophore_state_trajectory.md)
-will send discrete sequences to Metabasis for transition counting.
+The [first handoff](archive/pharmacophore_state_trajectory.md)
+sent discrete synthetic sequences to Metabasis for transition counting.
+The [known-pair control](archive/pharmacophore_basins.md#measured-comparison)
+tests a constrained split. [Metabasis #6](https://git.uibcdf.org/MolI/metabasis/issues/6)
+tracks recovery without that constraint.
 A protein conformational MSM followed by pharmacophore extraction is
 a separate comparator. Basin discovery, predictive kinetics and any
 benefit in screening each require independent evidence. Adaptive
 sampling remains a separate research question. The 187L results below
 address the projection step only.
+
+## Shared exclusions — 2026-12-31
+
+[Recompute both faces](../docs/content/cookbook/shared_exclusions.ipynb)
+for [#194](https://git.uibcdf.org/MolI/pharmacophoremt/issues/194) with
+[the native generator control](../devtools/shared_exclusions.py).
+The [saved output](evidence/shared_exclusions_20261231.json) shows
+the expected −0.08 and +0.52 nm margins to atom 6 in opposite order
+for the two structures. The six ring atoms jointly limit the free
+face to 0.211 nm. The [independent test](../devtools/tests/scientific/test_shared_exclusions.py)
+checks the limiting identities, enumeration, shared geometry, reversal,
+rotation, translation, both unit policies and an incomplete inventory.
+Only the position-specific event changes.
+[Interpretation](../docs/content/validation/shared_exclusions.md)
+and [next stable-site test](flexible_receptor_plan.md#two-faces-with-shared-exclusions)
+remain separate from the molecular ensemble qualification.
+
+## Geometry and kinetics receipt — 2026-12-31
+
+The [hydration comparison](archive/hydration_comparison.md#measured-comparison),
+[two faces](#shared-exclusions--2026-12-31),
+[segmented replay](archive/pharmacophore_state_trajectory.md#measured-comparison)
+and [two-basin test](archive/pharmacophore_basins.md#measured-comparison)
+share one environment record. Liliana M. Moreno-Vargas owns the
+2026-12-31 internal measurement. Review it on an assignment or
+provider change and preserve this original run.
+
+Under the [shared data root](validation_collection.md#shared-validation-data-on-ixtlilton)
+use `phmt-geometry-kinetics-20261231.2RuVGseP/`, SHA-256 of
+`SHA256SUMS` `baec4e879939bfc3e6e3047be2f2424e2e03c29abc75ac608cd0294ba3109c33`.
+All 20 members verified. The four portable results were byte
+identical between nm and angstrom policies and matched the copies
+under `devguide/evidence`. Each `run.json` retains versions and the
+Ackredit payload for the executed branches. The upstream hydration
+measurements carry their own attribution. See the [check record](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#geometry-and-kinetics--2026-12-31)
+for resource limits, QA and deferred gates.
+
+Base `ed466f6ee655decbff3ec930a22960b20ccea800` plus the new
+drivers and controls identified by `source.sha256` ran on Python
+3.14.10 in `MolI_dev@3.14` with NumPy 2.5.5 and SciPy 1.18.1.
+The existing editable PHMT version string still reported `12dd65f`.
+Use `environment.txt` for provider Git revisions, including MolSysMT
+`a76597d`, and for the native library and lockfile digests.
+[Metabasis](https://git.uibcdf.org/MolI/metabasis/src/commit/887cfe53baa06b8d127bdf4a4bbaeb79837ad20b/devguide/TRANSITION_NETWORK.md)
+was built in an isolated temporary directory with the locked Rust
+dependencies and installed into a temporary target. The retained
+0.1.0.dev0 Linux wheel has SHA-256
+`437bce8171cf1b2402fc1bcb54b4f2023cef6b90b33d91acc3bd2417ca624a43`.
+The runtime package and shared development environment were unchanged.
+
+Run from a checkout with the same development dependencies. Each
+command prints one portable result. The last two need the provider
+on the Python import path. The run README and `reconstruct.py` give
+the isolated wheel route and both policies. The original shuffled
+observations are committed. Use their saved native metadata for
+exact replay. The bundle also preserves the initial emitter.
+
+```bash
+python -m devtools.hydration_comparison
+python -m devtools.shared_exclusions
+python -m devtools.pharmacophore_state_trajectory
+python -m devtools.pharmacophore_basins
+```
+
+Without Metabasis, the notebooks and tests check the dated network
+outputs against the models and independent counts. With the provider
+the two kinetic test modules also reconstruct the outputs.
 
 ## One prepared 187L site — protocol 2026-12-27
 

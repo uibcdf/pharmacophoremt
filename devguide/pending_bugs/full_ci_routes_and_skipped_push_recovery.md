@@ -15,6 +15,31 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Geometry and kinetics — 2026-12-31
+
+The skipped Forgejo batch from `12dd65f` includes the pre-run
+protocols in `ed466f6`, the [four controls and artifact receipt](../dynamics_and_msm.md#geometry-and-kinetics-receipt--2026-12-31),
+four executed notebooks and their validation cases. Local replay
+with the recorded Metabasis wheel passed all 15 new tests. The
+portable run without that provider passed 362 selected tests,
+including the [previous 347](#fkbp51-methyl-comparison--2026-12-29).
+Executed Jupyter notebooks over local IPC. Built clean HTML with
+Sphinx `-W`, cached Conda extensions and stored outputs. Checked
+links and anchors on 29 rendered pages. The six reporting tests,
+18 evidence archive tests, generated indexes, changed local links,
+Ruff and whitespace checks passed. Corrected two initial test
+assumptions during review. Native JSON uses nm under either policy.
+The contemporaneous event estimate includes all times while the
+direct frequency uses only eligible endpoints.
+
+Linux, Python 3.14.10 in `MolI_dev@3.14`, optional beartype absent.
+Serial runs used CPU 18, one numerical thread, nice 19, idle I/O,
+6 GiB address space per process, CPU 600/630 s, 720 s wall and no
+core dumps. No public API, required dependency or release change.
+Exact-head CI remains pending until explicit GitHub resumption.
+Use the recovery routes below. Full source, installed and release
+checks remain separate.
+
 ## FKBP51 methyl comparison — 2026-12-29
 
 The skipped Forgejo batch from `0c450fe` includes protocol
@@ -309,7 +334,7 @@ Release qualification remains under #23.
 
 The skipped Forgejo batch from `ed53c53` revises the [two studies](../pharmacophore_msm_plan.md#order-of-experiments),
 [resolution tests](../pharmacophore_space.md#calibrate-the-resolution)
-and [synthetic replay](../pending_proposals/pharmacophore_state_trajectory.md#compare-with-the-provider).
+and [synthetic replay](../archive/pharmacophore_state_trajectory.md#compare-with-the-provider).
 Only development documentation changed.
 
 Independent exact arithmetic checked the three segmented count tables
@@ -335,7 +360,7 @@ after explicit GitHub resumption. Release qualification remains under #23.
 The skipped Forgejo batch from `36889f1` adds the [comparison audit](../pharmacophore_comparison_audit.md),
 [synthetic controls](../../devtools/tests/scientific/test_pharmacophore_space.py)
 and [three approaches](../pharmacophore_space.md#three-ways-to-assign-microstates)
-to both receptor studies. The [replay proposal](../pending_proposals/pharmacophore_state_trajectory.md)
+to both receptor studies. The [replay proposal](../archive/pharmacophore_state_trajectory.md)
 remains partial. The changes add no public operation, engine or dependency.
 
 Python 3.14.10 in `MolI_dev@3.14` imported this editable source with
@@ -357,7 +382,7 @@ Release qualification remains separate under #23.
 
 The skipped Forgejo batch from `1389aa4` connects the
 [proposed comparison method](../pharmacophore_space.md) to both research
-plans and the [synthetic replay](../pending_proposals/pharmacophore_state_trajectory.md).
+plans and the [synthetic replay](../archive/pharmacophore_state_trajectory.md).
 It changes development documentation only.
 
 In `MolI_dev@3.14`, Python 3.14.10 imported this editable source. The
@@ -380,7 +405,7 @@ Release qualification remains separate under #23.
 ## Pharmacophore MSM plan — 2026-12-27
 
 The skipped Forgejo batch from `28e1fd3` adds a [research plan](../pharmacophore_msm_plan.md)
-and the [first proposal](../pending_proposals/pharmacophore_state_trajectory.md)
+and the [first proposal](../archive/pharmacophore_state_trajectory.md)
 with its reporting inventory entry. No scientific code, dependency
 or screening default changed.
 

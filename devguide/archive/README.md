@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (195)
+### Resolved (198)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -67,6 +67,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`galectin_hydration_sites.md`](galectin_hydration_sites.md) — [Forgejo #204](https://git.uibcdf.org/MolI/pharmacophoremt/issues/204) — Compare frozen spatial maps with the interrupted Arg144 water bridge. *(resolved, measured)*
 - [`galectin_ligand_extension.md`](galectin_ligand_extension.md) — [Forgejo #206](https://git.uibcdf.org/MolI/pharmacophoremt/issues/206) — Test an O8x extension against two Arg144 donors and the retained Trp181 path. *(resolved, measured)*
 - [`hsp90_water_replacement.md`](hsp90_water_replacement.md) — [Forgejo #207](https://git.uibcdf.org/MolI/pharmacophoremt/issues/207) — Test the proposed replacement of an Asn51 water in Hsp90α co-crystals. *(resolved, measured)*
+- [`hydration_comparison.md`](hydration_comparison.md) — [Forgejo #210](https://git.uibcdf.org/MolI/pharmacophoremt/issues/210) — Compare spatial water labels with complete paths across four systems. *(resolved, measured)*
 - [`hypothesis_argument_controls.md`](hypothesis_argument_controls.md) — [#238](https://github.com/uibcdf/pharmacophoremt/issues/238) — Expose aligned consensus-hypothesis control preserving joint support, occurrence custody and finite enumeration. *(resolved, measured)*
 - [`identify_reader_distribution.md`](identify_reader_distribution.md) — [#173](https://github.com/uibcdf/pharmacophoremt/issues/173) — Identify installed distribution metadata from the independent reader CLI. *(resolved, measured)*
 - [`implement_feature_asset_view.md`](implement_feature_asset_view.md) — [#189](https://github.com/uibcdf/pharmacophoremt/issues/189) — Implement the cold read-only feature-asset view and qualify an owned wheel. *(resolved, measured)*
@@ -118,9 +119,11 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`pandas_dependency_ownership.md`](pandas_dependency_ownership.md) — [#206](https://github.com/uibcdf/pharmacophoremt/issues/206) — Declare Pandas ownership for the public table APIs. *(resolved, measured)*
 - [`partial_driver_attribution.md`](partial_driver_attribution.md) — [#183](https://github.com/uibcdf/pharmacophoremt/issues/183) — Retain original attribution in opt-in driver partial checkpoints under interruption. *(resolved, measured)*
 - [`persistent_search_asset_contract.md`](persistent_search_asset_contract.md) — [#185](https://github.com/uibcdf/pharmacophoremt/issues/185) — Define persistent search-asset identity, evaluation coverage and lifetime requirements. *(resolved, measured)*
+- [`pharmacophore_basins.md`](pharmacophore_basins.md) — [Forgejo #211](https://git.uibcdf.org/MolI/pharmacophoremt/issues/211) — Measure loss of a known slow process in three partitions of pharmacophore space. *(resolved, measured)*
 - [`pharmacophore_get_site_queries.md`](pharmacophore_get_site_queries.md) — [Forgejo #191](https://git.uibcdf.org/MolI/pharmacophoremt/issues/191) — Fix cached site selection and directional queries in Pharmacophore.get. *(resolved, measured)*
 - [`pharmacophore_sdf_semantic_loss.md`](pharmacophore_sdf_semantic_loss.md) — [#47](https://github.com/uibcdf/pharmacophoremt/issues/47) — Annotated pharmacophore SDF silently loses directional geometry, weight and essential status. *(resolved, measured)*
 - [`pharmacophore_show_viewer_dispatch.md`](pharmacophore_show_viewer_dispatch.md) — [Forgejo #193](https://git.uibcdf.org/MolI/pharmacophoremt/issues/193) — Open linked and detached pharmacophores with MolSysViewer and preserve palette and dependency diagnostics. *(resolved, measured)*
+- [`pharmacophore_state_trajectory.md`](pharmacophore_state_trajectory.md) — [Forgejo #202](https://git.uibcdf.org/MolI/pharmacophoremt/issues/202) — Reproduce segmented transition counts directly from pharmacophore observations. *(resolved, measured)*
 - [`pharmer_conda_payload_inventory.md`](pharmer_conda_payload_inventory.md) — [#168](https://github.com/uibcdf/pharmacophoremt/issues/168) — Require all new Pharmer helper modules in the Conda payload inventory. *(resolved, measured)*
 - [`pharmer_disabled_points.md`](pharmer_disabled_points.md) — [#162](https://github.com/uibcdf/pharmacophoremt/issues/162) — Preserve or explicitly refuse disabled-point meaning during Pharmer JSON import. *(resolved, measured)*
 - [`pharmer_import_profile.md`](pharmer_import_profile.md) — [#163](https://github.com/uibcdf/pharmacophoremt/issues/163) — Define and enforce an explicit supported Pharmer query import profile. *(resolved, measured)*

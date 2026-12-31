@@ -4,15 +4,27 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
-## Comparison protocols — 2026-12-31
+## Pharmacophore observations — 2026-12-31
 
-The [hydration comparison](pending_proposals/hydration_comparison.md)
-and [two-basin benchmark](pending_proposals/pharmacophore_basins.md)
-now have explicit denominators and acceptance criteria. Start with the
-saved water observations and the shared aromatic exclusions, then
-replay [segmented observations](pending_proposals/pharmacophore_state_trajectory.md)
-through Metabasis before studying the hidden grouping.
+The [water comparison](archive/hydration_comparison.md#measured-comparison)
+shows both missed and apparent retentions. The [two aromatic faces](dynamics_and_msm.md#shared-exclusions--2026-12-31)
+change clearance at a fixed target even when one face always clears.
+The [segmented graph](archive/pharmacophore_state_trajectory.md#measured-comparison)
+reproduces both lags from native models using Metabasis. In the
+[two-basin test](archive/pharmacophore_basins.md#measured-comparison),
+all three fine joint partitions recover the hidden pairing given
+the group sizes. At 100 steps the direct Brier score is 0.07902
+against 0.25224 for frequency. The [receipt](dynamics_and_msm.md#geometry-and-kinetics-receipt--2026-12-31)
+links four offline lessons, both unit policies, the provider build
+and [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#geometry-and-kinetics--2026-12-31).
+These are structural comparisons and synthetic controls. Molecular
+metastability and screening gains remain open.
 
+**Next experiment.** Choose an independently stable receptor site
+and predeclare the expected negative control before expanding
+elastic sampling. In the kinetic study perturb the four models and
+compare transition-selective gaps with matched random gaps. Keep
+unconstrained discovery with [Metabasis #6](https://git.uibcdf.org/MolI/metabasis/issues/6).
 
 ## Water bridges and ligand extensions — 2026-12-29
 
@@ -77,10 +89,10 @@ change in 7APS and the [recognition question](https://git.uibcdf.org/MolI/molsys
 The [checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fkbp51-methyl-comparison--2026-12-29)
 cover both unit policies, maps and neighboring waters.
 
-**Next hydration step.** [Compare the three crystal outcomes](hydration_design_plan.md#delivery-sequence)
-with the galectin interval using the saved records. Identify
-where a site label alone changes the interpretation before
-choosing an explicit-solvent pair.
+**Next hydration step.** [Qualify 7APQ and 7APW](hydration_design_plan.md#delivery-sequence)
+for a paired test of crowding. Resolve the minor-position conflict
+and starting waters before simulation. Keep galectin as the explicit
+ligand bridge control.
 
 ## Flexible receptor cookbook — 2026-12-28
 
@@ -94,7 +106,7 @@ includes replay of saved notebook outputs and both unit policies.
 The outcome concerns these poses. Solvent access and binding remain
 unresolved.
 
-**Next receptor step.** Execute the [shared-exclusion control](flexible_receptor_plan.md#two-faces-with-shared-exclusions).
+**Next receptor step.** Use the [shared-exclusion result](dynamics_and_msm.md#shared-exclusions--2026-12-31).
 Choose an independently supported stable site before expanding the
 ensemble. Keep a [worked example](validation_collection.md#keep-worked-examples-with-the-evidence)
 with the scientific evidence.
@@ -115,12 +127,12 @@ No pose, opening, kinetic or enrichment claim follows.
 
 The [MSM research plan](pharmacophore_msm_plan.md) defines states from
 time-ordered pharmacophores. Protein conformational clustering supplies
-a comparator. The [first deliverable](pending_proposals/pharmacophore_state_trajectory.md)
+a comparator. The [first deliverable](archive/pharmacophore_state_trajectory.md)
 under [Forgejo #202](https://git.uibcdf.org/MolI/pharmacophoremt/issues/202)
 is a synthetic replay with exact counts at two lags. [Metabasis #5](https://git.uibcdf.org/MolI/metabasis/issues/5)
 shares the counting control. [Local checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#pharmacophore-msm-plan--2026-12-27)
-cover the plan and expected counts. Provider replay, basin inference
-and screening remain untested.
+cover the plan and expected counts. The [later replay](archive/pharmacophore_state_trajectory.md#measured-comparison)
+adds provider evidence.
 
 Both plans now share a [comparison method proposal](pharmacophore_space.md)
 and [reference system register](flexible_receptor_plan.md#reference-systems-and-their-roles).
@@ -143,10 +155,9 @@ where the best two geometric medoids lose the slow exchange. The
 [analytical checks](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#pharmacophore-study-design--2026-12-28)
 cover the expected probabilities and counts. No kinetics were fitted.
 
-**Next kinetic step.** Freeze the [segmented inputs](pending_proposals/pharmacophore_state_trajectory.md#expected-counts).
-Reconstruct labels from the saved hypotheses and [check both lags](pending_proposals/pharmacophore_state_trajectory.md#compare-with-the-provider)
-against independent counts and Metabasis. Keep occupancy separate from
-eligible origins. Elastic path order supplies no transition counts.
+The [December 31 study](archive/pharmacophore_basins.md#measured-comparison)
+extends that analytical control. Elastic path order supplies no
+transition counts.
 
 ## Common receptor preparation — 2026-12-27
 

@@ -1,12 +1,12 @@
 ---
 summary: Reproduce segmented transition counts directly from pharmacophore observations.
 issue: https://git.uibcdf.org/MolI/pharmacophoremt/issues/202
-status: partial
+status: resolved
 opened: 2026-12-27
-closed:
+closed: 2026-12-31
 verification: measured
 area: [modeling, dynamics, validation]
-guard: devtools/tests/scientific/test_pharmacophore_space.py
+guard: devtools/tests/scientific/test_pharmacophore_state_trajectory.py
 normative: devguide/pharmacophore_msm_plan.md
 blocked_by: []
 supersedes: []
@@ -156,3 +156,47 @@ per time and keeps the grouping hidden during basin discovery.
   Demonstrate actual provider replay with pinned revisions, attribution
   and a reconstruction command. An expected table alone cannot close
   this issue.
+
+## Measured comparison
+
+2026-12-31 under [#202](https://git.uibcdf.org/MolI/pharmacophoremt/issues/202).
+The [shuffled input](../evidence/pharmacophore_observations_20261231.json)
+contains 108 observations linked to four native models. Its SHA-256
+is `c276bb2ecf44704aacd4b06ec426f7754275a00095d9a49a1bc8bfb7cb3450ce`.
+Each trace links the per-replica observation IDs to labels in time
+order. The radius is 1/12. Distinct chemical roles occupy fixed
+integer-pm centers and each pair of exclusions coincides or is
+disjoint. This makes the exact fixture costs applicable.
+
+Of 108 case, series, view and method combinations, 72 distinguish
+the two named references and 36 leave them indistinguishable.
+The distinguishing assignments reproduce all three tables above
+through Metabasis and an independent window count. Results are
+stored once per common graph. The continuation check gave 5 and 2
+pairs. Restart gave 4 and 1. One singleton supplied no origins.
+C outside the vocabulary removed AC and CB at lag one and all
+three pairs at lag two. Empty, failed and unseen observations
+remain distinct. For a deliberate tie we widened the radius to
+1/2 for one equally distant set of alternatives.
+
+The tests reverse the input and feature order, duplicate and permute
+alternatives, introduce unrelated protein labels and transform
+centers and directions with a common rotation and translation.
+They invert the known transform before comparison. Native JSON keeps
+nm lengths under either runtime length policy.
+[Metabasis #5](https://git.uibcdf.org/MolI/metabasis/issues/5)
+tracks generic lag support. The [subsequent kinetic experiment](pharmacophore_basins.md)
+uses separate seeded observations.
+
+[Worked example](../../docs/content/cookbook/pharmacophore_state_trajectory.ipynb) ·
+[Validation](../../docs/content/validation/pharmacophore_state_trajectory.md) ·
+[Producer](../../devtools/pharmacophore_state_trajectory.py) ·
+[Evidence](../evidence/pharmacophore_state_trajectory_20261231.json) ·
+[Checks](../../devtools/tests/scientific/test_pharmacophore_state_trajectory.py)
+
+The [shared run](../dynamics_and_msm.md#geometry-and-kinetics-receipt--2026-12-31)
+records both unit policies, source hashes, versions, attribution
+and reproduction commands. Its relative path is
+`phmt-geometry-kinetics-20261231.2RuVGseP/`. SHA-256 of
+`SHA256SUMS` is
+`baec4e879939bfc3e6e3047be2f2424e2e03c29abc75ac608cd0294ba3109c33`.

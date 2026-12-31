@@ -3,7 +3,7 @@
 Method proposal of 2026-12-27 for the [flexible receptor study](flexible_receptor_plan.md)
 and the [MSM study](pharmacophore_msm_plan.md). This is a design for
 controlled comparisons. The equations below do not describe a released
-comparison method. The [first replay](pending_proposals/pharmacophore_state_trajectory.md)
+comparison method. The [first replay](archive/pharmacophore_state_trajectory.md)
 uses synthetic models with known answers. The [comparison audit](pharmacophore_comparison_audit.md)
 records the first experiments with [three approaches](#three-ways-to-assign-microstates).
 

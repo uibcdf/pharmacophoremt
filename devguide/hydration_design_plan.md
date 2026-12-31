@@ -271,15 +271,17 @@ even when the kinetic model fails.
    the neighboring chain's waters. Record a short carbon contact
    separately from hydrophobic recognition. [MolSysMT #822](https://git.uibcdf.org/MolI/molsysmt/issues/822)
    discusses a separate opt-in profile.
-8. **Next.** Build a common comparison of the three crystal cases
-   and the timed galectin control before choosing a public API.
-   Reuse the measured records. Show the original partners, nearest
-   water, full path, short contact with the proposed atom, direct
-   roles, alternate-position conflicts and sensitivity to fit and
-   thresholds. Test how often relying on the site alone would
-   change the interpretation. Preserve unknowns and distinguish
-   crystal comparisons from MD frames. Use this comparison to
-   choose a matched parent and derivative for the dynamic test.
+8. The [four-system comparison](archive/hydration_comparison.md#measured-comparison)
+   counts missed paths and apparent retentions separately.
+   [Run it offline](../docs/content/cookbook/hydration_comparison.ipynb).
+   Keep the original partner and water identities for interpretation.
+   Learned-map assignment, geometry and chemical replacement remain
+   separate. A shared public API needs validation beyond these cases.
+9. **Next.** Qualify 7APQ major A and 7APW as a prospective dynamic
+   test of crowding. Resolve how to represent the minor ligand
+   position, test distinct starting hydrations and preserve the
+   Gln85 and retained-site controls. The original path starts at
+   water. Keep galectin for the direct ligand bridge question.
    For every new case record prior knowledge, rights, registration,
    negative controls and missing data. Keep the later pose comparison
    with [BindingMT #129](https://git.uibcdf.org/MolI/bindingmt/issues/129) distinct from observing a
