@@ -4,6 +4,16 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Blind choices before disclosure — 2026-12-31
+
+[The recipient review](pending_proposals/fixed_pose_panel.md#consumer-review-before-selection--2026-12-31)
+covers preparation, historical skeletons and donor geometry.
+[Choices and digests](pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)
+freeze the two identical decisions on the nine returned searches
+before access to any reference. Request the separate ledger on
+[BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130).
+Retain the 18-slot denominator. No recovery measurement yet.
+
 ## Pharmacophore core visits — 2026-12-31
 
 [Ten decisions](fkbp_core_sequence.md#decisions) and [run record](archive/fkbp_cores.md)

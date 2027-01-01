@@ -1,0 +1,242 @@
+{
+  "2Y71/A/CB6": {
+    "181L/BNZ": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        6
+      ],
+      "union_pairs": null
+    },
+    "1HSG/MK1": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        5,
+        6
+      ],
+      "union_pairs": null
+    },
+    "1STP/BTN": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        5
+      ],
+      "union_pairs": null
+    },
+    "5X72/P59": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        6
+      ],
+      "union_pairs": null
+    },
+    "5X72/P69": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        6
+      ],
+      "union_pairs": null
+    }
+  },
+  "3MQD/A/3MQ": {
+    "181L/BNZ": {
+      "common_pairs": 40,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [],
+      "union_pairs": 131
+    },
+    "1HSG/MK1": {
+      "common_pairs": 34,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        5
+      ],
+      "union_pairs": 107
+    },
+    "1STP/BTN": {
+      "common_pairs": 82,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        5
+      ],
+      "union_pairs": 159
+    },
+    "5X72/P59": {
+      "common_pairs": 35,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [],
+      "union_pairs": 106
+    },
+    "5X72/P69": {
+      "common_pairs": 27,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [],
+      "union_pairs": 106
+    }
+  },
+  "3SSJ/A/FNU": {
+    "181L/BNZ": {
+      "common_pairs": 50,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        6
+      ],
+      "union_pairs": 152
+    },
+    "1HSG/MK1": {
+      "common_pairs": 36,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        5,
+        6
+      ],
+      "union_pairs": 136
+    },
+    "1STP/BTN": {
+      "common_pairs": 94,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        5
+      ],
+      "union_pairs": 178
+    },
+    "5X72/P59": {
+      "common_pairs": 35,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        6
+      ],
+      "union_pairs": 137
+    },
+    "5X72/P69": {
+      "common_pairs": 26,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        6
+      ],
+      "union_pairs": 138
+    }
+  },
+  "4B35/A/4ME": {
+    "181L/BNZ": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        6
+      ],
+      "union_pairs": null
+    },
+    "1HSG/MK1": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        5,
+        6
+      ],
+      "union_pairs": null
+    },
+    "1STP/BTN": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        5
+      ],
+      "union_pairs": null
+    },
+    "5X72/P59": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        6
+      ],
+      "union_pairs": null
+    },
+    "5X72/P69": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        6
+      ],
+      "union_pairs": null
+    }
+  },
+  "4B78/A/KGG": {
+    "181L/BNZ": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        6
+      ],
+      "union_pairs": null
+    },
+    "1HSG/MK1": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        5,
+        6
+      ],
+      "union_pairs": null
+    },
+    "1STP/BTN": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        5
+      ],
+      "union_pairs": null
+    },
+    "5X72/P59": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        6
+      ],
+      "union_pairs": null
+    },
+    "5X72/P69": {
+      "common_pairs": null,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [
+        6
+      ],
+      "union_pairs": null
+    }
+  },
+  "5HKO/A/62W": {
+    "181L/BNZ": {
+      "common_pairs": 45,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [],
+      "union_pairs": 141
+    },
+    "1HSG/MK1": {
+      "common_pairs": 32,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [],
+      "union_pairs": 124
+    },
+    "1STP/BTN": {
+      "common_pairs": 79,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [],
+      "union_pairs": 177
+    },
+    "5X72/P59": {
+      "common_pairs": 33,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [],
+      "union_pairs": 123
+    },
+    "5X72/P69": {
+      "common_pairs": 26,
+      "same_skeleton": false,
+      "shared_cycle_sizes": [],
+      "union_pairs": 122
+    }
+  }
+}

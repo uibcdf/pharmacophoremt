@@ -16,8 +16,8 @@ The [core experiment](fkbp_core_sequence.md#decisions) separates
 observed excursions from assignments that persist because of the
 confirmation rule. Compare continuous geometry with the current
 class before seeking external replication. Retain both raw and
-confirmed paths in the evidence. [Panel readiness](../docs/content/validation/blind_admission.md)
-still depends on molecular state review.
+confirmed paths in the evidence. [Real choices](pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)
+now supersede synthetic readiness. BindingMT retains the outcomes.
 
 ## Priorities after the scientific review — 2026-12-27
 

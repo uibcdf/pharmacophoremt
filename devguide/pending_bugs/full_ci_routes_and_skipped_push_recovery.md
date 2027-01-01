@@ -15,6 +15,14 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Blind commitment — 2026-12-31
+
+The [choice commitment](../pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)
+from `3b18b8c` passes the producer export guard and the 25 receiver
+application cases. Local checks cover no actual reference values.
+Retain full exact-revision validation and the suspended GitHub
+routes for this internal delivery under historical #9.
+
 ## FKBP core visits — 2026-12-31
 
 Forgejo batch from `e156e87` includes the [registered design](../fkbp_core_sequence.md)

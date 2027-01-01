@@ -101,3 +101,57 @@ preparation and execution failures and unavailable material.
 The [retained exchange](../archive/fkbp_cores.md) leaves the frozen
 reader unchanged. Check protein and series overlap, mapped inputs
 and prepared states before a real handoff. Retain all 18 IDs.
+
+## Consumer review before selection — 2026-12-31
+
+[BindingMT's review](https://git.uibcdf.org/MolI/bindingmt/src/commit/6a792e346bb07f9678b9b9c7778c6b002eda5272/devguide/validation/data/independent_panel_2026-12-31/README.md)
+and [assembly record](https://git.uibcdf.org/MolI/bindingmt/src/commit/6a792e346bb07f9678b9b9c7778c6b002eda5272/devguide/validation/data/independent_panel_2026-12-31/reviewed.json)
+support the registered dry control. Preserve both copies for
+3MQD and 3SSJ, the repaired side chains and remote caps, the
+specified FNU and 62W hypotheses, and the omitted metals and water
+as limitations. Do not bridge the three backbone gaps. Both middle
+stratum entries are lost. Known boxes and deposited conformers
+limit the question to choosing a pose. All 18 IDs stay.
+
+The original PDB and chain [comparison](https://git.uibcdf.org/MolI/bindingmt/src/commit/6a792e346bb07f9678b9b9c7778c6b002eda5272/devguide/validation/data/independent_panel_2026-12-31/overlap.json)
+found no exact matches. Our [additional screen](../../devtools/panel_overlap.py)
+takes only published CCD templates, the four historical controls
+and the blind search export. Compare unlabeled heavy graphs after
+iterative leaf pruning. Of [30 pairs](../evidence/blind_overlap_20261231.json)
+none shares a complete nonempty skeleton. Shared five- and
+six-membered rings occur. Acyclic 62W has no scaffold by this rule.
+For the three admitted targets compare counts of element-specific
+donor pairs in 1 Å distance bins within 8 Å of the box center.
+Count each heavy donor once. In old PDBs approximate these by
+non-Pro N and Ser, Thr and Tyr hydroxyls around the old ligand
+centroid. Intersections divided by unions range from 0.188 to 0.528
+across 15 comparisons. All three have their largest value with
+1STP. Different centering and donor perception, short motifs,
+correlated seeds and exposure to this published panel preclude
+a claim of pocket or series independence. No similarity cutoff
+or selection adjustment. No new crystal coordinates, producer
+archive, private maps or outcome ledger entered this review.
+Shared-account access cannot prove masking independently.
+
+## Committed decisions — 2026-12-31
+
+The [public export check](https://git.uibcdf.org/MolI/bindingmt/src/commit/6a792e346bb07f9678b9b9c7778c6b002eda5272/devguide/validation/data/independent_panel_2026-12-31/check_transfer.py)
+verified the 18 rows. The registered consumer at `3b18b8c` computed
+[the choices](../evidence/blind_choices_20261231.json) before
+disclosure. Pin these digests independently of the future outcome
+file.
+
+| Input | SHA-256 |
+| --- | --- |
+| searches.json | `691bd4ce32780634ef6212916f7176b41cec8003583a7e249ae3507a1f4bac90` |
+| devtools/blind_redocking.py | `7caede73cd638641d31bf298e402c8a05cd0d9343b66bbb453ce442cf07a4f87` |
+| blind_choices_20261231.json | `249690775fa9ec31b439eb7ec620e7dc1c3e3cdc5f5f7a05c918d4c50ed1585a` |
+
+Both filters abstain on three 3MQD searches and choose rank one on
+three 5HKO and three 3SSJ searches. Two 3SSJ searches have one pose.
+Nine slots are unavailable. No empty or failed searches. Neither
+filter can gain over the first pose on this export. Either can lose
+a recovery by abstaining. The independent registration check and
+25 application tests pass in `MolI_dev@3.14`. Compare all registered
+outcomes only after BindingMT binds its ledger to this commitment.
+Keep the missing middle stratum and shared decisions explicit.
