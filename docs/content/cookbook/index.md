@@ -54,6 +54,8 @@ For **pharmacophore trajectories**, compare a known process with a real trajecto
 8. [Count rapid returns](fkbp_cores.ipynb) and test whether confirming labels creates persistence.
 9. [Select an observed core model](fkbp_core_models.ipynb) and check elastic coverage.
 10. [Check an independent panel](blind_admission.ipynb) before comparing pose choices.
+11. [Compare the present with recent history](fkbp_prediction.ipynb) on identical prediction windows.
+12. [Bound the change in pose recoveries](panel_choices.ipynb) before opening any reference.
 
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
@@ -131,6 +133,8 @@ fkbp_applications
 fkbp_cores
 fkbp_core_models
 blind_admission
+fkbp_prediction
+panel_choices
 ionic_interactions
 aromatic_interactions
 interaction_composition

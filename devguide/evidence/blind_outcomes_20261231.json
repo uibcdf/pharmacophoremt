@@ -1,0 +1,560 @@
+{
+  "all": {
+    "different_filters": 0,
+    "limits": {
+      "center": {
+        "abstain": 3,
+        "first": 6,
+        "later": 0,
+        "net_max": 0,
+        "net_min": -3
+      },
+      "directional": {
+        "abstain": 3,
+        "first": 6,
+        "later": 0,
+        "net_max": 0,
+        "net_min": -3
+      },
+      "first": {
+        "abstain": 0,
+        "first": 9,
+        "later": 0,
+        "net_max": 0,
+        "net_min": 0
+      }
+    },
+    "poses": 16,
+    "singletons": 2,
+    "slots": 18,
+    "status": {
+      "returned": 9,
+      "unavailable": 9
+    }
+  },
+  "by_target": {
+    "2Y71/A/CB6": {
+      "opportunities": {
+        "unavailable": 3
+      },
+      "rules": {
+        "center": {
+          "unavailable": 3
+        },
+        "directional": {
+          "unavailable": 3
+        },
+        "first": {
+          "unavailable": 3
+        }
+      }
+    },
+    "3MQD/A/3MQ": {
+      "opportunities": {
+        "none": 3
+      },
+      "rules": {
+        "center": {
+          "abstain": 3
+        },
+        "directional": {
+          "abstain": 3
+        },
+        "first": {
+          "wrong": 3
+        }
+      }
+    },
+    "3SSJ/A/FNU": {
+      "opportunities": {
+        "first_safe": 2,
+        "none": 1
+      },
+      "rules": {
+        "center": {
+          "retained": 2,
+          "wrong": 1
+        },
+        "directional": {
+          "retained": 2,
+          "wrong": 1
+        },
+        "first": {
+          "retained": 2,
+          "wrong": 1
+        }
+      }
+    },
+    "4B35/A/4ME": {
+      "opportunities": {
+        "unavailable": 3
+      },
+      "rules": {
+        "center": {
+          "unavailable": 3
+        },
+        "directional": {
+          "unavailable": 3
+        },
+        "first": {
+          "unavailable": 3
+        }
+      }
+    },
+    "4B78/A/KGG": {
+      "opportunities": {
+        "unavailable": 3
+      },
+      "rules": {
+        "center": {
+          "unavailable": 3
+        },
+        "directional": {
+          "unavailable": 3
+        },
+        "first": {
+          "unavailable": 3
+        }
+      }
+    },
+    "5HKO/A/62W": {
+      "opportunities": {
+        "first_at_risk": 3
+      },
+      "rules": {
+        "center": {
+          "retained": 3
+        },
+        "directional": {
+          "retained": 3
+        },
+        "first": {
+          "retained": 3
+        }
+      }
+    }
+  },
+  "choice_sha256": "249690775fa9ec31b439eb7ec620e7dc1c3e3cdc5f5f7a05c918d4c50ed1585a",
+  "comparison": {
+    "opportunities": {
+      "first_at_risk": 3,
+      "first_safe": 2,
+      "none": 4,
+      "unavailable": 9
+    },
+    "rows": [
+      {
+        "opportunity": "none",
+        "rules": {
+          "center": "abstain",
+          "directional": "abstain",
+          "first": "wrong"
+        },
+        "search_id": "3MQD-A-3MQ-dry-vina-123"
+      },
+      {
+        "opportunity": "none",
+        "rules": {
+          "center": "abstain",
+          "directional": "abstain",
+          "first": "wrong"
+        },
+        "search_id": "3MQD-A-3MQ-dry-vina-124"
+      },
+      {
+        "opportunity": "none",
+        "rules": {
+          "center": "abstain",
+          "directional": "abstain",
+          "first": "wrong"
+        },
+        "search_id": "3MQD-A-3MQ-dry-vina-125"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "2Y71-A-CB6-dry-vina-123"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "2Y71-A-CB6-dry-vina-124"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "2Y71-A-CB6-dry-vina-125"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "4B78-A-KGG-dry-vina-123"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "4B78-A-KGG-dry-vina-124"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "4B78-A-KGG-dry-vina-125"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "4B35-A-4ME-dry-vina-123"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "4B35-A-4ME-dry-vina-124"
+      },
+      {
+        "opportunity": "unavailable",
+        "rules": {
+          "center": "unavailable",
+          "directional": "unavailable",
+          "first": "unavailable"
+        },
+        "search_id": "4B35-A-4ME-dry-vina-125"
+      },
+      {
+        "opportunity": "first_at_risk",
+        "rules": {
+          "center": "retained",
+          "directional": "retained",
+          "first": "retained"
+        },
+        "search_id": "5HKO-A-62W-dry-vina-123"
+      },
+      {
+        "opportunity": "first_at_risk",
+        "rules": {
+          "center": "retained",
+          "directional": "retained",
+          "first": "retained"
+        },
+        "search_id": "5HKO-A-62W-dry-vina-124"
+      },
+      {
+        "opportunity": "first_at_risk",
+        "rules": {
+          "center": "retained",
+          "directional": "retained",
+          "first": "retained"
+        },
+        "search_id": "5HKO-A-62W-dry-vina-125"
+      },
+      {
+        "opportunity": "first_safe",
+        "rules": {
+          "center": "retained",
+          "directional": "retained",
+          "first": "retained"
+        },
+        "search_id": "3SSJ-A-FNU-dry-vina-123"
+      },
+      {
+        "opportunity": "none",
+        "rules": {
+          "center": "wrong",
+          "directional": "wrong",
+          "first": "wrong"
+        },
+        "search_id": "3SSJ-A-FNU-dry-vina-124"
+      },
+      {
+        "opportunity": "first_safe",
+        "rules": {
+          "center": "retained",
+          "directional": "retained",
+          "first": "retained"
+        },
+        "search_id": "3SSJ-A-FNU-dry-vina-125"
+      }
+    ],
+    "rules": {
+      "center": {
+        "abstain": 3,
+        "retained": 5,
+        "unavailable": 9,
+        "wrong": 1
+      },
+      "directional": {
+        "abstain": 3,
+        "retained": 5,
+        "unavailable": 9,
+        "wrong": 1
+      },
+      "first": {
+        "retained": 5,
+        "unavailable": 9,
+        "wrong": 4
+      }
+    }
+  },
+  "denominators": {
+    "counts": {
+      "measured": 9,
+      "unavailable": 9
+    },
+    "measured": 9,
+    "opportunities": {
+      "first_at_risk": 3,
+      "first_safe": 2,
+      "none": 4,
+      "unavailable": 9
+    },
+    "per_target": {
+      "2Y71/A/CB6": {
+        "unavailable": 3
+      },
+      "3MQD/A/3MQ": {
+        "measured": 3
+      },
+      "3SSJ/A/FNU": {
+        "measured": 3
+      },
+      "4B35/A/4ME": {
+        "unavailable": 3
+      },
+      "4B78/A/KGG": {
+        "unavailable": 3
+      },
+      "5HKO/A/62W": {
+        "measured": 3
+      }
+    },
+    "submitted": 18,
+    "with_executed_empty": 9
+  },
+  "reference_sha256": "d5d6d71f87a859496442b1fb0969f45503c9845e1d74df9842710b37ed147d61",
+  "search_sha256": "691bd4ce32780634ef6212916f7176b41cec8003583a7e249ae3507a1f4bac90",
+  "targets": {
+    "2Y71/A/CB6": {
+      "different_filters": 0,
+      "limits": {
+        "center": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "directional": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "first": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        }
+      },
+      "poses": 0,
+      "singletons": 0,
+      "slots": 3,
+      "status": {
+        "unavailable": 3
+      }
+    },
+    "3MQD/A/3MQ": {
+      "different_filters": 0,
+      "limits": {
+        "center": {
+          "abstain": 3,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": -3
+        },
+        "directional": {
+          "abstain": 3,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": -3
+        },
+        "first": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        }
+      },
+      "poses": 6,
+      "singletons": 0,
+      "slots": 3,
+      "status": {
+        "returned": 3
+      }
+    },
+    "3SSJ/A/FNU": {
+      "different_filters": 0,
+      "limits": {
+        "center": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "directional": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "first": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        }
+      },
+      "poses": 4,
+      "singletons": 2,
+      "slots": 3,
+      "status": {
+        "returned": 3
+      }
+    },
+    "4B35/A/4ME": {
+      "different_filters": 0,
+      "limits": {
+        "center": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "directional": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "first": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        }
+      },
+      "poses": 0,
+      "singletons": 0,
+      "slots": 3,
+      "status": {
+        "unavailable": 3
+      }
+    },
+    "4B78/A/KGG": {
+      "different_filters": 0,
+      "limits": {
+        "center": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "directional": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "first": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        }
+      },
+      "poses": 0,
+      "singletons": 0,
+      "slots": 3,
+      "status": {
+        "unavailable": 3
+      }
+    },
+    "5HKO/A/62W": {
+      "different_filters": 0,
+      "limits": {
+        "center": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "directional": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "first": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        }
+      },
+      "poses": 6,
+      "singletons": 0,
+      "slots": 3,
+      "status": {
+        "returned": 3
+      }
+    }
+  }
+}

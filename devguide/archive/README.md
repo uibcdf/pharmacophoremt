@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (201)
+### Resolved (202)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -64,6 +64,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`fkbp12_ensemble.md`](fkbp12_ensemble.md) — [Forgejo #212](https://git.uibcdf.org/MolI/pharmacophoremt/issues/212) — Test pharmacophore grouping, censoring and the first FKBP12 trajectory. *(resolved, measured)*
 - [`fkbp51_methyl_water.md`](fkbp51_methyl_water.md) — [Forgejo #209](https://git.uibcdf.org/MolI/pharmacophoremt/issues/209) — Test whether a methyl group excludes a water without replacing a polar contact in FKBP51. *(resolved, measured)*
 - [`fkbp_cores.md`](fkbp_cores.md) — [Forgejo #217](https://git.uibcdf.org/MolI/pharmacophoremt/issues/217) — Test short returns, core assignments and prediction in FKBP pharmacophore space. *(resolved, measured)*
+- [`fkbp_prediction.md`](fkbp_prediction.md) — [Forgejo #218](https://git.uibcdf.org/MolI/pharmacophoremt/issues/218) — Measure the predictive cost of FKBP class assignment and recent history at fixed present geometry. *(resolved, measured)*
 - [`fkbp_transfer.md`](fkbp_transfer.md) — [Forgejo #216](https://git.uibcdf.org/MolI/pharmacophoremt/issues/216) — Compare directional observations, kinetic persistence and FKBP family transfer. *(resolved, measured)*
 - [`forgejo_development_transition.md`](forgejo_development_transition.md) — [Forgejo #33](https://git.uibcdf.org/MolI/pharmacophoremt/issues/33) — Receive unpublished history and development assets into the Forgejo workspace. *(resolved, measured)*
 - [`g3ps_ranked_seed_tools.md`](g3ps_ranked_seed_tools.md) — [#28](https://github.com/uibcdf/pharmacophoremt/issues/28) — Expose G3PS neighborhood and ranked-guess stages as reusable native tools. *(resolved, measured)*

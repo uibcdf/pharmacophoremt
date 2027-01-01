@@ -61,6 +61,17 @@ benefit in screening each require independent evidence. Adaptive
 sampling remains a separate research question. The 187L results below
 address the projection step only.
 
+## Predict a future opportunity — 2026-12-31
+
+[The time-split lesson](../docs/content/cookbook/fkbp_prediction.ipynb)
+uses the same past allowance even for predictors that see only
+the current observation. At 100 ps the full linear geometry
+helps FKBP25 slightly and hurts FKBP12 relative to the raw class.
+Adding history improves FKBP25 in nine blocks. About 86% of that
+mean reduction comes from a smaller squared average error. This
+[exploratory split](archive/fkbp_prediction.md) motivates measuring
+replica variability. It gives no estimate of a physical memory time.
+
 ## Boundary visits and apparent persistence — 2026-12-31
 
 For [#217](https://git.uibcdf.org/MolI/pharmacophoremt/issues/217)

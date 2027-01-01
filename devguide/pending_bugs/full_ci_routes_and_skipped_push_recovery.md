@@ -15,6 +15,30 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## FKBP prediction — 2026-12-31
+
+After [the choice freeze](../pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)
+at `b86f998`, the [forecast protocol](../fkbp_prediction_sequence.md)
+in `504e401` precedes the [measurement](../archive/fkbp_prediction.md).
+The 390 selected scientific tests passed with the archived Metabasis
+wheel. After disclosure all 391 passed, including the new paired
+outcome check. Excluded the two historical carbonyl modules and the two
+unrelated full CLI studies of receptor contributions and Tyr
+cardinality. Preserve their [earlier provider limits](#fkbp-core-visits--2026-12-31).
+Both new notebooks executed in local Jupyter IPC kernels and their
+text outputs replayed. Sphinx with warnings fatal and stored
+notebook outputs passed. The final link check covered 14,801 internal
+references and image paths across 136 HTML pages.
+
+All 565 selected public and receiving tests passed. The paired
+outcome file produced the same bytes as BindingMT on the original
+reader. The final comparison includes all 18 slots.
+No manual browser, first-time participant, full source, installed,
+remote CI, release or public qualification was performed. Keep
+the full checks for each skipped revision and current head here
+under historical #9. Use the existing recovery routes only when
+the GitHub suspension is explicitly lifted.
+
 ## Blind commitment — 2026-12-31
 
 The [choice commitment](../pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)

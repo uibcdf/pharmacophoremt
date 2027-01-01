@@ -7,17 +7,19 @@ transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHu
 The [ten decisions](ensemble_validation_sequence.md#measured-decisions)
 separate the first molecular measurements from independent validation.
 
-The [transfer sequence](fkbp_transfer_sequence.md#decisions)
-finds frequent returns and no useful gain from additional directional
-weight. The [blind consumer](pending_proposals/fixed_pose_panel.md#blind-receiving-contract--2026-12-31)
-is ready for mapped searches. Real outcomes remain with BindingMT.
+The [transfer sequence](fkbp_transfer_sequence.md#decisions) and
+[core experiment](fkbp_core_sequence.md#decisions) separate short
+returns from continuous visits. The [prediction comparison](fkbp_prediction_sequence.md#decisions)
+finds no reproducible advantage large enough to replace the class
+rate. Keep the empirical network. Test a [specified pocket motion](flexible_receptor_plan.md)
+before broadening the elastic ensemble. Use separate trajectories
+to replicate any claim about kinetic behavior.
 
-The [core experiment](fkbp_core_sequence.md#decisions) separates
-observed excursions from assignments that persist because of the
-confirmation rule. Compare continuous geometry with the current
-class before seeking external replication. Retain both raw and
-confirmed paths in the evidence. [Real choices](pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)
-now supersede synthetic readiness. BindingMT retains the outcomes.
+The [frozen choices](pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)
+cover the real BindingMT handoff. Both filters abstain on the same
+three searches and otherwise return rank one. After the separate
+[reference delivery](pending_proposals/fixed_pose_panel.md#paired-result-after-disclosure--2026-12-31),
+all methods recover 5/9. There are no later-only hits.
 
 ## Priorities after the scientific review — 2026-12-27
 
@@ -30,7 +32,7 @@ feature alignment and interpretable screening. BindingMT owns docking.
 | --- | --- | --- |
 | 1. Classical modeling and validation | Keep the current score after the [fixed CDK2 comparison](../docs/content/validation/cdk2_fixed_sites.md). | The directed rule recovered four files against ten for contacts. Independent geometry preserved all five choices per list. [Exact ranks remain unresolved](receptor_ensemble_screening.md#independent-reconstruction-and-exact-rank-failure). |
 | 2. Guided and expert workflows | Can a newcomer resume and explain the results without help? | The [edited query](guided_expert_journey_receiving.md#edited-caffeine-results--2026-12-27) gave matching native exports with different assignments from the original. Observe the [first-time task](pending_proposals/qualify_public_library_workflow.md#observe-the-participant-session) separately. |
-| **3. BindingMT interoperability** | Can a fixed hypothesis recover a later pose without losing first-pose recoveries? | [181L](../docs/content/validation/181l_pose_annotations.md) retained 13 recoveries. [5X72](../docs/content/validation/5x72_first_match.md) gained seven using center distance alone. Test gains and losses together on the [independent panel requested from BindingMT](https://git.uibcdf.org/MolI/bindingmt/issues/130). |
+| **3. BindingMT interoperability** | Can a fixed hypothesis recover a later pose without losing first-pose recoveries? | [181L](../docs/content/validation/181l_pose_annotations.md) retained 13 recoveries. [5X72](../docs/content/validation/5x72_first_match.md) gained seven using center distance alone. [Both new filters](../docs/content/validation/panel_choices.md) select no later rank. Zero losses on the nine returns. Seek a distinct panel with both opportunities. |
 | **4. [Flexible receptor models](flexible_receptor_plan.md)** | Which features coexist, and does receptor flexibility improve screening? | The [187L exercise](../docs/content/cookbook/lysozyme_elastic_probes.ipynb) shows missing local exclusions. The [crystal test](dynamics_and_msm.md#crystal-contrast-result--2026-12-28) maps a change to Val111. The [zinc control and FKBP12 study](../docs/content/validation/fkbp12_ensemble.md) test stability and expose limited elastic coverage. Test screening at matched cost and false-positive rate. |
 
 The two studies share a [definition of pharmacophore space](pharmacophore_space.md)

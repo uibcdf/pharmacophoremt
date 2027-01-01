@@ -16,6 +16,14 @@ reduce no class's mean distance on the third replicas. Test new
 proposals against the specific target that changes in MD and retain
 the bond and close-contact witnesses. Geometric cores require
 kinetic testing before any basin interpretation.
+The [prediction test](archive/fkbp_prediction.md) leaves the class
+rate as a reference on this event. In the next structural test
+define the desired pocket motion from R1 before generating children.
+Measure signed motion of the projected target and its limiting
+clearance separately. Compare with matched random directions and
+report failures before and after refinement. Keep the full parent
+and child identities requested on [ElastNetMT #13](https://git.uibcdf.org/MolI/elastnetmt/issues/13).
+Reserve a new trajectory for any replication claim.
 The [power scenarios](pending_proposals/paired_ensemble_screening.md#precision-check--2026-12-31)
 illustrate how large an independent paired test can become.
 

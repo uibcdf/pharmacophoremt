@@ -5,6 +5,9 @@ Requiring two samples in an inner region lengthens apparent visits,
 even in shuffled trajectories. The extra memory hurts the 100 ps
 forecast on both proteins.
 
+[The follow-up](fkbp_prediction.md) compares continuous geometry,
+class boundaries and history on common prediction windows.
+
 [Try a short sequence](../cookbook/fkbp_cores.ipynb) or
 [choose a representative](../cookbook/fkbp_core_models.ipynb).
 Liliana M. Moreno-Vargas owns this 2026-12-31 development experiment

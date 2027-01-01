@@ -87,3 +87,23 @@ No new molecular claims, ligand dynamics or external test set.
     only motivates fresh data. Document portable cookbook examples
     and any unfinished external handoff. No choice of MSM lag, basin,
     screening model or public default follows from these tests.
+
+## Decisions
+
+| Step | Finding |
+| --- | --- |
+| 1 | No identical nonempty heavy skeleton in 30 comparisons. Local similarity remains possible. |
+| 2 | Nine returns, nine unavailable. Both filters abstain on three misses and select rank one six times. [After disclosure](pending_proposals/fixed_pose_panel.md#paired-result-after-disclosure--2026-12-31) every method recovers 5/9. |
+| 3 | All 60,000 observations, labels and events agree with the retained transfer experiment on both unit routes. |
+| 4 | Every 100 ps prediction uses 9,980 common origins. Each of ten internal blocks retains 980 windows. |
+| 5 | Empirical class Brier scores are 0.080610 and 0.041983. Carrying forward the present event gives 0.152505 and 0.078156. |
+| 6 | Class, depth and rival change the primary errors by +0.000075 and −0.000172 relative to empirical class. |
+| 7 | The continuous predictors change the same errors by +0.000863 and −0.000227. Geometry with the event bit and radius gives +0.000866 and −0.000333. |
+| 8 | Adding history changes error by −0.000028 and −0.000351 relative to fixed present. Against shuffled training the changes are +0.000108 and −0.000211. |
+| 9 | History improves four and nine blocks against present. Reversal preserves the sign on the whole series. Reopening 176 forecasts and 304 pairs of unit arrays reproduces the results. |
+| 10 | No representation passes. Retain raw empirical rates for this event and require independent evidence for kinetics. |
+
+[Scores and blocks](evidence/fkbp_prediction_20261231.json) ·
+[Measured case](../docs/content/validation/fkbp_prediction.md) ·
+[Run record](archive/fkbp_prediction.md). The error decomposition in
+the case is descriptive and was added after inspecting the scores.

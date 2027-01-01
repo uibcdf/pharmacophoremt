@@ -28,16 +28,23 @@ apparent residence on permuted and independent observations and
 raises both prediction errors. Keep all six trajectories as
 development evidence.
 
-**Next comparison.** Predict the same event from the current
-continuous geometry and from the raw class with and without its
-depth and closest competing class. Use training-only scaling and
-regularization with whole time blocks, preserve per-replica splits
-and compare identical times against the current-event and frequency
-controls. Then test whether adding past observations helps at fixed
-current information. Freeze the family of predictors, support,
-uncertainty and stopping criteria before measuring. Reserve new
-independent trajectories for replication. An event predictor can
-work even when the partition has no kinetic interpretation.
+The [prediction comparison](fkbp_prediction_sequence.md#decisions)
+holds evaluation times fixed and compares the class, closest face,
+continuous geometry and recent history. No candidate clears both
+protein tests at 100 ps. The small history effect in FKBP25 includes
+a reduction in squared mean error. Its magnitude is sensitive to
+the calibration replica. Keep the raw class rate as a reference,
+and retain the [block and reversal results](archive/fkbp_prediction.md).
+
+**Next independent test.** Obtain separately initialized replicas
+for the same preparation with explicit atom correspondence. Register
+the fixed projection and a primary event, then report the training
+and test event frequencies and paired changes by trajectory. Freeze
+the existing classifier and a raw frequency comparator before
+opening endpoints. A change of species, pocket or chemical state
+tests transfer separately. Replication of a single event score
+would still leave conditional independence, lag stability, observed
+basins and screening benefit to be tested on their own.
 
 ## Which space defines the states?
 

@@ -155,3 +155,39 @@ a recovery by abstaining. The independent registration check and
 25 application tests pass in `MolI_dev@3.14`. Compare all registered
 outcomes only after BindingMT binds its ledger to this commitment.
 Keep the missing middle stratum and shared decisions explicit.
+
+## Limits before release — 2026-12-31
+
+[Commitment b86f998](https://git.uibcdf.org/MolI/pharmacophoremt/src/commit/b86f9988f8022064742bb3718e9d0d08756b2636/devguide/evidence/blind_choices_20261231.json)
+was published on [BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130)
+and [PharmacophoreMT #214](https://git.uibcdf.org/MolI/pharmacophoremt/issues/214)
+before requesting positional measurements. Independent calculations
+in Å and a PyUnitWizard conversion to nm agree on all 16 masks and
+18 choices. [Bounds per target](../evidence/blind_limits_20261231.json)
+allow zero to three losses and no gain versus rank one. The
+[lesson](../../docs/content/cookbook/panel_choices.ipynb) uses
+only frozen ranks. [Run the separate comparison](../archive/fkbp_prediction.md#blind-panel)
+after the outcome file and independent digest arrive. Retain even
+unfavorable or uninformative targets. A later panel should record
+how often filters differ before disclosure and keep those counts
+separate from its outcome measures.
+
+## Paired result after disclosure — 2026-12-31
+
+[Independent release](https://git.uibcdf.org/MolI/pharmacophoremt/issues/214)
+followed the publication of both digests and the choice file on
+[BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130).
+The [original reader](../../devtools/blind_redocking.py) reproduced
+the provider's comparison bytes. [All 18 IDs](../evidence/blind_outcomes_20261231.json)
+reconcile. The [target table](../../docs/content/validation/panel_choices.md#what-happened-after-disclosure)
+gives three first-at-risk hits, two successful singletons, four
+misses and nine unavailable. No gain or loss. The three abstentions
+remove failures from the selected subset while leaving recovery at
+5/9. [Digests and commands](../archive/fkbp_prediction.md#blind-panel)
+bind this result separately from the pre-release limits.
+
+The first handoff is complete. Keep #214 partial. No measured panel
+has both first-pose successes and later-only recoveries. Register a
+new cohort before scoring, record disagreements before reference
+release and retain the full denominator. Search diversity belongs
+to BindingMT. PharmacophoreMT owns its frozen geometric query.

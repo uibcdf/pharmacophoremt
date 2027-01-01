@@ -4,22 +4,31 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
-## Predictive comparison registered — 2026-12-31
+## Predictions from complete pharmacophores — 2026-12-31
 
-[Ten decisions](fkbp_prediction_sequence.md#ten-decisions) separate
-the blind handoff from tests of information lost on discretization.
-Replay the two retained projections and the synthetic controls
-before interpreting any new score. The data have been seen.
+[Ten decisions](fkbp_prediction_sequence.md#decisions) and
+[run record](archive/fkbp_prediction.md) cover the FKBP comparison
+and separate blind handoff. The [forecast lesson](../docs/content/cookbook/fkbp_prediction.ipynb)
+shows the primary and reversed roles. The past improves FKBP25
+in nine blocks, with too small a reduction for the registered
+criterion. No predictor passes in both systems. The 176 forecasts
+reopen and both unit routes agree. Keep the empirical class rate
+and reserve independent trajectories for any replication.
+[Verification and deferred routes](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fkbp-prediction--2026-12-31).
 
-## Blind choices before disclosure — 2026-12-31
+[Real pose decisions](pending_proposals/fixed_pose_panel.md#paired-result-after-disclosure--2026-12-31)
+supersede the two artificial exercises. The [paired lesson](../docs/content/cookbook/panel_choices.ipynb)
+shows why reporting 5/6 would hide abstentions. The separate
+[BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130)
+delivery reproduced exactly. All three policies recover 5/9 and
+nine further searches were unavailable. Keep #214 open for a
+panel that also has later-only recoveries.
 
-[The recipient review](pending_proposals/fixed_pose_panel.md#consumer-review-before-selection--2026-12-31)
-covers preparation, historical skeletons and donor geometry.
-[Choices and digests](pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)
-freeze the two identical decisions on the nine returned searches
-before access to any reference. Request the separate ledger on
-[BindingMT #130](https://git.uibcdf.org/MolI/bindingmt/issues/130).
-Retain the 18-slot denominator. No recovery measurement yet.
+**Next structural test.** Freeze the R1 motion of a specific
+pocket target and its limiting clearance. Compare elastic proposals
+and matched directions before and after refinement under
+[the flexible receptor plan](flexible_receptor_plan.md). The assay,
+water and first-time participant studies remain open.
 
 ## Pharmacophore core visits — 2026-12-31
 
@@ -30,15 +39,8 @@ forecasts deteriorate. Keep raw assignments and empirical counts.
 The [representative comparison](../docs/content/cookbook/fkbp_core_models.ipynb)
 retains eight reopened medoids. No accepted elastic proposal
 reaches a different core. The [blind audit](../docs/content/cookbook/blind_admission.ipynb)
-checks the two artificial exchanges and leaves all six entries
-pending. [Local checks and limitations](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fkbp-core-visits--2026-12-31).
-
-**Next experiment.** Compare prediction from the present continuous
-geometry, the raw class and the class with boundary information.
-[Freeze the predictors and comparison](pharmacophore_msm_plan.md#markov-state-models-in-pharmacophore-space)
-before examining additional scores. Keep history and a fresh
-replication study separate. The assay, water and human studies
-remain open.
+checks the two artificial exchanges at the earlier pre-search
+checkpoint. [Local checks and limitations](pending_bugs/full_ci_routes_and_skipped_push_recovery.md#fkbp-core-visits--2026-12-31).
 
 ## FKBP family transfer — 2026-12-31
 

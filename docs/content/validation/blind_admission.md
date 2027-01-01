@@ -1,6 +1,8 @@
 # Which searches are ready to compare?
 
-**All 18 searches still await admission.** The identifiers and
+**All 18 searches awaited admission at this checkpoint.** The
+[later handoff](panel_choices.md) contains 16 real poses from nine
+searches. The identifiers and
 preparation review come from BindingMT. The two exchanges below
 use artificial searches. They verify that the choice comparison
 can separate empty returns from missing measurements.

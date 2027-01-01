@@ -1,0 +1,231 @@
+{
+  "all": {
+    "different_filters": 0,
+    "limits": {
+      "center": {
+        "abstain": 3,
+        "first": 6,
+        "later": 0,
+        "net_max": 0,
+        "net_min": -3
+      },
+      "directional": {
+        "abstain": 3,
+        "first": 6,
+        "later": 0,
+        "net_max": 0,
+        "net_min": -3
+      },
+      "first": {
+        "abstain": 0,
+        "first": 9,
+        "later": 0,
+        "net_max": 0,
+        "net_min": 0
+      }
+    },
+    "poses": 16,
+    "singletons": 2,
+    "slots": 18,
+    "status": {
+      "returned": 9,
+      "unavailable": 9
+    }
+  },
+  "choice_sha256": "249690775fa9ec31b439eb7ec620e7dc1c3e3cdc5f5f7a05c918d4c50ed1585a",
+  "search_sha256": "691bd4ce32780634ef6212916f7176b41cec8003583a7e249ae3507a1f4bac90",
+  "targets": {
+    "2Y71/A/CB6": {
+      "different_filters": 0,
+      "limits": {
+        "center": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "directional": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "first": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        }
+      },
+      "poses": 0,
+      "singletons": 0,
+      "slots": 3,
+      "status": {
+        "unavailable": 3
+      }
+    },
+    "3MQD/A/3MQ": {
+      "different_filters": 0,
+      "limits": {
+        "center": {
+          "abstain": 3,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": -3
+        },
+        "directional": {
+          "abstain": 3,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": -3
+        },
+        "first": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        }
+      },
+      "poses": 6,
+      "singletons": 0,
+      "slots": 3,
+      "status": {
+        "returned": 3
+      }
+    },
+    "3SSJ/A/FNU": {
+      "different_filters": 0,
+      "limits": {
+        "center": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "directional": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "first": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        }
+      },
+      "poses": 4,
+      "singletons": 2,
+      "slots": 3,
+      "status": {
+        "returned": 3
+      }
+    },
+    "4B35/A/4ME": {
+      "different_filters": 0,
+      "limits": {
+        "center": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "directional": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "first": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        }
+      },
+      "poses": 0,
+      "singletons": 0,
+      "slots": 3,
+      "status": {
+        "unavailable": 3
+      }
+    },
+    "4B78/A/KGG": {
+      "different_filters": 0,
+      "limits": {
+        "center": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "directional": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "first": {
+          "abstain": 0,
+          "first": 0,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        }
+      },
+      "poses": 0,
+      "singletons": 0,
+      "slots": 3,
+      "status": {
+        "unavailable": 3
+      }
+    },
+    "5HKO/A/62W": {
+      "different_filters": 0,
+      "limits": {
+        "center": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "directional": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        },
+        "first": {
+          "abstain": 0,
+          "first": 3,
+          "later": 0,
+          "net_max": 0,
+          "net_min": 0
+        }
+      },
+      "poses": 6,
+      "singletons": 0,
+      "slots": 3,
+      "status": {
+        "returned": 3
+      }
+    }
+  }
+}
