@@ -4,6 +4,13 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Predictive comparison registered — 2026-12-31
+
+[Ten decisions](fkbp_prediction_sequence.md#ten-decisions) separate
+the blind handoff from tests of information lost on discretization.
+Replay the two retained projections and the synthetic controls
+before interpreting any new score. The data have been seen.
+
 ## Blind choices before disclosure — 2026-12-31
 
 [The recipient review](pending_proposals/fixed_pose_panel.md#consumer-review-before-selection--2026-12-31)
