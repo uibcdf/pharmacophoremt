@@ -4,6 +4,13 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Receptor-only nominations — 2027-01-01
+
+The [registered protocol](fkbp_receptor_nomination_sequence.md)
+separates isolated parent snapshots and future windows. Rehearse
+the freeze on the known ATLAS collection while retaining
+independent replication as a separate validation gate.
+
 ## Target-guided pocket proposals — 2027-01-01
 
 The [comparison](fkbp_target_guidance_sequence.md#decisions) holds
