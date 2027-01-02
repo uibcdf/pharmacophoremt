@@ -21,10 +21,11 @@ rate as a reference. The [guided experiment](archive/fkbp_elastic_opening.md)
 uses a specific Tyr82 motion from R1, matched directions and the
 two-stage geometry from [ElastNetMT #13](https://git.uibcdf.org/MolI/elastnetmt/issues/13).
 The chosen event includes a 96.4° O–H reorientation. No draw
-reaches its destination class. For the next comparison, register
-recurring motions grouped by donor rotation, translation and
-movement of the limiting atom. Compare with a side-chain-aware
-model and include an unperturbed relaxation for every parent.
+reaches its destination class. The [recurring opening study](archive/fkbp_rotamer_comparison.md)
+tests six stratified pairs. Local rotations create clear sites at
+other positions. The next controlled comparison should isolate
+the contribution of observed Tyr and Asp torsions and their
+joint change, with a backbone control and matched relaxation.
 Reserve a new trajectory for any replication claim.
 The [power scenarios](pending_proposals/paired_ensemble_screening.md#precision-check--2026-12-31)
 illustrate how large an independent paired test can become.

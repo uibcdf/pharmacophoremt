@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## FKBP side-chain comparison — 2027-01-01
+
+The [selection protocol](../fkbp_rotamer_sequence.md) at `04bb513`
+and the [frozen R1 targets](../evidence/fkbp_rotamer_targets_20270101.json)
+at `4108c43` precede the [comparison](../archive/fkbp_rotamer_comparison.md).
+The recorded local checks cover the paired geometric outcomes,
+readback and the executed cookbook. The canonical nm ElastNetMT
+route uses the revision identified in #219. Historical #9
+retains the full exact-revision, installed and public gates.
+
 ## Guided elastic motion — 2027-01-01
 
 [Protocol](../fkbp_elastic_sequence.md) at `dc33a99` and

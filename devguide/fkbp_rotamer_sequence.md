@@ -70,3 +70,18 @@ protein-only trajectory.
     the input and run manifests, test results and any provider
     feedback. Interpret differences by donor and blocker mechanism.
     The retained trajectories are development data.
+
+## Decisions
+
+| Milestone | Observed result |
+| --- | --- |
+| 1 | FKBP12 registers 208, 170 and 223 openings. FKBP25 registers 130, 160 and 257. |
+| 2 | Both R1 samples contain all three dominant terms. All selected blockers belong to Asp37 or Asp41. Three changes of nearest atom reduce the clearance gain. |
+| 3 | Six selected pairs with distinct source positions. The selection replay produces identical bytes. |
+| 4 | Source identities, times, projections and axes check. The independent torsion calculation agrees with the provider on the applied angles. |
+| 5 | Copying the observed Tyr torsions produces two clear points. One matches within 0.10 nm but none within 0.05 nm. All six MD destinations pass the stricter criteria. |
+| 6 | Twenty-four matched elastic directions. All tips remain obstructed and all structures fail the recorded steric or bond criteria at 0.4 Å. |
+| 7 | Local moves clear 14 of 24 tips, with seven also meeting the structural limits. Combined moves clear 17 of 24 tips, with zero also meeting the structural limits. |
+| 8 | At the 24 finite relaxation endpoints all pass the structural limits. Two local and three combined tips are clear. Every run stops at the iteration budget above tolerance. |
+| 9 | No proposal reaches the observed open point within 0.025, 0.05 or 0.10 nm under all acceptance checks. The 114 readback checks agree. |
+| 10 | [Executed recipe](../docs/content/cookbook/fkbp_rotamer_comparison.ipynb), [case](../docs/content/validation/fkbp_rotamer_comparison.md) and [retained evidence](archive/fkbp_rotamer_comparison.md). |

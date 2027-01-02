@@ -1,0 +1,4628 @@
+{
+  "cases": {
+    "2ppp_A": {
+      "donor": {
+        "target": {
+          "indices": [
+            7453,
+            7454
+          ],
+          "times_ps": [
+            74530,
+            74540
+          ],
+          "contribution_nm": [
+            0.06564474479025434,
+            0.015063254281800399,
+            0.010098144731391305
+          ],
+          "switch_nm": -1.942890293094024e-16,
+          "tip_nm": [
+            [
+              2.6913179078842475,
+              2.4171531012143204,
+              2.3983955808355844
+            ],
+            [
+              2.5996258604480964,
+              2.5154690975746923,
+              2.359500868723879
+            ]
+          ],
+          "clearance_nm": [
+            -0.06974628833982308,
+            0.021059855463622656
+          ],
+          "nearest": [
+            558,
+            558
+          ],
+          "nearest_keys": [
+            [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          ],
+          "classes": [
+            0,
+            0
+          ]
+        },
+        "torsion_delta_degrees": [
+          2.8155181492988146,
+          -2.5351222380042087,
+          -9.627288095112325
+        ],
+        "library": {
+          "attempts": 4,
+          "search_size": 4,
+          "search_complete": true,
+          "stop_reason": "search_complete",
+          "status": "no_improvement",
+          "unavailable_groups": {},
+          "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+        },
+        "parent": {
+          "status": "measured",
+          "tip_nm": [
+            2.6913179078842475,
+            2.4171531012143204,
+            2.3983955808355844
+          ],
+          "clearance_nm": -0.06974628833982308,
+          "nearest": 558,
+          "label": 0,
+          "destination_class": true,
+          "target_error_nm": 0.139950939023711,
+          "xh_lengths_nm": [
+            0.09600716224745345,
+            0.09980162233021883,
+            0.09570972131621626
+          ],
+          "bond_witness": [
+            0,
+            4
+          ],
+          "max_bond_change_nm": 0.0,
+          "new_heavy_pairs": [],
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "node_rms_nm": 0.0
+        },
+        "oracle": {
+          "status": "measured",
+          "tip_nm": [
+            2.6337745981200626,
+            2.417708008565489,
+            2.360391104474627
+          ],
+          "clearance_nm": -0.057668107413726195,
+          "nearest": 558,
+          "label": 0,
+          "destination_class": true,
+          "target_error_nm": 0.1035575170064735,
+          "xh_lengths_nm": [
+            0.09600716224745365,
+            0.09980162233021883,
+            0.09570972131621626
+          ],
+          "bond_witness": [
+            385,
+            386
+          ],
+          "max_bond_change_nm": 2.7755575615628914e-16,
+          "new_heavy_pairs": [],
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "node_rms_nm": 0.0
+        },
+        "summary": {
+          "elastic": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 0,
+            "structural": 0,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          },
+          "local": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 2,
+            "structural": 4,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          },
+          "combined": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 3,
+            "structural": 0,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "proposals": {
+          "elastic": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.651891785056602,
+                2.419749097316363,
+                2.3899195718316246
+              ],
+              "clearance_nm": -0.07006194560389763,
+              "nearest": 558,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.11322253672919418,
+              "xh_lengths_nm": [
+                0.09362629498428889,
+                0.09766122583207323,
+                0.10701557442669131
+              ],
+              "bond_witness": [
+                889,
+                891
+              ],
+              "max_bond_change_nm": 0.03241933157359067,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.03999999999999998
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.7037361428838715,
+                2.419314267968301,
+                2.3995166038541633
+              ],
+              "clearance_nm": -0.07309389351014983,
+              "nearest": 558,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.14726154020486168,
+              "xh_lengths_nm": [
+                0.09616377712063154,
+                0.10208859212736554,
+                0.09046541750270326
+              ],
+              "bond_witness": [
+                605,
+                607
+              ],
+              "max_bond_change_nm": 0.04727627718916021,
+              "new_heavy_pairs": [
+                [
+                  605,
+                  607
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.040000000000000015
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.7257989640409175,
+                2.4199155359752185,
+                2.404101937760888
+              ],
+              "clearance_nm": -0.06697147350678206,
+              "nearest": 558,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.16443658523526086,
+              "xh_lengths_nm": [
+                0.09860011202467103,
+                0.10359509355443425,
+                0.08676605117906294
+              ],
+              "bond_witness": [
+                605,
+                607
+              ],
+              "max_bond_change_nm": 0.08928438221949006,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.722456507363424,
+                2.40787633215791,
+                2.4082746794436494
+              ],
+              "clearance_nm": -0.07192374792920478,
+              "nearest": 558,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.17041847201461635,
+              "xh_lengths_nm": [
+                0.09724985741838037,
+                0.10230226342702604,
+                0.08734856457630304
+              ],
+              "bond_witness": [
+                585,
+                587
+              ],
+              "max_bond_change_nm": 0.04070686349509314,
+              "new_heavy_pairs": [
+                [
+                  605,
+                  607
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.039999999999999994
+            }
+          ],
+          "local": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.833365194702491,
+                1.8093360864765518,
+                2.77966933500456
+              ],
+              "clearance_nm": -0.03576323024159127,
+              "nearest": 701,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.8542830009995949,
+              "xh_lengths_nm": [
+                0.09600716224745313,
+                0.09980162233021883,
+                0.09570972131621626
+              ],
+              "bond_witness": [
+                381,
+                383
+              ],
+              "max_bond_change_nm": 2.7755575615628914e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.6643726954060116,
+                2.1746564011846954,
+                2.3920303059648558
+              ],
+              "clearance_nm": 0.07362309762614755,
+              "nearest": 557,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.34843020957560833,
+              "xh_lengths_nm": [
+                0.09600716224745301,
+                0.09980162233021883,
+                0.09570972131621626
+              ],
+              "bond_witness": [
+                381,
+                383
+              ],
+              "max_bond_change_nm": 2.7755575615628914e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.244158409377808,
+                2.54774019179312,
+                3.675867841229786
+              ],
+              "clearance_nm": -0.01632289624888561,
+              "nearest": 1034,
+              "label": 3,
+              "destination_class": false,
+              "target_error_nm": 1.3638990206744888,
+              "xh_lengths_nm": [
+                0.09600716224745348,
+                0.09980162233021883,
+                0.09570972131621626
+              ],
+              "bond_witness": [
+                385,
+                390
+              ],
+              "max_bond_change_nm": 3.3306690738754696e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.629572969706302,
+                2.1499589460692627,
+                3.60165792795035
+              ],
+              "clearance_nm": 0.012481603285771692,
+              "nearest": 350,
+              "label": 3,
+              "destination_class": false,
+              "target_error_nm": 1.2951635649571829,
+              "xh_lengths_nm": [
+                0.0960071622474536,
+                0.09980162233021883,
+                0.09570972131621626
+              ],
+              "bond_witness": [
+                385,
+                390
+              ],
+              "max_bond_change_nm": 3.3306690738754696e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            }
+          ],
+          "combined": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.7673901017320337,
+                1.779645491470121,
+                2.751511012641112
+              ],
+              "clearance_nm": -0.012199902971500032,
+              "nearest": 701,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.8504429274726906,
+              "xh_lengths_nm": [
+                0.09362629498428918,
+                0.09766122583207323,
+                0.10701557442669131
+              ],
+              "bond_witness": [
+                889,
+                891
+              ],
+              "max_bond_change_nm": 0.03241933157359067,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.03999999999999998
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.6835004769267057,
+                2.2238693467748236,
+                2.3946760448552373
+              ],
+              "clearance_nm": 0.03974517690083937,
+              "nearest": 558,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.30545483949653074,
+              "xh_lengths_nm": [
+                0.09616377712063198,
+                0.10208859212736554,
+                0.09046541750270326
+              ],
+              "bond_witness": [
+                605,
+                607
+              ],
+              "max_bond_change_nm": 0.04727627718916021,
+              "new_heavy_pairs": [
+                [
+                  605,
+                  607
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.040000000000000015
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.2853462863825134,
+                2.611319550672398,
+                3.653124186654785
+              ],
+              "clearance_nm": 0.028183653139251752,
+              "nearest": 1034,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 1.334698560997368,
+              "xh_lengths_nm": [
+                0.09860011202467099,
+                0.10359509355443425,
+                0.08676605117906294
+              ],
+              "bond_witness": [
+                605,
+                607
+              ],
+              "max_bond_change_nm": 0.08928438221949006,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.6777013049029743,
+                2.160879434830097,
+                3.5900293001422012
+              ],
+              "clearance_nm": 0.03151658600919077,
+              "nearest": 350,
+              "label": 3,
+              "destination_class": false,
+              "target_error_nm": 1.2829769384057488,
+              "xh_lengths_nm": [
+                0.09724985741838031,
+                0.10230226342702604,
+                0.08734856457630304
+              ],
+              "bond_witness": [
+                585,
+                587
+              ],
+              "max_bond_change_nm": 0.04070686349509314,
+              "new_heavy_pairs": [
+                [
+                  605,
+                  607
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.039999999999999994
+            }
+          ]
+        },
+        "relaxed": {
+          "parent": {
+            "status": "measured",
+            "tip_nm": [
+              2.659383950643982,
+              2.350925678072853,
+              2.370110137483386
+            ],
+            "clearance_nm": -0.07156086327823968,
+            "nearest": 558,
+            "label": 0,
+            "destination_class": true,
+            "target_error_nm": 0.1753799385016121,
+            "xh_lengths_nm": [
+              0.09600000036217395,
+              0.10100000000002277,
+              0.09600000000000014
+            ],
+            "bond_witness": [
+              11,
+              13
+            ],
+            "max_bond_change_nm": 0.013195589204965219,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.017352899233009447,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 49.89659080613874,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "elastic0": {
+            "status": "measured",
+            "tip_nm": [
+              2.598921386512129,
+              2.3305274428577643,
+              2.332984040895542
+            ],
+            "clearance_nm": -0.07221494392979533,
+            "nearest": 558,
+            "label": 0,
+            "destination_class": true,
+            "target_error_nm": 0.1868342958105914,
+            "xh_lengths_nm": [
+              0.096000000324359,
+              0.10100000000004855,
+              0.09600000000009148
+            ],
+            "bond_witness": [
+              11,
+              13
+            ],
+            "max_bond_change_nm": 0.012993101603927026,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.03626306071692394,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 56.81754097749215,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "local0": {
+            "status": "measured",
+            "tip_nm": [
+              2.915510640148371,
+              2.180612020670708,
+              2.6599882801482093
+            ],
+            "clearance_nm": 0.1537440661430331,
+            "nearest": 709,
+            "label": 3,
+            "destination_class": false,
+            "target_error_nm": 0.5497318804867212,
+            "xh_lengths_nm": [
+              0.09600000000000014,
+              0.10100000000000087,
+              0.09600000000001536
+            ],
+            "bond_witness": [
+              11,
+              13
+            ],
+            "max_bond_change_nm": 0.01324651939554275,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.01722751067576152,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 59.48838471434541,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "combined0": {
+            "status": "measured",
+            "tip_nm": [
+              2.872887556531016,
+              2.118466474011112,
+              2.6084249553197996
+            ],
+            "clearance_nm": 0.15807336101005032,
+            "nearest": 705,
+            "label": 0,
+            "destination_class": true,
+            "target_error_nm": 0.5424446870880874,
+            "xh_lengths_nm": [
+              0.09600000000106312,
+              0.10100000000000324,
+              0.09600000000003968
+            ],
+            "bond_witness": [
+              11,
+              13
+            ],
+            "max_bond_change_nm": 0.013218940644032312,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.03637281280965118,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 61.074866440191414,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          }
+        }
+      },
+      "axis": {
+        "target": {
+          "indices": [
+            2393,
+            2394
+          ],
+          "times_ps": [
+            23930,
+            23940
+          ],
+          "contribution_nm": [
+            0.008985031471947158,
+            0.11712810602548851,
+            0.03479526259565376
+          ],
+          "switch_nm": 3.0531133177191805e-16,
+          "tip_nm": [
+            [
+              2.603310344464524,
+              2.387230212647354,
+              2.340010062288229
+            ],
+            [
+              2.666145036799183,
+              2.507957331420376,
+              2.5021683455553974
+            ]
+          ],
+          "clearance_nm": [
+            -0.06789391921857389,
+            0.09301448087451597
+          ],
+          "nearest": [
+            557,
+            557
+          ],
+          "nearest_keys": [
+            [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          ],
+          "classes": [
+            2,
+            3
+          ]
+        },
+        "torsion_delta_degrees": [
+          3.681444298545778,
+          28.117068664555926,
+          37.83466394574595
+        ],
+        "library": {
+          "attempts": 4,
+          "search_size": 4,
+          "search_complete": true,
+          "stop_reason": "search_complete",
+          "status": "improved",
+          "unavailable_groups": {},
+          "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+        },
+        "parent": {
+          "status": "measured",
+          "tip_nm": [
+            2.603310344464524,
+            2.387230212647354,
+            2.340010062288229
+          ],
+          "clearance_nm": -0.06789391921857389,
+          "nearest": 557,
+          "label": 2,
+          "destination_class": false,
+          "target_error_nm": 0.21170390785288234,
+          "xh_lengths_nm": [
+            0.09597185641463284,
+            0.09979851307506317,
+            0.09598141268572517
+          ],
+          "bond_witness": [
+            0,
+            4
+          ],
+          "max_bond_change_nm": 0.0,
+          "new_heavy_pairs": [],
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "node_rms_nm": 0.0
+        },
+        "oracle": {
+          "status": "measured",
+          "tip_nm": [
+            2.7743867913420104,
+            2.5374157511941546,
+            2.555529225414998
+          ],
+          "clearance_nm": 0.1507253535729426,
+          "nearest": 557,
+          "label": 2,
+          "destination_class": false,
+          "target_error_nm": 0.12422342541352095,
+          "xh_lengths_nm": [
+            0.0959718564146327,
+            0.09979851307506317,
+            0.09598141268572517
+          ],
+          "bond_witness": [
+            380,
+            381
+          ],
+          "max_bond_change_nm": 3.885780586188048e-16,
+          "new_heavy_pairs": [],
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "node_rms_nm": 0.0
+        },
+        "summary": {
+          "elastic": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 0,
+            "structural": 0,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          },
+          "local": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 2,
+            "structural": 2,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          },
+          "combined": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 3,
+            "structural": 0,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "proposals": {
+          "elastic": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.5516635202738938,
+                2.382887125710481,
+                2.3305272959801857
+              ],
+              "clearance_nm": -0.05963678257549778,
+              "nearest": 557,
+              "label": 1,
+              "destination_class": false,
+              "target_error_nm": 0.24126587798842541,
+              "xh_lengths_nm": [
+                0.09113423923061516,
+                0.1062111597501327,
+                0.09636103483986111
+              ],
+              "bond_witness": [
+                1367,
+                1369
+              ],
+              "max_bond_change_nm": 0.055427281370562576,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.03999999999999999
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.591870084927026,
+                2.3904730693363607,
+                2.3354758866015697
+              ],
+              "clearance_nm": -0.07746540206014324,
+              "nearest": 557,
+              "label": 2,
+              "destination_class": false,
+              "target_error_nm": 0.21703846706312296,
+              "xh_lengths_nm": [
+                0.1042437353257761,
+                0.09587666325731786,
+                0.09902754753323127
+              ],
+              "bond_witness": [
+                844,
+                847
+              ],
+              "max_bond_change_nm": 0.0869484130000801,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.668305678625665,
+                2.3951966750587586,
+                2.3565774034590268
+              ],
+              "clearance_nm": -0.0719882565843313,
+              "nearest": 557,
+              "label": 2,
+              "destination_class": false,
+              "target_error_nm": 0.18416393896936992,
+              "xh_lengths_nm": [
+                0.09798554589516216,
+                0.09214984854492655,
+                0.09641113709898708
+              ],
+              "bond_witness": [
+                183,
+                185
+              ],
+              "max_bond_change_nm": 0.058491708551991706,
+              "new_heavy_pairs": [
+                [
+                  1367,
+                  1369
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.040000000000000015
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.6160419450547248,
+                2.3814122531722264,
+                2.339799993373492
+              ],
+              "clearance_nm": -0.07695444763330461,
+              "nearest": 557,
+              "label": 2,
+              "destination_class": false,
+              "target_error_nm": 0.2118666052530485,
+              "xh_lengths_nm": [
+                0.10281196051940521,
+                0.09842224992543408,
+                0.09631684538276417
+              ],
+              "bond_witness": [
+                844,
+                847
+              ],
+              "max_bond_change_nm": 0.07828081652196159,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04000000000000001
+            }
+          ],
+          "local": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.911639337898772,
+                2.009900224625396,
+                2.818001597664175
+              ],
+              "clearance_nm": -0.043660586088275125,
+              "nearest": 709,
+              "label": 2,
+              "destination_class": false,
+              "target_error_nm": 0.6388105952776364,
+              "xh_lengths_nm": [
+                0.09597185641463334,
+                0.09979851307506317,
+                0.09598141268572517
+              ],
+              "bond_witness": [
+                383,
+                385
+              ],
+              "max_bond_change_nm": 3.885780586188048e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.6057098219736763,
+                2.231091006305432,
+                2.3807320701457257
+              ],
+              "clearance_nm": 0.044396313892360345,
+              "nearest": 557,
+              "label": 2,
+              "destination_class": false,
+              "target_error_nm": 0.30830852430484723,
+              "xh_lengths_nm": [
+                0.09597185641463311,
+                0.09979851307506317,
+                0.09598141268572517
+              ],
+              "bond_witness": [
+                383,
+                385
+              ],
+              "max_bond_change_nm": 3.885780586188048e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.343339763878236,
+                2.6419223656578206,
+                3.609124348506633
+              ],
+              "clearance_nm": 0.046867283047361985,
+              "nearest": 1034,
+              "label": 2,
+              "destination_class": false,
+              "target_error_nm": 1.160819308546159,
+              "xh_lengths_nm": [
+                0.09597185641463322,
+                0.09979851307506317,
+                0.09598141268572517
+              ],
+              "bond_witness": [
+                388,
+                390
+              ],
+              "max_bond_change_nm": 4.163336342344337e-16,
+              "new_heavy_pairs": [
+                [
+                  383,
+                  1549
+                ],
+                [
+                  385,
+                  1549
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.574824485049912,
+                2.114539697582804,
+                3.5643447148687404
+              ],
+              "clearance_nm": -0.023679720832915266,
+              "nearest": 346,
+              "label": 2,
+              "destination_class": false,
+              "target_error_nm": 1.1363694457850493,
+              "xh_lengths_nm": [
+                0.09597185641463299,
+                0.09979851307506317,
+                0.09598141268572517
+              ],
+              "bond_witness": [
+                388,
+                390
+              ],
+              "max_bond_change_nm": 4.163336342344337e-16,
+              "new_heavy_pairs": [
+                [
+                  383,
+                  1549
+                ],
+                [
+                  385,
+                  1549
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            }
+          ],
+          "combined": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.9028721458281925,
+                2.0498429704729104,
+                2.8135129591455805
+              ],
+              "clearance_nm": -0.04330368734457231,
+              "nearest": 709,
+              "label": 1,
+              "destination_class": false,
+              "target_error_nm": 0.6023653046674896,
+              "xh_lengths_nm": [
+                0.09113423923061537,
+                0.1062111597501327,
+                0.09636103483986111
+              ],
+              "bond_witness": [
+                1367,
+                1369
+              ],
+              "max_bond_change_nm": 0.055427281370562576,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.03999999999999999
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.6041616308065247,
+                2.1736474790564353,
+                2.3731238484960744
+              ],
+              "clearance_nm": 0.10452291809085834,
+              "nearest": 558,
+              "label": 2,
+              "destination_class": false,
+              "target_error_nm": 0.36367224561044525,
+              "xh_lengths_nm": [
+                0.10424373532577647,
+                0.09587666325731786,
+                0.09902754753323127
+              ],
+              "bond_witness": [
+                844,
+                847
+              ],
+              "max_bond_change_nm": 0.0869484130000801,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.392089682511105,
+                2.658009429290273,
+                3.6320221882707404
+              ],
+              "clearance_nm": 0.047412883387205174,
+              "nearest": 1034,
+              "label": 2,
+              "destination_class": false,
+              "target_error_nm": 1.1722592184272846,
+              "xh_lengths_nm": [
+                0.09798554589516216,
+                0.09214984854492655,
+                0.09641113709898708
+              ],
+              "bond_witness": [
+                183,
+                185
+              ],
+              "max_bond_change_nm": 0.058491708551991706,
+              "new_heavy_pairs": [
+                [
+                  383,
+                  1549
+                ],
+                [
+                  1367,
+                  1369
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.040000000000000015
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.5209873053508614,
+                2.130054409591276,
+                3.6374007075040673
+              ],
+              "clearance_nm": 0.058684640670725985,
+              "nearest": 346,
+              "label": 2,
+              "destination_class": false,
+              "target_error_nm": 1.2052526295104067,
+              "xh_lengths_nm": [
+                0.1028119605194052,
+                0.09842224992543408,
+                0.09631684538276417
+              ],
+              "bond_witness": [
+                844,
+                847
+              ],
+              "max_bond_change_nm": 0.07828081652196159,
+              "new_heavy_pairs": [
+                [
+                  383,
+                  1543
+                ],
+                [
+                  383,
+                  1549
+                ],
+                [
+                  385,
+                  1549
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04000000000000001
+            }
+          ]
+        },
+        "relaxed": {
+          "parent": {
+            "status": "measured",
+            "tip_nm": [
+              2.629752517342872,
+              2.38564472991283,
+              2.3505421623936242
+            ],
+            "clearance_nm": -0.07228414252673404,
+            "nearest": 557,
+            "label": 2,
+            "destination_class": false,
+            "target_error_nm": 0.1981799368758838,
+            "xh_lengths_nm": [
+              0.09600000032920139,
+              0.10100000000001763,
+              0.09600000000042287
+            ],
+            "bond_witness": [
+              1557,
+              1568
+            ],
+            "max_bond_change_nm": 0.01073651005972387,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.01615061120062913,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 86.64508360953738,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "elastic0": {
+            "status": "measured",
+            "tip_nm": [
+              2.591494220596415,
+              2.4093936389161343,
+              2.3224501211297968
+            ],
+            "clearance_nm": -0.07572234754322946,
+            "nearest": 557,
+            "label": 2,
+            "destination_class": false,
+            "target_error_nm": 0.21814258188281507,
+            "xh_lengths_nm": [
+              0.09600000027193793,
+              0.10100000000000034,
+              0.09600000000170054
+            ],
+            "bond_witness": [
+              1557,
+              1568
+            ],
+            "max_bond_change_nm": 0.010238685571794137,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.03513533955623264,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 63.69075237229734,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "local0": {
+            "status": "measured",
+            "tip_nm": [
+              2.9452788630853446,
+              2.219809228845124,
+              2.7727073851149147
+            ],
+            "clearance_nm": 0.0988829504013731,
+            "nearest": 709,
+            "label": 2,
+            "destination_class": false,
+            "target_error_nm": 0.483876424224881,
+            "xh_lengths_nm": [
+              0.09600000000455652,
+              0.10100000000000041,
+              0.09600000000007322
+            ],
+            "bond_witness": [
+              1557,
+              1568
+            ],
+            "max_bond_change_nm": 0.010533476922834573,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.015801210098988622,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 50.44793241567408,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "combined0": {
+            "status": "measured",
+            "tip_nm": [
+              2.9488779029893673,
+              2.227119313972926,
+              2.784425982408797
+            ],
+            "clearance_nm": 0.08793976787897062,
+            "nearest": 709,
+            "label": 2,
+            "destination_class": false,
+            "target_error_nm": 0.4883413142772138,
+            "xh_lengths_nm": [
+              0.09600000000001309,
+              0.10100000000001645,
+              0.09600000000004508
+            ],
+            "bond_witness": [
+              375,
+              377
+            ],
+            "max_bond_change_nm": 0.010480389725032763,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.03531888661254421,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 65.14636066203558,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          }
+        }
+      },
+      "blocker": {
+        "target": {
+          "indices": [
+            4337,
+            4338
+          ],
+          "times_ps": [
+            43370,
+            43380
+          ],
+          "contribution_nm": [
+            0.0039038056870069355,
+            0.02433640905603569,
+            0.11129074161923815
+          ],
+          "switch_nm": -0.05850700548186427,
+          "tip_nm": [
+            [
+              2.565871874514309,
+              2.4133985566440423,
+              2.3434562441306586
+            ],
+            [
+              2.628598384764023,
+              2.4800087352799474,
+              2.321832988876163
+            ]
+          ],
+          "clearance_nm": [
+            -0.07347218924689441,
+            0.007551761633522364
+          ],
+          "nearest": [
+            556,
+            557
+          ],
+          "nearest_keys": [
+            [
+              37,
+              "ASP",
+              "CG"
+            ],
+            [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          ],
+          "classes": [
+            0,
+            0
+          ]
+        },
+        "torsion_delta_degrees": [
+          -1.9551705035491482,
+          9.055510492438465,
+          13.85633505990846
+        ],
+        "library": {
+          "attempts": 4,
+          "search_size": 4,
+          "search_complete": true,
+          "stop_reason": "search_complete",
+          "status": "no_improvement",
+          "unavailable_groups": {},
+          "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+        },
+        "parent": {
+          "status": "measured",
+          "tip_nm": [
+            2.565871874514309,
+            2.4133985566440423,
+            2.3434562441306586
+          ],
+          "clearance_nm": -0.07347218924689441,
+          "nearest": 556,
+          "label": 0,
+          "destination_class": true,
+          "target_error_nm": 0.09401646746084295,
+          "xh_lengths_nm": [
+            0.09588780828872084,
+            0.09953751138393152,
+            0.09577763394577334
+          ],
+          "bond_witness": [
+            0,
+            4
+          ],
+          "max_bond_change_nm": 0.0,
+          "new_heavy_pairs": [],
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "node_rms_nm": 0.0
+        },
+        "oracle": {
+          "status": "measured",
+          "tip_nm": [
+            2.66172690249433,
+            2.4468915480235447,
+            2.3998572821497963
+          ],
+          "clearance_nm": -0.053673365008811355,
+          "nearest": 557,
+          "label": 0,
+          "destination_class": true,
+          "target_error_nm": 0.09100569828111248,
+          "xh_lengths_nm": [
+            0.09588780828872083,
+            0.09953751138393152,
+            0.09577763394577334
+          ],
+          "bond_witness": [
+            385,
+            390
+          ],
+          "max_bond_change_nm": 4.718447854656915e-16,
+          "new_heavy_pairs": [],
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "node_rms_nm": 0.0
+        },
+        "summary": {
+          "elastic": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 0,
+            "structural": 0,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          },
+          "local": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 3,
+            "structural": 2,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          },
+          "combined": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 3,
+            "structural": 0,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "proposals": {
+          "elastic": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.5150407711920586,
+                2.41439874301384,
+                2.3228125463752582
+              ],
+              "clearance_nm": -0.07071536838039716,
+              "nearest": 556,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.131152438857279,
+              "xh_lengths_nm": [
+                0.09907990948193128,
+                0.10454868886271351,
+                0.0975873330393818
+              ],
+              "bond_witness": [
+                363,
+                365
+              ],
+              "max_bond_change_nm": 0.04914844684662628,
+              "new_heavy_pairs": [
+                [
+                  691,
+                  692
+                ],
+                [
+                  700,
+                  701
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.03999999999999998
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.5667768515878286,
+                2.4257388130173245,
+                2.3472852242332483
+              ],
+              "clearance_nm": -0.06522252759115238,
+              "nearest": 556,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.08611006161488276,
+              "xh_lengths_nm": [
+                0.09670206557602586,
+                0.0973307081622874,
+                0.09454333400357023
+              ],
+              "bond_witness": [
+                700,
+                701
+              ],
+              "max_bond_change_nm": 0.04863335298764604,
+              "new_heavy_pairs": [
+                [
+                  363,
+                  365
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.633229073584488,
+                2.418049809328124,
+                2.3675506059434053
+              ],
+              "clearance_nm": -0.08074412056406208,
+              "nearest": 556,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.07713917483589339,
+              "xh_lengths_nm": [
+                0.09111113400728062,
+                0.09448170329618415,
+                0.09410445146427854
+              ],
+              "bond_witness": [
+                700,
+                701
+              ],
+              "max_bond_change_nm": 0.0615076630989424,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.03999999999999998
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.5759303005713554,
+                2.4037830861108502,
+                2.3532470873447533
+              ],
+              "clearance_nm": -0.06706028422211682,
+              "nearest": 556,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.09783211265413061,
+              "xh_lengths_nm": [
+                0.09634019643093948,
+                0.09734358579868208,
+                0.09499542314633583
+              ],
+              "bond_witness": [
+                1331,
+                1335
+              ],
+              "max_bond_change_nm": 0.04972422302667581,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            }
+          ],
+          "local": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.891521607624139,
+                1.9993479867779769,
+                2.763756085599745
+              ],
+              "clearance_nm": 0.034846900895522254,
+              "nearest": 707,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.7038887693999566,
+              "xh_lengths_nm": [
+                0.09588780828872051,
+                0.09953751138393152,
+                0.09577763394577334
+              ],
+              "bond_witness": [
+                385,
+                386
+              ],
+              "max_bond_change_nm": 3.3306690738754696e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.6907362583239056,
+                2.414435983522978,
+                2.4095325590835435
+              ],
+              "clearance_nm": -0.03205116770916226,
+              "nearest": 557,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.12590518542968904,
+              "xh_lengths_nm": [
+                0.09588780828872073,
+                0.09953751138393152,
+                0.09577763394577334
+              ],
+              "bond_witness": [
+                385,
+                386
+              ],
+              "max_bond_change_nm": 3.3306690738754696e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.371160763508073,
+                2.6002795265624434,
+                3.6023793161009565
+              ],
+              "clearance_nm": 0.10073612136513962,
+              "nearest": 1545,
+              "label": 3,
+              "destination_class": false,
+              "target_error_nm": 1.3116928330377307,
+              "xh_lengths_nm": [
+                0.09588780828872066,
+                0.09953751138393152,
+                0.09577763394577334
+              ],
+              "bond_witness": [
+                383,
+                385
+              ],
+              "max_bond_change_nm": 4.163336342344337e-16,
+              "new_heavy_pairs": [
+                [
+                  383,
+                  1549
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.79650025090335,
+                2.2285468498323926,
+                3.4645814721903823
+              ],
+              "clearance_nm": 0.05714569646315504,
+              "nearest": 346,
+              "label": 3,
+              "destination_class": false,
+              "target_error_nm": 1.1820736916972885,
+              "xh_lengths_nm": [
+                0.09588780828872082,
+                0.09953751138393152,
+                0.09577763394577334
+              ],
+              "bond_witness": [
+                383,
+                385
+              ],
+              "max_bond_change_nm": 4.163336342344337e-16,
+              "new_heavy_pairs": [
+                [
+                  383,
+                  1549
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            }
+          ],
+          "combined": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.8772780808991363,
+                1.9786332488991714,
+                2.779274437055339
+              ],
+              "clearance_nm": 0.015400039637779528,
+              "nearest": 707,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.7228220030724535,
+              "xh_lengths_nm": [
+                0.09907990948193128,
+                0.10454868886271351,
+                0.0975873330393818
+              ],
+              "bond_witness": [
+                363,
+                365
+              ],
+              "max_bond_change_nm": 0.04914844684662628,
+              "new_heavy_pairs": [
+                [
+                  691,
+                  692
+                ],
+                [
+                  700,
+                  701
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.03999999999999998
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.6727125672425425,
+                2.415012558670493,
+                2.3989619177370525
+              ],
+              "clearance_nm": -0.027654088702782575,
+              "nearest": 557,
+              "label": 0,
+              "destination_class": true,
+              "target_error_nm": 0.1100883088108073,
+              "xh_lengths_nm": [
+                0.09670206557602573,
+                0.0973307081622874,
+                0.09454333400357023
+              ],
+              "bond_witness": [
+                700,
+                701
+              ],
+              "max_bond_change_nm": 0.04863335298764604,
+              "new_heavy_pairs": [
+                [
+                  363,
+                  365
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.4250848693528386,
+                2.6082876455712163,
+                3.6251161421950906
+              ],
+              "clearance_nm": 0.09812797020468111,
+              "nearest": 1034,
+              "label": 3,
+              "destination_class": false,
+              "target_error_nm": 1.3253000443316456,
+              "xh_lengths_nm": [
+                0.09111113400728017,
+                0.09448170329618415,
+                0.09410445146427854
+              ],
+              "bond_witness": [
+                700,
+                701
+              ],
+              "max_bond_change_nm": 0.0615076630989424,
+              "new_heavy_pairs": [
+                [
+                  383,
+                  1549
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.03999999999999998
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                2.8032773450312996,
+                2.2131446860008754,
+                3.455006239579789
+              ],
+              "clearance_nm": 0.051408812106371826,
+              "nearest": 346,
+              "label": 3,
+              "destination_class": false,
+              "target_error_nm": 1.1772046449398264,
+              "xh_lengths_nm": [
+                0.09634019643093905,
+                0.09734358579868208,
+                0.09499542314633583
+              ],
+              "bond_witness": [
+                1331,
+                1335
+              ],
+              "max_bond_change_nm": 0.04972422302667581,
+              "new_heavy_pairs": [
+                [
+                  383,
+                  1549
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            }
+          ]
+        },
+        "relaxed": {
+          "parent": {
+            "status": "measured",
+            "tip_nm": [
+              2.624057156846449,
+              2.35916555122015,
+              2.318321494689359
+            ],
+            "clearance_nm": -0.06327022654275347,
+            "nearest": 556,
+            "label": 3,
+            "destination_class": false,
+            "target_error_nm": 0.12097945476870606,
+            "xh_lengths_nm": [
+              0.0960000001321198,
+              0.10100000000000077,
+              0.09600000000000007
+            ],
+            "bond_witness": [
+              1606,
+              1608
+            ],
+            "max_bond_change_nm": 0.010331968043540363,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.016806714344835612,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 121.86460183669126,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "elastic0": {
+            "status": "measured",
+            "tip_nm": [
+              2.588330068021354,
+              2.3713440741465117,
+              2.2778207639883865
+            ],
+            "clearance_nm": -0.060657293725101126,
+            "nearest": 556,
+            "label": 0,
+            "destination_class": true,
+            "target_error_nm": 0.12396217911969977,
+            "xh_lengths_nm": [
+              0.09600000008048308,
+              0.101000000000001,
+              0.0960000000002322
+            ],
+            "bond_witness": [
+              1606,
+              1608
+            ],
+            "max_bond_change_nm": 0.010539614634676203,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.03702262699842787,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 60.89897343127296,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "local0": {
+            "status": "measured",
+            "tip_nm": [
+              2.6940132631894094,
+              2.3710369687886774,
+              2.3911677729078544
+            ],
+            "clearance_nm": -0.07430708117641768,
+            "nearest": 557,
+            "label": 3,
+            "destination_class": false,
+            "target_error_nm": 0.14478005556138332,
+            "xh_lengths_nm": [
+              0.09600000024333044,
+              0.10100000000004355,
+              0.09600000000000022
+            ],
+            "bond_witness": [
+              1606,
+              1608
+            ],
+            "max_bond_change_nm": 0.01041505493237721,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.016314774061903046,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 88.03172158040134,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "combined0": {
+            "status": "measured",
+            "tip_nm": [
+              2.925707642501416,
+              2.337684820079428,
+              2.587025983450215
+            ],
+            "clearance_nm": 0.1800000000000001,
+            "nearest": 386,
+            "label": 3,
+            "destination_class": false,
+            "target_error_nm": 0.42291527785411426,
+            "xh_lengths_nm": [
+              0.09600000000000025,
+              0.1010000000000094,
+              0.09600000000008613
+            ],
+            "bond_witness": [
+              1606,
+              1608
+            ],
+            "max_bond_change_nm": 0.0106020614748224,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.03711243627063157,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 69.26274663110186,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          }
+        }
+      }
+    },
+    "3kz7_A": {
+      "donor": {
+        "target": {
+          "indices": [
+            454,
+            455
+          ],
+          "times_ps": [
+            4540,
+            4550
+          ],
+          "contribution_nm": [
+            0.10382617774087423,
+            0.0532984408663222,
+            0.0276863010446689
+          ],
+          "switch_nm": -0.11781696307429909,
+          "tip_nm": [
+            [
+              3.8286906753540375,
+              2.207755812366735,
+              3.5486904905100944
+            ],
+            [
+              3.95846741432464,
+              2.3232188076408025,
+              3.5720601459338046
+            ]
+          ],
+          "clearance_nm": [
+            -0.05852097701468235,
+            0.00847297956288362
+          ],
+          "nearest": [
+            640,
+            641
+          ],
+          "nearest_keys": [
+            [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          ],
+          "classes": [
+            3,
+            3
+          ]
+        },
+        "torsion_delta_degrees": [
+          4.805944415248943,
+          10.969839673408034,
+          -17.666287239161296
+        ],
+        "library": {
+          "attempts": 4,
+          "search_size": 4,
+          "search_complete": true,
+          "stop_reason": "search_complete",
+          "status": "no_improvement",
+          "unavailable_groups": {},
+          "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+        },
+        "parent": {
+          "status": "measured",
+          "tip_nm": [
+            3.8286906753540375,
+            2.207755812366735,
+            3.5486904905100944
+          ],
+          "clearance_nm": -0.05852097701468235,
+          "nearest": 640,
+          "label": 3,
+          "destination_class": true,
+          "target_error_nm": 0.17527077922496442,
+          "xh_lengths_nm": [
+            0.09599190855985307,
+            0.09973097903684051,
+            0.09615282252153483
+          ],
+          "bond_witness": [
+            0,
+            4
+          ],
+          "max_bond_change_nm": 0.0,
+          "new_heavy_pairs": [],
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "node_rms_nm": 0.0
+        },
+        "oracle": {
+          "status": "measured",
+          "tip_nm": [
+            3.842400058265934,
+            2.2511923899732533,
+            3.5768535568032815
+          ],
+          "clearance_nm": -0.036158168800868945,
+          "nearest": 639,
+          "label": 3,
+          "destination_class": true,
+          "target_error_nm": 0.13668362291160688,
+          "xh_lengths_nm": [
+            0.0959919085598535,
+            0.09973097903684051,
+            0.09615282252153483
+          ],
+          "bond_witness": [
+            482,
+            484
+          ],
+          "max_bond_change_nm": 5.273559366969494e-16,
+          "new_heavy_pairs": [],
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "node_rms_nm": 0.0
+        },
+        "summary": {
+          "elastic": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 0,
+            "structural": 0,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          },
+          "local": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 2,
+            "structural": 2,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          },
+          "combined": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 2,
+            "structural": 0,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "proposals": {
+          "elastic": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.8238753578176157,
+                2.21401804850537,
+                3.5641745840048564
+              ],
+              "clearance_nm": -0.06470452721648012,
+              "nearest": 640,
+              "label": 3,
+              "destination_class": true,
+              "target_error_nm": 0.17349930708069133,
+              "xh_lengths_nm": [
+                0.09738037485896381,
+                0.10120468337010231,
+                0.09782397284817629
+              ],
+              "bond_witness": [
+                1008,
+                1009
+              ],
+              "max_bond_change_nm": 0.04065868589257862,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.039999999999999966
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.8356158282759214,
+                2.1964884383730734,
+                3.5293899059385443
+              ],
+              "clearance_nm": -0.05361571995704083,
+              "nearest": 640,
+              "label": 3,
+              "destination_class": true,
+              "target_error_nm": 0.1815870261628672,
+              "xh_lengths_nm": [
+                0.0947642434206971,
+                0.0979768123238587,
+                0.09294223935082133
+              ],
+              "bond_witness": [
+                858,
+                860
+              ],
+              "max_bond_change_nm": 0.0361618685084642,
+              "new_heavy_pairs": [
+                [
+                  1008,
+                  1009
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.03999999999999997
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.8280559596201655,
+                2.2101707393588907,
+                3.54314566413705
+              ],
+              "clearance_nm": -0.05225468482876337,
+              "nearest": 640,
+              "label": 3,
+              "destination_class": true,
+              "target_error_nm": 0.1749944585350744,
+              "xh_lengths_nm": [
+                0.0948143847245003,
+                0.09919369422276357,
+                0.09739311607585599
+              ],
+              "bond_witness": [
+                17,
+                19
+              ],
+              "max_bond_change_nm": 0.07474075731370464,
+              "new_heavy_pairs": [
+                [
+                  15,
+                  17
+                ],
+                [
+                  36,
+                  37
+                ],
+                [
+                  1008,
+                  1009
+                ],
+                [
+                  1454,
+                  1456
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.837911245109775,
+                2.1922461035172316,
+                3.5265154391849594
+              ],
+              "clearance_nm": -0.05447860643782902,
+              "nearest": 640,
+              "label": 3,
+              "destination_class": true,
+              "target_error_nm": 0.18374427739127522,
+              "xh_lengths_nm": [
+                0.09504822151629573,
+                0.09792838544897808,
+                0.09232840412021145
+              ],
+              "bond_witness": [
+                1008,
+                1009
+              ],
+              "max_bond_change_nm": 0.021691243821294337,
+              "new_heavy_pairs": [
+                [
+                  1008,
+                  1009
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.040000000000000015
+            }
+          ],
+          "local": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.877586215037601,
+                2.2141848446269186,
+                3.5333070481018165
+              ],
+              "clearance_nm": -0.06140445079586275,
+              "nearest": 639,
+              "label": 3,
+              "destination_class": true,
+              "target_error_nm": 0.14118065051627426,
+              "xh_lengths_nm": [
+                0.09599190855985298,
+                0.09973097903684051,
+                0.09615282252153483
+              ],
+              "bond_witness": [
+                489,
+                491
+              ],
+              "max_bond_change_nm": 3.608224830031759e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.881530468302295,
+                1.965852924680171,
+                2.9970172586760055
+              ],
+              "clearance_nm": 0.03815468024947194,
+              "nearest": 905,
+              "label": 3,
+              "destination_class": true,
+              "target_error_nm": 0.6813985545576559,
+              "xh_lengths_nm": [
+                0.09599190855985289,
+                0.09973097903684051,
+                0.09615282252153483
+              ],
+              "bond_witness": [
+                489,
+                491
+              ],
+              "max_bond_change_nm": 3.608224830031759e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.2801268141991633,
+                2.2413577839948484,
+                2.5963516854898927
+              ],
+              "clearance_nm": -0.010443892624698775,
+              "nearest": 446,
+              "label": 3,
+              "destination_class": true,
+              "target_error_nm": 1.1911566633960389,
+              "xh_lengths_nm": [
+                0.09599190855985312,
+                0.09973097903684051,
+                0.09615282252153483
+              ],
+              "bond_witness": [
+                486,
+                487
+              ],
+              "max_bond_change_nm": 4.440892098500626e-16,
+              "new_heavy_pairs": [
+                [
+                  484,
+                  1804
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.038504295162422,
+                2.7639392695565057,
+                2.7298364677054923
+              ],
+              "clearance_nm": 0.06942576216469526,
+              "nearest": 1800,
+              "label": 3,
+              "destination_class": true,
+              "target_error_nm": 1.3228406519072113,
+              "xh_lengths_nm": [
+                0.09599190855985316,
+                0.09973097903684051,
+                0.09615282252153483
+              ],
+              "bond_witness": [
+                486,
+                487
+              ],
+              "max_bond_change_nm": 4.440892098500626e-16,
+              "new_heavy_pairs": [
+                [
+                  484,
+                  1804
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            }
+          ],
+          "combined": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.8598192648307488,
+                2.209661895418569,
+                3.5471302832019425
+              ],
+              "clearance_nm": -0.06396390630156762,
+              "nearest": 640,
+              "label": 3,
+              "destination_class": true,
+              "target_error_nm": 0.1524733674050869,
+              "xh_lengths_nm": [
+                0.09738037485896363,
+                0.10120468337010231,
+                0.09782397284817629
+              ],
+              "bond_witness": [
+                1008,
+                1009
+              ],
+              "max_bond_change_nm": 0.04065868589257862,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.039999999999999966
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.8542689205680842,
+                1.9821729669121593,
+                2.964214421464261
+              ],
+              "clearance_nm": 0.05625275025033677,
+              "nearest": 905,
+              "label": 3,
+              "destination_class": true,
+              "target_error_nm": 0.7047311660025732,
+              "xh_lengths_nm": [
+                0.09476424342069664,
+                0.0979768123238587,
+                0.09294223935082133
+              ],
+              "bond_witness": [
+                858,
+                860
+              ],
+              "max_bond_change_nm": 0.0361618685084642,
+              "new_heavy_pairs": [
+                [
+                  1008,
+                  1009
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.03999999999999997
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.2741976622216065,
+                2.2367845884412074,
+                2.6018036676731535
+              ],
+              "clearance_nm": -0.015218645857434154,
+              "nearest": 446,
+              "label": 3,
+              "destination_class": true,
+              "target_error_nm": 1.1904174064161495,
+              "xh_lengths_nm": [
+                0.09481438472450021,
+                0.09919369422276357,
+                0.09739311607585599
+              ],
+              "bond_witness": [
+                17,
+                19
+              ],
+              "max_bond_change_nm": 0.07474075731370464,
+              "new_heavy_pairs": [
+                [
+                  15,
+                  17
+                ],
+                [
+                  36,
+                  37
+                ],
+                [
+                  484,
+                  1804
+                ],
+                [
+                  1008,
+                  1009
+                ],
+                [
+                  1454,
+                  1456
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.042001344306424,
+                2.780199160338844,
+                2.7691255157747667
+              ],
+              "clearance_nm": 0.026392598394103073,
+              "nearest": 1800,
+              "label": 3,
+              "destination_class": true,
+              "target_error_nm": 1.3013243717671974,
+              "xh_lengths_nm": [
+                0.0950482215162952,
+                0.09792838544897808,
+                0.09232840412021145
+              ],
+              "bond_witness": [
+                1008,
+                1009
+              ],
+              "max_bond_change_nm": 0.021691243821294337,
+              "new_heavy_pairs": [
+                [
+                  484,
+                  1804
+                ],
+                [
+                  1008,
+                  1009
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.040000000000000015
+            }
+          ]
+        },
+        "relaxed": {
+          "parent": {
+            "status": "measured",
+            "tip_nm": [
+              3.8531288297326993,
+              2.1492349347441553,
+              3.5430627430444184
+            ],
+            "clearance_nm": -0.0716554155064943,
+            "nearest": 640,
+            "label": 3,
+            "destination_class": true,
+            "target_error_nm": 0.20544452975506436,
+            "xh_lengths_nm": [
+              0.09600000026335102,
+              0.1010000000000006,
+              0.09600000000000031
+            ],
+            "bond_witness": [
+              380,
+              388
+            ],
+            "max_bond_change_nm": 0.011694387104467963,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.01689614759584865,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 77.07454791760362,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "elastic0": {
+            "status": "measured",
+            "tip_nm": [
+              3.8532577095347054,
+              2.149635551336791,
+              3.5628689546703853
+            ],
+            "clearance_nm": -0.06602053808221722,
+            "nearest": 640,
+            "label": 3,
+            "destination_class": true,
+            "target_error_nm": 0.20318638450430226,
+            "xh_lengths_nm": [
+              0.09600000022859574,
+              0.1010000000000004,
+              0.09600000000001281
+            ],
+            "bond_witness": [
+              380,
+              388
+            ],
+            "max_bond_change_nm": 0.011626275817970655,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.03970540122452266,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 60.025142914255795,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "local0": {
+            "status": "measured",
+            "tip_nm": [
+              3.8566955480890934,
+              2.14743339695415,
+              3.537754259408479
+            ],
+            "clearance_nm": -0.07168627155658794,
+            "nearest": 640,
+            "label": 3,
+            "destination_class": true,
+            "target_error_nm": 0.20599737187068579,
+            "xh_lengths_nm": [
+              0.09600000025349044,
+              0.10100000000001313,
+              0.09600000000000837
+            ],
+            "bond_witness": [
+              380,
+              388
+            ],
+            "max_bond_change_nm": 0.011842007441084018,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.01708369087066029,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 56.48907544089073,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "combined0": {
+            "status": "measured",
+            "tip_nm": [
+              3.855820015899126,
+              2.147590037363937,
+              3.5564640757939583
+            ],
+            "clearance_nm": -0.06795063552755953,
+            "nearest": 640,
+            "label": 3,
+            "destination_class": true,
+            "target_error_nm": 0.2040225251198927,
+            "xh_lengths_nm": [
+              0.09600000024155343,
+              0.10100000000000019,
+              0.09600000000002297
+            ],
+            "bond_witness": [
+              380,
+              388
+            ],
+            "max_bond_change_nm": 0.011731785769189873,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.039529918212279025,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 51.576049578146566,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          }
+        }
+      },
+      "axis": {
+        "target": {
+          "indices": [
+            501,
+            502
+          ],
+          "times_ps": [
+            5010,
+            5020
+          ],
+          "contribution_nm": [
+            0.038601794898731334,
+            0.14613920928564886,
+            0.016640281604809074
+          ],
+          "switch_nm": -0.07922399192465687,
+          "tip_nm": [
+            [
+              3.8977544369005237,
+              2.180001717938799,
+              3.5659715463230373
+            ],
+            [
+              4.082554320865735,
+              2.151211527702439,
+              3.4089508843700784
+            ]
+          ],
+          "clearance_nm": [
+            -0.06533473524839595,
+            0.05682255861613664
+          ],
+          "nearest": [
+            640,
+            641
+          ],
+          "nearest_keys": [
+            [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          ],
+          "classes": [
+            2,
+            2
+          ]
+        },
+        "torsion_delta_degrees": [
+          -7.89008638546893,
+          -8.510227804047416,
+          -16.441256783385146
+        ],
+        "library": {
+          "attempts": 4,
+          "search_size": 4,
+          "search_complete": true,
+          "stop_reason": "search_complete",
+          "status": "improved",
+          "unavailable_groups": {},
+          "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+        },
+        "parent": {
+          "status": "measured",
+          "tip_nm": [
+            3.8977544369005237,
+            2.180001717938799,
+            3.5659715463230373
+          ],
+          "clearance_nm": -0.06533473524839595,
+          "nearest": 640,
+          "label": 2,
+          "destination_class": true,
+          "target_error_nm": 0.24420352259446768,
+          "xh_lengths_nm": [
+            0.09617651942569667,
+            0.09977859067374675,
+            0.09607429378754122
+          ],
+          "bond_witness": [
+            0,
+            4
+          ],
+          "max_bond_change_nm": 0.0,
+          "new_heavy_pairs": [],
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "node_rms_nm": 0.0
+        },
+        "oracle": {
+          "status": "measured",
+          "tip_nm": [
+            4.03695582072263,
+            2.1733623871254797,
+            3.468515099320215
+          ],
+          "clearance_nm": 0.03953365935860351,
+          "nearest": 640,
+          "label": 2,
+          "destination_class": true,
+          "target_error_nm": 0.07821623547004883,
+          "xh_lengths_nm": [
+            0.09617651942569616,
+            0.09977859067374675,
+            0.09607429378754122
+          ],
+          "bond_witness": [
+            486,
+            487
+          ],
+          "max_bond_change_nm": 3.0531133177191805e-16,
+          "new_heavy_pairs": [],
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            true
+          ],
+          "node_rms_nm": 0.0
+        },
+        "summary": {
+          "elastic": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 0,
+            "structural": 0,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          },
+          "local": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 3,
+            "structural": 2,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          },
+          "combined": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 3,
+            "structural": 0,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "proposals": {
+          "elastic": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.895509512521569,
+                2.1710421425031026,
+                3.5640668356256784
+              ],
+              "clearance_nm": -0.06155436176073542,
+              "nearest": 640,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.24380314178822174,
+              "xh_lengths_nm": [
+                0.09431835638299021,
+                0.10164033055592094,
+                0.09601043934490189
+              ],
+              "bond_witness": [
+                693,
+                695
+              ],
+              "max_bond_change_nm": 0.07739804190890534,
+              "new_heavy_pairs": [
+                [
+                  720,
+                  721
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.8958275371838376,
+                2.1875842644260164,
+                3.579939162061307
+              ],
+              "clearance_nm": -0.07648145239656551,
+              "nearest": 640,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.2557867448261568,
+              "xh_lengths_nm": [
+                0.10145816015374039,
+                0.09713623667638263,
+                0.09567995753114412
+              ],
+              "bond_witness": [
+                708,
+                710
+              ],
+              "max_bond_change_nm": 0.037743263264175445,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04000000000000002
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.8978167781278095,
+                2.1836489843160245,
+                3.5624706076733017
+              ],
+              "clearance_nm": -0.06252682080108117,
+              "nearest": 640,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.24238080314146848,
+              "xh_lengths_nm": [
+                0.09534297211045417,
+                0.09839919168059226,
+                0.0968491359191956
+              ],
+              "bond_witness": [
+                17,
+                19
+              ],
+              "max_bond_change_nm": 0.06912141722046355,
+              "new_heavy_pairs": [
+                [
+                  36,
+                  37
+                ],
+                [
+                  1448,
+                  1449
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.9021666777795185,
+                2.192039701735068,
+                3.5723840389513426
+              ],
+              "clearance_nm": -0.0754472734523953,
+              "nearest": 640,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.2468137710692461,
+              "xh_lengths_nm": [
+                0.10062106063720308,
+                0.09836643202511865,
+                0.09558516094493752
+              ],
+              "bond_witness": [
+                693,
+                695
+              ],
+              "max_bond_change_nm": 0.05036910479465319,
+              "new_heavy_pairs": [
+                [
+                  693,
+                  695
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.039999999999999994
+            }
+          ],
+          "local": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.935992443186416,
+                2.1259131513229184,
+                3.500509182174242
+              ],
+              "clearance_nm": -0.0641721265683784,
+              "nearest": 640,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.17465197889838918,
+              "xh_lengths_nm": [
+                0.09617651942569684,
+                0.09977859067374675,
+                0.09607429378754122
+              ],
+              "bond_witness": [
+                486,
+                487
+              ],
+              "max_bond_change_nm": 3.608224830031759e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                4.003918417207115,
+                1.9655881111871185,
+                2.9628736023390903
+              ],
+              "clearance_nm": 0.013375333888070828,
+              "nearest": 905,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.48951465723426685,
+              "xh_lengths_nm": [
+                0.09617651942569683,
+                0.09977859067374675,
+                0.09607429378754122
+              ],
+              "bond_witness": [
+                486,
+                487
+              ],
+              "max_bond_change_nm": 3.608224830031759e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.3117397894361758,
+                2.247180936896325,
+                2.4137097146165227
+              ],
+              "clearance_nm": 0.06709859939929627,
+              "nearest": 446,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 1.2624857050028013,
+              "xh_lengths_nm": [
+                0.09617651942569663,
+                0.09977859067374675,
+                0.09607429378754122
+              ],
+              "bond_witness": [
+                489,
+                491
+              ],
+              "max_bond_change_nm": 3.608224830031759e-16,
+              "new_heavy_pairs": [
+                [
+                  484,
+                  1804
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.0440701654869216,
+                2.7176547605904235,
+                2.5761210035696163
+              ],
+              "clearance_nm": 0.09357643370131163,
+              "nearest": 1221,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 1.446690321876645,
+              "xh_lengths_nm": [
+                0.0961765194256965,
+                0.09977859067374675,
+                0.09607429378754122
+              ],
+              "bond_witness": [
+                489,
+                491
+              ],
+              "max_bond_change_nm": 3.608224830031759e-16,
+              "new_heavy_pairs": [
+                [
+                  484,
+                  1804
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            }
+          ],
+          "combined": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.9345850348653886,
+                2.1195514934221427,
+                3.5003136901543117
+              ],
+              "clearance_nm": -0.06720181112448818,
+              "nearest": 640,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.17676093926784095,
+              "xh_lengths_nm": [
+                0.09431835638299023,
+                0.10164033055592094,
+                0.09601043934490189
+              ],
+              "bond_witness": [
+                693,
+                695
+              ],
+              "max_bond_change_nm": 0.07739804190890534,
+              "new_heavy_pairs": [
+                [
+                  720,
+                  721
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                4.016596996087362,
+                1.9640886766952497,
+                2.9815185506229183
+              ],
+              "clearance_nm": 0.007797450442524501,
+              "nearest": 905,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.4712363844118176,
+              "xh_lengths_nm": [
+                0.1014581601537403,
+                0.09713623667638263,
+                0.09567995753114412
+              ],
+              "bond_witness": [
+                708,
+                710
+              ],
+              "max_bond_change_nm": 0.037743263264175445,
+              "new_heavy_pairs": [],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04000000000000002
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.316157699882748,
+                2.2524884870241944,
+                2.41463257845415
+              ],
+              "clearance_nm": 0.06558687025683882,
+              "nearest": 446,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 1.2594799310124487,
+              "xh_lengths_nm": [
+                0.09534297211045448,
+                0.09839919168059226,
+                0.0968491359191956
+              ],
+              "bond_witness": [
+                17,
+                19
+              ],
+              "max_bond_change_nm": 0.06912141722046355,
+              "new_heavy_pairs": [
+                [
+                  36,
+                  37
+                ],
+                [
+                  484,
+                  1804
+                ],
+                [
+                  1448,
+                  1449
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.0646445539484084,
+                2.7352122098252547,
+                2.5657868383836577
+              ],
+              "clearance_nm": 0.10242402857837457,
+              "nearest": 1221,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 1.445033805400341,
+              "xh_lengths_nm": [
+                0.10062106063720308,
+                0.09836643202511865,
+                0.09558516094493752
+              ],
+              "bond_witness": [
+                693,
+                695
+              ],
+              "max_bond_change_nm": 0.05036910479465319,
+              "new_heavy_pairs": [
+                [
+                  484,
+                  1804
+                ],
+                [
+                  693,
+                  695
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.039999999999999994
+            }
+          ]
+        },
+        "relaxed": {
+          "parent": {
+            "status": "measured",
+            "tip_nm": [
+              3.8688631465455243,
+              2.1562854228977733,
+              3.555468117981545
+            ],
+            "clearance_nm": -0.06295641253009751,
+            "nearest": 640,
+            "label": 2,
+            "destination_class": true,
+            "target_error_nm": 0.2591466035663228,
+            "xh_lengths_nm": [
+              0.09600000013933119,
+              0.10100000000000056,
+              0.09599999999999984
+            ],
+            "bond_witness": [
+              724,
+              731
+            ],
+            "max_bond_change_nm": 0.010934590486767315,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.017793342384791033,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 56.27753955654585,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "elastic0": {
+            "status": "measured",
+            "tip_nm": [
+              3.863899664647342,
+              2.154947145842753,
+              3.538525259003634
+            ],
+            "clearance_nm": -0.06267264335942065,
+            "nearest": 640,
+            "label": 2,
+            "destination_class": true,
+            "target_error_nm": 0.25419152639407716,
+            "xh_lengths_nm": [
+              0.09600000018639315,
+              0.10100000000001734,
+              0.09599999999999981
+            ],
+            "bond_witness": [
+              111,
+              113
+            ],
+            "max_bond_change_nm": 0.010710728798052793,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.039261578637754764,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 105.51070793559273,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "local0": {
+            "status": "measured",
+            "tip_nm": [
+              3.876551366839986,
+              2.1508237189197366,
+              3.5381039149490996
+            ],
+            "clearance_nm": -0.07643167427663283,
+            "nearest": 640,
+            "label": 2,
+            "destination_class": true,
+            "target_error_nm": 0.2431416722216336,
+            "xh_lengths_nm": [
+              0.09600000015676736,
+              0.10099999999999994,
+              0.09600000000000022
+            ],
+            "bond_witness": [
+              724,
+              731
+            ],
+            "max_bond_change_nm": 0.011151029094852244,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.017347400182857922,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 43.87456978935801,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "combined0": {
+            "status": "measured",
+            "tip_nm": [
+              3.867046560610067,
+              2.150920470786743,
+              3.5277268465909675
+            ],
+            "clearance_nm": -0.07856974543935141,
+            "nearest": 640,
+            "label": 2,
+            "destination_class": true,
+            "target_error_nm": 0.2460719582683908,
+            "xh_lengths_nm": [
+              0.09600000030105985,
+              0.10100000000003881,
+              0.09600000000000047
+            ],
+            "bond_witness": [
+              111,
+              113
+            ],
+            "max_bond_change_nm": 0.01073435099469744,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.03934439742823063,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 95.92679461427737,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          }
+        }
+      },
+      "blocker": {
+        "target": {
+          "indices": [
+            4710,
+            4711
+          ],
+          "times_ps": [
+            47100,
+            47110
+          ],
+          "contribution_nm": [
+            0.01780629292906602,
+            0.03434847927333361,
+            0.12946109587811336
+          ],
+          "switch_nm": -6.106226635438361e-16,
+          "tip_nm": [
+            [
+              3.880795922050793,
+              2.3425544948825787,
+              3.6303747814349476
+            ],
+            [
+              3.8464107140649926,
+              2.3484496698179385,
+              3.6801995612004554
+            ]
+          ],
+          "clearance_nm": [
+            -0.06319652592778141,
+            0.11841934215273078
+          ],
+          "nearest": [
+            641,
+            641
+          ],
+          "nearest_keys": [
+            [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          ],
+          "classes": [
+            2,
+            2
+          ]
+        },
+        "torsion_delta_degrees": [
+          -4.937718115187867,
+          -3.57290723812874,
+          15.94953394132471
+        ],
+        "library": {
+          "attempts": 4,
+          "search_size": 4,
+          "search_complete": true,
+          "stop_reason": "search_complete",
+          "status": "no_improvement",
+          "unavailable_groups": {},
+          "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+        },
+        "parent": {
+          "status": "measured",
+          "tip_nm": [
+            3.880795922050793,
+            2.3425544948825787,
+            3.6303747814349476
+          ],
+          "clearance_nm": -0.06319652592778141,
+          "nearest": 641,
+          "label": 2,
+          "destination_class": true,
+          "target_error_nm": 0.060824372536234246,
+          "xh_lengths_nm": [
+            0.09613278158593896,
+            0.09978590773494105,
+            0.09619839076740844
+          ],
+          "bond_witness": [
+            0,
+            4
+          ],
+          "max_bond_change_nm": 0.0,
+          "new_heavy_pairs": [],
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "node_rms_nm": 0.0
+        },
+        "oracle": {
+          "status": "measured",
+          "tip_nm": [
+            3.846694515485739,
+            2.2703057197398517,
+            3.596349949213066
+          ],
+          "clearance_nm": -0.018643897159982117,
+          "nearest": 641,
+          "label": 2,
+          "destination_class": true,
+          "target_error_nm": 0.11461812643508312,
+          "xh_lengths_nm": [
+            0.09613278158593899,
+            0.09978590773494105,
+            0.09619839076740844
+          ],
+          "bond_witness": [
+            486,
+            491
+          ],
+          "max_bond_change_nm": 3.3306690738754696e-16,
+          "new_heavy_pairs": [],
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "node_rms_nm": 0.0
+        },
+        "summary": {
+          "elastic": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 0,
+            "structural": 0,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          },
+          "local": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 2,
+            "structural": 2,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          },
+          "combined": {
+            "slots": 4,
+            "available": 4,
+            "measured": 4,
+            "clear": 3,
+            "structural": 0,
+            "hit": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "proposals": {
+          "elastic": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.8619171062664135,
+                2.318431865213834,
+                3.641905990419487
+              ],
+              "clearance_nm": -0.07236105421285952,
+              "nearest": 641,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.05106774280807354,
+              "xh_lengths_nm": [
+                0.10182951670675329,
+                0.09576252966397483,
+                0.09620595176311214
+              ],
+              "bond_witness": [
+                1394,
+                1396
+              ],
+              "max_bond_change_nm": 0.06203059783231092,
+              "new_heavy_pairs": [
+                [
+                  1394,
+                  1396
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.039999999999999966
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.8910261786919342,
+                2.3472213776553987,
+                3.619034054770921
+              ],
+              "clearance_nm": -0.05406191978163223,
+              "nearest": 641,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.07571834363148623,
+              "xh_lengths_nm": [
+                0.09136661536610706,
+                0.10187234232230012,
+                0.0964222568949503
+              ],
+              "bond_witness": [
+                724,
+                726
+              ],
+              "max_bond_change_nm": 0.057880558010626804,
+              "new_heavy_pairs": [
+                [
+                  731,
+                  732
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.03999999999999999
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.9008272282028202,
+                2.377022174224722,
+                3.6210794743829764
+              ],
+              "clearance_nm": -0.05227040289085105,
+              "nearest": 641,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.08528030068130811,
+              "xh_lengths_nm": [
+                0.09127310117550018,
+                0.10414962430504013,
+                0.09637567514406335
+              ],
+              "bond_witness": [
+                1394,
+                1396
+              ],
+              "max_bond_change_nm": 0.08822725405789383,
+              "new_heavy_pairs": [
+                [
+                  720,
+                  721
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.888738653842462,
+                2.3422818494611506,
+                3.618716525802434
+              ],
+              "clearance_nm": -0.055364155920759175,
+              "nearest": 641,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.07489899956283148,
+              "xh_lengths_nm": [
+                0.0920675622939136,
+                0.1015637803536771,
+                0.0964342520395195
+              ],
+              "bond_witness": [
+                1394,
+                1396
+              ],
+              "max_bond_change_nm": 0.05632601520352906,
+              "new_heavy_pairs": [
+                [
+                  731,
+                  732
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            }
+          ],
+          "local": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.933252022669806,
+                2.293573443264513,
+                3.5728884446062636
+              ],
+              "clearance_nm": -0.07279043589098635,
+              "nearest": 641,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.1485546662533074,
+              "xh_lengths_nm": [
+                0.09613278158593846,
+                0.09978590773494105,
+                0.09619839076740844
+              ],
+              "bond_witness": [
+                481,
+                489
+              ],
+              "max_bond_change_nm": 4.718447854656915e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.9278982821091777,
+                1.9916013982491587,
+                3.089442710654458
+              ],
+              "clearance_nm": 0.06921717798315069,
+              "nearest": 901,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.6949637178546858,
+              "xh_lengths_nm": [
+                0.09613278158593855,
+                0.09978590773494105,
+                0.09619839076740844
+              ],
+              "bond_witness": [
+                481,
+                489
+              ],
+              "max_bond_change_nm": 4.718447854656915e-16,
+              "new_heavy_pairs": [],
+              "structural": true,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.2773666226369453,
+                2.3148495638597772,
+                2.5328654698393276
+              ],
+              "clearance_nm": -0.0020434333501838375,
+              "nearest": 446,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 1.2811384243355737,
+              "xh_lengths_nm": [
+                0.0961327815859389,
+                0.09978590773494105,
+                0.09619839076740844
+              ],
+              "bond_witness": [
+                486,
+                487
+              ],
+              "max_bond_change_nm": 4.718447854656915e-16,
+              "new_heavy_pairs": [
+                [
+                  484,
+                  1804
+                ],
+                [
+                  486,
+                  1804
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.0228802816146727,
+                2.816135043582892,
+                2.627126417409409
+              ],
+              "clearance_nm": 0.05185098420583162,
+              "nearest": 1222,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 1.4162962360253004,
+              "xh_lengths_nm": [
+                0.09613278158593871,
+                0.09978590773494105,
+                0.09619839076740844
+              ],
+              "bond_witness": [
+                486,
+                487
+              ],
+              "max_bond_change_nm": 4.718447854656915e-16,
+              "new_heavy_pairs": [
+                [
+                  484,
+                  1804
+                ],
+                [
+                  486,
+                  1804
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.0
+            }
+          ],
+          "combined": [
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.9129173881886485,
+                2.271905162038753,
+                3.5876379210660025
+              ],
+              "clearance_nm": -0.062375156703610955,
+              "nearest": 641,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.1372947799391074,
+              "xh_lengths_nm": [
+                0.10182951670675337,
+                0.09576252966397483,
+                0.09620595176311214
+              ],
+              "bond_witness": [
+                1394,
+                1396
+              ],
+              "max_bond_change_nm": 0.06203059783231092,
+              "new_heavy_pairs": [
+                [
+                  1394,
+                  1396
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.039999999999999966
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.921076344623777,
+                1.9951002546755028,
+                3.0680521940313152
+              ],
+              "clearance_nm": 0.07096606464742669,
+              "nearest": 901,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 0.7107426852950035,
+              "xh_lengths_nm": [
+                0.09136661536610677,
+                0.10187234232230012,
+                0.0964222568949503
+              ],
+              "bond_witness": [
+                724,
+                726
+              ],
+              "max_bond_change_nm": 0.057880558010626804,
+              "new_heavy_pairs": [
+                [
+                  731,
+                  732
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.03999999999999999
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.3025991519098237,
+                2.331347458408536,
+                2.520306935258296
+              ],
+              "clearance_nm": 0.003909047556741957,
+              "nearest": 446,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 1.2811613499023984,
+              "xh_lengths_nm": [
+                0.09127310117550003,
+                0.10414962430504013,
+                0.09637567514406335
+              ],
+              "bond_witness": [
+                1394,
+                1396
+              ],
+              "max_bond_change_nm": 0.08822725405789383,
+              "new_heavy_pairs": [
+                [
+                  484,
+                  1804
+                ],
+                [
+                  486,
+                  1804
+                ],
+                [
+                  720,
+                  721
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            },
+            {
+              "status": "measured",
+              "tip_nm": [
+                3.012115863311799,
+                2.8244030447063055,
+                2.6345345181624595
+              ],
+              "clearance_nm": 0.05538502441567003,
+              "nearest": 1222,
+              "label": 2,
+              "destination_class": true,
+              "target_error_nm": 1.4198573503322698,
+              "xh_lengths_nm": [
+                0.0920675622939135,
+                0.1015637803536771,
+                0.0964342520395195
+              ],
+              "bond_witness": [
+                1394,
+                1396
+              ],
+              "max_bond_change_nm": 0.05632601520352906,
+              "new_heavy_pairs": [
+                [
+                  484,
+                  1804
+                ],
+                [
+                  486,
+                  1804
+                ],
+                [
+                  731,
+                  732
+                ]
+              ],
+              "structural": false,
+              "hits": [
+                false,
+                false,
+                false
+              ],
+              "node_rms_nm": 0.04
+            }
+          ]
+        },
+        "relaxed": {
+          "parent": {
+            "status": "measured",
+            "tip_nm": [
+              3.931244542186189,
+              2.332811719730873,
+              3.6300761041260388
+            ],
+            "clearance_nm": -0.0810543405775441,
+            "nearest": 641,
+            "label": 2,
+            "destination_class": true,
+            "target_error_nm": 0.09976815536890066,
+            "xh_lengths_nm": [
+              0.0960000002627631,
+              0.10100000000153189,
+              0.09600000000000015
+            ],
+            "bond_witness": [
+              448,
+              450
+            ],
+            "max_bond_change_nm": 0.009970956395927905,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.016358759385954217,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 88.32850593236932,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "elastic0": {
+            "status": "measured",
+            "tip_nm": [
+              3.9060101622815653,
+              2.3089307150545517,
+              3.6451543103351915
+            ],
+            "clearance_nm": -0.08261647841352703,
+            "nearest": 641,
+            "label": 2,
+            "destination_class": true,
+            "target_error_nm": 0.07963674793410275,
+            "xh_lengths_nm": [
+              0.09600000020325475,
+              0.10100000000000024,
+              0.09600000000000065
+            ],
+            "bond_witness": [
+              448,
+              450
+            ],
+            "max_bond_change_nm": 0.010092070948618997,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.038715467383606005,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 54.914886492429545,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "local0": {
+            "status": "measured",
+            "tip_nm": [
+              3.9462954869429123,
+              2.307782022100654,
+              3.5935216836127637
+            ],
+            "clearance_nm": -0.07899905019861164,
+            "nearest": 641,
+            "label": 2,
+            "destination_class": true,
+            "target_error_nm": 0.13836141039624317,
+            "xh_lengths_nm": [
+              0.09600000005667256,
+              0.1010000000000737,
+              0.09600000000008532
+            ],
+            "bond_witness": [
+              448,
+              450
+            ],
+            "max_bond_change_nm": 0.009879305973340663,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.016181172898989633,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 57.63828737200321,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "combined0": {
+            "status": "measured",
+            "tip_nm": [
+              3.9372565998332285,
+              2.2744998276155903,
+              3.5925000043274853
+            ],
+            "clearance_nm": -0.04445359421566436,
+            "nearest": 641,
+            "label": 2,
+            "destination_class": true,
+            "target_error_nm": 0.14633101652924743,
+            "xh_lengths_nm": [
+              0.09600000000917984,
+              0.10100000000000044,
+              0.0960000000000064
+            ],
+            "bond_witness": [
+              448,
+              450
+            ],
+            "max_bond_change_nm": 0.010131437605919835,
+            "new_heavy_pairs": [],
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "node_rms_nm": 0.03874290258220656,
+            "minimization": {
+              "converged": false,
+              "iterations": 60,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 60.25202852952095,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "totals": {
+    "elastic": {
+      "slots": 24,
+      "available": 24,
+      "measured": 24,
+      "clear": 0,
+      "structural": 0,
+      "hit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "local": {
+      "slots": 24,
+      "available": 24,
+      "measured": 24,
+      "clear": 14,
+      "structural": 14,
+      "hit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "combined": {
+      "slots": 24,
+      "available": 24,
+      "measured": 24,
+      "clear": 17,
+      "structural": 0,
+      "hit": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "cutoffs_nm": [
+    0.025,
+    0.05,
+    0.1
+  ],
+  "verified_endpoints": 114,
+  "max_tip_delta_nm": 5.564421850464315e-15
+}

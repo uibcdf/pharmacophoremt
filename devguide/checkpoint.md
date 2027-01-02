@@ -6,10 +6,20 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Recurring FKBP openings — 2027-01-01
 
-[Ten milestones](fkbp_rotamer_sequence.md) register the recurrent
-Tyr comparison under #220. Select cases according to which local
-motion accounts for the clearance change, then compare elastic,
-local and combined proposals with paired controls.
+[Ten milestones](fkbp_rotamer_sequence.md#decisions) and the
+[cookbook](../docs/content/cookbook/fkbp_rotamer_comparison.ipynb)
+follow six openings chosen by the dominant geometric term in R1.
+All 72 fixed-budget proposals fail to reproduce the destination.
+Seven local rotations create a clear tip on an admissible
+structure at another position. All six observed MD destinations
+pass. The [run record](archive/fkbp_rotamer_comparison.md) retains
+114 checked endpoints, including 24 bounded relaxations.
+
+**Next structural comparison.** Keep the six paired targets and
+compare Tyr, Asp and their combination at the observed torsions.
+Use the local backbone as an additional control where the paired
+side-chain interventions fail. Freeze the comparison before
+generating new candidates and reserve independent replication.
 
 ## Guided elastic pocket motion — 2027-01-01
 
@@ -21,11 +31,8 @@ class and relaxation leaves the primary guided target obstructed.
 FKBP25 has no qualifying pair. [Run record](archive/fkbp_elastic_opening.md)
 includes the isolated Å archive failure tracked in ElastNetMT #21.
 
-**Next structural test.** Keep the current projection and choose
-a more frequently observed displacement. Stratify motions by donor
-rotation, translation and blocker movement before comparing a
-Cα model with a model that can move the side chain independently.
-Freeze the targets and keep a relaxed parent for each comparison.
+The [recurring Tyr comparison](fkbp_rotamer_sequence.md#decisions)
+extends the test beyond the rare Tyr82 displacement.
 
 ## Predictions from complete pharmacophores — 2026-12-31
 

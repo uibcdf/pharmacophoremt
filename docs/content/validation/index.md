@@ -34,6 +34,7 @@ They do not rerun scientific calculations.
 | Search denominators | [Which searches are ready to compare?](blind_admission.md) | Audit preparation and separate empty results from missing measurements on two artificial fixtures. |
 | Pharmacophore prediction | [What does the class discard?](fkbp_prediction.md) | Compare geometry, boundary depth and history in two FKBP systems. |
 | Guided elastic motion | [Can elastic modes reproduce a Tyr opening?](fkbp_elastic_opening.md) | Track the same donor through matched proposals and relaxation. |
+| Side-chain alternatives | [Can a rotamer recreate a recurring opening?](fkbp_rotamer_comparison.md) | Compare donor and blocker motion and keep the observed destinations as positive controls. |
 | Blind pose choices | [Can either filter rescue a later pose?](panel_choices.md) | Check the rank decisions on 16 real poses before opening outcomes. |
 | Receptor flexibility | [How does a receptor model change as the protein moves?](flexible_receptors.md) | On 187L all five centers clear the local exclusions. Two clear the whole protein in the reference, two MD frames and all elastic proposals. |
 | Crystal pose contrast | [Which cavity conformation admits the longer tail?](lysozyme_receptor_poses.md#which-crystal-conformation-admits-the-longer-tail) | All six pose tests assign the aromatic ring. Val111 blocks the longer tail in two structures. |
@@ -112,6 +113,7 @@ fkbp_cores
 blind_admission
 fkbp_prediction
 fkbp_elastic_opening
+fkbp_rotamer_comparison
 panel_choices
 181l_pose_annotations
 5x72_first_match
