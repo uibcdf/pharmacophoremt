@@ -4,6 +4,13 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Finite covalent torsional modes — 2027-01-01
+
+The [ten registered milestones](fkbp_torsional_study_sequence.md)
+compare torsional modes, direct torsions and archived rotamers
+on the isolated FKBP development parents. The fixed hydroxyl
+angle branch tests the contribution of that degree of freedom.
+
 ## Elastic receptor nominations — 2027-01-01
 
 The [matched comparison](fkbp_elastic_nomination_sequence.md#decisions)
