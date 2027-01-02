@@ -37,12 +37,12 @@ def _contributions(start, increments):
     return effect
 
 
-def _archive(root, original, scratch, entry):
+def _archive(root, original, scratch, entry, *, replica=1):
     folder = original / "input" if entry == "2ppp_A" else root / "input"
     archive = folder / f"{entry}.zip"
     if _sha(archive) != _INPUTS[entry][0]:
         raise ValueError("ATLAS archive digest changed")
-    pdb, xtc = f"{entry}.pdb", f"{entry}_prod_R1_fit.xtc"
+    pdb, xtc = f"{entry}.pdb", f"{entry}_prod_R{replica}_fit.xtc"
     with ZipFile(archive) as source:
         for member in (pdb, xtc):
             source.extract(member, scratch)
