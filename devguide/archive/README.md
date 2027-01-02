@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (207)
+### Resolved (208)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -70,6 +70,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`fkbp_prediction.md`](fkbp_prediction.md) — [Forgejo #218](https://git.uibcdf.org/MolI/pharmacophoremt/issues/218) — Measure the predictive cost of FKBP class assignment and recent history at fixed present geometry. *(resolved, measured)*
 - [`fkbp_protection_ablation.md`](fkbp_protection_ablation.md) — [Forgejo #223](https://git.uibcdf.org/MolI/pharmacophoremt/issues/223) — Test all subsets of local Tyr, Asp and anchor protection against reserved FKBP control pairs. *(resolved, measured)*
 - [`fkbp_rotamer_comparison.md`](fkbp_rotamer_comparison.md) — [Forgejo #220](https://git.uibcdf.org/MolI/pharmacophoremt/issues/220) — Compare local Tyr choices and elastic directions on six recurrent FKBP openings. *(resolved, measured)*
+- [`fkbp_target_guidance.md`](fkbp_target_guidance.md) — [Forgejo #224](https://git.uibcdf.org/MolI/pharmacophoremt/issues/224) — Compare fixed-budget target-guided Tyr and Asp torsions with two rankings of the complete rotamer library. *(resolved, measured)*
 - [`fkbp_transfer.md`](fkbp_transfer.md) — [Forgejo #216](https://git.uibcdf.org/MolI/pharmacophoremt/issues/216) — Compare directional observations, kinetic persistence and FKBP family transfer. *(resolved, measured)*
 - [`forgejo_development_transition.md`](forgejo_development_transition.md) — [Forgejo #33](https://git.uibcdf.org/MolI/pharmacophoremt/issues/33) — Receive unpublished history and development assets into the Forgejo workspace. *(resolved, measured)*
 - [`g3ps_ranked_seed_tools.md`](g3ps_ranked_seed_tools.md) — [#28](https://github.com/uibcdf/pharmacophoremt/issues/28) — Expose G3PS neighborhood and ranked-guess stages as reusable native tools. *(resolved, measured)*

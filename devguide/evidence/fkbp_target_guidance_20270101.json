@@ -1,0 +1,3796 @@
+{
+  "radii_nm": [
+    0.025,
+    0.05,
+    0.1
+  ],
+  "attempts_per_arm": 24,
+  "slots_per_arm": 3,
+  "checked_coordinate_endpoints": 422,
+  "cases": {
+    "2ppp_A-R2-1": {
+      "times_ps": [
+        72900,
+        72910
+      ],
+      "target_nm": [
+        2.4932746329061155,
+        2.4291139257084486,
+        2.3819077732951888
+      ],
+      "displaced_nm": [
+        2.7932746329061153,
+        2.4291139257084486,
+        2.3819077732951888
+      ],
+      "baseline": {
+        "status": "measured",
+        "tip_nm": [
+          2.6249638059217024,
+          2.445266011585914,
+          2.3567998143804476
+        ],
+        "clearance_nm": -0.05381925712034122,
+        "target_error_nm": 0.1350308770933024,
+        "structural": true,
+        "hits": [
+          false,
+          false,
+          false
+        ],
+        "label": 0,
+        "destination_class": false
+      },
+      "controls": {
+        "blocked": {
+          "status": "measured",
+          "clearance_nm": -0.05381925712034122,
+          "target_error_nm": 0.1350308770933024,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 103,
+          "force_rms": 5.742050739166257,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.007139001144482293,
+            "atoms": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.007139001144482293
+          }
+        },
+        "open": {
+          "status": "measured",
+          "clearance_nm": 0.028607271620426977,
+          "target_error_nm": 0.0,
+          "structural": true,
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 106,
+          "force_rms": 5.533038344159951,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.00821130422167643,
+            "atoms": [
+              [
+                35,
+                "LYS",
+                "C"
+              ],
+              [
+                36,
+                "PHE",
+                "N"
+              ]
+            ],
+            "signed_delta_nm": 0.00821130422167643
+          }
+        }
+      },
+      "eligible": true,
+      "support": {
+        "library": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 24,
+          "clear": 22,
+          "distinct_tips": 5,
+          "distinct_clear_tips": 5,
+          "hits": [
+            0,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 24,
+          "clear": 2,
+          "distinct_tips": 17,
+          "distinct_clear_tips": 2,
+          "hits": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "selected": {
+        "steric": [
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              2.6249638059217024,
+              2.445266011585914,
+              2.3567998143804476
+            ],
+            "clearance_nm": 0.05791803726451508,
+            "target_error_nm": 0.1350308770933024,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              2.8534291762258084,
+              1.9867005981272037,
+              2.6771947584624773
+            ],
+            "clearance_nm": 0.00027927975711271313,
+            "target_error_nm": 0.6423669131458384,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              2.8534291762258084,
+              1.9867005981272037,
+              2.6771947584624773
+            ],
+            "clearance_nm": 0.00027927975711271313,
+            "target_error_nm": 0.6423669131458384,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          }
+        ],
+        "ranked": [
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              2.6249638059217024,
+              2.445266011585914,
+              2.3567998143804476
+            ],
+            "clearance_nm": 0.05791803726451508,
+            "target_error_nm": 0.1350308770933024,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-06",
+            "status": "measured",
+            "tip_nm": [
+              2.6249638059217024,
+              2.445266011585914,
+              2.3567998143804476
+            ],
+            "clearance_nm": 0.05791803726451508,
+            "target_error_nm": 0.1350308770933024,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              2.8534291762258084,
+              1.9867005981272037,
+              2.6771947584624773
+            ],
+            "clearance_nm": 0.00027927975711271313,
+            "target_error_nm": 0.6423669131458384,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          }
+        ],
+        "guided": [
+          {
+            "candidate": "guided-15",
+            "status": "measured",
+            "tip_nm": [
+              2.580152598989636,
+              2.4991383382405172,
+              2.3542399269480527
+            ],
+            "clearance_nm": 0.0006395340548923101,
+            "target_error_nm": 0.11496394679532976,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "guided-17",
+            "status": "measured",
+            "tip_nm": [
+              2.5795326383281787,
+              2.5046691709176345,
+              2.3598566441135382
+            ],
+            "clearance_nm": 0.008491337001834853,
+            "target_error_nm": 0.11677024824928108,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "guided-22",
+            "status": "measured",
+            "tip_nm": [
+              2.528234206498044,
+              2.4505311749224843,
+              2.3251790659799285
+            ],
+            "clearance_nm": -0.02374699994248672,
+            "target_error_nm": 0.06999297524242006,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          }
+        ],
+        "displaced": [
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              2.6249638059217024,
+              2.445266011585914,
+              2.3567998143804476
+            ],
+            "clearance_nm": 0.05791803726451508,
+            "target_error_nm": 0.1350308770933024,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-06",
+            "status": "measured",
+            "tip_nm": [
+              2.6249638059217024,
+              2.445266011585914,
+              2.3567998143804476
+            ],
+            "clearance_nm": 0.05791803726451508,
+            "target_error_nm": 0.1350308770933024,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              2.8534291762258084,
+              1.9867005981272037,
+              2.6771947584624773
+            ],
+            "clearance_nm": 0.00027927975711271313,
+            "target_error_nm": 0.6423669131458384,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          }
+        ]
+      },
+      "refined": {
+        "steric": {
+          "start": "library-00",
+          "status": "measured",
+          "clearance_nm": 0.053894031714024265,
+          "target_error_nm": 0.1350308770933024,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 155,
+          "force_rms": 4.97664772061623,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.0068884502452406515,
+            "atoms": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.0068884502452406515
+          }
+        },
+        "ranked": {
+          "start": "library-00",
+          "status": "measured",
+          "clearance_nm": 0.053894031714024265,
+          "target_error_nm": 0.1350308770933024,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 155,
+          "force_rms": 4.97664772061623,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.0068884502452406515,
+            "atoms": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.0068884502452406515
+          }
+        },
+        "guided": {
+          "start": "guided-15",
+          "status": "measured",
+          "clearance_nm": 0.0006395340548923101,
+          "target_error_nm": 0.11496394679532976,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 102,
+          "force_rms": 5.5695814078203245,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.007093252729218069,
+            "atoms": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.007093252729218069
+          }
+        }
+      }
+    },
+    "2ppp_A-R2-2": {
+      "times_ps": [
+        97250,
+        97260
+      ],
+      "target_nm": [
+        2.7258461203625073,
+        2.568651446371954,
+        2.5276218955574876
+      ],
+      "displaced_nm": [
+        3.025846120362507,
+        2.568651446371954,
+        2.5276218955574876
+      ],
+      "baseline": {
+        "status": "measured",
+        "tip_nm": [
+          2.7071950143097214,
+          2.461994465809643,
+          2.4718023801640094
+        ],
+        "clearance_nm": -0.05511711187810986,
+        "target_error_nm": 0.12181704953915194,
+        "structural": true,
+        "hits": [
+          false,
+          false,
+          false
+        ],
+        "label": 0,
+        "destination_class": false
+      },
+      "controls": {
+        "blocked": {
+          "status": "measured",
+          "clearance_nm": -0.05511711187810986,
+          "target_error_nm": 0.12181704953915194,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 142,
+          "force_rms": 4.844410880493647,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.007146566495209977,
+            "atoms": [
+              [
+                35,
+                "LYS",
+                "C"
+              ],
+              [
+                36,
+                "PHE",
+                "N"
+              ]
+            ],
+            "signed_delta_nm": -0.007146566495209977
+          }
+        },
+        "open": {
+          "status": "measured",
+          "clearance_nm": 0.03193307032561174,
+          "target_error_nm": 0.0,
+          "structural": true,
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 76,
+          "force_rms": 5.291571426101044,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.00499841032537926,
+            "atoms": [
+              [
+                38,
+                "SER",
+                "C"
+              ],
+              [
+                39,
+                "SER",
+                "N"
+              ]
+            ],
+            "signed_delta_nm": -0.00499841032537926
+          }
+        }
+      },
+      "eligible": true,
+      "support": {
+        "library": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 14,
+          "clear": 3,
+          "distinct_tips": 5,
+          "distinct_clear_tips": 1,
+          "hits": [
+            0,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 24,
+          "clear": 14,
+          "distinct_tips": 17,
+          "distinct_clear_tips": 10,
+          "hits": [
+            2,
+            8,
+            12
+          ]
+        }
+      },
+      "selected": {
+        "steric": [
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              2.7071950143097214,
+              2.461994465809643,
+              2.4718023801640094
+            ],
+            "clearance_nm": -0.09065579671335475,
+            "target_error_nm": 0.12181704953915194,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              2.9204618746497624,
+              2.056449582415615,
+              2.914257759414395
+            ],
+            "clearance_nm": -0.10480724408425521,
+            "target_error_nm": 0.670606689854435,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              2.9204618746497624,
+              2.056449582415615,
+              2.914257759414395
+            ],
+            "clearance_nm": -0.10480724408425521,
+            "target_error_nm": 0.670606689854435,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": false
+          }
+        ],
+        "ranked": [
+          {
+            "candidate": "library-03",
+            "status": "measured",
+            "tip_nm": [
+              2.7071950143097214,
+              2.461994465809643,
+              2.4718023801640094
+            ],
+            "clearance_nm": 0.09316303583954283,
+            "target_error_nm": 0.12181704953915194,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-06",
+            "status": "measured",
+            "tip_nm": [
+              2.7071950143097214,
+              2.461994465809643,
+              2.4718023801640094
+            ],
+            "clearance_nm": 0.09442704640838379,
+            "target_error_nm": 0.12181704953915194,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-08",
+            "status": "measured",
+            "tip_nm": [
+              2.7071950143097214,
+              2.461994465809643,
+              2.4718023801640094
+            ],
+            "clearance_nm": 0.0263067995978869,
+            "target_error_nm": 0.12181704953915194,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          }
+        ],
+        "guided": [
+          {
+            "candidate": "guided-22",
+            "status": "measured",
+            "tip_nm": [
+              2.7170890597403528,
+              2.5638689521302345,
+              2.5351572722821745
+            ],
+            "clearance_nm": 0.048220160618848734,
+            "target_error_nm": 0.012503610050506339,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "guided-23",
+            "status": "measured",
+            "tip_nm": [
+              2.724620857240644,
+              2.555451350376689,
+              2.538742071180888
+            ],
+            "clearance_nm": 0.04333006395315386,
+            "target_error_nm": 0.01730323986706749,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "guided-10",
+            "status": "measured",
+            "tip_nm": [
+              2.732028967209079,
+              2.547057563661576,
+              2.5425193957256003
+            ],
+            "clearance_nm": 0.039200625676036466,
+            "target_error_nm": 0.02695290108497853,
+            "structural": true,
+            "hits": [
+              false,
+              true,
+              true
+            ],
+            "label": 0,
+            "destination_class": false
+          }
+        ],
+        "displaced": [
+          {
+            "candidate": "library-03",
+            "status": "measured",
+            "tip_nm": [
+              2.7071950143097214,
+              2.461994465809643,
+              2.4718023801640094
+            ],
+            "clearance_nm": 0.09316303583954283,
+            "target_error_nm": 0.12181704953915194,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-06",
+            "status": "measured",
+            "tip_nm": [
+              2.7071950143097214,
+              2.461994465809643,
+              2.4718023801640094
+            ],
+            "clearance_nm": 0.09442704640838379,
+            "target_error_nm": 0.12181704953915194,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-08",
+            "status": "measured",
+            "tip_nm": [
+              2.7071950143097214,
+              2.461994465809643,
+              2.4718023801640094
+            ],
+            "clearance_nm": 0.0263067995978869,
+            "target_error_nm": 0.12181704953915194,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": false
+          }
+        ]
+      },
+      "refined": {
+        "steric": {
+          "start": "library-00",
+          "status": "measured",
+          "clearance_nm": -0.09065579671335475,
+          "target_error_nm": 0.12181704953915194,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 145,
+          "force_rms": 5.0645153608610185,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.0071361775477014056,
+            "atoms": [
+              [
+                35,
+                "LYS",
+                "C"
+              ],
+              [
+                36,
+                "PHE",
+                "N"
+              ]
+            ],
+            "signed_delta_nm": -0.0071361775477014056
+          }
+        },
+        "ranked": {
+          "start": "library-03",
+          "status": "measured",
+          "clearance_nm": 0.09316303583954283,
+          "target_error_nm": 0.12181704953915194,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 113,
+          "force_rms": 4.994952593654019,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.007088137850038728,
+            "atoms": [
+              [
+                35,
+                "LYS",
+                "C"
+              ],
+              [
+                36,
+                "PHE",
+                "N"
+              ]
+            ],
+            "signed_delta_nm": -0.007088137850038728
+          }
+        },
+        "guided": {
+          "start": "guided-22",
+          "status": "measured",
+          "clearance_nm": 0.048220160618848734,
+          "target_error_nm": 0.012503610050506339,
+          "structural": true,
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 146,
+          "force_rms": 4.273604411536068,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.007165399549162427,
+            "atoms": [
+              [
+                35,
+                "LYS",
+                "C"
+              ],
+              [
+                36,
+                "PHE",
+                "N"
+              ]
+            ],
+            "signed_delta_nm": -0.007165399549162427
+          }
+        }
+      }
+    },
+    "2ppp_A-R3-1": {
+      "times_ps": [
+        28320,
+        28330
+      ],
+      "target_nm": [
+        2.706503464878819,
+        2.4621446446571316,
+        2.4313707251290015
+      ],
+      "displaced_nm": [
+        3.006503464878819,
+        2.4621446446571316,
+        2.4313707251290015
+      ],
+      "baseline": {
+        "status": "measured",
+        "tip_nm": [
+          2.593385442188935,
+          2.4073232352802587,
+          2.379634227332893
+        ],
+        "clearance_nm": -0.058810956816300324,
+        "target_error_nm": 0.13593284808147946,
+        "structural": true,
+        "hits": [
+          false,
+          false,
+          false
+        ],
+        "label": 0,
+        "destination_class": true
+      },
+      "controls": {
+        "blocked": {
+          "status": "measured",
+          "clearance_nm": -0.058810956816300324,
+          "target_error_nm": 0.13593284808147946,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 128,
+          "force_rms": 4.781005538434346,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.008285199703796625,
+            "atoms": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.008285199703796625
+          }
+        },
+        "open": {
+          "status": "measured",
+          "clearance_nm": 0.06091360026493306,
+          "target_error_nm": 0.0,
+          "structural": true,
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 113,
+          "force_rms": 5.376610400855428,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.0050215730657926505,
+            "atoms": [
+              [
+                26,
+                "TYR",
+                "N"
+              ],
+              [
+                26,
+                "TYR",
+                "CA"
+              ]
+            ],
+            "signed_delta_nm": 0.0050215730657926505
+          }
+        }
+      },
+      "eligible": true,
+      "support": {
+        "library": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 19,
+          "clear": 17,
+          "distinct_tips": 5,
+          "distinct_clear_tips": 4,
+          "hits": [
+            0,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 24,
+          "clear": 14,
+          "distinct_tips": 17,
+          "distinct_clear_tips": 10,
+          "hits": [
+            0,
+            7,
+            12
+          ]
+        }
+      },
+      "selected": {
+        "steric": [
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              2.593385442188935,
+              2.4073232352802587,
+              2.379634227332893
+            ],
+            "clearance_nm": -0.058448579229611816,
+            "target_error_nm": 0.13593284808147946,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              2.593385442188935,
+              2.4073232352802587,
+              2.379634227332893
+            ],
+            "clearance_nm": 0.0696965504521112,
+            "target_error_nm": 0.13593284808147946,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              2.593385442188935,
+              2.4073232352802587,
+              2.379634227332893
+            ],
+            "clearance_nm": 0.0696965504521112,
+            "target_error_nm": 0.13593284808147946,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          }
+        ],
+        "ranked": [
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              2.593385442188935,
+              2.4073232352802587,
+              2.379634227332893
+            ],
+            "clearance_nm": 0.0696965504521112,
+            "target_error_nm": 0.13593284808147946,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              2.593385442188935,
+              2.4073232352802587,
+              2.379634227332893
+            ],
+            "clearance_nm": 0.0696965504521112,
+            "target_error_nm": 0.13593284808147946,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-03",
+            "status": "measured",
+            "tip_nm": [
+              2.9055529087435006,
+              1.9589249325855582,
+              2.875382486130169
+            ],
+            "clearance_nm": 0.008251477383921013,
+            "target_error_nm": 0.6999980025882889,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          }
+        ],
+        "guided": [
+          {
+            "candidate": "guided-22",
+            "status": "measured",
+            "tip_nm": [
+              2.688698695930928,
+              2.4550736769635044,
+              2.4539771296358905
+            ],
+            "clearance_nm": 0.04264968511854528,
+            "target_error_nm": 0.029632041882752463,
+            "structural": true,
+            "hits": [
+              false,
+              true,
+              true
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "guided-23",
+            "status": "measured",
+            "tip_nm": [
+              2.695610925929474,
+              2.4467156178375666,
+              2.457452414990513
+            ],
+            "clearance_nm": 0.04436537280043401,
+            "target_error_nm": 0.032201813914652835,
+            "structural": true,
+            "hits": [
+              false,
+              true,
+              true
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "guided-10",
+            "status": "measured",
+            "tip_nm": [
+              2.7025110737690032,
+              2.4383817190176753,
+              2.4611923813757124
+            ],
+            "clearance_nm": 0.04710457039991073,
+            "target_error_nm": 0.03833988788477416,
+            "structural": true,
+            "hits": [
+              false,
+              true,
+              true
+            ],
+            "label": 0,
+            "destination_class": true
+          }
+        ],
+        "displaced": [
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              2.593385442188935,
+              2.4073232352802587,
+              2.379634227332893
+            ],
+            "clearance_nm": 0.0696965504521112,
+            "target_error_nm": 0.13593284808147946,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              2.593385442188935,
+              2.4073232352802587,
+              2.379634227332893
+            ],
+            "clearance_nm": 0.0696965504521112,
+            "target_error_nm": 0.13593284808147946,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-03",
+            "status": "measured",
+            "tip_nm": [
+              2.9055529087435006,
+              1.9589249325855582,
+              2.875382486130169
+            ],
+            "clearance_nm": 0.008251477383921013,
+            "target_error_nm": 0.6999980025882889,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          }
+        ]
+      },
+      "refined": {
+        "steric": {
+          "start": "library-00",
+          "status": "measured",
+          "clearance_nm": -0.058448579229611816,
+          "target_error_nm": 0.13593284808147946,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 129,
+          "force_rms": 4.6266483111193075,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.008299321044522995,
+            "atoms": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.008299321044522995
+          }
+        },
+        "ranked": {
+          "start": "library-01",
+          "status": "measured",
+          "clearance_nm": 0.05951779283815087,
+          "target_error_nm": 0.13593284808147946,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 129,
+          "force_rms": 5.1279495012371585,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.007849905970029242,
+            "atoms": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.007849905970029242
+          }
+        },
+        "guided": {
+          "start": "guided-22",
+          "status": "measured",
+          "clearance_nm": 0.04264968511854528,
+          "target_error_nm": 0.029632041882752463,
+          "structural": true,
+          "hits": [
+            false,
+            true,
+            true
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 123,
+          "force_rms": 5.2185314593549155,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.00800783928880161,
+            "atoms": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.00800783928880161
+          }
+        }
+      }
+    },
+    "2ppp_A-R3-2": {
+      "times_ps": [
+        13350,
+        13360
+      ],
+      "target_nm": [
+        2.725508025226395,
+        2.5057062781791357,
+        2.5200284721144515
+      ],
+      "displaced_nm": [
+        3.0255080252263946,
+        2.5057062781791357,
+        2.5200284721144515
+      ],
+      "baseline": {
+        "status": "measured",
+        "tip_nm": [
+          2.616259872188373,
+          2.4265443306691643,
+          2.513561237172285
+        ],
+        "clearance_nm": -0.055153986888928044,
+        "target_error_nm": 0.13506886393091372,
+        "structural": true,
+        "hits": [
+          false,
+          false,
+          false
+        ],
+        "label": 2,
+        "destination_class": false
+      },
+      "controls": {
+        "blocked": {
+          "status": "measured",
+          "clearance_nm": -0.055153986888928044,
+          "target_error_nm": 0.13506886393091372,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 83,
+          "force_rms": 5.298194814492968,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.005015669124359634,
+            "atoms": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.005015669124359634
+          }
+        },
+        "open": {
+          "status": "measured",
+          "clearance_nm": 0.050978389685945924,
+          "target_error_nm": 0.0,
+          "structural": true,
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 90,
+          "force_rms": 4.9984379758063,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.0045270212445671365,
+            "atoms": [
+              [
+                37,
+                "ASP",
+                "CB"
+              ],
+              [
+                37,
+                "ASP",
+                "CG"
+              ]
+            ],
+            "signed_delta_nm": 0.0045270212445671365
+          }
+        }
+      },
+      "eligible": true,
+      "support": {
+        "library": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 19,
+          "clear": 12,
+          "distinct_tips": 5,
+          "distinct_clear_tips": 3,
+          "hits": [
+            0,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 24,
+          "clear": 14,
+          "distinct_tips": 17,
+          "distinct_clear_tips": 10,
+          "hits": [
+            0,
+            0,
+            7
+          ]
+        }
+      },
+      "selected": {
+        "steric": [
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              2.616259872188373,
+              2.4265443306691643,
+              2.513561237172285
+            ],
+            "clearance_nm": -0.06697620430033357,
+            "target_error_nm": 0.13506886393091372,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              2.616259872188373,
+              2.4265443306691643,
+              2.513561237172285
+            ],
+            "clearance_nm": 0.07817859867724905,
+            "target_error_nm": 0.13506886393091372,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              2.8129281679953957,
+              1.9457228338188202,
+              2.947554806715025
+            ],
+            "clearance_nm": -0.036601755770121994,
+            "target_error_nm": 0.7099313390014533,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": false
+          }
+        ],
+        "ranked": [
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              2.616259872188373,
+              2.4265443306691643,
+              2.513561237172285
+            ],
+            "clearance_nm": 0.07817859867724905,
+            "target_error_nm": 0.13506886393091372,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-07",
+            "status": "measured",
+            "tip_nm": [
+              2.616259872188373,
+              2.4265443306691643,
+              2.513561237172285
+            ],
+            "clearance_nm": 0.07817859867724905,
+            "target_error_nm": 0.13506886393091372,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-18",
+            "status": "measured",
+            "tip_nm": [
+              2.0043153060304735,
+              2.478072712335955,
+              3.6806573130065705
+            ],
+            "clearance_nm": 0.05807219015000492,
+            "target_error_nm": 1.366726694878314,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": false
+          }
+        ],
+        "guided": [
+          {
+            "candidate": "guided-22",
+            "status": "measured",
+            "tip_nm": [
+              2.665626935599385,
+              2.477208637816362,
+              2.576254927315186
+            ],
+            "clearance_nm": 0.04048342005230904,
+            "target_error_nm": 0.08694408930803843,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 2,
+            "destination_class": false
+          },
+          {
+            "candidate": "guided-23",
+            "status": "measured",
+            "tip_nm": [
+              2.6679028629003607,
+              2.4741049066519722,
+              2.578598491006535
+            ],
+            "clearance_nm": 0.04074290830906416,
+            "target_error_nm": 0.08801959169426751,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 2,
+            "destination_class": false
+          },
+          {
+            "candidate": "guided-10",
+            "status": "measured",
+            "tip_nm": [
+              2.670334810820247,
+              2.470615691890612,
+              2.5806840685745165
+            ],
+            "clearance_nm": 0.04077330854604119,
+            "target_error_nm": 0.08918819549640719,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 2,
+            "destination_class": false
+          }
+        ],
+        "displaced": [
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              2.616259872188373,
+              2.4265443306691643,
+              2.513561237172285
+            ],
+            "clearance_nm": 0.07817859867724905,
+            "target_error_nm": 0.13506886393091372,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-07",
+            "status": "measured",
+            "tip_nm": [
+              2.616259872188373,
+              2.4265443306691643,
+              2.513561237172285
+            ],
+            "clearance_nm": 0.07817859867724905,
+            "target_error_nm": 0.13506886393091372,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": false
+          },
+          {
+            "candidate": "library-18",
+            "status": "measured",
+            "tip_nm": [
+              2.0043153060304735,
+              2.478072712335955,
+              3.6806573130065705
+            ],
+            "clearance_nm": 0.05807219015000492,
+            "target_error_nm": 1.366726694878314,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": false
+          }
+        ]
+      },
+      "refined": {
+        "steric": {
+          "start": "library-00",
+          "status": "measured",
+          "clearance_nm": -0.06697620430033357,
+          "target_error_nm": 0.13506886393091372,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 84,
+          "force_rms": 5.341390694941115,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.004379350138902921,
+            "atoms": [
+              [
+                27,
+                "THR",
+                "C"
+              ],
+              [
+                28,
+                "GLY",
+                "N"
+              ]
+            ],
+            "signed_delta_nm": -0.004379350138902921
+          }
+        },
+        "ranked": {
+          "start": "library-01",
+          "status": "measured",
+          "clearance_nm": 0.07170948204561034,
+          "target_error_nm": 0.13506886393091372,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 103,
+          "force_rms": 4.503148704597592,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.00506441960482773,
+            "atoms": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.00506441960482773
+          }
+        },
+        "guided": {
+          "start": "guided-22",
+          "status": "measured",
+          "clearance_nm": 0.04048342005230904,
+          "target_error_nm": 0.08694408930803843,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            true
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 92,
+          "force_rms": 4.945010524384938,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.0052307854188908265,
+            "atoms": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.0052307854188908265
+          }
+        }
+      }
+    },
+    "3kz7_A-R2-1": {
+      "times_ps": [
+        34650,
+        34660
+      ],
+      "target_nm": [
+        4.1670461571710495,
+        2.384851218106805,
+        3.4848324585240316
+      ],
+      "displaced_nm": [
+        4.467046157171049,
+        2.384851218106805,
+        3.4848324585240316
+      ],
+      "baseline": {
+        "status": "measured",
+        "tip_nm": [
+          3.940570861799608,
+          2.3587194498688255,
+          3.590757153297681
+        ],
+        "clearance_nm": -0.06212995918382288,
+        "target_error_nm": 0.25138410786626125,
+        "structural": true,
+        "hits": [
+          false,
+          false,
+          false
+        ],
+        "label": 2,
+        "destination_class": true
+      },
+      "controls": {
+        "blocked": {
+          "status": "measured",
+          "clearance_nm": -0.06212995918382288,
+          "target_error_nm": 0.25138410786626125,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 87,
+          "force_rms": 5.720471131913522,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.006435943728929472,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.006435943728929472
+          }
+        },
+        "open": {
+          "status": "measured",
+          "clearance_nm": 0.0841337195810902,
+          "target_error_nm": 0.0,
+          "structural": true,
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 130,
+          "force_rms": 5.529979376891777,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.006323321915904123,
+            "atoms": [
+              [
+                41,
+                "ASP",
+                "CB"
+              ],
+              [
+                41,
+                "ASP",
+                "CG"
+              ]
+            ],
+            "signed_delta_nm": 0.006323321915904123
+          }
+        }
+      },
+      "eligible": true,
+      "support": {
+        "library": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 19,
+          "clear": 14,
+          "distinct_tips": 5,
+          "distinct_clear_tips": 4,
+          "hits": [
+            0,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 24,
+          "clear": 6,
+          "distinct_tips": 17,
+          "distinct_clear_tips": 6,
+          "hits": [
+            0,
+            1,
+            4
+          ]
+        }
+      },
+      "selected": {
+        "steric": [
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              3.940570861799608,
+              2.3587194498688255,
+              3.590757153297681
+            ],
+            "clearance_nm": 0.07283724905382921,
+            "target_error_nm": 0.25138410786626125,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              3.9669695042392554,
+              2.3114680693700924,
+              3.5470035084314055
+            ],
+            "clearance_nm": -0.10306968206606126,
+            "target_error_nm": 0.22199322740455224,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              3.9669695042392554,
+              2.3114680693700924,
+              3.5470035084314055
+            ],
+            "clearance_nm": 0.13098640177157161,
+            "target_error_nm": 0.22199322740455224,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          }
+        ],
+        "ranked": [
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              3.9669695042392554,
+              2.3114680693700924,
+              3.5470035084314055
+            ],
+            "clearance_nm": 0.13098640177157161,
+            "target_error_nm": 0.22199322740455224,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-08",
+            "status": "measured",
+            "tip_nm": [
+              3.9669695042392554,
+              2.3114680693700924,
+              3.5470035084314055
+            ],
+            "clearance_nm": 0.13137062927031729,
+            "target_error_nm": 0.22199322740455224,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              3.940570861799608,
+              2.3587194498688255,
+              3.590757153297681
+            ],
+            "clearance_nm": 0.07283724905382921,
+            "target_error_nm": 0.25138410786626125,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          }
+        ],
+        "guided": [
+          {
+            "candidate": "guided-22",
+            "status": "measured",
+            "tip_nm": [
+              4.140856972467203,
+              2.383988149514453,
+              3.4606859428061827
+            ],
+            "clearance_nm": 0.024117914501964738,
+            "target_error_nm": 0.03563246418870876,
+            "structural": true,
+            "hits": [
+              false,
+              true,
+              true
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "guided-14",
+            "status": "measured",
+            "tip_nm": [
+              4.121287811448023,
+              2.348898516143883,
+              3.4546800773807385
+            ],
+            "clearance_nm": 0.029758292480667248,
+            "target_error_nm": 0.06554074359017542,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "guided-16",
+            "status": "measured",
+            "tip_nm": [
+              4.115159001708813,
+              2.3458423734507123,
+              3.459636785312454
+            ],
+            "clearance_nm": 0.021865878819406992,
+            "target_error_nm": 0.06963324501953136,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 2,
+            "destination_class": true
+          }
+        ],
+        "displaced": [
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              3.9669695042392554,
+              2.3114680693700924,
+              3.5470035084314055
+            ],
+            "clearance_nm": 0.13098640177157161,
+            "target_error_nm": 0.22199322740455224,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-08",
+            "status": "measured",
+            "tip_nm": [
+              3.9669695042392554,
+              2.3114680693700924,
+              3.5470035084314055
+            ],
+            "clearance_nm": 0.13137062927031729,
+            "target_error_nm": 0.22199322740455224,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              3.940570861799608,
+              2.3587194498688255,
+              3.590757153297681
+            ],
+            "clearance_nm": 0.07283724905382921,
+            "target_error_nm": 0.25138410786626125,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          }
+        ]
+      },
+      "refined": {
+        "steric": {
+          "start": "library-00",
+          "status": "measured",
+          "clearance_nm": 0.07283724905382921,
+          "target_error_nm": 0.25138410786626125,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 167,
+          "force_rms": 5.196094840213129,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.006411941402135302,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.006411941402135302
+          }
+        },
+        "ranked": {
+          "start": "library-02",
+          "status": "measured",
+          "clearance_nm": 0.13098640177157161,
+          "target_error_nm": 0.22199322740455224,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 101,
+          "force_rms": 5.599038842858235,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.006713568583435053,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.006713568583435053
+          }
+        },
+        "guided": {
+          "start": "guided-22",
+          "status": "measured",
+          "clearance_nm": 0.024117914501964738,
+          "target_error_nm": 0.03563246418870876,
+          "structural": true,
+          "hits": [
+            false,
+            true,
+            true
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 89,
+          "force_rms": 5.194366625463275,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.007191573119161049,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.007191573119161049
+          }
+        }
+      }
+    },
+    "3kz7_A-R2-2": {
+      "times_ps": [
+        96960,
+        96970
+      ],
+      "target_nm": [
+        3.8998379525567692,
+        2.1733923794131482,
+        3.6002687310158126
+      ],
+      "displaced_nm": [
+        4.199837952556769,
+        2.1733923794131482,
+        3.6002687310158126
+      ],
+      "baseline": {
+        "status": "measured",
+        "tip_nm": [
+          4.02082663262232,
+          2.363799600328257,
+          3.558867973448178
+        ],
+        "clearance_nm": -0.044012447903301596,
+        "target_error_nm": 0.229362580225706,
+        "structural": true,
+        "hits": [
+          false,
+          false,
+          false
+        ],
+        "label": 0,
+        "destination_class": true
+      },
+      "controls": {
+        "blocked": {
+          "status": "measured",
+          "clearance_nm": -0.044012447903301596,
+          "target_error_nm": 0.229362580225706,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 112,
+          "force_rms": 5.667029709263934,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.0058566552993292165,
+            "atoms": [
+              [
+                41,
+                "ASP",
+                "CB"
+              ],
+              [
+                41,
+                "ASP",
+                "CG"
+              ]
+            ],
+            "signed_delta_nm": 0.0058566552993292165
+          }
+        },
+        "open": {
+          "status": "measured",
+          "clearance_nm": 0.08556825879509664,
+          "target_error_nm": 0.0,
+          "structural": true,
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 137,
+          "force_rms": 5.767331009872854,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.00886903822096638,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.00886903822096638
+          }
+        }
+      },
+      "eligible": true,
+      "support": {
+        "library": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 14,
+          "clear": 13,
+          "distinct_tips": 5,
+          "distinct_clear_tips": 3,
+          "hits": [
+            0,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 24,
+          "clear": 13,
+          "distinct_tips": 17,
+          "distinct_clear_tips": 9,
+          "hits": [
+            0,
+            0,
+            9
+          ]
+        }
+      },
+      "selected": {
+        "steric": [
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              4.02082663262232,
+              2.363799600328257,
+              3.558867973448178
+            ],
+            "clearance_nm": -0.05514979294847919,
+            "target_error_nm": 0.229362580225706,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              4.02082663262232,
+              2.363799600328257,
+              3.558867973448178
+            ],
+            "clearance_nm": 0.014654853249654098,
+            "target_error_nm": 0.229362580225706,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              4.11859304179739,
+              2.294492383481783,
+              3.4452165466456
+            ],
+            "clearance_nm": 0.023739498599766484,
+            "target_error_nm": 0.2942111145624342,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          }
+        ],
+        "ranked": [
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              4.02082663262232,
+              2.363799600328257,
+              3.558867973448178
+            ],
+            "clearance_nm": 0.014654853249654098,
+            "target_error_nm": 0.229362580225706,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-05",
+            "status": "measured",
+            "tip_nm": [
+              4.02082663262232,
+              2.363799600328257,
+              3.558867973448178
+            ],
+            "clearance_nm": 0.07778445767588107,
+            "target_error_nm": 0.229362580225706,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-06",
+            "status": "measured",
+            "tip_nm": [
+              4.02082663262232,
+              2.363799600328257,
+              3.558867973448178
+            ],
+            "clearance_nm": 0.07778445767588107,
+            "target_error_nm": 0.229362580225706,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          }
+        ],
+        "guided": [
+          {
+            "candidate": "guided-22",
+            "status": "measured",
+            "tip_nm": [
+              3.880117644784318,
+              2.202738766706466,
+              3.5516127024093027
+            ],
+            "clearance_nm": 0.032279310057548,
+            "target_error_nm": 0.0601457405438415,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "guided-23",
+            "status": "measured",
+            "tip_nm": [
+              3.903499524339306,
+              2.2047705675009897,
+              3.5334511746661903
+            ],
+            "clearance_nm": 0.05672657823817942,
+            "target_error_nm": 0.07390929327310315,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "guided-10",
+            "status": "measured",
+            "tip_nm": [
+              3.9281313389943047,
+              2.205266424070829,
+              3.5126239141942257
+            ],
+            "clearance_nm": 0.07412769011494275,
+            "target_error_nm": 0.09745811589925728,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 0,
+            "destination_class": true
+          }
+        ],
+        "displaced": [
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              4.11859304179739,
+              2.294492383481783,
+              3.4452165466456
+            ],
+            "clearance_nm": 0.023739498599766484,
+            "target_error_nm": 0.2942111145624342,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-03",
+            "status": "measured",
+            "tip_nm": [
+              4.11859304179739,
+              2.294492383481783,
+              3.4452165466456
+            ],
+            "clearance_nm": 0.017990064096369413,
+            "target_error_nm": 0.2942111145624342,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-04",
+            "status": "measured",
+            "tip_nm": [
+              4.11859304179739,
+              2.294492383481783,
+              3.4452165466456
+            ],
+            "clearance_nm": 0.12812387431358538,
+            "target_error_nm": 0.2942111145624342,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true
+          }
+        ]
+      },
+      "refined": {
+        "steric": {
+          "start": "library-00",
+          "status": "measured",
+          "clearance_nm": -0.05514979294847919,
+          "target_error_nm": 0.229362580225706,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 112,
+          "force_rms": 5.386458100694407,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.00623075241707885,
+            "atoms": [
+              [
+                41,
+                "ASP",
+                "CB"
+              ],
+              [
+                41,
+                "ASP",
+                "CG"
+              ]
+            ],
+            "signed_delta_nm": 0.00623075241707885
+          }
+        },
+        "ranked": {
+          "start": "library-01",
+          "status": "measured",
+          "clearance_nm": 0.014654853249654098,
+          "target_error_nm": 0.229362580225706,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 180,
+          "force_rms": 5.60244604012332,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.006341653590004048,
+            "atoms": [
+              [
+                41,
+                "ASP",
+                "CB"
+              ],
+              [
+                41,
+                "ASP",
+                "CG"
+              ]
+            ],
+            "signed_delta_nm": 0.006341653590004048
+          }
+        },
+        "guided": {
+          "start": "guided-22",
+          "status": "measured",
+          "clearance_nm": 0.032279310057548,
+          "target_error_nm": 0.0601457405438415,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            true
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 124,
+          "force_rms": 4.927892014961699,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.006049982833969375,
+            "atoms": [
+              [
+                41,
+                "ASP",
+                "CB"
+              ],
+              [
+                41,
+                "ASP",
+                "CG"
+              ]
+            ],
+            "signed_delta_nm": 0.006049982833969375
+          }
+        }
+      }
+    },
+    "3kz7_A-R3-1": {
+      "times_ps": [
+        15200,
+        15210
+      ],
+      "target_nm": [
+        3.90888638770594,
+        2.1690450430110766,
+        3.4753569307632257
+      ],
+      "displaced_nm": [
+        4.20888638770594,
+        2.1690450430110766,
+        3.4753569307632257
+      ],
+      "baseline": {
+        "status": "measured",
+        "tip_nm": [
+          4.085212681004971,
+          2.3421856520566204,
+          3.499227256461706
+        ],
+        "clearance_nm": -0.057827621391234006,
+        "target_error_nm": 0.24827086953202793,
+        "structural": true,
+        "hits": [
+          false,
+          false,
+          false
+        ],
+        "label": 2,
+        "destination_class": true
+      },
+      "controls": {
+        "blocked": {
+          "status": "measured",
+          "clearance_nm": -0.057827621391234006,
+          "target_error_nm": 0.24827086953202793,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 106,
+          "force_rms": 5.233694215699996,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.007923578930124131,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.007923578930124131
+          }
+        },
+        "open": {
+          "status": "measured",
+          "clearance_nm": 0.085697715916221,
+          "target_error_nm": 0.0,
+          "structural": true,
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 93,
+          "force_rms": 5.765038870861933,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.0030939933144101817,
+            "atoms": [
+              [
+                42,
+                "THR",
+                "C"
+              ],
+              [
+                43,
+                "ASN",
+                "N"
+              ]
+            ],
+            "signed_delta_nm": -0.0030939933144101817
+          }
+        }
+      },
+      "eligible": true,
+      "support": {
+        "library": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 19,
+          "clear": 12,
+          "distinct_tips": 5,
+          "distinct_clear_tips": 3,
+          "hits": [
+            0,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 24,
+          "clear": 14,
+          "distinct_tips": 17,
+          "distinct_clear_tips": 10,
+          "hits": [
+            2,
+            3,
+            10
+          ]
+        }
+      },
+      "selected": {
+        "steric": [
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              4.085212681004971,
+              2.3421856520566204,
+              3.499227256461706
+            ],
+            "clearance_nm": 0.09222958753036906,
+            "target_error_nm": 0.24827086953202793,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              4.186677945773864,
+              2.2539344777361263,
+              3.300104892172283
+            ],
+            "clearance_nm": 0.1411318979687159,
+            "target_error_nm": 0.33924569693958473,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              4.186677945773864,
+              2.2539344777361263,
+              3.300104892172283
+            ],
+            "clearance_nm": 0.16477209151965644,
+            "target_error_nm": 0.33924569693958473,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          }
+        ],
+        "ranked": [
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              4.085212681004971,
+              2.3421856520566204,
+              3.499227256461706
+            ],
+            "clearance_nm": 0.09222958753036906,
+            "target_error_nm": 0.24827086953202793,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-05",
+            "status": "measured",
+            "tip_nm": [
+              4.085212681004971,
+              2.3421856520566204,
+              3.499227256461706
+            ],
+            "clearance_nm": 0.09222958753036906,
+            "target_error_nm": 0.24827086953202793,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              4.186677945773864,
+              2.2539344777361263,
+              3.300104892172283
+            ],
+            "clearance_nm": 0.1411318979687159,
+            "target_error_nm": 0.33924569693958473,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          }
+        ],
+        "guided": [
+          {
+            "candidate": "guided-22",
+            "status": "measured",
+            "tip_nm": [
+              3.910294411374743,
+              2.160375886800022,
+              3.481045127219341
+            ],
+            "clearance_nm": 0.06995723218116465,
+            "target_error_nm": 0.01046386061580216,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "guided-13",
+            "status": "measured",
+            "tip_nm": [
+              3.900576951310788,
+              2.172276876558051,
+              3.4975627033464587
+            ],
+            "clearance_nm": 0.06572720786902314,
+            "target_error_nm": 0.023928807268618513,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "guided-23",
+            "status": "measured",
+            "tip_nm": [
+              3.921302660707476,
+              2.1341463110521532,
+              3.446961974397434
+            ],
+            "clearance_nm": 0.09284373531652279,
+            "target_error_nm": 0.046672892288829475,
+            "structural": true,
+            "hits": [
+              false,
+              true,
+              true
+            ],
+            "label": 2,
+            "destination_class": true
+          }
+        ],
+        "displaced": [
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              4.186677945773864,
+              2.2539344777361263,
+              3.300104892172283
+            ],
+            "clearance_nm": 0.1411318979687159,
+            "target_error_nm": 0.33924569693958473,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              4.186677945773864,
+              2.2539344777361263,
+              3.300104892172283
+            ],
+            "clearance_nm": 0.16477209151965644,
+            "target_error_nm": 0.33924569693958473,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-04",
+            "status": "measured",
+            "tip_nm": [
+              4.186677945773864,
+              2.2539344777361263,
+              3.300104892172283
+            ],
+            "clearance_nm": 0.1372814007415435,
+            "target_error_nm": 0.33924569693958473,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true
+          }
+        ]
+      },
+      "refined": {
+        "steric": {
+          "start": "library-00",
+          "status": "measured",
+          "clearance_nm": 0.09060571409278345,
+          "target_error_nm": 0.24827086953202793,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 93,
+          "force_rms": 5.231516768521107,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.007908048994337141,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.007908048994337141
+          }
+        },
+        "ranked": {
+          "start": "library-00",
+          "status": "measured",
+          "clearance_nm": 0.09060571409278345,
+          "target_error_nm": 0.24827086953202793,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 93,
+          "force_rms": 5.231516768521107,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.007908048994337141,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.007908048994337141
+          }
+        },
+        "guided": {
+          "start": "guided-22",
+          "status": "measured",
+          "clearance_nm": 0.06995723218116465,
+          "target_error_nm": 0.01046386061580216,
+          "structural": true,
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 98,
+          "force_rms": 4.759618603188366,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.008152621027244844,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "signed_delta_nm": -0.008152621027244844
+          }
+        }
+      }
+    },
+    "3kz7_A-R3-2": {
+      "times_ps": [
+        39230,
+        39240
+      ],
+      "target_nm": [
+        4.006728337038337,
+        2.1357984470688978,
+        3.382045115659819
+      ],
+      "displaced_nm": [
+        4.3067283370383365,
+        2.1357984470688978,
+        3.382045115659819
+      ],
+      "baseline": {
+        "status": "measured",
+        "tip_nm": [
+          4.0201263889323995,
+          2.244344717599653,
+          3.5915010151125246
+        ],
+        "clearance_nm": -0.0731148983207357,
+        "target_error_nm": 0.23629129153702194,
+        "structural": true,
+        "hits": [
+          false,
+          false,
+          false
+        ],
+        "label": 3,
+        "destination_class": true
+      },
+      "controls": {
+        "blocked": {
+          "status": "measured",
+          "clearance_nm": -0.0731148983207357,
+          "target_error_nm": 0.23629129153702194,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 90,
+          "force_rms": 5.727591596812601,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.006701042770982046,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CA"
+              ],
+              [
+                30,
+                "TYR",
+                "CB"
+              ]
+            ],
+            "signed_delta_nm": -0.006701042770982046
+          }
+        },
+        "open": {
+          "status": "measured",
+          "clearance_nm": 0.08117231226342869,
+          "target_error_nm": 0.0,
+          "structural": true,
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "gate_pass": true,
+          "converged": true,
+          "iterations": 80,
+          "force_rms": 5.040687909612361,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.010424128644201808,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CA"
+              ],
+              [
+                30,
+                "TYR",
+                "CB"
+              ]
+            ],
+            "signed_delta_nm": -0.010424128644201808
+          }
+        }
+      },
+      "eligible": true,
+      "support": {
+        "library": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 19,
+          "clear": 17,
+          "distinct_tips": 5,
+          "distinct_clear_tips": 4,
+          "hits": [
+            0,
+            0,
+            0
+          ]
+        },
+        "guided": {
+          "evaluated": 24,
+          "measured": 24,
+          "admissible": 24,
+          "clear": 13,
+          "distinct_tips": 17,
+          "distinct_clear_tips": 9,
+          "hits": [
+            0,
+            0,
+            11
+          ]
+        }
+      },
+      "selected": {
+        "steric": [
+          {
+            "candidate": "library-00",
+            "status": "measured",
+            "tip_nm": [
+              4.0201263889323995,
+              2.244344717599653,
+              3.5915010151125246
+            ],
+            "clearance_nm": -0.06943534251823413,
+            "target_error_nm": 0.23629129153702194,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              4.072804788095027,
+              2.13632914322469,
+              3.4603231214036274
+            ],
+            "clearance_nm": 0.037497115107207074,
+            "target_error_nm": 0.1024393733184888,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              4.072804788095027,
+              2.13632914322469,
+              3.4603231214036274
+            ],
+            "clearance_nm": 0.054286844148442925,
+            "target_error_nm": 0.1024393733184888,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true
+          }
+        ],
+        "ranked": [
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              4.072804788095027,
+              2.13632914322469,
+              3.4603231214036274
+            ],
+            "clearance_nm": 0.037497115107207074,
+            "target_error_nm": 0.1024393733184888,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              4.072804788095027,
+              2.13632914322469,
+              3.4603231214036274
+            ],
+            "clearance_nm": 0.054286844148442925,
+            "target_error_nm": 0.1024393733184888,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-05",
+            "status": "measured",
+            "tip_nm": [
+              4.072804788095027,
+              2.13632914322469,
+              3.4603231214036274
+            ],
+            "clearance_nm": 0.047420756646800816,
+            "target_error_nm": 0.1024393733184888,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true
+          }
+        ],
+        "guided": [
+          {
+            "candidate": "guided-22",
+            "status": "measured",
+            "tip_nm": [
+              4.040318550758959,
+              2.08435462501763,
+              3.423042099685445
+            ],
+            "clearance_nm": 0.137532364713351,
+            "target_error_nm": 0.07386150542899238,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 3,
+            "destination_class": true
+          },
+          {
+            "candidate": "guided-23",
+            "status": "measured",
+            "tip_nm": [
+              4.039751129800327,
+              2.090883569217916,
+              3.432522263096919
+            ],
+            "clearance_nm": 0.12832418679359647,
+            "target_error_nm": 0.07520500985676883,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 3,
+            "destination_class": true
+          },
+          {
+            "candidate": "guided-10",
+            "status": "measured",
+            "tip_nm": [
+              4.039018706796093,
+              2.0975096674459697,
+              3.441945742362836
+            ],
+            "clearance_nm": 0.11917776391300394,
+            "target_error_nm": 0.07808190381592924,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 3,
+            "destination_class": true
+          }
+        ],
+        "displaced": [
+          {
+            "candidate": "library-01",
+            "status": "measured",
+            "tip_nm": [
+              4.072804788095027,
+              2.13632914322469,
+              3.4603231214036274
+            ],
+            "clearance_nm": 0.037497115107207074,
+            "target_error_nm": 0.1024393733184888,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-02",
+            "status": "measured",
+            "tip_nm": [
+              4.072804788095027,
+              2.13632914322469,
+              3.4603231214036274
+            ],
+            "clearance_nm": 0.054286844148442925,
+            "target_error_nm": 0.1024393733184888,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true
+          },
+          {
+            "candidate": "library-05",
+            "status": "measured",
+            "tip_nm": [
+              4.072804788095027,
+              2.13632914322469,
+              3.4603231214036274
+            ],
+            "clearance_nm": 0.047420756646800816,
+            "target_error_nm": 0.1024393733184888,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true
+          }
+        ]
+      },
+      "refined": {
+        "steric": {
+          "start": "library-00",
+          "status": "measured",
+          "clearance_nm": -0.06943534251823413,
+          "target_error_nm": 0.23629129153702194,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 90,
+          "force_rms": 5.6910863165578345,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.006777689744140475,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CA"
+              ],
+              [
+                30,
+                "TYR",
+                "CB"
+              ]
+            ],
+            "signed_delta_nm": -0.006777689744140475
+          }
+        },
+        "ranked": {
+          "start": "library-01",
+          "status": "measured",
+          "clearance_nm": 0.037497115107207074,
+          "target_error_nm": 0.1024393733184888,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            false
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 97,
+          "force_rms": 5.140473087555659,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.006646081223417505,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CA"
+              ],
+              [
+                30,
+                "TYR",
+                "CB"
+              ]
+            ],
+            "signed_delta_nm": -0.006646081223417505
+          }
+        },
+        "guided": {
+          "start": "guided-22",
+          "status": "measured",
+          "clearance_nm": 0.137532364713351,
+          "target_error_nm": 0.07386150542899238,
+          "structural": true,
+          "hits": [
+            false,
+            false,
+            true
+          ],
+          "gate_pass": false,
+          "converged": true,
+          "iterations": 91,
+          "force_rms": 5.655877435822989,
+          "anchor_shift_nm": 0.0,
+          "seam": {
+            "count": 9,
+            "max_delta_nm": 0.0065370443641450116,
+            "atoms": [
+              [
+                30,
+                "TYR",
+                "CA"
+              ],
+              [
+                30,
+                "TYR",
+                "CB"
+              ]
+            ],
+            "signed_delta_nm": -0.0065370443641450116
+          }
+        }
+      }
+    }
+  }
+}

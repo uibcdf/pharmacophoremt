@@ -15,6 +15,16 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## FKBP target guidance — 2027-01-01
+
+The [registration](../fkbp_target_guidance_sequence.md) at `cc9d739`
+and [reserve](../evidence/fkbp_target_guidance_reserve_20270101.json)
+at `c6057ab` precede the [matched comparison](../archive/fkbp_target_guidance.md).
+Source checks cover 422 independently reopened endpoints,
+150 selected scientific tests and the executed cookbook.
+Keep full source, installed, remote and public gates under
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+
 ## FKBP protection transfer — 2027-01-01
 
 The [registration](../fkbp_protection_sequence.md) at `fe273b8`

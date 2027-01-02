@@ -168,7 +168,7 @@ def _holdout(transfer, original, frozen, selection, receipt):
             )
 
 
-def _generate(case):
+def _generate(case, *, attempts=32, slots=_SLOTS):
     import molsysmt as msm
 
     parent = case.points["blocked"]
@@ -182,8 +182,8 @@ def _generate(case):
         source,
         [int(tyr), int(asp)],
         move_existing=True,
-        max_attempts=32,
-        max_candidates=_SLOTS,
+        max_attempts=attempts,
+        max_candidates=slots,
         overlap_threshold="0.04 nm",
     )
     receipt = search["report"]

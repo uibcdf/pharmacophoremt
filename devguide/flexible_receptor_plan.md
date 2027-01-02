@@ -29,9 +29,11 @@ the observed torsions. The [local calibration](archive/fkbp_local_calibration.md
 protects a donor and the observed blocker atoms, preserves the
 paired controls and repairs peptide seams. The [replica comparison](archive/fkbp_protection_ablation.md)
 finds that the minimal R1 mask permits excess anchor motion.
-The full mask keeps the reserved controls. Compare any
-target-guided proposal with the steric-ranked library on a
-new registered set and keep target counts and pose counts separate.
+The full mask keeps the reserved controls. The [target-guided comparison](archive/fkbp_target_guidance.md)
+recovers four of eight disclosed destinations at 0.05 nm.
+The steric and position-ranked libraries recover zero.
+Freeze receptor-derived targets before inspecting the held-back
+open observations for a prospective test.
 The [power scenarios](pending_proposals/paired_ensemble_screening.md#precision-check--2026-12-31)
 illustrate how large an independent paired test can become.
 

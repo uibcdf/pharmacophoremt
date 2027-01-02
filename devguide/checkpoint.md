@@ -6,10 +6,19 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Target-guided pocket proposals — 2027-01-01
 
-The [registered comparison](fkbp_target_guidance_sequence.md) uses
-three matched proposal arms and new reserve pairs from both FKBP
-systems. Freeze the pairs before scoring and check the full mask
-against the open and blocked coordinates before local refinement.
+The [comparison](fkbp_target_guidance_sequence.md#decisions) holds
+24 evaluated trials and three slots per parent. Guided torsions
+recover four of eight disclosed Tyr tip positions within 0.05 nm.
+Both library rankings recover zero. The full mask preserves all
+16 controls and every first-slot minimization converges.
+[Cookbook](../docs/content/cookbook/fkbp_target_guidance.ipynb) ·
+[Run record](archive/fkbp_target_guidance.md).
+
+**Next structural comparison.** Freeze receptor-derived target
+positions without using their held-back open observations. Test
+whether their refinement preserves both position and the complete
+pharmacophore class. Keep prospective target nomination and
+conditional reconstruction as separate stages.
 
 ## Transfer of pocket protections — 2027-01-01
 
@@ -21,11 +30,8 @@ accounts for all three reserve failures. The predeclared full
 reference preserves all 16. Retain the 24 generated proposals
 with their original geometry. [Run record](archive/fkbp_protection_ablation.md).
 
-**Next structural comparison.** Register the full protection and
-a method of proposing Tyr and Asp motions with the positional
-target in the declared design. Keep the steric-first library
-rank as a comparator. Freeze new independent controls and compare
-pose- and target-level outcomes with the original budgets.
+The [target-guided comparison](fkbp_target_guidance_sequence.md)
+uses the full mask on a new reserve.
 
 ## Local minimization controls — 2027-01-01
 

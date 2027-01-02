@@ -20,8 +20,10 @@ reproduces one open geometry after placing Tyr and Asp.
 repairs the structure while retaining the matched point.
 [Reserved replica controls](fkbp_protection_sequence.md#decisions)
 support the full protection reference over the smaller R1 choice.
-Reach the actual target prospectively before selecting a larger
-ensemble. Use separate trajectories to replicate any claim
+The [matched proposal comparison](fkbp_target_guidance_sequence.md#decisions)
+recovers four of eight disclosed destinations with guided torsions.
+Freeze prospective nominations before opening their observations.
+Use separate trajectories to replicate any claim
 about kinetic behavior.
 
 The [frozen choices](pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)

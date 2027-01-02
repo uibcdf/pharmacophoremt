@@ -67,4 +67,15 @@ The question is conditional reconstruction of a known feature position.
 
 ## Decisions
 
-The experiment is registered. Measurements and interpretation are pending.
+| Milestone | Observed result |
+| --- | --- |
+| 1 | Reopened the earlier reserve and both source projection routes. |
+| 2 | Froze eight pairs at `c6057ab`. The four strata had 152, 204, 152 and 249 eligible starts after exclusion. |
+| 3 | The full mask passes the geometry and force gates on all 16 controls. |
+| 4 | All 192 library trials return coordinates. Fifteen of 24 steric-first slots are admissible and clear. |
+| 5 | Position ranking fills all 24 slots with admissible, clear candidates. No library pose reaches a target within 0.10 nm. |
+| 6 | All 192 guided trials have admissible geometry. Twenty-three of 24 selected slots are clear. Ten hits recover four destinations at 0.05 nm. |
+| 7 | At 0.025 and 0.10 nm the guided top threes cover two and seven destinations. The displaced position changes two library lists with no hits to either target at 0.05 nm. |
+| 8 | The 22 distinct first-slot minimizations converge. The four primary guided matches persist. |
+| 9 | Independently checked 422 coordinate endpoints, retained ranks, torsions and paired control conditions. |
+| 10 | [Run record](archive/fkbp_target_guidance.md), [validation case](../docs/content/validation/fkbp_target_guidance.md) and [executed cookbook](../docs/content/cookbook/fkbp_target_guidance.ipynb). |
