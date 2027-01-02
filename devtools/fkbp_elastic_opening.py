@@ -125,7 +125,7 @@ def _row(coords, ref, mapping, centers, target, inspection):
     )
 
 
-def _relax(system):
+def _relax(system, *, max_iterations=60):
     import molsysmt as msm
 
     from pharmacophoremt import pyunitwizard as puw
@@ -133,7 +133,7 @@ def _relax(system):
     outcome = msm.molecular_mechanics.potential_energy_minimization(
         system,
         platform="CPU",
-        max_iterations=60,
+        max_iterations=max_iterations,
         return_report=True,
     )
     report = outcome["report"]

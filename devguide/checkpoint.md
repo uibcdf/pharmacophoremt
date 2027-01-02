@@ -6,10 +6,19 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Coupled Tyr and Asp motions — 2027-01-01
 
-[Ten milestones](fkbp_coupled_sequence.md) register the comparison
-under #221. Reuse the six frozen openings and test donor and blocker
-torsions in both measured coordinate backgrounds. Separate local
-residue placement and bounded relaxation.
+[Ten milestones](fkbp_coupled_sequence.md#decisions) reuse six
+observed openings. Joint Tyr and Asp torsions clear three tips
+on the blocked background. Local residue placement reproduces
+one observed destination with all geometry filters. The finite
+dry relaxation closes even the six unedited open controls.
+[Cookbook](../docs/content/cookbook/fkbp_coupled_motion.ipynb) ·
+[Run record](archive/fkbp_coupled_motion.md).
+
+**Next structural comparison.** Calibrate restraint and active
+selections on the measured open controls and the unchanged
+blocked parents. Check peptide continuity, convergence and
+retention of clearance before applying a refinement to an
+edited structure.
 
 ## Recurring FKBP openings — 2027-01-01
 
@@ -22,11 +31,8 @@ structure at another position. All six observed MD destinations
 pass. The [run record](archive/fkbp_rotamer_comparison.md) retains
 114 checked endpoints, including 24 bounded relaxations.
 
-**Next structural comparison.** Keep the six paired targets and
-compare Tyr, Asp and their combination at the observed torsions.
-Use the local backbone as an additional control where the paired
-side-chain interventions fail. Freeze the comparison before
-generating new candidates and reserve independent replication.
+The [coupled study](fkbp_coupled_sequence.md#decisions) extends
+the six paired targets to two measured backgrounds.
 
 ## Guided elastic pocket motion — 2027-01-01
 

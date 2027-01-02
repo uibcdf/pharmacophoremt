@@ -14,10 +14,10 @@ finds no reproducible advantage large enough to replace the class
 rate. Keep the empirical network. The [first guided motion](fkbp_elastic_sequence.md#decisions)
 advances toward the Tyr82 opening while keeping the starting
 pharmacophore class. The [matched side-chain comparison](fkbp_rotamer_sequence.md#decisions)
-finds clear alternatives at different positions. Test the joint
-motion of the donor and its Asp blocker before expanding the
-structural ensemble. Use separate trajectories to replicate any
-claim about kinetic behavior.
+finds clear alternatives at different positions. The [coupled study](fkbp_coupled_sequence.md#decisions)
+reproduces one open geometry after placing Tyr and Asp. Evaluate
+open controls before adopting local relaxation. Use separate
+trajectories to replicate any claim about kinetic behavior.
 
 The [frozen choices](pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)
 cover the real BindingMT handoff. Both filters abstain on the same

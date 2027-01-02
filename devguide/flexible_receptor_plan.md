@@ -23,9 +23,11 @@ two-stage geometry from [ElastNetMT #13](https://git.uibcdf.org/MolI/elastnetmt/
 The chosen event includes a 96.4° O–H reorientation. No draw
 reaches its destination class. The [recurring opening study](archive/fkbp_rotamer_comparison.md)
 tests six stratified pairs. Local rotations create clear sites at
-other positions. The next controlled comparison should isolate
-the contribution of observed Tyr and Asp torsions and their
-joint change, with a backbone control and matched relaxation.
+other positions. The [coupled comparison](archive/fkbp_coupled_motion.md)
+reproduces one of six destinations when local placement accompanies
+the observed torsions. The finite dry relaxation closes the original
+open controls. Calibrate explicit restraints and active selections
+on those controls before using relaxation to interpret a proposal.
 Reserve a new trajectory for any replication claim.
 The [power scenarios](pending_proposals/paired_ensemble_screening.md#precision-check--2026-12-31)
 illustrate how large an independent paired test can become.

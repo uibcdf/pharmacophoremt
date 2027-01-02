@@ -59,3 +59,18 @@ under a counterfactual and how the starting environment changes the result.
     in the shared run. Execute a source-independent cookbook on its portable
     projection with a positive case and an adverse case. Share measured
     provider feedback as appropriate. Update the roadmap and owning issues.
+
+## Decisions
+
+| Milestone | Observed result |
+| --- | --- |
+| 1 | The six inherited pairs agree with the original structures, identities and projections. The blocked-to-open observations retain their labels and distances. |
+| 2 | All named torsions reproduce on independent readback. Atoms outside the edited axes remain fixed on both backgrounds. |
+| 3 | On the blocked background, Tyr, Asp and both clear 2, 1 and 3 tips of six. Zero destination matches at 0.05 nm. |
+| 4 | On the open background, returning Asp to its blocked torsions preserves all six open targets. Returning Tyr to its blocked torsions leaves two clear tips and zero matches. |
+| 5 | The OD2 phase sensitivity changes some individual clearances by up to 0.03213 nm. It preserves the joint match and clearance counts. |
+| 6 | Five joint placement tips are clear. The FKBP12 blocker case passes all tests with 0.04285 nm target error. Three placements fail the structural screen. |
+| 7 | Clearance interactions are negative on the blocked background for all six cases. On the observed open background the signs vary. |
+| 8 | All 24 finite dry relaxations are unconverged. They close all six actual open controls as well as the intervention endpoints. |
+| 9 | The 90 endpoint checks agree. The nm and Å input policies reproduce all 66 direct structures within 1.78e−15 nm and preserve their decisions. |
+| 10 | [Executed lesson](../docs/content/cookbook/fkbp_coupled_motion.ipynb), [measured case](../docs/content/validation/fkbp_coupled_motion.md) and [run](archive/fkbp_coupled_motion.md). |

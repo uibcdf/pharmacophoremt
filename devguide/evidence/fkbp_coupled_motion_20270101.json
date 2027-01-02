@@ -1,0 +1,4654 @@
+{
+  "cases": {
+    "2ppp_A": {
+      "donor": {
+        "target": {
+          "indices": [
+            7453,
+            7454
+          ],
+          "times_ps": [
+            74530,
+            74540
+          ],
+          "contribution_nm": [
+            0.06564474479025434,
+            0.015063254281800399,
+            0.010098144731391305
+          ],
+          "switch_nm": -1.942890293094024e-16,
+          "tip_nm": [
+            [
+              2.6913179078842475,
+              2.4171531012143204,
+              2.3983955808355844
+            ],
+            [
+              2.5996258604480964,
+              2.5154690975746923,
+              2.359500868723879
+            ]
+          ],
+          "clearance_nm": [
+            -0.06974628833982308,
+            0.021059855463622656
+          ],
+          "nearest": [
+            558,
+            558
+          ],
+          "nearest_keys": [
+            [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          ],
+          "classes": [
+            0,
+            0
+          ]
+        },
+        "direct": {
+          "blocked_00": {
+            "status": "measured",
+            "clearance_nm": -0.06974628833982308,
+            "target_error_nm": 0.139950939023711,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.0,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                1,
+                "GLY",
+                "N"
+              ],
+              [
+                1,
+                "GLY",
+                "CA"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_10": {
+            "status": "measured",
+            "clearance_nm": -0.057668107413726195,
+            "target_error_nm": 0.1035575170064735,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 2.7755575615628914e-16,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_01": {
+            "status": "measured",
+            "clearance_nm": -0.05199717984684732,
+            "target_error_nm": 0.139950939023711,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 5.551115123125783e-17,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                37,
+                "ASP",
+                "CB"
+              ],
+              [
+                37,
+                "ASP",
+                "CG"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_11": {
+            "status": "measured",
+            "clearance_nm": -0.04683973532155748,
+            "target_error_nm": 0.1035575170064735,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 2.7755575615628914e-16,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_00": {
+            "status": "measured",
+            "clearance_nm": 0.03518591269179827,
+            "target_error_nm": 0.06608860047328041,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "max_bond_change_nm": 0.016555357220668143,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                38,
+                "SER",
+                "CA"
+              ],
+              [
+                38,
+                "SER",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_10": {
+            "status": "measured",
+            "clearance_nm": 0.019955541335946597,
+            "target_error_nm": 0.0,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.016555357220668143,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                38,
+                "SER",
+                "CA"
+              ],
+              [
+                38,
+                "SER",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_01": {
+            "status": "measured",
+            "clearance_nm": 0.035587257365655434,
+            "target_error_nm": 0.06608860047328041,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "max_bond_change_nm": 0.016555357220668143,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                38,
+                "SER",
+                "CA"
+              ],
+              [
+                38,
+                "SER",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_11": {
+            "status": "measured",
+            "clearance_nm": 0.021059855463622656,
+            "target_error_nm": 0.0,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.016555357220668143,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                38,
+                "SER",
+                "CA"
+              ],
+              [
+                38,
+                "SER",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "alternate_11": {
+            "status": "measured",
+            "clearance_nm": -0.048178540961231545,
+            "target_error_nm": 0.1035575170064735,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 2.7755575615628914e-16,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "placed_00": {
+            "status": "measured",
+            "clearance_nm": 0.1270437610160229,
+            "target_error_nm": 0.16420380276988744,
+            "label": 0,
+            "destination_class": true,
+            "structural": false,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.0334625585587095,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                25,
+                "HIS",
+                "C"
+              ],
+              [
+                26,
+                "TYR",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "placed_11": {
+            "status": "measured",
+            "clearance_nm": 0.10275123093204064,
+            "target_error_nm": 0.09610267263504849,
+            "label": 0,
+            "destination_class": true,
+            "structural": false,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.0334625585587095,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                25,
+                "HIS",
+                "C"
+              ],
+              [
+                26,
+                "TYR",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          }
+        },
+        "relaxed": {
+          "blocked_00": {
+            "status": "measured",
+            "clearance_nm": -0.07488808911266354,
+            "target_error_nm": 0.20885378334297983,
+            "label": 3,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.013398197021716102,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                2,
+                "VAL",
+                "CA"
+              ],
+              [
+                2,
+                "VAL",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 26.07598537552583,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "blocked_11": {
+            "status": "measured",
+            "clearance_nm": -0.07531143645514163,
+            "target_error_nm": 0.2111499550660407,
+            "label": 3,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.013360467682516391,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                2,
+                "VAL",
+                "CA"
+              ],
+              [
+                2,
+                "VAL",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 16.61327695855111,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "placed_11": {
+            "status": "measured",
+            "clearance_nm": -0.0772372012110788,
+            "target_error_nm": 0.21783961882615416,
+            "label": 3,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.013446509375181909,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                2,
+                "VAL",
+                "CA"
+              ],
+              [
+                2,
+                "VAL",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 15.038618623376557,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "open_11": {
+            "status": "measured",
+            "clearance_nm": -0.0750933084289257,
+            "target_error_nm": 0.20483856594014957,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.014170789127693206,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                2,
+                "VAL",
+                "CA"
+              ],
+              [
+                2,
+                "VAL",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 17.782215027063128,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          }
+        },
+        "effects": {
+          "blocked": {
+            "tyr_nm": 0.01207818092609688,
+            "asp_nm": 0.017749108492975757,
+            "joint_nm": 0.022906553018265594,
+            "interaction_nm": -0.006920736400807044
+          },
+          "open": {
+            "tyr_nm": -0.015230371355851674,
+            "asp_nm": 0.00040134467385716244,
+            "joint_nm": -0.014126057228175615,
+            "interaction_nm": 0.0007029694538188969
+          }
+        },
+        "placement": {
+          "placed_00": {
+            "triad_rms_nm": [
+              0.0029181992716119836,
+              0.0024915136409549596
+            ],
+            "seams": [
+              {
+                "atoms": [
+                  [
+                    25,
+                    "HIS",
+                    "C"
+                  ],
+                  [
+                    26,
+                    "TYR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.12949502214800512,
+                "after_nm": 0.16295758070671462,
+                "change_nm": 0.0334625585587095
+              },
+              {
+                "atoms": [
+                  [
+                    26,
+                    "TYR",
+                    "C"
+                  ],
+                  [
+                    27,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.1366683108577428,
+                "after_nm": 0.13645984840488742,
+                "change_nm": -0.00020846245285538467
+              },
+              {
+                "atoms": [
+                  [
+                    36,
+                    "PHE",
+                    "C"
+                  ],
+                  [
+                    37,
+                    "ASP",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13707657854024077,
+                "after_nm": 0.12105201452075373,
+                "change_nm": -0.016024564019487042
+              },
+              {
+                "atoms": [
+                  [
+                    37,
+                    "ASP",
+                    "C"
+                  ],
+                  [
+                    38,
+                    "SER",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.1349566717471562,
+                "after_nm": 0.15439697891326032,
+                "change_nm": 0.01944030716610412
+              }
+            ]
+          },
+          "placed_11": {
+            "triad_rms_nm": [
+              0.0029181992716119836,
+              0.0024915136409549596
+            ],
+            "seams": [
+              {
+                "atoms": [
+                  [
+                    25,
+                    "HIS",
+                    "C"
+                  ],
+                  [
+                    26,
+                    "TYR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.12949502214800512,
+                "after_nm": 0.16295758070671462,
+                "change_nm": 0.0334625585587095
+              },
+              {
+                "atoms": [
+                  [
+                    26,
+                    "TYR",
+                    "C"
+                  ],
+                  [
+                    27,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.1366683108577428,
+                "after_nm": 0.13645984840488742,
+                "change_nm": -0.00020846245285538467
+              },
+              {
+                "atoms": [
+                  [
+                    36,
+                    "PHE",
+                    "C"
+                  ],
+                  [
+                    37,
+                    "ASP",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13707657854024077,
+                "after_nm": 0.12105201452075373,
+                "change_nm": -0.016024564019487042
+              },
+              {
+                "atoms": [
+                  [
+                    37,
+                    "ASP",
+                    "C"
+                  ],
+                  [
+                    38,
+                    "SER",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.1349566717471562,
+                "after_nm": 0.15439697891326032,
+                "change_nm": 0.01944030716610412
+              }
+            ]
+          }
+        }
+      },
+      "axis": {
+        "target": {
+          "indices": [
+            2393,
+            2394
+          ],
+          "times_ps": [
+            23930,
+            23940
+          ],
+          "contribution_nm": [
+            0.008985031471947158,
+            0.11712810602548851,
+            0.03479526259565376
+          ],
+          "switch_nm": 3.0531133177191805e-16,
+          "tip_nm": [
+            [
+              2.603310344464524,
+              2.387230212647354,
+              2.340010062288229
+            ],
+            [
+              2.666145036799183,
+              2.507957331420376,
+              2.5021683455553974
+            ]
+          ],
+          "clearance_nm": [
+            -0.06789391921857389,
+            0.09301448087451597
+          ],
+          "nearest": [
+            557,
+            557
+          ],
+          "nearest_keys": [
+            [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          ],
+          "classes": [
+            2,
+            3
+          ]
+        },
+        "direct": {
+          "blocked_00": {
+            "status": "measured",
+            "clearance_nm": -0.06789391921857389,
+            "target_error_nm": 0.21170390785288234,
+            "label": 2,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.0,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                1,
+                "GLY",
+                "N"
+              ],
+              [
+                1,
+                "GLY",
+                "CA"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_10": {
+            "status": "measured",
+            "clearance_nm": 0.1507253535729426,
+            "target_error_nm": 0.12422342541352095,
+            "label": 2,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 3.885780586188048e-16,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                26,
+                "TYR",
+                "CG"
+              ],
+              [
+                26,
+                "TYR",
+                "CD1"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_01": {
+            "status": "measured",
+            "clearance_nm": 0.08311241444467729,
+            "target_error_nm": 0.21170390785288234,
+            "label": 2,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 3.3306690738754696e-16,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "CG"
+            ],
+            "limiting_bond": [
+              [
+                37,
+                "ASP",
+                "CG"
+              ],
+              [
+                37,
+                "ASP",
+                "OD1"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_11": {
+            "status": "measured",
+            "clearance_nm": 0.17999999999999983,
+            "target_error_nm": 0.12422342541352095,
+            "label": 2,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 3.885780586188048e-16,
+            "nearest_atom": [
+              26,
+              "TYR",
+              "OH"
+            ],
+            "limiting_bond": [
+              [
+                26,
+                "TYR",
+                "CG"
+              ],
+              [
+                26,
+                "TYR",
+                "CD1"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_00": {
+            "status": "measured",
+            "clearance_nm": -0.06442340487581327,
+            "target_error_nm": 0.31736440990111064,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.012913490711866732,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "CG"
+            ],
+            "limiting_bond": [
+              [
+                97,
+                "LEU",
+                "CA"
+              ],
+              [
+                97,
+                "LEU",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_10": {
+            "status": "measured",
+            "clearance_nm": 0.12891710621908098,
+            "target_error_nm": 0.0,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.012913490711866732,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                97,
+                "LEU",
+                "CA"
+              ],
+              [
+                97,
+                "LEU",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_01": {
+            "status": "measured",
+            "clearance_nm": -0.012138602264869708,
+            "target_error_nm": 0.31736440990111064,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.012913490711866732,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "CB"
+            ],
+            "limiting_bond": [
+              [
+                97,
+                "LEU",
+                "CA"
+              ],
+              [
+                97,
+                "LEU",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_11": {
+            "status": "measured",
+            "clearance_nm": 0.09301448087451597,
+            "target_error_nm": 0.0,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.012913490711866732,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                97,
+                "LEU",
+                "CA"
+              ],
+              [
+                97,
+                "LEU",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "alternate_11": {
+            "status": "measured",
+            "clearance_nm": 0.17999999999999983,
+            "target_error_nm": 0.12422342541352095,
+            "label": 2,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 3.885780586188048e-16,
+            "nearest_atom": [
+              26,
+              "TYR",
+              "OH"
+            ],
+            "limiting_bond": [
+              [
+                26,
+                "TYR",
+                "CG"
+              ],
+              [
+                26,
+                "TYR",
+                "CD1"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "placed_00": {
+            "status": "measured",
+            "clearance_nm": -0.030641621044725523,
+            "target_error_nm": 0.16904632658469412,
+            "label": 2,
+            "destination_class": false,
+            "structural": false,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.08072948893652335,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                36,
+                "PHE",
+                "C"
+              ],
+              [
+                37,
+                "ASP",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 1
+          },
+          "placed_11": {
+            "status": "measured",
+            "clearance_nm": 0.17999999999999988,
+            "target_error_nm": 0.15749285814279645,
+            "label": 2,
+            "destination_class": false,
+            "structural": false,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.08072948893652335,
+            "nearest_atom": [
+              26,
+              "TYR",
+              "OH"
+            ],
+            "limiting_bond": [
+              [
+                36,
+                "PHE",
+                "C"
+              ],
+              [
+                37,
+                "ASP",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 1
+          }
+        },
+        "relaxed": {
+          "blocked_00": {
+            "status": "measured",
+            "clearance_nm": -0.06025721621697513,
+            "target_error_nm": 0.2921875069899535,
+            "label": 2,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.010497994526035614,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                102,
+                "GLU",
+                "CA"
+              ],
+              [
+                102,
+                "GLU",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 23.791045594321254,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "blocked_11": {
+            "status": "measured",
+            "clearance_nm": -0.05292858665195925,
+            "target_error_nm": 0.2796545080486953,
+            "label": 2,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.01086932416096828,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                102,
+                "GLU",
+                "CA"
+              ],
+              [
+                102,
+                "GLU",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 32.98385258935277,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "placed_11": {
+            "status": "measured",
+            "clearance_nm": -0.06217465139838616,
+            "target_error_nm": 0.29878476612864324,
+            "label": 2,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.010525795203703586,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                102,
+                "GLU",
+                "CA"
+              ],
+              [
+                102,
+                "GLU",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 18.931710809260913,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "open_11": {
+            "status": "measured",
+            "clearance_nm": -0.05613670675595718,
+            "target_error_nm": 0.2364305798084513,
+            "label": 1,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.010821504662239162,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                26,
+                "TYR",
+                "CA"
+              ],
+              [
+                26,
+                "TYR",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 47.48778401014074,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          }
+        },
+        "effects": {
+          "blocked": {
+            "tyr_nm": 0.2186192727915165,
+            "asp_nm": 0.15100633366325117,
+            "joint_nm": 0.24789391921857373,
+            "interaction_nm": -0.12173168723619393
+          },
+          "open": {
+            "tyr_nm": 0.19334051109489425,
+            "asp_nm": 0.052284802610943565,
+            "joint_nm": 0.15743788575032924,
+            "interaction_nm": -0.08818742795550857
+          }
+        },
+        "placement": {
+          "placed_00": {
+            "triad_rms_nm": [
+              0.0030083787915111096,
+              0.0032055044058324584
+            ],
+            "seams": [
+              {
+                "atoms": [
+                  [
+                    25,
+                    "HIS",
+                    "C"
+                  ],
+                  [
+                    26,
+                    "TYR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13513162143762986,
+                "after_nm": 0.10992835558480261,
+                "change_nm": -0.025203265852827242
+              },
+              {
+                "atoms": [
+                  [
+                    26,
+                    "TYR",
+                    "C"
+                  ],
+                  [
+                    27,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13242146329675464,
+                "after_nm": 0.1716781360119686,
+                "change_nm": 0.039256672715213964
+              },
+              {
+                "atoms": [
+                  [
+                    36,
+                    "PHE",
+                    "C"
+                  ],
+                  [
+                    37,
+                    "ASP",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.1354214492781015,
+                "after_nm": 0.21615093821462486,
+                "change_nm": 0.08072948893652335
+              },
+              {
+                "atoms": [
+                  [
+                    37,
+                    "ASP",
+                    "C"
+                  ],
+                  [
+                    38,
+                    "SER",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13592544390753458,
+                "after_nm": 0.06908496030426393,
+                "change_nm": -0.06684048360327065
+              }
+            ]
+          },
+          "placed_11": {
+            "triad_rms_nm": [
+              0.0030083787915111096,
+              0.0032055044058324584
+            ],
+            "seams": [
+              {
+                "atoms": [
+                  [
+                    25,
+                    "HIS",
+                    "C"
+                  ],
+                  [
+                    26,
+                    "TYR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13513162143762986,
+                "after_nm": 0.10992835558480261,
+                "change_nm": -0.025203265852827242
+              },
+              {
+                "atoms": [
+                  [
+                    26,
+                    "TYR",
+                    "C"
+                  ],
+                  [
+                    27,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13242146329675464,
+                "after_nm": 0.1716781360119686,
+                "change_nm": 0.039256672715213964
+              },
+              {
+                "atoms": [
+                  [
+                    36,
+                    "PHE",
+                    "C"
+                  ],
+                  [
+                    37,
+                    "ASP",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.1354214492781015,
+                "after_nm": 0.21615093821462486,
+                "change_nm": 0.08072948893652335
+              },
+              {
+                "atoms": [
+                  [
+                    37,
+                    "ASP",
+                    "C"
+                  ],
+                  [
+                    38,
+                    "SER",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13592544390753458,
+                "after_nm": 0.06908496030426393,
+                "change_nm": -0.06684048360327065
+              }
+            ]
+          }
+        }
+      },
+      "blocker": {
+        "target": {
+          "indices": [
+            4337,
+            4338
+          ],
+          "times_ps": [
+            43370,
+            43380
+          ],
+          "contribution_nm": [
+            0.0039038056870069355,
+            0.02433640905603569,
+            0.11129074161923815
+          ],
+          "switch_nm": -0.05850700548186427,
+          "tip_nm": [
+            [
+              2.565871874514309,
+              2.4133985566440423,
+              2.3434562441306586
+            ],
+            [
+              2.628598384764023,
+              2.4800087352799474,
+              2.321832988876163
+            ]
+          ],
+          "clearance_nm": [
+            -0.07347218924689441,
+            0.007551761633522364
+          ],
+          "nearest": [
+            556,
+            557
+          ],
+          "nearest_keys": [
+            [
+              37,
+              "ASP",
+              "CG"
+            ],
+            [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          ],
+          "classes": [
+            0,
+            0
+          ]
+        },
+        "direct": {
+          "blocked_00": {
+            "status": "measured",
+            "clearance_nm": -0.07347218924689441,
+            "target_error_nm": 0.09401646746084295,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.0,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "CG"
+            ],
+            "limiting_bond": [
+              [
+                1,
+                "GLY",
+                "N"
+              ],
+              [
+                1,
+                "GLY",
+                "CA"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_10": {
+            "status": "measured",
+            "clearance_nm": -0.053673365008811355,
+            "target_error_nm": 0.09100569828111248,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 4.718447854656915e-16,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "CE2"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_01": {
+            "status": "measured",
+            "clearance_nm": -0.028869870997349625,
+            "target_error_nm": 0.09401646746084295,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 1.942890293094024e-16,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "CG"
+            ],
+            "limiting_bond": [
+              [
+                37,
+                "ASP",
+                "CG"
+              ],
+              [
+                37,
+                "ASP",
+                "OD1"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_11": {
+            "status": "measured",
+            "clearance_nm": -0.027059136824882674,
+            "target_error_nm": 0.09100569828111248,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 4.718447854656915e-16,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "CE2"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_00": {
+            "status": "measured",
+            "clearance_nm": -0.021453171069515317,
+            "target_error_nm": 0.11486096682364345,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.01464310070297295,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "CB"
+            ],
+            "limiting_bond": [
+              [
+                37,
+                "ASP",
+                "CA"
+              ],
+              [
+                37,
+                "ASP",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_10": {
+            "status": "measured",
+            "clearance_nm": 0.0007686964280796404,
+            "target_error_nm": 0.0,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.01464310070297295,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                37,
+                "ASP",
+                "CA"
+              ],
+              [
+                37,
+                "ASP",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_01": {
+            "status": "measured",
+            "clearance_nm": -0.021453171069515317,
+            "target_error_nm": 0.11486096682364345,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.01464310070297295,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "CB"
+            ],
+            "limiting_bond": [
+              [
+                37,
+                "ASP",
+                "CA"
+              ],
+              [
+                37,
+                "ASP",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_11": {
+            "status": "measured",
+            "clearance_nm": 0.007551761633522364,
+            "target_error_nm": 0.0,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.01464310070297295,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                37,
+                "ASP",
+                "CA"
+              ],
+              [
+                37,
+                "ASP",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "alternate_11": {
+            "status": "measured",
+            "clearance_nm": -0.05918828645116981,
+            "target_error_nm": 0.09100569828111248,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 4.718447854656915e-16,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                26,
+                "TYR",
+                "CZ"
+              ],
+              [
+                26,
+                "TYR",
+                "CE2"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "placed_00": {
+            "status": "measured",
+            "clearance_nm": -0.007089263575281918,
+            "target_error_nm": 0.11168911485287551,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.010413039095333476,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "CG"
+            ],
+            "limiting_bond": [
+              [
+                26,
+                "TYR",
+                "C"
+              ],
+              [
+                27,
+                "THR",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "placed_11": {
+            "status": "measured",
+            "clearance_nm": 0.019018322913926744,
+            "target_error_nm": 0.04285394558322209,
+            "label": 0,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.010413039095333476,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                26,
+                "TYR",
+                "C"
+              ],
+              [
+                27,
+                "THR",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          }
+        },
+        "relaxed": {
+          "blocked_00": {
+            "status": "measured",
+            "clearance_nm": -0.07594641598548499,
+            "target_error_nm": 0.19990764160954097,
+            "label": 3,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.010261359437138434,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                104,
+                "LEU",
+                "C"
+              ],
+              [
+                105,
+                "LYS",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 23.714782106917006,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "blocked_11": {
+            "status": "measured",
+            "clearance_nm": -0.07716482711438119,
+            "target_error_nm": 0.2050888821142989,
+            "label": 3,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.01028348022976558,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                106,
+                "LEU",
+                "CA"
+              ],
+              [
+                106,
+                "LEU",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 33.61527374794295,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "placed_11": {
+            "status": "measured",
+            "clearance_nm": -0.07891509887610944,
+            "target_error_nm": 0.19976823075222971,
+            "label": 3,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.010223528248214653,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                106,
+                "LEU",
+                "CA"
+              ],
+              [
+                106,
+                "LEU",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 30.06624160349632,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "open_11": {
+            "status": "measured",
+            "clearance_nm": -0.07597953938903806,
+            "target_error_nm": 0.16285020128608693,
+            "label": 3,
+            "destination_class": false,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.010754993017891123,
+            "nearest_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                106,
+                "LEU",
+                "CA"
+              ],
+              [
+                106,
+                "LEU",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 23.986327355493774,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          }
+        },
+        "effects": {
+          "blocked": {
+            "tyr_nm": 0.01979882423808306,
+            "asp_nm": 0.04460231824954479,
+            "joint_nm": 0.04641305242201174,
+            "interaction_nm": -0.017988090065616108
+          },
+          "open": {
+            "tyr_nm": 0.022221867497594958,
+            "asp_nm": 0.0,
+            "joint_nm": 0.02900493270303768,
+            "interaction_nm": 0.006783065205442723
+          }
+        },
+        "placement": {
+          "placed_00": {
+            "triad_rms_nm": [
+              0.00397715490990807,
+              0.00709191951212259
+            ],
+            "seams": [
+              {
+                "atoms": [
+                  [
+                    25,
+                    "HIS",
+                    "C"
+                  ],
+                  [
+                    26,
+                    "TYR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13598305229403107,
+                "after_nm": 0.14163951163702965,
+                "change_nm": 0.0056564593429985766
+              },
+              {
+                "atoms": [
+                  [
+                    26,
+                    "TYR",
+                    "C"
+                  ],
+                  [
+                    27,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.1373052718848849,
+                "after_nm": 0.14771831098021837,
+                "change_nm": 0.010413039095333476
+              },
+              {
+                "atoms": [
+                  [
+                    36,
+                    "PHE",
+                    "C"
+                  ],
+                  [
+                    37,
+                    "ASP",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13366138257938168,
+                "after_nm": 0.1285827032085666,
+                "change_nm": -0.005078679370815076
+              },
+              {
+                "atoms": [
+                  [
+                    37,
+                    "ASP",
+                    "C"
+                  ],
+                  [
+                    38,
+                    "SER",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13444055184996748,
+                "after_nm": 0.13478809552323767,
+                "change_nm": 0.0003475436732701953
+              }
+            ]
+          },
+          "placed_11": {
+            "triad_rms_nm": [
+              0.00397715490990807,
+              0.00709191951212259
+            ],
+            "seams": [
+              {
+                "atoms": [
+                  [
+                    25,
+                    "HIS",
+                    "C"
+                  ],
+                  [
+                    26,
+                    "TYR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13598305229403107,
+                "after_nm": 0.14163951163702965,
+                "change_nm": 0.0056564593429985766
+              },
+              {
+                "atoms": [
+                  [
+                    26,
+                    "TYR",
+                    "C"
+                  ],
+                  [
+                    27,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.1373052718848849,
+                "after_nm": 0.14771831098021837,
+                "change_nm": 0.010413039095333476
+              },
+              {
+                "atoms": [
+                  [
+                    36,
+                    "PHE",
+                    "C"
+                  ],
+                  [
+                    37,
+                    "ASP",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13366138257938168,
+                "after_nm": 0.1285827032085666,
+                "change_nm": -0.005078679370815076
+              },
+              {
+                "atoms": [
+                  [
+                    37,
+                    "ASP",
+                    "C"
+                  ],
+                  [
+                    38,
+                    "SER",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13444055184996748,
+                "after_nm": 0.13478809552323767,
+                "change_nm": 0.0003475436732701953
+              }
+            ]
+          }
+        }
+      }
+    },
+    "3kz7_A": {
+      "donor": {
+        "target": {
+          "indices": [
+            454,
+            455
+          ],
+          "times_ps": [
+            4540,
+            4550
+          ],
+          "contribution_nm": [
+            0.10382617774087423,
+            0.0532984408663222,
+            0.0276863010446689
+          ],
+          "switch_nm": -0.11781696307429909,
+          "tip_nm": [
+            [
+              3.8286906753540375,
+              2.207755812366735,
+              3.5486904905100944
+            ],
+            [
+              3.95846741432464,
+              2.3232188076408025,
+              3.5720601459338046
+            ]
+          ],
+          "clearance_nm": [
+            -0.05852097701468235,
+            0.00847297956288362
+          ],
+          "nearest": [
+            640,
+            641
+          ],
+          "nearest_keys": [
+            [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          ],
+          "classes": [
+            3,
+            3
+          ]
+        },
+        "direct": {
+          "blocked_00": {
+            "status": "measured",
+            "clearance_nm": -0.05852097701468235,
+            "target_error_nm": 0.17527077922496442,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.0,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                1,
+                "GLU",
+                "N"
+              ],
+              [
+                1,
+                "GLU",
+                "CA"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_10": {
+            "status": "measured",
+            "clearance_nm": -0.036158168800868945,
+            "target_error_nm": 0.13668362291160688,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 5.273559366969494e-16,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "CG"
+            ],
+            "limiting_bond": [
+              [
+                30,
+                "TYR",
+                "CD1"
+              ],
+              [
+                30,
+                "TYR",
+                "CE1"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_01": {
+            "status": "measured",
+            "clearance_nm": -0.062371090861275055,
+            "target_error_nm": 0.17527077922496442,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 1.5265566588595902e-16,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                41,
+                "ASP",
+                "CG"
+              ],
+              [
+                41,
+                "ASP",
+                "OD1"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_11": {
+            "status": "measured",
+            "clearance_nm": -0.045614019912473866,
+            "target_error_nm": 0.13668362291160688,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 5.273559366969494e-16,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "CG"
+            ],
+            "limiting_bond": [
+              [
+                30,
+                "TYR",
+                "CD1"
+              ],
+              [
+                30,
+                "TYR",
+                "CE1"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_00": {
+            "status": "measured",
+            "clearance_nm": -0.017215280590730866,
+            "target_error_nm": 0.09181154898412212,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.013979401941728808,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                31,
+                "THR",
+                "CB"
+              ],
+              [
+                31,
+                "THR",
+                "CG2"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_10": {
+            "status": "measured",
+            "clearance_nm": 0.017882314502476626,
+            "target_error_nm": 0.0,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.013979401941728808,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "CG"
+            ],
+            "limiting_bond": [
+              [
+                31,
+                "THR",
+                "CB"
+              ],
+              [
+                31,
+                "THR",
+                "CG2"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_01": {
+            "status": "measured",
+            "clearance_nm": -0.06537833328606063,
+            "target_error_nm": 0.09181154898412212,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.013979401941728808,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                31,
+                "THR",
+                "CB"
+              ],
+              [
+                31,
+                "THR",
+                "CG2"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_11": {
+            "status": "measured",
+            "clearance_nm": 0.00847297956288362,
+            "target_error_nm": 0.0,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.013979401941728808,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                31,
+                "THR",
+                "CB"
+              ],
+              [
+                31,
+                "THR",
+                "CG2"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "alternate_11": {
+            "status": "measured",
+            "clearance_nm": -0.045614019912473866,
+            "target_error_nm": 0.13668362291160688,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 5.273559366969494e-16,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "CG"
+            ],
+            "limiting_bond": [
+              [
+                30,
+                "TYR",
+                "CD1"
+              ],
+              [
+                30,
+                "TYR",
+                "CE1"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "placed_00": {
+            "status": "measured",
+            "clearance_nm": -0.014938119504106229,
+            "target_error_nm": 0.2667625459226264,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.0109311904565145,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                41,
+                "ASP",
+                "C"
+              ],
+              [
+                42,
+                "THR",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "placed_11": {
+            "status": "measured",
+            "clearance_nm": -0.02173450362973102,
+            "target_error_nm": 0.23209056731283795,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.0109311904565145,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                41,
+                "ASP",
+                "C"
+              ],
+              [
+                42,
+                "THR",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          }
+        },
+        "relaxed": {
+          "blocked_00": {
+            "status": "measured",
+            "clearance_nm": -0.07331529560552685,
+            "target_error_nm": 0.20976937600601295,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.011302641112814177,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                24,
+                "ASP",
+                "CA"
+              ],
+              [
+                24,
+                "ASP",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 33.54714680652867,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "blocked_11": {
+            "status": "measured",
+            "clearance_nm": -0.07322076151508557,
+            "target_error_nm": 0.2028166666743146,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.01142887465474432,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                24,
+                "ASP",
+                "CA"
+              ],
+              [
+                24,
+                "ASP",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 96.01680807900595,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "placed_11": {
+            "status": "measured",
+            "clearance_nm": -0.07370375605792939,
+            "target_error_nm": 0.21035113298871155,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.011212711285808807,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                24,
+                "ASP",
+                "CA"
+              ],
+              [
+                24,
+                "ASP",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 36.227069947953396,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "open_11": {
+            "status": "measured",
+            "clearance_nm": -0.07368425614603152,
+            "target_error_nm": 0.1320749854830147,
+            "label": 3,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.011480502575997004,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                24,
+                "ASP",
+                "CA"
+              ],
+              [
+                24,
+                "ASP",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 63.28620868189648,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          }
+        },
+        "effects": {
+          "blocked": {
+            "tyr_nm": 0.022362808213813402,
+            "asp_nm": -0.003850113846592708,
+            "joint_nm": 0.012906957102208481,
+            "interaction_nm": -0.005605737265012213
+          },
+          "open": {
+            "tyr_nm": 0.03509759509320749,
+            "asp_nm": -0.048163052695329764,
+            "joint_nm": 0.025688260153614487,
+            "interaction_nm": 0.03875371775573676
+          }
+        },
+        "placement": {
+          "placed_00": {
+            "triad_rms_nm": [
+              0.007284828938812552,
+              0.0024608441891408503
+            ],
+            "seams": [
+              {
+                "atoms": [
+                  [
+                    29,
+                    "TRP",
+                    "C"
+                  ],
+                  [
+                    30,
+                    "TYR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13701917577395425,
+                "after_nm": 0.13411808843813203,
+                "change_nm": -0.0029010873358222278
+              },
+              {
+                "atoms": [
+                  [
+                    30,
+                    "TYR",
+                    "C"
+                  ],
+                  [
+                    31,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13593086796818651,
+                "after_nm": 0.13027017937788304,
+                "change_nm": -0.00566068859030347
+              },
+              {
+                "atoms": [
+                  [
+                    40,
+                    "PHE",
+                    "C"
+                  ],
+                  [
+                    41,
+                    "ASP",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13489901402388027,
+                "after_nm": 0.12652440338176082,
+                "change_nm": -0.008374610642119446
+              },
+              {
+                "atoms": [
+                  [
+                    41,
+                    "ASP",
+                    "C"
+                  ],
+                  [
+                    42,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.12999064242893738,
+                "after_nm": 0.14092183288545188,
+                "change_nm": 0.0109311904565145
+              }
+            ]
+          },
+          "placed_11": {
+            "triad_rms_nm": [
+              0.007284828938812552,
+              0.0024608441891408503
+            ],
+            "seams": [
+              {
+                "atoms": [
+                  [
+                    29,
+                    "TRP",
+                    "C"
+                  ],
+                  [
+                    30,
+                    "TYR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13701917577395425,
+                "after_nm": 0.13411808843813203,
+                "change_nm": -0.0029010873358222278
+              },
+              {
+                "atoms": [
+                  [
+                    30,
+                    "TYR",
+                    "C"
+                  ],
+                  [
+                    31,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13593086796818651,
+                "after_nm": 0.13027017937788304,
+                "change_nm": -0.00566068859030347
+              },
+              {
+                "atoms": [
+                  [
+                    40,
+                    "PHE",
+                    "C"
+                  ],
+                  [
+                    41,
+                    "ASP",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13489901402388027,
+                "after_nm": 0.12652440338176082,
+                "change_nm": -0.008374610642119446
+              },
+              {
+                "atoms": [
+                  [
+                    41,
+                    "ASP",
+                    "C"
+                  ],
+                  [
+                    42,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.12999064242893738,
+                "after_nm": 0.14092183288545188,
+                "change_nm": 0.0109311904565145
+              }
+            ]
+          }
+        }
+      },
+      "axis": {
+        "target": {
+          "indices": [
+            501,
+            502
+          ],
+          "times_ps": [
+            5010,
+            5020
+          ],
+          "contribution_nm": [
+            0.038601794898731334,
+            0.14613920928564886,
+            0.016640281604809074
+          ],
+          "switch_nm": -0.07922399192465687,
+          "tip_nm": [
+            [
+              3.8977544369005237,
+              2.180001717938799,
+              3.5659715463230373
+            ],
+            [
+              4.082554320865735,
+              2.151211527702439,
+              3.4089508843700784
+            ]
+          ],
+          "clearance_nm": [
+            -0.06533473524839595,
+            0.05682255861613664
+          ],
+          "nearest": [
+            640,
+            641
+          ],
+          "nearest_keys": [
+            [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          ],
+          "classes": [
+            2,
+            2
+          ]
+        },
+        "direct": {
+          "blocked_00": {
+            "status": "measured",
+            "clearance_nm": -0.06533473524839595,
+            "target_error_nm": 0.24420352259446768,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.0,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                1,
+                "GLU",
+                "N"
+              ],
+              [
+                1,
+                "GLU",
+                "CA"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_10": {
+            "status": "measured",
+            "clearance_nm": 0.03953365935860351,
+            "target_error_nm": 0.07821623547004883,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "max_bond_change_nm": 3.0531133177191805e-16,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_01": {
+            "status": "measured",
+            "clearance_nm": -0.04889744956623911,
+            "target_error_nm": 0.24420352259446768,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 1.942890293094024e-16,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "CG"
+            ],
+            "limiting_bond": [
+              [
+                41,
+                "ASP",
+                "CG"
+              ],
+              [
+                41,
+                "ASP",
+                "OD2"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_11": {
+            "status": "measured",
+            "clearance_nm": 0.018326732855427824,
+            "target_error_nm": 0.07821623547004883,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "max_bond_change_nm": 3.0531133177191805e-16,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_00": {
+            "status": "measured",
+            "clearance_nm": -0.05935019467730499,
+            "target_error_nm": 0.17201169118262774,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.01408898126490149,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                91,
+                "TRP",
+                "CA"
+              ],
+              [
+                91,
+                "TRP",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_10": {
+            "status": "measured",
+            "clearance_nm": 0.09620042820286406,
+            "target_error_nm": 0.0,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.01408898126490149,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                91,
+                "TRP",
+                "CA"
+              ],
+              [
+                91,
+                "TRP",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_01": {
+            "status": "measured",
+            "clearance_nm": -0.034437027761064457,
+            "target_error_nm": 0.17201169118262774,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.01408898126490149,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                91,
+                "TRP",
+                "CA"
+              ],
+              [
+                91,
+                "TRP",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_11": {
+            "status": "measured",
+            "clearance_nm": 0.05682255861613664,
+            "target_error_nm": 0.0,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.01408898126490149,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                91,
+                "TRP",
+                "CA"
+              ],
+              [
+                91,
+                "TRP",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "alternate_11": {
+            "status": "measured",
+            "clearance_nm": 0.023521017749749323,
+            "target_error_nm": 0.07821623547004883,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "max_bond_change_nm": 3.0531133177191805e-16,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "OH"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "placed_00": {
+            "status": "measured",
+            "clearance_nm": 0.022480838490212512,
+            "target_error_nm": 0.09117016208755314,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "max_bond_change_nm": 0.015480894841514325,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                29,
+                "TRP",
+                "C"
+              ],
+              [
+                30,
+                "TYR",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "placed_11": {
+            "status": "measured",
+            "clearance_nm": 0.053016157307837763,
+            "target_error_nm": 0.13066625316819067,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.015480894841514325,
+            "nearest_atom": [
+              42,
+              "THR",
+              "O"
+            ],
+            "limiting_bond": [
+              [
+                29,
+                "TRP",
+                "C"
+              ],
+              [
+                30,
+                "TYR",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          }
+        },
+        "relaxed": {
+          "blocked_00": {
+            "status": "measured",
+            "clearance_nm": -0.060109578081164294,
+            "target_error_nm": 0.26220616557870097,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.010731369861434858,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                8,
+                "LYS",
+                "CA"
+              ],
+              [
+                8,
+                "LYS",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 26.700780006220235,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "blocked_11": {
+            "status": "measured",
+            "clearance_nm": -0.07806531510944686,
+            "target_error_nm": 0.2129238210044289,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.010812002600370768,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                8,
+                "LYS",
+                "CA"
+              ],
+              [
+                8,
+                "LYS",
+                "CB"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 32.21706547588094,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "placed_11": {
+            "status": "measured",
+            "clearance_nm": -0.0766348967327688,
+            "target_error_nm": 0.20187005180487694,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.010816776935511585,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                47,
+                "SER",
+                "CA"
+              ],
+              [
+                47,
+                "SER",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 22.380925325157346,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "open_11": {
+            "status": "measured",
+            "clearance_nm": -0.0793440220187206,
+            "target_error_nm": 0.16580405980183796,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.01097603899109717,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                47,
+                "SER",
+                "CA"
+              ],
+              [
+                47,
+                "SER",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 23.380035663298248,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          }
+        },
+        "effects": {
+          "blocked": {
+            "tyr_nm": 0.10486839460699945,
+            "asp_nm": 0.01643728568215684,
+            "joint_nm": 0.08366146810382377,
+            "interaction_nm": -0.03764421218533252
+          },
+          "open": {
+            "tyr_nm": 0.15555062288016905,
+            "asp_nm": 0.024913166916240535,
+            "joint_nm": 0.11617275329344162,
+            "interaction_nm": -0.06429103650296797
+          }
+        },
+        "placement": {
+          "placed_00": {
+            "triad_rms_nm": [
+              0.008587972445139116,
+              0.004165300597631996
+            ],
+            "seams": [
+              {
+                "atoms": [
+                  [
+                    29,
+                    "TRP",
+                    "C"
+                  ],
+                  [
+                    30,
+                    "TYR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13442446048085072,
+                "after_nm": 0.14990535532236504,
+                "change_nm": 0.015480894841514325
+              },
+              {
+                "atoms": [
+                  [
+                    30,
+                    "TYR",
+                    "C"
+                  ],
+                  [
+                    31,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13644714827480212,
+                "after_nm": 0.13212459701620546,
+                "change_nm": -0.004322551258596652
+              },
+              {
+                "atoms": [
+                  [
+                    40,
+                    "PHE",
+                    "C"
+                  ],
+                  [
+                    41,
+                    "ASP",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13201385766110008,
+                "after_nm": 0.13336986793417482,
+                "change_nm": 0.001356010273074748
+              },
+              {
+                "atoms": [
+                  [
+                    41,
+                    "ASP",
+                    "C"
+                  ],
+                  [
+                    42,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.1260841646048342,
+                "after_nm": 0.11636930461403722,
+                "change_nm": -0.009714859990796992
+              }
+            ]
+          },
+          "placed_11": {
+            "triad_rms_nm": [
+              0.008587972445139116,
+              0.004165300597631996
+            ],
+            "seams": [
+              {
+                "atoms": [
+                  [
+                    29,
+                    "TRP",
+                    "C"
+                  ],
+                  [
+                    30,
+                    "TYR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13442446048085072,
+                "after_nm": 0.14990535532236504,
+                "change_nm": 0.015480894841514325
+              },
+              {
+                "atoms": [
+                  [
+                    30,
+                    "TYR",
+                    "C"
+                  ],
+                  [
+                    31,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13644714827480212,
+                "after_nm": 0.13212459701620546,
+                "change_nm": -0.004322551258596652
+              },
+              {
+                "atoms": [
+                  [
+                    40,
+                    "PHE",
+                    "C"
+                  ],
+                  [
+                    41,
+                    "ASP",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13201385766110008,
+                "after_nm": 0.13336986793417482,
+                "change_nm": 0.001356010273074748
+              },
+              {
+                "atoms": [
+                  [
+                    41,
+                    "ASP",
+                    "C"
+                  ],
+                  [
+                    42,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.1260841646048342,
+                "after_nm": 0.11636930461403722,
+                "change_nm": -0.009714859990796992
+              }
+            ]
+          }
+        }
+      },
+      "blocker": {
+        "target": {
+          "indices": [
+            4710,
+            4711
+          ],
+          "times_ps": [
+            47100,
+            47110
+          ],
+          "contribution_nm": [
+            0.01780629292906602,
+            0.03434847927333361,
+            0.12946109587811336
+          ],
+          "switch_nm": -6.106226635438361e-16,
+          "tip_nm": [
+            [
+              3.880795922050793,
+              2.3425544948825787,
+              3.6303747814349476
+            ],
+            [
+              3.8464107140649926,
+              2.3484496698179385,
+              3.6801995612004554
+            ]
+          ],
+          "clearance_nm": [
+            -0.06319652592778141,
+            0.11841934215273078
+          ],
+          "nearest": [
+            641,
+            641
+          ],
+          "nearest_keys": [
+            [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          ],
+          "classes": [
+            2,
+            2
+          ]
+        },
+        "direct": {
+          "blocked_00": {
+            "status": "measured",
+            "clearance_nm": -0.06319652592778141,
+            "target_error_nm": 0.060824372536234246,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.0,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                1,
+                "GLU",
+                "N"
+              ],
+              [
+                1,
+                "GLU",
+                "CA"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_10": {
+            "status": "measured",
+            "clearance_nm": -0.018643897159982117,
+            "target_error_nm": 0.11461812643508312,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 3.3306690738754696e-16,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "CE2"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_01": {
+            "status": "measured",
+            "clearance_nm": -0.021821014172986097,
+            "target_error_nm": 0.060824372536234246,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 4.163336342344337e-16,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                41,
+                "ASP",
+                "CG"
+              ],
+              [
+                41,
+                "ASP",
+                "OD1"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "blocked_11": {
+            "status": "measured",
+            "clearance_nm": 0.014864213194997838,
+            "target_error_nm": 0.11461812643508312,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 4.163336342344337e-16,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                41,
+                "ASP",
+                "CG"
+              ],
+              [
+                41,
+                "ASP",
+                "OD1"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_00": {
+            "status": "measured",
+            "clearance_nm": 0.09192221004137555,
+            "target_error_nm": 0.08168462261362032,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "max_bond_change_nm": 0.015582025829524948,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "CB"
+            ],
+            "limiting_bond": [
+              [
+                85,
+                "LEU",
+                "N"
+              ],
+              [
+                85,
+                "LEU",
+                "CA"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_10": {
+            "status": "measured",
+            "clearance_nm": 0.10186424888449311,
+            "target_error_nm": 0.0,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.015582025829524948,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                85,
+                "LEU",
+                "N"
+              ],
+              [
+                85,
+                "LEU",
+                "CA"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_01": {
+            "status": "measured",
+            "clearance_nm": 0.09192221004137555,
+            "target_error_nm": 0.08168462261362032,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "max_bond_change_nm": 0.015582025829524948,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "CB"
+            ],
+            "limiting_bond": [
+              [
+                85,
+                "LEU",
+                "N"
+              ],
+              [
+                85,
+                "LEU",
+                "CA"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "open_11": {
+            "status": "measured",
+            "clearance_nm": 0.11841934215273078,
+            "target_error_nm": 0.0,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              true,
+              true,
+              true
+            ],
+            "max_bond_change_nm": 0.015582025829524948,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                85,
+                "LEU",
+                "N"
+              ],
+              [
+                85,
+                "LEU",
+                "CA"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "alternate_11": {
+            "status": "measured",
+            "clearance_nm": 0.010147423130284383,
+            "target_error_nm": 0.11461812643508312,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 3.3306690738754696e-16,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ],
+            "limiting_bond": [
+              [
+                30,
+                "TYR",
+                "CZ"
+              ],
+              [
+                30,
+                "TYR",
+                "CE2"
+              ]
+            ],
+            "new_heavy_pairs": 0
+          },
+          "placed_00": {
+            "status": "measured",
+            "clearance_nm": 0.057467264536506746,
+            "target_error_nm": 0.12451354271573498,
+            "label": 2,
+            "destination_class": true,
+            "structural": false,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.07011249252908185,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "CB"
+            ],
+            "limiting_bond": [
+              [
+                40,
+                "PHE",
+                "C"
+              ],
+              [
+                41,
+                "ASP",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 1
+          },
+          "placed_11": {
+            "status": "measured",
+            "clearance_nm": 0.09389257874356488,
+            "target_error_nm": 0.060803492216239305,
+            "label": 2,
+            "destination_class": true,
+            "structural": false,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.07011249252908185,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                40,
+                "PHE",
+                "C"
+              ],
+              [
+                41,
+                "ASP",
+                "N"
+              ]
+            ],
+            "new_heavy_pairs": 1
+          }
+        },
+        "relaxed": {
+          "blocked_00": {
+            "status": "measured",
+            "clearance_nm": -0.07783738169085208,
+            "target_error_nm": 0.13521358862709157,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.00995757522474916,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                37,
+                "GLY",
+                "CA"
+              ],
+              [
+                37,
+                "GLY",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 23.293613083155012,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "blocked_11": {
+            "status": "measured",
+            "clearance_nm": -0.07858261601743824,
+            "target_error_nm": 0.13413682563069848,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.009989170060134778,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                37,
+                "GLY",
+                "CA"
+              ],
+              [
+                37,
+                "GLY",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 25.476019841972818,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "placed_11": {
+            "status": "measured",
+            "clearance_nm": -0.07978052103958519,
+            "target_error_nm": 0.14721964724797384,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.01011002989392154,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                37,
+                "GLY",
+                "CA"
+              ],
+              [
+                37,
+                "GLY",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 33.57415147450079,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          },
+          "open_11": {
+            "status": "measured",
+            "clearance_nm": -0.07468537354219709,
+            "target_error_nm": 0.21368323409662152,
+            "label": 2,
+            "destination_class": true,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "max_bond_change_nm": 0.00976626148046969,
+            "nearest_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ],
+            "limiting_bond": [
+              [
+                37,
+                "GLY",
+                "CA"
+              ],
+              [
+                37,
+                "GLY",
+                "C"
+              ]
+            ],
+            "new_heavy_pairs": 0,
+            "minimization": {
+              "converged": false,
+              "iterations": 240,
+              "stop_reason": "iteration_budget",
+              "force_measure": "last_objective_gradient_rms_including_constraint_penalties",
+              "platform": "CPU",
+              "force_rms_kJ_mol_nm": 21.385784620725882,
+              "force_tolerance_kJ_mol_nm": 10.0
+            }
+          }
+        },
+        "effects": {
+          "blocked": {
+            "tyr_nm": 0.04455262876779929,
+            "asp_nm": 0.04137551175479531,
+            "joint_nm": 0.07806073912277925,
+            "interaction_nm": -0.007867401399815357
+          },
+          "open": {
+            "tyr_nm": 0.009942038843117562,
+            "asp_nm": 0.0,
+            "joint_nm": 0.026497132111355237,
+            "interaction_nm": 0.016555093268237675
+          }
+        },
+        "placement": {
+          "placed_00": {
+            "triad_rms_nm": [
+              0.0026212204039629075,
+              0.0027389648578547473
+            ],
+            "seams": [
+              {
+                "atoms": [
+                  [
+                    29,
+                    "TRP",
+                    "C"
+                  ],
+                  [
+                    30,
+                    "TYR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13447979395661905,
+                "after_nm": 0.16447347424778233,
+                "change_nm": 0.029993680291163283
+              },
+              {
+                "atoms": [
+                  [
+                    30,
+                    "TYR",
+                    "C"
+                  ],
+                  [
+                    31,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13139104661111506,
+                "after_nm": 0.12056963113776797,
+                "change_nm": -0.010821415473347085
+              },
+              {
+                "atoms": [
+                  [
+                    40,
+                    "PHE",
+                    "C"
+                  ],
+                  [
+                    41,
+                    "ASP",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13269834264500857,
+                "after_nm": 0.06258585011592672,
+                "change_nm": -0.07011249252908185
+              },
+              {
+                "atoms": [
+                  [
+                    41,
+                    "ASP",
+                    "C"
+                  ],
+                  [
+                    42,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.12789920906919455,
+                "after_nm": 0.15599747901710306,
+                "change_nm": 0.02809826994790851
+              }
+            ]
+          },
+          "placed_11": {
+            "triad_rms_nm": [
+              0.0026212204039629075,
+              0.0027389648578547473
+            ],
+            "seams": [
+              {
+                "atoms": [
+                  [
+                    29,
+                    "TRP",
+                    "C"
+                  ],
+                  [
+                    30,
+                    "TYR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13447979395661905,
+                "after_nm": 0.16447347424778233,
+                "change_nm": 0.029993680291163283
+              },
+              {
+                "atoms": [
+                  [
+                    30,
+                    "TYR",
+                    "C"
+                  ],
+                  [
+                    31,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13139104661111506,
+                "after_nm": 0.12056963113776797,
+                "change_nm": -0.010821415473347085
+              },
+              {
+                "atoms": [
+                  [
+                    40,
+                    "PHE",
+                    "C"
+                  ],
+                  [
+                    41,
+                    "ASP",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.13269834264500857,
+                "after_nm": 0.06258585011592672,
+                "change_nm": -0.07011249252908185
+              },
+              {
+                "atoms": [
+                  [
+                    41,
+                    "ASP",
+                    "C"
+                  ],
+                  [
+                    42,
+                    "THR",
+                    "N"
+                  ]
+                ],
+                "before_nm": 0.12789920906919455,
+                "after_nm": 0.15599747901710306,
+                "change_nm": 0.02809826994790851
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "direct": {
+    "blocked_00": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 0,
+      "structural": 6,
+      "target_hits": [
+        0,
+        0,
+        0
+      ],
+      "converged": 0
+    },
+    "blocked_10": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 2,
+      "structural": 6,
+      "target_hits": [
+        0,
+        0,
+        1
+      ],
+      "converged": 0
+    },
+    "blocked_01": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 1,
+      "structural": 6,
+      "target_hits": [
+        0,
+        0,
+        0
+      ],
+      "converged": 0
+    },
+    "blocked_11": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 3,
+      "structural": 6,
+      "target_hits": [
+        0,
+        0,
+        1
+      ],
+      "converged": 0
+    },
+    "open_00": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 2,
+      "structural": 6,
+      "target_hits": [
+        0,
+        0,
+        2
+      ],
+      "converged": 0
+    },
+    "open_10": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 6,
+      "structural": 6,
+      "target_hits": [
+        6,
+        6,
+        6
+      ],
+      "converged": 0
+    },
+    "open_01": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 2,
+      "structural": 6,
+      "target_hits": [
+        0,
+        0,
+        2
+      ],
+      "converged": 0
+    },
+    "open_11": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 6,
+      "structural": 6,
+      "target_hits": [
+        6,
+        6,
+        6
+      ],
+      "converged": 0
+    },
+    "alternate_11": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 3,
+      "structural": 6,
+      "target_hits": [
+        0,
+        0,
+        1
+      ],
+      "converged": 0
+    },
+    "placed_00": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 3,
+      "structural": 3,
+      "target_hits": [
+        0,
+        0,
+        1
+      ],
+      "converged": 0
+    },
+    "placed_11": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 5,
+      "structural": 3,
+      "target_hits": [
+        0,
+        1,
+        1
+      ],
+      "converged": 0
+    }
+  },
+  "relaxed": {
+    "blocked_00": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 0,
+      "structural": 6,
+      "target_hits": [
+        0,
+        0,
+        0
+      ],
+      "converged": 0
+    },
+    "blocked_11": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 0,
+      "structural": 6,
+      "target_hits": [
+        0,
+        0,
+        0
+      ],
+      "converged": 0
+    },
+    "placed_11": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 0,
+      "structural": 6,
+      "target_hits": [
+        0,
+        0,
+        0
+      ],
+      "converged": 0
+    },
+    "open_11": {
+      "possible": 6,
+      "measured": 6,
+      "clear": 0,
+      "structural": 6,
+      "target_hits": [
+        0,
+        0,
+        0
+      ],
+      "converged": 0
+    }
+  },
+  "cutoffs_nm": [
+    0.025,
+    0.05,
+    0.1
+  ],
+  "checks": {
+    "endpoints": 90,
+    "max_tip_delta_nm": 4.070144838902081e-15,
+    "repeat_coordinate_delta_nm": 1.7763568394002505e-15
+  }
+}

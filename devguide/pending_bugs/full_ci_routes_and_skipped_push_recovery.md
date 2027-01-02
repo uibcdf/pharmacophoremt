@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Coupled FKBP motions — 2027-01-01
+
+[Protocol](../fkbp_coupled_sequence.md) at `ff2c971` and
+[measured report](../archive/fkbp_coupled_motion.md) retain the
+independent torsion, geometry and unit checks and the executed
+notebook. Local validation covers the measured comparison.
+Historical #9 retains the full, installed, remote and public
+gates for these internal skipped revisions.
+
 ## FKBP side-chain comparison — 2027-01-01
 
 The [selection protocol](../fkbp_rotamer_sequence.md) at `04bb513`
