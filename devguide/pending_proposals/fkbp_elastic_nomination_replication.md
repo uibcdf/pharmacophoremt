@@ -66,12 +66,13 @@ arm proposes an admissible open point. The single shared nomination
 allows an open local proposal in a window without an observed
 opening. The rule remains a development baseline.
 
-An API check with five covalent torsions yields 20 admissible samples
-and one clear position across the two first parent structures.
-Register a matched finite-torsional benchmark before any new
-outcomes, including a sensitivity check for the size of the moving
-parts and for boundary bond or angle changes. A separate independent
-validation still needs qualified MD data and a receiving handoff.
+The [finite-torsion benchmark](../archive/fkbp_torsional_study.md)
+extends the API check to 24 parents. Both methods holding the
+hydroxyl rotation fixed recover two of eight openings at
+0.05 nm. The two methods reach different FKBP25 windows.
+Every method alerts in all 16 no-opening windows. Retain both
+geometric alternatives for a matched independent comparison.
+Separate validation still needs qualified MD data and a receiving handoff.
 The local OpenMM CPU platform initializes. No accessible CUDA
 device or callable GROMACS was found on the workstation during
 the development run. No production trajectories were generated.

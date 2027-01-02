@@ -41,6 +41,7 @@ They do not rerun scientific calculations.
 | Guided Tyr–Asp proposals | [Can a disclosed target guide an opening?](fkbp_target_guidance.md) | Compare two library rankings and a guided torsion search under equal budgets. |
 | Receptor-only nomination | [Can a starting receptor suggest an opening?](fkbp_receptor_nomination.md) | Freeze suggestions before checking opening and no-opening MD windows. |
 | Elastic nomination | [Can a displaced receptor nominate an opening?](fkbp_elastic_nomination.md) | Compare matched elastic budgets and a selective local completion stage. |
+| Finite torsional modes | [Do covalent torsions recover a future opening?](fkbp_torsional_study.md) | Match geometry, comparison budgets, spatial tolerances and class receipts. |
 | Blind pose choices | [Can either filter rescue a later pose?](panel_choices.md) | Check the rank decisions on 16 real poses before opening outcomes. |
 | Receptor flexibility | [How does a receptor model change as the protein moves?](flexible_receptors.md) | On 187L all five centers clear the local exclusions. Two clear the whole protein in the reference, two MD frames and all elastic proposals. |
 | Crystal pose contrast | [Which cavity conformation admits the longer tail?](lysozyme_receptor_poses.md#which-crystal-conformation-admits-the-longer-tail) | All six pose tests assign the aromatic ring. Val111 blocks the longer tail in two structures. |
@@ -126,6 +127,7 @@ fkbp_protection_ablation
 fkbp_target_guidance
 fkbp_receptor_nomination
 fkbp_elastic_nomination
+fkbp_torsional_study
 panel_choices
 181l_pose_annotations
 5x72_first_match

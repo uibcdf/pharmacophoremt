@@ -15,6 +15,18 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## FKBP finite torsional modes — 2027-01-02
+
+The [protocol](../fkbp_torsional_study_sequence.md) at `6369e71`
+and [prediction freeze](../evidence/fkbp_torsional_study_predictions_20270101.json)
+at `c35b3e2` precede the [primary comparison](../archive/fkbp_torsional_study.md).
+The supplement was registered separately at `fff5b13`.
+The run reopens 3,528 primary coordinate entries, checks
+576 supplemental structures, passes 164 selected scientific
+tests and retains the executed cookbook. Full source, installed,
+remote and public gates remain under
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+
 ## FKBP elastic nomination — 2027-01-01
 
 The [protocol](../fkbp_elastic_nomination_sequence.md) at `6d222b5`

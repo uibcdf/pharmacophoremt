@@ -78,7 +78,18 @@ replicas and the window outcomes were previously inspected.
 
 ## Decisions
 
-The benchmark is registered. The matched predictions and receiver are pending.
+| Milestone | Observed result |
+| --- | --- |
+| 1 | Reopened all 24 isolated parents, mapped pocket atoms and earlier comparison receipts. |
+| 2 | The 576 library structures give 416 admissible and 267 clear structures. Both library rankings keep 63 distinct selected tips in total. |
+| 3 | All parents have five internal modes in the full arm and four in the restricted arm. |
+| 4 | The full modal arm evaluates and admits 576 structures. Its 15° and 45° populations contain 12 and 117 clear structures. |
+| 5 | The direct and restricted arms each evaluate 576 structures and each admit 570. All three arms keep 72 slots. |
+| 6 | Every torsional structure preserves covalent lengths and valence angles across the exterior boundary within tolerance. Six proposals in each of the direct and restricted arms fail the separate contact filter. |
+| 7 | Locked the predictors and the two library rankings at `c35b3e2`. |
+| 8 | Checked 1,752 torsional or parent coordinates, 576 library structures and 1,200 future frames. At 0.05 nm the full modal and direct arms match one of eight opening windows, and the restricted modal arm matches two. |
+| 9 | [Run record](archive/fkbp_torsional_study.md), [validation case](../docs/content/validation/fkbp_torsional_study.md) and [executed cookbook](../docs/content/cookbook/fkbp_torsional_study.ipynb). |
+| 10 | The restricted modal arm meets the registered primary comparison. The supplemental four-angle control matches two windows as well, with a different FKBP25 case. All methods alert in the 16 no-opening windows. New trajectory qualification and a matched independent comparison remain under [#226](pending_proposals/fkbp_elastic_nomination_replication.md). |
 
 ## Supplemental four-angle control
 
@@ -91,3 +102,9 @@ rule and apply the same receiver and geometry checks. Freeze
 the rule before executing the supplement. Its results explain
 the development comparison and do not change the primary fixture
 or promotion criterion.
+
+The supplemental arm retains 72 slots. It recovers 2/8 at
+0.05 nm and 4/8 at 0.10 nm, with zero same-frame class
+matches. It shares the FKBP12 match with the restricted modes
+and reaches a different FKBP25 window. This control received
+separate hashes and retains all 576 checked structures.

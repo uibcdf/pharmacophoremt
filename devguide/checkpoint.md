@@ -4,12 +4,21 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
-## Finite covalent torsional modes — 2027-01-01
+## Finite covalent torsional modes — 2027-01-02
 
-The [ten registered milestones](fkbp_torsional_study_sequence.md)
-compare torsional modes, direct torsions and archived rotamers
-on the isolated FKBP development parents. The fixed hydroxyl
-angle branch tests the contribution of that degree of freedom.
+The [matched comparison](fkbp_torsional_study_sequence.md#decisions)
+preserves covalent geometry in all 1,728 generated structures.
+The five-angle and five-mode arms each match one of eight opening
+windows at 0.05 nm. Restricted modes and the supplemental
+four-angle direct arm match two each, with different FKBP25
+windows. All active methods alert in all 16 no-opening windows.
+[Run record](archive/fkbp_torsional_study.md) ·
+[Cookbook](../docs/content/cookbook/fkbp_torsional_study.ipynb).
+
+**Next structural comparison.** Qualify the independent trajectory
+sources before testing the two four-angle arms again. Carry
+both as geometric proposal methods and retain the false-alert
+denominator under [#226](pending_proposals/fkbp_elastic_nomination_replication.md).
 
 ## Elastic receptor nominations — 2027-01-01
 
@@ -22,11 +31,8 @@ lengths on two parents and gives one clear structure.
 [Evidence](fkbp_elastic_nomination_results.md) ·
 [Cookbook](../docs/content/cookbook/fkbp_elastic_nomination.ipynb).
 
-**Next structural comparison.** Register a matched search using
-covalent torsional modes. Preserve the two-protein parent maps and
-freeze sampling and abstention before checking any outcomes.
-Keep the new-trajectory requirement under
-[PharmacophoreMT #226](pending_proposals/fkbp_elastic_nomination_replication.md).
+The [finite torsional comparison](fkbp_torsional_study_sequence.md)
+extends the capability check to all 24 parents.
 
 ## Receptor-only nominations — 2027-01-01
 
