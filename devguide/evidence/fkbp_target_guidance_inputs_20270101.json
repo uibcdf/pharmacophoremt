@@ -1,0 +1,11 @@
+{
+  "previous_manifest_sha256": "de9f242718dc5022c26b71d3ecd0a0c8fc12382d85c85d7010209625cf0ee827",
+  "previous_selection_sha256": "881085a6b60b1dcc637895a0483e24a50ba427c2acd2f691b8d6267ed8f778c3",
+  "selection_sha256": "8c26b95588f6901fc70abf4fd0d25b490c11f40d584f9494803207998eacc044",
+  "coordinates": {
+    "2ppp_A-R2.npz": "3159e095f5a64e8163d2b9d0df807210e1db142a723f549bc4be2372c53e04f9",
+    "2ppp_A-R3.npz": "b4759b64c4f5b18bd9fbef83206af6e64df0693f2b4d23881827ac72e59cc2fa",
+    "3kz7_A-R2.npz": "ec0a2c2d54e580a788cbf5fd8f0e161ffdc519e59c5af1a199a8922de3723824",
+    "3kz7_A-R3.npz": "3ae3bdb3f8b6827ce6da6863d08008569b93d0aa37cb64cc93273afc4fc9a393"
+  }
+}

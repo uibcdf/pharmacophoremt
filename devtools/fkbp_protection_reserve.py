@@ -19,11 +19,14 @@ from devtools.fkbp_rotamer_targets import (
 from devtools.fkbp_transfer import _load
 
 
-def _choose_pairs(margins, tips, labels, nearest, keys):
+def _choose_pairs(margins, tips, labels, nearest, keys, *, excluded=()):
     origins = _opening(margins)
     initial = np.array([keys[i][1] == "ASP" for i in nearest[origins, 0]])
     matched = (labels[origins] >= 0) & (labels[origins + 1] >= 0) & initial
     candidates = origins[matched]
+    if len(excluded):
+        outside = np.all(abs(candidates[:, None] - np.asarray(excluded)) >= 100, axis=1)
+        candidates = candidates[outside]
     if not len(candidates):
         return origins, candidates, []
     vector = np.c_[
@@ -40,7 +43,7 @@ def _choose_pairs(margins, tips, labels, nearest, keys):
     return origins, candidates, picked
 
 
-def _draw(root, original, entry, replica, out):
+def _draw(root, original, entry, replica, out, *, excluded=()):
     results = {}
     base, kin = _paths(root, "nm", entry)
     ang, ang_kin = _paths(root, "ang", entry)
@@ -57,7 +60,12 @@ def _draw(root, original, entry, replica, out):
         )
         outcomes = [
             _choose_pairs(
-                t["margins"], t["targets"], labels, t["nearest"], mapping["keys"]
+                t["margins"],
+                t["targets"],
+                labels,
+                t["nearest"],
+                mapping["keys"],
+                excluded=excluded,
             )
             for t in (x, y)
         ]
