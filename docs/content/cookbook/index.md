@@ -56,6 +56,7 @@ For **pharmacophore trajectories**, compare a known process with a real trajecto
 10. [Check an independent panel](blind_admission.ipynb) before comparing pose choices.
 11. [Compare the present with recent history](fkbp_prediction.ipynb) on identical prediction windows.
 12. [Bound the change in pose recoveries](panel_choices.ipynb) before opening any reference.
+13. [Follow an observed opening through elastic sampling](fkbp_elastic_opening.ipynb) with matched controls and a relaxed parent.
 
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
@@ -134,6 +135,7 @@ fkbp_cores
 fkbp_core_models
 blind_admission
 fkbp_prediction
+fkbp_elastic_opening
 panel_choices
 ionic_interactions
 aromatic_interactions

@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Guided elastic motion — 2027-01-01
+
+[Protocol](../fkbp_elastic_sequence.md) at `dc33a99` and
+[run record](../archive/fkbp_elastic_opening.md) preserve the local
+scientific and documentation checks. The archived nm run reopens
+117 endpoints. Å archive saving is tracked in
+[ElastNetMT #21](https://git.uibcdf.org/MolI/elastnetmt/issues/21).
+Historical #9 retains full exact-revision and installed gates.
+
 ## FKBP prediction — 2026-12-31
 
 After [the choice freeze](../pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)

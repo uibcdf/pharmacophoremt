@@ -6,9 +6,19 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Guided elastic pocket motion — 2027-01-01
 
-[Ten milestones](fkbp_elastic_sequence.md#ten-milestones) register a test of
-an observed opening in each FKBP system under #219. Verify the source
-structures and freeze the R1 motion before evaluating the proposals.
+[Ten milestones](fkbp_elastic_sequence.md#decisions) and the
+[cookbook](../docs/content/cookbook/fkbp_elastic_opening.ipynb) follow a
+rare Tyr82 opening in FKBP12. The guided direction advances farther
+than the matched controls. All 39 proposals remain in the starting
+class and relaxation leaves the primary guided target obstructed.
+FKBP25 has no qualifying pair. [Run record](archive/fkbp_elastic_opening.md)
+includes the isolated Å archive failure tracked in ElastNetMT #21.
+
+**Next structural test.** Keep the current projection and choose
+a more frequently observed displacement. Stratify motions by donor
+rotation, translation and blocker movement before comparing a
+Cα model with a model that can move the side chain independently.
+Freeze the targets and keep a relaxed parent for each comparison.
 
 ## Predictions from complete pharmacophores — 2026-12-31
 

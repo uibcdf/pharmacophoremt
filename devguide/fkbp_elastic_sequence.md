@@ -73,3 +73,18 @@ FKBP12 E60Q and mouse FKBP25. All six trajectories are development data.
     controls and relaxation. Document the result in #219 and share findings
     about the sampling and relaxation handoff on ElastNetMT #13. Keep
     conclusions at the level of geometric reproduction.
+
+## Decisions
+
+| Milestone | Observed result |
+| --- | --- |
+| 1 | R1 selects FKBP12 structures 606 and 616 (class 1 to 2). FKBP25 has no qualifying R1 pair. |
+| 2 | One FKBP12 pair in R2 has the same class order and 0.36746 nm signed motion. Neither R3 nor any FKBP25 replica has a qualifying pair. |
+| 3 | Reopened the original positions, physical times and atom mapping. His87 ND1 limits the starting target. Relative to its fitted pocket the Tyr82 O–H direction turns 96.4°. |
+| 4 | Six +/- probes agree with the provider readback. The nearest heavy atom is His87 ND1 at all six probes. |
+| 5 | The response has rank three. Its best linear residual is 0.46884 nm on a 0.69650 nm four-component goal. |
+| 6 | 39 elastic proposals across the three amplitudes. The guided direction leads the twelve controls in signed motion at each amplitude. |
+| 7 | Ten, three and zero structures meet the bond and close-pair tests at 0.2, 0.4 and 0.8 Å. All tips remain obstructed and in class 1. |
+| 8 | All 13 relaxed draws pass the geometry filters, with three clear controls in class 1. The guided draw is still obstructed. All endpoints, including the unperturbed parent, are unconverged. |
+| 9 | 117 endpoints agree on independent readback. In the alternate unit policy the unrefined archive writer is blocked by [ElastNetMT #21](https://git.uibcdf.org/MolI/elastnetmt/issues/21). |
+| 10 | The [cookbook](../docs/content/cookbook/fkbp_elastic_opening.ipynb) and [evidence record](archive/fkbp_elastic_opening.md) retain the full comparison. |
