@@ -4,6 +4,13 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Recurring FKBP openings — 2027-01-01
+
+[Ten milestones](fkbp_rotamer_sequence.md) register the recurrent
+Tyr comparison under #220. Select cases according to which local
+motion accounts for the clearance change, then compare elastic,
+local and combined proposals with paired controls.
+
 ## Guided elastic pocket motion — 2027-01-01
 
 [Ten milestones](fkbp_elastic_sequence.md#decisions) and the
