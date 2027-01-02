@@ -4,6 +4,14 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Elastic receptor nominations — 2027-01-01
+
+The [registered comparison](fkbp_elastic_nomination_sequence.md)
+uses shared signed probes, unguided and clearance-guided elastic
+sampling, and a separately scored local completion stage.
+Reopen the isolated parents before submitting the 24-structure
+budgets to ElastNetMT.
+
 ## Receptor-only nominations — 2027-01-01
 
 The [development comparison](fkbp_receptor_nomination_sequence.md#decisions)
