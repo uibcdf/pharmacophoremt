@@ -79,3 +79,15 @@ replicas and the window outcomes were previously inspected.
 ## Decisions
 
 The benchmark is registered. The matched predictions and receiver are pending.
+
+## Supplemental four-angle control
+
+Added after the primary receiver because the restricted modal arm
+changes both the angular basis and the set of available angles.
+Use the same four Tyr and Asp quartets, six directions, two caps
+and signs as the restricted modal arm. Generate them in the
+identity basis through MolSysMT. Keep the original three-slot
+rule and apply the same receiver and geometry checks. Freeze
+the rule before executing the supplement. Its results explain
+the development comparison and do not change the primary fixture
+or promotion criterion.
