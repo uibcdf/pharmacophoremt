@@ -4,6 +4,12 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Guided elastic pocket motion — 2027-01-01
+
+[Ten milestones](fkbp_elastic_sequence.md#ten-milestones) register a test of
+an observed opening in each FKBP system under #219. Verify the source
+structures and freeze the R1 motion before evaluating the proposals.
+
 ## Predictions from complete pharmacophores — 2026-12-31
 
 [Ten decisions](fkbp_prediction_sequence.md#decisions) and
