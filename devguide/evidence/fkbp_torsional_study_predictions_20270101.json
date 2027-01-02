@@ -1,0 +1,3689 @@
+{
+  "torsions": {
+    "forecast_sha256": "9dbe52ddf0aa742515ffef4252a63d97b29ab73c4ae6fd22924e199c79f43832",
+    "parents_sha256": "7b4745fa47a83090d64c3fd67071bd6ebce71c51df582aabf87643651bb71be7",
+    "cases": {
+      "2ppp_A-R2-05ns": {
+        "artifacts": {
+          "coordinates.npz": "4a9c83028e029387262506a0bfaa517af82df9233f4c6ef2345ee71543c491e7",
+          "fixed_oh-modes.npz": "f816e3b04b8a20b1ecde978fc11c7c9a0673458b0a8d6acda1db092db052541f",
+          "fixed_oh-samples.npz": "f7bc9f8dfd218c43bdfad1cc96f1d8b48015fb63be682d9aa527873afa963414",
+          "modal-modes.npz": "d8f0bb004c6f9eaec1aa782b14d13a4ef2318d43a8770ea6f2982a9147bb234d",
+          "modal-samples.npz": "a8c244720c0c3c92155b28a5d8fca860a89f9a9b558d9db72ed3f27ec94184bc",
+          "populations.json": "893fb6b4ccb4daab8f4224011c8408d54c1ab77eeeff09e68b1d3239ddf86cb1"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                2.73994139044511,
+                1.9603885034823314,
+                2.5270084392924863
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "direct-22",
+              "tip_nm": [
+                2.216237313615034,
+                2.727783403112738,
+                2.363118914224666
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "direct-01",
+              "tip_nm": [
+                2.6015249729987797,
+                2.1577011645361774,
+                2.32243852316821
+              ],
+              "label": 0
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                2.7865009665445095,
+                2.2003208240234895,
+                2.4510351465280977
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                2.6565559559795333,
+                2.4144626097885453,
+                2.354187839007159
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "modal-13",
+              "tip_nm": [
+                2.4207092409529354,
+                2.1049329195203406,
+                2.2775285282995252
+              ],
+              "label": 0
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                2.843647835232698,
+                2.062255275111919,
+                2.571918233924239
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                2.623603652383025,
+                1.919389152373349,
+                2.4296186490146585
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                2.417647320753153,
+                2.6611268585436103,
+                2.349694904585802
+              ],
+              "label": 0
+            }
+          ]
+        }
+      },
+      "2ppp_A-R2-20ns": {
+        "artifacts": {
+          "coordinates.npz": "9b7cf7958ad8212f6fc9d30c12a0985a1fa1f9fa0455d3e07d184f5fddc6c26e",
+          "fixed_oh-modes.npz": "c22ded4ecaebc855792794eb8b9f7b63a6104de2c0b8f5bcaf290f819c38cd60",
+          "fixed_oh-samples.npz": "8dafa0b69e0ff62bd21f1b0392539463d2fe1c9f96694433314cafdf6a894cd5",
+          "modal-modes.npz": "06e5f4b65c8feff6912395d5907382c46f63274d73418abd7e3683d90d983cb6",
+          "modal-samples.npz": "c479d79aa74403fb36cdaf4286e66308c8e70959143e95cd48bc00f9bf2eab01",
+          "populations.json": "1815528dad2d209680cf9a469c66e0191f6089f9bbef2f798918854e91ccc7f2"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                2.8423983117152414,
+                2.0234359824063066,
+                2.6097533240054096
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "direct-13",
+              "tip_nm": [
+                2.8762239746035707,
+                2.036132720191678,
+                2.641171639789542
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "direct-16",
+              "tip_nm": [
+                2.8039756127892264,
+                2.5113005285621206,
+                2.499549166809446
+              ],
+              "label": 0
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-14",
+              "tip_nm": [
+                2.8829601254541855,
+                2.424865286701673,
+                2.575543079803107
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                2.7986534002764265,
+                2.51675693782444,
+                2.49634581313342
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                2.8462810142434707,
+                2.390136355012861,
+                2.5077003975967713
+              ],
+              "label": 0
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                2.6453843282695533,
+                2.6458388166614606,
+                2.4544751296667706
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                2.881582968618676,
+                2.046964092462958,
+                2.6425319848320123
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "fixed_oh-12",
+              "tip_nm": [
+                2.813996582795946,
+                2.431758484030976,
+                2.4996271285168814
+              ],
+              "label": 0
+            }
+          ]
+        }
+      },
+      "2ppp_A-R2-35ns": {
+        "artifacts": {
+          "coordinates.npz": "3fa161b02c7fcd94cad17d9589ba705e37dcf853dfecfd241133cad6ab9f0dbd",
+          "fixed_oh-modes.npz": "0cad1d49125f31c6e4cd6b60803bfc5eb17251e8ce60ceeedb836cc40d87a77c",
+          "fixed_oh-samples.npz": "0eeebfdfaed08b2ec124090a6a7d7434b15bf136652736e6a6ecf3c6c27ea723",
+          "modal-modes.npz": "2d928f3fcea3bc69518d7795c794067a916ba72db12dee0bdd461949d22e6827",
+          "modal-samples.npz": "bdb5109e3fc68433d7b11ddcb558dd2849f0284a13b5c67a32e694cf4140fa88",
+          "populations.json": "1446a10eb3ea303de0ef7d3ef98f04e0e75233e2c2e324222fb633a8e8e47308"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                2.8449787047396846,
+                1.9259994333166794,
+                2.64709788095047
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "direct-16",
+              "tip_nm": [
+                2.710593868027442,
+                2.489303907395555,
+                2.4638622474594367
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "direct-14",
+              "tip_nm": [
+                2.7450198027936525,
+                2.4048933446974248,
+                2.4359036211026326
+              ],
+              "label": 1
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-14",
+              "tip_nm": [
+                2.783805289518003,
+                2.388377517469018,
+                2.4749195986024017
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                2.7057073083238166,
+                2.49262671509357,
+                2.461009581351794
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                2.7604692054520354,
+                2.3708951165605128,
+                2.474306842810585
+              ],
+              "label": 1
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                2.6558024348846754,
+                1.9942242412787212,
+                2.4190507744992034
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                2.5810171888749323,
+                2.6305918676243194,
+                2.4150145445802043
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "fixed_oh-12",
+              "tip_nm": [
+                2.7604911343161014,
+                2.3815713174992714,
+                2.4449073758346027
+              ],
+              "label": 1
+            }
+          ]
+        }
+      },
+      "2ppp_A-R2-50ns": {
+        "artifacts": {
+          "coordinates.npz": "9ecc5d51f5e010cba44dd1bd66b2c33463122cfbd87a4b03d84dca2475189e17",
+          "fixed_oh-modes.npz": "1fa38c5fe30d68165d9939f4cdf38511dcd9c7c914a8d256117cc7d294f35d73",
+          "fixed_oh-samples.npz": "e85cea061bf96baed28b28ee86e580e059425c7936db8bf0e0d2430408a82b01",
+          "modal-modes.npz": "adb42c518950fda34394fc581e5d8792576a17beed341b86e5ed2f54a3eb8c17",
+          "modal-samples.npz": "94403ea59f27d3ecf6b138de178adf3c8e18c29caab002084566ce57d07e27c0",
+          "populations.json": "1de7fce14e6d17bad1a12e60afcf7eae972e7df93c47fc071c92e53be2143586"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-14",
+              "tip_nm": [
+                2.8794760310599616,
+                2.283602138264732,
+                2.4614420205758876
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-16",
+              "tip_nm": [
+                2.8611200329460513,
+                2.343014658057824,
+                2.4592635611294686
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-22",
+              "tip_nm": [
+                2.4995381218235204,
+                2.776538237297813,
+                2.429720474336544
+              ],
+              "label": 2
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-14",
+              "tip_nm": [
+                2.9094958411346283,
+                2.2750515913027765,
+                2.5061935131569797
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-18",
+              "tip_nm": [
+                2.8257368088804498,
+                2.269510776792628,
+                2.4129885338554242
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-17",
+              "tip_nm": [
+                2.8515309747907707,
+                2.213820701630974,
+                2.444967443731486
+              ],
+              "label": 2
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                2.9466426360158673,
+                2.1329796991516927,
+                2.587612839909551
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                2.786812302637307,
+                2.3767883198366735,
+                2.3764634799802637
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-12",
+              "tip_nm": [
+                2.874324714385973,
+                2.2957760473398023,
+                2.455445225968725
+              ],
+              "label": 2
+            }
+          ]
+        }
+      },
+      "2ppp_A-R2-65ns": {
+        "artifacts": {
+          "coordinates.npz": "ebeb98fd9f63a06d19c6c4c7a24ac18731550944f8b82a41a78fc3d31b8f56af",
+          "fixed_oh-modes.npz": "dcd9dd6171f464df3e2154154ce0cf588a18cfa5ccb0db3fbba8ddb12ee3adea",
+          "fixed_oh-samples.npz": "88e7dcdeff95455ea88dcc75745f8cd57f1a9bbd2ef991d91de936afc4d585c6",
+          "modal-modes.npz": "1de3f8b6241a742d8b456777f23e3cb3b8361be4807ae496322403e2d3b6b86c",
+          "modal-samples.npz": "b46631c6c01f0545a08949ccd6e52327ebfc9b2fce161e22111f56856ccfbfe4",
+          "populations.json": "31cee191b12c72dec63261473afd4bd4fe6a36e5202e1ae9d1dd34f7926dc452"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-11",
+              "tip_nm": [
+                2.741074886583894,
+                2.1888208349496296,
+                2.4006285007896935
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-22",
+              "tip_nm": [
+                2.381075912964666,
+                2.7857258161043177,
+                2.5059800854507728
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-12",
+              "tip_nm": [
+                2.3787899327052147,
+                2.7795330756544105,
+                2.460805847364668
+              ],
+              "label": 3
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                2.8638592334210236,
+                2.2264634473270046,
+                2.5733003698275705
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-18",
+              "tip_nm": [
+                2.6964697742882158,
+                2.338864355597162,
+                2.378530780217745
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                2.7938816442923913,
+                2.427546418773969,
+                2.5119261301193396
+              ],
+              "label": 3
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                2.690860148679625,
+                2.0420824296324622,
+                2.4119085398375333
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                2.656792054616724,
+                2.5821670881007894,
+                2.4279137595689764
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-23",
+              "tip_nm": [
+                2.3218029727435177,
+                2.728661860871002,
+                2.4089877790509417
+              ],
+              "label": 3
+            }
+          ]
+        }
+      },
+      "2ppp_A-R2-80ns": {
+        "artifacts": {
+          "coordinates.npz": "1005792cc549e2ce1637b4667c14d3812614ed74d670750bd3eb316626f42f28",
+          "fixed_oh-modes.npz": "355278a82d318b58ed57c8cdc108dce93675bf44638431d0bf205ae275e234ac",
+          "fixed_oh-samples.npz": "085a9b01122c6d17281557b37eff939fbdde925f3d70dce2bf68d2b628a30a2c",
+          "modal-modes.npz": "b9799b2db8a411ae783b66d7b8ec2d187c2b536d9c8f7e3f1d91ceae21f901e0",
+          "modal-samples.npz": "3c426993e8dde1b76e210e22d56b5385937116bf7bf1b77002778356b7974b52",
+          "populations.json": "51ebdb135c560f145a83fb7b98e76d355b4a172f43b8d9f242ba7d2876ed7df9"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                2.867666632740618,
+                2.0317018530649014,
+                2.6796492144096735
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-14",
+              "tip_nm": [
+                2.8318097171836354,
+                2.5177007202028414,
+                2.57976643309033
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-12",
+              "tip_nm": [
+                2.396970895847022,
+                2.8435301323128868,
+                2.5398893575024912
+              ],
+              "label": 3
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-14",
+              "tip_nm": [
+                2.903730096352524,
+                2.4572661549596457,
+                2.6560595891332013
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                2.8669448676809735,
+                2.4143183805997244,
+                2.5801576068573207
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                2.8275594473130163,
+                2.5203922726959567,
+                2.57064552163905
+              ],
+              "label": 3
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                2.7291812372712516,
+                2.0251461302944556,
+                2.4972420054175144
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                2.70118432192519,
+                2.7064166139952053,
+                2.572111098755817
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-15",
+              "tip_nm": [
+                2.8138159527525852,
+                1.9207742367030733,
+                2.6799158906780827
+              ],
+              "label": 3
+            }
+          ]
+        }
+      },
+      "2ppp_A-R3-05ns": {
+        "artifacts": {
+          "coordinates.npz": "2e15fcf38d0875206e70342b8459539aff204f6b6a73e2d603d8513e26dda3f2",
+          "fixed_oh-modes.npz": "f7c41a04b294f6502885d7398e93e57a1f39bdf7e8e62b522a32b9577aa62eaa",
+          "fixed_oh-samples.npz": "70e8f873b53dd0c686f033e0a55a30564ca475666ac994277fd49d0719d7b756",
+          "modal-modes.npz": "03a7d61db4f6001aad39936047f97265d05d7b66557b5dfbff32eccfdf533dff",
+          "modal-samples.npz": "e69ac3759a62ec7fdc2840e19a877259660f42c73b1afb8eeccf4da50cf07252",
+          "populations.json": "ea8aea1091fcf2863e2b587638d418d7f8935c857e151ab88b8c46594c829f3c"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-22",
+              "tip_nm": [
+                2.5078664235357553,
+                2.713774819369745,
+                2.5035249003196833
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "direct-12",
+              "tip_nm": [
+                2.4951331108022043,
+                2.70148081969062,
+                2.482363581820282
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                2.9043939577407105,
+                2.0366776468974273,
+                2.9444573378921364
+              ],
+              "label": 1
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-11",
+              "tip_nm": [
+                2.8898899918534298,
+                2.263894092153792,
+                2.729047069314161
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                2.884171010919394,
+                2.345204095917833,
+                2.730157625358509
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "modal-19",
+              "tip_nm": [
+                2.822090828712803,
+                2.298856885733958,
+                2.603535308183148
+              ],
+              "label": 1
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                2.8231241110176666,
+                2.0489717252413806,
+                2.6701836938169756
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "fixed_oh-15",
+              "tip_nm": [
+                2.8998335680486846,
+                2.1038008588282144,
+                2.8135194177218503
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                2.7617759458994104,
+                2.5011714767514595,
+                2.580291764038282
+              ],
+              "label": 1
+            }
+          ]
+        }
+      },
+      "2ppp_A-R3-20ns": {
+        "artifacts": {
+          "coordinates.npz": "63eba3a00fff99319123539ae039ee637c37fdab6b727dd4ac7598d5b9dea26c",
+          "fixed_oh-modes.npz": "7d4f8798c5a0708fab677a12456d79040170945b88bb1aefcbea8078fa516b35",
+          "fixed_oh-samples.npz": "41169e93547d451f88ca88a96a4690c5de95b7ebc76b4460fccb8773809dd726",
+          "modal-modes.npz": "b1066cbd3aa51bc9411f47c56dcfbb1ff7e60ad4c3b7f4f7108c9979f5060fe5",
+          "modal-samples.npz": "cc59fcf662cd5f3323111998185ebcad7d79f4e773760abac681616ca4df4e03",
+          "populations.json": "7465107c230b954e39e250e42ce77614a1a1ba8a0376675e2d32aae4e78498cf"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                2.799903369807768,
+                1.8878296957787368,
+                2.539525014693859
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "direct-13",
+              "tip_nm": [
+                2.773288358666256,
+                1.9170010967276263,
+                2.491556124816319
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "direct-16",
+              "tip_nm": [
+                2.75096795158323,
+                2.444928672786373,
+                2.3967426350308663
+              ],
+              "label": 0
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                2.745092628286386,
+                2.448261391565968,
+                2.3931885433372946
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "modal-18",
+              "tip_nm": [
+                2.644975617911342,
+                2.358583769594721,
+                2.3034730414652653
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                2.7996936978764055,
+                2.327963222374263,
+                2.4102919883343707
+              ],
+              "label": 0
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                2.88867425124215,
+                2.1018082761664756,
+                2.5264201975900784
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "fixed_oh-15",
+              "tip_nm": [
+                2.7947026404357307,
+                1.940979473178572,
+                2.4969003565672665
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "fixed_oh-23",
+              "tip_nm": [
+                2.311710208014289,
+                2.5895770371343745,
+                2.293506736577154
+              ],
+              "label": 0
+            }
+          ]
+        }
+      },
+      "2ppp_A-R3-35ns": {
+        "artifacts": {
+          "coordinates.npz": "9f20b2913620c1b81e1bb39de83b1701c5b1b51bb459ab26dddf5b6a52c4f0e1",
+          "fixed_oh-modes.npz": "44ab7b391baf2e0ed9b8bda540763cc74281edc49edbffbe2df9e61c6a2691c6",
+          "fixed_oh-samples.npz": "e74750a37958a5cc4bb581fea6ce885fbb934d9952290be3cc8e394c30aed15b",
+          "modal-modes.npz": "e90bfacdd1e03de0a3f97948daa7c62473336fc80cfd8f0a4b4930c53f92fc6c",
+          "modal-samples.npz": "946658fd467ce7d2219440460a9b138c50f2413bb2cce7aa78fa2f8915c7ff7b",
+          "populations.json": "79a35c7effca02fdd7167b30771e818c88cd4c0c3091a3d0f66db062c7ff40ad"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-12",
+              "tip_nm": [
+                2.3431535013671607,
+                2.7876900118328387,
+                2.472335648747337
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "direct-11",
+              "tip_nm": [
+                2.7685335073356967,
+                2.2222076852961976,
+                2.519242515010868
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "direct-22",
+              "tip_nm": [
+                2.2848526493956127,
+                2.8130441364084833,
+                2.514357307929154
+              ],
+              "label": 0
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                2.804464263257399,
+                2.418356698291356,
+                2.608774019000317
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "modal-13",
+              "tip_nm": [
+                2.684872467268689,
+                2.1634881052956083,
+                2.4466855019163907
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                2.736418907753252,
+                2.5463803022100464,
+                2.5738044819827257
+              ],
+              "label": 0
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                2.8207934118922267,
+                2.248179440941329,
+                2.587625137758841
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "fixed_oh-15",
+              "tip_nm": [
+                2.41167112585486,
+                2.7575605432230446,
+                2.464987010617128
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "fixed_oh-02",
+              "tip_nm": [
+                2.746286417943386,
+                2.2535230635413908,
+                2.4977733812794685
+              ],
+              "label": 0
+            }
+          ]
+        }
+      },
+      "2ppp_A-R3-50ns": {
+        "artifacts": {
+          "coordinates.npz": "061e445fe6cf42b27d1a15410ce2ed310783760b3518ab88e142e3d2963c2a59",
+          "fixed_oh-modes.npz": "c109e809e6806c6ff2ce238805a6d3d78e9918eed5872b653c0f4136bc27068c",
+          "fixed_oh-samples.npz": "04de18d68a2d1d73f9a0ec1e695301fc8888d25e4488d0acf5d3d99c27e9f10a",
+          "modal-modes.npz": "c7b3cb434c9e63e5af31336854bb5df61b52ca33408048db7caf330d96892cf7",
+          "modal-samples.npz": "d673ed9054b41f8d06e3a42c6e781cd0636c62b00520180864745d28680a7276",
+          "populations.json": "88b5d3a2a0d2fbfe1446663faf2f2ab47eb38de7071657bc64ad4d44b4cf980f"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                2.7604402187928585,
+                2.014542189666571,
+                2.5615340426159126
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-13",
+              "tip_nm": [
+                2.771398803781954,
+                1.972472608277705,
+                2.581137026353681
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-14",
+              "tip_nm": [
+                2.690833114773602,
+                2.5252349634000946,
+                2.4602916649636963
+              ],
+              "label": 3
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                2.7080148577403764,
+                2.4870533805444355,
+                2.436954554084145
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                2.7385544872291168,
+                2.379260012576608,
+                2.4335147680273455
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-14",
+              "tip_nm": [
+                2.7168961565183793,
+                2.4254508077922674,
+                2.4504198202331238
+              ],
+              "label": 3
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                2.6001326216211544,
+                1.9884893277667899,
+                2.4255582296137175
+              ],
+              "label": 0
+            },
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                2.5787572327605637,
+                2.6895322747816652,
+                2.482005957462771
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                2.790601435027214,
+                2.0043424641046146,
+                2.582224648305976
+              ],
+              "label": 3
+            }
+          ]
+        }
+      },
+      "2ppp_A-R3-65ns": {
+        "artifacts": {
+          "coordinates.npz": "8e7b552fa10a629df9ea11165be77d4d0a695c59c60851e0beb61c8952bdc475",
+          "fixed_oh-modes.npz": "d1f3702fe37df342f8e9e707ca2a6d3ae863a29e6a75ee341fb324cce08ae21e",
+          "fixed_oh-samples.npz": "d376a78169f75727111ae80d18c9c2938af9f2a6671bf57875e0ab85da7f7264",
+          "modal-modes.npz": "3276c26de2aed3c7b749e402c12a7f31720dc43352691d0fd72255c7048c25e0",
+          "modal-samples.npz": "3cb35f91e3a4e52961990014a878028f4db0b49f23a5258cd7a48f58fa928c7c",
+          "populations.json": "af15d7cb4a15cec30678c6c57febd7c53964bd58f498a22526aecfc3a7dc85e9"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-22",
+              "tip_nm": [
+                2.38815877747659,
+                2.7238874716973767,
+                2.4332941965045043
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "direct-12",
+              "tip_nm": [
+                2.4130285987878537,
+                2.7174715019143942,
+                2.41531745615558
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "direct-16",
+              "tip_nm": [
+                2.794480175908497,
+                2.3447067277108657,
+                2.472589441252927
+              ],
+              "label": 1
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                2.900338142597591,
+                2.1012103373765423,
+                2.6299617803355337
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                2.791886275978167,
+                2.3461143296132705,
+                2.47027660751173
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "modal-13",
+              "tip_nm": [
+                2.558301468934539,
+                2.0623732099413923,
+                2.3172946746269525
+              ],
+              "label": 1
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-14",
+              "tip_nm": [
+                2.419695828950742,
+                2.7199233331389983,
+                2.418790910534182
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                2.634764350972332,
+                2.5257039335368257,
+                2.3880473241327818
+              ],
+              "label": 1
+            },
+            {
+              "candidate": "fixed_oh-12",
+              "tip_nm": [
+                2.8230166153646463,
+                2.2967038363294376,
+                2.4765400420792627
+              ],
+              "label": 1
+            }
+          ]
+        }
+      },
+      "2ppp_A-R3-80ns": {
+        "artifacts": {
+          "coordinates.npz": "e82e966920872069a3f4bfb1254e5aa65f55c1b3a930832a8a26bfc4245d3e44",
+          "fixed_oh-modes.npz": "8c2b50203b19e8325911169010e5d5a083b211d35caa570f8cc83b551453f514",
+          "fixed_oh-samples.npz": "8875902f8a06570be61b739b897e8faa68aa38c1d6860619bd55e9862eb320ee",
+          "modal-modes.npz": "c4cb147770c3af91524bfd9b24965f63f6c332f452a955870ad874db24c141aa",
+          "modal-samples.npz": "b5740d3c32b55dd65257bbcd985cc5d06ef4073b1df156f6bf0bae9f4b7b5894",
+          "populations.json": "5822ba292ec0739efb4e22113e6a60f5ba7273af002f761be003815e4bd5c2e7"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                2.8034002651945227,
+                2.061134796690546,
+                2.479456987606092
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-16",
+              "tip_nm": [
+                2.725829152707298,
+                2.4995002617867454,
+                2.3436225128727095
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-12",
+              "tip_nm": [
+                2.283815984921628,
+                2.818726257422836,
+                2.4055755688521514
+              ],
+              "label": 2
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                2.784306819426684,
+                2.386809719347693,
+                2.3656709642863403
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                2.7188207164025164,
+                2.5049641284189637,
+                2.3406676604602743
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-14",
+              "tip_nm": [
+                2.705691299097668,
+                2.4579865428737877,
+                2.331625244725701
+              ],
+              "label": 2
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-15",
+              "tip_nm": [
+                2.777966944537526,
+                2.0229976452975458,
+                2.467756229428855
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                2.551455307829935,
+                2.658703201988529,
+                2.3287286013527773
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                2.614237805863023,
+                2.0935709072688518,
+                2.325945171736768
+              ],
+              "label": 2
+            }
+          ]
+        }
+      },
+      "3kz7_A-R2-05ns": {
+        "artifacts": {
+          "coordinates.npz": "7613aa6e4b8e953ec4dd95cf0cc9cc3dabda58c4912cc7200b0cd86eef66c988",
+          "fixed_oh-modes.npz": "81b2e1cb8e65d8082ddce05b78cd8dca20efadb14a0953cf0449baf284ad939d",
+          "fixed_oh-samples.npz": "a338c074467d872223705f9b0511381738af8230727d7230634d5b1cb6e51150",
+          "modal-modes.npz": "4e82af7ef224b883e8a2fd748dcf265fa4d443291e2d5ca475c028ee58e7601f",
+          "modal-samples.npz": "72055d7256c8aa19c8728d77de85d3c8448a2f14350b4ec4684b08e7bface5bc",
+          "populations.json": "dd23e9794fda3f86e50bf7d970d03383ba28240c999218bc3fa70502b16ba502"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                4.1707811617054436,
+                2.11939053029414,
+                3.134889869386028
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-13",
+              "tip_nm": [
+                4.1497190059390325,
+                2.0667644097434814,
+                3.0970298643962204
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-12",
+              "tip_nm": [
+                3.7423386058234898,
+                2.6215761627133567,
+                3.7380748686226837
+              ],
+              "label": 3
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-23",
+              "tip_nm": [
+                4.146327107330409,
+                2.0996344180981787,
+                3.1575847125029197
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-17",
+              "tip_nm": [
+                4.021693108974921,
+                1.983160559433226,
+                3.124458997595771
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                3.8550424036811095,
+                2.727556965514472,
+                3.7071563829351097
+              ],
+              "label": 3
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-15",
+              "tip_nm": [
+                4.127184455562978,
+                2.0530354749487554,
+                3.1143212780606544
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                4.083383837644174,
+                2.1172364612814065,
+                3.3496256887844043
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                4.239870707867812,
+                2.1715451049647694,
+                3.1788398635566515
+              ],
+              "label": 3
+            }
+          ]
+        }
+      },
+      "3kz7_A-R2-20ns": {
+        "artifacts": {
+          "coordinates.npz": "7146776858530dcc7c860a28648e2acf91a2cc27404de70289ed424bbb6389b0",
+          "fixed_oh-modes.npz": "86b8a87ffd3318e79c530d655f481eb2fdba3b66e1f6f10f11de0be7f802b405",
+          "fixed_oh-samples.npz": "fb40448cb1088034c83b98b6ab194797a2350dadfb0019f1b0c4d2d9ae6130a4",
+          "modal-modes.npz": "6ac52d2444eaf0de789f2f94650a9c4e49573c8fe6ec1dce402fa5154076bafc",
+          "modal-samples.npz": "c4d5b1322d25c514d8b1a698839fed69b083c0f4073a84b147a26349a761e152",
+          "populations.json": "8a1cbe356ca83cc854c3c20406b311834554c505cc9852f54481ca54bb22d834"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-12",
+              "tip_nm": [
+                3.67473586647631,
+                2.6721929613498405,
+                3.7650473506138034
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-16",
+              "tip_nm": [
+                3.6785508958642934,
+                2.227400991714436,
+                3.580579900546176
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-11",
+              "tip_nm": [
+                3.8994714005439635,
+                2.1186089993814146,
+                3.420085137624156
+              ],
+              "label": 2
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                3.6627207292723774,
+                2.071267557108182,
+                3.3911219993400086
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                3.6783733783694195,
+                2.227589536810314,
+                3.580750657932364
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-22",
+              "tip_nm": [
+                3.754460186585293,
+                2.190022883949254,
+                3.5362191605780002
+              ],
+              "label": 2
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                3.9741792481337956,
+                2.0926651088379673,
+                3.2922304366479898
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                3.668412779350697,
+                1.9994493684667023,
+                3.25696593371167
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-14",
+              "tip_nm": [
+                3.7318568676728,
+                2.7059667638341396,
+                3.7610428221097583
+              ],
+              "label": 2
+            }
+          ]
+        }
+      },
+      "3kz7_A-R2-35ns": {
+        "artifacts": {
+          "coordinates.npz": "b36b0aec07099ae164be46b6e4e71b1a3ea9fe946ef24c870b38a9df289dc36b",
+          "fixed_oh-modes.npz": "a39c6c4bd5d94c3ba9fd0d4333980d4da3a1b7862490ad1b867c576e4d6c16e5",
+          "fixed_oh-samples.npz": "20a8e15379d4ebaeb94db411b106ddab3d6d01f2152e9cabbd3b899959226494",
+          "modal-modes.npz": "a3f3268f4f7a1afb308bd102d09c2b26b2f5eda4c59bfb290960f29fcc658066",
+          "modal-samples.npz": "b172ffcb54d580bd4c2e042211fae9dc60e57ae35e84763094958238a32bee30",
+          "populations.json": "3de556a128ee47e5fdb609ac76f294ba41f9d091dbdc5019ad8090fe3a44d616"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                4.0225937525053945,
+                2.053129488990529,
+                3.0757387184332896
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-17",
+              "tip_nm": [
+                4.150591877175256,
+                2.298290113634857,
+                3.4052158420756142
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-12",
+              "tip_nm": [
+                3.683078798811938,
+                2.6601574611425645,
+                3.7609232085788142
+              ],
+              "label": 2
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-18",
+              "tip_nm": [
+                3.871072289784698,
+                2.0650544769380383,
+                3.370300493979643
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-13",
+              "tip_nm": [
+                4.150887006208562,
+                2.2978632852471237,
+                3.4043950181218747
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                3.7884434646031746,
+                2.166711915981332,
+                3.5385033957450847
+              ],
+              "label": 2
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                3.8453375931504574,
+                2.0414951315150227,
+                3.335062868927369
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-16",
+              "tip_nm": [
+                4.018536091623653,
+                2.1223779657265345,
+                3.3401514109827737
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-13",
+              "tip_nm": [
+                4.134322801183623,
+                2.2934507487827775,
+                3.4322173166712258
+              ],
+              "label": 2
+            }
+          ]
+        }
+      },
+      "3kz7_A-R2-50ns": {
+        "artifacts": {
+          "coordinates.npz": "83f4d80da23e4428ddd1164bff609e93f34c1a8fc10a7ee906e1736faf5e7657",
+          "fixed_oh-modes.npz": "0a20156a83e37d8a4cc6071a013023213f8cef3c24b3f53ab1beaf6c734506dd",
+          "fixed_oh-samples.npz": "6b122d6a7b28b64a430623eeaf9b05fa442d0bae092c79e490ebabbd85b8b12a",
+          "modal-modes.npz": "bdc97bd55fa0726bebdb0e1b67815ab88a13a331e6690d3d463c8c03ec7cb8e3",
+          "modal-samples.npz": "af0e0129639e90654f4a673ebb8ed3c09411c96e5e24006acc6817d1d38c24a4",
+          "populations.json": "76de7b88cbc3ed50b67a8542f03ba21b63b331276c76ea1582756f25741ad87c"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-12",
+              "tip_nm": [
+                3.7657106299823644,
+                2.7012232163921452,
+                3.7727833521061855
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-17",
+              "tip_nm": [
+                4.188651820061034,
+                2.25779276489008,
+                3.401147231791386
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-22",
+              "tip_nm": [
+                3.763580287971619,
+                2.7288212645492123,
+                3.763384899385645
+              ],
+              "label": 2
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                3.863178845049455,
+                2.0163173687517166,
+                3.355039102075191
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-22",
+              "tip_nm": [
+                3.7095070338723595,
+                1.9595776965935618,
+                3.2910220387081703
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-13",
+              "tip_nm": [
+                4.189102731705956,
+                2.259695611803879,
+                3.402546119876933
+              ],
+              "label": 2
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                4.14314862697616,
+                2.1278184258803403,
+                3.23648554982477
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                3.900268541615933,
+                2.002988375544385,
+                3.3125899685190148
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-14",
+              "tip_nm": [
+                3.832701347015564,
+                2.715399026873495,
+                3.7580624721973646
+              ],
+              "label": 2
+            }
+          ]
+        }
+      },
+      "3kz7_A-R2-65ns": {
+        "artifacts": {
+          "coordinates.npz": "3f9c0398ec28572737b8a247df5461cdcd1f5b421dd8744aabe952a0642c0a5e",
+          "fixed_oh-modes.npz": "40ff48a6252b7d21cf744eed84628bdea378a1931a5fbad66e3b8f57dd8cfe98",
+          "fixed_oh-samples.npz": "b9190e91659d4aa55a17f08633793e17234ed38ad4ccfaee9e9f253dab70240b",
+          "modal-modes.npz": "1ab8c1cd9a9c4f5a83533a38897740d4ffc172d6c11f10b50fa12a49a73fe236",
+          "modal-samples.npz": "c5db239bcc53507c915c1e5c16ec37e884c283c63f0d9cb9ff9cf8c319efcc8e",
+          "populations.json": "739dad8c9b080798d340b048e14f40f1169d69635228885cb90deacfdc2df4fb"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                3.960460837830848,
+                2.0435743203821892,
+                3.281269382119671
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-13",
+              "tip_nm": [
+                3.976268160097587,
+                1.9931951878138312,
+                3.22346930306816
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-14",
+              "tip_nm": [
+                3.8086311624515394,
+                2.1379126100672576,
+                3.612677374824642
+              ],
+              "label": 3
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                3.7926394023025103,
+                2.0674180397077038,
+                3.5561990553725713
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-17",
+              "tip_nm": [
+                3.900217050780997,
+                2.0336388970047663,
+                3.470842521578312
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-14",
+              "tip_nm": [
+                3.863654901240594,
+                2.1086030715900628,
+                3.5984370107573915
+              ],
+              "label": 3
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                3.8173942362251694,
+                2.0054972003748097,
+                3.4335639048025843
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-12",
+              "tip_nm": [
+                3.8134388996035593,
+                2.1225229132979133,
+                3.595771034909295
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                3.8929216876251953,
+                2.267989109859828,
+                3.6829177148808108
+              ],
+              "label": 3
+            }
+          ]
+        }
+      },
+      "3kz7_A-R2-80ns": {
+        "artifacts": {
+          "coordinates.npz": "bfd74a7ed16159351181953ac032b5feb06e3091697bcd84b9b69874a3a96147",
+          "fixed_oh-modes.npz": "37ccd41c78a83c76f89b0857dbf734c43b6b9b99ab57759b5ded94a289bafb3c",
+          "fixed_oh-samples.npz": "92df6b1f84846404c47e6d6435c107f51f79fc776e6a6261cb4983409c3f93b1",
+          "modal-modes.npz": "3bb34ac8dd471434dbe172b1cfad4e5e3a1da44aebe25a7872b0c82ca6fa4015",
+          "modal-samples.npz": "c8af9e8bd2348a33c7858ef698877d9a584a2b15420a2661d4f387eb3cf2fc2b",
+          "populations.json": "d274647f9f162a1667a33d685003d233a64f417a6ec0b6e347bb7b9336be8d36"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-13",
+              "tip_nm": [
+                4.013853885815579,
+                2.0324307928144947,
+                3.2450523882907096
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                4.026616842434839,
+                2.007099994680805,
+                3.2341866757236777
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-22",
+              "tip_nm": [
+                3.5957682388081595,
+                2.619029473168564,
+                3.753735052024736
+              ],
+              "label": 3
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                3.883932868949997,
+                2.0675045335498856,
+                3.4233531230214145
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-14",
+              "tip_nm": [
+                3.8150817638467243,
+                2.083275136354466,
+                3.472585722956373
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-15",
+              "tip_nm": [
+                4.200775012022129,
+                2.4239356690263154,
+                3.50849976640182
+              ],
+              "label": 3
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-23",
+              "tip_nm": [
+                4.1622906429162585,
+                2.2372318940257934,
+                3.3758985162918513
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-14",
+              "tip_nm": [
+                4.001676022539983,
+                2.137150533474323,
+                3.453383922237591
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                3.7415361747283336,
+                2.313371773511468,
+                3.701249037072678
+              ],
+              "label": 3
+            }
+          ]
+        }
+      },
+      "3kz7_A-R3-05ns": {
+        "artifacts": {
+          "coordinates.npz": "40306b52251ebd73007340ba4f9ab0c4f7cf5e4b910b909515ae3e5f2694c864",
+          "fixed_oh-modes.npz": "ddc785bac1136dab6540e48f79ee8c673027154119af876a846bd0c3b4dd0c0b",
+          "fixed_oh-samples.npz": "315190d0ea771dcaec97149b0bf0316b4770bbad0ac2802951af21f75d2586a0",
+          "modal-modes.npz": "2ef87fcef82e84283df50c7bd1de73021ce2ac35565aea81126b6443ea7ea289",
+          "modal-samples.npz": "d6a680aa88bed6d19b41c7647fb9c0a65a0e82ed6e9e5bb4a8280888fa451318",
+          "populations.json": "fd980af8630236ddd282a108db5b9c176013ef8ee9aa3c953830b21ed4769e79"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                4.034549914689977,
+                2.027743505536056,
+                3.051901013405288
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-13",
+              "tip_nm": [
+                4.013640259447533,
+                2.031608380398595,
+                3.0899020853100865
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-11",
+              "tip_nm": [
+                4.028414616780294,
+                2.1660012159391417,
+                3.4221541215862596
+              ],
+              "label": 3
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                3.835978159711956,
+                2.060465084659153,
+                3.3589669611898727
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                3.785358808033412,
+                2.181814253379223,
+                3.537937910547767
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-13",
+              "tip_nm": [
+                4.154784645535237,
+                2.313597009491304,
+                3.4621643422384465
+              ],
+              "label": 3
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                4.114601184402106,
+                2.171805541339488,
+                3.319837092523584
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-15",
+              "tip_nm": [
+                4.018640503385424,
+                2.0341320091696686,
+                3.0881652843397305
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                3.7727487935380397,
+                2.4094091091648395,
+                3.7069742648627924
+              ],
+              "label": 3
+            }
+          ]
+        }
+      },
+      "3kz7_A-R3-20ns": {
+        "artifacts": {
+          "coordinates.npz": "2b56682e08653aee0daf94dfdeaeff1cb954aeec59eb848e8b998b26145610f5",
+          "fixed_oh-modes.npz": "45397ccd7193f5189ce23bbce7353753bb6bb5b37dd633871337ec5394b6ea40",
+          "fixed_oh-samples.npz": "d22faa6ada9996fd37dcc49e88ced2a3c9a7e470fecaa49861964212042335ee",
+          "modal-modes.npz": "83481ea2a39df40d71bdda3b5fc6dd294b567fb4142d364cef880e6edd11da6f",
+          "modal-samples.npz": "ff01e6a105d657ebbeb5fd4f333213fc4afefcd854a3619253162b9ff8faef85",
+          "populations.json": "730aedf5ca5f7bcfee75e659ac750421f3d3842719ffff99be3ecba6ec59d3f6"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-11",
+              "tip_nm": [
+                4.048985479995551,
+                2.1883842607056563,
+                3.422193878631642
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                4.0171450479077535,
+                2.0289872636377084,
+                3.1049703702602924
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-12",
+              "tip_nm": [
+                3.757898452904832,
+                2.7538533166106016,
+                3.751729271278757
+              ],
+              "label": 2
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                3.8514529046818673,
+                2.065522617100941,
+                3.3789237978415154
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-13",
+              "tip_nm": [
+                4.1616899508317395,
+                2.289517171841465,
+                3.3990620872570796
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                3.812042948248656,
+                2.232466040609679,
+                3.5860471658008732
+              ],
+              "label": 2
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                4.106990893787066,
+                2.163997754230131,
+                3.299867183654555
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-15",
+              "tip_nm": [
+                4.016653742812144,
+                2.040785005323328,
+                3.1393459050002965
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-03",
+              "tip_nm": [
+                4.042434091567889,
+                2.1973896880991113,
+                3.433526557696807
+              ],
+              "label": 2
+            }
+          ]
+        }
+      },
+      "3kz7_A-R3-35ns": {
+        "artifacts": {
+          "coordinates.npz": "aed53338027dc8a4f2afdc74e0307f571bdb35a6036c93e120b506bb2f9d1c80",
+          "fixed_oh-modes.npz": "f3d7094c4b3f32507b58836ccd16e044f6c623d702049077e2ae101e2a89686b",
+          "fixed_oh-samples.npz": "d0dc07ffeb7044d576fb76c7044947bf66a267549b5d57b4a63feba365ed12c3",
+          "modal-modes.npz": "d653bbac201ef5e537b4debc4c96447211812bc27aee23c805720fd8d3c01b93",
+          "modal-samples.npz": "07b70c0fd5db028844a071d39384028d9976928075d6d238894e76816c01678e",
+          "populations.json": "14aafa7add7a4e48cedcd127f46dc8f77ef1388a55e5016adb4579239e00a8ab"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                3.9836104123559477,
+                2.044787862470319,
+                3.26557040502077
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-13",
+              "tip_nm": [
+                4.0040684499212915,
+                1.9878997731756254,
+                3.15575852801481
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "direct-22",
+              "tip_nm": [
+                3.6079054433855644,
+                2.4999446932481804,
+                3.7837004911359977
+              ],
+              "label": 3
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                3.8620967222225335,
+                1.9671905962385337,
+                3.3607349824734403
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-22",
+              "tip_nm": [
+                3.846501890673739,
+                2.008749392015846,
+                3.429326094823821
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                3.8056578351789243,
+                2.005113096624586,
+                3.4552648899233804
+              ],
+              "label": 3
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                4.0734794155497935,
+                2.1360592756140093,
+                3.378071518071472
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-20",
+              "tip_nm": [
+                3.7039231788121914,
+                2.35589332657541,
+                3.721837332777943
+              ],
+              "label": 3
+            },
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                3.8588407212092175,
+                1.9460006365150453,
+                3.2582549817484208
+              ],
+              "label": 3
+            }
+          ]
+        }
+      },
+      "3kz7_A-R3-50ns": {
+        "artifacts": {
+          "coordinates.npz": "22eeb637b9ab29f1c6b2e4a9657ccadeb7c9c8876c4cf91cfd7a2ed2b5659ed3",
+          "fixed_oh-modes.npz": "b0e6dbb3c844245b10c4898f5dde87d8cd4fbf9402bcedde844945f309ce6b9a",
+          "fixed_oh-samples.npz": "d2f9b9bf597b0725d04e857aff564f2f3d6e61e4d99adb6592170c82021cecda",
+          "modal-modes.npz": "2b0b63cc2e02ec8987fe122f134c18715ddf239c8358235765562184945b6362",
+          "modal-samples.npz": "85e61115e85a74a696687155aaa993498bf57844d40890e416c6a4dba541c0ed",
+          "populations.json": "5b205dc24f43ba7b9d1f376bbcbf21981b605b8d1bc406571c44bbc04635fe66"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-16",
+              "tip_nm": [
+                3.743936433910925,
+                2.227553925210512,
+                3.575528183689489
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-14",
+              "tip_nm": [
+                3.767260409090933,
+                2.1783505540613604,
+                3.5334431721358595
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-13",
+              "tip_nm": [
+                3.9675801547097596,
+                2.0672087637043064,
+                3.198607900576982
+              ],
+              "label": 2
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                3.7593587370777524,
+                2.121311428263966,
+                3.45407719186454
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                3.745712655210117,
+                2.233073320836572,
+                3.5800912371106914
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-22",
+              "tip_nm": [
+                3.829319837663012,
+                2.2277574858088243,
+                3.5566911418002336
+              ],
+              "label": 2
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                3.7704916350618047,
+                2.038848447829,
+                3.30916422695616
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                4.078977574621314,
+                2.176625768684442,
+                3.3139386798687105
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-12",
+              "tip_nm": [
+                3.758229564541068,
+                2.2003949837307326,
+                3.5574702694028124
+              ],
+              "label": 2
+            }
+          ]
+        }
+      },
+      "3kz7_A-R3-65ns": {
+        "artifacts": {
+          "coordinates.npz": "ed6c2b52edb37ed0ed5137015108c45df415493a63830d0d620e56ba74da46e7",
+          "fixed_oh-modes.npz": "4cc7d173f28b243417d8b0d159e2b3f50f3c4d479387d0ad6a37e83796f15c18",
+          "fixed_oh-samples.npz": "46e5d5b8ba4eb0950f2e3bb22ecf15057432c67458d43ad463ed722fcc0b3939",
+          "modal-modes.npz": "213b7f016d8318ad5cdae341c71ae778404ffb9b7e0fc433b96f06bffd158dc7",
+          "modal-samples.npz": "fa6c9a9930a1154ba2133214a1f4b5e6363ae27f279a1d8b7839ed2980905688",
+          "populations.json": "c5630be4c859c9cbd512b29756be54a693a3053f9cd08443910a6cbb3d9b68d3"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-16",
+              "tip_nm": [
+                3.6123402184039666,
+                2.2110465305033844,
+                3.511808717084161
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-10",
+              "tip_nm": [
+                3.6975381690777125,
+                2.428869753636234,
+                3.645884773142802
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-13",
+              "tip_nm": [
+                3.925462104234806,
+                2.036882912951463,
+                3.183185354593736
+              ],
+              "label": 2
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-14",
+              "tip_nm": [
+                3.595367566786262,
+                2.0686564314830873,
+                3.344364779306379
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                3.612264582096033,
+                2.2250443625890464,
+                3.523363254902246
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                3.6576948919719534,
+                2.1579469389552277,
+                3.4640140791882756
+              ],
+              "label": 2
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                3.804159283680009,
+                2.0036929170270836,
+                3.201415617455058
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                4.060443444861501,
+                2.124482496465652,
+                3.209299977251482
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-02",
+              "tip_nm": [
+                3.696373024451649,
+                2.4207535211951177,
+                3.647036786117933
+              ],
+              "label": 2
+            }
+          ]
+        }
+      },
+      "3kz7_A-R3-80ns": {
+        "artifacts": {
+          "coordinates.npz": "b041dc095387436b0e528e1c1875c10cce70d2459b1fe6cc6185b55fd664f77d",
+          "fixed_oh-modes.npz": "aea07691026a4a3dee958657b20882c1fc7557a35332912d6ef752ae084dc87c",
+          "fixed_oh-samples.npz": "a68cb80991d92b57d3d80cda0b1132e0c3028b545e9eae7ea5c23481b6572769",
+          "modal-modes.npz": "58be05269b3c64d27fb0f8e6ccb0f5f8f34d3646763fc5f2d8ae8e6d518a51ce",
+          "modal-samples.npz": "f38435ea89d5c10018d118ed435486776667caa51c004dd55b0eb7ea92ca4a10",
+          "populations.json": "7aadcd504f8106aba705991cb1cdb84a0a1346ea80f8024c45d7c2070dacc85f"
+        },
+        "slots": {
+          "direct": [
+            {
+              "candidate": "direct-23",
+              "tip_nm": [
+                3.9163946940361494,
+                2.062657260805909,
+                3.1603708556577756
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-13",
+              "tip_nm": [
+                3.9133415992452436,
+                2.0440950645563607,
+                3.140746008712288
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "direct-14",
+              "tip_nm": [
+                3.6740245550255826,
+                2.281357430403619,
+                3.5694663181844026
+              ],
+              "label": 2
+            }
+          ],
+          "modal": [
+            {
+              "candidate": "modal-16",
+              "tip_nm": [
+                3.7121650555191987,
+                2.1372765263149027,
+                3.4536527277479854
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-12",
+              "tip_nm": [
+                3.6827305749812824,
+                2.256873146451285,
+                3.568912634925185
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "modal-18",
+              "tip_nm": [
+                3.847831056748397,
+                2.314698148882926,
+                3.5657089613967945
+              ],
+              "label": 2
+            }
+          ],
+          "fixed_oh": [
+            {
+              "candidate": "fixed_oh-22",
+              "tip_nm": [
+                3.7091334130256723,
+                2.0261575722277314,
+                3.234952918272505
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-21",
+              "tip_nm": [
+                4.022979571360498,
+                2.1410142504250858,
+                3.2569905543654007
+              ],
+              "label": 2
+            },
+            {
+              "candidate": "fixed_oh-15",
+              "tip_nm": [
+                3.8836685476274218,
+                2.0386973286896786,
+                3.1623047543243876
+              ],
+              "label": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "library_receipt_sha256": "51c8e670aaf74449cce9cb2141efbb18be529ede959a11625081964304e3c568",
+  "cases": {
+    "2ppp_A-R2-05ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            2.3768844034494823,
+            2.664708996523384,
+            3.6185889062301664
+          ],
+          "label": 0
+        },
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            2.4944147291774987,
+            2.3066531491014395,
+            2.2647682258536608
+          ],
+          "label": 0
+        },
+        {
+          "candidate": "library-19",
+          "tip_nm": [
+            1.8846445337078577,
+            2.9481867802673256,
+            2.9994046052401773
+          ],
+          "label": 0
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            2.4944147291774987,
+            2.3066531491014395,
+            2.2647682258536608
+          ],
+          "label": 0
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            2.3768844034494823,
+            2.664708996523384,
+            3.6185889062301664
+          ],
+          "label": 0
+        },
+        {
+          "candidate": "library-12",
+          "tip_nm": [
+            2.195401551929363,
+            2.427943806059663,
+            3.723795374139268
+          ],
+          "label": 0
+        }
+      ]
+    },
+    "2ppp_A-R2-20ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-03",
+          "tip_nm": [
+            2.6596487923230097,
+            2.425847481095399,
+            2.370534014049426
+          ],
+          "label": 0
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-03",
+          "tip_nm": [
+            2.6596487923230097,
+            2.425847481095399,
+            2.370534014049426
+          ],
+          "label": 0
+        }
+      ]
+    },
+    "2ppp_A-R2-35ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-11",
+          "tip_nm": [
+            2.241069027094991,
+            2.306455866959831,
+            3.730211077064955
+          ],
+          "label": 1
+        },
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            2.5933349988827623,
+            2.3776018529105842,
+            2.326530117711899
+          ],
+          "label": 1
+        },
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            2.859688593002241,
+            1.9432651037644937,
+            2.695033434944989
+          ],
+          "label": 1
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            2.859688593002241,
+            1.9432651037644937,
+            2.695033434944989
+          ],
+          "label": 1
+        },
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            2.5933349988827623,
+            2.3776018529105842,
+            2.326530117711899
+          ],
+          "label": 1
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            2.3392065906163615,
+            2.5428681408176175,
+            3.6757098939879675
+          ],
+          "label": 1
+        }
+      ]
+    },
+    "2ppp_A-R2-50ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-14",
+          "tip_nm": [
+            2.40401905174049,
+            2.282133096250533,
+            3.6728338664840896
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            2.707966454612845,
+            2.3126587753984227,
+            2.312866372111276
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-01",
+          "tip_nm": [
+            2.7678447128359043,
+            1.7701691211294095,
+            2.668205937399715
+          ],
+          "label": 2
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            2.707966454612845,
+            2.3126587753984227,
+            2.312866372111276
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-01",
+          "tip_nm": [
+            2.7678447128359043,
+            1.7701691211294095,
+            2.668205937399715
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            2.4689175932317236,
+            2.581797748751088,
+            3.5997010081317775
+          ],
+          "label": 2
+        }
+      ]
+    },
+    "2ppp_A-R2-65ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-03",
+          "tip_nm": [
+            2.6631331893303627,
+            2.3493711825475674,
+            2.354462561095507
+          ],
+          "label": 3
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-03",
+          "tip_nm": [
+            2.6631331893303627,
+            2.3493711825475674,
+            2.354462561095507
+          ],
+          "label": 3
+        }
+      ]
+    },
+    "2ppp_A-R2-80ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-12",
+          "tip_nm": [
+            2.0915986336394177,
+            2.2903020957982934,
+            3.693055846879224
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            2.6991697817816105,
+            2.4373980067909797,
+            2.4229117736709376
+          ],
+          "label": 3
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            2.6991697817816105,
+            2.4373980067909797,
+            2.4229117736709376
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-12",
+          "tip_nm": [
+            2.0915986336394177,
+            2.2903020957982934,
+            3.693055846879224
+          ],
+          "label": 3
+        }
+      ]
+    },
+    "2ppp_A-R3-05ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            2.796880007069785,
+            2.3192160850243786,
+            2.569778290871416
+          ],
+          "label": 1
+        },
+        {
+          "candidate": "library-02",
+          "tip_nm": [
+            2.852851413474782,
+            1.9396200272694997,
+            2.867842574674881
+          ],
+          "label": 1
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            2.796880007069785,
+            2.3192160850243786,
+            2.569778290871416
+          ],
+          "label": 1
+        },
+        {
+          "candidate": "library-02",
+          "tip_nm": [
+            2.852851413474782,
+            1.9396200272694997,
+            2.867842574674881
+          ],
+          "label": 1
+        }
+      ]
+    },
+    "2ppp_A-R3-20ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-13",
+          "tip_nm": [
+            2.319404012085745,
+            2.310347584336053,
+            3.6691148066579364
+          ],
+          "label": 0
+        },
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            2.599405818071769,
+            2.3471924043248684,
+            2.2789690124370727
+          ],
+          "label": 0
+        },
+        {
+          "candidate": "library-17",
+          "tip_nm": [
+            2.2914467126114895,
+            2.979696763494019,
+            3.0183731074860196
+          ],
+          "label": 0
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            2.599405818071769,
+            2.3471924043248684,
+            2.2789690124370727
+          ],
+          "label": 0
+        },
+        {
+          "candidate": "library-13",
+          "tip_nm": [
+            2.319404012085745,
+            2.310347584336053,
+            3.6691148066579364
+          ],
+          "label": 0
+        },
+        {
+          "candidate": "library-17",
+          "tip_nm": [
+            2.2914467126114895,
+            2.979696763494019,
+            3.0183731074860196
+          ],
+          "label": 0
+        }
+      ]
+    },
+    "2ppp_A-R3-35ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            2.677296220703786,
+            2.3833810757396496,
+            2.438344974307831
+          ],
+          "label": 0
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            2.1152079886766484,
+            2.279554206341326,
+            3.7196358488089354
+          ],
+          "label": 0
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            2.677296220703786,
+            2.3833810757396496,
+            2.438344974307831
+          ],
+          "label": 0
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            2.1152079886766484,
+            2.279554206341326,
+            3.7196358488089354
+          ],
+          "label": 0
+        }
+      ]
+    },
+    "2ppp_A-R3-50ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-01",
+          "tip_nm": [
+            2.545674135174915,
+            2.3982562018821234,
+            2.3372965865907984
+          ],
+          "label": 0
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            2.1349124159595765,
+            2.4049607307569225,
+            3.7034727147224906
+          ],
+          "label": 3
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-01",
+          "tip_nm": [
+            2.545674135174915,
+            2.3982562018821234,
+            2.3372965865907984
+          ],
+          "label": 0
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            2.1349124159595765,
+            2.4049607307569225,
+            3.7034727147224906
+          ],
+          "label": 3
+        }
+      ]
+    },
+    "2ppp_A-R3-65ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-14",
+          "tip_nm": [
+            2.432886429503869,
+            2.507990595687692,
+            3.6770195110211263
+          ],
+          "label": 1
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            2.3248829811215184,
+            2.2321818629323307,
+            3.7326857839788925
+          ],
+          "label": 1
+        },
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            2.6466852127340164,
+            2.2579775992994997,
+            2.3394688942129136
+          ],
+          "label": 1
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            2.6466852127340164,
+            2.2579775992994997,
+            2.3394688942129136
+          ],
+          "label": 1
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            2.3248829811215184,
+            2.2321818629323307,
+            3.7326857839788925
+          ],
+          "label": 1
+        },
+        {
+          "candidate": "library-14",
+          "tip_nm": [
+            2.432886429503869,
+            2.507990595687692,
+            3.6770195110211263
+          ],
+          "label": 1
+        }
+      ]
+    },
+    "2ppp_A-R3-80ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            2.5965863409284613,
+            2.7160752331183122,
+            3.504545977513471
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-13",
+          "tip_nm": [
+            2.4667444229999878,
+            2.494006533080387,
+            3.6337869325242176
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-02",
+          "tip_nm": [
+            2.5445535031966533,
+            2.412288065053999,
+            2.2551741769428277
+          ],
+          "label": 2
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-02",
+          "tip_nm": [
+            2.5445535031966533,
+            2.412288065053999,
+            2.2551741769428277
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            2.5965863409284613,
+            2.7160752331183122,
+            3.504545977513471
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-13",
+          "tip_nm": [
+            2.4667444229999878,
+            2.494006533080387,
+            3.6337869325242176
+          ],
+          "label": 2
+        }
+      ]
+    },
+    "3kz7_A-R2-05ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-02",
+          "tip_nm": [
+            4.172751449086186,
+            2.275011509259181,
+            3.434604080152926
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-11",
+          "tip_nm": [
+            3.2369746413535383,
+            2.1321065594546487,
+            2.7646131576314534
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-01",
+          "tip_nm": [
+            4.10071819023703,
+            2.3231252269980454,
+            3.534070659301656
+          ],
+          "label": 3
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-01",
+          "tip_nm": [
+            4.10071819023703,
+            2.3231252269980454,
+            3.534070659301656
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-02",
+          "tip_nm": [
+            4.172751449086186,
+            2.275011509259181,
+            3.434604080152926
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            3.345496017790763,
+            2.20423691304187,
+            2.539915364694777
+          ],
+          "label": 3
+        }
+      ]
+    },
+    "3kz7_A-R2-20ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-19",
+          "tip_nm": [
+            3.4910466826799755,
+            2.8796291558122236,
+            3.721937156472497
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-03",
+          "tip_nm": [
+            3.8888535710743692,
+            2.2576940094696876,
+            3.5712587360899253
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            3.9029744366367156,
+            2.277414777823552,
+            3.5804202096981093
+          ],
+          "label": 2
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-03",
+          "tip_nm": [
+            3.8888535710743692,
+            2.2576940094696876,
+            3.5712587360899253
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            3.9029744366367156,
+            2.277414777823552,
+            3.5804202096981093
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-19",
+          "tip_nm": [
+            3.4910466826799755,
+            2.8796291558122236,
+            3.721937156472497
+          ],
+          "label": 2
+        }
+      ]
+    },
+    "3kz7_A-R2-35ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            4.00087251595758,
+            2.24315063851483,
+            3.508252869180784
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-14",
+          "tip_nm": [
+            3.1524833192214556,
+            2.3057527775496025,
+            2.661947208256719
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            3.9823056850923604,
+            2.2719950727308182,
+            3.545152432123099
+          ],
+          "label": 2
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            4.00087251595758,
+            2.24315063851483,
+            3.508252869180784
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            3.9823056850923604,
+            2.2719950727308182,
+            3.545152432123099
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-14",
+          "tip_nm": [
+            3.1524833192214556,
+            2.3057527775496025,
+            2.661947208256719
+          ],
+          "label": 2
+        }
+      ]
+    },
+    "3kz7_A-R2-50ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            3.3048723260146833,
+            2.224065133465501,
+            2.5707257348730326
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            4.039348091374438,
+            2.2827347145126105,
+            3.5623251831683866
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-13",
+          "tip_nm": [
+            3.1413400350431764,
+            2.1805778207604267,
+            2.8222873385449807
+          ],
+          "label": 2
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-03",
+          "tip_nm": [
+            4.0593008813210805,
+            2.3071449806437108,
+            3.563513725417411
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            4.039348091374438,
+            2.2827347145126105,
+            3.5623251831683866
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            3.3048723260146833,
+            2.224065133465501,
+            2.5707257348730326
+          ],
+          "label": 2
+        }
+      ]
+    },
+    "3kz7_A-R2-65ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-02",
+          "tip_nm": [
+            3.9912017566979885,
+            2.2694876247142806,
+            3.631483075310095
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            3.327075321824065,
+            2.1218272713813313,
+            2.689720157159917
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-03",
+          "tip_nm": [
+            4.035418325747873,
+            2.3344153632633207,
+            3.641006978601531
+          ],
+          "label": 3
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-02",
+          "tip_nm": [
+            3.9912017566979885,
+            2.2694876247142806,
+            3.631483075310095
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-03",
+          "tip_nm": [
+            4.035418325747873,
+            2.3344153632633207,
+            3.641006978601531
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            3.327075321824065,
+            2.1218272713813313,
+            2.689720157159917
+          ],
+          "label": 3
+        }
+      ]
+    },
+    "3kz7_A-R2-80ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-13",
+          "tip_nm": [
+            3.114990927607982,
+            2.1668963629083287,
+            2.8903022891333654
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-06",
+          "tip_nm": [
+            3.9757000748203533,
+            2.29914947616079,
+            3.6093830533203617
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            3.9474121471628885,
+            2.30810686235654,
+            3.6304463639614006
+          ],
+          "label": 3
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            3.9474121471628885,
+            2.30810686235654,
+            3.6304463639614006
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-06",
+          "tip_nm": [
+            3.9757000748203533,
+            2.29914947616079,
+            3.6093830533203617
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            3.3465792553050093,
+            2.086204629507383,
+            2.684597218142199
+          ],
+          "label": 3
+        }
+      ]
+    },
+    "3kz7_A-R3-05ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            3.996498307999507,
+            2.2103658528009587,
+            3.4911228195351853
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-17",
+          "tip_nm": [
+            3.464411435070347,
+            2.867580076241508,
+            3.717676930753895
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            3.969918469336384,
+            2.2858939591363794,
+            3.572893567422128
+          ],
+          "label": 3
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-03",
+          "tip_nm": [
+            3.996498307999507,
+            2.2103658528009587,
+            3.4911228195351853
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            3.969918469336384,
+            2.2858939591363794,
+            3.572893567422128
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-14",
+          "tip_nm": [
+            3.085720653501317,
+            2.467188065726285,
+            2.610720176382641
+          ],
+          "label": 3
+        }
+      ]
+    },
+    "3kz7_A-R3-20ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-06",
+          "tip_nm": [
+            4.06356839769516,
+            2.2331189499433894,
+            3.4505892077131506
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            4.013453787130819,
+            2.308158986118159,
+            3.555915382477823
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-19",
+          "tip_nm": [
+            3.30810673713343,
+            2.772726695232008,
+            3.682943530609479
+          ],
+          "label": 2
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            4.06356839769516,
+            2.2331189499433894,
+            3.4505892077131506
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            4.013453787130819,
+            2.308158986118159,
+            3.555915382477823
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-19",
+          "tip_nm": [
+            3.30810673713343,
+            2.772726695232008,
+            3.682943530609479
+          ],
+          "label": 2
+        }
+      ]
+    },
+    "3kz7_A-R3-35ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-06",
+          "tip_nm": [
+            4.000171341328679,
+            2.166149188380815,
+            3.488127134762292
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            3.917658368769504,
+            2.250750986318786,
+            3.6075851310575486
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-19",
+          "tip_nm": [
+            3.1232446120784814,
+            2.191272575231019,
+            2.6832426706549084
+          ],
+          "label": 3
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-01",
+          "tip_nm": [
+            4.000171341328679,
+            2.166149188380815,
+            3.488127134762292
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            3.917658368769504,
+            2.250750986318786,
+            3.6075851310575486
+          ],
+          "label": 3
+        },
+        {
+          "candidate": "library-19",
+          "tip_nm": [
+            3.1232446120784814,
+            2.191272575231019,
+            2.6832426706549084
+          ],
+          "label": 3
+        }
+      ]
+    },
+    "3kz7_A-R3-50ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-06",
+          "tip_nm": [
+            3.9400497390728315,
+            2.3070297030703806,
+            3.5838601434156185
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-14",
+          "tip_nm": [
+            3.116772654014219,
+            2.291628129402764,
+            2.9622642056525574
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            3.3276169742333286,
+            2.2101777309860573,
+            2.7028762386927823
+          ],
+          "label": 2
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-00",
+          "tip_nm": [
+            3.9484350604522085,
+            2.321366531161473,
+            3.5894589155640992
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-09",
+          "tip_nm": [
+            3.3276169742333286,
+            2.2101777309860573,
+            2.7028762386927823
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-14",
+          "tip_nm": [
+            3.116772654014219,
+            2.291628129402764,
+            2.9622642056525574
+          ],
+          "label": 2
+        }
+      ]
+    },
+    "3kz7_A-R3-65ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            3.857936217324998,
+            2.205504438602392,
+            3.4868097203294313
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-16",
+          "tip_nm": [
+            3.1547430775375105,
+            2.29775902606581,
+            2.6522210909924877
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            3.8033678901901027,
+            2.3058708076097596,
+            3.5776688085185095
+          ],
+          "label": 2
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            3.8033678901901027,
+            2.3058708076097596,
+            3.5776688085185095
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            3.857936217324998,
+            2.205504438602392,
+            3.4868097203294313
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-16",
+          "tip_nm": [
+            3.1547430775375105,
+            2.29775902606581,
+            2.6522210909924877
+          ],
+          "label": 2
+        }
+      ]
+    },
+    "3kz7_A-R3-80ns": {
+      "library_slots": 24,
+      "library_clearance": [
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            3.873918473464409,
+            2.245693815416574,
+            3.5003254980073057
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            3.885392749153537,
+            2.34531457433054,
+            3.5681375828385393
+          ],
+          "label": 2
+        }
+      ],
+      "library_steric": [
+        {
+          "candidate": "library-04",
+          "tip_nm": [
+            3.885392749153537,
+            2.34531457433054,
+            3.5681375828385393
+          ],
+          "label": 2
+        },
+        {
+          "candidate": "library-05",
+          "tip_nm": [
+            3.873918473464409,
+            2.245693815416574,
+            3.5003254980073057
+          ],
+          "label": 2
+        }
+      ]
+    }
+  }
+}

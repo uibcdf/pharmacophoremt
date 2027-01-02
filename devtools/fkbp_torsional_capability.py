@@ -14,6 +14,26 @@ from devtools.fkbp_transfer import _load
 from devtools.verify_fkbp_rotamer_comparison import _angle_check, _check, _contacts
 
 
+def _network(system, mapping, blocker):
+    import elastnetmt as enm
+
+    sites = [
+        _residue(mapping, atom, name)
+        for atom, name in ((mapping["pairs"][0, 0], "TYR"), (blocker, "ASP"))
+    ]
+    selection = np.unique(
+        [*mapping["ca"], *(i for site in sites for i in site.values())]
+    )
+    network = enm.AnisotropicNetworkModel(
+        system,
+        selection=f"atom_index in {selection.tolist()}",
+        cutoff="1.2 nm",
+        pbc=False,
+    )
+    np.testing.assert_array_equal(network.atom_indices, selection)
+    return network
+
+
 def _run(parents, receipt, out):
     import elastnetmt as enm
 
@@ -33,23 +53,7 @@ def _run(parents, receipt, out):
         data = _load(parents / f"{division}.npz")
         parent, ref, centers = (data[k] for k in (case, "reference", "centers"))
         system = _system(template, parent)
-        sites = [
-            _residue(mapping, atom, name)
-            for atom, name in (
-                (mapping["pairs"][0, 0], "TYR"),
-                (start["nearest"], "ASP"),
-            )
-        ]
-        selection = np.unique(
-            [*mapping["ca"], *(i for site in sites for i in site.values())]
-        )
-        network = enm.AnisotropicNetworkModel(
-            system,
-            selection=f"atom_index in {selection.tolist()}",
-            cutoff="1.2 nm",
-            pbc=False,
-        )
-        np.testing.assert_array_equal(network.atom_indices, selection)
+        network = _network(system, mapping, start["nearest"])
         groups, _, _, _ = _regions(system, mapping, {"nearest": [start["nearest"]]})
         quartets = [q for group in groups for q in group]
         modes = enm.torsional_modes(network, quartets)
@@ -70,7 +74,7 @@ def _run(parents, receipt, out):
         samples.save(out / f"{case}.npz")
         summary[case] = dict(
             rank=int(len(peak)),
-            nodes=int(len(selection)),
+            nodes=int(len(network.atom_indices)),
             structures=len(x),
             largest_heavy_bond_change_nm=max(
                 row["max_bond_change_nm"] for row in results
