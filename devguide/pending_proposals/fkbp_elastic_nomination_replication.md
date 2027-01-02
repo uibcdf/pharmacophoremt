@@ -1,13 +1,13 @@
 ---
 summary: Compare elastic receptor nominations with fixed-ring probes and qualify independent FKBP MD inputs.
 issue: https://git.uibcdf.org/MolI/pharmacophoremt/issues/226
-status: open
+status: partial
 opened: 2027-01-01
 closed:
-verification: inspected
+verification: measured
 area: [modeling, validation, elastnetmt]
-guard:
-normative: devguide/fkbp_receptor_nomination_sequence.md
+guard: devtools/tests/scientific/test_fkbp_elastic_nomination.py
+normative: devguide/fkbp_elastic_nomination_sequence.md
 blocked_by: []
 supersedes: []
 ---
@@ -57,3 +57,21 @@ inputs at the agreed cadence, produce new explicitly solvated
 replicas with the registered preparation, seeds and timing
 instead. Use crystal structures and solution ensembles only for
 their distinct static or structural transfer endpoints.
+
+## Development result and next decision
+
+The [2027-01-01 experiment](../fkbp_elastic_nomination_results.md)
+retains all 24 structures per arm and case. Neither Cartesian elastic
+arm proposes an admissible open point. The single shared nomination
+allows an open local proposal in a window without an observed
+opening. The rule remains a development baseline.
+
+An API check with five covalent torsions yields 20 admissible samples
+and one clear position across the two first parent structures.
+Register a matched finite-torsional benchmark before any new
+outcomes, including a sensitivity check for the size of the moving
+parts and for boundary bond or angle changes. A separate independent
+validation still needs qualified MD data and a receiving handoff.
+The local OpenMM CPU platform initializes. No accessible CUDA
+device or callable GROMACS was found on the workstation during
+the development run. No production trajectories were generated.

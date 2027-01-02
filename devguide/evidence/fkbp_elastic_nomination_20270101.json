@@ -1,0 +1,3991 @@
+{
+  "radii_nm": [
+    0.025,
+    0.05,
+    0.1
+  ],
+  "windows": {
+    "2ppp_A-R2-05ns": {
+      "parent_time_ps": 5000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 6,
+          "clear": 0,
+          "best_clearance_nm": -0.04996252060224311,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 6,
+          "clear": 0,
+          "best_clearance_nm": -0.04996252060224311,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R2-20ns": {
+      "parent_time_ps": 20000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 1,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 1,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 5,
+          "clear": 0,
+          "best_clearance_nm": -0.06145387502223883,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 5,
+          "clear": 0,
+          "best_clearance_nm": -0.06145387502223883,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R2-35ns": {
+      "parent_time_ps": 35000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 4,
+          "clear": 0,
+          "best_clearance_nm": -0.06825230465584263,
+          "nomination": {
+            "oxygen_shift_nm": 0.02213381041795098,
+            "axis_change_deg": 2.0832106069998524,
+            "asp_centroid_shift_nm": 0.027111765208743453,
+            "tip_shift_nm": 0.028611352420626488,
+            "clearance_gain_nm": 0.006013417240495589
+          }
+        },
+        "unguided_local": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 24,
+          "clear": 4,
+          "best_clearance_nm": 0.04153423662052991
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 4,
+          "clear": 0,
+          "best_clearance_nm": -0.06825230465584263,
+          "nomination": {
+            "oxygen_shift_nm": 0.02213381041795098,
+            "axis_change_deg": 2.0832106069998524,
+            "asp_centroid_shift_nm": 0.027111765208743453,
+            "tip_shift_nm": 0.028611352420626488,
+            "clearance_gain_nm": 0.006013417240495589
+          }
+        },
+        "clearance_local": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 24,
+          "clear": 4,
+          "best_clearance_nm": 0.04153423662052991
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [
+          "probe-01-local-17",
+          "probe-01-local-12",
+          "probe-01-local-01"
+        ],
+        "clearance": [],
+        "clearance_local": [
+          "probe-01-local-17",
+          "probe-01-local-12",
+          "probe-01-local-01"
+        ]
+      }
+    },
+    "2ppp_A-R2-50ns": {
+      "parent_time_ps": 50000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 6,
+          "clear": 0,
+          "best_clearance_nm": -0.06852725154848807,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 6,
+          "clear": 0,
+          "best_clearance_nm": -0.06852725154848807,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R2-65ns": {
+      "parent_time_ps": 65000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 1,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 1,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 6,
+          "clear": 0,
+          "best_clearance_nm": -0.05756157848026416,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 9,
+          "clear": 0,
+          "best_clearance_nm": -0.055889469816265094,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R2-80ns": {
+      "parent_time_ps": 80000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 2,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 2,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 4,
+          "clear": 0,
+          "best_clearance_nm": -0.07724586728931775,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 4,
+          "clear": 0,
+          "best_clearance_nm": -0.07724586728931775,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R3-05ns": {
+      "parent_time_ps": 5000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 8,
+          "clear": 0,
+          "best_clearance_nm": -0.0895494042623388,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 8,
+          "clear": 0,
+          "best_clearance_nm": -0.0895494042623388,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R3-20ns": {
+      "parent_time_ps": 20000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 4,
+          "clear": 0,
+          "best_clearance_nm": -0.03759153244578127,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 4,
+          "clear": 0,
+          "best_clearance_nm": -0.03759153244578127,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R3-35ns": {
+      "parent_time_ps": 35000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 2,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 2,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 6,
+          "clear": 0,
+          "best_clearance_nm": -0.08496495149152188,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 6,
+          "clear": 0,
+          "best_clearance_nm": -0.08496495149152188,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R3-50ns": {
+      "parent_time_ps": 50000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 2,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 2,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 6,
+          "clear": 0,
+          "best_clearance_nm": -0.05608163873943886,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 6,
+          "clear": 0,
+          "best_clearance_nm": -0.05608163873943886,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R3-65ns": {
+      "parent_time_ps": 65000,
+      "open_frames": 2,
+      "first_open_ps": 65470,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.157602052037968,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.157602052037968,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.1583640193459271,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 2,
+          "clear": 0,
+          "best_clearance_nm": -0.0354483440361813,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 3,
+          "clear": 0,
+          "best_clearance_nm": -0.0354483440361813,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R3-80ns": {
+      "parent_time_ps": 80000,
+      "open_frames": 20,
+      "first_open_ps": 80290,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.08696701405529457,
+          "first_hit_ps": [
+            null,
+            null,
+            80290
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.08696701405529457,
+          "first_hit_ps": [
+            null,
+            null,
+            80290
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.20033710116921077,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 5,
+          "clear": 0,
+          "best_clearance_nm": -0.05739351178893973,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 5,
+          "clear": 0,
+          "best_clearance_nm": -0.05739351178893973,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R2-05ns": {
+      "parent_time_ps": 5000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 2,
+          "clear": 0,
+          "best_clearance_nm": -0.07141226668294744,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 2,
+          "clear": 0,
+          "best_clearance_nm": -0.07141226668294744,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R2-20ns": {
+      "parent_time_ps": 20000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R2-35ns": {
+      "parent_time_ps": 36000,
+      "open_frames": 2,
+      "first_open_ps": 36440,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.20825962281445978,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.20825962281445978,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.3463921914488753,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 5,
+          "clear": 0,
+          "best_clearance_nm": -0.0593329063998255,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 5,
+          "clear": 0,
+          "best_clearance_nm": -0.0593329063998255,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R2-50ns": {
+      "parent_time_ps": 50000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 1,
+          "clear": 0,
+          "best_clearance_nm": -0.07518633887214642,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 1,
+          "clear": 0,
+          "best_clearance_nm": -0.07518633887214642,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R2-65ns": {
+      "parent_time_ps": 65000,
+      "open_frames": 5,
+      "first_open_ps": 65350,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.22368633590519912,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.22368633590519912,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.07617841515524977,
+          "first_hit_ps": [
+            null,
+            null,
+            65390
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R2-80ns": {
+      "parent_time_ps": 80000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 4,
+          "clear": 0,
+          "best_clearance_nm": -0.05757303444833581,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 4,
+          "clear": 0,
+          "best_clearance_nm": -0.05757303444833581,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R3-05ns": {
+      "parent_time_ps": 5000,
+      "open_frames": 5,
+      "first_open_ps": 5130,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.11639081287990298,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.11639081287990298,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.10025913270889757,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R3-20ns": {
+      "parent_time_ps": 20000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 2,
+          "clear": 0,
+          "best_clearance_nm": -0.06664933214161903,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 2,
+          "clear": 0,
+          "best_clearance_nm": -0.06664933214161903,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R3-35ns": {
+      "parent_time_ps": 35000,
+      "open_frames": 3,
+      "first_open_ps": 35120,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.1151923575510631,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.1151923575510631,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.11685547045647059,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 2,
+          "clear": 0,
+          "best_clearance_nm": -0.06297990658690424,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 2,
+          "clear": 0,
+          "best_clearance_nm": -0.06297990658690424,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R3-50ns": {
+      "parent_time_ps": 50000,
+      "open_frames": 3,
+      "first_open_ps": 50020,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.08739648024071671,
+          "first_hit_ps": [
+            null,
+            null,
+            50040
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            50040
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.0702088218349569,
+          "first_hit_ps": [
+            null,
+            null,
+            50040
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            50040
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.18381006111438544,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 4,
+          "clear": 0,
+          "best_clearance_nm": -0.04409988679730929,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 4,
+          "clear": 0,
+          "best_clearance_nm": -0.04409988679730929,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R3-65ns": {
+      "parent_time_ps": 65000,
+      "open_frames": 7,
+      "first_open_ps": 65180,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.08096135398464246,
+          "first_hit_ps": [
+            null,
+            null,
+            65360
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.08096135398464246,
+          "first_hit_ps": [
+            null,
+            null,
+            65360
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": 0.29443115670160785,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 1,
+          "clear": 0,
+          "best_clearance_nm": -0.04029201794477043,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 1,
+          "clear": 0,
+          "best_clearance_nm": -0.04029201794477043,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R3-80ns": {
+      "parent_time_ps": 80000,
+      "open_frames": 0,
+      "first_open_ps": null,
+      "arms": {
+        "static": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "steric": {
+          "n_slots": 2,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "ranked": {
+          "n_slots": 2,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "guided": {
+          "n_slots": 3,
+          "alerts": true,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "unguided_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        },
+        "clearance_local": {
+          "n_slots": 0,
+          "alerts": false,
+          "best_error_nm": null,
+          "first_hit_ps": [
+            null,
+            null,
+            null
+          ],
+          "first_class_hit_ps": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "populations": {
+        "unguided": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 3,
+          "clear": 0,
+          "best_clearance_nm": -0.015316636904811443,
+          "nomination": null
+        },
+        "unguided_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        },
+        "clearance": {
+          "slots": 24,
+          "measured": 24,
+          "admissible": 3,
+          "clear": 0,
+          "best_clearance_nm": -0.015316636904811443,
+          "nomination": null
+        },
+        "clearance_local": {
+          "slots": 0,
+          "measured": 0,
+          "admissible": 0,
+          "clear": 0,
+          "best_clearance_nm": null
+        }
+      },
+      "motions": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    }
+  },
+  "prediction_coordinates": 1008,
+  "future_coordinates": 1200
+}

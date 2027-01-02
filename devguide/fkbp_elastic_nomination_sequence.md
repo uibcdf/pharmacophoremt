@@ -84,4 +84,15 @@ for independent validation.
 
 ## Decisions
 
-The development comparison is registered. Provider execution and decisions are pending.
+| Milestone | Observed result |
+| --- | --- |
+| 1 | Reopened all 24 isolated parents and their #225 baselines. MolSysMT and ElastNetMT atom maps agree. |
+| 2 | Each arm evaluates 576 structures. The eight signed probes per parent are shared. |
+| 3 | The signed response is numerically defined in all 24 cases. Each arm completes the matched ± draws. |
+| 4 | 86 unguided and 90 clearance-guided structures are admissible. No direct proposal reaches clearance +0.005 nm. |
+| 5 | Both arms nominate the same shared probe in one case and abstain in the other 23. |
+| 6 | The two local searches recover the same four clear structures and retain the same three tips. |
+| 7 | The only new alert occurs in a no-opening window. None of the eight observed openings matches either elastic proposal arm or its local completion at any radius. |
+| 8 | Independently reopened 1,008 parent and proposal coordinates and 1,200 future frames. Recovered all locked baseline decisions. |
+| 9 | [Result receipt](fkbp_elastic_nomination_results.md), [validation case](../docs/content/validation/fkbp_elastic_nomination.md) and [executed cookbook](../docs/content/cookbook/fkbp_elastic_nomination.ipynb). |
+| 10 | The Cartesian rule misses the promotion criterion. A separate finite torsional check preserves all 20 structures' bonds and yields one clear tip. Independent input and execution remain [under #226](pending_proposals/fkbp_elastic_nomination_replication.md#independent-input-qualification). |

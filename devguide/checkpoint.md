@@ -6,11 +6,20 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Elastic receptor nominations — 2027-01-01
 
-The [registered comparison](fkbp_elastic_nomination_sequence.md)
-uses shared signed probes, unguided and clearance-guided elastic
-sampling, and a separately scored local completion stage.
-Reopen the isolated parents before submitting the 24-structure
-budgets to ElastNetMT.
+The [matched comparison](fkbp_elastic_nomination_sequence.md#decisions)
+evaluates 24 structures per arm and parent. The two Cα elastic
+arms provide no admissible open candidate. Their shared
+nomination yields the same false alert after local completion.
+The separate finite torsional check preserves heavy-bond
+lengths on two parents and gives one clear structure.
+[Evidence](fkbp_elastic_nomination_results.md) ·
+[Cookbook](../docs/content/cookbook/fkbp_elastic_nomination.ipynb).
+
+**Next structural comparison.** Register a matched search using
+covalent torsional modes. Preserve the two-protein parent maps and
+freeze sampling and abstention before checking any outcomes.
+Keep the new-trajectory requirement under
+[PharmacophoreMT #226](pending_proposals/fkbp_elastic_nomination_replication.md).
 
 ## Receptor-only nominations — 2027-01-01
 
@@ -22,10 +31,8 @@ that radius. At 0.10 nm the library recovers three windows and
 the guide one. [Cookbook](../docs/content/cookbook/fkbp_receptor_nomination.ipynb) ·
 [Evidence](archive/fkbp_receptor_nomination.md).
 
-**Next structural comparison.** Compare targets from elastic
-receptor alternatives with the fixed-ring and library controls
-under matched budgets. Evaluate abstention and keep independent
-trajectory qualification under [#226](pending_proposals/fkbp_elastic_nomination_replication.md).
+The [elastic comparison](fkbp_elastic_nomination_sequence.md)
+extends this receiver and includes a matched unguided arm.
 
 ## Target-guided pocket proposals — 2027-01-01
 

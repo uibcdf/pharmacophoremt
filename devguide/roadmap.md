@@ -24,7 +24,9 @@ The [matched proposal comparison](fkbp_target_guidance_sequence.md#decisions)
 recovers four of eight disclosed destinations with guided torsions.
 The [receptor-only nomination](fkbp_receptor_nomination_sequence.md#decisions)
 tests that freeze and misses all eight future openings at 0.05 nm.
-Compare [elastic alternatives and qualify new trajectories](pending_proposals/fkbp_elastic_nomination_replication.md).
+The [matched Cα elastic comparison](fkbp_elastic_nomination_results.md)
+finds no direct opening among 24 parents. Continue with
+[finite torsional alternatives and qualify new trajectories](pending_proposals/fkbp_elastic_nomination_replication.md).
 Use separate trajectories to replicate any claim
 about kinetic behavior.
 

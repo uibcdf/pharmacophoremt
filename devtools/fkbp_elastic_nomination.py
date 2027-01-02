@@ -18,8 +18,6 @@ _GAP = 0.005
 _MOVE = 0.025
 _PROBE_NM = 0.02
 _AMPLITUDES = (0.04, 0.08)
-_TREATMENTS = ("unguided", "clearance")
-_ARMS = _TREATMENTS + tuple(f"{name}_local" for name in _TREATMENTS)
 _PARENT_SHA = "7b4745fa47a83090d64c3fd67071bd6ebce71c51df582aabf87643651bb71be7"
 
 

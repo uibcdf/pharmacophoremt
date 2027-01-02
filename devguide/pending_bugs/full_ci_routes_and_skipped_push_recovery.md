@@ -15,6 +15,17 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## FKBP elastic nomination — 2027-01-01
+
+The [protocol](../fkbp_elastic_nomination_sequence.md) at `6d222b5`
+and [prediction freeze](../evidence/fkbp_elastic_nomination_predictions_20270101.json)
+at `811bb21` precede the [development comparison](../fkbp_elastic_nomination_results.md).
+Local verification checks 1,008 parent or proposal structures,
+1,200 future frames, a 20-structure torsional capability check,
+159 selected scientific tests and the executed cookbook.
+Full source, installed, remote and public gates remain under
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+
 ## Receptor-only FKBP nomination — 2027-01-01
 
 The [protocol](../fkbp_receptor_nomination_sequence.md) at `6183f4b`,

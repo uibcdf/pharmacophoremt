@@ -38,6 +38,10 @@ the same collection. It reaches its nominated points and
 misses all eight observed openings at 0.05 nm. Compare
 [elastic nominations](pending_proposals/fkbp_elastic_nomination_replication.md)
 and qualify new trajectories for independent validation.
+The [matched Cα elastic study](fkbp_elastic_nomination_results.md)
+abstains on all direct proposals and finds only one false alert
+after local completion. Use the separate covalent torsion check
+to design the next motion comparison.
 The [power scenarios](pending_proposals/paired_ensemble_screening.md#precision-check--2026-12-31)
 illustrate how large an independent paired test can become.
 

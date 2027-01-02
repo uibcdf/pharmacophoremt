@@ -63,6 +63,7 @@ For **pharmacophore trajectories**, compare a known process with a real trajecto
 17. [Test which atoms require protection](fkbp_protection_ablation.ipynb) and replay the selected policy on replica controls.
 18. [Compare target-guided pocket proposals](fkbp_target_guidance.ipynb) and count both the matching poses and the recovered destinations.
 19. [Nominate openings before reading MD](fkbp_receptor_nomination.ipynb) and compare spatial hits, class matches and false alerts.
+20. [Compare matched elastic nominations](fkbp_elastic_nomination.ipynb) and check whether local torsions complete an opening.
 
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
@@ -148,6 +149,7 @@ fkbp_local_calibration
 fkbp_protection_ablation
 fkbp_target_guidance
 fkbp_receptor_nomination
+fkbp_elastic_nomination
 panel_choices
 ionic_interactions
 aromatic_interactions

@@ -1,0 +1,18 @@
+{
+  "2ppp_A-R2-05ns": {
+    "rank": 5,
+    "nodes": 138,
+    "structures": 10,
+    "largest_heavy_bond_change_nm": 1.4432899320127035e-15,
+    "admissible": 10,
+    "clear": 0
+  },
+  "3kz7_A-R2-05ns": {
+    "rank": 5,
+    "nodes": 150,
+    "structures": 10,
+    "largest_heavy_bond_change_nm": 1.6930901125533637e-15,
+    "admissible": 10,
+    "clear": 1
+  }
+}
