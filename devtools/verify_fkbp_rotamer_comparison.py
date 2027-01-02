@@ -112,12 +112,13 @@ def _check(xyz, ref, centers, mapping, target, row, parent, initial_contacts):
     heavy = mapping["heavy"]
     assert sorted([heavy[i], heavy[j]] for i, j in new_pairs) == row["new_heavy_pairs"]
     admissible = changed.max() <= 0.03 and not new_pairs
-    error = float(np.linalg.norm(tips[0] - target["tip_nm"][1]))
-    np.testing.assert_allclose(error, row["target_error_nm"], atol=1e-9, rtol=0)
     assert row["structural"] == admissible
-    assert row["hits"] == [
-        admissible and margin[0] > 0 and error <= t for t in _DISTANCES
-    ]
+    if target is not None:
+        error = float(np.linalg.norm(tips[0] - target["tip_nm"][1]))
+        np.testing.assert_allclose(error, row["target_error_nm"], atol=1e-9, rtol=0)
+        assert row["hits"] == [
+            admissible and margin[0] > 0 and error <= t for t in _DISTANCES
+        ]
     return float(np.linalg.norm(tips[0] - row["tip_nm"]))
 
 
