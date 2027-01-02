@@ -1,8 +1,22 @@
 # Current development checkpoint
 
-Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
-The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
-local assets and retirement checks. GitHub access remains prohibited.
+## Paused — 2027-01-02
+
+Liliana paused development at the FKBP torsional comparison
+(`a79d66e`). Resume from Forgejo `origin/main` using
+the [pause handoff](pause_and_restart_20270102.md) for the live
+workstream decisions, environment recovery and data locations.
+The latest code used `MolI_dev@3.14`. The GitHub suspension
+and [deferred qualification](pending_bugs/full_ci_routes_and_skipped_push_recovery.md)
+remain in force.
+
+The next scientific gate is a separately received, mapped
+FKBP MD collection for the two four-angle proposal bases
+under [#226](pending_proposals/fkbp_elastic_nomination_replication.md).
+The [handoff table](pause_and_restart_20270102.md#work-ready-to-resume)
+also preserves the pharmacophore MSM, hydration, BindingMT
+and MolSysViewer threads. Historical dated sections below retain
+the reasoning and evidence that led to this checkpoint.
 
 ## Finite covalent torsional modes — 2027-01-02
 
@@ -147,11 +161,10 @@ delivery reproduced exactly. All three policies recover 5/9 and
 nine further searches were unavailable. Keep #214 open for a
 panel that also has later-only recoveries.
 
-**Next structural test.** Freeze the R1 motion of a specific
-pocket target and its limiting clearance. Compare elastic proposals
-and matched directions before and after refinement under
-[the flexible receptor plan](flexible_receptor_plan.md). The assay,
-water and first-time participant studies remain open.
+The subsequent [R1 motion test](archive/fkbp_elastic_opening.md)
+compares elastic proposals and matched directions before and
+after refinement. The [pause handoff](pause_and_restart_20270102.md)
+records the current assay, water and first-time participant work.
 
 ## Pharmacophore core visits — 2026-12-31
 

@@ -15,6 +15,15 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Documented pause — 2027-01-02
+
+The [pause handoff](../pause_and_restart_20270102.md) records
+the latest verified scientific revision `a79d66e` and the
+relevant local recovery checks. The follow-up documentation
+uses the routine skip marker. Full source, installed, remote
+and publication coverage remain under
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+
 ## FKBP finite torsional modes — 2027-01-02
 
 The [protocol](../fkbp_torsional_study_sequence.md) at `6369e71`

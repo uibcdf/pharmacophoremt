@@ -1,8 +1,10 @@
 # Strategic roadmap
 
-Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo. The
-[current checkpoint](checkpoint.md) records the next action. The earlier workspace
-transition is in the [November 20 handoff](pause_and_restart_20261120.md). GitHub access remains prohibited.
+Development is paused as of 2027-01-02. Use the
+[current checkpoint](checkpoint.md) and [pause handoff](pause_and_restart_20270102.md)
+for resumption order, branch identity and retained data. The earlier
+workspace transition is in the [November 20 handoff](pause_and_restart_20261120.md).
+GitHub access remains prohibited.
 
 The [ten decisions](ensemble_validation_sequence.md#measured-decisions)
 separate the first molecular measurements from independent validation.
