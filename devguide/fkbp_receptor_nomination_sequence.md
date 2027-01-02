@@ -80,4 +80,15 @@ development data. A separate replication requires new trajectories.
 
 ## Decisions
 
-The protocol is registered. Parent selection and evaluation are pending.
+| Milestone | Observed result |
+| --- | --- |
+| 1 | All 24 time strata supply an eligible blocked parent using only start information. |
+| 2 | Both unit routes agree. The isolated package with fixed class centers and no trajectories was committed at `aee5285`. |
+| 3 | All 24 parents yield a virtual nomination. Twenty-two choose one of the two angular limits. |
+| 4 | The two library rankings retain 64 distinct slots each and the guide retains 72. Both searches evaluate 24 structures per parent. |
+| 5 | Locked positional proposals, classes and coordinate digests at `9059085` before reading endpoints. |
+| 6 | Eight future windows have a qualifying opening and 16 have none, including all six FKBP12 R2 windows. |
+| 7 | All active methods alert in all 24 windows. None matches at 0.05 nm. At 0.10 nm the two library rankings recover three windows and the guide recovers one. One library window also matches the class. |
+| 8 | Independently checked 1,176 parent and proposal coordinates and all 1,200 future frames. Results are available by protein and replica. |
+| 9 | [Run record](archive/fkbp_receptor_nomination.md), [validation case](../docs/content/validation/fkbp_receptor_nomination.md) and [executed cookbook](../docs/content/cookbook/fkbp_receptor_nomination.ipynb). |
+| 10 | [Elastic nomination and independent replication](pending_proposals/fkbp_elastic_nomination_replication.md) records the next comparison and outstanding source qualification. |

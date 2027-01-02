@@ -32,8 +32,12 @@ finds that the minimal R1 mask permits excess anchor motion.
 The full mask keeps the reserved controls. The [target-guided comparison](archive/fkbp_target_guidance.md)
 recovers four of eight disclosed destinations at 0.05 nm.
 The steric and position-ranked libraries recover zero.
-Freeze receptor-derived targets before inspecting the held-back
-open observations for a prospective test.
+The [receptor-only nomination](archive/fkbp_receptor_nomination.md)
+locks its hypotheses before opening the future coordinates on
+the same collection. It reaches its nominated points and
+misses all eight observed openings at 0.05 nm. Compare
+[elastic nominations](pending_proposals/fkbp_elastic_nomination_replication.md)
+and qualify new trajectories for independent validation.
 The [power scenarios](pending_proposals/paired_ensemble_screening.md#precision-check--2026-12-31)
 illustrate how large an independent paired test can become.
 

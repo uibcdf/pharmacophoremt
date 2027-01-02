@@ -6,10 +6,18 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Receptor-only nominations — 2027-01-01
 
-The [registered protocol](fkbp_receptor_nomination_sequence.md)
-separates isolated parent snapshots and future windows. Rehearse
-the freeze on the known ATLAS collection while retaining
-independent replication as a separate validation gate.
+The [development comparison](fkbp_receptor_nomination_sequence.md#decisions)
+freezes 24 receptor-only nominations before receiving 500 ps
+windows. Eight have an observed opening. All methods miss every
+one at 0.05 nm. The guide reaches all 24 nominated positions at
+that radius. At 0.10 nm the library recovers three windows and
+the guide one. [Cookbook](../docs/content/cookbook/fkbp_receptor_nomination.ipynb) ·
+[Evidence](archive/fkbp_receptor_nomination.md).
+
+**Next structural comparison.** Compare targets from elastic
+receptor alternatives with the fixed-ring and library controls
+under matched budgets. Evaluate abstention and keep independent
+trajectory qualification under [#226](pending_proposals/fkbp_elastic_nomination_replication.md).
 
 ## Target-guided pocket proposals — 2027-01-01
 
@@ -21,11 +29,9 @@ Both library rankings recover zero. The full mask preserves all
 [Cookbook](../docs/content/cookbook/fkbp_target_guidance.ipynb) ·
 [Run record](archive/fkbp_target_guidance.md).
 
-**Next structural comparison.** Freeze receptor-derived target
-positions without using their held-back open observations. Test
-whether their refinement preserves both position and the complete
-pharmacophore class. Keep prospective target nomination and
-conditional reconstruction as separate stages.
+The [receptor-only comparison](fkbp_receptor_nomination_sequence.md)
+freezes receptor-derived targets and measures point and class
+recovery separately.
 
 ## Transfer of pocket protections — 2027-01-01
 

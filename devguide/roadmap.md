@@ -22,7 +22,9 @@ repairs the structure while retaining the matched point.
 support the full protection reference over the smaller R1 choice.
 The [matched proposal comparison](fkbp_target_guidance_sequence.md#decisions)
 recovers four of eight disclosed destinations with guided torsions.
-Freeze prospective nominations before opening their observations.
+The [receptor-only nomination](fkbp_receptor_nomination_sequence.md#decisions)
+tests that freeze and misses all eight future openings at 0.05 nm.
+Compare [elastic alternatives and qualify new trajectories](pending_proposals/fkbp_elastic_nomination_replication.md).
 Use separate trajectories to replicate any claim
 about kinetic behavior.
 

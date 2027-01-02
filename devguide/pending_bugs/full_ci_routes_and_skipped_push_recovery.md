@@ -15,6 +15,17 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## Receptor-only FKBP nomination — 2027-01-01
+
+The [protocol](../fkbp_receptor_nomination_sequence.md) at `6183f4b`,
+the [isolated parents](../evidence/fkbp_receptor_nomination_parents_20270101.json)
+at `aee5285` and the [predictions](../evidence/fkbp_receptor_nomination_predictions_20270101.json)
+at `9059085` precede the [development receiver](../archive/fkbp_receptor_nomination.md).
+Local verification covers 2,376 coordinate observations,
+155 selected scientific tests and the executed worked example.
+Full source, installed, remote and public gates remain under
+[Forgejo #41](https://git.uibcdf.org/MolI/pharmacophoremt/issues/41).
+
 ## FKBP target guidance — 2027-01-01
 
 The [registration](../fkbp_target_guidance_sequence.md) at `cc9d739`
