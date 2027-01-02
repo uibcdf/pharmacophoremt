@@ -4,6 +4,12 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Transfer of pocket protections — 2027-01-01
+
+[Ten milestones](fkbp_protection_sequence.md) register the protection
+comparison under #223. Fit the mask on R1 and preserve separate
+R2/R3 paired controls and bounded candidate proposals.
+
 ## Local minimization controls — 2027-01-01
 
 [Ten milestones](fkbp_local_minimization_sequence.md#decisions) and
