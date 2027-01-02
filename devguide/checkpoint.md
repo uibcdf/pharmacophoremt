@@ -6,9 +6,19 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Transfer of pocket protections — 2027-01-01
 
-[Ten milestones](fkbp_protection_sequence.md) register the protection
-comparison under #223. Fit the mask on R1 and preserve separate
-R2/R3 paired controls and bounded candidate proposals.
+[Ten milestones](fkbp_protection_sequence.md#decisions) and the
+[cookbook](../docs/content/cookbook/fkbp_protection_ablation.ipynb)
+report the locked donor-and-blocker mask. It passes all 12 R1
+controls and 13 of 16 reserved R2/R3 controls. Anchor drift
+accounts for all three reserve failures. The predeclared full
+reference preserves all 16. Retain the 24 generated proposals
+with their original geometry. [Run record](archive/fkbp_protection_ablation.md).
+
+**Next structural comparison.** Register the full protection and
+a method of proposing Tyr and Asp motions with the positional
+target in the declared design. Keep the steric-first library
+rank as a comparator. Freeze new independent controls and compare
+pose- and target-level outcomes with the original budgets.
 
 ## Local minimization controls — 2027-01-01
 
@@ -20,10 +30,8 @@ controls. All six repaired placements converge. The registered
 0.05 nm tally stays at 1/6 while all structures become admissible.
 [Run evidence](archive/fkbp_local_calibration.md).
 
-**Next structural comparison.** Test which protected atoms are
-needed. Register a removal of each protection group with paired
-holdout controls. Use the resulting geometry-preserving refinement
-policy to qualify new independent placements.
+The [protection transfer study](fkbp_protection_sequence.md#decisions)
+evaluates the smallest R1 mask on other observations.
 
 ## Coupled Tyr and Asp motions — 2027-01-01
 

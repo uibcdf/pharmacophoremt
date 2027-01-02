@@ -15,6 +15,14 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## FKBP protection transfer — 2027-01-01
+
+The [registration](../fkbp_protection_sequence.md) at `fe273b8`
+and [reserved pairs](../evidence/fkbp_protection_reserve_20270101.json)
+at `cd0665f` precede the [measurement](../archive/fkbp_protection_ablation.md).
+Local checks check the locked choice, reserve and executed notebook.
+Keep full source, installed and public gates under historical #9.
+
 ## FKBP local minimization — 2027-01-01
 
 The [registered controls](../fkbp_local_minimization_sequence.md)

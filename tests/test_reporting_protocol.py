@@ -54,6 +54,7 @@ class TestReportingProtocol(unittest.TestCase):
                 "https://git.uibcdf.org/MolI/pharmacophoremt/issues/220",
                 "https://git.uibcdf.org/MolI/pharmacophoremt/issues/221",
                 "https://git.uibcdf.org/MolI/pharmacophoremt/issues/222",
+                "https://git.uibcdf.org/MolI/pharmacophoremt/issues/223",
                 "https://git.uibcdf.org/MolI/pharmacophoremt/issues/33",
                 "https://git.uibcdf.org/MolI/pharmacophoremt/issues/36",
                 "https://git.uibcdf.org/MolI/pharmacophoremt/issues/37",

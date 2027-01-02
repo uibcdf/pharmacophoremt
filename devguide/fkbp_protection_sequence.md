@@ -77,3 +77,18 @@ Treat this as a within-dataset transfer study.
     masks and whether transfer passed. Share implementation
     findings on [MolSysMT #832](https://git.uibcdf.org/MolI/molsysmt/issues/832)
     and record the next independent comparison.
+
+## Decisions
+
+| Milestone | Observed result |
+| --- | --- |
+| 1 | All six inherited R1 pairs reproduce their original geometry. The same 320-iteration local recipe is used for all masks. |
+| 2 | The blocked-start Asp identity determines the same three atoms on both endpoints. A fixes one otherwise mobile anchor per pair. |
+| 3 | Two openings per R2/R3 and protein, with eight total. Their source times, map and coordinate digests were committed before scoring. |
+| 4 | All 96 R1 minimizations converge. Only the B and D and the full mask pass all twelve geometry controls. |
+| 5 | B and D fixes five extra atoms per pair and is locked before reserve minimization. |
+| 6 | The locked mask passes 7/8 blocked and 6/8 open controls. The full reference passes 8/8 and 8/8. All three failures exceed 0.02 nm anchor movement. |
+| 7 | The joint library completes 24 combinations per parent and produces 24 ranked slots. Seven are clear; none match at 0.05 nm. |
+| 8 | The locked mask fails the reserve gate. The unrefined proposals remain the measured branch. The two loose matches at 0.10 nm belong to one target and have the same tip. |
+| 9 | Independent readback verifies all 152 coordinate endpoints and the staged decisions. |
+| 10 | [Cookbook](../docs/content/cookbook/fkbp_protection_ablation.ipynb), [validation case](../docs/content/validation/fkbp_protection_ablation.md) and [evidence](archive/fkbp_protection_ablation.md). |

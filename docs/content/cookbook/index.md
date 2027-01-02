@@ -60,6 +60,7 @@ For **pharmacophore trajectories**, compare a known process with a real trajecto
 14. [Compare Tyr rotamers and modes](fkbp_rotamer_comparison.ipynb) on recurring openings.
 15. [Separate Tyr, Asp and local placement](fkbp_coupled_motion.ipynb) and check what relaxation does to the open controls.
 16. [Calibrate local relaxation](fkbp_local_calibration.ipynb) using both open and blocked controls.
+17. [Test which atoms require protection](fkbp_protection_ablation.ipynb) and replay the selected policy on replica controls.
 
 Two **flexible receptor** exercises run from a source checkout. You
 can also read their saved outputs.
@@ -142,6 +143,7 @@ fkbp_elastic_opening
 fkbp_rotamer_comparison
 fkbp_coupled_motion
 fkbp_local_calibration
+fkbp_protection_ablation
 panel_choices
 ionic_interactions
 aromatic_interactions

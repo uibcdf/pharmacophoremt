@@ -17,9 +17,11 @@ pharmacophore class. The [matched side-chain comparison](fkbp_rotamer_sequence.m
 finds clear alternatives at different positions. The [coupled study](fkbp_coupled_sequence.md#decisions)
 reproduces one open geometry after placing Tyr and Asp.
 [Protected local relaxation](fkbp_local_minimization_sequence.md#decisions)
-repairs the structure while retaining the matched point. Check the
-protection mask on independent geometries before adopting it for
-new samples. Use separate trajectories to replicate any claim
+repairs the structure while retaining the matched point.
+[Reserved replica controls](fkbp_protection_sequence.md#decisions)
+support the full protection reference over the smaller R1 choice.
+Reach the actual target prospectively before selecting a larger
+ensemble. Use separate trajectories to replicate any claim
 about kinetic behavior.
 
 The [frozen choices](pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)

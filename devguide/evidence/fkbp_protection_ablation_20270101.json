@@ -1,0 +1,4150 @@
+{
+  "development": {
+    "selected": "BD",
+    "tallies": {
+      "none": {
+        "blocked": 4,
+        "open": 0
+      },
+      "A": {
+        "blocked": 6,
+        "open": 0
+      },
+      "B": {
+        "blocked": 3,
+        "open": 0
+      },
+      "D": {
+        "blocked": 5,
+        "open": 2
+      },
+      "AB": {
+        "blocked": 6,
+        "open": 0
+      },
+      "AD": {
+        "blocked": 5,
+        "open": 3
+      },
+      "BD": {
+        "blocked": 6,
+        "open": 6
+      },
+      "ABD": {
+        "blocked": 6,
+        "open": 6
+      }
+    },
+    "newly_fixed": {
+      "none": 0,
+      "A": 6,
+      "B": 18,
+      "D": 12,
+      "AB": 24,
+      "AD": 18,
+      "BD": 30,
+      "ABD": 36
+    },
+    "reserve_sha256": "881085a6b60b1dcc637895a0483e24a50ba427c2acd2f691b8d6267ed8f778c3",
+    "coordinate_manifest_sha256": "fc3258a0e8175c555774f97b763409c64dcacd8dd2896e2df0287d459a739b69"
+  },
+  "development_summary": {
+    "none": {
+      "blocked": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 4,
+        "converged": 6,
+        "joint": 4,
+        "clear": 0
+      },
+      "open": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 0,
+        "converged": 6,
+        "joint": 0,
+        "clear": 0
+      }
+    },
+    "A": {
+      "blocked": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 6,
+        "converged": 6,
+        "joint": 6,
+        "clear": 0
+      },
+      "open": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 0,
+        "converged": 6,
+        "joint": 0,
+        "clear": 0
+      }
+    },
+    "B": {
+      "blocked": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 3,
+        "converged": 6,
+        "joint": 3,
+        "clear": 0
+      },
+      "open": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 0,
+        "converged": 6,
+        "joint": 0,
+        "clear": 0
+      }
+    },
+    "D": {
+      "blocked": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 5,
+        "converged": 6,
+        "joint": 5,
+        "clear": 1
+      },
+      "open": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 2,
+        "converged": 6,
+        "joint": 2,
+        "clear": 3
+      }
+    },
+    "AB": {
+      "blocked": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 6,
+        "converged": 6,
+        "joint": 6,
+        "clear": 0
+      },
+      "open": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 0,
+        "converged": 6,
+        "joint": 0,
+        "clear": 0
+      }
+    },
+    "AD": {
+      "blocked": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 5,
+        "converged": 6,
+        "joint": 5,
+        "clear": 1
+      },
+      "open": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 3,
+        "converged": 6,
+        "joint": 3,
+        "clear": 3
+      }
+    },
+    "BD": {
+      "blocked": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 6,
+        "converged": 6,
+        "joint": 6,
+        "clear": 0
+      },
+      "open": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 6,
+        "converged": 6,
+        "joint": 6,
+        "clear": 6
+      }
+    },
+    "ABD": {
+      "blocked": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 6,
+        "converged": 6,
+        "joint": 6,
+        "clear": 0
+      },
+      "open": {
+        "possible": 6,
+        "measured": 6,
+        "geometric": 6,
+        "converged": 6,
+        "joint": 6,
+        "clear": 6
+      }
+    }
+  },
+  "development_cases": {
+    "2ppp_A-donor": {
+      "target": {
+        "indices": [
+          7453,
+          7454
+        ],
+        "times_ps": [
+          74530,
+          74540
+        ],
+        "contribution_nm": [
+          0.06564474479025434,
+          0.015063254281800399,
+          0.010098144731391305
+        ],
+        "switch_nm": -1.942890293094024e-16,
+        "tip_nm": [
+          [
+            2.6913179078842475,
+            2.4171531012143204,
+            2.3983955808355844
+          ],
+          [
+            2.5996258604480964,
+            2.5154690975746923,
+            2.359500868723879
+          ]
+        ],
+        "clearance_nm": [
+          -0.06974628833982308,
+          0.021059855463622656
+        ],
+        "nearest": [
+          558,
+          558
+        ],
+        "nearest_keys": [
+          [
+            37,
+            "ASP",
+            "OD2"
+          ],
+          [
+            37,
+            "ASP",
+            "OD2"
+          ]
+        ],
+        "classes": [
+          0,
+          0
+        ]
+      },
+      "rows": {
+        "none": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07080178360158006,
+            "target_error_nm": 0.27734777083063,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.655700327489359,
+            "anchor_shift_nm": 0.03639639762463711,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.07262124010907317,
+            "target_error_nm": 0.190320429797125,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.173012362509443,
+            "anchor_shift_nm": 0.021293976357855706,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "A": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06782926809452745,
+            "target_error_nm": 0.2728567970944593,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.703044013830693,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.07235817556657936,
+            "target_error_nm": 0.18228373203895198,
+            "label": 0,
+            "converged": true,
+            "force_rms": 4.481161918862484,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "B": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.08797575917399572,
+            "target_error_nm": 0.13951599496384445,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.3104523122097245,
+            "anchor_shift_nm": 0.03778640510898368,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.09123524369296786,
+            "target_error_nm": 0.12361604202076759,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.565597955231178,
+            "anchor_shift_nm": 0.01743312514944442,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "D": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": 0.0053531564262433995,
+            "target_error_nm": 0.13848659728994364,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.410160449276842,
+            "anchor_shift_nm": 0.019458848336269863,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.08018288749859037,
+            "target_error_nm": 0.003002705134748317,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.679902755887192,
+            "anchor_shift_nm": 0.015864974788825228,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "AB": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.08304614203541157,
+            "target_error_nm": 0.1296808845843879,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.048461555027768,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.08414114152709944,
+            "target_error_nm": 0.10993946596564536,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.3488061561198,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "AD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": 0.06735719036632551,
+            "target_error_nm": 0.139950939023711,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.011041955135987,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.09189706237602169,
+            "target_error_nm": 0.0,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.702587418873411,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06974628833982308,
+            "target_error_nm": 0.13846899516426545,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.765930911973833,
+            "anchor_shift_nm": 0.015212163014891018,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.021059855463622656,
+            "target_error_nm": 0.0030217067946881147,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.1516014998512425,
+            "anchor_shift_nm": 0.015567379132284953,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06974628833982308,
+            "target_error_nm": 0.139950939023711,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.396556977705275,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.021059855463622656,
+            "target_error_nm": 0.0,
+            "label": 0,
+            "converged": true,
+            "force_rms": 4.687490219267919,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          }
+        }
+      }
+    },
+    "2ppp_A-axis": {
+      "target": {
+        "indices": [
+          2393,
+          2394
+        ],
+        "times_ps": [
+          23930,
+          23940
+        ],
+        "contribution_nm": [
+          0.008985031471947158,
+          0.11712810602548851,
+          0.03479526259565376
+        ],
+        "switch_nm": 3.0531133177191805e-16,
+        "tip_nm": [
+          [
+            2.603310344464524,
+            2.387230212647354,
+            2.340010062288229
+          ],
+          [
+            2.666145036799183,
+            2.507957331420376,
+            2.5021683455553974
+          ]
+        ],
+        "clearance_nm": [
+          -0.06789391921857389,
+          0.09301448087451597
+        ],
+        "nearest": [
+          557,
+          557
+        ],
+        "nearest_keys": [
+          [
+            37,
+            "ASP",
+            "OD1"
+          ],
+          [
+            37,
+            "ASP",
+            "OD1"
+          ]
+        ],
+        "classes": [
+          2,
+          3
+        ]
+      },
+      "rows": {
+        "none": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07147609336068568,
+            "target_error_nm": 0.2670885202231125,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.729951140398943,
+            "anchor_shift_nm": 0.011396335993407537,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.07505099484822375,
+            "target_error_nm": 0.5085157546597051,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.5386079274032785,
+            "anchor_shift_nm": 0.02369458960381813,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "A": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07163517316941763,
+            "target_error_nm": 0.2725119068742226,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.735880141055122,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.073762806435058,
+            "target_error_nm": 0.492189163578578,
+            "label": 3,
+            "converged": true,
+            "force_rms": 4.094065178415389,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "B": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07535215941837334,
+            "target_error_nm": 0.1731111786621299,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.177158544969057,
+            "anchor_shift_nm": 0.01464313811563589,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.022830633450416915,
+            "target_error_nm": 0.1974107709301627,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.4870104155118105,
+            "anchor_shift_nm": 0.056306901466375986,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "D": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06557915807726872,
+            "target_error_nm": 0.21081054207292835,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.4280846636220605,
+            "anchor_shift_nm": 0.011821640230363072,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.18,
+            "target_error_nm": 0.0025585817150066852,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.494060311940995,
+            "anchor_shift_nm": 0.01314546305219952,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              26,
+              "TYR",
+              "OH"
+            ]
+          }
+        },
+        "AB": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07270189651577029,
+            "target_error_nm": 0.17555773741790623,
+            "label": 2,
+            "converged": true,
+            "force_rms": 4.646599902957774,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.011350499299001865,
+            "target_error_nm": 0.14953891088939011,
+            "label": 3,
+            "converged": true,
+            "force_rms": 4.348417756410653,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "AD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06511032527640008,
+            "target_error_nm": 0.21170390785288234,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.504596784415301,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.18,
+            "target_error_nm": 0.0,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.312531434670568,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              26,
+              "TYR",
+              "OH"
+            ]
+          }
+        },
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06789391921857389,
+            "target_error_nm": 0.21092785626427427,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.301053878290474,
+            "anchor_shift_nm": 0.013455778796003683,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.09301448087451597,
+            "target_error_nm": 0.0027075721829447567,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.736711396148024,
+            "anchor_shift_nm": 0.013970163986138233,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06789391921857389,
+            "target_error_nm": 0.21170390785288234,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.655558881638529,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.09301448087451597,
+            "target_error_nm": 0.0,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.694021730359233,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        }
+      }
+    },
+    "2ppp_A-blocker": {
+      "target": {
+        "indices": [
+          4337,
+          4338
+        ],
+        "times_ps": [
+          43370,
+          43380
+        ],
+        "contribution_nm": [
+          0.0039038056870069355,
+          0.02433640905603569,
+          0.11129074161923815
+        ],
+        "switch_nm": -0.05850700548186427,
+        "tip_nm": [
+          [
+            2.565871874514309,
+            2.4133985566440423,
+            2.3434562441306586
+          ],
+          [
+            2.628598384764023,
+            2.4800087352799474,
+            2.321832988876163
+          ]
+        ],
+        "clearance_nm": [
+          -0.07347218924689441,
+          0.007551761633522364
+        ],
+        "nearest": [
+          556,
+          557
+        ],
+        "nearest_keys": [
+          [
+            37,
+            "ASP",
+            "CG"
+          ],
+          [
+            37,
+            "ASP",
+            "OD1"
+          ]
+        ],
+        "classes": [
+          0,
+          0
+        ]
+      },
+      "rows": {
+        "none": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07724571101094052,
+            "target_error_nm": 0.11402604006026656,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.659850692992674,
+            "anchor_shift_nm": 0.015654690525929122,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.07825277027834279,
+            "target_error_nm": 0.13035287206383633,
+            "label": 0,
+            "converged": true,
+            "force_rms": 4.510370800223748,
+            "anchor_shift_nm": 0.009805203164305328,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "A": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07685306450459285,
+            "target_error_nm": 0.1076491469715173,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.390592471919866,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.07841772716402545,
+            "target_error_nm": 0.1337954016024907,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.011019081905778,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "B": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07043586000329394,
+            "target_error_nm": 0.1432977159139155,
+            "label": 0,
+            "converged": true,
+            "force_rms": 4.810982603264268,
+            "anchor_shift_nm": 0.029090881947085534,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.08297104697714319,
+            "target_error_nm": 0.09530609312311249,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.11604536979432,
+            "anchor_shift_nm": 0.020743688354470335,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "D": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06754909396121005,
+            "target_error_nm": 0.09386918518947895,
+            "label": 0,
+            "converged": true,
+            "force_rms": 4.587647575322608,
+            "anchor_shift_nm": 0.016811240251110613,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "CG"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.060954944237932136,
+            "target_error_nm": 0.0014443235421317715,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.55424042074906,
+            "anchor_shift_nm": 0.011918966632920372,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "AB": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06605190393148502,
+            "target_error_nm": 0.13071122712220273,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.5471527954581274,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.07485656563813776,
+            "target_error_nm": 0.08358875328593261,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.351164876882093,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "AD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06762450049922902,
+            "target_error_nm": 0.09401646746084295,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.18289204617133,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "CG"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.05829345120479602,
+            "target_error_nm": 0.0,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.5780249356438905,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07347218924689441,
+            "target_error_nm": 0.09429243345618668,
+            "label": 0,
+            "converged": true,
+            "force_rms": 3.9222536132258687,
+            "anchor_shift_nm": 0.017767772118285837,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "CG"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.007551761633522364,
+            "target_error_nm": 0.0015867555614555847,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.542509377419485,
+            "anchor_shift_nm": 0.014016199038088787,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07347218924689441,
+            "target_error_nm": 0.09401646746084295,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.535547557552334,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "CG"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.007551761633522364,
+            "target_error_nm": 0.0,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.539840202933749,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          }
+        }
+      }
+    },
+    "3kz7_A-donor": {
+      "target": {
+        "indices": [
+          454,
+          455
+        ],
+        "times_ps": [
+          4540,
+          4550
+        ],
+        "contribution_nm": [
+          0.10382617774087423,
+          0.0532984408663222,
+          0.0276863010446689
+        ],
+        "switch_nm": -0.11781696307429909,
+        "tip_nm": [
+          [
+            3.8286906753540375,
+            2.207755812366735,
+            3.5486904905100944
+          ],
+          [
+            3.95846741432464,
+            2.3232188076408025,
+            3.5720601459338046
+          ]
+        ],
+        "clearance_nm": [
+          -0.05852097701468235,
+          0.00847297956288362
+        ],
+        "nearest": [
+          640,
+          641
+        ],
+        "nearest_keys": [
+          [
+            41,
+            "ASP",
+            "OD1"
+          ],
+          [
+            41,
+            "ASP",
+            "OD2"
+          ]
+        ],
+        "classes": [
+          3,
+          3
+        ]
+      },
+      "rows": {
+        "none": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07023217599797472,
+            "target_error_nm": 0.19457142743061218,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.103975484790402,
+            "anchor_shift_nm": 0.027128085459384672,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.07624362591026881,
+            "target_error_nm": 0.10415463080681274,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.153666389183999,
+            "anchor_shift_nm": 0.020276494924311453,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "A": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07445099102328409,
+            "target_error_nm": 0.1942412512786654,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.545694628491967,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.07492244673143589,
+            "target_error_nm": 0.1059059412805578,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.217457406375873,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "B": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.08092928937291335,
+            "target_error_nm": 0.21678366604231408,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.54395390324717,
+            "anchor_shift_nm": 0.021037859579078024,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.06870286715888069,
+            "target_error_nm": 0.129209015579962,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.679331348648311,
+            "anchor_shift_nm": 0.018412837257012222,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "D": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07647825094699298,
+            "target_error_nm": 0.17778078058548716,
+            "label": 3,
+            "converged": true,
+            "force_rms": 4.6327878226803225,
+            "anchor_shift_nm": 0.019826683869296858,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.04910202685744566,
+            "target_error_nm": 0.003350195805527159,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.7265080186438135,
+            "anchor_shift_nm": 0.016008529348455612,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "AB": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07663962404863581,
+            "target_error_nm": 0.21462163159678144,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.3012668117762125,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.06509959669138046,
+            "target_error_nm": 0.12821287222451086,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.088023431574648,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "AD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07573746783010048,
+            "target_error_nm": 0.17527077922496442,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.040293426755357,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.04718131520152098,
+            "target_error_nm": 0.0,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.684164287831078,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.05852097701468235,
+            "target_error_nm": 0.17770628909666641,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.709168145124466,
+            "anchor_shift_nm": 0.01790923434635792,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.00847297956288362,
+            "target_error_nm": 0.002541940217215532,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.7657507813040905,
+            "anchor_shift_nm": 0.018062700017738405,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.05852097701468235,
+            "target_error_nm": 0.17527077922496442,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.536973864421966,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.00847297956288362,
+            "target_error_nm": 0.0,
+            "label": 3,
+            "converged": true,
+            "force_rms": 4.923781892153985,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        }
+      }
+    },
+    "3kz7_A-axis": {
+      "target": {
+        "indices": [
+          501,
+          502
+        ],
+        "times_ps": [
+          5010,
+          5020
+        ],
+        "contribution_nm": [
+          0.038601794898731334,
+          0.14613920928564886,
+          0.016640281604809074
+        ],
+        "switch_nm": -0.07922399192465687,
+        "tip_nm": [
+          [
+            3.8977544369005237,
+            2.180001717938799,
+            3.5659715463230373
+          ],
+          [
+            4.082554320865735,
+            2.151211527702439,
+            3.4089508843700784
+          ]
+        ],
+        "clearance_nm": [
+          -0.06533473524839595,
+          0.05682255861613664
+        ],
+        "nearest": [
+          640,
+          641
+        ],
+        "nearest_keys": [
+          [
+            41,
+            "ASP",
+            "OD1"
+          ],
+          [
+            41,
+            "ASP",
+            "OD2"
+          ]
+        ],
+        "classes": [
+          2,
+          2
+        ]
+      },
+      "rows": {
+        "none": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06823710983672873,
+            "target_error_nm": 0.28675723547615123,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.466399293547334,
+            "anchor_shift_nm": 0.01961546420400853,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.07893117626165308,
+            "target_error_nm": 0.2325983885329753,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.347526110467424,
+            "anchor_shift_nm": 0.03463356949210087,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "A": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06085416690577037,
+            "target_error_nm": 0.28014225951932065,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.243686547769924,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.01321993465783139,
+            "target_error_nm": 0.17107093275377058,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.196080461209784,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "B": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.08147480598546075,
+            "target_error_nm": 0.24103574268943478,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.536108263035718,
+            "anchor_shift_nm": 0.016603231703729782,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.0871267759830789,
+            "target_error_nm": 0.2600004748831144,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.50193479851744,
+            "anchor_shift_nm": 0.018115042109127077,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "D": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07209105973498221,
+            "target_error_nm": 0.24444182177135795,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.546498879933479,
+            "anchor_shift_nm": 0.013862183653334503,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.1011240606413295,
+            "target_error_nm": 0.007622683144850295,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.5745630659629,
+            "anchor_shift_nm": 0.02516554245268867,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "AB": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.08344839368521556,
+            "target_error_nm": 0.245623270531505,
+            "label": 2,
+            "converged": true,
+            "force_rms": 4.625901251115132,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.08077076105854489,
+            "target_error_nm": 0.2602219752674857,
+            "label": 2,
+            "converged": true,
+            "force_rms": 4.690258771915069,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "AD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07199600390868115,
+            "target_error_nm": 0.24420352259446768,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.016729859004509,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.075869332906463,
+            "target_error_nm": 0.0,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.664450972883843,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06533473524839595,
+            "target_error_nm": 0.24319960546883743,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.238195169890934,
+            "anchor_shift_nm": 0.0155339803965298,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.05682255861613664,
+            "target_error_nm": 0.005860909993491134,
+            "label": 2,
+            "converged": true,
+            "force_rms": 4.94323965485935,
+            "anchor_shift_nm": 0.018850573878168724,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06533473524839595,
+            "target_error_nm": 0.24420352259446768,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.212604867851409,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.05682255861613664,
+            "target_error_nm": 0.0,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.2496869205633425,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        }
+      }
+    },
+    "3kz7_A-blocker": {
+      "target": {
+        "indices": [
+          4710,
+          4711
+        ],
+        "times_ps": [
+          47100,
+          47110
+        ],
+        "contribution_nm": [
+          0.01780629292906602,
+          0.03434847927333361,
+          0.12946109587811336
+        ],
+        "switch_nm": -6.106226635438361e-16,
+        "tip_nm": [
+          [
+            3.880795922050793,
+            2.3425544948825787,
+            3.6303747814349476
+          ],
+          [
+            3.8464107140649926,
+            2.3484496698179385,
+            3.6801995612004554
+          ]
+        ],
+        "clearance_nm": [
+          -0.06319652592778141,
+          0.11841934215273078
+        ],
+        "nearest": [
+          641,
+          641
+        ],
+        "nearest_keys": [
+          [
+            41,
+            "ASP",
+            "OD2"
+          ],
+          [
+            41,
+            "ASP",
+            "OD2"
+          ]
+        ],
+        "classes": [
+          2,
+          2
+        ]
+      },
+      "rows": {
+        "none": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07240145147586824,
+            "target_error_nm": 0.10324383500056275,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.74953947668485,
+            "anchor_shift_nm": 0.017989753021425435,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.07478316521687596,
+            "target_error_nm": 0.16177961229844748,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.011663490836355,
+            "anchor_shift_nm": 0.029087882956569937,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "A": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07457536647200613,
+            "target_error_nm": 0.10533477497360609,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.129713982361586,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.07498830501362795,
+            "target_error_nm": 0.14982732225254444,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.419377438002423,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "B": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07809203225416346,
+            "target_error_nm": 0.11362873856488746,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.533608560453865,
+            "anchor_shift_nm": 0.015198578020449697,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.08357322866562397,
+            "target_error_nm": 0.24574772078461166,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.68850705876215,
+            "anchor_shift_nm": 0.05292638921885965,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "D": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.09370579381552117,
+            "target_error_nm": 0.06025585324758632,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.604480782660515,
+            "anchor_shift_nm": 0.018955824485816276,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.06649245387137301,
+            "target_error_nm": 0.0018148314285128286,
+            "label": 2,
+            "converged": true,
+            "force_rms": 4.89265778935069,
+            "anchor_shift_nm": 0.01495399776004074,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "AB": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.07605017607894994,
+            "target_error_nm": 0.11232755941554208,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.753157842824608,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.07111747893250403,
+            "target_error_nm": 0.23023242524759682,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.57725303887767,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "AD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.0937568471054506,
+            "target_error_nm": 0.060824372536234246,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.0059472075515306,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": -0.06491235190122255,
+            "target_error_nm": 0.0,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.679973611195761,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06319652592778141,
+            "target_error_nm": 0.06048348638948783,
+            "label": 2,
+            "converged": true,
+            "force_rms": 4.908918001381015,
+            "anchor_shift_nm": 0.01448287400713473,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.11841934215273078,
+            "target_error_nm": 0.0018059712892692216,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.605646847114944,
+            "anchor_shift_nm": 0.017060139722241296,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06319652592778141,
+            "target_error_nm": 0.060824372536234246,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.439228878181953,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.11841934215273078,
+            "target_error_nm": 0.0,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.670385091260189,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "reserve": {
+    "eligible": false,
+    "baseline_passed": 16,
+    "counts": {
+      "BD": {
+        "blocked": 7,
+        "open": 6
+      },
+      "ABD": {
+        "blocked": 8,
+        "open": 8
+      }
+    }
+  },
+  "reserve_summary": {
+    "BD": {
+      "blocked": {
+        "possible": 8,
+        "measured": 8,
+        "geometric": 7,
+        "converged": 8,
+        "joint": 7,
+        "clear": 0
+      },
+      "open": {
+        "possible": 8,
+        "measured": 8,
+        "geometric": 6,
+        "converged": 8,
+        "joint": 6,
+        "clear": 8
+      }
+    },
+    "ABD": {
+      "blocked": {
+        "possible": 8,
+        "measured": 8,
+        "geometric": 8,
+        "converged": 8,
+        "joint": 8,
+        "clear": 0
+      },
+      "open": {
+        "possible": 8,
+        "measured": 8,
+        "geometric": 8,
+        "converged": 8,
+        "joint": 8,
+        "clear": 8
+      }
+    }
+  },
+  "reserve_cases": {
+    "2ppp_A-R2-1": {
+      "target": {
+        "indices": [
+          6044,
+          6045
+        ],
+        "times_ps": [
+          60440,
+          60450
+        ],
+        "tip_nm": [
+          [
+            2.5853559582494166,
+            2.293814918265962,
+            2.356584977218033
+          ],
+          [
+            2.623750970390409,
+            2.418652330249851,
+            2.406375174148111
+          ]
+        ],
+        "clearance_nm": [
+          -0.05303710694585577,
+          0.05009214424403491
+        ],
+        "nearest": [
+          557,
+          553
+        ],
+        "nearest_keys": [
+          [
+            37,
+            "ASP",
+            "OD1"
+          ],
+          [
+            37,
+            "ASP",
+            "CB"
+          ]
+        ],
+        "classes": [
+          3,
+          3
+        ]
+      },
+      "rows": {
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.05303710694585577,
+            "target_error_nm": 0.14208264003260795,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.7334656163134925,
+            "anchor_shift_nm": 0.02157571182488275,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.043332409514504566,
+            "target_error_nm": 0.001268988697504434,
+            "label": 3,
+            "converged": true,
+            "force_rms": 4.9783843460543675,
+            "anchor_shift_nm": 0.005207106929167794,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "CB"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.05303710694585577,
+            "target_error_nm": 0.13977703709292913,
+            "label": 3,
+            "converged": true,
+            "force_rms": 4.7418398007400056,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.043022855733200915,
+            "target_error_nm": 0.0,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.710292505362352,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "CB"
+            ]
+          }
+        }
+      }
+    },
+    "2ppp_A-R2-2": {
+      "target": {
+        "indices": [
+          678,
+          679
+        ],
+        "times_ps": [
+          6780,
+          6790
+        ],
+        "tip_nm": [
+          [
+            2.637370742341864,
+            2.4468634958766398,
+            2.3557049938704804
+          ],
+          [
+            2.6814889553845003,
+            2.5506532494100433,
+            2.406505919493827
+          ]
+        ],
+        "clearance_nm": [
+          -0.03944794421925134,
+          0.05549310453981854
+        ],
+        "nearest": [
+          558,
+          558
+        ],
+        "nearest_keys": [
+          [
+            37,
+            "ASP",
+            "OD2"
+          ],
+          [
+            37,
+            "ASP",
+            "OD2"
+          ]
+        ],
+        "classes": [
+          1,
+          2
+        ]
+      },
+      "rows": {
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.03944794421925134,
+            "target_error_nm": 0.12473761719598704,
+            "label": 1,
+            "converged": true,
+            "force_rms": 5.620117782688653,
+            "anchor_shift_nm": 0.013013326306347231,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.05549310453981854,
+            "target_error_nm": 0.005956224496952936,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.338737340210531,
+            "anchor_shift_nm": 0.033906071336734005,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.03944794421925134,
+            "target_error_nm": 0.12369100090462878,
+            "label": 1,
+            "converged": true,
+            "force_rms": 5.308057904308016,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.05549310453981854,
+            "target_error_nm": 0.0,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.76917887244183,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          }
+        }
+      }
+    },
+    "2ppp_A-R3-1": {
+      "target": {
+        "indices": [
+          172,
+          173
+        ],
+        "times_ps": [
+          1720,
+          1730
+        ],
+        "tip_nm": [
+          [
+            2.5978859333219435,
+            2.239430641475162,
+            2.4246327265781695
+          ],
+          [
+            2.5865498819366888,
+            2.094457783759189,
+            2.4884252422688746
+          ]
+        ],
+        "clearance_nm": [
+          -0.05388154042571129,
+          0.05371954243059393
+        ],
+        "nearest": [
+          558,
+          558
+        ],
+        "nearest_keys": [
+          [
+            37,
+            "ASP",
+            "OD2"
+          ],
+          [
+            37,
+            "ASP",
+            "OD2"
+          ]
+        ],
+        "classes": [
+          2,
+          1
+        ]
+      },
+      "rows": {
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.05388154042571129,
+            "target_error_nm": 0.1578500400054145,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.712391151968658,
+            "anchor_shift_nm": 0.012886107238888141,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.05371954243059393,
+            "target_error_nm": 0.0011630032256727742,
+            "label": 1,
+            "converged": true,
+            "force_rms": 4.560510576117395,
+            "anchor_shift_nm": 0.004022305111551894,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.05388154042571129,
+            "target_error_nm": 0.15879269691485734,
+            "label": 2,
+            "converged": true,
+            "force_rms": 4.943323349705914,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.05371954243059393,
+            "target_error_nm": 0.0,
+            "label": 1,
+            "converged": true,
+            "force_rms": 5.742739245626495,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD2"
+            ]
+          }
+        }
+      }
+    },
+    "2ppp_A-R3-2": {
+      "target": {
+        "indices": [
+          341,
+          342
+        ],
+        "times_ps": [
+          3410,
+          3420
+        ],
+        "tip_nm": [
+          [
+            2.6268302532968453,
+            2.2030576514447913,
+            2.4716234226403384
+          ],
+          [
+            2.668281824757006,
+            2.338754750917544,
+            2.4749403087340727
+          ]
+        ],
+        "clearance_nm": [
+          -0.05194647208021384,
+          0.06250725347150651
+        ],
+        "nearest": [
+          557,
+          553
+        ],
+        "nearest_keys": [
+          [
+            37,
+            "ASP",
+            "OD1"
+          ],
+          [
+            37,
+            "ASP",
+            "CB"
+          ]
+        ],
+        "classes": [
+          0,
+          0
+        ]
+      },
+      "rows": {
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.05194647208021384,
+            "target_error_nm": 0.13909928222158674,
+            "label": 0,
+            "converged": true,
+            "force_rms": 4.9539132556554755,
+            "anchor_shift_nm": 0.019294454075295647,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.0720741971431407,
+            "target_error_nm": 0.002222656694297425,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.769171119104528,
+            "anchor_shift_nm": 0.010554335955048283,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "CB"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.05194647208021384,
+            "target_error_nm": 0.14192581623930778,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.273995921428231,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.07223824624210226,
+            "target_error_nm": 0.0,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.645518124553268,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              37,
+              "ASP",
+              "CB"
+            ]
+          }
+        }
+      }
+    },
+    "3kz7_A-R2-1": {
+      "target": {
+        "indices": [
+          6078,
+          6079
+        ],
+        "times_ps": [
+          60780,
+          60790
+        ],
+        "tip_nm": [
+          [
+            4.046415332634744,
+            2.2979120645836755,
+            3.551283922978016
+          ],
+          [
+            4.225752514844299,
+            2.3899754523684416,
+            3.4419589244216717
+          ]
+        ],
+        "clearance_nm": [
+          -0.05658693598017758,
+          0.07691594018717357
+        ],
+        "nearest": [
+          639,
+          640
+        ],
+        "nearest_keys": [
+          [
+            41,
+            "ASP",
+            "CG"
+          ],
+          [
+            41,
+            "ASP",
+            "OD1"
+          ]
+        ],
+        "classes": [
+          0,
+          0
+        ]
+      },
+      "rows": {
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.05658693598017758,
+            "target_error_nm": 0.23118990932908534,
+            "label": 0,
+            "converged": true,
+            "force_rms": 4.598988684069038,
+            "anchor_shift_nm": 0.017997852113618346,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "CG"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.07691594018717357,
+            "target_error_nm": 0.0014487152996370137,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.520514545711985,
+            "anchor_shift_nm": 0.007350039652447033,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.05658693598017758,
+            "target_error_nm": 0.22932389235013392,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.3889851278347605,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "CG"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.07691594018717357,
+            "target_error_nm": 0.0,
+            "label": 0,
+            "converged": true,
+            "force_rms": 5.251641481634753,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          }
+        }
+      }
+    },
+    "3kz7_A-R2-2": {
+      "target": {
+        "indices": [
+          6373,
+          6374
+        ],
+        "times_ps": [
+          63730,
+          63740
+        ],
+        "tip_nm": [
+          [
+            3.9464536778006383,
+            2.2369917909479407,
+            3.570169950363617
+          ],
+          [
+            4.088704319700399,
+            2.251029169190028,
+            3.4015509423302586
+          ]
+        ],
+        "clearance_nm": [
+          -0.06430887613227187,
+          0.09318029383847692
+        ],
+        "nearest": [
+          640,
+          640
+        ],
+        "nearest_keys": [
+          [
+            41,
+            "ASP",
+            "OD1"
+          ],
+          [
+            41,
+            "ASP",
+            "OD1"
+          ]
+        ],
+        "classes": [
+          3,
+          3
+        ]
+      },
+      "rows": {
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06430887613227187,
+            "target_error_nm": 0.2202606136261689,
+            "label": 3,
+            "converged": true,
+            "force_rms": 4.909087564333438,
+            "anchor_shift_nm": 0.004073404243260562,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.09318029383847692,
+            "target_error_nm": 0.00139812310944586,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.304463627585482,
+            "anchor_shift_nm": 0.007635441577209467,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06430887613227187,
+            "target_error_nm": 0.22105352966862873,
+            "label": 3,
+            "converged": true,
+            "force_rms": 4.92933399403499,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.09318029383847692,
+            "target_error_nm": 0.0,
+            "label": 3,
+            "converged": true,
+            "force_rms": 5.4460923129655665,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD1"
+            ]
+          }
+        }
+      }
+    },
+    "3kz7_A-R3-1": {
+      "target": {
+        "indices": [
+          6330,
+          6331
+        ],
+        "times_ps": [
+          63300,
+          63310
+        ],
+        "tip_nm": [
+          [
+            3.9740608114236275,
+            2.339042951162368,
+            3.617334487591008
+          ],
+          [
+            4.053433044686034,
+            2.189309114249038,
+            3.463378563586529
+          ]
+        ],
+        "clearance_nm": [
+          -0.06922640358334364,
+          0.09097225523985672
+        ],
+        "nearest": [
+          639,
+          641
+        ],
+        "nearest_keys": [
+          [
+            41,
+            "ASP",
+            "CG"
+          ],
+          [
+            41,
+            "ASP",
+            "OD2"
+          ]
+        ],
+        "classes": [
+          2,
+          2
+        ]
+      },
+      "rows": {
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06922640358334364,
+            "target_error_nm": 0.22887161952737567,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.578142175206304,
+            "anchor_shift_nm": 0.0030967511867285805,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "CG"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.09097225523985672,
+            "target_error_nm": 0.004606389737975571,
+            "label": 2,
+            "converged": true,
+            "force_rms": 4.481182775395355,
+            "anchor_shift_nm": 0.027338206511169985,
+            "gate_pass": false,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06922640358334364,
+            "target_error_nm": 0.22895982151006855,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.218640470145627,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "CG"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.09097225523985672,
+            "target_error_nm": 0.0,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.667193043874035,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        }
+      }
+    },
+    "3kz7_A-R3-2": {
+      "target": {
+        "indices": [
+          1289,
+          1290
+        ],
+        "times_ps": [
+          12890,
+          12900
+        ],
+        "tip_nm": [
+          [
+            3.915343390290529,
+            2.292009885583696,
+            3.627152618154091
+          ],
+          [
+            3.7594015769648905,
+            2.1837922766283713,
+            3.488305097329556
+          ]
+        ],
+        "clearance_nm": [
+          -0.06037295862284784,
+          0.07924947505437666
+        ],
+        "nearest": [
+          641,
+          641
+        ],
+        "nearest_keys": [
+          [
+            41,
+            "ASP",
+            "OD2"
+          ],
+          [
+            41,
+            "ASP",
+            "OD2"
+          ]
+        ],
+        "classes": [
+          2,
+          2
+        ]
+      },
+      "rows": {
+        "BD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06037295862284784,
+            "target_error_nm": 0.23320318175413007,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.4343154493500005,
+            "anchor_shift_nm": 0.014350134075297593,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.07924947505437666,
+            "target_error_nm": 0.0031158215955621933,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.531576898020959,
+            "anchor_shift_nm": 0.019911839477465644,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        },
+        "ABD": {
+          "blocked": {
+            "status": "measured",
+            "clearance_nm": -0.06037295862284784,
+            "target_error_nm": 0.2351755388436806,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.703811564845214,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          },
+          "open": {
+            "status": "measured",
+            "clearance_nm": 0.07924947505437666,
+            "target_error_nm": 0.0,
+            "label": 2,
+            "converged": true,
+            "force_rms": 5.59701583715595,
+            "anchor_shift_nm": 0.0,
+            "gate_pass": true,
+            "structural": true,
+            "limiting_atom": [
+              41,
+              "ASP",
+              "OD2"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "candidates": {
+    "before": {
+      "measured": 24,
+      "clear": 7,
+      "matches": [
+        0,
+        0,
+        2
+      ]
+    },
+    "after": {
+      "measured": 0,
+      "clear": 0,
+      "matches": [
+        0,
+        0,
+        0
+      ]
+    },
+    "slots": 24
+  },
+  "proposal_records": {
+    "2ppp_A-R2-1": {
+      "slots": [
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              2.5853559582494166,
+              2.293814918265962,
+              2.356584977218033
+            ],
+            "clearance_nm": 0.06752464206895684,
+            "target_error_nm": 0.13977703709292913,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true,
+            "nearest": 553
+          },
+          "attempt": 6,
+          "overlaps": 0,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "p0",
+              "chi_degrees": [
+                63,
+                -2
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              2.825894881116075,
+              1.8259105867981966,
+              2.8673329714574516
+            ],
+            "clearance_nm": -0.06560163750035708,
+            "target_error_nm": 0.777616245955453,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true,
+            "nearest": 700
+          },
+          "attempt": 9,
+          "overlaps": 0,
+          "rotamers": [
+            {
+              "group_name": "TYR",
+              "rotamer": "p90",
+              "chi_degrees": [
+                64,
+                -90
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              2.825894881116075,
+              1.8259105867981966,
+              2.8673329714574516
+            ],
+            "clearance_nm": -0.06560163750035708,
+            "target_error_nm": 0.777616245955453,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true,
+            "nearest": 700
+          },
+          "attempt": 20,
+          "overlaps": 0,
+          "rotamers": [
+            {
+              "group_name": "TYR",
+              "rotamer": "p90",
+              "chi_degrees": [
+                64,
+                -90
+              ]
+            },
+            {
+              "group_name": "ASP",
+              "rotamer": "p0",
+              "chi_degrees": [
+                63,
+                -2
+              ]
+            }
+          ]
+        }
+      ],
+      "search": {
+        "status": "no_improvement",
+        "stop_reason": "search_complete",
+        "attempts": 24,
+        "search_size": 24,
+        "search_complete": true,
+        "unavailable_groups": {},
+        "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+      }
+    },
+    "2ppp_A-R2-2": {
+      "slots": [
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              2.637370742341864,
+              2.4468634958766398,
+              2.3557049938704804
+            ],
+            "clearance_nm": -0.031038287336054488,
+            "target_error_nm": 0.12369100090462878,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 1,
+            "destination_class": false,
+            "nearest": 558
+          },
+          "attempt": 3,
+          "overlaps": 1,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "t0",
+              "chi_degrees": [
+                -172,
+                -2
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              2.8508633410298314,
+              1.9022760727166756,
+              2.7331007439648474
+            ],
+            "clearance_nm": 0.027560151696881002,
+            "target_error_nm": 0.7454829475855584,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 1,
+            "destination_class": false,
+            "nearest": 700
+          },
+          "attempt": 9,
+          "overlaps": 1,
+          "rotamers": [
+            {
+              "group_name": "TYR",
+              "rotamer": "p90",
+              "chi_degrees": [
+                64,
+                -90
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              2.637370742341864,
+              2.4468634958766398,
+              2.3557049938704804
+            ],
+            "clearance_nm": 0.08006235742439777,
+            "target_error_nm": 0.12369100090462878,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 1,
+            "destination_class": false,
+            "nearest": 553
+          },
+          "attempt": 1,
+          "overlaps": 1,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "m-30",
+              "chi_degrees": [
+                -69,
+                -29
+              ]
+            }
+          ]
+        }
+      ],
+      "search": {
+        "status": "improved",
+        "stop_reason": "search_complete",
+        "attempts": 24,
+        "search_size": 24,
+        "search_complete": true,
+        "unavailable_groups": {},
+        "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+      }
+    },
+    "2ppp_A-R3-1": {
+      "slots": [
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              2.5978859333219435,
+              2.239430641475162,
+              2.4246327265781695
+            ],
+            "clearance_nm": -0.04760843367373409,
+            "target_error_nm": 0.15879269691485734,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": false,
+            "nearest": 556
+          },
+          "attempt": 10,
+          "overlaps": 0,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "t70",
+              "chi_degrees": [
+                -174,
+                74
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              2.5978859333219435,
+              2.239430641475162,
+              2.4246327265781695
+            ],
+            "clearance_nm": 0.04934497428305168,
+            "target_error_nm": 0.15879269691485734,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": false,
+            "nearest": 553
+          },
+          "attempt": 1,
+          "overlaps": 1,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "m-30",
+              "chi_degrees": [
+                -69,
+                -29
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              2.5978859333219435,
+              2.239430641475162,
+              2.4246327265781695
+            ],
+            "clearance_nm": -0.049603493917445104,
+            "target_error_nm": 0.15879269691485734,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": false,
+            "nearest": 558
+          },
+          "attempt": 3,
+          "overlaps": 2,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "t0",
+              "chi_degrees": [
+                -172,
+                -2
+              ]
+            }
+          ]
+        }
+      ],
+      "search": {
+        "status": "no_improvement",
+        "stop_reason": "search_complete",
+        "attempts": 24,
+        "search_size": 24,
+        "search_complete": true,
+        "unavailable_groups": {},
+        "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+      }
+    },
+    "2ppp_A-R3-2": {
+      "slots": [
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              2.6268302532968453,
+              2.2030576514447913,
+              2.4716234226403384
+            ],
+            "clearance_nm": -0.02226848469084619,
+            "target_error_nm": 0.14192581623930778,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true,
+            "nearest": 558
+          },
+          "attempt": 3,
+          "overlaps": 0,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "t0",
+              "chi_degrees": [
+                -172,
+                -2
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              2.6268302532968453,
+              2.2030576514447913,
+              2.4716234226403384
+            ],
+            "clearance_nm": 0.1199194106996481,
+            "target_error_nm": 0.14192581623930778,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true,
+            "nearest": 553
+          },
+          "attempt": 6,
+          "overlaps": 0,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "p0",
+              "chi_degrees": [
+                63,
+                -2
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              2.6268302532968453,
+              2.2030576514447913,
+              2.4716234226403384
+            ],
+            "clearance_nm": -0.0717931609250026,
+            "target_error_nm": 0.14192581623930778,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true,
+            "nearest": 558
+          },
+          "attempt": 10,
+          "overlaps": 0,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "t70",
+              "chi_degrees": [
+                -174,
+                74
+              ]
+            }
+          ]
+        }
+      ],
+      "search": {
+        "status": "improved",
+        "stop_reason": "search_complete",
+        "attempts": 24,
+        "search_size": 24,
+        "search_complete": true,
+        "unavailable_groups": {},
+        "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+      }
+    },
+    "3kz7_A-R2-1": {
+      "slots": [
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              4.057144053030424,
+              2.2829985629563017,
+              3.532234938235021
+            ],
+            "clearance_nm": -0.06666991231728048,
+            "target_error_nm": 0.21914065559262663,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true,
+            "nearest": 641
+          },
+          "attempt": 9,
+          "overlaps": 1,
+          "rotamers": [
+            {
+              "group_name": "TYR",
+              "rotamer": "p90",
+              "chi_degrees": [
+                64,
+                -90
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              4.046415332634744,
+              2.2979120645836755,
+              3.551283922978016
+            ],
+            "clearance_nm": -0.05910432505958884,
+            "target_error_nm": 0.22932389235013392,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true,
+            "nearest": 639
+          },
+          "attempt": 3,
+          "overlaps": 2,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "t0",
+              "chi_degrees": [
+                -172,
+                -2
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              4.057144053030424,
+              2.2829985629563017,
+              3.532234938235021
+            ],
+            "clearance_nm": -0.042212360147587155,
+            "target_error_nm": 0.21914065559262663,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 0,
+            "destination_class": true,
+            "nearest": 641
+          },
+          "attempt": 17,
+          "overlaps": 2,
+          "rotamers": [
+            {
+              "group_name": "TYR",
+              "rotamer": "p90",
+              "chi_degrees": [
+                64,
+                -90
+              ]
+            },
+            {
+              "group_name": "ASP",
+              "rotamer": "t0",
+              "chi_degrees": [
+                -172,
+                -2
+              ]
+            }
+          ]
+        }
+      ],
+      "search": {
+        "status": "fixed_collision",
+        "stop_reason": "search_complete",
+        "attempts": 24,
+        "search_size": 24,
+        "search_complete": true,
+        "unavailable_groups": {},
+        "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+      }
+    },
+    "3kz7_A-R2-2": {
+      "slots": [
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              3.9464536778006383,
+              2.2369917909479407,
+              3.570169950363617
+            ],
+            "clearance_nm": -0.06383956976115007,
+            "target_error_nm": 0.22105352966862873,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true,
+            "nearest": 640
+          },
+          "attempt": 3,
+          "overlaps": 1,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "t0",
+              "chi_degrees": [
+                -172,
+                -2
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              4.007891671758676,
+              2.20618399730364,
+              3.5049881909657694
+            ],
+            "clearance_nm": -0.07175520977258648,
+            "target_error_nm": 0.13871206837963707,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true,
+            "nearest": 640
+          },
+          "attempt": 9,
+          "overlaps": 1,
+          "rotamers": [
+            {
+              "group_name": "TYR",
+              "rotamer": "p90",
+              "chi_degrees": [
+                64,
+                -90
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              4.007891671758676,
+              2.20618399730364,
+              3.5049881909657694
+            ],
+            "clearance_nm": -0.07689470756511821,
+            "target_error_nm": 0.13871206837963707,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 3,
+            "destination_class": true,
+            "nearest": 640
+          },
+          "attempt": 17,
+          "overlaps": 1,
+          "rotamers": [
+            {
+              "group_name": "TYR",
+              "rotamer": "p90",
+              "chi_degrees": [
+                64,
+                -90
+              ]
+            },
+            {
+              "group_name": "ASP",
+              "rotamer": "t0",
+              "chi_degrees": [
+                -172,
+                -2
+              ]
+            }
+          ]
+        }
+      ],
+      "search": {
+        "status": "improved",
+        "stop_reason": "search_complete",
+        "attempts": 24,
+        "search_size": 24,
+        "search_complete": true,
+        "unavailable_groups": {},
+        "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+      }
+    },
+    "3kz7_A-R3-1": {
+      "slots": [
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              3.9740608114236275,
+              2.339042951162368,
+              3.617334487591008
+            ],
+            "clearance_nm": -0.0694957156195599,
+            "target_error_nm": 0.22895982151006855,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true,
+            "nearest": 639
+          },
+          "attempt": 3,
+          "overlaps": 0,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "t0",
+              "chi_degrees": [
+                -172,
+                -2
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              4.108984429161857,
+              2.223984303722489,
+              3.4384215348137395
+            ],
+            "clearance_nm": 0.059724730332147924,
+            "target_error_nm": 0.07007979999519336,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 2,
+            "destination_class": true,
+            "nearest": 641
+          },
+          "attempt": 9,
+          "overlaps": 1,
+          "rotamers": [
+            {
+              "group_name": "TYR",
+              "rotamer": "p90",
+              "chi_degrees": [
+                64,
+                -90
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              4.108984429161857,
+              2.223984303722489,
+              3.4384215348137395
+            ],
+            "clearance_nm": 0.06387904289030188,
+            "target_error_nm": 0.07007979999519336,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              true
+            ],
+            "label": 2,
+            "destination_class": true,
+            "nearest": 640
+          },
+          "attempt": 17,
+          "overlaps": 1,
+          "rotamers": [
+            {
+              "group_name": "TYR",
+              "rotamer": "p90",
+              "chi_degrees": [
+                64,
+                -90
+              ]
+            },
+            {
+              "group_name": "ASP",
+              "rotamer": "t0",
+              "chi_degrees": [
+                -172,
+                -2
+              ]
+            }
+          ]
+        }
+      ],
+      "search": {
+        "status": "improved",
+        "stop_reason": "search_complete",
+        "attempts": 24,
+        "search_size": 24,
+        "search_complete": true,
+        "unavailable_groups": {},
+        "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+      }
+    },
+    "3kz7_A-R3-2": {
+      "slots": [
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              3.9522763195697395,
+              2.256782758595092,
+              3.5834247349296455
+            ],
+            "clearance_nm": -0.0695556513653331,
+            "target_error_nm": 0.2271035496195365,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true,
+            "nearest": 641
+          },
+          "attempt": 9,
+          "overlaps": 0,
+          "rotamers": [
+            {
+              "group_name": "TYR",
+              "rotamer": "p90",
+              "chi_degrees": [
+                64,
+                -90
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              3.915343390290529,
+              2.292009885583696,
+              3.627152618154091
+            ],
+            "clearance_nm": -0.05711912846952792,
+            "target_error_nm": 0.2351755388436806,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true,
+            "nearest": 641
+          },
+          "attempt": 3,
+          "overlaps": 1,
+          "rotamers": [
+            {
+              "group_name": "ASP",
+              "rotamer": "t0",
+              "chi_degrees": [
+                -172,
+                -2
+              ]
+            }
+          ]
+        },
+        {
+          "status": "available",
+          "initial": {
+            "status": "measured",
+            "tip_nm": [
+              3.9522763195697395,
+              2.256782758595092,
+              3.5834247349296455
+            ],
+            "clearance_nm": -0.05595920013764369,
+            "target_error_nm": 0.2271035496195365,
+            "structural": true,
+            "hits": [
+              false,
+              false,
+              false
+            ],
+            "label": 2,
+            "destination_class": true,
+            "nearest": 641
+          },
+          "attempt": 17,
+          "overlaps": 1,
+          "rotamers": [
+            {
+              "group_name": "TYR",
+              "rotamer": "p90",
+              "chi_degrees": [
+                64,
+                -90
+              ]
+            },
+            {
+              "group_name": "ASP",
+              "rotamer": "t0",
+              "chi_degrees": [
+                -172,
+                -2
+              ]
+            }
+          ]
+        }
+      ],
+      "search": {
+        "status": "no_improvement",
+        "stop_reason": "search_complete",
+        "attempts": 24,
+        "search_size": 24,
+        "search_complete": true,
+        "unavailable_groups": {},
+        "rotamer_reference_sha256": "e135199d1dc5784c9e2a685784f11c49d5748f866b30fb4166261942a63b9d8e"
+      }
+    }
+  },
+  "checked": 152,
+  "max_tip_error_nm": 7.881801588859915e-15
+}

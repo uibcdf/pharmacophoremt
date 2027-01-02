@@ -27,9 +27,11 @@ other positions. The [coupled comparison](archive/fkbp_coupled_motion.md)
 reproduces one of six destinations when local placement accompanies
 the observed torsions. The [local calibration](archive/fkbp_local_calibration.md)
 protects a donor and the observed blocker atoms, preserves the
-paired controls and repairs peptide seams. Test whether fewer fixed
-atoms will preserve those controls and reserve new placements and
-trajectories for independent evaluation.
+paired controls and repairs peptide seams. The [replica comparison](archive/fkbp_protection_ablation.md)
+finds that the minimal R1 mask permits excess anchor motion.
+The full mask keeps the reserved controls. Compare any
+target-guided proposal with the steric-ranked library on a
+new registered set and keep target counts and pose counts separate.
 The [power scenarios](pending_proposals/paired_ensemble_screening.md#precision-check--2026-12-31)
 illustrate how large an independent paired test can become.
 
