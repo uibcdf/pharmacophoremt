@@ -15,9 +15,12 @@ rate. Keep the empirical network. The [first guided motion](fkbp_elastic_sequenc
 advances toward the Tyr82 opening while keeping the starting
 pharmacophore class. The [matched side-chain comparison](fkbp_rotamer_sequence.md#decisions)
 finds clear alternatives at different positions. The [coupled study](fkbp_coupled_sequence.md#decisions)
-reproduces one open geometry after placing Tyr and Asp. Evaluate
-open controls before adopting local relaxation. Use separate
-trajectories to replicate any claim about kinetic behavior.
+reproduces one open geometry after placing Tyr and Asp.
+[Protected local relaxation](fkbp_local_minimization_sequence.md#decisions)
+repairs the structure while retaining the matched point. Check the
+protection mask on independent geometries before adopting it for
+new samples. Use separate trajectories to replicate any claim
+about kinetic behavior.
 
 The [frozen choices](pending_proposals/fixed_pose_panel.md#committed-decisions--2026-12-31)
 cover the real BindingMT handoff. Both filters abstain on the same

@@ -31,14 +31,14 @@ _RELAX = ("blocked_00", "blocked_11", "placed_11", "open_11")
 _OMEGA = (("N", "CA", "CB", "CG"), ("CA", "CB", "CG", "OD1"))
 
 
-def _verify_manifest(root):
+def _verify_manifest(root, *, digest=_PRIOR):
     manifest = root / "SHA256SUMS"
-    if _sha(manifest) != _PRIOR:
-        raise ValueError("Changed #220 manifest")
+    if _sha(manifest) != digest:
+        raise ValueError("Changed inherited run manifest")
     for row in manifest.read_text().splitlines():
         digest, path = row.split("  ", 1)
         if _sha(root / path) != digest:
-            raise ValueError(f"Changed #220 input at {path}")
+            raise ValueError(f"Changed inherited input at {path}")
 
 
 def _residue(mapping, atom, name):

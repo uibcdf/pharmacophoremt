@@ -6,10 +6,18 @@ local assets and retirement checks. GitHub access remains prohibited.
 
 ## Local minimization controls — 2027-01-01
 
-[Ten milestones](fkbp_local_minimization_sequence.md) register a
-matched calibration of atom mobility under #222. Both the open
-and the blocked observations must pass before an eligible
-selection is applied to the edited placements.
+[Ten milestones](fkbp_local_minimization_sequence.md#decisions) and
+the [cookbook](../docs/content/cookbook/fkbp_local_calibration.ipynb)
+retain 48 controls, 12 longer repeats and six protected repairs.
+Only the protected segments preserve all observed open and closed
+controls. All six repaired placements converge. The registered
+0.05 nm tally stays at 1/6 while all structures become admissible.
+[Run evidence](archive/fkbp_local_calibration.md).
+
+**Next structural comparison.** Test which protected atoms are
+needed. Register a removal of each protection group with paired
+holdout controls. Use the resulting geometry-preserving refinement
+policy to qualify new independent placements.
 
 ## Coupled Tyr and Asp motions — 2027-01-01
 
@@ -21,11 +29,8 @@ dry relaxation closes even the six unedited open controls.
 [Cookbook](../docs/content/cookbook/fkbp_coupled_motion.ipynb) ·
 [Run record](archive/fkbp_coupled_motion.md).
 
-**Next structural comparison.** Calibrate restraint and active
-selections on the measured open controls and the unchanged
-blocked parents. Check peptide continuity, convergence and
-retention of clearance before applying a refinement to an
-edited structure.
+The [local calibration](fkbp_local_minimization_sequence.md#decisions)
+tests an alternative refinement under paired controls.
 
 ## Recurring FKBP openings — 2027-01-01
 

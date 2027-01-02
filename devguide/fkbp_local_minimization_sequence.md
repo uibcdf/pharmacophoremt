@@ -67,3 +67,18 @@ refinement condition for these structures.
     outcomes, independent replay and cookbook. Report provider
     feedback on [MolSysMT #832](https://git.uibcdf.org/MolI/molsysmt/issues/832)
     and relate qualification to the [FKBP plans](flexible_receptor_plan.md).
+
+## Decisions
+
+| Milestone | Observed result |
+| --- | --- |
+| 1 | All 12 original controls reproduce their class, projected point, heavy blocker and expected open or blocked geometry. |
+| 2 | Paired masks contain 19, 95–105, 90–101 and 1,665–1,904 mobile atoms. Fixed atoms agree exactly. |
+| 3 | The tested AMBER14 recipe gives zero constraints, no periodicity and an identity source-to-particle map. |
+| 4 | Completed every primary control. All six open distal runs converge and all six close. |
+| 5 | Open and blocked states survive together only with the protected segments. The six blocked all-atom controls fail the anchor drift limit despite staying blocked. |
+| 6 | Protected segments pass all 12 geometric controls at 160 iterations, with 11 converged. |
+| 7 | All 12 controls pass and converge at 320 iterations. |
+| 8 | Every placement converges and passes the structural criteria. The 0.05 nm tally stays at 1/6. The 0.10 nm tally rises from 1/6 to 3/6. |
+| 9 | Independently verified 66 outputs. The largest projected-point discrepancy is 8.78e−15 nm. |
+| 10 | [Executed recipe](../docs/content/cookbook/fkbp_local_calibration.ipynb), [measured case](../docs/content/validation/fkbp_local_calibration.md) and [run](archive/fkbp_local_calibration.md). |

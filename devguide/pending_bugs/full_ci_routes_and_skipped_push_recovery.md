@@ -15,6 +15,14 @@ supersedes: []
 
 # Full-CI contributor routes and skipped-push recovery
 
+## FKBP local minimization — 2027-01-01
+
+The [registered controls](../fkbp_local_minimization_sequence.md)
+at `e2f7005` and the [run record](../archive/fkbp_local_calibration.md)
+retain both budgets, exact fixed-atom checks and the independent
+endpoint replay. The notebook uses the measured evidence. Historical
+#9 retains full source, installed, remote and publication gates.
+
 ## Coupled FKBP motions — 2027-01-01
 
 [Protocol](../fkbp_coupled_sequence.md) at `ff2c971` and

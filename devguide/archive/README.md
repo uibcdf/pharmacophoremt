@@ -5,7 +5,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 
 <!-- generated: devguide_index -->
 
-### Resolved (205)
+### Resolved (206)
 
 - [`administrative_sqlite_lifetimes.md`](administrative_sqlite_lifetimes.md) — [#153](https://github.com/uibcdf/pharmacophoremt/issues/153) — Identify and close SQLite handles left open during administrative controls. *(resolved, measured)*
 - [`adopt_reporting_lifecycle.md`](adopt_reporting_lifecycle.md) — [#8](https://github.com/uibcdf/pharmacophoremt/issues/8) — Adopt the MolSysSuite issue-backed reporting lifecycle locally. *(resolved, inspected)*
@@ -66,6 +66,7 @@ See the [local reporting protocol](../reporting_protocol.md).
 - [`fkbp_cores.md`](fkbp_cores.md) — [Forgejo #217](https://git.uibcdf.org/MolI/pharmacophoremt/issues/217) — Test short returns, core assignments and prediction in FKBP pharmacophore space. *(resolved, measured)*
 - [`fkbp_coupled_motion.md`](fkbp_coupled_motion.md) — [Forgejo #221](https://git.uibcdf.org/MolI/pharmacophoremt/issues/221) — Test observed Tyr, Asp and backbone placement interventions on six fixed FKBP opening pairs. *(resolved, measured)*
 - [`fkbp_elastic_opening.md`](fkbp_elastic_opening.md) — [Forgejo #219](https://git.uibcdf.org/MolI/pharmacophoremt/issues/219) — Test whether a guided elastic direction and relaxation reproduce a measured FKBP pocket opening. *(resolved, measured)*
+- [`fkbp_local_calibration.md`](fkbp_local_calibration.md) — [Forgejo #222](https://git.uibcdf.org/MolI/pharmacophoremt/issues/222) — Calibrate fixed-atom minimization on twelve measured FKBP controls and repair six placed structures. *(resolved, measured)*
 - [`fkbp_prediction.md`](fkbp_prediction.md) — [Forgejo #218](https://git.uibcdf.org/MolI/pharmacophoremt/issues/218) — Measure the predictive cost of FKBP class assignment and recent history at fixed present geometry. *(resolved, measured)*
 - [`fkbp_rotamer_comparison.md`](fkbp_rotamer_comparison.md) — [Forgejo #220](https://git.uibcdf.org/MolI/pharmacophoremt/issues/220) — Compare local Tyr choices and elastic directions on six recurrent FKBP openings. *(resolved, measured)*
 - [`fkbp_transfer.md`](fkbp_transfer.md) — [Forgejo #216](https://git.uibcdf.org/MolI/pharmacophoremt/issues/216) — Compare directional observations, kinetic persistence and FKBP family transfer. *(resolved, measured)*

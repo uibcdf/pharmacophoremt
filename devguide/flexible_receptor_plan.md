@@ -25,10 +25,11 @@ reaches its destination class. The [recurring opening study](archive/fkbp_rotame
 tests six stratified pairs. Local rotations create clear sites at
 other positions. The [coupled comparison](archive/fkbp_coupled_motion.md)
 reproduces one of six destinations when local placement accompanies
-the observed torsions. The finite dry relaxation closes the original
-open controls. Calibrate explicit restraints and active selections
-on those controls before using relaxation to interpret a proposal.
-Reserve a new trajectory for any replication claim.
+the observed torsions. The [local calibration](archive/fkbp_local_calibration.md)
+protects a donor and the observed blocker atoms, preserves the
+paired controls and repairs peptide seams. Test whether fewer fixed
+atoms will preserve those controls and reserve new placements and
+trajectories for independent evaluation.
 The [power scenarios](pending_proposals/paired_ensemble_screening.md#precision-check--2026-12-31)
 illustrate how large an independent paired test can become.
 
