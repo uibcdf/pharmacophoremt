@@ -1,0 +1,566 @@
+{
+  "forecast_sha256": "937dd3b7cbaa908d73810403199f5d148c5c3ce43303469e1ed0c5f9ac601151",
+  "parent_sha256": "7b4745fa47a83090d64c3fd67071bd6ebce71c51df582aabf87643651bb71be7",
+  "cases": {
+    "2ppp_A-R2-05ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "4c6cfda4db930d08e22842fae956772ec26aded67c1e2a5fd13514a1114265a1",
+        "clearance-08.zip": "319c1145e02bd709c4639ab22780f9dc9c8883f4155625a49dbfc597fe906106",
+        "coordinates.npz": "3b4352ee2041b2f788c31d02642b6045ec668ebafb6edd7091929c03efa1ac15",
+        "populations.json": "2861f352bef3912db404f64a0934de97a7c06578c8cd8667681174c85a7d112c",
+        "probe.zip": "738fc3f0441fb516a3ae211acfa8b87176d31345414206f1b6987da47a17c86c",
+        "unguided-04.zip": "0ed53debe5bc027837c9c9d55b082f0763b30fc72c4bae15b0465c3a62af6171",
+        "unguided-08.zip": "7528e55a3559efabe4074064ba56eca6a443c6962b25e978db73e94cced525d6"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R2-20ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "0c738d897462b3b9f0d13c94d28cf96e9e63b7f446c75f9c76b32096dc8d4c58",
+        "clearance-08.zip": "821e79e1e78d4d1455604afa397717a7d66a85e5212042df2c21d2a2e895908e",
+        "coordinates.npz": "912f35a6a9c9497ec8b687bb24e927aa5d725ba1e19d226f8ba30293d9826815",
+        "populations.json": "b66386db4e4d5c79102e62b63d25c3e1ae4ae45b1ef200c3f5ea202bc0dd6ddc",
+        "probe.zip": "fff57dbd4422d87265827e147954cc06700b7928b73d5cdd0b74742ef641a04e",
+        "unguided-04.zip": "3a8e8c2e2b4e9005508ae706f16847f4b484c66a819a57fdc056fcba9055bcd7",
+        "unguided-08.zip": "8e78d1b5a40aa53223b5878acdb7b8aa88041d717e66462e9d35270a0f2fb203"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R2-35ns": {
+      "nominees": {
+        "unguided": "probe-01",
+        "clearance": "probe-01"
+      },
+      "artifacts": {
+        "clearance-04.zip": "aac5e82c6bff33a781c76ad0c5866f542f98c11b66a8658be41b4b2aea275331",
+        "clearance-08.zip": "db7f56330c590c4321cc8b65b3b2aae8549b053ebab8c313607d84d25b909769",
+        "coordinates.npz": "7b02a0bf7ceb35ae6e85cfb835b52c9cb7040fbea9d45303e4af2aa00e2435e7",
+        "populations.json": "40615a6e11db51abe6d17abacdce8b4a1055db20ef5fe5c4274fdabef7b34891",
+        "probe.zip": "d10188f6539d4b4558fa5c1665076546d1dca497d0b92c861b4c6ecdf8b40181",
+        "unguided-04.zip": "ca4ddb9405d2132f8bead6ca0f886b21e8a2eca256362537d54afc4d10baf52b",
+        "unguided-08.zip": "328bb674c69829224a926f5a765af98aa3b525b10d4a7d135c2fb0247abc8451"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [
+          {
+            "candidate": "probe-01-local-17",
+            "tip_nm": [
+              2.5796628655209863,
+              2.4368192901456935,
+              2.3559794139190346
+            ],
+            "label": 1
+          },
+          {
+            "candidate": "probe-01-local-12",
+            "tip_nm": [
+              2.6248019323544147,
+              2.3035449201524454,
+              2.3547642854925264
+            ],
+            "label": 1
+          },
+          {
+            "candidate": "probe-01-local-01",
+            "tip_nm": [
+              2.5044651553959594,
+              2.4933780624507533,
+              2.317242009987981
+            ],
+            "label": 1
+          }
+        ],
+        "clearance": [],
+        "clearance_local": [
+          {
+            "candidate": "probe-01-local-17",
+            "tip_nm": [
+              2.5796628655209863,
+              2.4368192901456935,
+              2.3559794139190346
+            ],
+            "label": 1
+          },
+          {
+            "candidate": "probe-01-local-12",
+            "tip_nm": [
+              2.6248019323544147,
+              2.3035449201524454,
+              2.3547642854925264
+            ],
+            "label": 1
+          },
+          {
+            "candidate": "probe-01-local-01",
+            "tip_nm": [
+              2.5044651553959594,
+              2.4933780624507533,
+              2.317242009987981
+            ],
+            "label": 1
+          }
+        ]
+      }
+    },
+    "2ppp_A-R2-50ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "d6feaf753301643dd3f2e9a88304948b709c947b5052df9f7e39f0ed23ca7ebe",
+        "clearance-08.zip": "82fe1afcf1adee362682d5acb1414daad4953d5a95245579f35d6e705222000b",
+        "coordinates.npz": "4e220cb7eca64bf1db31d98e4918de2d4dfd3a59e21e7df696f8222aed6e76f1",
+        "populations.json": "86eef99e5f0afc0312cf97207d7d46f99c55fdf34c61534714a1a46c84b1bd7d",
+        "probe.zip": "c470934ad2d4de354ca022b004de37d85e878f006643c3c0cfc514bf8df05e4c",
+        "unguided-04.zip": "e9818894f3653cbc95eb24ca2dc3a199d9fbb0fd8daf2d4db9c1a078e4feb7df",
+        "unguided-08.zip": "621085a823a02ede138c49ec84bbc10de02aa84cec2af6e567375927fbea97c9"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R2-65ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "4e5fbdc3a12288bd8434eaf0f2cac5a9c59acd97065fdcd0e0672c02ab944787",
+        "clearance-08.zip": "39e0e9ee12d19eff70db570c3a39c2e21b76cf95ddb576df020e39cba8a9283a",
+        "coordinates.npz": "0d29bd955deb6b8d032aa2bc787013fc79a333186670d75c8068c0898140537f",
+        "populations.json": "a1fd9acbad7c29083635e286363dcc91b347c5fda60bf0a33119d71710859a97",
+        "probe.zip": "65b21de31eca150876a1bb045da19ce219cd7e9c7afaa6be6ccd2df9ae80937b",
+        "unguided-04.zip": "404f9f8cb31ca167afaa97466128be0625513e5dc0788e24cd0a4eeac918c3e8",
+        "unguided-08.zip": "a143c77b4ac078a427851b19034ac2351aa56add68acae309584a86ad73ec438"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R2-80ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "33ea3aa2700e7c955338d28abed1b59e59029ba5067f31ed4fc9a4b5216b9b65",
+        "clearance-08.zip": "27accd3080f6bc23359381df0c497a9f09ab323cec75a171c4ae27e70654bf6e",
+        "coordinates.npz": "1de8dfba148ad53c56e34008ff7e87e49edabba5542815084c28c8b46e14f1ab",
+        "populations.json": "1c128decefc84b079dd297ffa3a9d0d4011dc395db558258137774e1f39a0e43",
+        "probe.zip": "fd7824bc944b591dde0e84975c44fc5de5fa7b596879f8ec4cee3fc84dddd106",
+        "unguided-04.zip": "4fd177a686dbe2863336b3345cd72a26843d78265e783872e4d1a563d105afe2",
+        "unguided-08.zip": "4789486082ae5c2702c7d56af89632d087c00549908f18d1d0a3e5535b3360e0"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R3-05ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "6e4258f008c7de63a45d4c576391846df743a497e669708a5a94274ba6955961",
+        "clearance-08.zip": "dfe59ec9d98b296cf37df61a071704c6cf0426962fb7bc1043929106315232d1",
+        "coordinates.npz": "f6885343916aa45b56ff53657e44d5bbc11b8e3f712b3aef10f292cd748a5424",
+        "populations.json": "2063d76ed1c4f2b89ff0391cb4e55da1d49b16843a121c91d42171fd2473b0c0",
+        "probe.zip": "0756d9048c1baa6510106aa443c3115053a44f55a61233e5e63f98be1e67ca0f",
+        "unguided-04.zip": "2afb89151bc14a9c66b1c20134dc89ac918d784d5c5fd61581e41d1e39dff377",
+        "unguided-08.zip": "0501174df44e29a8558877374e4463524735cef677e3b9015bf887fdf53335da"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R3-20ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "6fe938ae437665b05a19d39082c82e01f36f0b7c8a85d94ce018ec1305ddf964",
+        "clearance-08.zip": "6c8b3fec8ffb61be121daffa7f79fe753292c74a4b81a457e926019facb4ac42",
+        "coordinates.npz": "0c9c5f7e3a65e52b63bca42dab5e2f6e0c902b275cfeda6c94c80081ac578fb2",
+        "populations.json": "81aa13a95917745c94496fdb8eefcdf1f23bc30269372c713b57b6012fdebb98",
+        "probe.zip": "468e5090e781ad3129311cac8f2aa72b2442cec99469f43a314772a7198605b8",
+        "unguided-04.zip": "1f30fb049f4223a285e935851ab472141b183bc3501f14e65096abbf35c657e1",
+        "unguided-08.zip": "7663701a8bd8aad6f86191f3dce16c21bb970a9e9956477918640d08b2b836f3"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R3-35ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "891937e2698deca9b0785e76a292a52486d26e05f47435331c7b35be9661bbac",
+        "clearance-08.zip": "696243daf80757f9f7d6802ec12c97213602826c857ac5782755b8833589bc7f",
+        "coordinates.npz": "613e5cc32bb9097e2982753ee7c8bd3ee26662edaac70487fdb3ebae1ebc9ded",
+        "populations.json": "eecf2e6d6a6f3918a9bc095bdc0565ec88307c974c16eb3a42bad3e134439940",
+        "probe.zip": "3fb8e1d62c7df053e00800c16e9f9b106295ed5bf3f2270378658bc91a3a182e",
+        "unguided-04.zip": "e370032264a7e4524073529e5e699a4221a3324d5af8d063e633336134f59f59",
+        "unguided-08.zip": "4edf45cbc67e574eec0fcf352f84464b4912330176bbb5eb29760627b7e5bd42"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R3-50ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "82dd76bfd938bb246347098734919bf43a748262bacb0d4327a6d8f73f9c73a6",
+        "clearance-08.zip": "fc604e7582b973fdae896dbf015a5d6f4adce703ee5b67369d1b0b6ca8420c46",
+        "coordinates.npz": "56c7f9bfc0fd7e65d2e83c03531d9acee6abbbc030efef5ef2cdb93afb3ac060",
+        "populations.json": "9ddc7868ee2e2e3dd815dcb86318a219f2ef2c5653ea9d96aa15f1509715799c",
+        "probe.zip": "cbcf89550b829611ce5a5028b7a78eb2726eca14774159559c342f0a09b40222",
+        "unguided-04.zip": "acb0b558ca24c2851b68bb979421dcee41f278d8f92140b2321397a26458a89b",
+        "unguided-08.zip": "0d45d4b43dc5ccf8098471441e88423a60c292df06433f727af79fddcda1ecae"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R3-65ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "4fc39393ef4cb3389dfa78542cf91f5a122320c36a45006ae03c84fb738c7508",
+        "clearance-08.zip": "15568e3a4c6619ca4671fc4bb947c7dbba8756f2d4c39ffc82895d3010af4045",
+        "coordinates.npz": "69a283012c14d915776f9606b3a91b43e45c8bdeb95f91df294fcd91e661f355",
+        "populations.json": "fe4e7d247a9b2cae9179e5f86c4cbc254f1cbc796d82d364cd70e5b378196b86",
+        "probe.zip": "54689071b11f5ff00ab526dfabe6f0b4476063af86bb80d76e75f2616031414c",
+        "unguided-04.zip": "462a8fe3b36002cc55586208e6a5d9487f5f7983d587848684d50ad97bd4c97d",
+        "unguided-08.zip": "28ef46a112c95452b7ccccda860044edb582295fea57335c0800b60881414a95"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "2ppp_A-R3-80ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "38da871bab5d66ced9b65fd818e59437d110b6cfaf4630a9b85f5afa63561a6d",
+        "clearance-08.zip": "05facbb6f573fafa315b2e9e8e3b42465386f7389554ebf17f6107063fee8750",
+        "coordinates.npz": "1e30139dad2c0b2fee3d6662ac72a89f2bf1cd0b1a8a07cd240056eb9a0cb83a",
+        "populations.json": "77a17a25ff63b1dd9bb6305097c86f3c7ddac26d74af4cebb914df7c9da07884",
+        "probe.zip": "68016b64bd8212536bab3f6375dc3713db22361ccd5cafa422d2a112290fdc4d",
+        "unguided-04.zip": "0033291c5b806c99bed282bf5af175222bd10134477681c3188dfc0f63e95c8c",
+        "unguided-08.zip": "c9cc1fd5d0eaaa20b15e8da6d2331fcca62bbca389da3d931037e0c600e0c158"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R2-05ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "411bb7c3b24aa00da0e9a174c84fa7907c41c3c6fc806c05805e553acdcb34f7",
+        "clearance-08.zip": "56da9b1292311f15f3496f6dc5d7d19ad2d12f4e973e64d2245739ffb2a3fcbf",
+        "coordinates.npz": "d8774887a3d8f026ecd9b543855b22fd76c903d5850e6d8593768528dae50536",
+        "populations.json": "e0ef75e71361be0001bcc6c6cd7285ee0d730c15444bdb03ad32852822743fab",
+        "probe.zip": "4007651459a64011f8ee911e216d2518926c6ef9f54adc02518780a060616906",
+        "unguided-04.zip": "0f4721d1cad27e4f65c905bde69902e484671d1979469993c2d25bf313f801bf",
+        "unguided-08.zip": "739dab221aaf6fc121e5e76b199fe1158140afa474d91d174b0b787373cc156e"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R2-20ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "3ccc55ff0a64823e827a9144eb0e52f0fdf6cd8db397bab7c6170956b8d031ed",
+        "clearance-08.zip": "d85b133b4367abdc37ca2e7c3c2c775ea00cbe0ed516ce2612225f15a5f8b555",
+        "coordinates.npz": "65cdb45ca385631bdc678a3af4458f37882cfbc99373704c2a9ffd3aa61bedaf",
+        "populations.json": "ac94212d01b4ee8b4dff8dbc2698c263231b1f52593ccdaa69374808488b5c97",
+        "probe.zip": "7a99af0fc3dc1af968600c38bd1831b53c785ded28964293534d09299323b6f4",
+        "unguided-04.zip": "d542ff468341095eac10b0ea76c846096d7403045790af1e57d95741609949b6",
+        "unguided-08.zip": "a6ccf119fd853495a439fd7ec409ce807ef85774184d05752481c2bae685a0f4"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R2-35ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "d22a5ccce5f23c6b0509c5876d5825f5e70513b03098a1f7533dafabffc304be",
+        "clearance-08.zip": "6959b3f5730bf1c5203278f34d3648a1be4627788872fbed8930728063daf6b5",
+        "coordinates.npz": "72ce2eeacb8b0827c369db7f2876e67faf4a257e327cd7d5d92aa951e965c4f5",
+        "populations.json": "c1f07513d96b366e2af03d963bca2d501cbbb23bb47a306fb37cf8cb6f236b35",
+        "probe.zip": "fee54b8c5a6f9460b732702d0ef828c41b458e804e7bd70cad9056ed7424fe29",
+        "unguided-04.zip": "0139874bdccfcf848f95e3541f172bcafa3b815b513df8076e06b2d77ecb6fd2",
+        "unguided-08.zip": "d62ce8d985fe6e3de376d3aab1ce113f39effd49088104d9f45ae47bc522fc21"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R2-50ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "3b7149652dad02c123d93360819245e6ff02fb137d94a2bf8d5d4a3657e984a4",
+        "clearance-08.zip": "8073a1907c3767be27d18d36baf363ccdd8eb88bf42cd80ce232fdc2cd5eeda6",
+        "coordinates.npz": "736e2fbf28b68504e1a5cf9d460e067a091d5381ef2954edf5cd6a1cee0993e7",
+        "populations.json": "eb2feddbff69211644aa256ce061150f5494fde02097ab1ea353a58dc55d5eb9",
+        "probe.zip": "34e348cc6e7d1c0a58db4360ed900740e31928d0ed1124fef5ec90d8374dd384",
+        "unguided-04.zip": "397c61488783bf6f8dfdc7f85fb9a3b11698c9b050f1b54d9f16336cc6e7e5e9",
+        "unguided-08.zip": "4014874fc84d15ecb23724996219fdfd211e9afb17eed9632ef2c5b7026a2b04"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R2-65ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "6cb49525670481ff583f36d7cb20f4ea4f1df57b6e6aa9f5322b0a6f7469bcd3",
+        "clearance-08.zip": "4664101594bb01b0c665b614cfc455c789a51bbdd235eb74a8c0a884b0b5cc56",
+        "coordinates.npz": "f9907c1b67572f6e4a17e5c9c1e6c5ad1aa6c31360a4788d2c7c7f5f2bbb3728",
+        "populations.json": "2b06318f070af809c648ef2a92b9e7344dbe397737a78623f2fe942a1baba053",
+        "probe.zip": "ebb78ab86c30270a7ad1e4666d61b3f190cc60aef3a3a86fac30826a7d832421",
+        "unguided-04.zip": "082721832f4523ff91706b2c647a0c2b9f23247b7625923b77931bf7ad96a59f",
+        "unguided-08.zip": "e7512f67442c9153983e5adc5a2f733da29fce759b2061b40ae37ab791f8f919"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R2-80ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "a69a84211bd6831400a879353c7cabcc95809dbf6747d5b94cc16e020627f91d",
+        "clearance-08.zip": "3c60deb549ecfc5eddf0881e8684b765fe1ee6ba02a3f6e097b2680673493267",
+        "coordinates.npz": "11bf480b4b61a56cf47d700c25b2760e6ed0f1f9e6380d694630ec71b00dfcc6",
+        "populations.json": "aa9cfb1b4650977abbe8a7afe8a2129412380cb6893e5a93bdccfdc23f4b442e",
+        "probe.zip": "326e84ac180811ca6c70977d85b8b4a4608fef5cbf6b9f657729eb69c59cac77",
+        "unguided-04.zip": "21e5207bff04e8e20e35bb3b4f70505337b2e3a16acbe085f175662299b4616d",
+        "unguided-08.zip": "f5111a52c76bb995769fcf758ea12e7c4c062c43983ea0224e59c51f3450695b"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R3-05ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "1e4d54910f731cfae3824f703ab72571d39cfd9d4e22842fe7b950bf7313c61e",
+        "clearance-08.zip": "a71a2d8c3e3f4ee0a4c148574c2b871292664aeefd1e35f5744168022301526b",
+        "coordinates.npz": "e6e28256c1fee6328b02b6807b86bc4ed25eb0b5438043bbaeb9ab79297b08d2",
+        "populations.json": "7c386b7fb7f3c226cabe11709d25839b5645ae2132438c73c33162726fd4a4f6",
+        "probe.zip": "b9093b30296ebba3efca962db19aa2002179a7a3d436ca63e3a7bd3f9066d155",
+        "unguided-04.zip": "67b557d937a499360ac7be50feb2e03005083e64703d31e7846df87d66f94a2d",
+        "unguided-08.zip": "dfa67918efb6dabbaf68bd4aaa23db16d778203da5f2c8238f4731879cd65a09"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R3-20ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "ce5cce597117eeabaec2cd32bb5ab634702cec9e1f7f6d7548669abbd5a27ea7",
+        "clearance-08.zip": "157c84cab0568019068576ccc839cc6a7a50d1bb8a47bd51c546a1268a10acb5",
+        "coordinates.npz": "268a14bc85c34a760f922cb7d3f6c53c6a2e096a2f99614ca94fdbb875578fc9",
+        "populations.json": "88b09fe55f5058b14cbf770889f29645b3b7bc3d571b814fe24dd34ed858197c",
+        "probe.zip": "ca341fc91d6340c1348b610c6a3c7fd694a4867e171f723fd3d82acaca983245",
+        "unguided-04.zip": "2de69bcde9a593dbb8c21c49a47536b6ba12a1299413319e6f180303b9690256",
+        "unguided-08.zip": "9ab8b12561a8bb7e06b72b2b389e29edbb22084b44a973ba29ac82e46cad44cd"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R3-35ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "9d44f23b79b830b4e1f335329b35b551c462b5ad65b21f1338bd0b952c0292d1",
+        "clearance-08.zip": "bd0a42587ff99a3fc3453bda4c87d459654774e9c03c51e2adbd5b9a48ea3448",
+        "coordinates.npz": "a5a23dd01066e00a35d778d5c882d6c76d0f24d929117b717a90008444a41a26",
+        "populations.json": "63d093755f2b9db17f9a7b6af09ad95124c0b71e2347058c43c49e43c8128c06",
+        "probe.zip": "094263612dd3c5757821519012f8ae8a8bd64cda41067c61f58b0df4f30aed68",
+        "unguided-04.zip": "ac80c744a23a14dee4b3f33d7c9cc2a05ff8ffd714cca4d6bffc6b9cb6d4aea7",
+        "unguided-08.zip": "b50dc8b13b4d505d6527b69b29ca3b6dea0a67d8f485be2b5a67a6848dd6cfc7"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R3-50ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "fc080a83e6a8ac4dce025f2a1a0fa3ff3c5bee8c976663c47e793652b3322464",
+        "clearance-08.zip": "f4f0a0cff1748efce9102a0b286ca34f9e01b8c20c334285bed2c7d44bc3bdb8",
+        "coordinates.npz": "199e0e046e345c85df843affd9882f00b82d3df208d7fcffba303eb030b6adcc",
+        "populations.json": "76b50db7c456b35e01ea3fe9632b0da0789deb0697fb3e7cab7b55dd7c5050d5",
+        "probe.zip": "28dbdb08e0c4f0c7b9d4d21a93f7c8c176a8440997c94a4477628b04714df425",
+        "unguided-04.zip": "ebda0b881cb097306d1ed3eb4d983f53a6ae0a58cad7ffa5c8a9a9a853975823",
+        "unguided-08.zip": "bbbf9e880296d595fa0b90f29ce28ea3742ab7815e0b796e6de9eac5e02187c1"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R3-65ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "95b7f8c9d97a45b8149502188532b3ad563a8c62ff8e3a02a2775df920206dd4",
+        "clearance-08.zip": "515c8d011b2ed6eb0c9007853ba44cb09c0605394ce9168b2cc64350c80cfe82",
+        "coordinates.npz": "b8fe00f934d714d8bc9017ff55586e13665f0e60312146b22cc5f91d120eb6ea",
+        "populations.json": "b70b82c4f9c51f715710cd7a6990e595474cac87dc445a27ca7f202543f1e1c7",
+        "probe.zip": "ed28ea10704a465e8c1a53031d4901048e281e3275378fc1be8912d17a8912bd",
+        "unguided-04.zip": "f64d2e5cc413e347dbabd24ee61953dbbf73c66dad62c55b36e6946f0b4dc110",
+        "unguided-08.zip": "4cd7a3529b5afd469ac8d947599481cd9f93ea9f83f126fd0f89a56ff3cff7c2"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    },
+    "3kz7_A-R3-80ns": {
+      "nominees": {
+        "unguided": null,
+        "clearance": null
+      },
+      "artifacts": {
+        "clearance-04.zip": "fe38a7202334898a86e7a742702f9112507554fde5d3a3df5c684c6b6af47be5",
+        "clearance-08.zip": "742ba93759982b6f69f48258e3ee69603f8093ffa5b0267a12c07e210e6b615d",
+        "coordinates.npz": "5b56a2c464196396c1d56e75464b646f5d6a51b4348cba229cc411c8fe05458e",
+        "populations.json": "f8ea0ae7294f07c3343d754a638a7b9efae3b67b13ed37e3c8696971b6722ba9",
+        "probe.zip": "728f6c58433f0b380bed5ead8cf08ea722338bba147151d1907e07426027a5dc",
+        "unguided-04.zip": "ecc8dad32ba8377f40590e90723fa086fa4f3d859e8a20b936092b5f41c7ca68",
+        "unguided-08.zip": "70db5eccbdd5b45b8f57870e277a86ff5212b977a0811de918c20d7c2c65b730"
+      },
+      "slots": {
+        "unguided": [],
+        "unguided_local": [],
+        "clearance": [],
+        "clearance_local": []
+      }
+    }
+  }
+}
