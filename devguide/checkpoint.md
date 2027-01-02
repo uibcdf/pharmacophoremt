@@ -4,6 +4,13 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Local minimization controls — 2027-01-01
+
+[Ten milestones](fkbp_local_minimization_sequence.md) register a
+matched calibration of atom mobility under #222. Both the open
+and the blocked observations must pass before an eligible
+selection is applied to the edited placements.
+
 ## Coupled Tyr and Asp motions — 2027-01-01
 
 [Ten milestones](fkbp_coupled_sequence.md#decisions) reuse six
