@@ -1,0 +1,299 @@
+{
+  "horizon_ps": 500,
+  "input_hashes": {
+    "2ppp_A-R2.npz": "cec52d5905fbe4fa8929536168208c9f0ccb364424366a2875ae4e631d2ea51b",
+    "2ppp_A-R3.npz": "87140a23a940fe478ab128ad7e77cd673b7ce97e820a8a8c99e79589fbdc51f7",
+    "2ppp_A-mapping.json": "9f544588de586f294934abe1809c68621ad987033b4cb0667e4ac0175faf4d13",
+    "2ppp_A.pdb": "e3df0a9ea3f7350de07d2f09654952c1f22f6d93cf25ebc71dd349ca05424377",
+    "3kz7_A-R2.npz": "4f20e459829433dce2f4cd375d45184bea712a7ed8b907826231968f06651daa",
+    "3kz7_A-R3.npz": "e4d086baa769ae43373d2ce677025b044b298d8e9becd0f581522b8295ade7b6",
+    "3kz7_A-mapping.json": "e41dc37eb5c22a44c3f52fa4a0e4c7b3aecc1d5de4d5615bff5531d815005f75",
+    "3kz7_A.pdb": "d1c437191d18fcace2826bfa3c61d82348e136c6a483cf1eee7e38ba98faee4e"
+  },
+  "prior_selections": {
+    "fkbp_protection_reserve_20270101.json": "881085a6b60b1dcc637895a0483e24a50ba427c2acd2f691b8d6267ed8f778c3",
+    "fkbp_target_guidance_reserve_20270101.json": "8c26b95588f6901fc70abf4fd0d25b490c11f40d584f9494803207998eacc044"
+  },
+  "divisions": {
+    "2ppp_A-R2": {
+      "excluded_ps": [
+        6780,
+        60440,
+        72900,
+        97250
+      ],
+      "cases": {
+        "2ppp_A-R2-05ns": {
+          "status": "available",
+          "grid_count": 25,
+          "eligible_count": 25,
+          "time_ps": 5000,
+          "index": 500,
+          "label": 0,
+          "nearest": 556,
+          "clearance_nm": -0.05982523386782505
+        },
+        "2ppp_A-R2-20ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 29,
+          "time_ps": 20000,
+          "index": 2000,
+          "label": 0,
+          "nearest": 558,
+          "clearance_nm": -0.06313119763393608
+        },
+        "2ppp_A-R2-35ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 29,
+          "time_ps": 35000,
+          "index": 3500,
+          "label": 1,
+          "nearest": 558,
+          "clearance_nm": -0.07494606793563796
+        },
+        "2ppp_A-R2-50ns": {
+          "status": "available",
+          "grid_count": 25,
+          "eligible_count": 23,
+          "time_ps": 50000,
+          "index": 5000,
+          "label": 2,
+          "nearest": 558,
+          "clearance_nm": -0.07173896588665332
+        },
+        "2ppp_A-R2-65ns": {
+          "status": "available",
+          "grid_count": 25,
+          "eligible_count": 24,
+          "time_ps": 65000,
+          "index": 6500,
+          "label": 3,
+          "nearest": 556,
+          "clearance_nm": -0.05923155438738995
+        },
+        "2ppp_A-R2-80ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 28,
+          "time_ps": 80000,
+          "index": 8000,
+          "label": 3,
+          "nearest": 557,
+          "clearance_nm": -0.07976288909980299
+        }
+      }
+    },
+    "2ppp_A-R3": {
+      "excluded_ps": [
+        1720,
+        3410,
+        13350,
+        28320
+      ],
+      "cases": {
+        "2ppp_A-R3-05ns": {
+          "status": "available",
+          "grid_count": 25,
+          "eligible_count": 19,
+          "time_ps": 5000,
+          "index": 500,
+          "label": 1,
+          "nearest": 557,
+          "clearance_nm": -0.09091144758004682
+        },
+        "2ppp_A-R3-20ns": {
+          "status": "available",
+          "grid_count": 25,
+          "eligible_count": 23,
+          "time_ps": 20000,
+          "index": 2000,
+          "label": 0,
+          "nearest": 556,
+          "clearance_nm": -0.042465643090649305
+        },
+        "2ppp_A-R3-35ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 30,
+          "time_ps": 35000,
+          "index": 3500,
+          "label": 0,
+          "nearest": 557,
+          "clearance_nm": -0.0875954801328181
+        },
+        "2ppp_A-R3-50ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 29,
+          "time_ps": 50000,
+          "index": 5000,
+          "label": 0,
+          "nearest": 558,
+          "clearance_nm": -0.0628639693711576
+        },
+        "2ppp_A-R3-65ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 30,
+          "time_ps": 65000,
+          "index": 6500,
+          "label": 1,
+          "nearest": 556,
+          "clearance_nm": -0.03942509860962175
+        },
+        "2ppp_A-R3-80ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 29,
+          "time_ps": 80000,
+          "index": 8000,
+          "label": 2,
+          "nearest": 557,
+          "clearance_nm": -0.059023703615769356
+        }
+      }
+    },
+    "3kz7_A-R2": {
+      "excluded_ps": [
+        34650,
+        60780,
+        63730,
+        96960
+      ],
+      "cases": {
+        "3kz7_A-R2-05ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 30,
+          "time_ps": 5000,
+          "index": 500,
+          "label": 3,
+          "nearest": 639,
+          "clearance_nm": -0.07410412428418746
+        },
+        "3kz7_A-R2-20ns": {
+          "status": "available",
+          "grid_count": 27,
+          "eligible_count": 27,
+          "time_ps": 20000,
+          "index": 2000,
+          "label": 2,
+          "nearest": 640,
+          "clearance_nm": -0.08209389944090023
+        },
+        "3kz7_A-R2-35ns": {
+          "status": "available",
+          "grid_count": 28,
+          "eligible_count": 26,
+          "time_ps": 36000,
+          "index": 3600,
+          "label": 2,
+          "nearest": 641,
+          "clearance_nm": -0.06167005284738719
+        },
+        "3kz7_A-R2-50ns": {
+          "status": "available",
+          "grid_count": 20,
+          "eligible_count": 19,
+          "time_ps": 50000,
+          "index": 5000,
+          "label": 2,
+          "nearest": 640,
+          "clearance_nm": -0.07249904000086993
+        },
+        "3kz7_A-R2-65ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 27,
+          "time_ps": 65000,
+          "index": 6500,
+          "label": 3,
+          "nearest": 641,
+          "clearance_nm": -0.05617479100437017
+        },
+        "3kz7_A-R2-80ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 30,
+          "time_ps": 80000,
+          "index": 8000,
+          "label": 3,
+          "nearest": 641,
+          "clearance_nm": -0.06018226175737523
+        }
+      }
+    },
+    "3kz7_A-R3": {
+      "excluded_ps": [
+        12890,
+        15200,
+        39230,
+        63300
+      ],
+      "cases": {
+        "3kz7_A-R3-05ns": {
+          "status": "available",
+          "grid_count": 20,
+          "eligible_count": 20,
+          "time_ps": 5000,
+          "index": 500,
+          "label": 3,
+          "nearest": 641,
+          "clearance_nm": -0.0551255373950396
+        },
+        "3kz7_A-R3-20ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 29,
+          "time_ps": 20000,
+          "index": 2000,
+          "label": 2,
+          "nearest": 640,
+          "clearance_nm": -0.06684907917085903
+        },
+        "3kz7_A-R3-35ns": {
+          "status": "available",
+          "grid_count": 25,
+          "eligible_count": 23,
+          "time_ps": 35000,
+          "index": 3500,
+          "label": 3,
+          "nearest": 641,
+          "clearance_nm": -0.06354995640988648
+        },
+        "3kz7_A-R3-50ns": {
+          "status": "available",
+          "grid_count": 25,
+          "eligible_count": 24,
+          "time_ps": 50000,
+          "index": 5000,
+          "label": 2,
+          "nearest": 640,
+          "clearance_nm": -0.0467858319660525
+        },
+        "3kz7_A-R3-65ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 30,
+          "time_ps": 65000,
+          "index": 6500,
+          "label": 2,
+          "nearest": 640,
+          "clearance_nm": -0.038368704062949774
+        },
+        "3kz7_A-R3-80ns": {
+          "status": "available",
+          "grid_count": 30,
+          "eligible_count": 23,
+          "time_ps": 80000,
+          "index": 8000,
+          "label": 2,
+          "nearest": 641,
+          "clearance_nm": -0.017321441099242343
+        }
+      }
+    }
+  }
+}

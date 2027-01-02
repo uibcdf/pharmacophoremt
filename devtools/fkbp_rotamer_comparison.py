@@ -147,7 +147,7 @@ def _distances(coords, pairs):
 class _Measure:
     """Fixed starting geometry for comparisons within a case."""
 
-    def __init__(self, parent, ref, mapping, centers, target):
+    def __init__(self, parent, ref, mapping, centers, target=None):
         self.parent = parent
         self.ref = ref
         self.mapping = mapping
@@ -167,19 +167,16 @@ class _Measure:
         clearance = float(trace["margins"][0, 0])
         nearest = int(trace["nearest"][0, 0])
         label = int(_nearest(_vector(trace), self.centers)[0][0])
-        distance_to_target = float(np.linalg.norm(tip - self.target["tip_nm"][1]))
         changes = abs(_distances(coords, self.edges) - self.initial_lengths)
         idx = int(changes.argmax())
         contacts = cKDTree(coords[self.heavy]).query_pairs(0.10) - self.initial_pairs
         admissible = bool(changes[idx] <= 0.03 and not contacts)
-        return dict(
+        row = dict(
             status="measured",
             tip_nm=tip.tolist(),
             clearance_nm=clearance,
             nearest=nearest,
             label=label,
-            destination_class=label >= 0 and label == self.target["classes"][1],
-            target_error_nm=distance_to_target,
             xh_lengths_nm=lengths.tolist(),
             bond_witness=self.edges[idx].tolist(),
             max_bond_change_nm=float(changes[idx]),
@@ -187,10 +184,6 @@ class _Measure:
                 [int(self.heavy[i]), int(self.heavy[j])] for i, j in sorted(contacts)
             ],
             structural=admissible,
-            hits=[
-                admissible and clearance > 0 and distance_to_target <= tol
-                for tol in _DISTANCES
-            ],
             node_rms_nm=float(
                 np.sqrt(
                     np.mean(
@@ -206,6 +199,17 @@ class _Measure:
                 )
             ),
         )
+        if self.target is not None:
+            distance_to_target = float(np.linalg.norm(tip - self.target["tip_nm"][1]))
+            row.update(
+                destination_class=label >= 0 and label == self.target["classes"][1],
+                target_error_nm=distance_to_target,
+                hits=[
+                    admissible and clearance > 0 and distance_to_target <= tol
+                    for tol in _DISTANCES
+                ],
+            )
+        return row
 
 
 def _summarize(rows):
