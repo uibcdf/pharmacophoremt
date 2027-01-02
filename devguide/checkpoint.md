@@ -4,6 +4,13 @@ Development resumed on 2026-11-23 in `MolI_dev@3.14` through Forgejo.
 The [November 20 handoff](pause_and_restart_20261120.md) preserves the migration,
 local assets and retirement checks. GitHub access remains prohibited.
 
+## Target-guided pocket proposals — 2027-01-01
+
+The [registered comparison](fkbp_target_guidance_sequence.md) uses
+three matched proposal arms and new reserve pairs from both FKBP
+systems. Freeze the pairs before scoring and check the full mask
+against the open and blocked coordinates before local refinement.
+
 ## Transfer of pocket protections — 2027-01-01
 
 [Ten milestones](fkbp_protection_sequence.md#decisions) and the
